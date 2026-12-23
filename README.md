@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,646** in total: 2,259 open source, 387 closed source in the hosted service |
-| **Verification cases** | **15,173**: 1,190 from published literature, 6,714 hand calculations, 529 cross-checks, 2,906 boundary and 3,834 reject cases |
+| **Calculations** | **2,590** in total: 2,239 open source, 351 closed source in the hosted service |
+| **Verification cases** | **15,025**: 1,128 from published literature, 6,650 hand calculations, 568 cross-checks, 2,858 boundary and 3,821 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -398,23 +398,27 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 28 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 64 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 7 |
-| [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 4 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 6 |
-| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 4 |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 16 |
+| [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 13 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 15 |
+| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 13 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
 humidification, and the vapour pressure of water. Evaporators: boiling point rise by solute and static head, single
-effect, temperatures and estimate for several effects, flash. Crystallization: yield also for hydrates,
-supersaturation, crystal size and heat balance. Drying: moisture basis, constant and falling rate, diffusion, air and
-heat of dryers, efficiency. Extraction: mixture point and lever rule, crosscurrent and countercurrent stages, leaching.
+effect, batch time, temperatures and estimate for several effects, flash also of condensate, forced circulation,
+barometric condenser with its leg and vent, entrainment. Crystallization: yield also for hydrates, under vacuum and
+with an antisolvent, purity after recrystallization and washing, supersaturation, growth, crystal size, scale-up,
+circulation, heat balance and cooling time. Drying: moisture basis, constant and falling rate, diffusion, air and heat
+of dryers, efficiency, return air, reheating, heat recovery, heat pumps, tray, belt, bin and microwave dryers,
+dilution air for solvents. Extraction: mixture point and lever rule, crosscurrent and countercurrent stages, pH also
+for metals, column height, solvent loss, leaching, countercurrent washing, leaching time, supercritical extraction.
 
 </details>
 
@@ -549,7 +553,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,259 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,239 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

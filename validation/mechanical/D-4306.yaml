@@ -1,0 +1,126 @@
+calculation: mechanical/D-4306
+cases:
+- id: D-4306-V1
+  title: 100 t from 20 to 14 %
+  kind: cross_check
+  source: PsychroLib; the air that leaves is found by bisection on the enthalpy.
+  inputs:
+    grain_mass: 100000 kg
+    bulk_density: 720 kg/m**3
+    initial_moisture: 0.2
+    final_moisture: 0.14
+    specific_air_flow: 60 1/hour
+    inlet_temperature: 15 degC
+    inlet_relative_humidity: 0.6
+    exhaust_relative_humidity: 0.9
+    fan_pressure: 800 Pa
+  expect:
+    no_warnings: true
+    results:
+      drying_time:
+        value: 21.5072048
+        unit: day
+        rel_tol: 0.0001
+      water_removed:
+        value: 6976.74419
+        unit: kg
+        rel_tol: 1.0e-06
+      exhaust_temperature:
+        value: 11.6848536
+        unit: degC
+        rel_tol: 1.0e-05
+      water_per_air:
+        value: 1.3375021
+        unit: g/kg
+        rel_tol: 0.0001
+      fan_power:
+        value: 3.7037037
+        unit: kW
+        rel_tol: 1.0e-06
+      fan_energy:
+        value: 1911.75154
+        unit: kW*hour
+        rel_tol: 0.0001
+      fan_heating:
+        value: 1.29632062
+        unit: delta_degC
+        rel_tol: 1.0e-05
+- id: D-4306-V2
+  title: Warmed air
+  kind: cross_check
+  source: Same route.
+  inputs:
+    grain_mass: 100000 kg
+    bulk_density: 720 kg/m**3
+    initial_moisture: 0.2
+    final_moisture: 0.14
+    specific_air_flow: 60 1/hour
+    inlet_temperature: 25 degC
+    inlet_relative_humidity: 0.4
+    exhaust_relative_humidity: 0.85
+    fan_pressure: 800 Pa
+  expect:
+    no_warnings: true
+    results:
+      exhaust_temperature:
+        value: 17.7628537
+        unit: degC
+        rel_tol: 1.0e-05
+      drying_time:
+        value: 10.2357713
+        unit: day
+        rel_tol: 0.0001
+- id: D-4306-B1
+  title: Air leaves saturated
+  kind: boundary
+  source: The exhaust reaches the temperature of adiabatic saturation without added water heat.
+  inputs:
+    grain_mass: 100000 kg
+    bulk_density: 720 kg/m**3
+    initial_moisture: 0.2
+    final_moisture: 0.14
+    specific_air_flow: 60 1/hour
+    inlet_temperature: 30 degC
+    inlet_relative_humidity: 0.3
+    exhaust_relative_humidity: 1
+    fan_pressure: 0 Pa
+  expect:
+    results:
+      exhaust_temperature:
+        value: 17.8514678
+        unit: degC
+        rel_tol: 1.0e-05
+      fan_energy:
+        value: 0.0
+        unit: kW*hour
+        abs_tol: 1.0e-09
+- id: D-4306-R1
+  title: Humid weather
+  kind: reject
+  source: Air of 95 % does not dry grain in balance with 90 %.
+  inputs:
+    grain_mass: 100000 kg
+    bulk_density: 720 kg/m**3
+    initial_moisture: 0.2
+    final_moisture: 0.14
+    specific_air_flow: 60 1/hour
+    inlet_temperature: 15 degC
+    inlet_relative_humidity: 0.95
+    exhaust_relative_humidity: 0.9
+    fan_pressure: 800 Pa
+  expect_error: out_of_scope
+- id: D-4306-R2
+  title: Moisture rises
+  kind: reject
+  source: Exchanged values.
+  inputs:
+    grain_mass: 100000 kg
+    bulk_density: 720 kg/m**3
+    initial_moisture: 0.2
+    final_moisture: 0.25
+    specific_air_flow: 60 1/hour
+    inlet_temperature: 15 degC
+    inlet_relative_humidity: 0.6
+    exhaust_relative_humidity: 0.9
+    fan_pressure: 800 Pa
+  expect_error: invalid_value

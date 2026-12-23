@@ -1,0 +1,15 @@
+---
+/** A countercurrent extraction column. Slots: xF (feed), yE (extract), xR (raffinate), yS (solvent), H (height). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="A column in which drops of solvent rise through the feed liquid that flows down.">
+  <Defs />
+  <rect x="170" y="40" width="80" height="230" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M171 41 H249 V64 H171 Z" fill="#f3d9cf" />
+  <g fill="#f3d9cf" stroke="#b93a0a" stroke-width="1">{[[186, 90, 5], [212, 82, 4], [236, 96, 5], [196, 118, 4], [226, 126, 5], [184, 146, 5], [208, 154, 4], [238, 158, 4], [194, 180, 5], [222, 186, 5], [182, 208, 4], [210, 214, 5], [238, 216, 4], [198, 240, 4], [226, 242, 5]].map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="90" y1="76" x2="168" y2="76" marker-end="url(#ah)" /><line x1="210" y1="271" x2="210" y2="308" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="90" y1="244" x2="168" y2="244" marker-end="url(#af)" /><line x1="210" y1="38" x2="210" y2="8" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="252" y1="76" x2="320" y2="76" /><line x1="252" y1="244" x2="320" y2="244" /><line x1="312" y1="78" x2="312" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.xF} x={96} y={68} /><Sym s={l.yS} x={96} y={236} /><Sym s={l.yE} x={220} y={24} /><Sym s={l.xR} x={220} y={302} /><Sym s={l.H} x={320} y={165} /></g>
+</svg>

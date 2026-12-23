@@ -1,0 +1,143 @@
+calculation: mechanical/D-3302
+cases:
+- id: D-3302-V1
+  title: 10 m² of jacket
+  kind: cross_check
+  source: Integral of K dt/(U A (t - t_c)).
+  inputs:
+    batch_mass: 5000 kg
+    specific_heat: 3500 J/(kg*K)
+    start_temperature: 70 degC
+    end_temperature: 30 degC
+    coolant_temperature: 15 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    crystal_mass: 800 kg
+    crystallization_heat: 150 kJ/kg
+    area: 10 m**2
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 1.84967369
+        unit: hour
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 820.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      crystallization_share:
+        value: 0.146341463
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_duty:
+        value: 123.144844
+        unit: kW
+        rel_tol: 1.0e-06
+      first_duty:
+        value: 220.0
+        unit: kW
+        rel_tol: 1.0e-06
+      first_cooling_rate:
+        value: 38.6341463
+        unit: K/hour
+        rel_tol: 1.0e-06
+      last_cooling_rate:
+        value: 10.5365854
+        unit: K/hour
+        rel_tol: 1.0e-06
+- id: D-3302-V2
+  title: Coolant that warms up
+  kind: cross_check
+  source: The coolant takes up w (1 - exp(-UA/w)) per degree; same integral.
+  inputs:
+    batch_mass: 5000 kg
+    specific_heat: 3500 J/(kg*K)
+    start_temperature: 70 degC
+    end_temperature: 30 degC
+    coolant_temperature: 15 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    crystal_mass: 800 kg
+    crystallization_heat: 150 kJ/kg
+    area: 10 m**2
+    coolant_flow: 20000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 2.01330531
+        unit: hour
+        rel_tol: 1.0e-06
+- id: D-3302-V3
+  title: Time given
+  kind: hand_calculation
+  source: The way back from the case before.
+  inputs:
+    batch_mass: 5000 kg
+    specific_heat: 3500 J/(kg*K)
+    start_temperature: 70 degC
+    end_temperature: 30 degC
+    coolant_temperature: 15 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    crystal_mass: 800 kg
+    crystallization_heat: 150 kJ/kg
+    cooling_time: 2.01330531436 hour
+    coolant_flow: 20000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      surface:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-3302-B1
+  title: No crystals
+  kind: boundary
+  source: Only the batch cools.
+  inputs:
+    batch_mass: 5000 kg
+    specific_heat: 3500 J/(kg*K)
+    start_temperature: 70 degC
+    end_temperature: 30 degC
+    coolant_temperature: 15 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    area: 10 m**2
+  expect:
+    results:
+      time:
+        value: 1.57898974
+        unit: hour
+        rel_tol: 1.0e-06
+      crystallization_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-3302-R1
+  title: Coolant too warm
+  kind: reject
+  source: 30 °C cannot be reached with 35 °C.
+  inputs:
+    batch_mass: 5000 kg
+    specific_heat: 3500 J/(kg*K)
+    start_temperature: 70 degC
+    end_temperature: 30 degC
+    coolant_temperature: 35 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    crystal_mass: 800 kg
+    crystallization_heat: 150 kJ/kg
+    area: 10 m**2
+  expect_error: out_of_scope
+- id: D-3302-R2
+  title: Not cooling
+  kind: reject
+  source: The end is hotter.
+  inputs:
+    batch_mass: 5000 kg
+    specific_heat: 3500 J/(kg*K)
+    start_temperature: 70 degC
+    end_temperature: 80 degC
+    coolant_temperature: 15 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    crystal_mass: 800 kg
+    crystallization_heat: 150 kJ/kg
+    area: 10 m**2
+  expect_error: invalid_value

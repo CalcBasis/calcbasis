@@ -16,6 +16,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
+  | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
+  | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
   | 'double-barrel'
   | 'gas-coalescer' | 'steam-drum' | 'fibre-bed' | 'bed-support' | 'float-valve' | 'pulsation-bottle' | 'reflux-drum' | 'structured-packing'
   | 'separator-heights' | 'level-settings' | 'agitator-shaft'
@@ -67,6 +69,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F: 'F', V: 'V', S: 'S', L: 'L', t1: 't_1', tS: 't_S', A: 'A' },
     caption: 'Steam condenses outside the tubes and boils the solution inside. About one kilogram of steam drives off one of water, less if the feed is cold.',
   },
+  'mechanical/D-2004': {
+    figure: 'evaporator-body', title: 'Batch in an evaporator',
+    labels: { F: 'F', V: 'R_1', L: 'P', t1: 't_1', tS: 't_S', A: 'A' },
+    caption: 'The vapour takes the water away and the solids stay behind. As the liquor thickens it boils hotter and the evaporation slows down.',
+  },
   'mechanical/D-2101': {
     figure: 'evaporator-train', title: 'Vapour heats the next effect',
     labels: { tS: 't_S', t1: 't_1', t2: 't_2', t3: 't_3', tC: 't_C' },
@@ -77,10 +84,60 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tS: 't_S', tC: 't_C', F: 'F', S: 'S', L: 'L' },
     caption: 'The live steam heats only the first effect; its vapour does the work again in the next one.',
   },
+  'mechanical/D-2108': {
+    figure: 'flash-chain', title: 'Condensate from tank to tank',
+    labels: { m0: 'm_0', t0: 't_0', t1: 't_1', t2: 't_2', t3: 't_3', V1: 'V_1', V2: 'V_2', V3: 'V_3', ma: 'm_a', me: 'm_e' },
+    caption: 'Each tank has a lower pressure than the one before. The condensate cools to its boiling point there and part of it turns to vapour. Drawn with three stages.',
+  },
+  'mechanical/D-2307': {
+    figure: 'barometric-leg', title: 'Condenser with its leg',
+    labels: { V: 'V', mc: 'm_c', tc: 't_c', to: 't_o', p: 'p', Q: 'm_l' },
+    caption: 'Cold water rains through the vapour and condenses it. Water and condensate leave together, a little colder than the vapour.',
+  },
+  'mechanical/D-2308': {
+    figure: 'barometric-leg', title: 'Barometric leg',
+    labels: { p: 'p', H: 'H', d: 'd_i', Q: 'Q' },
+    caption: 'The atmosphere pushes the water up into the pipe until its weight balances the vacuum. The condenser must stand higher than that.',
+  },
+  'mechanical/D-2309': {
+    figure: 'barometric-leg', title: 'What the pump draws',
+    labels: { mg: 'm_g', p: 'p', tv: 't_v', Qv: 'Q_v' },
+    caption: 'Air that leaks in with the vapour cannot condense. It leaves at the top, saturated with water vapour.',
+  },
+  'mechanical/D-2403': {
+    figure: 'forced-circulation', title: 'Circulation through a heater',
+    labels: { Qc: 'Q_c', t1: 't_1', t2: 't_2', tS: 't_S', u: 'u', q: 'q' },
+    caption: 'The pump sends far more liquor through the heater than evaporates. It boils only in the vessel, not in the tubes.',
+  },
+  'mechanical/D-2404': {
+    figure: 'submerged-heater', title: 'Heater below the level',
+    labels: { H: 'H', p: 'p', t1: 't_1', t2: 't_2', p2: 'p_2', L: 'L_t', u: 'u', Qc: 'Q_c', hp: 'h_p' },
+    caption: 'The liquid column raises the pressure at the top of the heater, so the hot liquor boils only after it has reached the vessel.',
+  },
+  'mechanical/D-2409': {
+    figure: 'evaporator-body', title: 'Droplets in the vapour',
+    labels: { V: 'V', L: 'x_L' },
+    caption: 'The vapour tears droplets from the boiling surface. Whatever solids they hold end up in the condensate.',
+  },
   'mechanical/D-3001': {
     figure: 'mixed-crystallizer', title: 'Crystallizer',
     labels: { F: 'F', W: 'W', C: 'C', L: 'L' },
     caption: 'The solution keeps as much salt as it can hold at the end; the rest leaves as crystals, a hydrate with its bound water.',
+  },
+  'mechanical/D-3003': {
+    figure: 'mixed-crystallizer', title: 'Crystallizer under vacuum',
+    labels: { F: 'F', W: 'W', C: 'C', L: 'L', tP: 't_P' },
+    caption: 'The hot feed boils under vacuum. The vapour takes its heat away, and the cold, more concentrated solution drops its salt.',
+  },
+  'mechanical/D-3007': {
+    figure: 'mixed-crystallizer', title: 'Second liquid added to the solution',
+    labels: { F: 'A_s', C: 'C', L: 'm_l', V: 's_u' },
+    caption: 'The antisolvent lowers the solubility and also dilutes the solution. Up to a certain amount the first effect is stronger.',
+  },
+  'mechanical/D-3104': {
+    figure: 'growth-film', title: 'Concentration in front of a crystal',
+    labels: { cb: 'c_b', ci: 'c_i', cs: 'c_s', kd: 'k_d', k1: 'k_1' },
+    caption: 'The solute passes the film and then enters the lattice. The larger drop belongs to the slower step.',
   },
   'mechanical/D-3201': {
     figure: 'mixed-crystallizer', title: 'Mixed crystallizer',
@@ -91,6 +148,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'mixed-crystallizer', title: 'Heat balance of a crystallizer',
     labels: { F: 'F', W: 'W', q: 'q', C: 'C', tP: 't_P' },
     caption: 'Cooling and crystallizing set heat free. It leaves through a cooler or with the vapour.',
+  },
+  'mechanical/D-3302': {
+    figure: 'mixed-crystallizer', title: 'Batch that is cooled',
+    labels: { q: 'q_1', C: 'C', V: 'm' },
+    caption: 'The heat leaves through the wall. It comes from the cooling solution and from the crystals that form.',
+  },
+  'mechanical/D-3304': {
+    figure: 'forced-circulation', title: 'Crystallizer with circulation',
+    labels: { Qc: 'Q_c', q: 'q', u: 'u' },
+    caption: 'Each pass through the heater or cooler makes only a small supersaturation. A greater flow keeps it below the point where nuclei form.',
+  },
+  'mechanical/D-3308': {
+    figure: 'cake-wash', title: 'Washing on the filter',
+    labels: { Rw: 'R_w', xw: 'x_w', ms: 'm_s', kr: 'k_r', xn: 'x_n' },
+    caption: 'The cake keeps some liquor between the crystals. Each wash dilutes it, and what is left dries on the crystals.',
   },
   'mechanical/D-4001': {
     figure: 'wet-surface', title: 'Wet surface in hot air',
@@ -117,6 +189,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { t0: 't_0', t1: 't_1', t2: 't_2', mv: 'm_v' },
     caption: 'Of the heat that raised the air from ambient to inlet temperature, the dryer uses only the drop to the outlet.',
   },
+  'mechanical/D-4103': {
+    figure: 'recirculating-dryer', title: 'Part of the exhaust goes back',
+    labels: { t0: 't_0', W0: 'W_0', G0: 'G_0', t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', r: 'r', q: 'q', mv: 'm_v' },
+    caption: 'Only the air that leaves the stack must be replaced and heated from cold. The rest returns warm, but moist.',
+  },
+  'mechanical/D-4104': {
+    figure: 'reheat-stages', title: 'Heater before each stage',
+    labels: { t0: 't_0', W0: 'W_0', G0: 'G_0', t1: 't_1', t2: 't_2', Wn: 'W_n', mv: 'm_v', q: 'q' },
+    caption: 'The same air is heated again and again to the highest temperature the product stands, and takes up more water each time. Drawn with three stages.',
+  },
+  'mechanical/D-4105': {
+    figure: 'recirculating-dryer', title: 'Exhaust warms the fresh air',
+    labels: { t0: 't_0', tp: 't_p', t1: 't_1', t2: 't_2', t3: 't_3', qr: 'q_r', q: 'q_h' },
+    caption: 'The exchanger moves heat from the exhaust to the fresh air, so the heater has less to do. The two streams do not mix.',
+  },
+  'mechanical/D-4106': {
+    figure: 'heat-pump-dryer', title: 'Closed circuit with a heat pump',
+    labels: { t2: 't_2', W2: 'W_2', tc: 't_c', t1: 't_1', W1: 'W_1', G: 'G', qe: 'q_e', mv: 'm_v', Pk: 'P_k' },
+    caption: 'The cold coil dries the air, and the condenser of the same heat pump warms it again. Water leaves as liquid.',
+  },
+  'mechanical/D-4301': {
+    figure: 'tray-stack', title: 'Trays in a cabinet',
+    labels: { l: 'l', z: 'z', n: 'n_t' },
+    caption: 'Each tray holds a thin layer. A thicker layer means more per batch but a longer drying time.',
+  },
+  'mechanical/D-4303': {
+    figure: 'belt-dryer', title: 'Material on the belt',
+    labels: { F: 'F_1', P: 'P_1', z: 'z', lb: 'l_b', ub: 'u_b', mv: 'm_v' },
+    caption: 'The material must stay on the belt as long as it takes to dry. Depth, width and speed share the throughput.',
+  },
+  'mechanical/D-4306': {
+    figure: 'grain-bin', title: 'Air through a deep layer',
+    labels: { Q: 'Q', t1: 't_1', W1: 'W_1', t2: 't_2', phie: 'φ_e', mg: 'm_g', Pf: 'P_f', dp: 'Δ p' },
+    caption: 'Dry air enters below and leaves the layer in balance with the wet grain. The bottom dries first and the top last.',
+  },
   'mechanical/D-5002': {
     figure: 'ternary-diagram', title: 'Mixture between two layers',
     labels: { F: 'F', S: 'S', M: 'M', R: 'R', E: 'E' },
@@ -132,10 +239,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Z1: 'X_F', Z2: 'X_R', Zo: 'Y_E', Zo2: 'Y_S', N: 'N' },
     caption: 'The poorest raffinate meets the cleanest solvent, and the solvent leaves in contact with the rich feed.',
   },
+  'mechanical/D-5310': {
+    figure: 'extraction-column', title: 'Extraction column',
+    labels: { xF: 'x_F', yE: 'y_E', xR: 'x_R', yS: 'y_S', H: 'H' },
+    caption: 'The solvent rises in drops through the feed. The height counts only where both liquids meet.',
+  },
   'mechanical/D-6001': {
     figure: 'leaching-tank', title: 'Leaching and draining',
     labels: { mF: 'm_F', S: 'S', V: 'V', B: 'B', L: 'L' },
     caption: 'After draining, some solution clings to the solids, and its solute is lost or needs another wash.',
+  },
+  'mechanical/D-6002': {
+    figure: 'thickener-train', title: 'Solids and wash in counterflow',
+    labels: { mA: 'm_A', B: 'B', V: 'V_1', S: 'S', L: 'L', y1: 'y_1', yN: 'y_N' },
+    caption: 'The cleanest liquid meets the poorest solids last. Drawn with three stages.',
+  },
+  'mechanical/D-6006': {
+    figure: 'shrinking-core', title: 'A particle during leaching',
+    labels: { d: 'd', dc: 'd_c', CA: 'C_A', kl: 'k_l', De: 'D_e', ks: 'k_s' },
+    caption: 'The reagent must pass the liquid film and the leached layer before it reacts at the core. The slowest step sets the pace.',
+  },
+  'mechanical/D-6103': {
+    figure: 'extractor-vessels', title: 'Two vessels in turn',
+    labels: { G: 'G_c', mc: 'm_c', u: 'u', V: 'V', d: 'd_i', H: 'H', Mx: 'M_x' },
+    caption: 'Carbon dioxide flows through one vessel while the other is emptied and filled. The extract drops out in the separator at a lower pressure.',
   },
   'mechanical/F-3001': {
     figure: 'cylinder-section', title: 'Section through a single-rod cylinder',

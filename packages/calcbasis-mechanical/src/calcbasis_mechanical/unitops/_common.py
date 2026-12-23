@@ -184,6 +184,51 @@ SUPERSATURATION = _own(
     "Definitions of the difference, the ratio and the relative excess over the solubility, and the difference of "
     "the chemical potential of an ideal solution.",
 )
+SCALING = _own(
+    "Evaporation with a growing layer of scale",
+    "Derived from a heat transfer resistance that grows in proportion to the heat that has passed at a constant "
+    "temperature difference; the best interval follows by setting the derivative of the production to zero.",
+)
+MCCABE_GROWTH = _own(
+    "Growth of seed crystals",
+    "Derived from the balance of mass for a constant number of crystals of one size and shape.",
+)
+EXTRACTION_TERMS = _own(
+    "Terms of liquid-liquid extraction",
+    "Definitions of the distribution ratio, the separation factor and the extraction factor, with the balance of one "
+    "stage; the best phase ratio follows by setting the derivative of the difference of the shares to zero.",
+)
+ACID_BASE = _own(
+    "Partition of a weak acid or base",
+    "Derived from the law of mass action for the dissociation in water and the partition of each form.",
+)
+TRANSFER_UNITS = _own(
+    "Transfer units with straight lines",
+    "Integral of dx/(x - x*) over the column for a straight equilibrium line and a straight operating line.",
+)
+SHRINKING_CORE = _own(
+    "Shrinking core model for a sphere",
+    "Derived from the steady flow of the reagent through the film and the layer to the core and its reaction there; "
+    "the times of the three steps in series add up.",
+)
+DILUTION = _own(
+    "Crystallization by a second solvent",
+    "Derived from the balance of the solute; the best amount follows by setting the derivative of the solute left "
+    "in solution to zero for a solubility that falls exponentially with the share of the antisolvent.",
+)
+GROWTH = _own(
+    "Crystal growth with two steps in series",
+    "Derived from equal flows through the film and into the lattice, with a surface reaction of first or second order.",
+)
+METAL_EXCHANGE = _own(
+    "Extraction of metal ions by ion exchange",
+    "Derived from the law of mass action for one metal ion that replaces as many hydrogen ions as it has charges.",
+)
+ARRHENIUS = _own(
+    "Scaling of a reaction time",
+    "Derived from the law of Arrhenius with the gas constant 8.314463 J/(mol·K) and from the way the time of the "
+    "shrinking core model grows with the particle size.",
+)
 DIFFUSION = _own(
     "Diffusion in a slab, a long cylinder and a sphere",
     "Solution of Fick's second law by separation of variables for a constant diffusivity, an even content at the "
