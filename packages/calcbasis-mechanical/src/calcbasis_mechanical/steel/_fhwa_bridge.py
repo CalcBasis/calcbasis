@@ -23,6 +23,14 @@ _VOLUMES = {
         "FHWA-HIF-16-002 Vol. 18, Steel Bridge Design Handbook: Load Rating of Steel Bridges (2015)",
     ),
     "fatigue": (42898, "FHWA-HIF-16-002 Vol. 12, Steel Bridge Design Handbook: Design for Fatigue (2015)"),
+    "superstructures": (
+        43721,
+        "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+    ),
+    "gusset_rating": (
+        49981,
+        "FHWA-IF-09-014, Load Rating Guidance and Examples for Bolted and Riveted Gusset Plates in Truss Bridges (2009)",
+    ),
     "bracing": (49752, "FHWA-IF-12-052 Vol. 13, Steel Bridge Design Handbook: Bracing System Design (2012)"),
     "splice": (49753, "FHWA-IF-12-052 Vol. 14, Steel Bridge Design Handbook: Splice Design (2012)"),
     "straight_tub": (

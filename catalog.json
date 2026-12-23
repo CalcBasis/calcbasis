@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2134,
+    "available": 2138,
     "hosted": 259,
     "planned": 0
   },
@@ -246332,7 +246332,7 @@
       "group": "steel-plates",
       "slug": "g-7620-tub-girder-distortion",
       "guidance": "Run it once without the chart factors to get β·L_b and q, read C_t and C_w from the charts, then run it again. The stress from pure torsion comes from mechanical/G-5405.",
-      "updated": "2026-12-23T04:08:29+00:00",
+      "updated": "2026-12-23T04:09:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -246613,7 +246613,7 @@
       "group": "steel-systems",
       "slug": "g-7621-curved-single-girder",
       "guidance": "Use this for a ramp or an erection stage with one box or tub girder in a curve. For several I-girders use mechanical/G-7615.",
-      "updated": "2026-12-23T04:08:29+00:00",
+      "updated": "2026-12-23T04:09:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -246937,7 +246937,7 @@
       "group": "steel-systems",
       "slug": "g-7622-bridge-live-load-deflection",
       "guidance": "Use this for the optional deflection check of a finished bridge. The inertia is that of the short-term composite cross-section, shared by all girders.",
-      "updated": "2026-12-23T04:08:29+00:00",
+      "updated": "2026-12-23T04:09:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -247288,7 +247288,7 @@
       "group": "steel-composite",
       "slug": "g-7623-curved-deck-radial-force",
       "guidance": "Use this for curved girders before the stud design. Put the results into mechanical/G-7189 as radial_range and radial_force.",
-      "updated": "2026-12-23T04:08:29+00:00",
+      "updated": "2026-12-23T04:09:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -247305,6 +247305,1939 @@
         }
       ],
       "featured_case": "G-7623-V1"
+    },
+    {
+      "id": "mechanical/G-7624",
+      "name": "Gusset plates of a steel truss bridge: Whitmore section, buckling and shear planes (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design resistance of the gusset plates at one member of a truss bridge joint: buckling and partial shear plane for compression, yielding, fracture and block shear for tension, and shear along a full plane.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Force in the member.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of one gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "pattern_width",
+          "description": "Distance between the outer fastener lines of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "pattern_length",
+          "description": "Length of the fastener pattern along the member, first to last row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "whitmore_width",
+          "description": "Whitmore width when a plate edge cuts it off. Left out: g + 2·L_c·tan 30°.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "plates",
+          "description": "Number of gusset plates that share the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2.0,
+            "reason": "One plate on each side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "member_force",
+          "description": "Factored axial force of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "middle_length",
+          "description": "Compression: distance from the middle of the Whitmore section to the nearest fastener line of another member, along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_mid",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{mid}}"
+        },
+        {
+          "name": "partial_plane_length",
+          "description": "Compression: length of the partial shear plane along the adjoining fastener line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_v1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{v1}}"
+        },
+        {
+          "name": "partial_plane_angle",
+          "description": "Angle between the member and that plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Plane parallel to the member, the safe side.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "holes_in_row",
+          "description": "Holes across the Whitmore width at the last row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "No holes entered: compression member.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Hole diameter to take off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "holes",
+          "description": "How the holes are made.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "drilled",
+            "punched"
+          ],
+          "default": {
+            "value": "drilled",
+            "reason": "Drilled or subpunched and reamed."
+          }
+        },
+        {
+          "name": "block_shear_gross",
+          "description": "Tension: gross shear area of the block, one plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_vg",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{vg}}"
+        },
+        {
+          "name": "block_shear_net",
+          "description": "Tension: net shear area of the block, one plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_vn",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{vn}}"
+        },
+        {
+          "name": "block_tension_net",
+          "description": "Tension: net tension area of the block, one plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_tn",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{tn}}"
+        },
+        {
+          "name": "shear_plane_length",
+          "description": "Length of a full shear plane through the gusset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_v2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{v2}}"
+        },
+        {
+          "name": "shear_plane_holes",
+          "description": "Holes on that plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "No holes on the plane.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "free_edge_length",
+          "description": "Longest free edge of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "compression_factor",
+          "description": "Resistance factor for gusset plate compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_cg",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{cg}"
+        },
+        {
+          "name": "shear_yield_factor",
+          "description": "Resistance factor for gusset plate shear yielding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_vy",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{\\mathrm{vy}}"
+        },
+        {
+          "name": "shear_rupture_factor",
+          "description": "Resistance factor for shear rupture.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_vu",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{\\mathrm{vu}}"
+        },
+        {
+          "name": "tension_yield_factor",
+          "description": "Resistance factor for yielding in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "fracture_factor",
+          "description": "Resistance factor for fracture in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{u}"
+        },
+        {
+          "name": "block_factor",
+          "description": "Resistance factor for block shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_bs",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{bs}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance",
+          "description": "Design resistance at the member, all plates.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "utilization",
+          "description": "Member force over the resistance.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "full_shear_resistance",
+          "description": "Shear resistance along the full plane, all plates.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "whitmore_width_used",
+          "description": "Width of the Whitmore section.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "buckling_resistance",
+          "description": "Buckling of the Whitmore section.",
+          "unit": "kN",
+          "symbol": "P_cg",
+          "symbol_latex": "P_{\\mathrm{cg}}"
+        },
+        {
+          "name": "elastic_buckling_load",
+          "description": "Elastic buckling load.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "partial_shear_resistance",
+          "description": "Member force at which the partial plane yields in shear.",
+          "unit": "kN",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "yield_resistance",
+          "description": "Yielding of the Whitmore section.",
+          "unit": "kN",
+          "symbol": "P_y",
+          "symbol_latex": "P_{y}"
+        },
+        {
+          "name": "fracture_resistance",
+          "description": "Fracture of the net Whitmore section.",
+          "unit": "kN",
+          "symbol": "P_u,r",
+          "symbol_latex": "P_{u,r}"
+        },
+        {
+          "name": "block_shear_resistance",
+          "description": "Block shear.",
+          "unit": "kN",
+          "symbol": "P_bs",
+          "symbol_latex": "P_{\\mathrm{bs}}"
+        },
+        {
+          "name": "edge_limit",
+          "description": "Longest free edge without a stiffener.",
+          "unit": "mm",
+          "symbol": "L_e,max",
+          "symbol_latex": "L_{e,\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "w = g + 2·L_c·tan 30°, A_g = n_p·w·t_g",
+          "latex": "w = g + 2 L_c \\tan 30^\\circ, \\quad A_g = n_p w t_g"
+        },
+        {
+          "text": "P_e = 3.29·E·A_g/(L_mid/t_g)², P_o = F_y·A_g",
+          "latex": "P_e = \\frac{3.29 E A_g}{(L_{mid} / t_g)^2}, \\quad P_o = F_y A_g"
+        },
+        {
+          "text": "P_cg = φ_cg·0.658^(P_o/P_e)·P_o for P_e ≥ 0.44·P_o, otherwise φ_cg·0.877·P_e",
+          "latex": "\\begin{aligned} &P_e \\ge 0.44 P_o\\text{: } P_{cg} = \\varphi_{cg} \\, 0.658^{P_o / P_e} P_o, \\\\ &\\text{otherwise } P_{cg} = \\varphi_{cg} \\cdot 0.877 P_e \\end{aligned}"
+        },
+        {
+          "text": "P_v = φ_vy·0.58·F_y·n_p·L_v1·t_g·0.88/cos θ",
+          "latex": "P_v = \\frac{\\varphi_{vy} \\cdot 0.58 F_y n_p L_{v1} t_g \\cdot 0.88}{\\cos \\theta}"
+        },
+        {
+          "text": "P_y = φ_y·F_y·A_g",
+          "latex": "P_y = \\varphi_y F_y A_g"
+        },
+        {
+          "text": "P_u,r = φ_u·F_u·R_p·min(A_n, 0.85·A_g), R_p = 0.9 punched, 1.0 drilled",
+          "latex": "\\begin{aligned} P_{u,r} &= \\varphi_u F_u R_p \\min(A_n, 0.85 A_g), \\\\ R_p &= 0.9 \\text{ punched}, \\ 1.0 \\text{ drilled} \\end{aligned}"
+        },
+        {
+          "text": "P_bs = φ_bs·n_p·min[R_p·(0.58·F_u·A_vn + F_u·A_tn), 0.58·F_y·A_vg + F_u·A_tn]",
+          "latex": "\\begin{aligned} P_{bs} = \\varphi_{bs} n_p \\min[ &R_p (0.58 F_u A_{vn} + F_u A_{tn}), \\\\ &0.58 F_y A_{vg} + F_u A_{tn} ] \\end{aligned}"
+        },
+        {
+          "text": "V_r = min(φ_vy·0.58·F_y·A_v·0.88, φ_vu·0.58·R_p·F_u·A_vn2)",
+          "latex": "V_r = \\min(\\varphi_{vy} \\cdot 0.58 F_y A_v \\cdot 0.88, \\ \\varphi_{vu} \\cdot 0.58 R_p F_u A_{vn2})"
+        },
+        {
+          "text": "L_e,max = 2.06·t_g·√(E/F_y)",
+          "latex": "L_{e,max} = 2.06 t_g \\sqrt{E / F_y}"
+        }
+      ],
+      "assumptions": [
+        "Two gusset plates in parallel planes share the force equally. For one plate alone the rules have not been verified.",
+        "The Whitmore section is not cut where it crosses the fastener lines of other members, only at plate edges.",
+        "The part of the member force along the partial plane is P·cos θ, from statics."
+      ],
+      "limitations": [
+        "Check each member of the joint and each possible shear plane. Fasteners, chord splices (mechanical/G-7625) and filler plates are checked apart.",
+        "The manual says that the buckling and partial shear checks are often 25 % on the safe side, and up to 40 %.",
+        "Verticals and continuous chords have no partial shear plane.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.6.7 (pages 6.980 to 6.991), 6.6.4.2.5.6 and 6.6.3.3.2.5",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7625",
+        "mechanical/G-7626",
+        "mechanical/G-6203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7624.yaml"
+      },
+      "name_zh": "钢桁架桥节点板设计：Whitmore 截面、压屈与剪切面（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO 6.14.2.8 truss gusset plate",
+        "Whitmore section gusset plate bridge",
+        "gusset plate partial shear plane",
+        "gusset plate buckling Lmid truss bridge",
+        "steel truss bridge joint design",
+        "桁架桥 节点板 AASHTO Whitmore",
+        "钢桁梁桥 节点板 压屈 剪切面",
+        "惠特莫尔 有效宽度 桥梁节点板"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7624-bridge-truss-gusset-plate",
+      "guidance": "Run it once for each member of the joint. Where the chord is spliced inside the gusset, add mechanical/G-7625. For existing bridges see mechanical/G-7626.",
+      "updated": "2026-12-23T04:14:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7624-V1"
+    },
+    {
+      "id": "mechanical/G-7625",
+      "name": "Chord splice through the gusset plates of a truss bridge joint (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance of the gusset and splice plates that carry the chord force across the gap between two chord members at a truss joint, with the bending from the eccentric force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force_type",
+          "description": "Force in the chord.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of all plates cut by the spliced plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "gross_modulus",
+          "description": "Gross section modulus of these plates about their common centroid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_g",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{g}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance between the centroid of the plates and the resultant force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_p"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_g"
+        },
+        {
+          "name": "splice_length",
+          "description": "Distance between the first fastener lines of the two chords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tension: tensile strength of the gusset plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "net_area",
+          "description": "Tension: net area on the plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "net_modulus",
+          "description": "Tension: net section modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_n",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{n}"
+        },
+        {
+          "name": "splice_force",
+          "description": "Factored force across the splice: the larger of the two sides.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "splice_factor",
+          "description": "Resistance factor for gusset plate chord splices.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_cs",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.65,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{\\mathrm{cs}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance",
+          "description": "Design resistance of the splice.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "utilization",
+          "description": "Force over the resistance.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gross_resistance",
+          "description": "Resistance by yielding of the gross section.",
+          "unit": "kN",
+          "symbol": "P_g",
+          "symbol_latex": "P_{g}"
+        },
+        {
+          "name": "net_resistance",
+          "description": "Resistance by fracture of the net section.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the plate between the chord ends, below 12.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_g = φ_cs·F_y·A_g·S_g/(S_g + e_p·A_g)",
+          "latex": "P_g = \\varphi_{cs} F_y \\frac{A_g S_g}{S_g + e_p A_g}"
+        },
+        {
+          "text": "P_n = φ_cs·F_u·A_n·S_n/(S_n + e_p·A_n)",
+          "latex": "P_n = \\varphi_{cs} F_u \\frac{A_n S_n}{S_n + e_p A_n}"
+        },
+        {
+          "text": "Compression: P_r = P_g, when λ = 0.5·L_s·√12/t_g is below 12",
+          "latex": "\\text{Compression: } P_r = P_g, \\quad \\lambda = \\frac{0.5 L_s \\sqrt{12}}{t_g} < 12"
+        },
+        {
+          "text": "Tension: P_r = min(P_g, P_n)",
+          "latex": "\\text{Tension: } P_r = \\min(P_g, P_n)"
+        }
+      ],
+      "assumptions": [
+        "Gusset and splice plates act as one section with the strength of the gusset plate.",
+        "The forces of all members at the joint are resolved into one force on each side of the splice."
+      ],
+      "limitations": [
+        "Splices away from the gusset follow other rules.",
+        "The number of fasteners must develop the force of each plate.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.6.7.5 (pages 6.987 to 6.991)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7624",
+        "mechanical/G-7181"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7625.yaml"
+      },
+      "name_zh": "桁架桥节点板内弦杆拼接承载力（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO 6.14.2.8.6 chord splice gusset plate",
+        "truss bridge chord splice eccentricity",
+        "gusset plate as splice plate",
+        "spliced section resistance truss joint",
+        "桁架桥 弦杆拼接 节点板",
+        "弦杆 拼接 偏心 钢桁梁",
+        "节点板兼作拼接板 承载力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7625-gusset-chord-splice",
+      "guidance": "Use this where two chord members end inside the gusset, so that gusset and splice plates carry the chord force. The rest of the gusset is checked with mechanical/G-7624.",
+      "updated": "2026-12-23T04:14:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7625-V1"
+    },
+    {
+      "id": "mechanical/G-7626",
+      "name": "Load rating of riveted gusset plates at a truss member (FHWA guidance, LRFR)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inventory and operating rating factors of a riveted gusset plate connection at one member of an existing truss bridge, from rivet shear, plate bearing, the Whitmore section, block shear and buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Force in the member.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of one gusset plate, less corrosion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "rivet_diameter",
+          "description": "Rivet diameter before driving.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "rivets",
+          "description": "Rivets that connect the member to one gusset plate, times the shear planes in it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "rivet_type",
+          "description": "Rivet steel, or the year of construction when it is unknown.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "before_1936",
+            "after_1936",
+            "a502_grade_1",
+            "a502_grade_2"
+          ],
+          "default": {
+            "value": "before_1936",
+            "reason": "Lowest value, for unknown rivets."
+          }
+        },
+        {
+          "name": "rivet_strength",
+          "description": "Factored shear strength of the rivet from tests. Left out: by rivet_type.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φF",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\varphi F"
+        },
+        {
+          "name": "clear_distance",
+          "description": "Smallest clear distance between holes or to the plate edge, along the force. Left out: bearing is not checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_ct",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{ct}}"
+        },
+        {
+          "name": "pattern_width",
+          "description": "Distance between the outer fastener lines of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "pattern_length",
+          "description": "Length of the fastener pattern along the member, first to last row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "whitmore_width",
+          "description": "Whitmore width when a plate edge cuts it off. Left out: g + 2·L_c·tan 30°.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "holes_in_row",
+          "description": "Holes across the Whitmore width at the last row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "No holes entered: compression member.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Hole diameter to take off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "block_shear_gross",
+          "description": "Tension: gross shear area of the block.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_vg",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{vg}}"
+        },
+        {
+          "name": "block_shear_net",
+          "description": "Tension: net shear area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_vn",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{vn}}"
+        },
+        {
+          "name": "block_tension_gross",
+          "description": "Tension: gross tension area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_tg",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{tg}}"
+        },
+        {
+          "name": "block_tension_net",
+          "description": "Tension: net tension area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_tn",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{tn}}"
+        },
+        {
+          "name": "length_1",
+          "description": "Compression: free length at one end of the Whitmore section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "length_2",
+          "description": "Compression: free length on the member axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "length_3",
+          "description": "Compression: free length at the other end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_3"
+        },
+        {
+          "name": "length_coefficient",
+          "description": "Effective length factor: 1.2 with sidesway, 0.65 without, ends fixed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "Sidesway possible, as in the example.",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "dead_load",
+          "description": "Force of the dead load DC on one gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "DC",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\mathrm{DC}"
+        },
+        {
+          "name": "wearing_load",
+          "description": "Force of the wearing surface DW on one gusset plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DW",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No wearing surface.",
+            "unit": "kN"
+          },
+          "symbol_latex": "\\mathrm{DW}"
+        },
+        {
+          "name": "live_load",
+          "description": "Force of the live load with impact on one gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "LL",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\mathrm{LL}"
+        },
+        {
+          "name": "condition_factor",
+          "description": "Resistance factor for the condition of the bridge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{c}"
+        },
+        {
+          "name": "system_factor",
+          "description": "Resistance factor for the lack of other load paths.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inventory_rating",
+          "description": "Inventory rating factor.",
+          "unit": "1",
+          "symbol": "RF_i",
+          "symbol_latex": "\\mathrm{RF}_{i}"
+        },
+        {
+          "name": "operating_rating",
+          "description": "Operating rating factor.",
+          "unit": "1",
+          "symbol": "RF_o",
+          "symbol_latex": "\\mathrm{RF}_{o}"
+        },
+        {
+          "name": "resistance",
+          "description": "Resistance of the connection, one plate.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fastener_resistance",
+          "description": "All rivets of the member.",
+          "unit": "kN",
+          "symbol": "R_f",
+          "symbol_latex": "R_f"
+        },
+        {
+          "name": "rivet_resistance",
+          "description": "Shear of one rivet.",
+          "unit": "kN",
+          "symbol": "R_v",
+          "symbol_latex": "R_{v}"
+        },
+        {
+          "name": "bearing_resistance",
+          "description": "Bearing of the plate at one rivet.",
+          "unit": "kN",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "whitmore_width_used",
+          "description": "Width of the Whitmore section.",
+          "unit": "mm",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "yield_resistance",
+          "description": "Yielding of the Whitmore section.",
+          "unit": "kN",
+          "symbol": "R_y",
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "fracture_resistance",
+          "description": "Fracture of the net section.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "block_shear_resistance",
+          "description": "Block shear.",
+          "unit": "kN",
+          "symbol": "R_bs",
+          "symbol_latex": "R_{\\mathrm{bs}}"
+        },
+        {
+          "name": "buckling_resistance",
+          "description": "Buckling of the Whitmore section.",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness parameter.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_v = φF·π·d²/4, φF = 18, 21, 27 or 32 ksi, times 0.8 for L_c above 50 in",
+          "latex": "\\begin{aligned} R_v &= \\varphi F \\frac{\\pi d^2}{4}, \\quad \\varphi F = 18, 21, 27 \\text{ or } 32 \\text{ ksi}, \\\\ &\\text{times } 0.8 \\text{ for } L_c > 50 \\text{ in} \\end{aligned}"
+        },
+        {
+          "text": "R_b = 0.8·min(1.2·L_ct, 2.4·d)·t·F_u",
+          "latex": "R_b = 0.8 \\min(1.2 L_{ct}, 2.4 d) \\, t F_u"
+        },
+        {
+          "text": "R_f = N·min(R_v, R_b)",
+          "latex": "R_f = N \\min(R_v, R_b)"
+        },
+        {
+          "text": "w = g + 2·L_c·tan 30°, A_g = w·t",
+          "latex": "w = g + 2 L_c \\tan 30^\\circ, \\quad A_g = w t"
+        },
+        {
+          "text": "R_y = 0.95·F_y·A_g, R_u = 0.8·F_u·A_n",
+          "latex": "R_y = 0.95 F_y A_g, \\quad R_u = 0.8 F_u A_n"
+        },
+        {
+          "text": "R_bs = 0.8·(0.58·F_y·A_vg + F_u·A_tn) for A_tn ≥ 0.58·A_vn",
+          "latex": "R_{bs} = 0.8 (0.58 F_y A_{vg} + F_u A_{tn}) \\ \\text{for } A_{tn} \\ge 0.58 A_{vn}"
+        },
+        {
+          "text": "R_bs = 0.8·(0.58·F_u·A_vn + F_y·A_tg) otherwise",
+          "latex": "R_{bs} = 0.8 (0.58 F_u A_{vn} + F_y A_{tg}) \\ \\text{otherwise}"
+        },
+        {
+          "text": "λ = 12·(F_y/E)·[K·(L_1 + L_2 + L_3)/(3·π·t)]² ≤ 2.25, R_c = 0.9·0.66^λ·F_y·A_g",
+          "latex": "\\begin{aligned} \\lambda &= \\frac{12 F_y}{E} \\left[ \\frac{K (L_1 + L_2 + L_3)}{3 \\pi t} \\right]^2 \\le 2.25, \\\\ R_c &= 0.9 \\cdot 0.66^{\\lambda} F_y A_g \\end{aligned}"
+        },
+        {
+          "text": "RF_i = (φ_c·φ_s·R − 1.25·DC − 1.5·DW)/(1.75·LL)",
+          "latex": "RF_i = \\frac{\\varphi_c \\varphi_s R - 1.25 DC - 1.5 DW}{1.75 LL}"
+        },
+        {
+          "text": "RF_o = (φ_c·φ_s·R − 1.25·DC − 1.5·DW)/(1.35·LL)",
+          "latex": "RF_o = \\frac{\\varphi_c \\varphi_s R - 1.25 DC - 1.5 DW}{1.35 LL}"
+        }
+      ],
+      "assumptions": [
+        "The axial force spreads equally over all rivets.",
+        "Loads and resistances are for one gusset plate."
+      ],
+      "limitations": [
+        "Check every member of the joint, and the shear planes with mechanical/G-7627.",
+        "The guidance is from 2009. Newer rules (mechanical/G-7624) check buckling and shear in another way.",
+        "Take the measured plate thickness where there is corrosion.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-09-014, Load Rating Guidance and Examples for Bolted and Riveted Gusset Plates in Truss Bridges (2009)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Part A (pages 1 to 9) and example (pages 17 to 31)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49981",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 2,011, 1,621, 1,834 and 1,507 kip for member 1 and rating factors of 2.5 and 3.24."
+        }
+      ],
+      "related": [
+        "mechanical/G-7627",
+        "mechanical/G-7624",
+        "mechanical/G-7190"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7626.yaml"
+      },
+      "name_zh": "既有桁架桥铆接节点板荷载评定（美国联邦公路局指南）",
+      "keywords": [
+        "gusset plate load rating FHWA-IF-09-014",
+        "riveted gusset plate truss bridge rating factor",
+        "old rivet shear strength 1936",
+        "inventory operating rating gusset plate",
+        "Whitmore gusset compression L1 L2 L3",
+        "既有桁架桥 节点板 荷载评定",
+        "铆接节点板 承载力 评定系数",
+        "老铆钉 抗剪强度 桥梁"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7626-gusset-plate-load-rating",
+      "guidance": "Use this for old riveted or bolted truss bridges. Run it for each member of the joint, then rate the shear planes with mechanical/G-7627. The smallest factor governs.",
+      "updated": "2026-12-23T04:14:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7626-V1"
+    },
+    {
+      "id": "mechanical/G-7627",
+      "name": "Load rating of a gusset plate along a shear plane (FHWA guidance, LRFR)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inventory and operating rating factors of a truss bridge gusset plate for shear along a horizontal or vertical plane, from yielding of the gross and fracture of the net plane.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plane_length",
+          "description": "Length of the shear plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_v"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of one gusset plate, less corrosion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "holes",
+          "description": "Holes on the plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "No holes on the plane.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Hole diameter to take off.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "shear_reduction",
+          "description": "Reduction Ω: 0.74, or 1.0 when the plate is stiff enough to reach the plastic shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.74,
+            "reason": "Value without a more exact analysis.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Omega"
+        },
+        {
+          "name": "dead_load",
+          "description": "Shear from the dead load DC on one gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "DC",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\mathrm{DC}"
+        },
+        {
+          "name": "wearing_load",
+          "description": "Shear from the wearing surface DW on one gusset plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DW",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No wearing surface.",
+            "unit": "kN"
+          },
+          "symbol_latex": "\\mathrm{DW}"
+        },
+        {
+          "name": "live_load",
+          "description": "Shear from the live load with impact on one gusset plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "LL",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\mathrm{LL}"
+        },
+        {
+          "name": "condition_factor",
+          "description": "Resistance factor for the condition of the bridge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{c}"
+        },
+        {
+          "name": "system_factor",
+          "description": "Resistance factor for the lack of other load paths.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "inventory_rating",
+          "description": "Inventory rating factor.",
+          "unit": "1",
+          "symbol": "RF_i",
+          "symbol_latex": "\\mathrm{RF}_{i}"
+        },
+        {
+          "name": "operating_rating",
+          "description": "Operating rating factor.",
+          "unit": "1",
+          "symbol": "RF_o",
+          "symbol_latex": "\\mathrm{RF}_{o}"
+        },
+        {
+          "name": "resistance",
+          "description": "Shear resistance, one plate.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_resistance",
+          "description": "Shear yielding of the gross plane.",
+          "unit": "kN",
+          "symbol": "V_y",
+          "symbol_latex": "V_y"
+        },
+        {
+          "name": "fracture_resistance",
+          "description": "Shear fracture of the net plane.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_y = 0.95·0.58·F_y·L_v·t·Ω",
+          "latex": "V_y = 0.95 \\cdot 0.58 F_y L_v t \\Omega"
+        },
+        {
+          "text": "V_u = 0.8·0.58·F_u·(L_v − n_h·d_h)·t",
+          "latex": "V_u = 0.8 \\cdot 0.58 F_u (L_v - n_h d_h) t"
+        },
+        {
+          "text": "V_r = min(V_y, V_u)",
+          "latex": "V_r = \\min(V_y, V_u)"
+        },
+        {
+          "text": "RF_i = (φ_c·φ_s·V_r − 1.25·DC − 1.5·DW)/(1.75·LL)",
+          "latex": "RF_i = \\frac{\\varphi_c \\varphi_s V_r - 1.25 DC - 1.5 DW}{1.75 LL}"
+        },
+        {
+          "text": "RF_o = (φ_c·φ_s·V_r − 1.25·DC − 1.5·DW)/(1.35·LL)",
+          "latex": "RF_o = \\frac{\\varphi_c \\varphi_s V_r - 1.25 DC - 1.5 DW}{1.35 LL}"
+        }
+      ],
+      "assumptions": [
+        "The shear on the plane is the sum of the parts of the member forces along it, for one gusset plate.",
+        "Bending of the gusset plate is not checked, as the guidance says."
+      ],
+      "limitations": [
+        "Check each horizontal and vertical plane that a crack or a yield line can follow without cutting a continuous member.",
+        "The guidance is from 2009. AASHTO LRFD 2014 uses other factors (mechanical/G-7624).",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-09-014, Load Rating Guidance and Examples for Bolted and Riveted Gusset Plates in Truss Bridges (2009)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Part A, 3.2 (page 6) and example 2.3, 2.4 and 4 (pages 25 to 31)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49981",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 999 and 1,592 kip for the vertical plane and rating factors of 1.67 and 2.16."
+        }
+      ],
+      "related": [
+        "mechanical/G-7626",
+        "mechanical/G-7624"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7627.yaml"
+      },
+      "name_zh": "既有桁架桥节点板剪切面荷载评定（美国联邦公路局指南）",
+      "keywords": [
+        "gusset plate shear plane rating",
+        "gusset plate horizontal shear truss bridge",
+        "shear reduction factor 0.74 gusset",
+        "既有桁架桥 节点板 剪切面 评定",
+        "节点板 水平剪力 竖向剪力 评定"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7627-gusset-shear-rating",
+      "guidance": "Use this together with mechanical/G-7626. For the horizontal plane above the chord add the horizontal parts of both diagonals.",
+      "updated": "2026-12-23T04:14:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7627-V1"
     },
     {
       "id": "mechanical/G-8001",

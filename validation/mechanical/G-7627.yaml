@@ -1,0 +1,166 @@
+calculation: mechanical/G-7627
+cases:
+- id: G-7627-V1
+  title: 'Guidance example: vertical plane'
+  kind: published
+  source: 'FHWA-IF-09-014, Part A example: 999 and 1,592 kip, rating factors 1.67 and 2.16.'
+  inputs:
+    plane_length: 77.75 in
+    plate_thickness: 0.875 in
+    yield_strength: 36 ksi
+    tensile_strength: 58 ksi
+    holes: 9
+    dead_load: 290.8 kip
+    wearing_load: 25.200000000000003 kip
+    live_load: 170.8 kip
+    hole_diameter: 1.125 in
+  expect:
+    no_warnings: true
+    results:
+      inventory_rating:
+        value: 1.66425
+        unit: '1'
+        rel_tol: 1.0e-05
+      operating_rating:
+        value: 2.15737
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance:
+        value: 4442.02
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 4442.02
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 7083.5
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7627-V2
+  title: 'Guidance example: horizontal plane'
+  kind: published
+  source: 'FHWA-IF-09-014, Part A example: 1,217 and 1,701 kip, rating factors 1.56 and 2.02.'
+  inputs:
+    plane_length: 94.75 in
+    plate_thickness: 0.875 in
+    yield_strength: 36 ksi
+    tensile_strength: 58 ksi
+    holes: 20
+    dead_load: 329.7 kip
+    wearing_load: 28.5 kip
+    live_load: 234.89999999999998 kip
+    hole_diameter: 1.125 in
+  expect:
+    no_warnings: true
+    results:
+      inventory_rating:
+        value: 1.55782
+        unit: '1'
+        rel_tol: 1.0e-05
+      operating_rating:
+        value: 2.0194
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance:
+        value: 5413.27
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 5413.27
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 7567.95
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7627-V3
+  title: Stiff plate, fracture governs
+  kind: hand_calculation
+  source: Ω = 1.0.
+  inputs:
+    plane_length: 60 in
+    plate_thickness: 0.5 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    holes: 20
+    dead_load: 120 kip
+    wearing_load: 10 kip
+    live_load: 60 kip
+    hole_diameter: 1 in
+    shear_reduction: 1.0
+  expect:
+    no_warnings: true
+    results:
+      inventory_rating:
+        value: 3.59886
+        unit: '1'
+        rel_tol: 1.0e-05
+      operating_rating:
+        value: 4.66519
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance:
+        value: 2683.17
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 3676.46
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 2683.17
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7627-V4
+  title: Plane without holes
+  kind: boundary
+  source: 'n_h = 0: the net plane equals the gross plane. The warning inventory is given.'
+  inputs:
+    plane_length: 50 in
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    tensile_strength: 58 ksi
+    holes: 0
+    dead_load: 150 kip
+    wearing_load: 10 kip
+    live_load: 90 kip
+  expect:
+    warnings:
+    - inventory
+    results:
+      inventory_rating:
+        value: 0.811234
+        unit: '1'
+        rel_tol: 1.0e-05
+      operating_rating:
+        value: 1.0516
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance:
+        value: 1632.35
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1632.35
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 2992.76
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7627-V5
+  title: Holes wider than the plane
+  kind: reject
+  source: The net plane is negative.
+  inputs:
+    plane_length: 20 in
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    tensile_strength: 58 ksi
+    holes: 25
+    dead_load: 10 kip
+    wearing_load: 0 kip
+    live_load: 10 kip
+    hole_diameter: 1 in
+  expect_error: invalid_value

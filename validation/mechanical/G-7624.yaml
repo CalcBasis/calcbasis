@@ -1,0 +1,271 @@
+calculation: mechanical/G-7624
+cases:
+- id: G-7624-V1
+  title: Diagonal in compression between chord and vertical
+  kind: hand_calculation
+  source: 'Two 1/2 in plates of 50 ksi steel: w = 12 + 2·18·tan 30°. The partial shear plane governs.'
+  inputs:
+    member: compression
+    plate_thickness: 0.5 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    pattern_width: 12 in
+    pattern_length: 18 in
+    elastic_modulus: 29000.0 ksi
+    member_force: 700 kip
+    hole_diameter: 1 in
+    middle_length: 9 in
+    partial_plane_length: 20 in
+    partial_plane_angle: 40 deg
+    shear_plane_length: 60 in
+    shear_plane_holes: 12
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2371.01
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.31326
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_shear_resistance:
+        value: 5448.89
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 832.729
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 5093.59
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 42944.3
+        unit: kN
+        rel_tol: 1.0e-05
+      partial_shear_resistance:
+        value: 2371.01
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 630.064
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7624-V2
+  title: Diagonal in tension with block shear
+  kind: hand_calculation
+  source: Yielding, fracture, block shear and their smallest value.
+  inputs:
+    member: tension
+    plate_thickness: 0.625 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    pattern_width: 12 in
+    pattern_length: 15 in
+    elastic_modulus: 29000.0 ksi
+    member_force: 800 kip
+    hole_diameter: 1 in
+    holes_in_row: 4
+    block_shear_gross: 18.75 in^2
+    block_shear_net: 13.1 in^2
+    block_tension_net: 5.6 in^2
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 6105.59
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.582839
+        unit: '1'
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 744.741
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 7743.93
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 7205.93
+        unit: kN
+        rel_tol: 1.0e-05
+      block_shear_resistance:
+        value: 6105.59
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 787.58
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7624-V3
+  title: Thin plate far from the next member
+  kind: hand_calculation
+  source: P_e is below 0.44·P_o, so P_n = 0.877·P_e.
+  inputs:
+    member: compression
+    plate_thickness: 0.375 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    pattern_width: 9 in
+    pattern_length: 12 in
+    elastic_modulus: 29000.0 ksi
+    middle_length: 22 in
+    partial_plane_length: 24 in
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 1344.08
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 580.553
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1344.08
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 2113.81
+        unit: kN
+        rel_tol: 1.0e-05
+      partial_shear_resistance:
+        value: 1634.67
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 472.548
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7624-V4
+  title: Member with one row of fasteners in width
+  kind: boundary
+  source: 'g is small and there are no holes to take off: the 85 % limit of the net area governs fracture.'
+  inputs:
+    member: tension
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    tensile_strength: 58 ksi
+    pattern_width: 0.5 in
+    pattern_length: 9 in
+    elastic_modulus: 29000.0 ksi
+    holes_in_row: 0
+    block_shear_gross: 9 in^2
+    block_shear_net: 6 in^2
+    block_tension_net: 1.2 in^2
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 1657.04
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 276.665
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1657.04
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 1910.92
+        unit: kN
+        rel_tol: 1.0e-05
+      block_shear_resistance:
+        value: 1832.81
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 742.538
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7624-V5
+  title: Punched holes, plate cut at the edge, long free edge
+  kind: hand_calculation
+  source: R_p = 0.9 and a given Whitmore width. The warning edge_stiffener is given.
+  inputs:
+    member: tension
+    plate_thickness: 0.5 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    pattern_width: 15 in
+    pattern_length: 20 in
+    elastic_modulus: 29000.0 ksi
+    whitmore_width: 30 in
+    hole_diameter: 1 in
+    holes: punched
+    holes_in_row: 5
+    block_shear_gross: 20 in^2
+    block_shear_net: 14 in^2
+    block_tension_net: 5 in^2
+    shear_plane_length: 55 in
+    shear_plane_holes: 10
+    free_edge_length: 30 in
+  expect:
+    warnings:
+    - edge_stiffener
+    results:
+      resistance:
+        value: 5204.42
+        unit: kN
+        rel_tol: 1.0e-05
+      full_shear_resistance:
+        value: 4994.82
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 762.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 6338.72
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 5204.42
+        unit: kN
+        rel_tol: 1.0e-05
+      block_shear_resistance:
+        value: 5462.56
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 630.064
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7624-V6
+  title: Compression without the free length
+  kind: reject
+  source: middle_length is needed.
+  inputs:
+    member: compression
+    plate_thickness: 0.5 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    pattern_width: 12 in
+    pattern_length: 18 in
+    elastic_modulus: 29000.0 ksi
+  expect_error: missing_input
+- id: G-7624-V7
+  title: Holes wider than the section
+  kind: reject
+  source: The net area is negative.
+  inputs:
+    member: tension
+    plate_thickness: 0.5 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    pattern_width: 3 in
+    pattern_length: 3 in
+    elastic_modulus: 29000.0 ksi
+    hole_diameter: 1 in
+    holes_in_row: 30
+  expect_error: invalid_value

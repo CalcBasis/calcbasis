@@ -97,6 +97,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "φ_cg": r"\varphi_{cg}",
+    "φF": r"\varphi F",
     "ΣI": r"\sum I",
     "ΔF_TH": r"\Delta F_{TH}",
     "Δf_I": r"\Delta f_I",
@@ -10809,6 +10811,74 @@ STEEL = {
             r"P_e = \sqrt{P_p^2 + F_p^2}",
             r"P_n = \min(0.45 f'_c b_s t_s, P_{1n}), \quad P_T = P_p + P_n",
             r"F_T = \frac{P_T L_n}{R}, \quad P_i = \sqrt{P_T^2 + F_T^2}",
+        ],
+    },
+    "mechanical/G-7624": {
+        "group": "steel-joints",
+        "slug": "g-7624-bridge-truss-gusset-plate",
+        "featured_case": "G-7624-V1",
+        "guidance": (
+            "Run it once for each member of the joint. Where the chord is spliced inside the gusset, add mechanical/G-7625. For existing bridges see mechanical/G-7626."
+        ),
+        "formulas_latex": [
+            r"w = g + 2 L_c \tan 30^\circ, \quad A_g = n_p w t_g",
+            r"P_e = \frac{3.29 E A_g}{(L_{mid} / t_g)^2}, \quad P_o = F_y A_g",
+            r"\begin{aligned} &P_e \ge 0.44 P_o\text{: } P_{cg} = \varphi_{cg} \, 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_{cg} = \varphi_{cg} \cdot 0.877 P_e \end{aligned}",
+            r"P_v = \frac{\varphi_{vy} \cdot 0.58 F_y n_p L_{v1} t_g \cdot 0.88}{\cos \theta}",
+            r"P_y = \varphi_y F_y A_g",
+            r"\begin{aligned} P_{u,r} &= \varphi_u F_u R_p \min(A_n, 0.85 A_g), \\ R_p &= 0.9 \text{ punched}, \ 1.0 \text{ drilled} \end{aligned}",
+            r"\begin{aligned} P_{bs} = \varphi_{bs} n_p \min[ &R_p (0.58 F_u A_{vn} + F_u A_{tn}), \\ &0.58 F_y A_{vg} + F_u A_{tn} ] \end{aligned}",
+            r"V_r = \min(\varphi_{vy} \cdot 0.58 F_y A_v \cdot 0.88, \ \varphi_{vu} \cdot 0.58 R_p F_u A_{vn2})",
+            r"L_{e,max} = 2.06 t_g \sqrt{E / F_y}",
+        ],
+    },
+    "mechanical/G-7625": {
+        "group": "steel-joints",
+        "slug": "g-7625-gusset-chord-splice",
+        "featured_case": "G-7625-V1",
+        "guidance": (
+            "Use this where two chord members end inside the gusset, so that gusset and splice plates carry the chord force. The rest of the gusset is checked with mechanical/G-7624."
+        ),
+        "formulas_latex": [
+            r"P_g = \varphi_{cs} F_y \frac{A_g S_g}{S_g + e_p A_g}",
+            r"P_n = \varphi_{cs} F_u \frac{A_n S_n}{S_n + e_p A_n}",
+            r"\text{Compression: } P_r = P_g, \quad \lambda = \frac{0.5 L_s \sqrt{12}}{t_g} < 12",
+            r"\text{Tension: } P_r = \min(P_g, P_n)",
+        ],
+    },
+    "mechanical/G-7626": {
+        "group": "steel-joints",
+        "slug": "g-7626-gusset-plate-load-rating",
+        "featured_case": "G-7626-V1",
+        "guidance": (
+            "Use this for old riveted or bolted truss bridges. Run it for each member of the joint, then rate the shear planes with mechanical/G-7627. The smallest factor governs."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} R_v &= \varphi F \frac{\pi d^2}{4}, \quad \varphi F = 18, 21, 27 \text{ or } 32 \text{ ksi}, \\ &\text{times } 0.8 \text{ for } L_c > 50 \text{ in} \end{aligned}",
+            r"R_b = 0.8 \min(1.2 L_{ct}, 2.4 d) \, t F_u",
+            r"R_f = N \min(R_v, R_b)",
+            r"w = g + 2 L_c \tan 30^\circ, \quad A_g = w t",
+            r"R_y = 0.95 F_y A_g, \quad R_u = 0.8 F_u A_n",
+            r"R_{bs} = 0.8 (0.58 F_y A_{vg} + F_u A_{tn}) \ \text{for } A_{tn} \ge 0.58 A_{vn}",
+            r"R_{bs} = 0.8 (0.58 F_u A_{vn} + F_y A_{tg}) \ \text{otherwise}",
+            r"\begin{aligned} \lambda &= \frac{12 F_y}{E} \left[ \frac{K (L_1 + L_2 + L_3)}{3 \pi t} \right]^2 \le 2.25, \\ R_c &= 0.9 \cdot 0.66^{\lambda} F_y A_g \end{aligned}",
+            r"RF_i = \frac{\varphi_c \varphi_s R - 1.25 DC - 1.5 DW}{1.75 LL}",
+            r"RF_o = \frac{\varphi_c \varphi_s R - 1.25 DC - 1.5 DW}{1.35 LL}",
+        ],
+    },
+    "mechanical/G-7627": {
+        "group": "steel-joints",
+        "slug": "g-7627-gusset-shear-rating",
+        "featured_case": "G-7627-V1",
+        "guidance": (
+            "Use this together with mechanical/G-7626. For the horizontal plane above the chord add the horizontal parts of both diagonals."
+        ),
+        "formulas_latex": [
+            r"V_y = 0.95 \cdot 0.58 F_y L_v t \Omega",
+            r"V_u = 0.8 \cdot 0.58 F_u (L_v - n_h d_h) t",
+            r"V_r = \min(V_y, V_u)",
+            r"RF_i = \frac{\varphi_c \varphi_s V_r - 1.25 DC - 1.5 DW}{1.75 LL}",
+            r"RF_o = \frac{\varphi_c \varphi_s V_r - 1.25 DC - 1.5 DW}{1.35 LL}",
         ],
     },
 }
