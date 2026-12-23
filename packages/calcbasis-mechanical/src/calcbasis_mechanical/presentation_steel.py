@@ -12850,4 +12850,21 @@ STEEL = {
             r"\text{2006: } + 0.02 \left(\frac{h_w}{t_f}\right)^2 \text{ under the root of } l_y, \quad \chi_F = \frac{0.5}{\lambda_F}",
         ],
     },
+    "mechanical/G-8213": {
+        "group": "steel-beams",
+        "slug": "g-8213-crane-rail-clips-stops",
+        "featured_case": "G-8213-V1",
+        "guidance": (
+            "Get the lateral force from mechanical/G-8203 and the buffer force from mechanical/K-1306. A rail with a wide base needs less from its clips."
+        ),
+        "formulas_latex": [
+            r"T = \frac{\max(H - \mu P;\ 0)}{n}",
+            r"U = \frac{\max(H h_R - P b_R/2;\ 0)}{b_R n}",
+            r"N_b = \frac{U (a + c)}{c m}, \quad V_b = \frac{T}{m}",
+            r"M_c = U a",
+            r"P_0 = \frac{2 H h_R}{b_R}",
+            r"M_s = F h",
+            r"N_s = \frac{M_s}{z n_t}, \quad V_s = \frac{F}{n_s}",
+        ],
+    },
 }

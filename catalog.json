@@ -629,7 +629,7 @@
     }
   },
   "counts": {
-    "available": 2394,
+    "available": 2395,
     "hosted": 398,
     "planned": 0
   },
@@ -199768,7 +199768,7 @@
       "group": "steel-plates",
       "slug": "g-5016-new-eurocode-patch-loading",
       "guidance": "Use this to see what the new edition changes for your girder. The change is often a loss or gain of up to ten percent. For other load positions stay with G-5206.",
-      "updated": "2026-12-23T16:44:16+00:00",
+      "updated": "2026-12-23T16:46:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -220138,7 +220138,7 @@
       "group": "steel-joints",
       "slug": "g-6312-eurocode-rocker-roller",
       "guidance": "Use a larger radius before a stronger steel: the resistance of a point rocker grows with the square of its radius. Check the plates above and below on their own.",
-      "updated": "2026-12-23T16:44:16+00:00",
+      "updated": "2026-12-23T16:46:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -334785,6 +334785,403 @@
       "featured_case": "G-8212-V1"
     },
     {
+      "id": "mechanical/G-8213",
+      "name": "Crane rail clips and end stop: forces in clips and bolts",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Forces that a crane wheel puts on the clips of its rail, from sliding and tilting of the rail, and forces in the bolts of an end stop that is hit by the buffer of the crane.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "lateral_force",
+          "description": "Horizontal design force of one wheel across the rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "wheel_load",
+          "description": "Smallest vertical load of the same wheel at the same time.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "rail_height",
+          "description": "Height of the rail, from its base to its top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{R}"
+        },
+        {
+          "name": "rail_base",
+          "description": "Width of the rail base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{R}"
+        },
+        {
+          "name": "clips_in_action",
+          "description": "Number of clips on one side that share the force of the wheel. 1 is safe. A larger number needs proof by a model of the rail as a beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One clip carries the wheel, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "friction",
+          "description": "Friction factor between rail and girder that may be counted. Oil and vibration speak for 0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No friction, on the safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "bolt_to_rail",
+          "description": "Distance from the clip bolt to the line where the clip presses on the rail base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bolt_to_heel",
+          "description": "Distance from the clip bolt to the heel of the clip on the girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "bolts_per_clip",
+          "description": "Number of bolts of one clip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One bolt.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "stop_force",
+          "description": "Design force of the buffer on one end stop, from K-1306.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "stop_height",
+          "description": "Height of the buffer above the base of the stop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "stop_bolts",
+          "description": "Number of bolts of the stop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "stop_tension_bolts",
+          "description": "Number of these bolts on the tension side, next to the crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{t}"
+        },
+        {
+          "name": "stop_lever",
+          "description": "Distance from the tension bolts to the centre of pressure on the other side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clip_side_force",
+          "description": "Force across the rail on one clip.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "clip_uplift",
+          "description": "Upward force of the rail base on one clip.",
+          "unit": "kN",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "clip_bolt_tension",
+          "description": "Tension of one clip bolt.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "clip_bolt_shear",
+          "description": "Shear of one clip bolt.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "clip_moment",
+          "description": "Bending moment of the clip at the bolt.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "wheel_load_no_tilt",
+          "description": "Wheel load that keeps the rail from tilting without clips.",
+          "unit": "kN",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "stop_bolt_tension",
+          "description": "Tension of one bolt on the tension side of the end stop.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "stop_bolt_shear",
+          "description": "Shear of one bolt of the end stop.",
+          "unit": "kN",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stop_moment",
+          "description": "Moment at the base of the end stop.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T = max(H − μ·P; 0)/n",
+          "latex": "T = \\frac{\\max(H - \\mu P;\\ 0)}{n}"
+        },
+        {
+          "text": "U = max(H·h_R − P·b_R/2; 0)/(b_R·n)",
+          "latex": "U = \\frac{\\max(H h_R - P b_R/2;\\ 0)}{b_R n}"
+        },
+        {
+          "text": "N_b = U·(a + c)/(c·m), V_b = T/m",
+          "latex": "N_b = \\frac{U (a + c)}{c m}, \\quad V_b = \\frac{T}{m}"
+        },
+        {
+          "text": "M_c = U·a",
+          "latex": "M_c = U a"
+        },
+        {
+          "text": "P_0 = 2·H·h_R/b_R",
+          "latex": "P_0 = \\frac{2 H h_R}{b_R}"
+        },
+        {
+          "text": "M_s = F·h",
+          "latex": "M_s = F h"
+        },
+        {
+          "text": "N_s = M_s/(z·n_t), V_s = F/n_s",
+          "latex": "N_s = \\frac{M_s}{z n_t}, \\quad V_s = \\frac{F}{n_s}"
+        }
+      ],
+      "assumptions": [
+        "The wheel load acts at the middle of the rail head and the lateral force at the top of the rail.",
+        "The rail tilts about the edge of its base. The clip on the other edge holds it down.",
+        "The bending stiffness of the rail is not counted unless you enter more than one clip.",
+        "All bolts of the end stop share the shear equally."
+      ],
+      "limitations": [
+        "The strength of clips, bolts, rail and stop is not checked. Use the bolt calculations for it.",
+        "Movement of the rail along the girder and temperature are not covered.",
+        "Prying of the end stop base plate is not included.",
+        "Follow the data of the clip maker for soft clips and rail pads.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a crane rail held by clips and of a bolted end stop",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derived for this calculation",
+          "note": "Own derivation from the equilibrium of rail, clip and stop."
+        }
+      ],
+      "related": [
+        "mechanical/G-8203",
+        "mechanical/G-8214",
+        "mechanical/K-1306",
+        "mechanical/G-8207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8213.yaml"
+      },
+      "name_zh": "吊车轨道压板与车挡：侧滑、倾覆与螺栓受力",
+      "keywords": [
+        "crane rail clip force",
+        "rail clamp bolt tension",
+        "rail fastening crane girder",
+        "crane end stop bolts",
+        "crane runway stop",
+        "crane rail tilting",
+        "wheel lateral force rail clip",
+        "吊车轨道 压板",
+        "轨道压板 螺栓 受力",
+        "吊车 车挡 螺栓",
+        "车挡 受力",
+        "轨道 倾覆 侧滑",
+        "钢轨 固定"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8213-crane-rail-clips-stops",
+      "guidance": "Get the lateral force from mechanical/G-8203 and the buffer force from mechanical/K-1306. A rail with a wide base needs less from its clips.",
+      "updated": "2026-12-23T16:50:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 543,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/543"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8213-V1"
+    },
+    {
       "id": "mechanical/G-8214",
       "name": "Crane runway girder: complete check (GB 50017)",
       "tier": "cloud",
@@ -349587,7 +349984,7 @@
       "group": "steel-systems",
       "slug": "g-9008-space-grid-forces",
       "guidance": "Use the forces to pick first bar sizes, then analyse the grid bar by bar. A square plan shares the load best between the two directions.",
-      "updated": "2026-12-23T16:44:16+00:00",
+      "updated": "2026-12-23T16:46:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -358988,7 +359385,7 @@
       "group": "steel-systems",
       "slug": "g-9410-pallet-rack-down-aisle",
       "guidance": "The connectors rule the result, so take their stiffness from a test report. If the critical load factor is low, stiffen the base plates or add bracing along the aisle.",
-      "updated": "2026-12-23T16:44:16+00:00",
+      "updated": "2026-12-23T16:46:04+00:00",
       "changes": [
         {
           "version": "1.0.0",

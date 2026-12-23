@@ -1478,6 +1478,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-8213": "g-8213-crane-rail-clips-stops",
         "mechanical/G-6312": "g-6312-eurocode-rocker-roller",
         "mechanical/G-9008": "g-9008-space-grid-forces",
         "mechanical/G-9410": "g-9410-pallet-rack-down-aisle",

@@ -596,6 +596,7 @@ from . import (  # noqa: F401
     g8210_gb_crane_girder_deflection,
     g8211_gb_crane_girder_fatigue,
     g8212_en_crane_fatigue_factors,
+    g8213_crane_rail_clips_stops,
     g8215_stepped_column_bent,
     g8301_plain_material_fatigue,
     g8302_fatigue_check_screening,
