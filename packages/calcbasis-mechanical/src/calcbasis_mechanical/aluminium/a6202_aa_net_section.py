@@ -69,7 +69,7 @@ register(
                 "steps",
                 "Steps of the zigzag line, one row from each hole to the next.",
                 kind="table",
-                symbol="–",
+                symbol="i",
                 required=False,
                 max_rows=40,
                 fields=(

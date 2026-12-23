@@ -271,22 +271,22 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 151 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 181 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 16 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 11 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 19 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 17 |
-| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 12 |
-| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 12 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 20 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 18 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 16 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 23 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 27 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 14 |
+| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 14 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 24 |
 | [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 12 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 9 |
-| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 15 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 16 |
 | [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 4 |
 | [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 4 |
 
@@ -297,7 +297,9 @@ and fillet welds and the metal beside them, plates with ribs, section properties
 frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
 with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
 bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, sheeting, shells, curtain walls, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
-sheeting (EN 1999-1-4).
+sheeting (EN 1999-1-4). To the US
+specification of 1967, for existing structures: allowable stresses for members, beams, webs, rivets and welds. These are marked as
+an old edition.
 
 </details>
 

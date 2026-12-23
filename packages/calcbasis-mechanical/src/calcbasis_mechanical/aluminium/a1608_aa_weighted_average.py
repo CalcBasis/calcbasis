@@ -47,7 +47,7 @@ register(
                 "elements",
                 "Parts of the section with their own allowable stress (A-1607, A-1614 or A-3204).",
                 kind="table",
-                symbol="–",
+                symbol="i",
                 min_rows=1,
                 max_rows=30,
                 fields=(
