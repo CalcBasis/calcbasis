@@ -1,0 +1,430 @@
+calculation: mechanical/G-7114
+cases:
+- id: G-7114-V1
+  title: Curtain wall stud, bending governs the check
+  kind: hand_calculation
+  source: w = 1.5·0.4 = 0.6 N/mm, M = 0.6·3²/8 = 0.675 kN·m, R = 0.9 kN, δ = 5·0.24·3000⁴/(384·203000·500000) =
+    2.49 mm.
+  inputs:
+    design_basis: LRFD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+    reaction_strength: 1.5 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.1125
+        unit: '1'
+        rel_tol: 1.0e-05
+      reaction_utilisation:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.299261
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.675
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 0.9
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.49384
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      shear_span:
+        value: 26.6667
+        unit: m
+        rel_tol: 1.0e-05
+      reaction_span:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+      deflection_span:
+        value: 4.48509
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7114-V2
+  title: Without the end strength
+  kind: hand_calculation
+  source: Bending span √(8·1.2/0.6) = 4 m.
+  inputs:
+    design_basis: LRFD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+  expect:
+    warnings:
+    - end_not_checked
+    results:
+      utilisation:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 711.111
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.1125
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.299261
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.675
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 0.9
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.49384
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      shear_span:
+        value: 26.6667
+        unit: m
+        rel_tol: 1.0e-05
+      deflection_span:
+        value: 4.48509
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7114-V3
+  title: Bearing wall stud, LRFD
+  kind: hand_calculation
+  source: P_e = π²·203000·500000/3000² = 111.3 kN, B_1 = 1/(1 − 10/111.3), with 0.75 kPa beside the axial force.
+  inputs:
+    design_basis: LRFD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+    axial_force: 10 kN
+    axial_strength: 40 kN
+    pressure_with_axial: 0.75 kPa
+  expect:
+    warnings:
+    - end_not_checked
+    results:
+      utilisation:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.1125
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.299261
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilisation:
+        value: 0.559012
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.675
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 0.9
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.49384
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_amplifier:
+        value: 1.09871
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7114-V4
+  title: Bearing wall stud, ASD
+  kind: hand_calculation
+  source: α = 1.6 in the amplifier.
+  inputs:
+    design_basis: ASD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+    axial_force: 10 kN
+    axial_strength: 40 kN
+  expect:
+    warnings:
+    - end_not_checked
+    results:
+      utilisation:
+        value: 0.906931
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.1125
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.299261
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_utilisation:
+        value: 0.906931
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 0.675
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 0.9
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.49384
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_amplifier:
+        value: 1.16788
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7114-V5
+  title: Stud at its greatest span
+  kind: boundary
+  source: With the span of 4 m the bending utilisation is 1.
+  inputs:
+    design_basis: LRFD
+    span: 4000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 100
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+  expect:
+    warnings:
+    - end_not_checked
+    results:
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.197044
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 1.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 1.2
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 7.88177
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_span:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      shear_span:
+        value: 26.6667
+        unit: m
+        rel_tol: 1.0e-05
+      deflection_span:
+        value: 6.87393
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7114-V6
+  title: Load doubled
+  kind: cross_check
+  source: A stud above its strength gets a warning.
+  inputs:
+    design_basis: LRFD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 3 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+  expect:
+    warnings:
+    - end_not_checked
+    - strength_exceeded
+    results:
+      utilisation:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_span:
+        value: 2.82843
+        unit: m
+        rel_tol: 1.0e-05
+      greatest_spacing:
+        value: 355.556
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.299261
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_moment:
+        value: 1.35
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 1.8
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.49384
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_span:
+        value: 2.82843
+        unit: m
+        rel_tol: 1.0e-05
+      shear_span:
+        value: 13.3333
+        unit: m
+        rel_tol: 1.0e-05
+      deflection_span:
+        value: 4.48509
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7114-V7
+  title: Axial force above the buckling load
+  kind: reject
+  source: P above P_e.
+  inputs:
+    design_basis: LRFD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+    axial_force: 120 kN
+    axial_strength: 200 kN
+  expect_error: out_of_scope
+- id: G-7114-V8
+  title: Axial force without its strength
+  kind: reject
+  source: axial_strength is needed.
+  inputs:
+    design_basis: LRFD
+    span: 3000 mm
+    spacing: 400 mm
+    design_pressure: 1.5 kPa
+    service_pressure: 0.6 kPa
+    deflection_ratio: 360
+    second_moment: 50 cm^4
+    moment_strength: 1.2 kN*m
+    shear_strength: 8 kN
+    axial_force: 10 kN
+  expect_error: missing_input

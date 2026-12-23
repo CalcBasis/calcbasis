@@ -1,0 +1,299 @@
+calculation: mechanical/G-7130
+cases:
+- id: G-7130-V1
+  title: Two C-sections back to back, uniform load
+  kind: hand_calculation
+  source: q = 3·5 = 15 N/mm, 2·150·2000/(25·15) = 1600 mm, L/6 = 667 mm.
+  inputs:
+    design_basis: LRFD
+    member: back_to_back_beam
+    span: 4000 mm
+    row_distance: 150 mm
+    connector_tension: 2 kN
+    shear_centre_distance: 25 mm
+    line_load: 5 kN/m
+    spacing: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_limit:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      force_limit:
+        value: 1600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_intensity:
+        value: 15.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7130-V2
+  title: Heavy line load
+  kind: hand_calculation
+  source: 'q = 90 N/mm: 2·150·2000/(25·90) = 267 mm.'
+  inputs:
+    design_basis: LRFD
+    member: back_to_back_beam
+    span: 4000 mm
+    row_distance: 150 mm
+    connector_tension: 2 kN
+    shear_centre_distance: 25 mm
+    line_load: 30 kN/m
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 266.667
+        unit: mm
+        rel_tol: 1.0e-05
+      span_limit:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      force_limit:
+        value: 266.667
+        unit: mm
+        rel_tol: 1.0e-05
+      design_intensity:
+        value: 90.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7130-V3
+  title: Support reaction on a short bearing
+  kind: hand_calculation
+  source: T_r = 20·25/(2·150) = 1.67 kN.
+  inputs:
+    design_basis: LRFD
+    member: back_to_back_beam
+    span: 4000 mm
+    row_distance: 150 mm
+    connector_tension: 2 kN
+    shear_centre_distance: 25 mm
+    concentrated_load: 20 kN
+    bearing_length: 90 mm
+    spacing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 1.66667
+        unit: kN
+        rel_tol: 1.0e-05
+      span_limit:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      force_limit:
+        value: 108.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_intensity:
+        value: 222.222
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7130-V4
+  title: Double stud column
+  kind: hand_calculation
+  source: √(60² + (300/12)²) = 65. Limit 0.5·80·12 = 480 mm.
+  inputs:
+    design_basis: LRFD
+    member: two_part_column
+    overall_slenderness: 60
+    governing_slenderness: 80
+    part_radius: 12 mm
+    spacing: 300 mm
+    axial_strength: 60 kN
+    member_width: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 65.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_length:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-05
+      part_slenderness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7130-V5
+  title: The built-up axis becomes critical
+  kind: hand_calculation
+  source: √(60² + 25²) = 65 above 60.
+  inputs:
+    design_basis: LRFD
+    member: two_part_column
+    overall_slenderness: 60
+    governing_slenderness: 60
+    part_radius: 12 mm
+    spacing: 300 mm
+  expect:
+    warnings:
+    - modified_governs
+    results:
+      greatest_spacing:
+        value: 360.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 65.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      part_slenderness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7130-V6
+  title: Cover plate in compression
+  kind: hand_calculation
+  source: 'w/t = 10 is below 0.5·24.26: s_c = 1.11·1.5·24.26 mm.'
+  inputs:
+    design_basis: LRFD
+    member: cover_plate
+    plate_thickness: 1.5 mm
+    plate_stress: 150 MPa
+    yield_strength: 345 MPa
+    free_width: 15 mm
+  expect:
+    warnings:
+    - shear_not_checked
+    results:
+      greatest_spacing:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-05
+      column_buckling_limit:
+        value: 82.7723
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_buckling_limit:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7130-V7
+  title: Cover plate, ASD, connectors in shear
+  kind: hand_calculation
+  source: s_a = 3000/100 = 30 mm.
+  inputs:
+    design_basis: ASD
+    member: cover_plate
+    plate_thickness: 1.5 mm
+    plate_stress: 150 MPa
+    yield_strength: 345 MPa
+    free_width: 15 mm
+    shear_flow: 100 kN/m
+    connector_shear: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      column_buckling_limit:
+        value: 64.0511
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_buckling_limit:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7130-V8
+  title: Spacing at its limit
+  kind: boundary
+  source: s = s_max.
+  inputs:
+    design_basis: LRFD
+    member: back_to_back_beam
+    span: 4000 mm
+    row_distance: 150 mm
+    connector_tension: 2 kN
+    shear_centre_distance: 25 mm
+    line_load: 30 kN/m
+    spacing: 266.666666667 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 266.667
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_limit:
+        value: 666.667
+        unit: mm
+        rel_tol: 1.0e-05
+      force_limit:
+        value: 266.667
+        unit: mm
+        rel_tol: 1.0e-05
+      design_intensity:
+        value: 90.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7130-V9
+  title: Beam without a load
+  kind: reject
+  source: A load is needed.
+  inputs:
+    design_basis: LRFD
+    member: back_to_back_beam
+    span: 4000 mm
+    row_distance: 150 mm
+    connector_tension: 2 kN
+    shear_centre_distance: 25 mm
+  expect_error: missing_input
+- id: G-7130-V10
+  title: Column without the radius of one part
+  kind: reject
+  source: r_i is needed.
+  inputs:
+    design_basis: LRFD
+    member: two_part_column
+    overall_slenderness: 60
+    governing_slenderness: 80
+    spacing: 300 mm
+  expect_error: missing_input

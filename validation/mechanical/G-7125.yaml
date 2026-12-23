@@ -1,0 +1,252 @@
+calculation: mechanical/G-7125
+cases:
+- id: G-7125-V1
+  title: Single stud inside the wall
+  kind: hand_calculation
+  source: C = 3.70, N = track flange, φ = 0.90.
+  inputs:
+    design_basis: LRFD
+    connection: screwed
+    track_thickness: 1.146 mm
+    stud_thickness: 1.146 mm
+    stud_yield: 228 MPa
+    web_height: 146 mm
+    bend_radius: 1.94 mm
+    track_flange: 31.8 mm
+    track_tensile: 310 MPa
+    configuration: single_interior
+    reaction: 1.2 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 2.88816
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.415489
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_strength:
+        value: 3.20907
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 31.8
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7125-V2
+  title: Single stud at an opening, web towards it
+  kind: hand_calculation
+  source: C = 1.85, N = 32 mm, Ω = 1.90.
+  inputs:
+    design_basis: ASD
+    connection: screwed
+    track_thickness: 1.146 mm
+    stud_thickness: 1.146 mm
+    stud_yield: 228 MPa
+    web_height: 146 mm
+    bend_radius: 1.94 mm
+    track_flange: 31.8 mm
+    track_tensile: 310 MPa
+    configuration: single_opening_web
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.846602
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stud_strength:
+        value: 1.60854
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7125-V3
+  title: Two studs back to back
+  kind: hand_calculation
+  source: C = 7.40 and punching of the track 15.2·t²·F_ut.
+  inputs:
+    design_basis: LSD
+    connection: screwed
+    track_thickness: 1.146 mm
+    stud_thickness: 1.146 mm
+    stud_yield: 228 MPa
+    web_height: 146 mm
+    bend_radius: 1.94 mm
+    track_flange: 31.8 mm
+    track_tensile: 310 MPa
+    configuration: back_to_back
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4.02242
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stud_strength:
+        value: 6.43418
+        unit: kN
+        rel_tol: 1.0e-05
+      track_strength:
+        value: 6.18834
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7125-V4
+  title: Thin track under a thicker stud
+  kind: hand_calculation
+  source: P_nt = 0.6·0.88·(17.6 + 14.224)·310 N.
+  inputs:
+    design_basis: LRFD
+    connection: screwed
+    track_thickness: 0.88 mm
+    stud_thickness: 1.438 mm
+    stud_yield: 345 MPa
+    web_height: 146 mm
+    bend_radius: 2.2 mm
+    track_flange: 50.8 mm
+    track_tensile: 310 MPa
+    configuration: single_interior
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4.68806
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stud_strength:
+        value: 8.81372
+        unit: kN
+        rel_tol: 1.0e-05
+      track_strength:
+        value: 5.20895
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 50.8
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7125-V5
+  title: Deflection track with a 19 mm gap
+  kind: hand_calculation
+  source: w_dt = 0.11·25.4²·√19/1.438^1.5 + 139.7 mm, P = w·t²·F_y/(4·e).
+  inputs:
+    design_basis: LRFD
+    connection: deflection_track
+    track_thickness: 1.438 mm
+    track_yield: 345 MPa
+    gap: 19 mm
+    stud_spacing: 406 mm
+  expect:
+    warnings:
+    - stud_web
+    results:
+      available_strength:
+        value: 1.6474
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      track_strength:
+        value: 2.99527
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_track_length:
+        value: 319.09
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7125-V6
+  title: Deflection track, length limited by the spacing
+  kind: boundary
+  source: w_dt = S = 305 mm.
+  inputs:
+    design_basis: LRFD
+    connection: deflection_track
+    track_thickness: 1.438 mm
+    track_yield: 345 MPa
+    gap: 19 mm
+    stud_spacing: 305 mm
+  expect:
+    warnings:
+    - stud_web
+    results:
+      available_strength:
+        value: 1.57466
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      track_strength:
+        value: 2.86301
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_track_length:
+        value: 305.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7125-V7
+  title: Stud thinner than the tests
+  kind: reject
+  source: 0.6 mm is below 0.88 mm.
+  inputs:
+    design_basis: LRFD
+    connection: screwed
+    track_thickness: 1.146 mm
+    stud_thickness: 0.6 mm
+    stud_yield: 228 MPa
+    web_height: 146 mm
+    bend_radius: 1.94 mm
+    track_flange: 31.8 mm
+    track_tensile: 310 MPa
+    configuration: single_interior
+  expect_error: out_of_scope
+- id: G-7125-V8
+  title: Thin track at an opening
+  kind: reject
+  source: No rule for a track thinner than the stud here.
+  inputs:
+    design_basis: LRFD
+    connection: screwed
+    track_thickness: 0.88 mm
+    stud_thickness: 1.146 mm
+    stud_yield: 228 MPa
+    web_height: 146 mm
+    bend_radius: 1.94 mm
+    track_flange: 31.8 mm
+    track_tensile: 310 MPa
+    configuration: single_opening_web
+  expect_error: out_of_scope
+- id: G-7125-V9
+  title: Deflection track without its gap
+  kind: reject
+  source: The gap is needed.
+  inputs:
+    design_basis: LRFD
+    connection: deflection_track
+    track_thickness: 1.438 mm
+    track_yield: 345 MPa
+    stud_spacing: 406 mm
+  expect_error: missing_input

@@ -1,0 +1,338 @@
+calculation: mechanical/G-7129
+cases:
+- id: G-7129-V1
+  title: Flat strap with one bolt line
+  kind: hand_calculation
+  source: U_sl = 0.9 + 0.1·12·2/150 = 0.916, A_n = 300 − 2·14·2 = 244 mm².
+  inputs:
+    design_basis: LRFD
+    fastener: bolt
+    member: flat_sheet
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    holes_in_section: 2
+    hole_diameter: 14 mm
+    fastener_diameter: 12 mm
+    sheet_width: 150 mm
+    force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 65.3749
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.764819
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_rupture:
+        value: 100.577
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.916
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 244.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V2
+  title: Angle bolted by one leg
+  kind: hand_calculation
+  source: U_sl = 1/(1.1 + 0.25 + 0.325).
+  inputs:
+    design_basis: ASD
+    fastener: bolt
+    member: angle
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    hole_diameter: 14 mm
+    eccentricity: 13 mm
+    connection_length: 80 mm
+    free_width: 50 mm
+    connected_width: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 32.9165
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_rupture:
+        value: 73.0746
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.597015
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 272.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V3
+  title: Channel bolted by its web, with block shear
+  kind: hand_calculation
+  source: 'Block: min(0.6·345·200, 0.6·450·140) + 450·80 N.'
+  inputs:
+    design_basis: LRFD
+    fastener: bolt
+    member: channel
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    hole_diameter: 14 mm
+    eccentricity: 10 mm
+    connection_length: 100 mm
+    free_width: 40 mm
+    connected_width: 150 mm
+    shear_gross_area: 200 mm^2
+    shear_net_area: 140 mm^2
+    tension_net_area: 80 mm^2
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 47.97
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_rupture:
+        value: 89.0886
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      block_shear:
+        value: 73.8
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.727848
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 272.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V4
+  title: Welded angle
+  kind: hand_calculation
+  source: 1 − 1.2·13/80 = 0.805, φ = 0.75 (LSD).
+  inputs:
+    design_basis: LSD
+    fastener: weld
+    member: angle
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    eccentricity: 13 mm
+    connection_length: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 81.5062
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_rupture:
+        value: 108.675
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.805
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 300.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V5
+  title: Welded channel, long connection
+  kind: boundary
+  source: U_sl is not above 0.9.
+  inputs:
+    design_basis: LRFD
+    fastener: weld
+    member: channel
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    eccentricity: 10 mm
+    connection_length: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 72.9
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_rupture:
+        value: 121.5
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 300.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V6
+  title: Staggered holes
+  kind: hand_calculation
+  source: A_n = 300 − 2·14·2 + 2·30²/(4·40 + 28) mm².
+  inputs:
+    design_basis: LRFD
+    fastener: bolt
+    member: flat_sheet
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    holes_in_section: 2
+    hole_diameter: 14 mm
+    stagger: 30 mm
+    gauge: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 74.1705
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_rupture:
+        value: 114.109
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 253.574
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V7
+  title: Screws, tear-out at the end
+  kind: hand_calculation
+  source: 0.6·450·60 N times 0.50.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    member: all_parts_connected
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    hole_diameter: 5 mm
+    shear_rupture_area: 60 mm^2
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 8.1
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_rupture:
+        value: 130.5
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_yielding:
+        value: 103.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_rupture:
+        value: 16.2
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_area:
+        value: 290.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7129-V8
+  title: Angle without its eccentricity
+  kind: reject
+  source: x and L are needed.
+  inputs:
+    design_basis: LRFD
+    fastener: weld
+    member: angle
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+  expect_error: missing_input
+- id: G-7129-V9
+  title: Holes larger than the section
+  kind: reject
+  source: No net section is left.
+  inputs:
+    design_basis: LRFD
+    fastener: bolt
+    member: all_parts_connected
+    gross_area: 300 mm^2
+    thickness: 2 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    hole_diameter: 160 mm
+  expect_error: invalid_value

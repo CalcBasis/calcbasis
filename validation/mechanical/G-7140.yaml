@@ -1,0 +1,166 @@
+calculation: mechanical/G-7140
+cases:
+- id: G-7140-V1
+  title: Arc spot weld with uplift
+  kind: hand_calculation
+  source: T/(φ_t·P_nov) = 1.5/(0.6·4) = 0.625, r = (1 − 0.625^1.5)^(2/3).
+  inputs:
+    fastener: arc_spot_weld
+    design_basis: LRFD
+    tension: 1.5 kN
+    shear_strength: 5.0 kN
+    pullover_strength: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_shear_strength:
+        value: 3.17451
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.634902
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_share:
+        value: 0.634902
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7140-V2
+  title: Arc spot weld with little uplift
+  kind: boundary
+  source: '(2.5·0.45/4)^1.5 = 0.149 is just below 0.15: no reduction. ASD.'
+  inputs:
+    fastener: arc_spot_weld
+    design_basis: ASD
+    tension: 0.45 kN
+    shear_strength: 5.0 kN
+    pullover_strength: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_shear_strength:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7140-V3
+  title: Screw into steel, wind, LRFD
+  kind: hand_calculation
+  source: r_ov = (0.715 − 0.71/6)/0.8, r_ot = (0.69 − 1/4)/0.8.
+  inputs:
+    fastener: screw_into_steel
+    design_basis: LRFD
+    tension: 1 kN
+    shear_strength: 5.0 kN
+    pullover_strength: 6 kN
+    pullout_strength: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_shear_strength:
+        value: 2.75
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      pullover_share:
+        value: 0.745833
+        unit: '1'
+        rel_tol: 1.0e-05
+      pullout_share:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7140-V4
+  title: Screw into steel, ASD, with the screw strength
+  kind: hand_calculation
+  source: Ω = 2.35, 2.55 and 3.0 with Ω_d = 2.00.
+  inputs:
+    fastener: screw_into_steel
+    design_basis: ASD
+    tension: 0.8 kN
+    shear_strength: 5.0 kN
+    pullover_strength: 6 kN
+    pullout_strength: 4 kN
+    screw_tensile_strength: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_shear_strength:
+        value: 2.5098
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.501961
+        unit: '1'
+        rel_tol: 1.0e-05
+      pullover_share:
+        value: 0.746837
+        unit: '1'
+        rel_tol: 1.0e-05
+      pullout_share:
+        value: 0.501961
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7140-V5
+  title: Power-actuated fastener
+  kind: hand_calculation
+  source: Least available tension min(0.5·8, 3) = 3 kN.
+  inputs:
+    fastener: power_actuated
+    design_basis: LRFD
+    tension: 0.9 kN
+    shear_strength: 7 kN
+    pullover_strength: 8 kN
+    pullout_available: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_shear_strength:
+        value: 4.9
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      fastener_share:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7140-V6
+  title: Uplift above the tension strength
+  kind: reject
+  source: Nothing is left for shear.
+  inputs:
+    fastener: power_actuated
+    design_basis: LRFD
+    tension: 3.2 kN
+    shear_strength: 5.0 kN
+    pullover_strength: 8 kN
+    pullout_available: 3 kN
+  expect_error: out_of_scope
+- id: G-7140-V7
+  title: Screw without its pull-out strength
+  kind: reject
+  source: pullout_strength is needed.
+  inputs:
+    fastener: screw_into_steel
+    design_basis: LRFD
+    tension: 1 kN
+    shear_strength: 5.0 kN
+    pullover_strength: 6 kN
+  expect_error: missing_input

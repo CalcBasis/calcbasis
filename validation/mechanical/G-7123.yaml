@@ -1,0 +1,323 @@
+calculation: mechanical/G-7123
+cases:
+- id: G-7123-V1
+  title: Two M12 bolts, no washers
+  kind: hand_calculation
+  source: 'C = 3, m_f = 0.75: 3·0.75·12·1.5·450 N. Tear-out 0.6·450·2·1.5·(40 − 7) N.'
+  inputs:
+    design_basis: LRFD
+    bolt_diameter: 12 mm
+    thickness: 1.5 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 2
+    end_distance: 40 mm
+    hole_deformation: accepted
+    force: 12 kN
+  expect:
+    warnings:
+    - bolt_not_checked
+    results:
+      available_strength:
+        value: 21.87
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.548697
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_per_bolt:
+        value: 18.225
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_per_bolt:
+        value: 26.73
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      clear_distance:
+        value: 33.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7123-V2
+  title: The same with limited deformation
+  kind: hand_calculation
+  source: (4.64·0.0394·1.5 + 1.53)·12·1.5·450 N = 14.6 kN.
+  inputs:
+    design_basis: ASD
+    bolt_diameter: 12 mm
+    thickness: 1.5 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 2
+    end_distance: 40 mm
+    washers: both_sides
+  expect:
+    warnings:
+    - bolt_not_checked
+    results:
+      available_strength:
+        value: 13.166
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bearing_per_bolt:
+        value: 24.3
+        unit: kN
+        rel_tol: 1.0e-05
+      deformation_bearing_per_bolt:
+        value: 14.6142
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_per_bolt:
+        value: 26.73
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      clear_distance:
+        value: 33.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7123-V3
+  title: Large bolt in thin sheet
+  kind: hand_calculation
+  source: 'd/t = 16: C = 4 − 1.6 = 2.4, m_f = 1.33 for an inside sheet.'
+  inputs:
+    design_basis: LSD
+    bolt_diameter: 16 mm
+    thickness: 1 mm
+    tensile_strength: 450 MPa
+    position: inside_sheet
+    bolts_across: 1
+    end_distance: 60 mm
+    hole_deformation: accepted
+  expect:
+    warnings:
+    - bolt_not_checked
+    results:
+      available_strength:
+        value: 11.4912
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bearing_per_bolt:
+        value: 22.9824
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_per_bolt:
+        value: 27.54
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 1.33
+        unit: '1'
+        rel_tol: 1.0e-05
+      clear_distance:
+        value: 51.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7123-V4
+  title: Slotted holes across the load
+  kind: hand_calculation
+  source: 'd/t = 8: C = 1 + 14/8 = 2.75, m_f = 0.55, e_net = 40 − 7 mm.'
+  inputs:
+    design_basis: LRFD
+    bolt_diameter: 12 mm
+    thickness: 1.5 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 1
+    end_distance: 40 mm
+    hole: short_slot_perpendicular
+    hole_width: 18 mm
+    hole_length: 14 mm
+    hole_deformation: accepted
+  expect:
+    warnings:
+    - bolt_not_checked
+    results:
+      available_strength:
+        value: 7.35075
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bearing_per_bolt:
+        value: 12.2513
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_per_bolt:
+        value: 26.73
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 2.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      clear_distance:
+        value: 33.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7123-V5
+  title: Flat strap, net section and bolt shear
+  kind: hand_calculation
+  source: 'W = 80 mm, two M12: U_sl = 0.9 + 0.1·24/80, net 80 − 28 = 52 mm. Bolt 310 MPa on the gross area.'
+  inputs:
+    design_basis: LRFD
+    bolt_diameter: 12 mm
+    thickness: 1.5 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 2
+    end_distance: 40 mm
+    sheet_width: 80 mm
+    rows: 2
+    row_spacing: 40 mm
+    hole_deformation: accepted
+    washers: both_sides
+    bolt_shear_stress: 310 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 21.2179
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bearing_per_bolt:
+        value: 24.3
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_per_bolt:
+        value: 21.06
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear:
+        value: 35.0602
+        unit: kN
+        rel_tol: 1.0e-05
+      net_section:
+        value: 32.643
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      clear_distance:
+        value: 26.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.93
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7123-V6
+  title: Very thin sheet against the bolt
+  kind: boundary
+  source: 'd/t = 26: C = 1.8.'
+  inputs:
+    design_basis: LRFD
+    bolt_diameter: 20 mm
+    thickness: 0.75 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 1
+    end_distance: 60 mm
+    hole_deformation: accepted
+  expect:
+    warnings:
+    - bolt_not_checked
+    results:
+      available_strength:
+        value: 5.4675
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bearing_per_bolt:
+        value: 9.1125
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_per_bolt:
+        value: 19.845
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      clear_distance:
+        value: 49.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7123-V7
+  title: End distance too short
+  kind: reject
+  source: 15 mm is below 1.5·d.
+  inputs:
+    design_basis: LRFD
+    bolt_diameter: 12 mm
+    thickness: 1.5 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 1
+    end_distance: 15 mm
+  expect_error: out_of_scope
+- id: G-7123-V8
+  title: Bolt strength with LSD
+  kind: reject
+  source: Appendix A covers LRFD and ASD.
+  inputs:
+    design_basis: LSD
+    bolt_diameter: 12 mm
+    thickness: 1.5 mm
+    tensile_strength: 450 MPa
+    position: single_or_outside
+    bolts_across: 1
+    end_distance: 40 mm
+    bolt_shear_stress: 310 MPa
+  expect_error: out_of_scope

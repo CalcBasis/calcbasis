@@ -1,0 +1,243 @@
+calculation: mechanical/G-7128
+cases:
+- id: G-7128-V1
+  title: Stud column with bending about both axes
+  kind: hand_calculation
+  source: 0.25 + 1.111·0.4 + 1.0·0.1, where 0.8/(1 − 0.2) = 1.
+  inputs:
+    design_basis: LRFD
+    action: compression
+    axial_force: 20 kN
+    axial_strength: 80 kN
+    moment_x: 2 kN*m
+    moment_strength_x: 5 kN*m
+    moment_y: 0.1 kN*m
+    moment_strength_y: 1 kN*m
+    buckling_load_x: 200 kN
+    buckling_load_y: 100 kN
+    moment_coefficient_y: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.794444
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_x:
+        value: 0.444444
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_y:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier_x:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7128-V2
+  title: ASD amplifier
+  kind: hand_calculation
+  source: 1/(1 − 1.6·0.1) = 1.190.
+  inputs:
+    design_basis: ASD
+    action: compression
+    axial_force: 20 kN
+    axial_strength: 80 kN
+    moment_x: 2 kN*m
+    moment_strength_x: 5 kN*m
+    buckling_load_x: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.72619
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_x:
+        value: 0.47619
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_y:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      amplifier_x:
+        value: 1.19048
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7128-V3
+  title: Moments from a second-order analysis
+  kind: boundary
+  source: 'No amplifier: 0.25 + 0.4.'
+  inputs:
+    design_basis: LSD
+    action: compression
+    axial_force: 20 kN
+    axial_strength: 80 kN
+    moment_x: 2 kN*m
+    moment_strength_x: 5 kN*m
+  expect:
+    warnings:
+    - first_order_x
+    results:
+      utilisation:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_x:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_y:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      amplifier_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7128-V4
+  title: Tie with bending
+  kind: hand_calculation
+  source: Tension side 2/6 + 0.25 = 0.583, other side 2/5 − 0.25 = 0.15.
+  inputs:
+    design_basis: LRFD
+    action: tension
+    axial_force: 20 kN
+    axial_strength: 80 kN
+    moment_x: 2 kN*m
+    moment_strength_x: 5 kN*m
+    tension_moment_strength_x: 6 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.583333
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_x:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio_y:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_side:
+        value: 0.583333
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_side:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7128-V5
+  title: Purlin with torsion, corner of web and flange
+  kind: hand_calculation
+  source: R = 1.15·200/(180 + 80) = 0.8846.
+  inputs:
+    design_basis: LRFD
+    action: torsion
+    moment_x: 4 kN*m
+    moment_strength_x: 5 kN*m
+    bending_stress_extreme: 200 MPa
+    bending_stress_local: 180 MPa
+    torsion_stress: 80 MPa
+    at_web_flange_corner: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.904348
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_reduction:
+        value: 0.884615
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_moment_strength:
+        value: 4.42308
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7128-V6
+  title: Little torsion at another point
+  kind: boundary
+  source: R is not above 1.
+  inputs:
+    design_basis: LRFD
+    action: torsion
+    moment_x: 4 kN*m
+    moment_strength_x: 5 kN*m
+    bending_stress_extreme: 200 MPa
+    bending_stress_local: 50 MPa
+    torsion_stress: 80 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_moment_strength:
+        value: 5.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7128-V7
+  title: Axial force above the buckling load
+  kind: reject
+  source: P above P_e.
+  inputs:
+    design_basis: LRFD
+    action: compression
+    axial_force: 20 kN
+    axial_strength: 80 kN
+    moment_x: 2 kN*m
+    moment_strength_x: 5 kN*m
+    buckling_load_x: 15 kN
+  expect_error: out_of_scope
+- id: G-7128-V8
+  title: Moment without its strength
+  kind: reject
+  source: moment_strength_y is needed.
+  inputs:
+    design_basis: LRFD
+    action: compression
+    axial_force: 20 kN
+    axial_strength: 80 kN
+    moment_x: 2 kN*m
+    moment_strength_x: 5 kN*m
+    moment_y: 1 kN*m
+  expect_error: missing_input

@@ -1,0 +1,327 @@
+calculation: mechanical/G-7136
+cases:
+- id: G-7136-V1
+  title: Two C-sections 200 mm deep, 1.146 mm, LRFD
+  kind: hand_calculation
+  source: α = 2.3·0.879/1.146 = 1.7641, M_n = 40·0.345 = 13.8 kN·m.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 40 cm^3
+    yield_strength: 345 MPa
+    section_depth: 200 mm
+    section_thickness: 1.146 mm
+    track_thickness: 0.879 mm
+    track_flange: 31.8 mm
+    track_position: flanges_over_sections
+    web_strength: 9 kN
+    shear_strength: 20 kN
+    moment: 7 kN*m
+    point_load: 8 kN
+    shear_force: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.79303
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.563607
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.592784
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_web_ratio:
+        value: 0.79303
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_shear_ratio:
+        value: 0.598041
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 12.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength_with_track:
+        value: 13.4956
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 13.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      track_factor:
+        value: 1.76414
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7136-V2
+  title: The same header, ASD
+  kind: hand_calculation
+  source: Ω = 1.67 for bending, 1.80 for web crippling and 1.85 for both.
+  inputs:
+    design_basis: ASD
+    section_modulus: 40 cm^3
+    yield_strength: 345 MPa
+    section_depth: 200 mm
+    section_thickness: 1.146 mm
+    track_thickness: 0.879 mm
+    track_flange: 31.8 mm
+    track_position: flanges_over_sections
+    web_strength: 9 kN
+    shear_strength: 13 kN
+    moment: 5 kN*m
+    point_load: 5 kN
+    shear_force: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.835257
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.605072
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.56685
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_web_ratio:
+        value: 0.835257
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.230769
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_shear_ratio:
+        value: 0.647586
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 8.26347
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength_with_track:
+        value: 8.82068
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 13.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      track_factor:
+        value: 1.76414
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7136-V3
+  title: Track with its flanges up
+  kind: hand_calculation
+  source: No help from the track; interaction for single webs with 0.91 and 1.33·0.90.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 40 cm^3
+    yield_strength: 345 MPa
+    section_depth: 200 mm
+    section_thickness: 1.146 mm
+    track_thickness: 0.879 mm
+    track_flange: 31.8 mm
+    track_position: flanges_up
+    web_strength: 9 kN
+    shear_strength: 20 kN
+    moment: 7 kN*m
+    point_load: 4 kN
+    shear_force: 4 kN
+    web_strength_available: 7.65 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.761646
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.563607
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.522876
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_web_ratio:
+        value: 0.761646
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_shear_ratio:
+        value: 0.598041
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 12.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength_with_track:
+        value: 7.65
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 13.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      track_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7136-V4
+  title: 'Thick C-section: factor stops at 1'
+  kind: boundary
+  source: 2.3·0.879/2.583 = 0.783, so α = 1. LSD.
+  inputs:
+    design_basis: LSD
+    section_modulus: 80 cm^3
+    yield_strength: 345 MPa
+    section_depth: 250 mm
+    section_thickness: 2.583 mm
+    track_thickness: 0.879 mm
+    track_flange: 31.8 mm
+    track_position: flanges_over_sections
+    web_strength: 40 kN
+    shear_strength: 60 kN
+    moment: 15 kN*m
+    point_load: 20 kN
+    shear_force: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.869565
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.603865
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_web_ratio:
+        value: 0.869565
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_shear_ratio:
+        value: 0.626443
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 24.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength_with_track:
+        value: 32.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 27.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      track_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7136-V5
+  title: Depth above the limit of the factor
+  kind: boundary
+  source: 'd = 356 mm is above 305 mm: α = 1.'
+  inputs:
+    design_basis: LRFD
+    section_modulus: 60 cm^3
+    yield_strength: 345 MPa
+    section_depth: 356 mm
+    section_thickness: 1.146 mm
+    track_thickness: 0.879 mm
+    track_flange: 31.8 mm
+    track_position: flanges_over_sections
+    web_strength: 9 kN
+    shear_strength: 20 kN
+    moment: 7 kN*m
+    point_load: 5 kN
+    shear_force: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.700957
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.375738
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.653595
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_web_ratio:
+        value: 0.700957
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_shear_ratio:
+        value: 0.425651
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_strength:
+        value: 18.63
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_strength_with_track:
+        value: 7.65
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 20.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      track_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7136-V6
+  title: Flanges up without the available strength
+  kind: reject
+  source: web_strength_available is needed.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 40 cm^3
+    yield_strength: 345 MPa
+    section_depth: 200 mm
+    section_thickness: 1.146 mm
+    track_thickness: 0.879 mm
+    track_flange: 31.8 mm
+    track_position: flanges_up
+    web_strength: 9 kN
+    shear_strength: 20 kN
+    moment: 7 kN*m
+    point_load: 4 kN
+    shear_force: 4 kN
+  expect_error: missing_input
