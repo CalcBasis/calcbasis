@@ -158,7 +158,7 @@ register(
         formulas=(
             "Q = 1 + 0.2·W ≤ 10 (W in ft)",
             "p_i = (1.5 + 0.5·i + 0.5·j)·Q psf; 5 psf more beside an open road",
-            "i = 0, 1, 2, 3 for heights from 0, 30, 50 and 100 ft; j = 0, 1, 2, 3 for 70, 80, 90 and 100 mph",
+            "i = 0 to 3 for heights from 0, 30, 50, 100 ft; j = 0 to 3 for 70 to 100 mph",
             "F_w = Σ p_i·B_f·h_i; M_w = max(Σ p_i·B_f·h_i·z_i; F_w·h)",
             "H = max(H_a; 0.02·G), G = G_f + G_c or G_f",
             "M = H·h, or M_w where F_w is larger than H",

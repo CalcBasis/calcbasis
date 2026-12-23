@@ -62566,7 +62566,7 @@ When to use: Run it for both directions of the bent. A ratio below 1.2 means ext
 
 - `Q = 1 + 0.2·W ≤ 10 (W in ft)`
 - `p_i = (1.5 + 0.5·i + 0.5·j)·Q psf; 5 psf more beside an open road`
-- `i = 0, 1, 2, 3 for heights from 0, 30, 50 and 100 ft; j = 0, 1, 2, 3 for 70, 80, 90 and 100 mph`
+- `i = 0 to 3 for heights from 0, 30, 50, 100 ft; j = 0 to 3 for 70 to 100 mph`
 - `F_w = Σ p_i·B_f·h_i; M_w = max(Σ p_i·B_f·h_i·z_i; F_w·h)`
 - `H = max(H_a; 0.02·G), G = G_f + G_c or G_f`
 - `M = H·h, or M_w where F_w is larger than H`
@@ -62901,10 +62901,10 @@ When to use: Count the connectors between the point of zero moment and the point
 - `Q_n = 0.5·(0.8·π·d_sc²/4)·F_u`
 - `C_full = min(0.85·f_c·b_eff·t_d; A_s·F_y); N_full = C_full/Q_n; η = N/N_full ≤ 1`
 - `C_f = min(C_full; N·Q_n); a = C_f/(0.85·f_c·b_eff)`
-- `Axis in the web: z = C_f/(2·F_y·t_w); M_p = Z_x·F_y + C_f·(d − z)/2 + C_f·(t_d − a/2)`
+- `In the web: z = C_f/(2·F_y·t_w); M_p = Z_x·F_y + C_f·(d − z)/2 + C_f·(t_d − a/2)`
 - `Axis in the flange: y = (A_s·F_y − C_f)/(2·F_y·b_f)`
 - `M_p = A_s·F_y·d/2 − (A_s·F_y − C_f)·y/2 + C_f·(t_d − a/2)`
-- `S_eff = S_x + √η·(S_tr − S_x), with n = E_s/E_c for live load and 3·n for later dead load`
+- `S_eff = S_x + √η·(S_tr − S_x); n = E_s/E_c (live), 3·n (later dead load)`
 - `f_O = M_D1/S_x + M_D2/S_LT + γ_LO·M_L/S_ST ≤ 0.95·F_y`
 - `M_u = γ_D·(M_D1 + M_D2) + γ_LM·M_L + M_rd ≤ M_p`
 - `RF_O = (0.95·F_y − f_D)/(γ_LO·f_L)`
