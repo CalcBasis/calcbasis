@@ -1,0 +1,260 @@
+calculation: mechanical/G-7643
+cases:
+- id: G-7643-V1
+  title: 'Manual example: stiffness of a K-frame'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 4.5.3.2.2.5.3: I_eq = 2,156 in⁴ and A_seq = 2.008 in². The manual gives movements
+    but no areas; 3.73 in² for all members gives its movements.'
+  inputs:
+    frame_type: k_frame
+    length: 105 in
+    height: 34 in
+    chord_area_1: 3.73 in^2
+    chord_area_2: 3.73 in^2
+    diagonal_area: 3.73 in^2
+    elastic_modulus: 29000.0 ksi
+    stiffness_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      equivalent_inertia:
+        value: 89737.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      equivalent_shear_area:
+        value: 1296.26
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_flexibility:
+        value: 0.0619958
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 1588.72
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7643-V2
+  title: 'Manual example: member forces of an X-frame'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 4.5.3.2.2.5.3: 17.2 kip in the diagonals and 4.5 kip in the chords for 20 kip,
+    50 and 96.6 kip-ft. The areas are assumed.'
+  inputs:
+    frame_type: x_frame
+    length: 88 in
+    height: 63 in
+    chord_area_1: 4.8 in^2
+    chord_area_2: 4.8 in^2
+    diagonal_area: 4.8 in^2
+    elastic_modulus: 29000.0 ksi
+    end_shear: 20 kip
+    end_moment_1: 50 kip*ft
+    end_moment_2: 96.6 kip*ft
+  expect:
+    no_warnings: true
+    results:
+      equivalent_inertia:
+        value: 257716.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      equivalent_shear_area:
+        value: 3513.55
+        unit: mm^2
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 76.4152
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 19.7699
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_1:
+        value: 19.7699
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_2:
+        value: 19.7134
+        unit: kN
+        rel_tol: 1.0e-05
+      far_moment:
+        value: 130.972
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_flexibility:
+        value: 0.0154962
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2748.96
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7643-V3
+  title: X-frame with unlike chords
+  kind: hand_calculation
+  source: Checked with a stiffness matrix of the pinned frame.
+  inputs:
+    frame_type: x_frame
+    length: 120 in
+    height: 60 in
+    chord_area_1: 6 in^2
+    chord_area_2: 3 in^2
+    diagonal_area: 2.5 in^2
+    elastic_modulus: 29000.0 ksi
+    stiffness_factor: 1.0
+    end_shear: 25 kip
+    end_moment_1: 40 kip*ft
+  expect:
+    no_warnings: true
+    results:
+      equivalent_inertia:
+        value: 310342.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      equivalent_shear_area:
+        value: 1752.62
+        unit: mm^2
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 124.332
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 75.6198
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_1:
+        value: 75.6198
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_2:
+        value: 75.6198
+        unit: kN
+        rel_tol: 1.0e-05
+      far_moment:
+        value: 284.722
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_flexibility:
+        value: 0.0378256
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3407.77
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7643-V4
+  title: K-frame of single angles with end forces
+  kind: hand_calculation
+  source: Checked with a stiffness matrix and the joint method.
+  inputs:
+    frame_type: k_frame
+    length: 140 in
+    height: 55 in
+    chord_area_1: 5.5 in^2
+    chord_area_2: 3.6 in^2
+    diagonal_area: 3.1 in^2
+    elastic_modulus: 29000.0 ksi
+    end_shear: 18 kip
+    end_moment_1: -20 kip*ft
+  expect:
+    no_warnings: true
+    results:
+      equivalent_inertia:
+        value: 178073.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      equivalent_shear_area:
+        value: 972.524
+        unit: mm^2
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 129.597
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 121.315
+        unit: kN
+        rel_tol: 1.0e-05
+      split_chord_force:
+        value: 223.22
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_1:
+        value: 121.315
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_2:
+        value: 121.315
+        unit: kN
+        rel_tol: 1.0e-05
+      far_moment:
+        value: 311.838
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_flexibility:
+        value: 0.0896433
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2261.17
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7643-V5
+  title: Axial stiffness factor of 1
+  kind: boundary
+  source: The upper end of the factor gives concentric members.
+  inputs:
+    frame_type: k_frame
+    length: 120 in
+    height: 60 in
+    chord_area_1: 4 in^2
+    chord_area_2: 4 in^2
+    diagonal_area: 4 in^2
+    elastic_modulus: 29000.0 ksi
+    stiffness_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      equivalent_inertia:
+        value: 299687.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      equivalent_shear_area:
+        value: 2122.13
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_flexibility:
+        value: 0.0344288
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2155.26
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7643-V6
+  title: Diagonals far stiffer than the chords
+  kind: reject
+  source: No positive shear area exists.
+  inputs:
+    frame_type: x_frame
+    length: 240 in
+    height: 40 in
+    chord_area_1: 1 in^2
+    chord_area_2: 1 in^2
+    diagonal_area: 200 in^2
+    elastic_modulus: 29000.0 ksi
+  expect_error: out_of_scope
+- id: G-7643-V7
+  title: Shear without a moment
+  kind: reject
+  source: The member forces need both.
+  inputs:
+    frame_type: k_frame
+    length: 120 in
+    height: 60 in
+    chord_area_1: 4 in^2
+    chord_area_2: 4 in^2
+    diagonal_area: 4 in^2
+    elastic_modulus: 29000.0 ksi
+    end_shear: 50 kN
+  expect_error: missing_input

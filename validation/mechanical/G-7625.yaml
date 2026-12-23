@@ -1,0 +1,143 @@
+calculation: mechanical/G-7625
+cases:
+- id: G-7625-V1
+  title: Compression chord with two gussets and splice plates
+  kind: hand_calculation
+  source: P/A_g + P·e_p/S_g = F_y at the limit.
+  inputs:
+    force_type: compression
+    gross_area: 70 in^2
+    gross_modulus: 520 in^3
+    eccentricity: 4 in
+    plate_thickness: 0.5 in
+    splice_length: 3.375 in
+    yield_strength: 50 ksi
+    splice_force: 1200 kip
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 6577.81
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.811496
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_resistance:
+        value: 6577.81
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 11.6913
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7625-V2
+  title: Tension chord, net section governs
+  kind: hand_calculation
+  source: The same with F_u on the net section.
+  inputs:
+    force_type: tension
+    gross_area: 70 in^2
+    gross_modulus: 520 in^3
+    eccentricity: 4 in
+    plate_thickness: 0.5 in
+    splice_length: 3.375 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    net_area: 48 in^2
+    net_modulus: 360 in^3
+    splice_force: 1000 kip
+  expect:
+    warnings:
+    - block_shear
+    results:
+      resistance:
+        value: 5883.26
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.756082
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_resistance:
+        value: 6577.81
+        unit: kN
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 5883.26
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 11.6913
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7625-V3
+  title: Resultant through the centroid
+  kind: boundary
+  source: 'e_p = 0: P_r = φ_cs·F_y·A_g.'
+  inputs:
+    force_type: compression
+    gross_area: 60 in^2
+    gross_modulus: 400 in^3
+    eccentricity: 0 in
+    plate_thickness: 0.5 in
+    splice_length: 3 in
+    yield_strength: 36 ksi
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 6245.3
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_resistance:
+        value: 6245.3
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 10.3923
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7625-V4
+  title: Gap too long for the plate
+  kind: reject
+  source: λ = 0.5·8·√12/0.5 = 27.7.
+  inputs:
+    force_type: compression
+    gross_area: 70 in^2
+    gross_modulus: 520 in^3
+    eccentricity: 4 in
+    plate_thickness: 0.5 in
+    splice_length: 8 in
+    yield_strength: 50 ksi
+  expect_error: out_of_scope
+- id: G-7625-V5
+  title: Tension splice without net section
+  kind: reject
+  source: net_area is needed.
+  inputs:
+    force_type: tension
+    gross_area: 70 in^2
+    gross_modulus: 520 in^3
+    eccentricity: 4 in
+    plate_thickness: 0.5 in
+    splice_length: 3 in
+    yield_strength: 50 ksi
+  expect_error: missing_input
+- id: G-7625-V6
+  title: Net area above the gross area
+  kind: reject
+  source: Input error.
+  inputs:
+    force_type: tension
+    gross_area: 70 in^2
+    gross_modulus: 520 in^3
+    eccentricity: 4 in
+    plate_thickness: 0.5 in
+    splice_length: 3 in
+    yield_strength: 50 ksi
+    tensile_strength: 65 ksi
+    net_area: 75 in^2
+    net_modulus: 360 in^3
+  expect_error: invalid_value

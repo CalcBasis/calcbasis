@@ -97,6 +97,19 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ΔT_1": r"\Delta T_{1}",
+    "ΔT_2": r"\Delta T_{2}",
+    "Δ_1": r"\Delta_{1}",
+    "Δ_2": r"\Delta_{2}",
+    "Δ_t": r"\Delta_{t}",
+    "Δ_x": r"\Delta_{x}",
+    "Δ_y": r"\Delta_{y}",
+    "Δσ_I": r"\Delta \sigma_{I}",
+    "Δσ_II": r"\Delta \sigma_{II}",
+    "ΔF_n": r"\Delta F_{n}",
+    "φ_cg": r"\varphi_{cg}",
+    "φF": r"\varphi F",
+    "ΣI": r"\sum I",
     "ΔF_TH": r"\Delta F_{TH}",
     "Δf_I": r"\Delta f_I",
     "Δf_II": r"\Delta f_{II}",
@@ -10455,6 +10468,952 @@ STEEL = {
             r"\begin{aligned} &ADTT_{SL} < ADTT_{lim}: \quad U = \min(U_I, U_{II}), \\ &\text{otherwise } U = U_I \end{aligned}",
             r"Y_f = \frac{A}{(0.75 \Delta f)^3 \cdot 365 \, n \, ADTT_{SL}}",
             r"\text{No check is needed for } f_{DC} > 1.5 f_{LL,t}",
+        ],
+    },
+    "mechanical/G-7196": {
+        "group": "steel-plates",
+        "slug": "g-7196-longitudinal-web-stiffener",
+        "featured_case": "G-7196-V1",
+        "guidance": (
+            "Use this for deep webs with D/t_w above 150. Put the stiffener at 0.4·D_c from the compression flange first. Then take R_b from mechanical/G-7185 and size the transverse stiffeners with mechanical/G-7186."
+        ),
+        "formulas_latex": [
+            r"F_{crw} = \frac{0.9 E k}{(D / t_w)^2} \le \min\left( R_h F_{yc},\ \frac{F_{yw}}{0.7} \right)",
+            r"\frac{d_s}{D_c} \ge 0.4: \quad k = \frac{5.17}{(d_s / D)^2} \ge \frac{9}{(D_c / D)^2}",
+            r"\frac{d_s}{D_c} < 0.4: \quad k = \frac{11.64}{[(D_c - d_s) / D]^2}",
+            r"f_s = f_{bu} \left( 1 - \frac{d_s}{D_c} \right) \le \phi_f R_h F_{ys}",
+            r"b_l \le 0.48 t_s \sqrt{\frac{E}{F_{ys}}}",
+            r"I_l \ge D t_w^3 \left[ 2.4 \left( \frac{d_o}{D} \right)^2 - 0.13 \right] \beta",
+            r"r \ge \frac{0.16 d_o \sqrt{F_{ys} / E}}{\sqrt{1 - 0.6 \frac{F_{yc}}{R_h F_{ys}}}}",
+            r"\text{Web strip for } I_l, r: \quad 18 t_w \min\left( \frac{F_{yw}}{F_{ys}},\ 1 \right)",
+            r"\text{Straight: } \beta = 1. \quad \text{Curved: } Z = \frac{0.95 d_o^2}{R t_w} \le 10",
+            r"\text{Outer side: } \beta = \frac{Z}{6} + 1. \quad \text{Inner side: } \beta = \frac{Z}{12} + 1",
+        ],
+    },
+    "mechanical/G-7197": {
+        "group": "steel-joints",
+        "slug": "g-7197-bridge-tension-member",
+        "featured_case": "G-7197-V1",
+        "guidance": (
+            "Use this for truss diagonals, cross-frame members and tie plates of bridges. Check fatigue with mechanical/G-7195 as well, because it often decides the size."
+        ),
+        "formulas_latex": [
+            r"\phi_y P_{ny} = 0.95 F_y A_g",
+            r"\phi_u P_{nu} = 0.80 F_u A_n R_p U_e",
+            r"A_n = A_g - n_h d_e t + \frac{n_z t s^2}{4 g} \le A_g",
+            r"U_e = U \ \text{or}\ 1 - \frac{x_e}{l_c}, \quad U_e \ge \frac{A_{con}}{A_g}",
+            r"R_p = 0.90 \ \text{for holes punched to full size, otherwise } 1.0",
+            r"\frac{L}{r} \le 140 \ \text{(stress reversal)},\ 200 \ \text{(main)},\ 240 \ \text{(bracing)}",
+        ],
+    },
+    "mechanical/G-7198": {
+        "group": "steel-joints",
+        "slug": "g-7198-eyebar-pin-plate",
+        "featured_case": "G-7198-V1",
+        "guidance": (
+            "Use this for pin-and-hanger details, links and old eyebar trusses. Check the pin itself for bending and shear separately. Pin plates may be counted only when they are fully connected."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &\text{Both: } P_{ry} = 0.95 F_y w t_m, \quad P_{rb} = d_p T F_y, \\ &w \le 8 t_m \end{aligned}",
+            r"\text{Eyebar: } D \ge 1.35 w, \quad a \ge 0.75 w, \quad r \ge D, \quad T = t_m",
+            r"\text{Pin plate: } T = t_m + 2 t_p, \quad c = 1.6\ \text{mm}",
+            r"P_{rn} = \frac{0.80 F_u [w - (d_h + c) - 2 (d_{h2} + c)] T}{1.4}",
+            r"P_{re} = 0.80 F_u [a - (d_{h2} + c)] T",
+            r"T \ge 0.12 \left[ \frac{w}{2} - \frac{d_h + c}{2} - (d_{h2} + c) \right]",
+            r"F_y > 485\ \text{MPa: } d_h \le 5 T",
+        ],
+    },
+    "mechanical/G-7199": {
+        "group": "steel-columns",
+        "slug": "g-7199-bridge-compression-member",
+        "featured_case": "G-7199-V1",
+        "guidance": (
+            "Use this for truss chords, cross-frame members and steel towers. For a box member with bending take M_n from mechanical/G-7609. For a concrete-filled tube use mechanical/G-7608."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_e \ge 0.44 P_o: \quad P_n = 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_n = 0.877 P_e \end{aligned}",
+            r"P_o = Q_a F_y A_g, \quad Q_a = 1 - \frac{\sum n (b - b_e) t}{A_g}",
+            r"\begin{aligned} &\text{Box: } b_e = 1.92 t \sqrt{\frac{E}{F_y}} \left( 1 - \frac{0.38}{b / t} \sqrt{\frac{E}{F_y}} \right), \\ &\frac{b}{t} \ge 1.40 \sqrt{\frac{E}{F_y}} \end{aligned}",
+            r"\begin{aligned} &\text{Other: } b_e = 1.92 t \sqrt{\frac{E}{F_y}} \left( 1 - \frac{0.34}{b / t} \sqrt{\frac{E}{F_y}} \right), \\ &\frac{b}{t} \ge 1.49 \sqrt{\frac{E}{F_y}} \end{aligned}",
+            r"\text{Plates held on one edge: } \frac{b}{t} \le 0.64 \sqrt{\frac{k_c E}{F_y}}",
+            r"P_{ex} = \frac{\pi^2 E A_g}{\lambda_x^2}, \quad P_{ey} = \frac{\pi^2 E A_g}{\lambda_y^2}",
+            r"\begin{aligned} &\text{Built-up: } \lambda_y^2 = \left( \frac{K L_y}{r_y} \right)^2 + \frac{0.82 \alpha^2}{1 + \alpha^2} \left( \frac{a}{r_{ib}} \right)^2, \\ &\alpha = \frac{h}{2 r_{ib}} \end{aligned}",
+            r"\begin{aligned} &P_{ez} = \frac{1}{r_o^2} \left[ \frac{\pi^2 E C_w}{(K L_z)^2} + G J \right], \\ &r_o^2 = y_o^2 + \frac{I_x + I_y}{A_g} \end{aligned}",
+            r"P_{eTF} = \frac{P_{ey} + P_{ez}}{2 H} \left[ 1 - \sqrt{1 - \frac{4 P_{ey} P_{ez} H}{(P_{ey} + P_{ez})^2}} \right]",
+            r"H = 1 - \frac{y_o^2}{r_o^2}, \quad P_{eTF} = P_{ez} \ \text{for } y_o = 0",
+            r"\frac{P_u}{\phi_c P_n} < 0.2: \quad U = \frac{P_u}{2 \phi_c P_n} + m_x + m_y",
+            r"\text{Otherwise } U = \frac{P_u}{\phi_c P_n} + \frac{8}{9} (m_x + m_y)",
+        ],
+    },
+    "mechanical/G-7608": {
+        "group": "steel-composite",
+        "slug": "g-7608-bridge-composite-column",
+        "featured_case": "G-7608-V1",
+        "guidance": (
+            "Use this for composite piers and arch ribs in axial compression under AASHTO. For buildings use the AISC calculations of composite columns instead."
+        ),
+        "formulas_latex": [
+            r"F_{my} = F_y + c_1 F_{yrs} \frac{A_{rs}}{A_s} + c_2 f'_c \frac{A_c}{A_s}",
+            r"E_m = E + c_3 E_c \frac{A_c}{A_s}, \quad r_m = \max(r_s,\ 0.3 B_c)",
+            r"\text{Encased: } c_1 = 0.7, \quad c_2 = 0.6, \quad c_3 = 0.2",
+            r"\text{Filled: } c_1 = 1.0, \quad c_2 = 0.85, \quad c_3 = 0.4",
+            r"P_o = F_{my} A_s, \quad P_e = \frac{\pi^2 E_m A_s}{(K L / r_m)^2}",
+            r"\begin{aligned} &P_e \ge 0.44 P_o: \quad P_n = 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_n = 0.877 P_e \end{aligned}",
+            r"A_s \ge 0.04 (A_s + A_c)",
+            r"\text{Filled: } \frac{b}{t} \le 1.7 \sqrt{\frac{E}{F_y}}, \quad \frac{D}{t} \le 2.8 \sqrt{\frac{E}{F_y}}",
+        ],
+    },
+    "mechanical/G-7609": {
+        "group": "steel-beams",
+        "slug": "g-7609-box-member-bending",
+        "featured_case": "G-7609-V1",
+        "guidance": (
+            "Use this for box chords, arch ribs and tie girders. Take the axial part from mechanical/G-7199 and add the two there with the moment ratio."
+        ),
+        "formulas_latex": [
+            r"M_n = M_{yc} (1 - \delta), \quad M_{yc} = F_y S_x",
+            r"\delta = \frac{0.064 M_{yc} L_b}{A_o E} \sqrt{\frac{\sum (b / t)}{I_y}}",
+            r"\begin{aligned} &A_o = (b + t_w)(D + t_f), \quad \sum \frac{b}{t} = 2 \left( \frac{b}{t_f} + \frac{D}{t_w} \right), \\ &J = \frac{4 A_o^2}{\sum (b / t)} \end{aligned}",
+            r"\frac{D}{t_w} \le 1.25 \sqrt{\frac{E}{f_a}}",
+            r"\frac{b}{t_f} \le 1.06 \sqrt{\frac{E}{f_a + f_b}}",
+            r"\frac{b_o}{t_f} \le 0.41 \sqrt{\frac{E}{f_a + f_b}} \le 12",
+        ],
+    },
+    "mechanical/G-7610": {
+        "group": "steel-stability",
+        "slug": "g-7610-nonprismatic-member",
+        "featured_case": "G-7610-V1",
+        "guidance": (
+            "Use this for tapered or stepped members when a program gives the elastic buckling load factors. Give one row for each section where the stress may be largest. For one flange step between braces use mechanical/G-7193."
+        ),
+        "formulas_latex": [
+            r"\rho_o = \max_i \frac{P_u}{Q F_y A_g}, \quad \rho_b = \max_i \frac{M_u}{S_{xc} F_y}",
+            r"\kappa_a = \rho_o \gamma_e, \quad \kappa_b = \rho_b \gamma_{eLTB}",
+            r"\kappa_a \ge 0.44: \quad U_P = \frac{\rho_o}{\phi_c \cdot 0.658^{1 / \kappa_a}}",
+            r"\kappa_a < 0.44: \quad U_P = \frac{1}{0.877 \gamma_e \phi_c}",
+            r"\kappa_b \ge \pi^2: \quad \nu = R_b R_h",
+            r"\begin{aligned} &\kappa_r < \kappa_b < \pi^2: \\ &\nu = \left[ 1 - \left( 1 - \frac{\kappa_r}{R_h} \right) \frac{\pi / \sqrt{\kappa_b} - 1}{\pi / \sqrt{\kappa_r} - 1} \right] R_b R_h \end{aligned}",
+            r"\kappa_b \le \kappa_r: \quad \nu = R_b \kappa_b, \quad \kappa_r = \min\left( 0.7,\ \frac{F_{yw}}{F_y} \right) \ge 0.5",
+            r"U_M = \frac{\rho_b}{\phi_f \nu}",
+            r"\begin{aligned} &U_P < 0.2: \quad U = \frac{U_P}{2} + U_M, \\ &\text{otherwise } U = U_P + \frac{8}{9} U_M \end{aligned}",
+        ],
+    },
+    "mechanical/G-7611": {
+        "group": "steel-systems",
+        "slug": "g-7611-live-load-distribution",
+        "featured_case": "G-7611-V1",
+        "guidance": (
+            "Use this first for a straight steel girder bridge. Multiply the moment and shear of one lane from mechanical/G-7613 by these factors. Use the fatigue factors for mechanical/G-7195."
+        ),
+        "formulas_latex": [
+            r"S, L, d_e \ \text{in ft}, \quad t_s \ \text{in inches}, \quad K_g \ \text{in in}^4",
+            r"k_s = \left( \frac{K_g}{12 L t_s^3} \right)^{0.1}, \quad K_g = n (I + A e_g^2)",
+            r"g_1 = 0.06 + \left( \frac{S}{14} \right)^{0.4} \left( \frac{S}{L} \right)^{0.3} k_s",
+            r"g_2 = 0.075 + \left( \frac{S}{9.5} \right)^{0.6} \left( \frac{S}{L} \right)^{0.2} k_s",
+            r"g_{m,int} = \max(g_1,\ g_2)",
+            r"g_{v,int} = \max\left[ 0.36 + \frac{S}{25},\ 0.2 + \frac{S}{12} - \left( \frac{S}{35} \right)^2 \right]",
+            r"e_m = 0.77 + \frac{d_e}{9.1}, \quad e_v = 0.6 + \frac{d_e}{10}",
+            r"R_1 = 0.5 \frac{S + d_e - 2}{S} + 0.5 \frac{S + d_e - 8}{S}, \quad \text{terms} \ge 0",
+            r"R_s = \max_N\ m \left( \frac{N}{N_b} + \frac{X_{ext} \sum e}{\sum x^2} \right)",
+            r"g_{m,ext} = \max(1.2 R_1,\ e_m g_2,\ R_s)",
+            r"g_{v,ext} = \max(1.2 R_1,\ e_v g_{v2},\ R_s)",
+            r"m = 1.2,\ 1.0,\ 0.85 \ \text{for 1, 2, 3 lanes}",
+            r"\text{Fatigue: one lane, without } m. \quad DF = \frac{m N_L}{N_b}",
+        ],
+    },
+    "mechanical/G-7612": {
+        "group": "steel-systems",
+        "slug": "g-7612-tub-girder-distribution",
+        "featured_case": "G-7612-V1",
+        "guidance": (
+            "Use this for straight bridges with two or more steel tubs. Take the lane moment and shear from mechanical/G-7613. For I-girders use mechanical/G-7611."
+        ),
+        "formulas_latex": [
+            r"g = 0.05 + 0.85 \frac{N_L}{N_b} + \frac{0.425}{N_L}",
+            r"0.5 \le \frac{N_L}{N_b} \le 1.5",
+            r"\text{One lane: } g_1 = 0.05 + \frac{0.85}{N_b} + 0.425",
+            r"M = g M_1, \quad V = g V_1",
+            r"V_i = \frac{V}{2 \cos\theta}, \quad \tan\theta = s_w",
+        ],
+    },
+    "mechanical/G-7613": {
+        "group": "steel-systems",
+        "slug": "g-7613-hl93-simple-span",
+        "featured_case": "G-7613-V1",
+        "guidance": (
+            "Use this for the live load of one lane on a simple span. Then multiply by the distribution factors of mechanical/G-7611 and by the load factor of the limit state."
+        ),
+        "formulas_latex": [
+            r"\text{Truck: } 35.6,\ 142.3,\ 142.3\ \text{kN, axles } 4.27\ \text{m apart}",
+            r"\text{Tandem: } 2 \times 111.2\ \text{kN, axles } 1.22\ \text{m apart}",
+            r"\text{Lane load: } w = 9.34\ \text{kN/m}",
+            r"M = \max\left[ (1 + IM) M_{axles} + \frac{w x (L - x)}{2} \right]",
+            r"M_{axles}(x) = \sum \frac{P_i \min(x_i, x) \left[ L - \max(x_i, x) \right]}{L}",
+            r"V = \max\left[ (1 + IM) \sum \frac{P_i (L - x_i)}{L} + \frac{w (L - x)^2}{2 L} \right]",
+            r"\text{Fatigue truck: rear axles } 9.14\ \text{m apart, no lane load, } IM = 0.15",
+            r"M_g = g_m M, \quad V_g = g_v V",
+        ],
+    },
+    "mechanical/G-7614": {
+        "group": "steel-systems",
+        "slug": "g-7614-construction-wind-girders",
+        "featured_case": "G-7614-V1",
+        "guidance": (
+            "Use this for the time between erection and casting of the deck. When the deflection is too large, add a braced panel near the piers and use the end condition propped or fixed."
+        ),
+        "formulas_latex": [
+            r"W = \gamma_W P_D h_{exp}",
+            r"\begin{aligned} &\text{Simple: } M_s = \frac{W L_e^2}{8}, \quad V_e = \frac{W L_e}{2}, \\ &\delta = \frac{5 W L_e^4}{384 E \sum I} \end{aligned}",
+            r"\text{Propped: } M_s = \frac{9 W L_e^2}{128}, \quad M_e = \frac{W L_e^2}{8}, \quad V_e = \frac{5 W L_e}{8}",
+            r"\text{Propped: } \delta = \frac{W L_e^4}{185 E \sum I}",
+            r"\begin{aligned} &\text{Fixed: } M_s = \frac{W L_e^2}{24}, \quad M_e = \frac{W L_e^2}{12}, \\ &V_e = \frac{W L_e}{2}, \quad \delta = \frac{W L_e^4}{384 E \sum I} \end{aligned}",
+            r"\sum I = N_g (I_t + I_b), \quad I = \frac{t b^3}{12}",
+            r"M_t = M_s \frac{I_t}{\sum I}, \quad M_b = M_s \frac{I_b}{\sum I}",
+            r"f_l = \frac{6 M}{t b^2} \le 0.6 F_{yf}",
+            r"P_d = \frac{V_e \sqrt{s_p^2 + S^2}}{S}",
+        ],
+    },
+    "mechanical/G-7615": {
+        "group": "steel-systems",
+        "slug": "g-7615-v-load-curved-girders",
+        "featured_case": "G-7615-V1",
+        "guidance": (
+            "Use this for a first design of a curved bridge or as a check of a grid model. Then check the outer girder with mechanical/G-7616 and the flanges with mechanical/G-7183."
+        ),
+        "formulas_latex": [
+            r"d = \frac{L}{n_p}, \quad x_o = \frac{(N_g - 1) S}{2}",
+            r"\begin{aligned} &V = \frac{\sum M_p \, d}{R} \cdot \frac{x_o}{\sum x^2} = \frac{\sum M_p \, d}{R C D}, \\ &D = (N_g - 1) S \end{aligned}",
+            r"\text{At the cross-frame at } z L: \quad 4 V z (1 - z)",
+            r"M_V = V L \sum 2 z (1 - z) \min(z,\ 1 - z), \quad z = \frac{i}{n_p}",
+            r"M_{out} = M_{p,out} + M_V, \quad M_{in} = M_{p,in} - M_V",
+            r"M_{lat} = \frac{M_{out} d^2}{N (R + x_o) h}",
+            r"f_l = \frac{6 M_{lat}}{t_f b_f^2}",
+            r"\frac{L_b}{R} \le 0.1",
+        ],
+    },
+    "mechanical/G-7616": {
+        "group": "steel-composite",
+        "slug": "g-7616-noncompact-composite-section",
+        "featured_case": "G-7616-V1",
+        "guidance": (
+            "Use this for curved girders and for sections that miss a limit of the compact class. Take the moments of a curved bridge from mechanical/G-7615. For the Service II check use mechanical/G-7194."
+        ),
+        "formulas_latex": [
+            r"f_{bu} = \frac{M_{D1}}{S_{NC}} + \frac{M_{D2}}{S_{LT}} + \frac{M_{LL}}{S_{ST}}",
+            r"\text{Top flange: } f_{bu,t} \le \phi_f F_{nc}, \quad F_{nc} = R_b R_h F_{yc}",
+            r"\text{Bottom flange: } f_{bu,b} + \frac{f_l}{3} \le \phi_f F_{nt}, \quad F_{nt} = R_h F_{yt}",
+            r"f_l \le 0.6 F_{yt}",
+            r"D_p \le 0.42 D_t",
+            r"f_c \le 0.6 f'_c",
+        ],
+    },
+    "mechanical/G-7617": {
+        "group": "steel-systems",
+        "slug": "g-7617-bridge-centrifugal-force",
+        "featured_case": "G-7617-V1",
+        "guidance": (
+            "Use this for bridges in a curve. Put the wheel factors into the grid model, or use the outer factor in the lever rule. The moments from curvature itself come from mechanical/G-7615."
+        ),
+        "formulas_latex": [
+            r"C = \frac{f v^2}{g R}, \quad f = \frac{4}{3}, \quad \text{for fatigue } f = 1",
+            r"F_o = 2 \left( 0.5 - \frac{h}{s} e + \frac{C h}{s} \right)",
+            r"F_i = 2 - F_o",
+            r"CF = C W",
+        ],
+    },
+    "mechanical/G-7618": {
+        "group": "steel-plates",
+        "slug": "g-7618-tub-pier-diaphragm",
+        "featured_case": "G-7618-V1",
+        "guidance": (
+            "Use this at the piers and abutments of tub girders. Take the shear buckling ratio from mechanical/G-7182 and check the bearing stiffeners with mechanical/G-7187."
+        ),
+        "formulas_latex": [
+            r"q_i = \frac{T_i}{2 A_{oi}}, \quad i = 1 \ \text{(steel tub)},\ 2 \ \text{(composite)}",
+            r"V_b = \sum (V_i - q_i D)",
+            r"f_v = \frac{\sum q_i}{t_w} + \frac{V_b}{D t_w}",
+            r"M_d = V_b a, \quad \sigma_y = \frac{M_d c}{I}",
+            r"\sigma_1, \sigma_2 = \frac{\sigma_y}{2} \pm \sqrt{\left( \frac{\sigma_y}{2} \right)^2 + f_v^2}",
+            r"\begin{aligned} \sigma_c &= \sqrt{\sigma_1^2 - \sigma_1 \sigma_2 + \sigma_2^2} \\ &= \sqrt{\sigma_y^2 + 3 f_v^2} \le F_y \end{aligned}",
+            r"V_b \le \phi_v V_n = \phi_v C \cdot 0.58 F_y D t_w",
+        ],
+    },
+    "mechanical/G-7619": {
+        "group": "steel-systems",
+        "slug": "g-7619-bridge-wind-pressure",
+        "featured_case": "G-7619-V1",
+        "guidance": (
+            "Use this for the wind on the finished bridge under the 2014 rules. For the bare steel before the deck is cast, put the pressure into mechanical/G-7614."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &Z > 9.14\ \text{m: } V_{DZ} = 2.5 V_o \frac{V_{30}}{V_B} \ln \frac{Z}{Z_o}, \\ &\text{otherwise } V_{DZ} = V_{30} \end{aligned}",
+            r"V_B = 160.9\ \text{km/h (100 mph)}",
+            r"P_D = P_B \left( \frac{V_{DZ}}{V_B} \right)^2",
+            r"WS = P_D h_{exp} \ge 4.38\ \text{kN/m (0.3 kip/ft)}",
+            r"WL = 1.46\ \text{kN/m (0.1 kip/ft)}",
+            r"WS_v = 0.958\ \text{kPa} \cdot w \ \text{(0.020 kip/ft}^2\text{)}",
+        ],
+    },
+    "mechanical/G-7620": {
+        "group": "steel-plates",
+        "slug": "g-7620-tub-girder-distortion",
+        "featured_case": "G-7620-V1",
+        "guidance": (
+            "Run it once without the chart factors to get β·L_b and q, read C_t and C_w from the charts, then run it again. The stress from pure torsion comes from mechanical/G-5405."
+        ),
+        "formulas_latex": [
+            r"D_a = \frac{E_c t_a^3}{12 (1 - 0.2^2)}, \quad D_b = \frac{E t_b^3}{12 (1 - 0.3^2)}",
+            r"D_c = \frac{E I_s}{d}, \quad \text{or } \frac{E t_w^3}{12 (1 - 0.3^2)} \text{ without stiffeners}",
+            r"d_o = \frac{d \tanh (5.6 d / c)}{5.6 (d / c)(1 - 0.3^2)}",
+            r"v = \frac{\dfrac{(2a + b) a b c}{D_c} + \dfrac{b a^3}{D_a}}{(a + b) \left[ \dfrac{a^3}{D_a} + \dfrac{2c (a^2 + a b + b^2)}{D_c} + \dfrac{b^3}{D_b} \right]}",
+            r"\begin{aligned} \delta_1 = \frac{a b}{24 (a + b)} \Big\{ &\frac{c}{D_c} \left[ \frac{2 a b}{a + b} - v (2a + b) \right] \\ &+ \frac{a^2}{D_a} \left[ \frac{b}{a + b} - v \right] \Big\} \end{aligned}",
+            r"\beta = \left( \frac{1}{E I \delta_1} \right)^{1/4}",
+            r"\delta_b = \frac{2 (1 + a/b)}{\sqrt{1 + \left( \frac{a + b}{2h} \right)^2}} \, \delta_1",
+            r"q = \frac{E A_b \delta_b^2}{L_d L_b \delta_1}",
+            r"F_{db} = \frac{b v}{2S}, \quad F_{dt} = \frac{a}{2S} \left( \frac{b}{a + b} - v \right)",
+            r"\sigma_t = C_t \max(F_{db}, F_{dt}) \, \beta \, \frac{T_r}{2a}",
+            r"\sigma_{dw} = \frac{C_w y}{I \beta a} \, T_r",
+        ],
+    },
+    "mechanical/G-7621": {
+        "group": "steel-systems",
+        "slug": "g-7621-curved-single-girder",
+        "featured_case": "G-7621-V1",
+        "guidance": (
+            "Use this for a ramp or an erection stage with one box or tub girder in a curve. For several I-girders use mechanical/G-7615."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{L}{2R}, \quad m = q e_q, \quad T_0 = P e_P",
+            r"M_{max} = (q R^2 + m R) \left( \frac{1}{\cos \alpha} - 1 \right) + \frac{(P R + T_0) \tan \alpha}{2}",
+            r"\begin{aligned} T_{end} = \ &(q R^2 + m R) \tan \alpha - q R^2 \alpha \\ &+ \frac{P R + T_0}{2 \cos \alpha} - \frac{P R}{2} \end{aligned}",
+            r"R_v = \frac{q L + P}{2}",
+            r"R_o = \frac{R_v}{2} + \frac{T_{end}}{s}, \quad R_i = \frac{R_v}{2} - \frac{T_{end}}{s}",
+            r"M_0 = \frac{q L^2}{8} + \frac{P L}{4}",
+            r"T_{MR} = \frac{q L^3}{24 R} + \frac{P L^2}{16 R} + \frac{m L + T_0}{2}",
+        ],
+    },
+    "mechanical/G-7622": {
+        "group": "steel-systems",
+        "slug": "g-7622-bridge-live-load-deflection",
+        "featured_case": "G-7622-V1",
+        "guidance": (
+            "Use this for the optional deflection check of a finished bridge. The inertia is that of the short-term composite cross-section, shared by all girders."
+        ),
+        "formulas_latex": [
+            r"DF = \frac{m N_L}{N_b}, \quad m = 1.2,\ 1.0,\ 0.85,\ 0.65 \ \text{for 1, 2, 3, more lanes}",
+            r"\Delta_1 = DF (1 + IM) \sum \frac{P_i a_i (3 L^2 - 4 a_i^2)}{48 E I}, \ \text{largest for any truck position}",
+            r"a_i = \text{distance from axle } i \text{ to the nearer support}",
+            r"\Delta_2 = DF \, \frac{5 w L^4}{384 E I} + 0.25 \Delta_1",
+            r"\Delta = \max(\Delta_1, \Delta_2) \le \Delta_{lim} = \frac{L}{800}",
+        ],
+    },
+    "mechanical/G-7623": {
+        "group": "steel-composite",
+        "slug": "g-7623-curved-deck-radial-force",
+        "featured_case": "G-7623-V1",
+        "guidance": (
+            "Use this for curved girders before the stud design. Put the results into mechanical/G-7189 as radial_range and radial_force."
+        ),
+        "formulas_latex": [
+            r"F_{fat1} = \frac{A_{bot} \Delta\sigma \, l}{w R}, \quad F_{fat2} = \frac{F_{rc}}{w}",
+            r"F_{fat} = \max(F_{fat1}, F_{fat2})",
+            r"P_p = \min(0.85 f'_c b_s t_s, P_{2p}), \quad F_p = \frac{P_p L_p}{R}",
+            r"P_e = \sqrt{P_p^2 + F_p^2}",
+            r"P_n = \min(0.45 f'_c b_s t_s, P_{1n}), \quad P_T = P_p + P_n",
+            r"F_T = \frac{P_T L_n}{R}, \quad P_i = \sqrt{P_T^2 + F_T^2}",
+        ],
+    },
+    "mechanical/G-7624": {
+        "group": "steel-joints",
+        "slug": "g-7624-bridge-truss-gusset-plate",
+        "featured_case": "G-7624-V1",
+        "guidance": (
+            "Run it once for each member of the joint. Where the chord is spliced inside the gusset, add mechanical/G-7625. For existing bridges see mechanical/G-7626."
+        ),
+        "formulas_latex": [
+            r"w = g + 2 L_c \tan 30^\circ, \quad A_g = n_p w t_g",
+            r"P_e = \frac{3.29 E A_g}{(L_{mid} / t_g)^2}, \quad P_o = F_y A_g",
+            r"\begin{aligned} &P_e \ge 0.44 P_o\text{: } P_{cg} = \varphi_{cg} \, 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_{cg} = \varphi_{cg} \cdot 0.877 P_e \end{aligned}",
+            r"P_v = \frac{\varphi_{vy} \cdot 0.58 F_y n_p L_{v1} t_g \cdot 0.88}{\cos \theta}",
+            r"P_y = \varphi_y F_y A_g",
+            r"\begin{aligned} P_{u,r} &= \varphi_u F_u R_p \min(A_n, 0.85 A_g), \\ R_p &= 0.9 \text{ punched}, \ 1.0 \text{ drilled} \end{aligned}",
+            r"\begin{aligned} P_{bs} = \varphi_{bs} n_p \min[ &R_p (0.58 F_u A_{vn} + F_u A_{tn}), \\ &0.58 F_y A_{vg} + F_u A_{tn} ] \end{aligned}",
+            r"V_r = \min(\varphi_{vy} \cdot 0.58 F_y A_v \cdot 0.88, \ \varphi_{vu} \cdot 0.58 R_p F_u A_{vn2})",
+            r"L_{e,max} = 2.06 t_g \sqrt{E / F_y}",
+        ],
+    },
+    "mechanical/G-7625": {
+        "group": "steel-joints",
+        "slug": "g-7625-gusset-chord-splice",
+        "featured_case": "G-7625-V1",
+        "guidance": (
+            "Use this where two chord members end inside the gusset, so that gusset and splice plates carry the chord force. The rest of the gusset is checked with mechanical/G-7624."
+        ),
+        "formulas_latex": [
+            r"P_g = \varphi_{cs} F_y \frac{A_g S_g}{S_g + e_p A_g}",
+            r"P_n = \varphi_{cs} F_u \frac{A_n S_n}{S_n + e_p A_n}",
+            r"\text{Compression: } P_r = P_g, \quad \lambda = \frac{0.5 L_s \sqrt{12}}{t_g} < 12",
+            r"\text{Tension: } P_r = \min(P_g, P_n)",
+        ],
+    },
+    "mechanical/G-7626": {
+        "group": "steel-joints",
+        "slug": "g-7626-gusset-plate-load-rating",
+        "featured_case": "G-7626-V1",
+        "guidance": (
+            "Use this for old riveted or bolted truss bridges. Run it for each member of the joint, then rate the shear planes with mechanical/G-7627. The smallest factor governs."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} R_v &= \varphi F \frac{\pi d^2}{4}, \quad \varphi F = 18, 21, 27 \text{ or } 32 \text{ ksi}, \\ &\text{times } 0.8 \text{ for } L_c > 50 \text{ in} \end{aligned}",
+            r"R_b = 0.8 \min(1.2 L_{ct}, 2.4 d) \, t F_u",
+            r"R_f = N \min(R_v, R_b)",
+            r"w = g + 2 L_c \tan 30^\circ, \quad A_g = w t",
+            r"R_y = 0.95 F_y A_g, \quad R_u = 0.8 F_u A_n",
+            r"R_{bs} = 0.8 (0.58 F_y A_{vg} + F_u A_{tn}) \ \text{for } A_{tn} \ge 0.58 A_{vn}",
+            r"R_{bs} = 0.8 (0.58 F_u A_{vn} + F_y A_{tg}) \ \text{otherwise}",
+            r"\begin{aligned} \lambda &= \frac{12 F_y}{E} \left[ \frac{K (L_1 + L_2 + L_3)}{3 \pi t} \right]^2 \le 2.25, \\ R_c &= 0.9 \cdot 0.66^{\lambda} F_y A_g \end{aligned}",
+            r"RF_i = \frac{\varphi_c \varphi_s R - 1.25 DC - 1.5 DW}{1.75 LL}",
+            r"RF_o = \frac{\varphi_c \varphi_s R - 1.25 DC - 1.5 DW}{1.35 LL}",
+        ],
+    },
+    "mechanical/G-7627": {
+        "group": "steel-joints",
+        "slug": "g-7627-gusset-shear-rating",
+        "featured_case": "G-7627-V1",
+        "guidance": (
+            "Use this together with mechanical/G-7626. For the horizontal plane above the chord add the horizontal parts of both diagonals."
+        ),
+        "formulas_latex": [
+            r"V_y = 0.95 \cdot 0.58 F_y L_v t \Omega",
+            r"V_u = 0.8 \cdot 0.58 F_u (L_v - n_h d_h) t",
+            r"V_r = \min(V_y, V_u)",
+            r"RF_i = \frac{\varphi_c \varphi_s V_r - 1.25 DC - 1.5 DW}{1.75 LL}",
+            r"RF_o = \frac{\varphi_c \varphi_s V_r - 1.25 DC - 1.5 DW}{1.35 LL}",
+        ],
+    },
+    "mechanical/G-7628": {
+        "group": "steel-joints",
+        "slug": "g-7628-elastomeric-bridge-bearing",
+        "featured_case": "G-7628-V1",
+        "guidance": (
+            "Use this for the usual rubber bearing under a beam. Enter the strains if you have the chart. For larger loads or rotations see mechanical/G-7629."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} S &= \frac{L W}{2 h_{ri} (L + W)}, \quad \frac{S^2}{n} < 22, \\ n &= n_i + 1 \text{ for } h_{rc} \ge h_{ri}/2, \text{ else } n_i \end{aligned}",
+            r"\begin{aligned} \sigma_s &= \frac{P_s}{L W} \le \sigma_{lim} = \min(1.25 G S, 8.62\ \text{MPa}), \\ &\text{times 1.1 without shear} \end{aligned}",
+            r"h_{rt} = n_i h_{ri} + 2 h_{rc} \ge 2 \Delta_s",
+            r"h = h_{rt} + (n_i + 1) h_s \le \frac{\min(L, W)}{3}",
+            r"h_{req} = \max \left( \frac{3 h_{ri} \sigma_s}{F_y}, \frac{2 h_{ri} \sigma_L}{\Delta F_{TH}}, 1.59\ \text{mm} \right), \ \sigma_L = \frac{P_L}{L W}",
+            r"\varepsilon_d + \varepsilon_L \le 0.09",
+            r"\delta_L = \varepsilon_L h_{rt}, \quad \delta_{lt} = (1 + \alpha_{cr}) \varepsilon_d h_{rt}",
+            r"H = \frac{G L W \Delta_s}{h_{rt}}",
+        ],
+    },
+    "mechanical/G-7629": {
+        "group": "steel-joints",
+        "slug": "g-7629-pot-bearing",
+        "featured_case": "G-7629-V1",
+        "guidance": (
+            "Start with the pot diameter at the pressure limit, round it up and read the smallest dimensions. The sliding surface and the guides are separate checks."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = \frac{4 P_s}{\pi D_p^2} \le 24.1\ \text{MPa (3.5 ksi)}",
+            r"h_r = 3.33 D_p \theta_u",
+            r"t_w = \max \left( \frac{D_p \sigma_s}{1.25 F_y}, 19.05\ \text{mm}, \sqrt{\frac{25 H_u \theta_u}{F_y}} \right)",
+            r"\text{Concrete: } t_b = \max \left( \sqrt{\frac{25 H_u \theta_u}{F_y}}, 0.06 D_p, 19.05\ \text{mm} \right)",
+            r"\text{Steel: } t_b = \max \left( \sqrt{\frac{25 H_u \theta_u}{F_y}}, 0.04 D_p, 12.7\ \text{mm} \right)",
+            r"t_p = 0.06 D_p",
+            r"h_w = \max \left( \frac{1.5 H_u}{D_p F_y}, 3.175\ \text{mm}, 0.03 D_p \right)",
+            r"c = \max \left[ \theta_u \left( h_w - \frac{D_p \theta_u}{2} \right), 0.508\ \text{mm} \right]",
+            r"b_r = \max(0.02 D_p, 6.35\ \text{mm}), \quad d_r = \max(0.0175 D_p, 3.97\ \text{mm})",
+            r"P_r = 0.7 \cdot 0.85 f'_c A_1 m",
+        ],
+    },
+    "mechanical/G-7630": {
+        "group": "steel-joints",
+        "slug": "g-7630-curved-sliding-bearing",
+        "featured_case": "G-7630-V1",
+        "guidance": (
+            "Use this for spherical and cylindrical bearings with PTFE. If the horizontal ratio is above 1, take the horizontal load with an outer restraint."
+        ),
+        "formulas_latex": [
+            r"\text{Spherical: } P_r = \frac{\pi L^2}{4} \sigma_{ss}",
+            r"\text{Cylindrical: } P_r = L W \sigma_{ss}",
+            r"\begin{aligned} \psi &= \arcsin \frac{L}{2R}, \quad \beta = \arctan \frac{H_s}{P_D}, \\ \gamma &= \psi - \beta - \theta_u \end{aligned}",
+            r"\text{Spherical: } H_r = \pi R^2 \sigma_{ss} \sin^2 \gamma \sin \beta",
+            r"\text{Cylindrical: } H_r = 2 R W \sigma_{ss} \sin \gamma \sin \beta",
+        ],
+    },
+    "mechanical/G-7631": {
+        "group": "steel-joints",
+        "slug": "g-7631-rocker-roller-bearing",
+        "featured_case": "G-7631-V1",
+        "guidance": (
+            "Use this for old bridges with steel rockers or rollers, and for new line rockers. The service load is compared, without load factors."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} D_{eq} &= \frac{D_1}{1 - D_1 / D_2}, \\ &\text{flat: } D_{eq} = D_1, \ \text{convex: } D_2 \text{ negative} \end{aligned}",
+            r"\text{Cylindrical: } P_r = 8 W D_{eq} \frac{F_y^2}{E}",
+            r"\text{Spherical: } P_r = 40 D_{eq}^2 \frac{F_y^3}{E^2}",
+        ],
+    },
+    "mechanical/G-7632": {
+        "group": "steel-joints",
+        "slug": "g-7632-disc-bearing",
+        "featured_case": "G-7632-V1",
+        "guidance": (
+            "Start with the diameter at the pressure limit and round it up. Take the deflections from the maker. The anchor rods are in mechanical/G-7633."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = \frac{4 P_s}{\pi (D_d^2 - d_o^2)} \le 34.5\ \text{MPa (5.0 ksi)}",
+            r"\text{On steel: } t_{PL} = 0.045 D_d",
+            r"\text{On concrete: } t_{PL} = 0.06 D_d",
+            r"h_{ring} = 0.03 D_d",
+            r"H = \max(H_u, H_{EQ}, 0.15 P_s)",
+            r"\delta_i \le 0.10 t_d, \quad \delta_{cr} \le 0.08 t_d",
+        ],
+    },
+    "mechanical/G-7633": {
+        "group": "steel-joints",
+        "slug": "g-7633-bearing-anchor-rods",
+        "featured_case": "G-7633-V1",
+        "guidance": (
+            "Use this once the bearing is chosen. Enter the largest factored horizontal load. Uplift and concrete breakout need their own check."
+        ),
+        "formulas_latex": [
+            r"H = \max(k_{EQ} P_D, H_u)",
+            r"R_r = \phi_s k_t n \frac{\pi d^2}{4} F_{ub}",
+            r"k_t = 0.48, \text{ or } 0.38 \text{ with threads in the shear plane}",
+            r"f_b = \phi_b \cdot 0.85 f'_c m",
+            r"A_1 = \frac{2 H}{n f_b}, \quad L_{req} = \frac{A_1}{d}",
+        ],
+    },
+    "mechanical/G-7634": {
+        "group": "steel-plates",
+        "slug": "g-7634-orthotropic-panel-buckling",
+        "featured_case": "G-7634-V1",
+        "guidance": (
+            "Use this for the deck or a box flange with closed ribs under compression along the ribs. Add the moment and deflection if wheels also load the panel."
+        ),
+        "formulas_latex": [
+            r"b_e = 1.92 t \sqrt{\frac{E}{F_y}} \left[ 1 - 0.38 \frac{t}{b} \sqrt{\frac{E}{F_y}} \right] \le b",
+            r"b_e = b \text{ for } b/t < 1.4 \sqrt{E/F_y}",
+            r"Q = \frac{A_{eff}}{A}",
+            r"\lambda = \frac{K L}{\sqrt{I/A}}, \quad F_e = \frac{\pi^2 E}{\lambda^2}",
+            r"\text{Stocky: } F_{cr} = Q \cdot 0.658^{Q F_y / F_e} F_y",
+            r"\text{Slender: } F_{cr} = 0.877 F_e",
+            r"\text{Stocky means } \lambda \le 4.71 \sqrt{\frac{E}{Q F_y}}",
+            r"\psi = \frac{\pi^2 \delta_o E I}{M_o L^2} - 1",
+            r"B_1 = \frac{1 + \psi f_u / F_e}{1 - f_u / F_e}",
+            r"M_u = B_1 M_o",
+        ],
+    },
+    "mechanical/G-7635": {
+        "group": "steel-plates",
+        "slug": "g-7635-orthotropic-deck-fatigue",
+        "featured_case": "G-7635-V1",
+        "guidance": (
+            "Take the stresses from a shell model at half and one and a half plate thicknesses from the weld toe. For girder details use mechanical/G-7195."
+        ),
+        "formulas_latex": [
+            r"\sigma = 1.5 \sigma_1 - 0.5 \sigma_2, \quad \Delta\sigma = |\sigma_{max} - \sigma_{min}|",
+            r"\Delta\sigma_I = \gamma_I (1 + IM) \Delta\sigma \le \Delta F_{TH}",
+            r"\gamma_I = 2.25 \text{ at the deck plate and at the cut-out, else } 1.5",
+            r"\Delta\sigma_{II} = 0.75 (1 + IM) \Delta\sigma \le \Delta F_n",
+            r"\Delta F_n = \left( \frac{A_c}{N} \right)^{1/3}",
+            r"\begin{aligned} N &= 365 \cdot Y n \cdot ADTT_{SL}, \\ n &= 5 \text{ at the deck plate, else } 1 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7636": {
+        "group": "steel-systems",
+        "slug": "g-7636-cross-frame-joint-force",
+        "featured_case": "G-7636-V1",
+        "guidance": (
+            "Take both member forces of a live load case from the same load position. Use the result for the gusset and the welds of the connection plate."
+        ),
+        "formulas_latex": [
+            r"H_i = C_i + D_i \cos\alpha, \quad V_i = D_i \sin\alpha",
+            r"F_H = \gamma_p H_D + \gamma_L H_i, \quad F_V = \gamma_p V_D + \gamma_L V_i",
+            r"F = \sqrt{F_H^2 + F_V^2}, \text{ largest for } \gamma_{p,max} \text{ and } \gamma_{p,min}",
+            r"R_s = 1.14 \cdot \frac{3.33 M_{lat}}{l}",
+            r"R_c = \frac{1.1 M l}{R D_w}",
+        ],
+    },
+    "mechanical/G-7637": {
+        "group": "steel-systems",
+        "slug": "g-7637-curved-girder-lifting",
+        "featured_case": "G-7637-V1",
+        "guidance": (
+            "Use this to plan the first trial lift of a curved piece. Then enter the real pick points to see how far it hangs out of plumb."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \theta &= \frac{L}{R}, \quad r_c = \frac{2R}{\theta} \sin\frac{\theta}{2}, \\ x_c &= r_c - R \cos\frac{\theta}{2} \end{aligned}",
+            r"\begin{aligned} \varphi &= \arccos\frac{r_c}{R}, \quad a = \frac{L}{2} - R \varphi, \\ s_p &= 2 R \sin\varphi \end{aligned}",
+            r"\begin{aligned} \varphi_u &= \frac{L/2 - a_u}{R}, \quad e = r_c - R \cos\varphi_u, \\ \omega &= \arctan\frac{e}{h_o} \end{aligned}",
+            r"P = \frac{w L}{2}, \quad M_a = \frac{w a^2}{2}",
+            r"M_m = \frac{w L}{2} \left( \frac{L}{4} - a \right)",
+            r"M_a \text{ and } M_m \text{ use } a_u \text{ if it is given}",
+        ],
+    },
+    "mechanical/G-7638": {
+        "group": "steel-plates",
+        "slug": "g-7638-bridge-cover-plate",
+        "featured_case": "G-7638-V1",
+        "guidance": (
+            "Find the theoretical end first: there the flange alone carries the factored moment. Extend the plate by the larger of the two distances."
+        ),
+        "formulas_latex": [
+            r"L_{min} = \frac{d}{6} + 3\ \text{ft} \quad (d \text{ in inches}, L \text{ in feet})",
+            r"t_{cp} \le 2 t_f",
+            r"F_{cp} = f_{cp} b_{cp} t_{cp}",
+            r"a_t = \frac{F_{cp}}{2 r_w}",
+            r"1.5 \Delta f \le \Delta F_{TH}",
+            r"\text{Bolted ends: } \Delta F_{TH} = 110\ \text{MPa (category B)}",
+            r"t_f > 20.3\ \text{mm: } \Delta F_{TH} = 17.9\ \text{MPa (category E}'\text{)}",
+            r"\text{Wider plate without end weld: also } 17.9\ \text{MPa}",
+            r"\text{Other welded ends: } \Delta F_{TH} = 31.0\ \text{MPa (category E)}",
+        ],
+    },
+    "mechanical/G-7639": {
+        "group": "steel-systems",
+        "slug": "g-7639-bearing-thermal-movement",
+        "featured_case": "G-7639-V1",
+        "guidance": ("Pick one fixed point and point all guides at it. Run this once for each bearing."),
+        "formulas_latex": [
+            r"L_r = \sqrt{x^2 + y^2}, \quad \beta = \arctan\frac{|y|}{|x|}",
+            r"\Delta_1 = \alpha \Delta T_1 L_r, \quad \Delta_2 = \alpha \Delta T_2 L_r",
+            r"\Delta_t = \Delta_1 + \Delta_2",
+            r"\begin{aligned} \Delta_x &= \max(\Delta_1, \Delta_2) \frac{|x|}{L_r}, \\ \Delta_y &= \max(\Delta_1, \Delta_2) \frac{|y|}{L_r} \end{aligned}",
+            r"H_\mu = \mu N",
+        ],
+    },
+    "mechanical/G-7640": {
+        "group": "steel-combined",
+        "slug": "g-7640-tee-bracing-member",
+        "featured_case": "G-7640-V1",
+        "guidance": (
+            "Take the centroid, moments of inertia and torsion constant from the section table. For lateral bracing, check the deck casting stage first: it often governs."
+        ),
+        "formulas_latex": [
+            r"P_{ex} = \frac{\pi^2 E A}{(K_x L / r_x)^2}, \quad P_{ey} = \frac{\pi^2 E A}{(K_y L / r_y)^2}",
+            r"P_{ez} = \frac{0.385 E J}{r_o^2}",
+            r"P_{ft} = \frac{P_{ey} + P_{ez}}{2 H} \left[ 1 - \sqrt{1 - \frac{4 P_{ey} P_{ez} H}{(P_{ey} + P_{ez})^2}} \right]",
+            r"\begin{aligned} P_n &= 0.658^{P_o / P_e} P_o \quad (P_e \ge 0.44 P_o), \\ P_n &= 0.877 P_e \quad (P_e < 0.44 P_o), \quad P_o = Q F_y A \end{aligned}",
+            r"M_u = \frac{P_u (y_c + e_c)}{1 - P_u / P_{ex}}",
+            r"M_n = F_y Z_x \le 1.6 M_y \text{ (stem in tension)}, \ M_y \text{ (compression)}",
+            r"\begin{aligned} M_{lt} &= \frac{\pi \sqrt{E I_y G J}}{L} \left( B + \sqrt{1 + B^2} \right), \\ B &= \pm 2.3 \frac{d}{L} \sqrt{\frac{I_y}{J}} \end{aligned}",
+            r"\begin{aligned} \eta &= \frac{P_u}{P_r} + \frac{8 M_u}{9 M_r} \quad (P_u / P_r \ge 0.2), \\ \eta &= \frac{P_u}{2 P_r} + \frac{M_u}{M_r} \quad (P_u / P_r < 0.2) \end{aligned}",
+        ],
+    },
+    "mechanical/G-7641": {
+        "group": "steel-composite",
+        "slug": "g-7641-staged-deck-casting",
+        "featured_case": "G-7641-V1",
+        "guidance": (
+            "Run it at the point of largest moment, at the end of each earlier cast, and with the reactions of each end support."
+        ),
+        "formulas_latex": [
+            r"M_f = \gamma \max \left| \sum M_n \right|, \quad f_t = \frac{M_f}{S_t}, \quad f_b = \frac{M_f}{S_b}",
+            r"f_d = \frac{\gamma |M_d| y_d}{I_c n}, \quad M_d = \min \sum M_c",
+            r"f_{lim} = 0.9 \cdot 0.24 \sqrt{f'_c} \quad (f'_c \text{ in ksi})",
+            r"T_d = f_d b_s t_s, \quad L_t = \frac{b_s}{2}, \quad N_s = \frac{T_d}{Q_r}",
+            r"R_{min} = \min \left( 0.9 \sum R_{up} - \sum R_{down} \right)",
+        ],
+    },
+    "mechanical/G-7642": {
+        "group": "steel-systems",
+        "slug": "g-7642-girder-equivalent-torsion",
+        "featured_case": "G-7642-V1",
+        "guidance": (
+            "Give the interior value to all elements between cross-frames and the end value to the first and last part of the girder."
+        ),
+        "formulas_latex": [
+            r"x_b = L_b \sqrt{\frac{G J}{E C_w}}",
+            r"J_{int} = \frac{J}{1 - \dfrac{\tanh(x_b / 2)}{x_b / 2}}",
+            r"J_{end} = \frac{J}{1 - \dfrac{\tanh x_b}{x_b}}",
+            r"K = \frac{G J_{eq}}{L_b}",
+            r"I_C = \frac{15000}{R (n_{cf} + 1)} \quad (R \text{ in ft})",
+            r"I_S = \frac{w_g \tan\theta}{L_s}",
+        ],
+    },
+    "mechanical/G-7643": {
+        "group": "steel-systems",
+        "slug": "g-7643-cross-frame-equivalent-beam",
+        "featured_case": "G-7643-V1",
+        "guidance": (
+            "Use the inertia and the shear area in the 2D model. Then come back with the shear and moment of one load case to get the member forces."
+        ),
+        "formulas_latex": [
+            r"I_{eq} = \frac{M S}{E \theta} \quad (\text{couple } M = 1 \cdot h)",
+            r"A_{seq} = \frac{2.6 S}{E \Delta - S^3 / (3 I_{eq})}",
+            r"\text{K-frame: } I_{eq} = \frac{h^2}{1/A_1 + 1/A_2}",
+            r"\text{X-frame: } F_d = \frac{V L_d}{2 h}, \quad \text{K-frame: } F_d = \frac{V L_d}{h}",
+            r"F_c = \left| \frac{V S}{2 h} - \frac{M_1}{h} \right| \text{ or } \left| \frac{M_2}{h} - \frac{V S}{2 h} \right|",
+            r"\text{K-frame: } F_s = \frac{\max(|M_1|, |M_2|)}{h}",
+            r"M_2 = V S - M_1",
+        ],
+    },
+    "mechanical/G-7644": {
+        "group": "steel-composite",
+        "slug": "g-7644-bridge-girder-section-properties",
+        "featured_case": "G-7644-V1",
+        "guidance": (
+            "Use the bare steel for the wet deck, 3n for later permanent loads and n for live load. The moduli go straight into the flexure checks."
+        ),
+        "formulas_latex": [
+            r"y = \frac{\sum A_i y_i}{\sum A_i}, \quad I = \sum \left[ I_{oi} + A_i (y_i - y)^2 \right]",
+            r"A_d = \frac{b_s t_s}{n} \text{ (short-term)}, \quad \frac{b_s t_s}{k_c n} \text{ (long-term)}",
+            r"S_t = \frac{I}{h - y}, \quad S_b = \frac{I}{y}",
+            r"S_d = \frac{I_n n}{h + g + t_s - y_n}",
+            r"A_w = t_w D \sqrt{1 + \frac{1}{s_w^2}}, \quad I_o = \frac{A_w D^2}{12}",
+            r"A_{r,min} = 0.01 b_s t_s",
+        ],
+    },
+    "mechanical/G-7645": {
+        "group": "steel-joints",
+        "slug": "g-7645-bridge-bolted-connection",
+        "featured_case": "G-7645-V1",
+        "guidance": (
+            "Take the tension of a bolt with prying. Check slip with Service II loads and the rest with the strength loads."
+        ),
+        "formulas_latex": [
+            r"R_n = 0.48 A_b F_{ub} N_s \text{ (threads excluded)}, \quad 0.38 A_b F_{ub} N_s \text{ (included)}",
+            r"L_j > 1270\ \text{mm}: \quad 0.8 R_n",
+            r"R_{fil} = \frac{1 + \gamma_f}{1 + 2 \gamma_f}",
+            r"R_{b1} = 1.2 L_c t F_u \le 2.4 d t F_u",
+            r"\text{Long slot across: } R_{b1} = L_c t F_u \le 2.0 d t F_u",
+            r"T_n = 0.76 A_b F_{ub} \quad (P_{u1} / R_n \le 0.33)",
+            r"T_n = 0.76 A_b F_{ub} \sqrt{1 - \left( \frac{P_{u1}}{\varphi_s R_n} \right)^2}",
+            r"R_{f1} = K_h K_s N_s P_t \left( 1 - \frac{T_{II}}{P_t} \right)",
+        ],
+    },
+    "mechanical/G-7646": {
+        "group": "steel-joints",
+        "slug": "g-7646-bracing-connection-fatigue",
+        "featured_case": "G-7646-V1",
+        "guidance": (
+            "Take the force range from the fatigue truck in the analysis model. The allowed force range shows at once how much is left."
+        ),
+        "formulas_latex": [
+            r"U = 1 - \frac{x_c}{L_c}",
+            r"\Delta f = \frac{\Delta P}{U A_g}",
+            r"\eta_1 = \frac{1.5 \Delta f}{F_{th}}",
+            r"\eta_2 = \frac{0.75 \Delta f}{(A / N)^{1/3}}",
+            r"N_{max} = \frac{A}{(0.75 \Delta f)^3}",
+            r"\begin{aligned} E &: 4.5\ \text{ksi},\ 11 \cdot 10^8\ \text{ksi}^3; \quad E': 2.6\ \text{ksi},\ 3.9 \cdot 10^8 \\ B &: 16\ \text{ksi},\ 120 \cdot 10^8; \quad D: 7\ \text{ksi},\ 22 \cdot 10^8 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7647": {
+        "group": "steel-joints",
+        "slug": "g-7647-bridge-fillet-welds",
+        "featured_case": "G-7647-V1",
+        "guidance": (
+            "Fill one row per stage: steel dead load with the bare section, later dead load with 3n and live load with n. The least size often governs."
+        ),
+        "formulas_latex": [
+            r"R_r = 0.6 \varphi_{e2} F_{exx}",
+            r"V_r = 0.707 a R_r",
+            r"s_u = \sum \frac{V Q}{I} + s_o, \quad \eta_s = \frac{s_u}{n_w V_r}",
+            r"R_g = n_w V_r L_w",
+            r"a_{min} = \begin{cases} 6.35\ \text{mm} & T \le 19.05\ \text{mm} \\ 7.94\ \text{mm} & T > 19.05\ \text{mm} \end{cases} \quad (\le t)",
+            r"a_{max} = \begin{cases} t & t < 6.35\ \text{mm} \\ t - 1.59\ \text{mm} & t \ge 6.35\ \text{mm} \end{cases}",
+            r"L_{min} = \max(4 a,\ 38.1\ \text{mm})",
+            r"V_b = 0.58 \varphi_{vu} F_u t",
+        ],
+    },
+    "mechanical/G-7648": {
+        "group": "steel-systems",
+        "slug": "g-7648-bridge-deck-joint",
+        "featured_case": "G-7648-V1",
+        "guidance": (
+            "Take the expansion length to the fixed point. Run it again with the real temperature on the day the joint is set."
+        ),
+        "formulas_latex": [
+            r"\Delta_T = \alpha L (T_{max} - T_{min})",
+            r"\Delta = \gamma_{TU} \Delta_T + \Delta_o",
+            r"W_{max} = n_g W_{min} + \Delta \cos\theta, \quad \Delta_r = \Delta \sin\theta",
+            r"W_{set} = n_g W_{min} + \gamma_{TU} \alpha L (T_{max} - T_{set}) \cos\theta",
+            r"W_1 = \frac{W_{max}}{n_g} \le 101.6\ \text{mm (one gap)}, \quad 76.2\ \text{mm (modular)}",
+            r"L_o = L_f - W_{max} \ge 38.1\ \text{mm}",
+            r"b_f \le \begin{cases} 50.8\ \text{mm} & W_{max} > 203.2\ \text{mm} \\ 76.2\ \text{mm} & W_{max} \le 203.2\ \text{mm} \end{cases}",
+        ],
+    },
+    "mechanical/G-7649": {
+        "group": "steel-systems",
+        "slug": "g-7649-hl93-continuous-girder",
+        "featured_case": "G-7649-V1",
+        "guidance": (
+            "Run it at 0.4 of the end span, at each pier and at the middle of the inner spans. Then multiply by the distribution factor."
+        ),
+        "formulas_latex": [
+            r"M_{max} = (1 + IM) \max \sum P_i y_i + w_l \int y \, dx, \quad y > 0",
+            r"\text{Truck: } 35.6,\ 142.3,\ 142.3\ \text{kN}, \quad 4.27\ \text{m and } 4.27 \ldots 9.14\ \text{m apart}",
+            r"\text{Tandem: } 2 \times 111.2\ \text{kN}, \quad 1.22\ \text{m apart}",
+            r"w_l = 9.34\ \text{kN/m}",
+            r"0.9 \left[ (1 + IM) \sum_{\text{two trucks}} P_i y_i + w_l \int y \, dx \right] \text{ (hogging, piers)}",
+            r"\text{Two trucks: } \ge 15.24\ \text{m apart}, \quad \text{axles } 4.27\ \text{m apart}",
+            r"\text{Fatigue truck: axles } 4.27\ \text{m and } 9.14\ \text{m apart}",
+            r"M_{i-1} L_i + 2 M_i (L_i + L_{i+1}) + M_{i+1} L_{i+1} = -\frac{P a b (a + L)}{L}",
+        ],
+    },
+    "mechanical/G-7650": {
+        "group": "steel-systems",
+        "slug": "g-7650-bridge-bearing-uplift",
+        "featured_case": "G-7650-V1",
+        "guidance": (
+            "Check the end supports of short end spans and the acute corners of skewed and curved bridges first."
+        ),
+        "formulas_latex": [
+            r"R_d = 0.9 R_{DC} + 0.65 R_{DW}",
+            r"S = 1.25 R_{DC,u} + 1.5 R_{DW,u} + 1.75 R_{LL}",
+            r"U_1 = S + 0.5 (R_{TG} + R_{TU} + R_{WS} + R_{WL})",
+            r"U_2 = S + R_{TG} + R_{TU}",
+            r"U = R_{DC,u} + R_{DW,u} + R_{LL} + 0.5 R_{TG} + R_{TU} \text{ (stability not at risk)}",
+            r"U \ge R_d \Rightarrow \text{lift-off}",
+            r"R_u = S + 0.5 (R_{TG} + R_{TU}) - R_d",
+        ],
+    },
+    "mechanical/G-7651": {
+        "group": "steel-plates",
+        "slug": "g-7651-bridge-girder-proportions",
+        "featured_case": "G-7651-V1",
+        "guidance": ("Start with the span alone. Then enter round plate sizes and look for ratios above 1."),
+        "formulas_latex": [
+            r"\text{Straight: } D_{min} = 0.033 L \text{ (simple)}, \quad 0.027 L \text{ (continuous)}",
+            r"\text{With deck: } h_{min} = 0.040 L \text{ (simple)}, \quad 0.032 L \text{ (continuous)}",
+            r"\text{Curved: } D_{min} = 0.04 L_{as} \sqrt{\frac{F_{yt}}{345}}, \quad F_{yt} \ge 345\ \text{MPa}",
+            r"L_{as} = L \text{ (simple)}, \quad 0.9 L \text{ (end span)}, \quad 0.8 L \text{ (interior span)}",
+            r"\frac{D_w}{t_w} \le 150, \quad 300 \text{ with a longitudinal stiffener}",
+            r"b_f \ge \max\left(\frac{D_w}{6},\ 305\ \text{mm}\right), \quad b_c \ge \frac{L_p}{85}",
+            r"\frac{b_f}{2 t_f} \le 12, \quad t_f \ge \max(1.1 t_w,\ 19\ \text{mm})",
+            r"0.1 \le \frac{I_{yc}}{I_{yt}} \le 10, \quad I_y = \frac{t_f b_f^3}{12}",
+        ],
+    },
+    "mechanical/G-7652": {
+        "group": "steel-plates",
+        "slug": "g-7652-curved-flange-cutting",
+        "featured_case": "G-7652-V1",
+        "guidance": (
+            "Compare one row with several rows, then with two pieces per flange. The scrap shows the best layout at once."
+        ),
+        "formulas_latex": [
+            r"H = R - \sqrt{R^2 - \left( \frac{L}{2 n_p} \right)^2}",
+            r"w = \max(H + n_r b_f + c_w,\ w_{min})",
+            r"N_p = \left\lceil \frac{N}{n_r} \right\rceil",
+            r"m_p = N_p \rho t_f w (L + c_L)",
+            r"m_w = m_p - N \rho t_f b_f L",
+            r"m_1 = \frac{m_p|_{n_p = 1} - m_p}{N (n_p - 1)}",
+        ],
+    },
+    "mechanical/G-7653": {
+        "group": "steel-beams",
+        "slug": "g-7653-tub-girder-torsion-shear",
+        "featured_case": "G-7653-V1",
+        "guidance": (
+            "Enter the torque before the deck hardens and the torque after it apart. They act on different enclosed areas."
+        ),
+        "formulas_latex": [
+            r"A_s = h_s \frac{b_t + b_b}{2}, \quad A_c = h_c \frac{b_t + b_b}{2}",
+            r"f = \frac{T_s}{2 A_s} + \frac{T_c}{2 A_c}",
+            r"f_v = \frac{f}{t_b} \le F_{vr} = 0.75 \varphi_v \frac{F_{yf}}{\sqrt{3}}",
+            r"D_w = \sqrt{h_s^2 + \left( \frac{b_t - b_b}{2} \right)^2}, \quad \cos\theta = \frac{h_s}{D_w}",
+            r"V_{ui} = \frac{V}{2 \cos\theta} + f D_w, \quad V_{uo} = \frac{V}{2 \cos\theta} - f D_w",
+            r"\tau_w = \frac{V_{ui}}{D_w t_w}",
+            r"J = \frac{4 A_s^2}{\dfrac{b_t}{t_{eq}} + \dfrac{b_b}{t_b} + \dfrac{2 D_w}{t_w}}",
+            r"\vartheta = \frac{T_s}{G J}",
+        ],
+    },
+    "mechanical/G-7654": {
+        "group": "steel-beams",
+        "slug": "g-7654-tension-flange-holes",
+        "featured_case": "G-7654-V1",
+        "guidance": ("Look at the harmless hole width first. It shows how many bolts fit in a line without a loss."),
+        "formulas_latex": [
+            r"A_g = b_f t_f, \quad A_n = (b_f - n_h d_h) t_f",
+            r"\text{Bolt holes: } F_{lim} = 0.84 \frac{A_n}{A_g} F_u \le F_{yt}, \quad f_t = f_o",
+            r"\text{Access hole: } F_{lim} = 0.33 F_{yt}, \quad f_t = f_o \frac{A_g}{A_n}",
+            r"\Sigma d_0 = b_f \left( 1 - \frac{F_{yt}}{0.84 F_u} \right)",
+            r"\eta = \frac{f_t}{F_{lim}}, \quad P_f = F_{lim} A_w",
+        ],
+    },
+    "mechanical/G-7655": {
+        "group": "steel-plates",
+        "slug": "g-7655-charpy-critical-crack",
+        "featured_case": "G-7655-V1",
+        "guidance": (
+            "Leave the stress empty to use the yield strength. Enter a Charpy energy to get the critical crack."
+        ),
+        "formulas_latex": [
+            r"K = W Y \sigma \sqrt{\pi a}, \quad a = \frac{c}{2},\ Y = 1 \text{ (center)}, \quad a = c,\ Y = 1.12 \text{ (edge)}",
+            r"K_{Id} = 12.5 \sqrt{CVN} \quad (\text{ksi}\sqrt{\text{in}},\ \text{ft·lb})",
+            r"CVN_r = \left( \frac{K}{12.5} \right)^2",
+            r"T_{sh} = 215 - 1.5 F_y \ge 0 \quad (°\text{F},\ \text{ksi})",
+            r"T_{CVN} = T_s + 0.75 T_{sh}",
+            r"a_{cr} = \frac{1}{\pi} \left( \frac{K_{Id}}{W Y \sigma} \right)^2",
+            r"\eta = \frac{K}{K_{Id}}",
+        ],
+    },
+    "mechanical/G-7656": {
+        "group": "steel-plates",
+        "slug": "g-7656-fatigue-crack-growth",
+        "featured_case": "G-7656-V1",
+        "guidance": ("Give a final crack, or a toughness with the peak stress. Add cycles per day to get years."),
+        "formulas_latex": [
+            r"K_r = W Y \sigma_{re} \sqrt{\pi a}, \quad \frac{da}{dN} = C K_r^3",
+            r"a = \frac{c}{2},\ Y = 1 \text{ (center)}, \quad a = c,\ Y = 1.12 \text{ (edge)}",
+            r"N = \frac{2}{C \sigma_{re}^3 (W Y)^3 \pi^{3/2}} \left( \frac{1}{\sqrt{a_i}} - \frac{1}{\sqrt{a_f}} \right)",
+            r"\sigma_{re} = \left( \frac{\sum \gamma_i \sigma_{r,i}^3}{\sum \gamma_i} \right)^{1/3}",
+            r"a_{cr} = \frac{1}{\pi} \left( \frac{K_c}{W Y \sigma_{max}} \right)^2",
+            r"Y = \frac{N}{365 n_d}",
+        ],
+    },
+    "mechanical/G-7657": {
+        "group": "steel-systems",
+        "slug": "g-7657-bridge-remaining-fatigue-life",
+        "featured_case": "G-7657-V1",
+        "guidance": (
+            "Run the minimum life first. If it is used up, change the life level and add the mean life factor for a detail without cracks."
+        ),
+        "formulas_latex": [
+            r"R_p = 0.988 + 6.87 \cdot 10^{-5} L + 4.01 \cdot 10^{-6} ADTT + \frac{0.0107}{n_L}",
+            r"f_{eff} = R_p R_s \cdot 0.8 f_r, \quad f_{max} = R_p \cdot 1.75 f_r",
+            r"\text{Measured: } f_{eff} = R_s f_m, \quad f_{max} = 2.2 f_m",
+            r"Y = \frac{\ln \left( \dfrac{R_R A}{365 n\, ADTT_{SL} f_{eff}^3} g (1+g)^{a-1} + 1 \right)}{\ln (1+g)}",
+            r"Q = \frac{Y - a}{\max(Y, 100)} G R I",
+            r"P = \Phi \left( \frac{\ln \frac{a}{2.19 Y_m} + 0.27}{0.73} \right)",
+            r"Y_u = 2.19 Y_m \exp \left( 0.73 \Phi^{-1}(x (1-P) + P) - 0.27 \right)",
+        ],
+    },
+    "mechanical/G-7658": {
+        "group": "steel-composite",
+        "slug": "g-7658-pier-deck-reinforcement",
+        "featured_case": "G-7658-V1",
+        "guidance": (
+            "Use the first three inputs for the bar area. Add the moment of a section to see if the bars may stop there."
+        ),
+        "formulas_latex": [
+            r"A_d = W t_s + A_x, \quad A_s = 0.01 A_d, \quad a_{s,min} = \frac{A_s}{W}",
+            r"a_{top} = \frac{2}{3} a_{s,min}, \quad A_{rs} = a_{s,min} b_e",
+            r"s_t = \frac{\pi d_b^2}{4 a_{top}} \le 305\ \text{mm}, \quad s_b = 2 s_t \le 305\ \text{mm}",
+            r"f_{deck} = \frac{M y_t}{n I} \le 0.9 f_r",
+            r"f_r = 0.24 \sqrt{f_c} \quad (\text{ksi})",
+            r"f_s = \frac{f_r}{\rho}",
+        ],
+    },
+    "mechanical/G-7659": {
+        "group": "steel-systems",
+        "slug": "g-7659-skewed-girder-twist",
+        "featured_case": "G-7659-V1",
+        "guidance": (
+            "Enter the deflection of one stage, such as the steel weight. Repeat for the full dead load to choose the fit."
+        ),
+        "formulas_latex": [
+            r"\varphi_y = 3.2 \frac{\delta}{L}, \quad \varphi_s = \varphi_y \tan\theta, \quad e_s = \varphi_s D",
+            r"a_s = S \tan\theta",
+            r"f(\xi) = 3.2 (\xi - 2 \xi^3 + \xi^4)",
+            r"\delta_d = \delta f\left( \frac{a_s}{L} \right)",
+            r"\varphi_m = \frac{\delta_d}{S}, \quad e_m = \varphi_m D",
+            r"o_{min} = \max(1.5 D,\ 0.4 L_b)",
         ],
     },
 }

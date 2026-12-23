@@ -1,0 +1,311 @@
+calculation: mechanical/G-7613
+cases:
+- id: G-7613-V1
+  title: Span of 100 ft with girder factors
+  kind: hand_calculation
+  source: 'Own check: axles stepped over the span one by one, with the reaction and the moment at each axle.'
+  inputs:
+    span: 100 ft
+    section: 25 ft
+    moment_distribution: 0.8
+    shear_distribution: 0.95
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 3830.87
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 528.548
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_moment:
+        value: 3064.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 502.121
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 2944.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_shear:
+        value: 359.783
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment:
+        value: 2009.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_fatigue_moment:
+        value: 1599.73
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 14.7069
+        unit: m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 3830.87
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tandem_moment:
+        value: 3249.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment:
+        value: 1084.65
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7613-V2
+  title: Span of 140 ft, section at mid-span
+  kind: hand_calculation
+  source: 'Own check: axles stepped over the span one by one, with the reaction and the moment at each axle.'
+  inputs:
+    span: 140 ft
+    section: 70 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 6168.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 596.845
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 6165.18
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_shear:
+        value: 234.403
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment:
+        value: 3121.24
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_fatigue_moment:
+        value: 3093.43
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 20.8515
+        unit: m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 6168.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tandem_moment:
+        value: 5191.81
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment:
+        value: 2125.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7613-V3
+  title: 'Short span: the tandem governs'
+  kind: hand_calculation
+  source: 'Own check: axles stepped over the span one by one, with the reaction and the moment at each axle. At
+    30 ft two tandem axles give more than the truck.'
+  inputs:
+    span: 30 ft
+    section: 10 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 686.297
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 336.143
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 627.744
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_shear:
+        value: 196.463
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment:
+        value: 384.517
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_fatigue_moment:
+        value: 357.574
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 4.83835
+        unit: m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 601.596
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tandem_moment:
+        value: 686.297
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment:
+        value: 97.6189
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7613-V4
+  title: Span shorter than the truck
+  kind: hand_calculation
+  source: 'Own check: axles stepped over the span one by one, with the reaction and the moment at each axle. At
+    20 ft the third axle leaves the span.'
+  inputs:
+    span: 20 ft
+    section: 14 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 408.146
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 294.695
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 361.027
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_shear:
+        value: 191.434
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment:
+        value: 249.471
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_fatigue_moment:
+        value: 209.555
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 3.32604
+        unit: m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 331.904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tandem_moment:
+        value: 408.146
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment:
+        value: 43.3862
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7613-V5
+  title: Span as long as the truck
+  kind: boundary
+  source: 'Own check: axles stepped over the span one by one, with the reaction and the moment at each axle. At
+    28 ft the truck just fits.'
+  inputs:
+    span: 28 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 628.846
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 323.831
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment:
+        value: 353.624
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 4.53581
+        unit: m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 534.644
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tandem_moment:
+        value: 628.846
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment:
+        value: 85.0369
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7613-V6
+  title: Fatigue truck on a span of 60 ft
+  kind: hand_calculation
+  source: 'Own check: axles stepped over the span one by one, with the reaction and the moment at each axle. Two
+    axles of the fatigue truck can govern.'
+  inputs:
+    span: 60 ft
+    section: 40 ft
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 1842.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 445.107
+        unit: kN
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 1674.27
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_shear:
+        value: 255.672
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment:
+        value: 913.085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_fatigue_moment:
+        value: 881.462
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 8.55158
+        unit: m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 1842.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tandem_moment:
+        value: 1653.91
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment:
+        value: 390.476
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7613-V7
+  title: Section outside the span
+  kind: reject
+  source: x must be below L.
+  inputs:
+    span: 30 m
+    section: 31 m
+  expect_error: invalid_value

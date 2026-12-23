@@ -1,0 +1,175 @@
+calculation: mechanical/G-7619
+cases:
+- id: G-7619-V1
+  title: 'Design example 1: bridge 35 ft above ground'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20, section 6.3: V_DZ = 103.0 mph, P_D = 0.053 kip/ft² and w = 0.55 kip/ft with
+    h = 10.41 ft.'
+  inputs:
+    height: 10.668000000000001 m
+    exposed_height: 3172.9680000000003 mm
+    deck_width: 13 m
+    span: 42.672 m
+  expect:
+    no_warnings: true
+    results:
+      wind_load:
+        value: 8.06076
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wind_pressure:
+        value: 2.54045
+        unit: kPa
+        rel_tol: 1.0e-05
+      span_force:
+        value: 343.969
+        unit: kN
+        rel_tol: 1.0e-05
+      live_load_wind:
+        value: 1.45939
+        unit: kN/m
+        rel_tol: 1.0e-05
+      vertical_load:
+        value: 12.4489
+        unit: kN/m
+        rel_tol: 1.0e-05
+      design_wind_speed:
+        value: 165.783
+        unit: km/h
+        rel_tol: 1.0e-05
+      calculated_load:
+        value: 8.06076
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7619-V2
+  title: High bridge with a higher wind speed
+  kind: hand_calculation
+  source: V_DZ = 2.5·V_o·(V_30/V_B)·ln(Z/Z_o).
+  inputs:
+    height: 40 m
+    exposed_height: 4200 mm
+    wind_speed: 190 km/h
+  expect:
+    no_warnings: true
+    results:
+      wind_load:
+        value: 23.7237
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wind_pressure:
+        value: 5.6485
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_wind:
+        value: 1.45939
+        unit: kN/m
+        rel_tol: 1.0e-05
+      design_wind_speed:
+        value: 247.202
+        unit: km/h
+        rel_tol: 1.0e-05
+      calculated_load:
+        value: 23.7237
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7619-V3
+  title: 'Shallow bridge: the minimum load governs'
+  kind: hand_calculation
+  source: P_D·h_exp = 2.39·1.5 kN/m is below 4.38 kN/m.
+  inputs:
+    height: 6 m
+    exposed_height: 1500 mm
+  expect:
+    warnings:
+    - minimum_load
+    results:
+      wind_load:
+        value: 4.37817
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wind_pressure:
+        value: 2.39401
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_wind:
+        value: 1.45939
+        unit: kN/m
+        rel_tol: 1.0e-05
+      design_wind_speed:
+        value: 160.934
+        unit: km/h
+        rel_tol: 1.0e-05
+      calculated_load:
+        value: 3.59102
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7619-V4
+  title: Height of 30 ft
+  kind: boundary
+  source: At 9.144 m the base wind speed is not changed.
+  inputs:
+    height: 9.144 m
+    exposed_height: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      wind_load:
+        value: 7.18204
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wind_pressure:
+        value: 2.39401
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_wind:
+        value: 1.45939
+        unit: kN/m
+        rel_tol: 1.0e-05
+      design_wind_speed:
+        value: 160.934
+        unit: km/h
+        rel_tol: 1.0e-05
+      calculated_load:
+        value: 7.18204
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7619-V5
+  title: Other terrain values
+  kind: hand_calculation
+  source: V_o = 17.5 km/h, Z_o = 1 m.
+  inputs:
+    height: 25 m
+    exposed_height: 3500 mm
+    friction_velocity: 17.5 km/h
+    friction_length: 1 m
+  expect:
+    no_warnings: true
+    results:
+      wind_load:
+        value: 6.41596
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wind_pressure:
+        value: 1.83313
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_wind:
+        value: 1.45939
+        unit: kN/m
+        rel_tol: 1.0e-05
+      design_wind_speed:
+        value: 140.826
+        unit: km/h
+        rel_tol: 1.0e-05
+      calculated_load:
+        value: 6.41596
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7619-V6
+  title: Height below the friction length
+  kind: reject
+  source: ln(Z/Z_o) would be negative.
+  inputs:
+    height: 0.05 m
+    exposed_height: 3000 mm
+  expect_error: invalid_value

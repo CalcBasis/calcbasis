@@ -1,0 +1,479 @@
+calculation: mechanical/G-7644
+cases:
+- id: G-7644-V1
+  title: 'Manual example: girder in sagging'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.4.2.3.2.3: I = 62,658, 122,232 and 166,612 in⁴ and S at the bottom 1,973,
+    2,513 and 2,725 in³. The manual rounds the areas, so its last figures differ by up to 0.02 %.'
+  inputs:
+    top_flange_width: 16 in
+    top_flange_thickness: 1 in
+    web_depth: 69 in
+    web_thickness: 0.5 in
+    bottom_flange_width: 18 in
+    bottom_flange_thickness: 1.375 in
+    deck_width: 114 in
+    deck_thickness: 9 in
+    deck_gap: 2.5 in
+    modular_ratio: 8
+  expect:
+    no_warnings: true
+    results:
+      steel_inertia:
+        value: 2607820.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      steel_top_modulus:
+        value: 25906.2
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_bottom_modulus:
+        value: 32343.6
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_inertia:
+        value: 5087310.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      long_top_modulus:
+        value: 88087.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_bottom_modulus:
+        value: 41179.6
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_inertia:
+        value: 6936170.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      short_top_modulus:
+        value: 266591.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_bottom_modulus:
+        value: 44670.4
+        unit: cm^3
+        rel_tol: 1.0e-05
+      deck_modulus:
+        value: 1004730.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_web_compression:
+        value: 981.238
+        unit: mm
+        rel_tol: 1.0e-05
+      least_reinforcement:
+        value: 6619.34
+        unit: mm^2
+        rel_tol: 1.0e-05
+      steel_axis:
+        value: 806.287
+        unit: mm
+        rel_tol: 1.0e-05
+      long_axis:
+        value: 1235.39
+        unit: mm
+        rel_tol: 1.0e-05
+      short_axis:
+        value: 1552.74
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 48548.3
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7644-V2
+  title: 'Manual example: girder over a pier'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.4.2.3.3.3: I = 111,027 in⁴ for the steel and 129,636 in⁴ with the bars, S
+    = 3,808 and 3,327 in³ with the bars. The bars lie 42.63 in above mid-depth of the web.'
+  inputs:
+    top_flange_width: 18 in
+    top_flange_thickness: 2 in
+    web_depth: 69 in
+    web_thickness: 0.5625 in
+    bottom_flange_width: 20 in
+    bottom_flange_thickness: 2 in
+    deck_width: 114 in
+    deck_thickness: 9 in
+    deck_gap: 2.0 in
+    modular_ratio: 8
+    bar_area: 10.56 in^2
+    bar_height: 4.13 in
+  expect:
+    no_warnings: true
+    results:
+      steel_inertia:
+        value: 4621320.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      steel_top_modulus:
+        value: 48213.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_bottom_modulus:
+        value: 51595.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_inertia:
+        value: 7170640.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      long_top_modulus:
+        value: 109701.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_bottom_modulus:
+        value: 59728.2
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_inertia:
+        value: 9591710.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      short_top_modulus:
+        value: 262321.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_bottom_modulus:
+        value: 64436.5
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 5395880.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      cracked_top_modulus:
+        value: 62404.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cracked_bottom_modulus:
+        value: 54529.5
+        unit: cm^3
+        rel_tol: 1.0e-05
+      deck_modulus:
+        value: 1189580.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_web_compression:
+        value: 907.715
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_web_compression:
+        value: 938.735
+        unit: mm
+        rel_tol: 1.0e-05
+      least_reinforcement:
+        value: 6619.34
+        unit: mm^2
+        rel_tol: 1.0e-05
+      steel_axis:
+        value: 895.685
+        unit: mm
+        rel_tol: 1.0e-05
+      long_axis:
+        value: 1200.55
+        unit: mm
+        rel_tol: 1.0e-05
+      short_axis:
+        value: 1488.55
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_axis:
+        value: 989.535
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 74072.4
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7644-V3
+  title: Tub girder with inclined webs
+  kind: hand_calculation
+  source: Both top flanges are entered as one width. The webs slope 4 to 1.
+  inputs:
+    top_flange_width: 32 in
+    top_flange_thickness: 1 in
+    web_depth: 78 in
+    web_thickness: 0.5625 in
+    bottom_flange_width: 84 in
+    bottom_flange_thickness: 0.625 in
+    deck_width: 220 in
+    deck_thickness: 9.5 in
+    deck_gap: 3 in
+    modular_ratio: 8
+    web_count: 2
+    web_slope: 4
+  expect:
+    no_warnings: true
+    results:
+      steel_inertia:
+        value: 7212080.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      steel_top_modulus:
+        value: 63703.4
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_bottom_modulus:
+        value: 81003.5
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_inertia:
+        value: 13864500.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      long_top_modulus:
+        value: 200800.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_bottom_modulus:
+        value: 104087.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_inertia:
+        value: 19233500.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      short_top_modulus:
+        value: 572126.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_bottom_modulus:
+        value: 114058.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      deck_modulus:
+        value: 2353890.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_web_compression:
+        value: 1106.73
+        unit: mm
+        rel_tol: 1.0e-05
+      least_reinforcement:
+        value: 13483.8
+        unit: mm^2
+        rel_tol: 1.0e-05
+      steel_axis:
+        value: 890.342
+        unit: mm
+        rel_tol: 1.0e-05
+      long_axis:
+        value: 1332.01
+        unit: mm
+        rel_tol: 1.0e-05
+      short_axis:
+        value: 1686.3
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 112871.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7644-V4
+  title: 'Shallow girder: axis in the deck'
+  kind: boundary
+  source: Warning axis_in_deck.
+  inputs:
+    top_flange_width: 10 in
+    top_flange_thickness: 0.5 in
+    web_depth: 20 in
+    web_thickness: 0.375 in
+    bottom_flange_width: 10 in
+    bottom_flange_thickness: 0.5 in
+    deck_width: 110 in
+    deck_thickness: 9 in
+    deck_gap: 0 in
+    modular_ratio: 7
+  expect:
+    warnings:
+    - axis_in_deck
+    results:
+      steel_inertia:
+        value: 54144.8
+        unit: cm^4
+        rel_tol: 1.0e-05
+      steel_top_modulus:
+        value: 2030.18
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_bottom_modulus:
+        value: 2030.18
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_inertia:
+        value: 186913.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      long_top_modulus:
+        value: 167539.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_bottom_modulus:
+        value: 3432.38
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_inertia:
+        value: 239725.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      short_top_modulus:
+        value: 33135.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_bottom_modulus:
+        value: 3957.5
+        unit: cm^3
+        rel_tol: 1.0e-05
+      deck_modulus:
+        value: 107395.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_web_compression:
+        value: 254.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_reinforcement:
+        value: 6387.08
+        unit: mm^2
+        rel_tol: 1.0e-05
+      steel_axis:
+        value: 266.7
+        unit: mm
+        rel_tol: 1.0e-05
+      long_axis:
+        value: 544.556
+        unit: mm
+        rel_tol: 1.0e-05
+      short_axis:
+        value: 605.747
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 11290.3
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7644-V5
+  title: Few bars over the pier
+  kind: boundary
+  source: 'Warning little_reinforcement: the bars are under 1 % of the deck.'
+  inputs:
+    top_flange_width: 18 in
+    top_flange_thickness: 2 in
+    web_depth: 69 in
+    web_thickness: 0.5625 in
+    bottom_flange_width: 20 in
+    bottom_flange_thickness: 2 in
+    deck_width: 114 in
+    deck_thickness: 9 in
+    deck_gap: 2.0 in
+    modular_ratio: 8
+    bar_area: 6 in^2
+    bar_height: 4.13 in
+  expect:
+    warnings:
+    - little_reinforcement
+    results:
+      steel_inertia:
+        value: 4621320.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      steel_top_modulus:
+        value: 48213.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_bottom_modulus:
+        value: 51595.3
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_inertia:
+        value: 7170640.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      long_top_modulus:
+        value: 109701.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      long_bottom_modulus:
+        value: 59728.2
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_inertia:
+        value: 9591710.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      short_top_modulus:
+        value: 262321.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      short_bottom_modulus:
+        value: 64436.5
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 5078020.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      cracked_top_modulus:
+        value: 56223.9
+        unit: cm^3
+        rel_tol: 1.0e-05
+      cracked_bottom_modulus:
+        value: 53395.4
+        unit: cm^3
+        rel_tol: 1.0e-05
+      deck_modulus:
+        value: 1189580.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+      steel_web_compression:
+        value: 907.715
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_web_compression:
+        value: 900.221
+        unit: mm
+        rel_tol: 1.0e-05
+      least_reinforcement:
+        value: 6619.34
+        unit: mm^2
+        rel_tol: 1.0e-05
+      steel_axis:
+        value: 895.685
+        unit: mm
+        rel_tol: 1.0e-05
+      long_axis:
+        value: 1200.55
+        unit: mm
+        rel_tol: 1.0e-05
+      short_axis:
+        value: 1488.55
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_axis:
+        value: 951.021
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 74072.4
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7644-V6
+  title: Bars without a height
+  kind: reject
+  source: The cracked section needs the place of the bars.
+  inputs:
+    top_flange_width: 18 in
+    top_flange_thickness: 2 in
+    web_depth: 69 in
+    web_thickness: 0.5625 in
+    bottom_flange_width: 20 in
+    bottom_flange_thickness: 2 in
+    deck_width: 114 in
+    deck_thickness: 9 in
+    deck_gap: 2.0 in
+    modular_ratio: 8
+    bar_area: 10.56 in^2
+  expect_error: missing_input
