@@ -685,7 +685,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   'mechanical/A-9412': {
     figure: 'bolt-group', title: 'Fasteners and loads',
     labels: { Fx: 'V_x', Fy: 'V_y', Mz: 'T' },
-    caption: 'A load beside the group also turns it. The fastener farthest from the centre gets the largest force.',
+    caption: 'A load beside the group also turns it. V_y counts upwards, so a load that acts down, as here, has a minus sign.',
   },
   'mechanical/A-9501': {
     figure: 'alu-form-panel', title: 'Panel from behind and in section',
