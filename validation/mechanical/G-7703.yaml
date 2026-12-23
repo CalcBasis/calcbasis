@@ -1,0 +1,276 @@
+calculation: mechanical/G-7703
+cases:
+- id: G-7703-V1
+  title: W24×68 girders with improved welded flange connections
+  kind: published
+  source: 'UFC 4-023-03 (14 July 2009), Table E-8, page 148: greatest plastic rotation of 0.01389 rad for a depth
+    of 23.7 in. Spans and loads are chosen here.'
+  inputs:
+    connection: improved_wuf_bolted_web
+    depth: 23.7 in
+    left_span: 25 ft
+    right_span: 25 ft
+    dead_load: 20.431464112088907 kN/m
+    live_load: 14.593902937206362 kN/m
+    dead_load_factor: '1.2'
+    expected_yield: 55.0 ksi
+    plastic_modulus: 177 in^3
+    inertia: 1830 in^4
+    elastic_modulus: 29000.0 ksi
+    resistance_factor: 0.9
+    plastic_rotation: 0.009 rad
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.655089
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 0.647948
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 1.40417
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_demand:
+        value: 44.6734
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load_capacity:
+        value: 68.1944
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.01389
+        unit: rad
+        rel_tol: 1.0e-05
+      yield_rotation:
+        value: 0.00917185
+        unit: rad
+        rel_tol: 1.0e-05
+      rotation_ratio:
+        value: 1.51442
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 989.917
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drop_limit:
+        value: 175.731
+        unit: mm
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 430.026
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7703-V2
+  title: Unequal spans, weaker connection
+  kind: hand_calculation
+  source: The work of load and hinges is written out for a drop of 1 in.
+  inputs:
+    connection: reduced_beam_section
+    depth: 30 in
+    left_span: 30 ft
+    right_span: 20 ft
+    dead_load: 26.269025286971452 kN/m
+    live_load: 17.512683524647635 kN/m
+    dead_load_factor: '1.2'
+    expected_yield: 55.0 ksi
+    plastic_modulus: 312 in^3
+    inertia: 4470 in^4
+    elastic_modulus: 29000.0 ksi
+    resistance_factor: 0.9
+    connection_moment: 1288.0270509148304 kN*m
+    least_ratio: 3.0
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.619031
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 1.27843
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_demand:
+        value: 51.4942
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load_capacity:
+        value: 83.1852
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.041
+        unit: rad
+        rel_tol: 1.0e-05
+      yield_rotation:
+        value: 0.00794261
+        unit: rad
+        rel_tol: 1.0e-05
+      rotation_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1159.22
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drop_limit:
+        value: 298.354
+        unit: mm
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 615.755
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7703-V3
+  title: Brittle connection, long beams
+  kind: boundary
+  source: Warnings beams_too_weak and too_much_rotation.
+  inputs:
+    connection: split_tee_bolt_tension
+    depth: 21 in
+    left_span: 40 ft
+    right_span: 40 ft
+    dead_load: 23.35024469953018 kN/m
+    live_load: 20.431464112088907 kN/m
+    dead_load_factor: '1.2'
+    expected_yield: 55.0 ksi
+    plastic_modulus: 160 in^3
+    inertia: 1480 in^4
+    elastic_modulus: 29000.0 ksi
+    resistance_factor: 0.9
+    plastic_rotation: 0.02 rad
+  expect:
+    warnings:
+    - beams_too_weak
+    - too_much_rotation
+    results:
+      use:
+        value: 2.45867
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 1.53846
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 1.5484
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_demand:
+        value: 59.2045
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load_capacity:
+        value: 24.0799
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.013
+        unit: rad
+        rel_tol: 1.0e-05
+      yield_rotation:
+        value: 0.0164026
+        unit: rad
+        rel_tol: 1.0e-05
+      rotation_ratio:
+        value: 0.792557
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 894.84
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drop_limit:
+        value: 358.477
+        unit: mm
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 507.702
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7703-V4
+  title: Elastic limit
+  kind: boundary
+  source: With almost no plastic rotation, the increase factor goes to 1.08 + 0.76/0.83 = 2.
+  inputs:
+    connection: wuf
+    depth: 24 in
+    left_span: 25 ft
+    right_span: 25 ft
+    dead_load: 14.593902937206362 kN/m
+    live_load: 7.296951468603181 kN/m
+    dead_load_factor: '1.2'
+    expected_yield: 55.0 ksi
+    plastic_modulus: 200 in^3
+    inertia: 2370 in^4
+    elastic_modulus: 29000.0 ksi
+    resistance_factor: 0.9
+    least_ratio: 0.001
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.547749
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 1.99456
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_demand:
+        value: 42.2072
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load_capacity:
+        value: 77.0558
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rotation_limit:
+        value: 0.0188
+        unit: rad
+        rel_tol: 1.0e-05
+      yield_rotation:
+        value: 0.00800233
+        unit: rad
+        rel_tol: 1.0e-05
+      rotation_ratio:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_moment:
+        value: 1118.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      drop_limit:
+        value: 204.234
+        unit: mm
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 454.392
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7703-V5
+  title: Beam too deep for the older connection
+  kind: reject
+  source: The table leaves no plastic rotation above 71 in.
+  inputs:
+    connection: wuf
+    depth: 72 in
+    left_span: 25 ft
+    right_span: 25 ft
+    dead_load: 14.593902937206362 kN/m
+    live_load: 7.296951468603181 kN/m
+    dead_load_factor: '1.2'
+    expected_yield: 55.0 ksi
+    plastic_modulus: 200 in^3
+    inertia: 2370 in^4
+    elastic_modulus: 29000.0 ksi
+    resistance_factor: 0.9
+  expect_error: out_of_scope

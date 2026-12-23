@@ -1,0 +1,326 @@
+calculation: mechanical/G-7692
+cases:
+- id: G-7692-V1
+  title: Column W14×68 with bending about both axes, manual example 5A-4 (B)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-4 (B), pages 1569 to 1571: M_px = 490 kip·ft, M_py = 157 kip·ft,
+    P_p = 1022 kip, P_ex = 2116 kip and P_ey = 6823 kip. The example scales an allowable stress from a table and
+    finds P_u = 877 kip and a use of 0.833.'
+  inputs:
+    axial_load: 76 kip
+    moment_x: 311 kip*ft
+    moment_y: 34 kip*ft
+    length_x: 17.25 ft
+    length_y: 4 ft
+    length_factor_x: 1.5
+    length_factor_y: 1.5
+    weak_axis: braced
+    moment_shape_x: 0.85
+    moment_shape_y: 0.85
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    area: 20.0 in^2
+    radius_x: 6.01 in
+    radius_y: 2.46 in
+    plastic_modulus_x: 115 in^3
+    plastic_modulus_y: 36.9 in^3
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.851716
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_use:
+        value: 0.837072
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.851716
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_strength:
+        value: 3708.56
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 4544.66
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength_x:
+        value: 663.747
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_strength_y:
+        value: 212.976
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 51.6639
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 105.857
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_x:
+        value: 9539.81
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_y:
+        value: 29724.8
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7692-V2
+  title: Roof girder W12×30, manual example 5A-4 (A)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-4 (A), pages 1566 to 1568: M_px = 183.5 kip·ft, M_mx = 140.6
+    kip·ft, P_p = 449 kip and P_ex = 2992 kip. P_u = 273 kip there, from a scaled table value, and a use of 0.904.'
+  inputs:
+    axial_load: 53.5 kip
+    moment_x: 115 kip*ft
+    moment_y: 0 kip*ft
+    length_x: 17 ft
+    length_y: 17 ft
+    length_factor_x: 0.75
+    length_factor_y: 0.75
+    weak_axis: unbraced
+    moment_shape_x: 0.85
+    moment_shape_y: 0.85
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    area: 8.79 in^2
+    radius_x: 5.21 in
+    radius_y: 1.52 in
+    plastic_modulus_x: 43.1 in^3
+    plastic_modulus_y: 9.56 in^3
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.953157
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_use:
+        value: 0.953157
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.626783
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_strength:
+        value: 971.125
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 1997.38
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength_x:
+        value: 190.661
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_strength_y:
+        value: 54.1534
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 100.658
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 105.857
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_x:
+        value: 12976.7
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_y:
+        value: 1104.53
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7692-V3
+  title: Column with high axial load
+  kind: hand_calculation
+  source: The axial share is above 0.15, so the other section check applies.
+  inputs:
+    axial_load: 400 kip
+    moment_x: 120 kip*ft
+    moment_y: 20 kip*ft
+    length_x: 14 ft
+    length_y: 14 ft
+    length_factor_x: 1.0
+    length_factor_y: 1.0
+    weak_axis: unbraced
+    moment_shape_x: 1
+    moment_shape_y: 1
+    yield_strength: 50 ksi
+    dynamic_factor: 1.19
+    area: 20.0 in^2
+    radius_x: 6.01 in
+    radius_y: 2.46 in
+    plastic_modulus_x: 115 in^3
+    plastic_modulus_y: 36.9 in^3
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.837407
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_use:
+        value: 0.837407
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 0.551926
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_strength:
+        value: 3837.24
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 5822.72
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength_x:
+        value: 761.251
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_strength_y:
+        value: 272.443
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 68.2927
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 93.521
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_x:
+        value: 32587.0
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_y:
+        value: 5459.66
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 451.262
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7692-V4
+  title: Stocky girder with closely set braces
+  kind: boundary
+  source: The unbraced moment strength reaches the plastic moment. Warning overloaded.
+  inputs:
+    axial_load: 60 kip
+    moment_x: 520 kip*ft
+    moment_y: 0 kip*ft
+    length_x: 8 ft
+    length_y: 1.5 ft
+    length_factor_x: 1
+    length_factor_y: 1
+    weak_axis: unbraced
+    moment_shape_x: 1
+    moment_shape_y: 1
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    area: 20.0 in^2
+    radius_x: 6.01 in
+    radius_y: 2.46 in
+    plastic_modulus_x: 115 in^3
+    plastic_modulus_y: 36.9 in^3
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - overloaded
+    results:
+      use:
+        value: 1.12524
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_use:
+        value: 1.12524
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_use:
+        value: 1.06219
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_strength:
+        value: 4433.4
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 4544.66
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength_x:
+        value: 663.747
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_strength_y:
+        value: 212.976
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 15.9734
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 105.857
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_x:
+        value: 99797.7
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_y:
+        value: 475597.0
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7692-V5
+  title: Slender column
+  kind: reject
+  source: The slenderness is above the limit for plastic design.
+  inputs:
+    axial_load: 20 kip
+    moment_x: 30 kip*ft
+    moment_y: 0 kip*ft
+    length_x: 10 ft
+    length_y: 20 ft
+    length_factor_x: 1
+    length_factor_y: 1
+    weak_axis: unbraced
+    moment_shape_x: 1
+    moment_shape_y: 1
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    area: 8.79 in^2
+    radius_x: 5.21 in
+    radius_y: 1.52 in
+    plastic_modulus_x: 43.1 in^3
+    plastic_modulus_y: 9.56 in^3
+    elastic_modulus: 29000.0 ksi
+  expect_error: out_of_scope

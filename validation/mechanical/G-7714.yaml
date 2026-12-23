@@ -1,0 +1,252 @@
+calculation: mechanical/G-7714
+cases:
+- id: G-7714-V1
+  title: Pole of 80 ft for a 161 kV line, medium loading district
+  kind: published
+  source: 'Bulletin 1724E-214, Appendix C, example 1: moment at the ground line 279.9 ft·kip from 203.4 for the
+    wires, 27.2 for the wind on the pole, 18.9 for one-sided vertical load and 30.5 for the second-order effect.
+    The bulletin goes on with the extreme wind case.'
+  inputs:
+    pole_length: 80 ft
+    extra_moment: 25.624959223463463 kN*m
+    second_order_share: 0.15
+    pole_wind: 0.88 kip
+    pole_wind_distance: 39.09090909090909 ft
+    loads:
+    - distance: 0.25 ft
+      force: 0.5375 kip
+    - distance: 9 ft
+      force: 1.005 kip
+    - distance: 15 ft
+      force: 1.005 kip
+    - distance: 21 ft
+      force: 1.005 kip
+    class_tip_load: 4.16 kip
+    class_moment: 43.38617434660481 kN*m
+  expect:
+    no_warnings: true
+    results:
+      needed_tip_load:
+        value: 18.396
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.99413
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_use:
+        value: 0.0917529
+        unit: '1'
+        rel_tol: 1.0e-05
+      ground_moment:
+        value: 379.511
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixity_moment:
+        value: 405.954
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_moment:
+        value: 3.98081
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 3.40157
+        unit: m
+        rel_tol: 1.0e-05
+      embedment_used:
+        value: 3.048
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7714-V2
+  title: Wood pole of class 1 replaced
+  kind: published
+  source: 'Bulletin 1724E-214, Appendix A and example 2: tip load 4500 lb, factor 0.75, steel class S-03.5.'
+  inputs:
+    pole_length: 80 ft
+    extra_moment: 0.0 kN*m
+    second_order_share: 0.15
+    wood_tip_load: 4.5 kip
+    wood_strength_factor: 0.75
+    class_tip_load: 3.51 kip
+    class_moment: 36.60708460494781 kN*m
+  expect:
+    no_warnings: true
+    results:
+      needed_tip_load:
+        value: 15.0127
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.961538
+        unit: '1'
+        rel_tol: 1.0e-05
+      replacement_tip_load:
+        value: 15.0127
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 3.40157
+        unit: m
+        rel_tol: 1.0e-05
+      embedment_used:
+        value: 3.048
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7714-V3
+  title: The same pole for district loads
+  kind: published
+  source: 'Bulletin 1724E-214, Appendix A: 4500 lb times 0.65 is 2925 lb, steel class S-02.9. The use is exactly
+    1.'
+  inputs:
+    pole_length: 80 ft
+    extra_moment: 0.0 kN*m
+    second_order_share: 0.15
+    wood_tip_load: 4.5 kip
+    wood_strength_factor: 0.65
+    class_tip_load: 2.925 kip
+    class_moment: 31.183812811622207 kN*m
+  expect:
+    no_warnings: true
+    results:
+      needed_tip_load:
+        value: 13.011
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      replacement_tip_load:
+        value: 13.011
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 3.40157
+        unit: m
+        rel_tol: 1.0e-05
+      embedment_used:
+        value: 3.048
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7714-V4
+  title: Heavy load near the top
+  kind: boundary
+  source: The moment 5 ft below the top is too large for the class, while the tip load just fits.
+  inputs:
+    pole_length: 60 ft
+    extra_moment: 0.0 kN*m
+    second_order_share: 0.6
+    embedment: 9 ft
+    loads:
+    - distance: 0 ft
+      force: 6.4 kip
+    - distance: 30 ft
+      force: 0.1 kip
+    class_tip_load: 11.0 kip
+    class_moment: 54.23271793325601 kN*m
+  expect:
+    warnings:
+    - class_too_weak
+    results:
+      needed_tip_load:
+        value: 48.8033
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.997403
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_use:
+        value: 1.28
+        unit: '1'
+        rel_tol: 1.0e-05
+      ground_moment:
+        value: 712.618
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixity_moment:
+        value: 754.919
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_moment:
+        value: 69.4179
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 2.55118
+        unit: m
+        rel_tol: 1.0e-05
+      embedment_used:
+        value: 2.7432
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7714-V5
+  title: Wires and replacement together
+  kind: hand_calculation
+  source: The larger tip load counts.
+  inputs:
+    pole_length: 70 ft
+    extra_moment: 0.0 kN*m
+    second_order_share: 0.15
+    pole_wind: 0.6 kip
+    pole_wind_distance: 28 ft
+    loads:
+    - distance: 1 ft
+      force: 0.4 kip
+    - distance: 10 ft
+      force: 1.2 kip
+    wood_tip_load: 3.7 kip
+    wood_strength_factor: 0.75
+  expect:
+    no_warnings: true
+    results:
+      needed_tip_load:
+        value: 12.3438
+        unit: kN
+        rel_tol: 1.0e-05
+      ground_moment:
+        value: 159.688
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixity_moment:
+        value: 171.918
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_moment:
+        value: 2.49471
+        unit: kN*m
+        rel_tol: 1.0e-05
+      replacement_tip_load:
+        value: 12.3438
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 2.97637
+        unit: m
+        rel_tol: 1.0e-05
+      embedment_used:
+        value: 2.7432
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7714-V6
+  title: No load at all
+  kind: reject
+  source: Neither wires nor a wood pole.
+  inputs:
+    pole_length: 80 ft
+    extra_moment: 0.0 kN*m
+    second_order_share: 0.15
+  expect_error: missing_input
+- id: G-7714-V7
+  title: Wire below the ground
+  kind: reject
+  source: The distance runs from the top.
+  inputs:
+    pole_length: 80 ft
+    extra_moment: 0.0 kN*m
+    second_order_share: 0.15
+    loads:
+    - distance: 75 ft
+      force: 1 kip
+  expect_error: invalid_value

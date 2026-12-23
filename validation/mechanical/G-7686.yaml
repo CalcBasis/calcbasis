@@ -1,0 +1,241 @@
+calculation: mechanical/G-7686
+cases:
+- id: G-7686-V1
+  title: 80 ft tower, report Example C4
+  kind: published
+  source: 'MD-20-SHA/UM/5-01 (2020), Example C4 (NCHRP Report 718, Example 1): 0.093 kip on the lamps, 0.529 kip
+    on the pole, 0.622 kip in all and 25.4 kip·ft at the base.'
+  inputs:
+    height: 80 ft
+    road_distance: 100 ft
+    mean_wind: 9 mph
+    base_diameter: 18 in
+    wall_thickness: 0.25 in
+    luminaire_area: 16 ft^2
+    taper: 11.666666666666666 mm/m
+    section_height: 2 ft
+    threshold: 7 ksi
+    bolt_count: 6
+    bolt_circle: 23 in
+    bolt_area: 1.41 in^2
+  expect:
+    no_warnings: true
+    results:
+      base_moment:
+        value: 34.3628
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 2.75885
+        unit: kN
+        rel_tol: 1.0e-05
+      luminaire_force:
+        value: 0.412795
+        unit: kN
+        rel_tol: 1.0e-05
+      pole_force:
+        value: 2.34605
+        unit: kN
+        rel_tol: 1.0e-05
+      base_stress:
+        value: 34.3676
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_use:
+        value: 0.712085
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_stress:
+        value: 43.1072
+        unit: MPa
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.893166
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 32.7068
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_stress:
+        value: 33.7756
+        unit: MPa
+        rel_tol: 1.0e-05
+      pressure_range:
+        value: 0.277706
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7686-V2
+  title: Tower close to the road, windier site
+  kind: hand_calculation
+  source: Category I pressure.
+  inputs:
+    height: 120 ft
+    road_distance: 40 ft
+    mean_wind: 10.5 mph
+    base_diameter: 24 in
+    wall_thickness: 0.3125 in
+    luminaire_area: 20 ft^2
+    taper: 11.666666666666666 mm/m
+    section_height: 3 ft
+    threshold: 10 ksi
+    drag: 1.2
+    bolt_count: 8
+    bolt_circle: 30 in
+    bolt_area: 2.5 in^2
+  expect:
+    no_warnings: true
+    results:
+      base_moment:
+        value: 102.37
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 5.99086
+        unit: kN
+        rel_tol: 1.0e-05
+      luminaire_force:
+        value: 0.578269
+        unit: kN
+        rel_tol: 1.0e-05
+      pole_force:
+        value: 5.4126
+        unit: kN
+        rel_tol: 1.0e-05
+      base_stress:
+        value: 45.9524
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_use:
+        value: 0.666483
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_stress:
+        value: 41.6465
+        unit: MPa
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 0.862903
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 96.9863
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_stress:
+        value: 45.1321
+        unit: MPa
+        rel_tol: 1.0e-05
+      pressure_range:
+        value: 0.311222
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7686-V3
+  title: Windy site, thin tube
+  kind: hand_calculation
+  source: Pressure of 7.2 psf. Warnings above_threshold and bolts_above_threshold.
+  inputs:
+    height: 150 ft
+    road_distance: 200 ft
+    mean_wind: 13 mph
+    base_diameter: 22 in
+    wall_thickness: 0.1875 in
+    luminaire_area: 22 ft^2
+    taper: 8.333333333333332 mm/m
+    threshold: 4.5 ksi
+    bolt_count: 4
+    bolt_circle: 26 in
+    bolt_area: 0.97 in^2
+  expect:
+    warnings:
+    - above_threshold
+    - bolts_above_threshold
+    results:
+      base_moment:
+        value: 153.018
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 7.09002
+        unit: kN
+        rel_tol: 1.0e-05
+      luminaire_force:
+        value: 0.704598
+        unit: kN
+        rel_tol: 1.0e-05
+      pole_force:
+        value: 6.38542
+        unit: kN
+        rel_tol: 1.0e-05
+      base_stress:
+        value: 134.407
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_use:
+        value: 4.33203
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_stress:
+        value: 370.25
+        unit: MPa
+        rel_tol: 1.0e-05
+      bolt_use:
+        value: 7.67146
+        unit: '1'
+        rel_tol: 1.0e-05
+      pressure_range:
+        value: 0.344738
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7686-V4
+  title: Tube of constant diameter without lamps
+  kind: boundary
+  source: No taper and no lamps. Road at a distance equal to the height, so category I.
+  inputs:
+    height: 60 ft
+    road_distance: 60 ft
+    mean_wind: 8 mph
+    base_diameter: 14 in
+    wall_thickness: 0.25 in
+    luminaire_area: 0 ft^2
+    taper: 0.0 mm/m
+  expect:
+    no_warnings: true
+    results:
+      base_moment:
+        value: 20.3576
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 2.22633
+        unit: kN
+        rel_tol: 1.0e-05
+      luminaire_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      pole_force:
+        value: 2.22633
+        unit: kN
+        rel_tol: 1.0e-05
+      base_stress:
+        value: 34.0622
+        unit: MPa
+        rel_tol: 1.0e-05
+      pressure_range:
+        value: 0.311222
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7686-V5
+  title: Taper that closes the tube
+  kind: reject
+  source: The diameter would vanish below the top.
+  inputs:
+    height: 80 ft
+    road_distance: 100 ft
+    mean_wind: 9 mph
+    base_diameter: 18 in
+    wall_thickness: 0.25 in
+    luminaire_area: 16 ft^2
+    taper: 20 mm/m
+  expect_error: invalid_value
