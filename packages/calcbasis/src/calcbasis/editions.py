@@ -94,6 +94,14 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-23",
     ),
     Edition(
+        "ASME B17c-1927",
+        r"B17c-1927\b",
+        None,
+        "https://ntrs.nasa.gov/api/citations/19780018501/downloads/19780018501.pdf",
+        "2026-12-23",
+        note="NASA TM-78927 calls this shaft code obsolete and says that it was withdrawn in 1954.",
+    ),
+    Edition(
         "AWS D1.1:2000",
         r"AWS D1\.1:2000\b",
         "AWS D1.1/D1.1M:2025",

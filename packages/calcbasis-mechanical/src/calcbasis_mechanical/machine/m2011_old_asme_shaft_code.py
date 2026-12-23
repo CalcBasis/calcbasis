@@ -16,8 +16,8 @@ MANUAL = Source(
     license_status="public_domain",
     section="Sections 10.3 to 10.6, table 10-4 and equation 10-31",
     url="https://engineeringlibrary.org/reference/shaft-analysis-air-force-stress-manual",
-    note="Read on 2026-12-23. It repeats the design stresses, the shock and fatigue factors and the diameter formula of the "
-    "ASME Code for Design of Transmission Shafting, B17c-1927.",
+    note="Checked against the text of the ASME Code for Design of Transmission Shafting, B17c-1927, as this manual repeats "
+    "it: the design stresses, the shock and fatigue factors and the diameter formula. Read on 2026-12-23.",
 )
 WITHDRAWN = Source(
     title="Loewenthal, S. H.: Proposed Design Procedure for Transmission Shafting Under Fatigue Loading (NASA TM-78927)",

@@ -108029,7 +108029,7 @@ When to use: Use this only to follow an old drawing or an old textbook example, 
 
 **Methods and sources**
 
-- Stress Analysis Manual (AFFDL-TR-69-42), chapter 10, Transmission Shafting Analysis (Air Force Flight Dynamics Laboratory, 1969 (G. E. Maddux and others)). Status: public_domain. Read on 2026-12-23. It repeats the design stresses, the shock and fatigue factors and the diameter formula of the ASME Code for Design of Transmission Shafting, B17c-1927. <https://engineeringlibrary.org/reference/shaft-analysis-air-force-stress-manual>
+- Stress Analysis Manual (AFFDL-TR-69-42), chapter 10, Transmission Shafting Analysis (Air Force Flight Dynamics Laboratory, 1969 (G. E. Maddux and others)). Status: public_domain. Checked against the text of the ASME Code for Design of Transmission Shafting, B17c-1927, as this manual repeats it: the design stresses, the shock and fatigue factors and the diameter formula. Read on 2026-12-23. <https://engineeringlibrary.org/reference/shaft-analysis-air-force-stress-manual>
 - Loewenthal, S. H.: Proposed Design Procedure for Transmission Shafting Under Fatigue Loading (NASA TM-78927) (NASA, 1978). Status: public_domain. It calls the code obsolete and officially withdrawn in 1954, because it did not take bending fatigue as the main way in which shafts fail. <https://ntrs.nasa.gov/api/citations/19780018501/downloads/19780018501.pdf>
 
 **Verification**: 8 cases (2 boundary, 3 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/M-2011.yaml`](validation/mechanical/M-2011.yaml).

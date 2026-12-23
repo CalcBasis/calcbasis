@@ -3826,7 +3826,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-1317': {
     figure: 'corrosion-fatigue-chart', title: 'Fatigue strength in water over its value in air',
-    labels: { k: 'k', R: 'R_m', one: '1', f: 'fresh water', s: 'salt water', r1: '275', r2: '550', r3: '1240 MPa' },
+    labels: { k: 'k', R: 'R_m' },
     caption: 'The factor k falls with the tensile strength R_m, in fresh water (dark line) and more in salt water (red line). The dots are the test results. The shaded band is the range with a protected surface.',
   },
   'mechanical/M-1319': {
@@ -3961,8 +3961,8 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-2011': {
     figure: 'shaft-code-loads', title: 'Shaft with torque, bending and axial force',
-    labels: { T: 'T', M: 'M', F: 'F', D: 'D', Di: 'D_i' },
-    caption: 'The torque T, the bending moment M and the axial force F act in the same section. The keyway lowers the allowable stress to 75 %.',
+    labels: { T: 'T', M: 'M', F: 'F', D: 'D' },
+    caption: 'The torque T, the bending moment M and the axial force F act in the same section. B is the ratio of the bore to the outside diameter D. The keyway lowers the allowable stress to 75 %.',
   },
   'mechanical/M-2018': {
     figure: 'shaft-end-cone', title: 'Cylindrical and conical shaft end',
