@@ -1,0 +1,133 @@
+calculation: mechanical/G-7149
+cases:
+- id: G-7149-V1
+  title: 'Stiff bearing stiffener: shear governs'
+  kind: hand_calculation
+  source: R = 0.976 − 0.556·0.5 − 0.532·0.2 = 0.5916.
+  inputs:
+    web_depth: 140 mm
+    thickness: 1.4 mm
+    cope_length: 70 mm
+    cope_depth: 28 mm
+    stiffener_inertia: 8 cm^4
+    shear_strength: 18 kN
+    reaction: 9 kN
+  expect:
+    no_warnings: true
+    results:
+      heel_strength:
+        value: 10.6488
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.845166
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.5916
+        unit: '1'
+        rel_tol: 1.0e-05
+      cope_length_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      cope_depth_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiff:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7149-V2
+  title: 'Light stiffener: web crippling governs'
+  kind: hand_calculation
+  source: R = 1.036 − 0.668·0.5 − 0.0505·0.2 = 0.6919.
+  inputs:
+    web_depth: 140 mm
+    thickness: 1.4 mm
+    cope_length: 70 mm
+    cope_depth: 28 mm
+    stiffener_inertia: 3 cm^4
+    crippling_strength: 7 kN
+  expect:
+    no_warnings: true
+    results:
+      heel_strength:
+        value: 4.8433
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.6919
+        unit: '1'
+        rel_tol: 1.0e-05
+      cope_length_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      cope_depth_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiff:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7149-V3
+  title: Stiffener at the limit of 67 000 mm⁴
+  kind: boundary
+  source: 6.7 cm⁴ counts as stiff.
+  inputs:
+    web_depth: 140 mm
+    thickness: 1.4 mm
+    cope_length: 42 mm
+    cope_depth: 21 mm
+    stiffener_inertia: 6.7 cm^4
+    shear_strength: 18 kN
+  expect:
+    no_warnings: true
+    results:
+      heel_strength:
+        value: 13.1292
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.7294
+        unit: '1'
+        rel_tol: 1.0e-05
+      cope_length_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      cope_depth_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiff:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7149-V4
+  title: Cope too deep
+  kind: reject
+  source: d_c/h = 0.43 is above 0.4.
+  inputs:
+    web_depth: 140 mm
+    thickness: 1.4 mm
+    cope_length: 70 mm
+    cope_depth: 60 mm
+    stiffener_inertia: 8 cm^4
+    shear_strength: 18 kN
+  expect_error: out_of_scope
+- id: G-7149-V5
+  title: Wrong strength entered
+  kind: reject
+  source: A light stiffener needs the web crippling strength.
+  inputs:
+    web_depth: 140 mm
+    thickness: 1.4 mm
+    cope_length: 70 mm
+    cope_depth: 28 mm
+    stiffener_inertia: 3 cm^4
+    shear_strength: 18 kN
+  expect_error: missing_input

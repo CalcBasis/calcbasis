@@ -1,0 +1,268 @@
+calculation: mechanical/G-7138
+cases:
+- id: G-7138-V1
+  title: C-section, uniform load in the web
+  kind: hand_calculation
+  source: P_L1 = −P_L2 = 1.5·(m/d)·W = 1.5·18/200·3 kN.
+  inputs:
+    design_basis: LRFD
+    section_type: C
+    depth: 200 mm
+    brace_spacing: 1500 mm
+    shear_centre_distance: 18 mm
+    line_load_y: 2 kN/m
+    member_count: 6
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 0.405
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force:
+        value: 2.43
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_1:
+        value: 0.405
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_2:
+        value: -0.405
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_flange_force:
+        value: 0.405
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_arm:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7138-V2
+  title: Z-section with a skew load on the top flange
+  kind: hand_calculation
+  source: K' = 90/800, e_sx = 10 mm, e_sy = 100 mm.
+  inputs:
+    design_basis: LRFD
+    section_type: Z
+    depth: 200 mm
+    brace_spacing: 1800 mm
+    inertia: 400 cm^4
+    product_of_inertia: 90 cm^4
+    line_load_y: 1.2 kN/m
+    line_load_x: 0.2 kN/m
+    load_offset: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 0.2025
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force:
+        value: 0.2025
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_1:
+        value: -0.0135
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_2:
+        value: 0.2025
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_flange_force:
+        value: 0.2025
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_arm:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 0.1125
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7138-V3
+  title: Point loads near the brace
+  kind: boundary
+  source: Full load at l = 0.3·a, 1.4·(1 − 0.6) of the second and none beyond a.
+  inputs:
+    design_basis: LRFD
+    section_type: C
+    depth: 250 mm
+    brace_spacing: 1500 mm
+    shear_centre_distance: 20 mm
+    point_loads:
+    - distance: 450 mm
+      force_y: 3 kN
+      force_x: 0 kN
+    - distance: 900 mm
+      force_y: 2 kN
+      force_x: 0 kN
+    - distance: 1600 mm
+      force_y: 9 kN
+      force_x: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 0.3296
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force:
+        value: 0.3296
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_1:
+        value: 0.3296
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_2:
+        value: -0.3296
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_flange_force:
+        value: 0.3296
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_arm:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7138-V4
+  title: Stud with wind and axial load, ASD
+  kind: hand_calculation
+  source: 2 % of 20 kN and β_rb = 2·(4 − 2/3)/1000·2·20.
+  inputs:
+    design_basis: ASD
+    section_type: C
+    depth: 150 mm
+    brace_spacing: 1000 mm
+    shear_centre_distance: 16 mm
+    line_load_y: 0.6 kN/m
+    axial_force: 20 kN
+    brace_count: 3
+    member_count: 4
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 0.496
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force:
+        value: 1.984
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_1:
+        value: 0.096
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_2:
+        value: -0.096
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_brace_force:
+        value: 0.4
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 0.266667
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      governing_flange_force:
+        value: 0.096
+        unit: kN
+        rel_tol: 1.0e-05
+      torsion_arm:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7138-V5
+  title: Column, LRFD, one brace
+  kind: hand_calculation
+  source: 1 % of 50 kN and β_rb = 2·(4 − 2)/2000·50/0.75.
+  inputs:
+    design_basis: LRFD
+    section_type: C
+    depth: 200 mm
+    brace_spacing: 2000 mm
+    shear_centre_distance: 18 mm
+    axial_force: 50 kN
+    member: other
+    brace_count: 1
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_1:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      flange_force_2:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      axial_brace_force:
+        value: 0.5
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 0.133333
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      governing_flange_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      torsion_arm:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7138-V6
+  title: Z-section without its inertia
+  kind: reject
+  source: inertia and product_of_inertia are needed.
+  inputs:
+    design_basis: LRFD
+    section_type: Z
+    depth: 200 mm
+    brace_spacing: 1800 mm
+    line_load_y: 1 kN/m
+  expect_error: missing_input
+- id: G-7138-V7
+  title: C-section without the shear centre
+  kind: reject
+  source: shear_centre_distance is needed.
+  inputs:
+    design_basis: LRFD
+    section_type: C
+    depth: 200 mm
+    brace_spacing: 1800 mm
+    line_load_y: 1 kN/m
+  expect_error: missing_input

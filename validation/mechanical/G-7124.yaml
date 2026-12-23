@@ -1,0 +1,345 @@
+calculation: mechanical/G-7124
+cases:
+- id: G-7124-V1
+  title: C-section 9 in × 2.5 in × 0.059 in, compression
+  kind: hand_calculation
+  source: Flange with lip summed from 8000 small pieces, then the stiffness terms worked by hand.
+  inputs:
+    loading: compression
+    depth: 228.6 mm
+    flange_width: 63.5 mm
+    lip_length: 19.63 mm
+    thickness: 1.4986 mm
+    area: 568 mm^2
+    yield_strength: 379 MPa
+  expect:
+    no_warnings: true
+    results:
+      distortional_stress:
+        value: 120.979
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_load:
+        value: 68.7162
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.76996
+        unit: '1'
+        rel_tol: 1.0e-05
+      half_wavelength:
+        value: 725.483
+        unit: mm
+        rel_tol: 1.0e-05
+      used_length:
+        value: 725.483
+        unit: mm
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_restraint:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      flange_elastic_stiffness:
+        value: 680.092
+        unit: N
+        rel_tol: 1.0e-05
+      web_elastic_stiffness:
+        value: 547.374
+        unit: N
+        rel_tol: 1.0e-05
+      flange_geometric_stiffness:
+        value: 4.55097
+        unit: mm^2
+        rel_tol: 1.0e-05
+      web_geometric_stiffness:
+        value: 5.59511
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7124-V2
+  title: The same section in bending
+  kind: cross_check
+  source: Flange with lip summed from 8000 small pieces, then the stiffness terms worked by hand. The finite strip
+    example of AISI design guide CF06-1 gives 0.85·55 ksi = 322 MPa at about 635 mm. This method gives 12 % less
+    at 656 mm.
+  inputs:
+    loading: bending
+    depth: 228.6 mm
+    flange_width: 63.5 mm
+    lip_length: 19.63 mm
+    thickness: 1.4986 mm
+    section_modulus: 37.7 cm^3
+  expect:
+    no_warnings: true
+    results:
+      distortional_stress:
+        value: 283.252
+        unit: MPa
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 10.6786
+        unit: kN*m
+        rel_tol: 1.0e-05
+      half_wavelength:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      used_length:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_restraint:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      flange_elastic_stiffness:
+        value: 981.805
+        unit: N
+        rel_tol: 1.0e-05
+      web_elastic_stiffness:
+        value: 926.613
+        unit: N
+        rel_tol: 1.0e-05
+      flange_geometric_stiffness:
+        value: 5.56822
+        unit: mm^2
+        rel_tol: 1.0e-05
+      web_geometric_stiffness:
+        value: 1.1693
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7124-V3
+  title: Z-section with a lip at 50°
+  kind: hand_calculation
+  source: Flange with lip summed from 8000 small pieces, then the stiffness terms worked by hand. The product of
+    inertia of the lip about its own centre is left out, as in the printed table.
+  inputs:
+    loading: bending
+    depth: 203.2 mm
+    flange_width: 63.5 mm
+    lip_length: 20 mm
+    thickness: 1.8 mm
+    lip_angle: 50 deg
+  expect:
+    no_warnings: true
+    results:
+      distortional_stress:
+        value: 285.849
+        unit: MPa
+        rel_tol: 1.0e-05
+      half_wavelength:
+        value: 501.809
+        unit: mm
+        rel_tol: 1.0e-05
+      used_length:
+        value: 501.809
+        unit: mm
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_restraint:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      flange_elastic_stiffness:
+        value: 2075.0
+        unit: N
+        rel_tol: 1.0e-05
+      web_elastic_stiffness:
+        value: 1879.87
+        unit: N
+        rel_tol: 1.0e-05
+      flange_geometric_stiffness:
+        value: 12.1737
+        unit: mm^2
+        rel_tol: 1.0e-05
+      web_geometric_stiffness:
+        value: 1.66179
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7124-V4
+  title: Joist flange under OSB
+  kind: hand_calculation
+  source: k_φ = 1/(610/(2·90000) + 1/419) = 173 N.
+  inputs:
+    loading: bending
+    depth: 228.6 mm
+    flange_width: 63.5 mm
+    lip_length: 19.63 mm
+    thickness: 1.4986 mm
+    sheathing_rigidity: 90000 N*mm
+    member_spacing: 610 mm
+    connection_stiffness: 419 N
+  expect:
+    no_warnings: true
+    results:
+      distortional_stress:
+        value: 308.951
+        unit: MPa
+        rel_tol: 1.0e-05
+      half_wavelength:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      used_length:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_restraint:
+        value: 173.144
+        unit: N
+        rel_tol: 1.0e-05
+      flange_elastic_stiffness:
+        value: 981.805
+        unit: N
+        rel_tol: 1.0e-05
+      web_elastic_stiffness:
+        value: 926.613
+        unit: N
+        rel_tol: 1.0e-05
+      flange_geometric_stiffness:
+        value: 5.56822
+        unit: mm^2
+        rel_tol: 1.0e-05
+      web_geometric_stiffness:
+        value: 1.1693
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7124-V5
+  title: Braces closer than the half-wavelength
+  kind: boundary
+  source: L = L_m = 400 mm and β reaches its limit of 1.3.
+  inputs:
+    loading: bending
+    depth: 228.6 mm
+    flange_width: 63.5 mm
+    lip_length: 19.63 mm
+    thickness: 1.4986 mm
+    restraint_distance: 400 mm
+    end_moment_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      distortional_stress:
+        value: 541.699
+        unit: MPa
+        rel_tol: 1.0e-05
+      half_wavelength:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      used_length:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_restraint:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      flange_elastic_stiffness:
+        value: 6359.73
+        unit: N
+        rel_tol: 1.0e-05
+      web_elastic_stiffness:
+        value: 1112.29
+        unit: N
+        rel_tol: 1.0e-05
+      flange_geometric_stiffness:
+        value: 14.9706
+        unit: mm^2
+        rel_tol: 1.0e-05
+      web_geometric_stiffness:
+        value: 2.9612
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7124-V6
+  title: Moment gradient between far braces
+  kind: hand_calculation
+  source: β = 1 + 0.4·(656/2000)^0.7·0.5^0.7.
+  inputs:
+    loading: bending
+    depth: 228.6 mm
+    flange_width: 63.5 mm
+    lip_length: 19.63 mm
+    thickness: 1.4986 mm
+    restraint_distance: 2000 mm
+    end_moment_ratio: -0.5
+  expect:
+    no_warnings: true
+    results:
+      distortional_stress:
+        value: 315.209
+        unit: MPa
+        rel_tol: 1.0e-05
+      half_wavelength:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      used_length:
+        value: 655.875
+        unit: mm
+        rel_tol: 1.0e-05
+      gradient_factor:
+        value: 1.11282
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_restraint:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      flange_elastic_stiffness:
+        value: 981.805
+        unit: N
+        rel_tol: 1.0e-05
+      web_elastic_stiffness:
+        value: 926.613
+        unit: N
+        rel_tol: 1.0e-05
+      flange_geometric_stiffness:
+        value: 5.56822
+        unit: mm^2
+        rel_tol: 1.0e-05
+      web_geometric_stiffness:
+        value: 1.1693
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7124-V7
+  title: Sheathing without its joint
+  kind: reject
+  source: All three values are needed.
+  inputs:
+    loading: bending
+    depth: 228.6 mm
+    flange_width: 63.5 mm
+    lip_length: 19.63 mm
+    thickness: 1.4986 mm
+    sheathing_rigidity: 90000 N*mm
+  expect_error: missing_input
+- id: G-7124-V8
+  title: Lip shorter than half the thickness
+  kind: reject
+  source: No lip is left on the centre line.
+  inputs:
+    loading: compression
+    depth: 200 mm
+    flange_width: 60 mm
+    lip_length: 0.5 mm
+    thickness: 1.5 mm
+  expect_error: invalid_value

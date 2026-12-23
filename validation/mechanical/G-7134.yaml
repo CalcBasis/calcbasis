@@ -1,0 +1,178 @@
+calculation: mechanical/G-7134
+cases:
+- id: G-7134-V1
+  title: OSB wall 1.22 × 2.44 m
+  kind: hand_calculation
+  source: v = 8.197 N/mm, ω_1 = 0.656, ω_2 = 0.767, ω_3 = 1, β = 1.91, ρ = 1.05. G = 900 MPa is an assumed value
+    for the example.
+  inputs:
+    shear_force: 10 kN
+    wall_height: 2440 mm
+    wall_length: 1220 mm
+    chord_area: 400 mm^2
+    stud_thickness: 1.092 mm
+    sheathing_thickness: 11 mm
+    fastener_spacing: 100 mm
+    anchor_deformation: 2 mm
+    sheathing: osb_or_canadian_softwood_plywood
+    shear_modulus: 900 MPa
+    amplification: 4
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 14.1166
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_ratio:
+        value: 0.0057855
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplified_deflection:
+        value: 56.4665
+        unit: mm
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 8.19672
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.801314
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 0.968817
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 8.34649
+        unit: mm
+        rel_tol: 1.0e-05
+      anchorage_part:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7134-V2
+  title: Steel sheet of 0.838 mm, F_y = 345 MPa
+  kind: hand_calculation
+  source: β = 1.01·0.838/0.457, ρ = 0.075·0.838/0.457, ω_4 = √(227.5/345), G = 78 000 MPa.
+  inputs:
+    shear_force: 12 kN
+    wall_height: 2440 mm
+    wall_length: 1220 mm
+    chord_area: 400 mm^2
+    stud_thickness: 1.092 mm
+    sheathing_thickness: 0.838 mm
+    fastener_spacing: 50.8 mm
+    anchor_deformation: 1.5 mm
+    sheathing: steel_sheet
+    sheet_yield: 345 MPa
+    nominal_unit_strength: 9 kN/m
+  expect:
+    warnings:
+    - above_nominal
+    results:
+      deflection:
+        value: 9.09642
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_ratio:
+        value: 0.00372804
+        unit: '1'
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 9.83607
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.961576
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 0.682942
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 4.4519
+        unit: mm
+        rel_tol: 1.0e-05
+      anchorage_part:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7134-V3
+  title: Plywood, square wall, stiff hold-down
+  kind: boundary
+  source: ω_1 = ω_2 = 1, ω_3 = √0.5, no anchorage part.
+  inputs:
+    shear_force: 8 kN
+    wall_height: 2440 mm
+    wall_length: 2440 mm
+    chord_area: 300 mm^2
+    stud_thickness: 0.838 mm
+    sheathing_thickness: 12 mm
+    fastener_spacing: 152.4 mm
+    anchor_deformation: 0 mm
+    sheathing: plywood
+    shear_modulus: 620 MPa
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.17133
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_ratio:
+        value: 0.000889888
+        unit: '1'
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 3.27869
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.213684
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 0.581226
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 1.37642
+        unit: mm
+        rel_tol: 1.0e-05
+      anchorage_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7134-V4
+  title: Wood panel without its shear modulus
+  kind: reject
+  source: shear_modulus is needed.
+  inputs:
+    shear_force: 8 kN
+    wall_height: 2440 mm
+    wall_length: 2440 mm
+    chord_area: 300 mm^2
+    stud_thickness: 0.838 mm
+    sheathing_thickness: 12 mm
+    fastener_spacing: 152.4 mm
+    anchor_deformation: 0 mm
+    sheathing: plywood
+  expect_error: missing_input
+- id: G-7134-V5
+  title: Steel sheet without its yield stress
+  kind: reject
+  source: sheet_yield is needed.
+  inputs:
+    shear_force: 8 kN
+    wall_height: 2440 mm
+    wall_length: 2440 mm
+    chord_area: 300 mm^2
+    stud_thickness: 0.838 mm
+    sheathing_thickness: 0.8 mm
+    fastener_spacing: 152.4 mm
+    anchor_deformation: 0 mm
+    sheathing: steel_sheet
+  expect_error: missing_input

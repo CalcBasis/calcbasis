@@ -1,0 +1,229 @@
+calculation: mechanical/G-7141
+cases:
+- id: G-7141-V1
+  title: Z-purlin 203 mm deep, simple span with insulation
+  kind: hand_calculation
+  source: R = 0.65, r = 1 − 0.0004·100 = 0.96, M_n = 0.624·12.
+  inputs:
+    section_type: Z
+    span_type: simple
+    design_basis: LRFD
+    depth: 203 mm
+    flange_width: 63.5 mm
+    flange_flat_width: 52 mm
+    thickness: 1.9 mm
+    local_strength: 12 kN*m
+    span: 7.5 m
+    insulation_thickness: 100 mm
+    moment: 5 kN*m
+    tensile_ratio: 1.2
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 6.7392
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 7.488
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.624
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.741928
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      insulation_factor:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7141-V2
+  title: C-girt at a depth of 6.5 in
+  kind: boundary
+  source: 6.5 in is the last depth with R = 0.70. ASD.
+  inputs:
+    section_type: C
+    span_type: simple
+    design_basis: ASD
+    depth: 6.5 in
+    flange_width: 57.15 mm
+    flange_flat_width: 45 mm
+    thickness: 1.5 mm
+    local_strength: 6 kN*m
+    span: 7.5 m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 2.51497
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 4.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      insulation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7141-V3
+  title: C-purlin 305 mm deep, simple span
+  kind: hand_calculation
+  source: R = 0.40 for a C-section above 216 mm.
+  inputs:
+    section_type: C
+    span_type: simple
+    design_basis: LSD
+    depth: 305 mm
+    flange_width: 70 mm
+    flange_flat_width: 57 mm
+    thickness: 2.4 mm
+    local_strength: 25 kN*m
+    span: 7.5 m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      insulation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7141-V4
+  title: Continuous Z-purlin with laps
+  kind: hand_calculation
+  source: R = 0.70, no reduction for the insulation.
+  inputs:
+    section_type: Z
+    span_type: continuous
+    design_basis: LRFD
+    depth: 254 mm
+    flange_width: 70 mm
+    flange_flat_width: 57 mm
+    thickness: 1.9 mm
+    local_strength: 18 kN*m
+    span: 7.5 m
+    lap_length: 400 mm
+    insulation_thickness: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 11.34
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 12.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      insulation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7141-V5
+  title: Standing seam roof with a tested factor
+  kind: hand_calculation
+  source: M_n = 0.58·12.
+  inputs:
+    section_type: Z
+    span_type: simple
+    design_basis: ASD
+    depth: 203 mm
+    flange_width: 63.5 mm
+    flange_flat_width: 52 mm
+    thickness: 1.9 mm
+    local_strength: 12 kN*m
+    span: 7.5 m
+    panel: standing_seam
+    tested_factor: 0.58
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4.16766
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6.96
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.58
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_factor:
+        value: 0.58
+        unit: '1'
+        rel_tol: 1.0e-05
+      insulation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7141-V6
+  title: Lap too short
+  kind: reject
+  source: 300/254 = 1.18 is below 1.5.
+  inputs:
+    section_type: Z
+    span_type: continuous
+    design_basis: LRFD
+    depth: 254 mm
+    flange_width: 70 mm
+    flange_flat_width: 57 mm
+    thickness: 1.9 mm
+    local_strength: 18 kN*m
+    span: 7.5 m
+    lap_length: 300 mm
+  expect_error: out_of_scope
+- id: G-7141-V7
+  title: Flange too narrow
+  kind: reject
+  source: 50 mm is below 54 mm.
+  inputs:
+    section_type: Z
+    span_type: simple
+    design_basis: LRFD
+    depth: 203 mm
+    flange_width: 50 mm
+    flange_flat_width: 40 mm
+    thickness: 1.9 mm
+    local_strength: 12 kN*m
+    span: 7.5 m
+  expect_error: out_of_scope

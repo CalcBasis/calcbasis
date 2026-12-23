@@ -434,6 +434,265 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1012": {
+        "group": "fits-tolerances",
+        "slug": "m-1012-vector-loop-monte-carlo",
+        "guidance": (
+            "Use this when the dimensions of an assembly lie in a plane at angles to each other, so a "
+            "straight tolerance chain is not enough, or when you want the share of assemblies outside the "
+            "limits. For dimensions in one line mechanical/M-1010 and mechanical/M-1011 are quicker. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-1310": {
+        "group": "machine-fatigue",
+        "slug": "m-1310-critical-plane-fatigue",
+        "guidance": (
+            "Use this when bending, tension and torsion alternate at the same frequency but do not peak "
+            "together, for example a shaft with a phase shift between bending and torque. For stresses in "
+            "phase mechanical/M-1309 is enough. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2108": {
+        "group": "shaft-vibration",
+        "slug": "m-2108-multi-disk-critical-speeds",
+        "guidance": (
+            "Use this for a real rotor: steps, bores and tapers, several disks, more than two bearings, soft "
+            "bearings or overhung wheels with gyroscopic effect. For one disk on a plain shaft "
+            "mechanical/M-2104 is quicker. The bearing stiffness of oil films comes from mechanical/M-3309. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2302": {
+        "group": "shafts",
+        "slug": "m-2302-involute-spline-tolerances",
+        "guidance": (
+            "Use this to pick a standard involute spline and to write its limits for pins or span "
+            "measurement on the drawing. For one free size without tolerances mechanical/M-2301 is enough; "
+            "the strength is in mechanical/M-2307. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2313": {
+        "group": "shafts",
+        "slug": "m-2313-crowned-spline-misalignment",
+        "guidance": (
+            "Use this for a gear coupling or a crowned spline whose axes are at an angle: it shows how few "
+            "teeth carry the load, whether the contact stays on the tooth and which bending moment reaches "
+            "the bearings. For an aligned spline mechanical/M-2307 is enough. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-2410": {
+        "group": "interference-fits",
+        "slug": "m-2410-press-fit-bending-slip",
+        "guidance": (
+            "Use this when a shrunk or pressed hub carries a bending moment or sits on a bending shaft, to "
+            "see whether the joint stays closed at its ends and how much it rubs there. The joint pressure "
+            "itself comes from mechanical/M-2401. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2502": {
+        "group": "shafts",
+        "slug": "m-2502-spiral-pin-shear-force",
+        "guidance": (
+            "Use this to choose a coiled spring pin that holds a hub or lever on a shaft and to get the "
+            "tolerance of the hole. For solid pins take mechanical/M-2501, for the pressure in shaft and hub "
+            "mechanical/M-2503. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2509": {
+        "group": "shafts",
+        "slug": "m-2509-e-clip-dimensions",
+        "guidance": (
+            "Use this for the snap-on retaining washer that is pushed sideways into a groove of a pin or "
+            "thin shaft. For circlips opened with pliers take mechanical/M-2505, for the general strength of "
+            "a groove mechanical/M-2506. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2510": {
+        "group": "shafts",
+        "slug": "m-2510-lock-nut-washer-dimensions",
+        "guidance": (
+            "Use this when a rolling bearing or a hub is held on a shaft by a slotted nut and a tab washer "
+            "and you need the thread, the groove for the inner tab and the room for the nut. The bearing "
+            "itself comes from mechanical/M-3002. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3012": {
+        "group": "rolling-bearings",
+        "slug": "m-3012-tapered-roller-bearing-dimensions",
+        "guidance": (
+            "Use this to turn a dimension series such as 2FB and a bore into the outline of a tapered roller "
+            "bearing, with its contact angle and the load factors e and Y that follow from it. Take the load "
+            "ratings from the catalogue, then use mechanical/M-3006 for the equivalent load and the life. "
+            "For ball bearings and cylindrical roller bearings take mechanical/M-3002. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-3013": {
+        "group": "rolling-bearings",
+        "slug": "m-3013-thrust-ball-bearing-dimensions",
+        "guidance": (
+            "Use this to find the outside diameter and the height of a thrust ball bearing with flat seats "
+            "from its bore and dimension series. A bearing of the kind 511 has the dimension series 11, one "
+            "of the kind 522 has 22. For the load and the speed of the bearing use the catalogue of the "
+            "maker. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3014": {
+        "group": "rolling-bearings",
+        "slug": "m-3014-bearing-sleeve-dimensions",
+        "guidance": (
+            "Use this when a bearing with a tapered bore goes on a plain or stepped shaft and you need the "
+            "sleeve, its thread and how far to drive the bearing up. The nut and the lock washer are in "
+            "mechanical/M-2510. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3015": {
+        "group": "rolling-bearings",
+        "slug": "m-3015-plummer-block-dimensions",
+        "guidance": (
+            "Use this to lay out a base for a split bearing housing and to see which preload its two bolts "
+            "need when the load does not press straight on the base. The bearing itself comes from "
+            "mechanical/M-3002. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3309": {
+        "group": "plain-bearings",
+        "slug": "m-3309-oil-film-stability",
+        "guidance": (
+            "Use this for a light, fast shaft in plain journal bearings when you need the stiffness and "
+            "damping of the oil film, or when a vibration at about half the shaft speed points to oil whirl. "
+            "For film thickness, friction and heat take mechanical/M-3303. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3315": {
+        "group": "plain-bearings",
+        "slug": "m-3315-lubrication-groove-dimensions",
+        "guidance": (
+            "Use this to draw the oil hole and the groove of a bearing bush and to estimate how much oil a "
+            "ring groove needs. The load and the flow that the shaft drives come from mechanical/M-3301. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3316": {
+        "group": "plain-bearings",
+        "slug": "m-3316-bearing-lining-alloys",
+        "guidance": (
+            "Use this to choose the lining of a thin-walled bearing, to see how hard the shaft must be and "
+            "to check a chemical analysis. The standard gives no allowable pressure, so take that from the "
+            "maker. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3408": {
+        "group": "plain-bearings",
+        "slug": "m-3408-wrapped-bush-dimensions",
+        "guidance": (
+            "Use this to choose a rolled plain bearing bush and to see which bore and clearance come out "
+            "after it is pressed into the housing. Whether it carries the load at the speed is checked in "
+            "mechanical/M-3404. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4022": {
+        "group": "cylindrical-gears",
+        "slug": "m-4022-non-circular-gears",
+        "guidance": (
+            "Use this when a drive must speed up and slow down once per turn, for example in packaging or "
+            "weaving machines, and you want the size, the ratio range and a check that the gears can be cut. "
+            "For round gears take mechanical/M-4003. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4023": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4023-face-gear-width-limits",
+        "guidance": (
+            "Use this at the start of a face gear design to see between which radii the teeth can lie. "
+            "Outside they are undercut or run to a point. For bevel gears take mechanical/M-4501. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/M-4106": {
+        "group": "cylindrical-gears",
+        "slug": "m-4106-gear-quality-tolerances",
+        "guidance": (
+            "Use this when a drawing calls for a gear quality such as 7 or 8 after DIN 3962 and you need the "
+            "permitted deviations in micrometres, or when you have an inspection report and want to know "
+            "which quality the gear reaches. For the tooth thickness fit and the backlash take "
+            "mechanical/M-4109. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4109": {
+        "group": "cylindrical-gears",
+        "slug": "m-4109-gear-fit-backlash",
+        "guidance": (
+            "Use this when a drawing gives the tooth thickness fit of both gears, for example cd 25, and you "
+            "need the smallest and largest backlash of the pair. Choose finer series or a finer quality when "
+            "the spread is too large. To go the other way, from a backlash to a span measurement, take "
+            "mechanical/M-4014 and mechanical/M-4012. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4611": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4611-crossed-helical-contact",
+        "guidance": (
+            "Use this after mechanical/M-4610 to see how high the pressure in the point contact of two "
+            "crossed helical gears is. Compare it with test values for the material pair, because wear "
+            "usually decides. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5006": {
+        "group": "springs",
+        "slug": "m-5006-spring-static-stress",
+        "guidance": (
+            "Use this for the stress that a statically loaded spring may have: a compression spring when it "
+            "is pressed solid, an extension spring at its largest load. For alternating loads take "
+            "mechanical/M-5106. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5008": {
+        "group": "springs",
+        "slug": "m-5008-spring-relaxation",
+        "guidance": (
+            "Use this when a spring stays compressed for a long time, above all when it is warm, to see how "
+            "much force is left. For the sizing itself start with mechanical/M-5117. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-5106": {
+        "group": "springs",
+        "slug": "m-5106-spring-fatigue-diagram",
+        "guidance": (
+            "Use this for springs under alternating load when no test values of the wire are at hand; the "
+            "diagrams of the standard are built in. With your own endurance values take mechanical/M-5105. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-5117": {
+        "group": "springs",
+        "slug": "m-5117-compression-spring-check",
+        "guidance": (
+            "Use this to check a finished compression spring in one step and to see which check decides. To "
+            "find the dimensions first take mechanical/M-5102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-7007": {
+        "group": "couplings",
+        "slug": "m-7007-diaphragm-coupling-stress",
+        "guidance": (
+            "Use this for the diaphragm of a dry coupling in a turbine, compressor or test rig drive: how "
+            "stiff it is and whether it survives torque, speed and misalignment together. The size of a "
+            "coupling for a drive comes from mechanical/M-7001. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-8012": {
+        "group": "cams",
+        "slug": "m-8012-globoidal-indexing-cam",
+        "guidance": (
+            "Use this to size an indexing drive with a globoidal cam: it shows whether the pressure angle is "
+            "acceptable, how thick the rollers may be and how hard they press. For a barrel cam take "
+            "mechanical/M-8010. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1001": {
         "group": "fits-tolerances",
         "slug": "m-1001-standard-tolerance-it-grade",

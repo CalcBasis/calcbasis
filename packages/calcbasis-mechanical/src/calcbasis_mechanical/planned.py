@@ -2776,6 +2776,354 @@ _PLANNED = (
         related=('mechanical/G-8503', 'mechanical/G-1101', 'mechanical/G-1407'),
     ),
     PlannedCalculation(
+        id='mechanical/G-7116',
+        name='Web crippling of cold-formed steel C, Z, hat, deck and built-up sections (AISI S100)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Web crippling strength at a support or a concentrated load by AISI S100-16 section G5, with all coefficient tables, the overhang factor and the factor for web holes.'
+        ),
+        methods=('AISI S100-16 G5 and G6, equation G5-1',),
+        keywords=('web crippling AISI S100', 'cold-formed web crippling strength', 'C-section web crippling end one flange', 'Z purlin web crippling support', 'deck web crippling', 'stud joist bearing strength web hole', '美标冷弯型钢 腹板压屈', 'AISI S100 腹板局部承压', '檩条 支座 腹板压屈 美标'),
+        related=('mechanical/G-7109', 'mechanical/G-7008', 'mechanical/G-7113', 'mechanical/G-7108'),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1012",
+        name="Two-dimensional tolerance chain with angles (vector loop, Monte Carlo)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Gap at the end of a plane chain of lengths and angles with tolerances: worst case, root sum square and a Monte Carlo simulation with the share of assemblies outside the limits, and the dimension that matters most."
+        ),
+        methods=("CalcBasis derivation of a plane vector loop, with a seeded Monte Carlo run",),
+        keywords=("Monte Carlo tolerance analysis", "vector loop", "2D tolerance stack-up", "angular tolerance chain", "assembly simulation", "tolerance sensitivity", "reject rate of an assembly", "蒙特卡罗公差分析", "二维尺寸链", "矢量环", "角度尺寸链", "平面尺寸链", "装配公差仿真",),
+        related=("mechanical/M-1010", "mechanical/M-1011", "mechanical/M-1013",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1310",
+        name="Multiaxial fatigue with stresses out of phase (Findley and Dang Van)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue check for normal and shear stresses at a free surface that alternate at the same frequency but not in step, with the critical plane after Findley and the local shear stress after Dang Van, both set from two fatigue limits."
+        ),
+        methods=("Findley and Dang Van criteria",),
+        keywords=("multiaxial fatigue", "non-proportional loading", "critical plane", "Findley criterion", "Dang Van criterion", "out-of-phase bending and torsion", "phase shift", "high cycle fatigue", "biaxial fatigue", "多轴疲劳", "非比例加载", "临界平面法", "弯扭异相", "相位差", "疲劳准则",),
+        related=("mechanical/M-1309", "mechanical/M-1301", "mechanical/M-1302", "mechanical/M-1303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2108",
+        name="Critical speeds of a stepped shaft with several disks and elastic supports",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "First three bending critical speeds of a rotor with steps, tapers and bores, any number of disks with gyroscopic effect and two or more rigid or elastic supports, with the mass of the shaft and shear deflection."
+        ),
+        methods=("Beam elements with gyroscopic disks, checked against NASA TN D-7385",),
+        keywords=("critical speed", "rotor dynamics", "multi-disk rotor", "transfer matrix method", "Prohl method", "gyroscopic effect", "bearing stiffness", "stepped shaft", "bending vibration of a rotor", "whirling speed", "临界转速", "多盘转子", "传递矩阵法", "阶梯轴临界转速", "陀螺效应", "支承刚度",),
+        related=("mechanical/M-2104", "mechanical/M-2105", "mechanical/M-2107", "mechanical/M-3309",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2302",
+        name="Involute splines, 30°: standard sizes, tolerances and measurements (DIN 5480 system)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Teeth, diameters, space width and tooth thickness of involute splines of module 1 to 10 mm, with the tolerance zones of qualities 7 to 10, the clearance of the fit and the limits for pins and for the span over several teeth."
+        ),
+        methods=("IS 3665:1966, tables of 30 degree involute splines (after the draft of DIN 5480)",),
+        keywords=("involute spline", "DIN 5480", "IS 3665", "spline tolerance", "spline fit 9H 8f", "measurement over pins", "span measurement", "effective clearance", "30 degree spline", "渐开线花键", "花键公差", "跨棒距", "公法线长度", "GB/T 3478",),
+        related=("mechanical/M-2301", "mechanical/M-2306", "mechanical/M-2307",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2313",
+        name="Crowned spline or gear coupling under angular misalignment",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Load sharing among the teeth, contact pressure, shift of the contact towards the tooth end, bending moment and friction loss of a crowned external spline that runs at an angle in a straight internal spline."
+        ),
+        methods=("CalcBasis derivation of tilted crowned teeth in a straight internal spline",),
+        keywords=("crowned spline", "gear coupling misalignment", "barrel shaped teeth", "spline angular misalignment", "load sharing of splines", "gear coupling bending moment", "tooth contact of gear couplings", "鼓形齿花键", "鼓形齿联轴器", "齿式联轴器", "角度偏差", "花键载荷分布",),
+        related=("mechanical/M-2307", "mechanical/M-7001", "mechanical/M-7007", "mechanical/M-1401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2410",
+        name="Press fit under bending: opening at the ends and micro-slip",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure left at the ends of a press fit under bending moment and radial force, the least joint pressure against opening, and the length and amount of the micro-slip that causes fretting."
+        ),
+        methods=("CalcBasis derivation of a press fit with bending moment",),
+        keywords=("press fit bending moment", "shrink fit opening", "gaping of a press fit", "fretting of press fits", "micro-slip", "interference fit rotating bending", "hub creep", "过盈配合 弯矩", "过盈连接张开", "微动滑移", "微动磨损", "过盈配合端部",),
+        related=("mechanical/M-2401", "mechanical/M-2402", "mechanical/M-1301", "mechanical/M-2404",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2502",
+        name="Spiral spring pins: size, tolerances and shear force (DIN 7343, DIN 7344)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Dimensions, hole tolerance, preferred lengths and least shear force of coiled spring pins of 0.8 to 16 mm in medium and heavy duty, and the smallest pin for a given force."
+        ),
+        methods=("IS 8379:1977 and IS 8351:1977, spiral pins (derived from DIN 7343 and DIN 7344)",),
+        keywords=("spiral pin", "coiled spring pin", "spring pin shear strength", "roll pin shear load", "DIN 7343", "DIN 7344", "ISO 8750", "ISO 8748", "double shear pin", "弹性圆柱销", "卷制弹性销", "弹性销剪切力", "GB/T 879",),
+        related=("mechanical/M-2501", "mechanical/M-2503", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2509",
+        name="E-type circlips for shafts: size, groove and axial load (DIN 6799)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Size of an E-type circlip (snap-on retaining washer) for a shaft of 1 to 42 mm with groove, tolerances, outside diameter, axial load capacity and speed limit."
+        ),
+        methods=("IS 3075-3:1986, E-type circlips for shafts (in line with DIN 6799)",),
+        keywords=("E-clip size", "E-type circlip", "DIN 6799", "retaining washer groove", "radial retaining ring", "snap-on retaining ring", "E-clip load capacity", "开口挡圈尺寸", "E 形挡圈", "E型卡簧", "GB/T 896", "开口挡圈沟槽",),
+        related=("mechanical/M-2505", "mechanical/M-2506", "mechanical/M-2507", "mechanical/M-1202",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2510",
+        name="Lock nuts and lock washers for rolling bearings, M10 to Tr280 (ISO 2982)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Dimensions and tolerances of slotted lock nuts of the narrow series and their washers with a straight inner tab, the groove in the shaft, the tightening step and the pressure under an axial force."
+        ),
+        methods=("IS 6731:1977, lock nuts and lock washers (conforms to ISO 2982)",),
+        keywords=("bearing lock nut dimensions", "locknut KM", "lock washer MB", "ISO 2982", "DIN 981", "DIN 5406", "tab washer for bearings", "slotted round nut", "shaft groove for lock washer", "圆螺母尺寸", "止动垫圈", "锁紧螺母", "GB/T 812", "GB/T 858", "轴承锁紧螺母",),
+        related=("mechanical/M-2511", "mechanical/M-3213", "mechanical/M-3002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3012",
+        name="Boundary dimensions of metric tapered roller bearings (ISO 355)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Outside diameter, widths of bearing, cone and cup, smallest chamfers, contact angle and cup inside diameter of a single row tapered roller bearing from its bore and dimension series such as 2FB, with the factors e, Y and Y0 that follow from the angle."
+        ),
+        methods=("ISO 355 general plan of tapered roller bearings",),
+        keywords=("tapered roller bearing dimensions", "taper roller bearing size", "ISO 355", "dimension series 2FB", "contact angle tapered roller bearing", "cone width", "cup width", "30206 dimensions", "32210 dimensions", "GB/T 273.1", "GB/T 297", "圆锥滚子轴承尺寸", "圆锥滚子轴承外形尺寸", "圆锥滚子轴承接触角", "圆锥滚子轴承宽度",),
+        related=("mechanical/M-3002", "mechanical/M-3009", "mechanical/M-3006", "mechanical/M-3005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3013",
+        name="Boundary dimensions of thrust ball bearings, single and double direction (ISO 104)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Outside diameter, height and chamfer of a thrust ball bearing with flat seats from its bore and dimension series such as 11, 12, 13, 14 or 22, with the centre washer of double-direction bearings and the next bores of the series."
+        ),
+        methods=("ISO 104 general plan of thrust ball bearings",),
+        keywords=("thrust ball bearing dimensions", "thrust bearing size", "thrust bearing height", "ISO 104", "axial ball bearing dimensions", "double direction thrust bearing", "51105 dimensions", "51208 dimensions", "52206 dimensions", "GB/T 273.2", "GB/T 301", "推力球轴承尺寸", "推力轴承外形尺寸", "双向推力球轴承", "推力轴承高度",),
+        related=("mechanical/M-3002", "mechanical/M-3012", "mechanical/M-3009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3014",
+        name="Adapter and withdrawal sleeves for rolling bearings with a 1:12 taper",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Sleeve for a bearing with tapered bore from bore or shaft diameter and dimension series: length, thread, nut, and the least axial drive-up for a wanted reduction of the bearing clearance."
+        ),
+        methods=("IS 8656:1977 and IS 8657:1977, adapter and withdrawal sleeves (conform to ISO/R 113)",),
+        keywords=("adapter sleeve", "withdrawal sleeve", "H 210 sleeve", "AH sleeve", "tapered bore bearing", "taper 1:12", "axial drive-up", "ISO 113", "ISO 2982-1", "DIN 5415", "DIN 5416", "紧定套", "退卸套", "圆锥孔轴承", "轴向推进量", "GB/T 9160.1",),
+        related=("mechanical/M-2510", "mechanical/M-3002", "mechanical/M-3008", "mechanical/M-3010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3015",
+        name="Plummer block housings: boundary dimensions (ISO 113) and bolt forces",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Centre height, bolt distance, slots and outside dimensions of a plummer block for bearings of 52 to 290 mm outside diameter, with the foot forces and the bolt preload for a load in any direction."
+        ),
+        methods=("ISO 113:1994 (as IS 4773:2002), plummer block housings",),
+        keywords=("plummer block dimensions", "pillow block housing", "split bearing housing", "SN 510 housing", "SNL housing", "ISO 113", "bearing housing bolts", "holding down bolts", "剖分式轴承座", "滚动轴承座尺寸", "立式轴承座", "轴承座地脚螺栓", "GB/T 7813",),
+        related=("mechanical/M-3002", "mechanical/M-3014", "mechanical/M-2510",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3309",
+        name="Oil film stiffness and damping of a journal bearing and onset of oil whirl",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Eight stiffness and damping coefficients of a plain cylindrical journal bearing with the short-bearing theory, the whirl ratio, the largest stable rotor mass, and the speed at which a rigid or elastic rotor starts to whirl in the oil film."
+        ),
+        methods=("Linearised short-bearing film with a stability check",),
+        keywords=("oil whirl", "oil whip", "journal bearing stiffness", "journal bearing damping", "dynamic coefficients", "stability threshold speed", "whirl frequency ratio", "critical mass", "short bearing", "rotor bearing stability", "油膜刚度", "油膜阻尼", "油膜涡动", "油膜振荡", "滑动轴承动特性系数", "失稳转速",),
+        related=("mechanical/M-3303", "mechanical/M-3301", "mechanical/M-2108", "mechanical/M-2104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3315",
+        name="Lubrication holes, grooves and pockets of plain bearings (ISO 12128)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Hole, countersink, groove of type C to J and pocket for the wall thickness of a bearing bush, and the oil that flows out of a ring groove under its supply pressure."
+        ),
+        methods=("ISO 12128:2001 (as IS 15625:2005), lubrication holes, grooves and pockets",),
+        keywords=("lubrication groove", "oil groove", "oil hole", "grease groove", "lubrication pocket", "ISO 12128", "circumferential groove flow", "bearing bush", "润滑油槽", "油孔", "油槽尺寸", "轴套油槽", "供油量",),
+        related=("mechanical/M-3301", "mechanical/M-3308", "mechanical/M-3408",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3316",
+        name="Multilayer materials of plain bearings: composition, hardness and shaft (ISO 4383)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Composition limits, hardness of the bearing metal and least hardness of the shaft for 13 lining alloys, two bronzes with a polymer surface and three overlays, and a check of a measured analysis against them."
+        ),
+        methods=("ISO 4383:2000 (as IS 15620:2005), multilayer materials for plain bearings",),
+        keywords=("bearing metal", "white metal", "babbitt", "lead bronze", "aluminium tin alloy", "bearing lining", "overlay", "shaft hardness for plain bearing", "ISO 4383", "轴承合金", "巴氏合金", "多层轴承材料", "铜铅合金", "铝锡合金", "轴颈硬度",),
+        related=("mechanical/M-3301", "mechanical/M-3408", "mechanical/M-3315",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3408",
+        name="Wrapped bushes for plain bearings: sizes, tolerances and clearance (ISO 3547)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Housing, shaft, wall and width of wrapped (rolled) plain bearing bushes for housings of 6 to 150 mm, with the bore after fitting, the clearance to the shaft, oil hole, groove and checking load."
+        ),
+        methods=("IS 4757:1980, wrapped bushes (conforms to ISO 3547)",),
+        keywords=("wrapped bush", "rolled bushing dimensions", "ISO 3547", "DIN 1494", "DU bush housing bore", "split bush size", "plain bearing bush clearance", "bimetal bush", "卷制衬套", "卷制轴套尺寸", "复合衬套", "GB/T 12613", "衬套座孔", "衬套间隙",),
+        related=("mechanical/M-3404", "mechanical/M-3409", "mechanical/M-3308", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4022",
+        name="Non-circular gears: pitch curves, centre distance and ratio",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Centre distance, pitch curves, ratio range, curvature, undercut and pressure angle of a pair of non-circular gears with one turn to one turn: elliptical gears about their focal points or gears with a sine-shaped transmission function."
+        ),
+        methods=("Pitch curves of non-circular gears, arXiv:1905.02642",),
+        keywords=("non-circular gears", "elliptical gears", "noncircular gear pitch curve", "variable ratio gears", "centrode", "transmission function", "oval gear", "undercut of non-circular gears", "非圆齿轮", "椭圆齿轮", "节曲线", "变传动比齿轮", "传动比函数",),
+        related=("mechanical/M-4003", "mechanical/M-4008", "mechanical/M-4007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4023",
+        name="Face gear drive with a spur pinion: limits of the face width",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Inner and outer limit of the teeth of a face gear (crown gear) that runs with an involute spur pinion: where the teeth are undercut, where they become pointed, and how the pressure angle changes in between."
+        ),
+        methods=("NASA/CR-2000-209909, Handbook on Face Gear Drives With a Spur Involute Pinion",),
+        keywords=("face gear", "crown gear", "face gear drive", "undercut of face gears", "pointed teeth", "face gear inner and outer radius", "Litvin", "contrate gear", "面齿轮", "端面齿轮", "冠齿轮", "面齿轮根切", "齿顶变尖",),
+        related=("mechanical/M-4501", "mechanical/M-4003", "mechanical/M-4022",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4106",
+        name="Tolerances of a cylindrical gear by quality 1 to 12, for example 7 (DIN 3962)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permitted deviations of profile, pitch, run-out, tooth thickness, helix and composite tests of a gear from its module, reference diameter, face width and quality, and the quality that measured deviations reach."
+        ),
+        methods=("DIN 3961 to DIN 3963 tables of gear tolerances, as given in IS 3681",),
+        keywords=("gear tolerance", "gear quality grade", "gear accuracy", "DIN 3961", "DIN 3962", "DIN 3963", "IS 3681", "pitch deviation tolerance", "gear run-out tolerance", "profile deviation", "helix deviation", "double flank composite test", "齿轮精度", "齿轮公差", "齿轮精度等级", "齿距偏差", "齿圈径向跳动", "齿廓偏差", "螺旋线偏差",),
+        related=("mechanical/M-4109", "mechanical/M-4012", "mechanical/M-4101", "mechanical/M-4102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4109",
+        name="Backlash of a gear pair from the tooth thickness fit, for example cd 25 (DIN 3967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tooth thickness allowances and tolerances of pinion and gear from their series, and the smallest and largest theoretical and acceptance backlash with the centre distance tolerance, the skew of the axes and the errors of the teeth."
+        ),
+        methods=("DIN 3967 system of gear fits, as given in IS 3681",),
+        keywords=("gear backlash tolerance", "tooth thickness allowance", "tooth thickness tolerance", "DIN 3967", "DIN 3964", "IS 3681", "cd25", "gear fit system", "centre distance tolerance js7", "acceptance backlash", "齿厚偏差", "齿厚公差", "齿轮侧隙", "齿厚极限偏差", "中心距偏差", "侧隙计算",),
+        related=("mechanical/M-4014", "mechanical/M-4012", "mechanical/M-4101", "mechanical/M-4102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4611",
+        name="Crossed helical gears: contact pressure of the teeth",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact ellipse and largest pressure of two helical gears on crossed shafts at the pitch point and where one pair of teeth carries alone, with the torque for an allowable pressure and the friction loss."
+        ),
+        methods=("CalcBasis derivation from involute helicoids with Hertz theory",),
+        keywords=("crossed helical gears strength", "screw gear contact stress", "point contact gears", "Hertz ellipse of gear teeth", "skew gears load capacity", "交错轴斜齿轮强度", "螺旋齿轮接触应力", "点接触齿轮", "螺旋齿轮承载能力",),
+        related=("mechanical/M-4610", "mechanical/M-1403", "mechanical/M-4212",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5006",
+        name="Permissible static stress of helical springs",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Permissible shear stress of a compression spring at solid length and of an extension spring at its largest load, for cold and hot coiled springs, and the initial tension that can be coiled into an extension spring."
+        ),
+        methods=("IS 7906-1 and IS 7907-1 (after DIN 2089), permissible stresses and initial tension",),
+        keywords=("allowable spring stress", "permissible shear stress of a spring", "initial tension", "initial shear stress", "solid length stress", "hot coiled spring stress", "弹簧许用应力", "弹簧许用切应力", "拉簧初拉力", "初切应力", "压并应力",),
+        related=("mechanical/M-5101", "mechanical/M-5201", "mechanical/M-5202", "mechanical/M-5117",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5008",
+        name="Relaxation of a compression spring at temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Share of its force that a compression spring loses in 48 hours at constant length and temperature, for seven groups of spring wire, and the largest force that keeps the loss below a limit."
+        ),
+        methods=("IS 7906-1 (after DIN 2089-1), relaxation diagrams",),
+        keywords=("spring relaxation", "loss of spring force", "spring creep", "hot setting", "spring at high temperature", "弹簧松弛", "弹簧应力松弛", "弹簧高温", "弹力损失", "弹簧蠕变",),
+        related=("mechanical/M-5006", "mechanical/M-5110", "mechanical/M-5117",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5106",
+        name="Compression spring endurance with the diagrams of the standard",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Safety of a compression spring under alternating load from the fatigue diagrams for cold drawn, oil tempered, valve and stainless spring wire and for hot coiled bars, with or without shot peening."
+        ),
+        methods=("IS 7906-1 (after DIN 2089-1), fatigue strength diagrams",),
+        keywords=("spring fatigue", "Goodman diagram for springs", "spring endurance", "valve spring fatigue", "shot peened spring", "DIN 2089", "IS 7906", "弹簧疲劳", "弹簧疲劳强度图", "弹簧寿命", "喷丸弹簧", "气门弹簧",),
+        related=("mechanical/M-5105", "mechanical/M-5117", "mechanical/M-5107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5117",
+        name="Compression spring: complete check",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "One check of a helical compression spring: rate and lengths, stress at solid length, gaps between the coils, buckling, endurance and natural frequency, with the smallest safety and the check that decides."
+        ),
+        methods=("IS 7906-1 (after DIN 2089-1), all checks of a compression spring",),
+        keywords=("compression spring check", "spring design verification", "spring safety", "helical spring calculation", "spring solid stress", "DIN 2089", "压缩弹簧校核", "弹簧整套校核", "弹簧设计验算", "螺旋弹簧校核",),
+        related=("mechanical/M-5101", "mechanical/M-5006", "mechanical/M-5106", "mechanical/M-5008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-7007",
+        name="Diaphragm coupling: stiffness and stresses of the diaphragm",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Axial, angular and torsional stiffness of one flat or contoured coupling diaphragm, and its steady and alternating stresses under torque, speed, axial travel and angular misalignment."
+        ),
+        methods=("CalcBasis derivation of a coupling diaphragm as a thin plate with large deflections",),
+        keywords=("diaphragm coupling", "membrane coupling", "contoured diaphragm", "flexible diaphragm stress", "axial stiffness of a diaphragm", "angular misalignment stress", "coupling for turbomachinery", "API 671", "膜片联轴器", "膜盘联轴器", "膜盘应力", "膜盘轴向刚度", "角向不对中应力",),
+        related=("mechanical/M-7001", "mechanical/M-7008", "mechanical/M-7010", "mechanical/M-1302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-8012",
+        name="Globoidal indexing cam (roller gear cam): pressure angle, undercut and contact pressure",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest pressure angle, largest roller without undercut, contact pressure and cam torque of an indexing drive with a globoidal cam and a turret with radial cylindrical rollers."
+        ),
+        methods=("CalcBasis derivation of the globoidal cam surface with Hertz theory",),
+        keywords=("globoidal cam", "roller gear cam", "Ferguson index", "indexing drive", "cam indexer", "undercut of cam", "pressure angle of indexing cam", "弧面分度凸轮", "弧面凸轮分度机构", "滚子齿形凸轮", "凸轮分割器", "分度凸轮压力角",),
+        related=("mechanical/M-8001", "mechanical/M-8010", "mechanical/M-8007",),
+    ),
+    PlannedCalculation(
         id="mechanical/S-4104",
         name="Packing factors of random packings",
         tier="cloud",

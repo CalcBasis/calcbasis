@@ -1,0 +1,361 @@
+calculation: mechanical/G-7133
+cases:
+- id: G-7133-V1
+  title: Wall 1.22 × 2.44 m, 33 mil sheet, screws at 50 mm
+  kind: hand_calculation
+  source: tan α = 2, λ = 1.6687, w_e = 536.9 mm, 19 screws in the strip; the screws govern.
+  inputs:
+    load_type: seismic
+    wall_height: 2.44 m
+    wall_length: 1.22 m
+    sheet_thickness: 0.879 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 50 mm
+    screw_strength: 3.4 kN
+    design_basis: LRFD
+    shear_force: 15 kN
+  expect:
+    warnings:
+    - compare_table
+    results:
+      available_strength:
+        value: 23.0542
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.65064
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 38.4237
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_unit_strength:
+        value: 31.4948
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 46.1084
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 92.2169
+        unit: kN
+        rel_tol: 1.0e-05
+      strip_width:
+        value: 536.925
+        unit: mm
+        rel_tol: 1.0e-05
+      strip_slenderness:
+        value: 1.66866
+        unit: '1'
+        rel_tol: 1.0e-05
+      screws_in_strip:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_by_screws:
+        value: 31.4948
+        unit: kN/m
+        rel_tol: 1.0e-05
+      strength_by_yield:
+        value: 52.9221
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7133-V2
+  title: Narrow wall with a finish, h/w = 3.25
+  kind: hand_calculation
+  source: V_n is reduced by 2w/h, and the finish of 2 kN/m counts in the expected strength.
+  inputs:
+    load_type: seismic
+    wall_height: 2.44 m
+    wall_length: 0.75 m
+    sheet_thickness: 0.719 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 100 mm
+    screw_strength: 3.0 kN
+    design_basis: ASD
+    finish_strength: 2 kN/m
+  expect:
+    warnings:
+    - compare_table
+    results:
+      available_strength:
+        value: 3.17099
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 7.92747
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_unit_strength:
+        value: 17.1938
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 9.64234
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 31.3698
+        unit: kN
+        rel_tol: 1.0e-05
+      strip_width:
+        value: 485.248
+        unit: mm
+        rel_tol: 1.0e-05
+      strip_slenderness:
+        value: 0.313523
+        unit: '1'
+        rel_tol: 1.0e-05
+      screws_in_strip:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_by_screws:
+        value: 17.1938
+        unit: kN/m
+        rel_tol: 1.0e-05
+      strength_by_yield:
+        value: 41.8098
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.21632
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7133-V3
+  title: Strong screws, count entered
+  kind: hand_calculation
+  source: 'Eight screws of 20 kN: the sheet yields first.'
+  inputs:
+    load_type: seismic
+    wall_height: 2.4 m
+    wall_length: 1.2 m
+    sheet_thickness: 0.719 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 150 mm
+    screw_strength: 20.0 kN
+    design_basis: LRFD
+    screw_count: 8
+  expect:
+    warnings:
+    - compare_table
+    - sheet_yield
+    results:
+      available_strength:
+        value: 53.284
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 88.8066
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_unit_strength:
+        value: 74.0055
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 106.568
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 213.136
+        unit: kN
+        rel_tol: 1.0e-05
+      strip_width:
+        value: 902.863
+        unit: mm
+        rel_tol: 1.0e-05
+      strip_slenderness:
+        value: 0.226666
+        unit: '1'
+        rel_tol: 1.0e-05
+      screws_in_strip:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_by_screws:
+        value: 79.3059
+        unit: kN/m
+        rel_tol: 1.0e-05
+      strength_by_yield:
+        value: 74.0055
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7133-V4
+  title: Square wall, h/w = 1
+  kind: boundary
+  source: 'The lower limit of the ratio: sin α = cos α.'
+  inputs:
+    load_type: seismic
+    wall_height: 2.4 m
+    wall_length: 2.4 m
+    sheet_thickness: 0.879 mm
+    framing_thickness: 2.5 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 150 mm
+    screw_strength: 3.4 kN
+    design_basis: LRFD
+  expect:
+    warnings:
+    - compare_table
+    results:
+      available_strength:
+        value: 44.126
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 73.5433
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_unit_strength:
+        value: 30.6431
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 88.252
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 88.252
+        unit: kN
+        rel_tol: 1.0e-05
+      strip_width:
+        value: 2468.77
+        unit: mm
+        rel_tol: 1.0e-05
+      strip_slenderness:
+        value: 0.169981
+        unit: '1'
+        rel_tol: 1.0e-05
+      screws_in_strip:
+        value: 23.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_by_screws:
+        value: 30.6431
+        unit: kN/m
+        rel_tol: 1.0e-05
+      strength_by_yield:
+        value: 195.579
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7133-V7
+  title: The first wall under wind
+  kind: hand_calculation
+  source: Factor 1.23 with φ = 0.65 and Ω = 2.00. The end force is V·h/w.
+  inputs:
+    load_type: wind_or_other
+    wall_height: 2.44 m
+    wall_length: 1.22 m
+    sheet_thickness: 0.879 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 50 mm
+    screw_strength: 3.4 kN
+    design_basis: LRFD
+    shear_force: 15 kN
+  expect:
+    warnings:
+    - compare_table
+    results:
+      available_strength:
+        value: 23.0976
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.649419
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 35.5347
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_unit_strength:
+        value: 29.1268
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strip_width:
+        value: 536.925
+        unit: mm
+        rel_tol: 1.0e-05
+      strip_slenderness:
+        value: 1.66866
+        unit: '1'
+        rel_tol: 1.0e-05
+      screws_in_strip:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_by_screws:
+        value: 29.1268
+        unit: kN/m
+        rel_tol: 1.0e-05
+      strength_by_yield:
+        value: 48.943
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7133-V5
+  title: Wall longer than high
+  kind: reject
+  source: h/w = 0.8 is outside the method.
+  inputs:
+    load_type: seismic
+    wall_height: 2.4 m
+    wall_length: 3.0 m
+    sheet_thickness: 0.879 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 50 mm
+    screw_strength: 3.4 kN
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-7133-V6
+  title: Wall shorter than 610 mm
+  kind: reject
+  source: w = 500 mm.
+  inputs:
+    load_type: seismic
+    wall_height: 1.5 m
+    wall_length: 0.5 m
+    sheet_thickness: 0.879 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 50 mm
+    screw_strength: 3.4 kN
+    design_basis: LRFD
+  expect_error: out_of_scope

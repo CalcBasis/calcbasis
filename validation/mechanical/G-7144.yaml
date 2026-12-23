@@ -1,0 +1,215 @@
+calculation: mechanical/G-7144
+cases:
+- id: G-7144-V1
+  title: Arc spot weld between two sheets
+  kind: hand_calculation
+  source: d_a = 16 − 0.91 = 15.09 mm, P_ns = 1.65·0.91·15.09·310.
+  inputs:
+    connection: arc_spot
+    thickness: 0.91 mm
+    tensile_strength: 310 MPa
+    weld_diameter: 16 mm
+    spacing: 305 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 7.02387
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.0377383
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 44.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 23.0291
+        unit: kN/m
+        rel_tol: 1.0e-05
+      effective_size:
+        value: 15.09
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7144-V2
+  title: Fillet weld at L_w/t = 25
+  kind: boundary
+  source: '1 − 0.01·25 = 0.75: both parts of the rule meet.'
+  inputs:
+    connection: fillet
+    thickness: 1.5 mm
+    tensile_strength: 380 MPa
+    weld_length: 37.5 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 16.0312
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 52.5
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_size:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7144-V3
+  title: Short fillet weld
+  kind: hand_calculation
+  source: κ = 1 − 0.01·25/1.5 = 0.8333.
+  inputs:
+    connection: fillet
+    thickness: 1.5 mm
+    tensile_strength: 380 MPa
+    weld_length: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 11.875
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_size:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7144-V4
+  title: Flare groove weld
+  kind: hand_calculation
+  source: P_ns = 0.75·30·1.2·380.
+  inputs:
+    connection: flare_groove
+    thickness: 1.2 mm
+    tensile_strength: 380 MPa
+    weld_length: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 10.26
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 34.5
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_size:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7144-V5
+  title: Top arc seam weld
+  kind: hand_calculation
+  source: κ = (4·450/345 − 1.52)·(0.91/38)^0.33. The flexibility agrees with the form in inches within 0.5 %.
+  inputs:
+    connection: top_arc_seam
+    thickness: 0.91 mm
+    tensile_strength: 450 MPa
+    yield_strength: 345 MPa
+    weld_length: 38 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 16.7914
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.0338135
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 68.4264
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_size:
+        value: 38.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.07907
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7144-V6
+  title: Button punch in a deck of 38 mm
+  kind: hand_calculation
+  source: 0.45 kN; S_s = 30·28.8/(1000·√0.76).
+  inputs:
+    connection: button_punch
+    thickness: 0.76 mm
+    deck_depth: 38 mm
+    spacing: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 0.45
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.991076
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 0.75
+        unit: kN/m
+        rel_tol: 1.0e-05
+- id: G-7144-V7
+  title: Button punch in a deep deck
+  kind: hand_calculation
+  source: No strength is counted above 76.2 mm.
+  inputs:
+    connection: button_punch
+    thickness: 0.91 mm
+    deck_depth: 115 mm
+  expect:
+    warnings:
+    - no_strength
+    results:
+      nominal_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      flexibility:
+        value: 0.905718
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7144-V8
+  title: Arc spot weld on strong steel
+  kind: reject
+  source: F_u = 450 MPa is above 407 MPa.
+  inputs:
+    connection: arc_spot
+    thickness: 0.91 mm
+    tensile_strength: 450 MPa
+    weld_diameter: 16 mm
+  expect_error: out_of_scope
+- id: G-7144-V9
+  title: Weld length missing
+  kind: reject
+  source: weld_length is needed.
+  inputs:
+    connection: fillet
+    thickness: 1.5 mm
+    tensile_strength: 380 MPa
+  expect_error: missing_input
