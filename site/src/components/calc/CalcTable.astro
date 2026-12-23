@@ -1,5 +1,5 @@
 ---
-import { type Calculation, shortId, calcUrl, isOpen } from '../../lib/catalog';
+import { type Calculation, shortId, calcUrl, isOpen, oldEdition } from '../../lib/catalog';
 interface Props { items: Calculation[] }
 const { items } = Astro.props;
 ---
@@ -12,7 +12,7 @@ const { items } = Astro.props;
       {items.map((c) => (
         <tr>
           <td class="mono small">{shortId(c)}</td>
-          <td>{calcUrl(c) ? <a href={calcUrl(c)}>{c.name}</a> : c.name}</td>
+          <td>{calcUrl(c) ? <a href={calcUrl(c)}>{c.name}</a> : c.name}{oldEdition(c) && <> <span class="badge old">{oldEdition(c)}</span></>}</td>
           <td><span class:list={['badge', { solid: isOpen(c) }]}>{isOpen(c) ? 'Open' : 'Cloud'}</span></td>
           <td class="mono small">{c.version ?? '–'}</td>
           <td class="mono small">{c.verification?.cases ?? '–'}</td>

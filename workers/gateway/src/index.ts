@@ -24,7 +24,8 @@ const INSTRUCTIONS =
 	"Workflow: search_calculations, then describe_calculation (read the limitations), then run_calculation. " +
 	"Every dimensioned input needs a unit. If a call is refused (out_of_scope, missing_unit, rate_limited), tell " +
 	"the user what the refusal says; never substitute a number of your own. Pass warnings and the method sources " +
-	"on to the user. If a result looks wrong, use report_issue. This is a free public beta without sign-in: each " +
+	"on to the user. When a result has an edition_notice (or a search result has old_edition), tell the user first " +
+	"that it follows an old edition of the standard and is for reference only. If a result looks wrong, use report_issue. This is a free public beta without sign-in: each " +
 	"network address has a daily allowance, and calculations may still change (every change is in the changelog " +
 	"at https://calcbasis.com/changelog/). " +
 	"Results are for reference only and must be reviewed by a qualified engineer.";
@@ -185,7 +186,8 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 				"defaults used, warnings, method sources, version and a result_hash. Every dimensioned input MUST carry a " +
 				'unit, as {"value": 12, "unit": "mm"} or "12 mm"; bare numbers are only accepted for dimensionless ' +
 				"inputs. Inputs outside the applicability range are refused with status 'error' and a hint that says " +
-				"what to change; no number is returned in that case. Always pass warnings on to the user. " +
+				"what to change; no number is returned in that case. Always pass warnings on to the user, and first of all " +
+				"the edition_notice if there is one: the calculation then follows an old edition of a standard. " +
 				DISCLAIMER,
 			inputSchema: {
 				calculation_id: z.string().describe("Id from search_calculations, for example 'mechanical/B-02-long'."),

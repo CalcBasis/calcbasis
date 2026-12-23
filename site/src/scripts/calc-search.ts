@@ -5,7 +5,7 @@
  */
 import MiniSearch, { type SearchResult } from 'minisearch';
 
-interface Doc { id: string; c: string; n: string; s: string; g: string; k: string; z: string; o: string; r: string; u: string | null; t: 'open' | 'cloud'; rel: string[] }
+interface Doc { id: string; c: string; n: string; s: string; g: string; k: string; z: string; o: string; r: string; u: string | null; t: 'open' | 'cloud'; old?: string; rel: string[] }
 
 const CJK = /[㐀-鿿豈-﫿]/;
 // A CJK run, or a word of letters and digits that may hold "." "-" "/" inside ("B31.3", "1993-1-8", "B-02").
@@ -139,7 +139,7 @@ async function init(root: HTMLElement) {
       ? d.rel.map((id) => byId.get(id)).filter((x): x is Doc => !!x && (!openOnly.checked || x.t === 'open'))
       : [];
     return `<li>
-      <div class="sr-head"><span class="mono small">${esc(d.c)}</span>${title}<span class="badge${d.t === 'open' ? ' solid' : ''}">${d.t === 'open' ? 'Open' : 'Cloud'}</span></div>
+      <div class="sr-head"><span class="mono small">${esc(d.c)}</span>${title}${d.old ? `<span class="badge old">${d.old}</span>` : ''}<span class="badge${d.t === 'open' ? ' solid' : ''}">${d.t === 'open' ? 'Open' : 'Cloud'}</span></div>
       <p class="sr-sum">${esc(clip(d.s, 180))}</p>
       <p class="sr-meta small">${esc(d.g)}${why ? ` · matched in ${why}` : ''}${d.u ? '' : ' · no page yet'}</p>
       ${related.length ? `<p class="sr-related small">Related: ${related.map((x) => (x.u ? `<a href="${x.u}">${esc(x.c)} ${esc(x.n)}</a>` : `${esc(x.c)} ${esc(x.n)}`)).join(' · ')}</p>` : ''}

@@ -1,0 +1,15 @@
+---
+/** Speed limits of the kinds of chain lubrication over the pitch. Slots: a, b, d, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="A chart of the chain speed over the pitch. Three falling lines divide it into four fields, one for each kind of oil supply. The highest field is the darkest.">
+  <Defs />
+  <path d="M70 150.1 L390 202.1 V210.0 L70 210.0 Z" fill="#f6f8f8" stroke="none" /><path d="M70 115.9 L390 167.8 V202.1 L70 150.1 Z" fill="#e6edf0" stroke="none" /><path d="M70 55.8 L390 107.7 V167.8 L70 115.9 Z" fill="#d3dfe5" stroke="none" /><path d="M70 38.0 L390 38.0 V107.7 L70 55.8 Z" fill="#e6b8a5" stroke="none" />
+  <path d="M70 150.1 L390 202.1" stroke="#14232b" stroke-width="2.2" fill="none" /><path d="M70 115.9 L390 167.8" stroke="#14232b" stroke-width="2.2" fill="none" /><path d="M70 55.8 L390 107.7" stroke="#14232b" stroke-width="2.2" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70.0" y1="210.0" x2="410.0" y2="210.0" marker-end="url(#ah)" /><line x1="70.0" y1="210.0" x2="70.0" y2="24.0" marker-end="url(#ah)" /></g>
+  <g class="note"><text x="150" y="194">by hand</text><text x="150" y="155">drip</text><text x="150" y="106">oil bath or disc</text><text x="230" y="54">forced feed</text><text x="62" y="20">speed</text></g>
+  <g class="sym halo"><Sym s={l.a} x="396" y="201.0679403513867" /><Sym s={l.b} x="396" y="172.84509960559146" /><Sym s={l.d} x="396" y="112.73367923269386" /><Sym s={l.p} x="400" y="230" anchor="end" /></g>
+</svg>

@@ -1,0 +1,310 @@
+calculation: mechanical/M-1209
+cases:
+- id: M-1209-P1
+  title: Hole in a flat bar
+  kind: published
+  source: 'McKelvey, Lee, Barkey 2012, example 2: hole of 4 mm in normalized steel of 321 MPa: n = 1.260 and K_t/n
+    = 1.922 with K_t = 2.422.'
+  inputs:
+    rule: fkm
+    notch: plate_hole
+    notch_radius:
+      value: 2
+      unit: mm
+    tensile_strength:
+      value: 270.603
+      unit: MPa
+    stress_concentration: 2.422
+  expect:
+    results:
+      gradient:
+        value: 1.15
+        unit: 1/mm
+        rel_tol: 1.0e-06
+      support_factor:
+        value: 1.26
+        unit: '1'
+        rel_tol: 0.004
+      fatigue_factor:
+        value: 1.922
+        unit: '1'
+        rel_tol: 0.004
+- id: M-1209-H1
+  title: Shoulder of the exercise in the lecture
+  kind: hand_calculation
+  source: '34CrMo4, 50/42 mm, r = 5 mm: t = 4 mm, φ = 1/(4·√0.8 + 2), G'' = 2.3·(1 + φ)/5; yield strength at 50
+    mm 665 MPa.'
+  inputs:
+    notch: shaft_shoulder
+    notch_radius:
+      value: 5
+      unit: mm
+    small_diameter:
+      value: 42
+      unit: mm
+    large_diameter:
+      value: 50
+      unit: mm
+    yield_strength:
+      value: 665.400794103
+      unit: MPa
+    stress_concentration: 1.8
+  expect:
+    results:
+      gradient:
+        value: 0.54247114
+        unit: 1/mm
+        rel_tol: 1.0e-06
+      support_factor:
+        value: 1.04005315
+        unit: '1'
+        rel_tol: 1.0e-06
+      fatigue_factor:
+        value: 1.73068079
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 0.913350985
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_term:
+        value: 0.179285087
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1209-H2
+  title: Groove in torsion, both rules
+  kind: hand_calculation
+  source: 'r = 2 mm: G'' = 0.5/mm. FKM for steel of 900 MPa: n = 1 + √0.5·10^−(0.5 + 0.577·900/2700).'
+  inputs:
+    rule: fkm
+    notch: shaft_groove
+    loading: torsion
+    notch_radius:
+      value: 2
+      unit: mm
+    tensile_strength:
+      value: 900
+      unit: MPa
+  expect:
+    results:
+      gradient:
+        value: 0.5
+        unit: 1/mm
+        rel_tol: 1.0e-06
+      support_factor:
+        value: 1.14359908
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1209-H3
+  title: Hard layer
+  kind: hand_calculation
+  source: 'DIN 743: n = 1 + √1.15·10^−0.7 for a shoulder of 1 mm in torsion.'
+  inputs:
+    notch: shaft_shoulder
+    loading: torsion
+    notch_radius:
+      value: 1
+      unit: mm
+    surface: hard
+  expect:
+    results:
+      support_factor:
+        value: 1.21396805
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1209-H4
+  title: Grey iron, sharp groove
+  kind: hand_calculation
+  source: 'r = 0.5 mm, 60/50 mm, 200 MPa: fourth root above 1/mm.'
+  inputs:
+    rule: fkm
+    material: grey_iron
+    notch: shaft_groove
+    notch_radius:
+      value: 0.5
+      unit: mm
+    small_diameter:
+      value: 50
+      unit: mm
+    large_diameter:
+      value: 60
+      unit: mm
+    tensile_strength:
+      value: 200
+      unit: MPa
+  expect:
+    results:
+      support_factor:
+        value: 2.39696202
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1209-X1
+  title: Two forms of the depth term
+  kind: cross_check
+  source: The lecture writes φ = 1/(√(8·(D − d)/r) + 2), the FKM paper 1/(4·√(t/r) + 2); with t = (D − d)/2 they
+    agree. Checked with 70/60 mm, r = 2 mm.
+  inputs:
+    notch: shaft_groove
+    notch_radius:
+      value: 2
+      unit: mm
+    small_diameter:
+      value: 60
+      unit: mm
+    large_diameter:
+      value: 70
+      unit: mm
+    yield_strength:
+      value: 500
+      unit: MPa
+  expect:
+    results:
+      gradient:
+        value: 1.12012654
+        unit: 1/mm
+        rel_tol: 1.0e-06
+- id: M-1209-X2
+  title: FKM curves meet at 0.1/mm
+  kind: cross_check
+  source: 0.1·10^0.5 = √0.1.
+  inputs:
+    rule: fkm
+    notch: given_gradient
+    stress_gradient:
+      value: 0.1
+      unit: 1/mm
+    tensile_strength:
+      value: 600
+      unit: MPa
+  expect:
+    results:
+      support_factor:
+        value: 1.05994843
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1209-X3
+  title: FKM curves meet at 1/mm
+  kind: cross_check
+  source: Both roots of 1 are 1.
+  inputs:
+    rule: fkm
+    notch: given_gradient
+    stress_gradient:
+      value: 1
+      unit: 1/mm
+    tensile_strength:
+      value: 600
+      unit: MPa
+  expect:
+    results:
+      support_factor:
+        value: 1.18957357
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1209-B1
+  title: Deep notch
+  kind: boundary
+  source: 't = 15 mm above d/4 = 10 mm: φ = 0.'
+  inputs:
+    notch: shaft_groove
+    notch_radius:
+      value: 4
+      unit: mm
+    small_diameter:
+      value: 40
+      unit: mm
+    large_diameter:
+      value: 70
+      unit: mm
+    yield_strength:
+      value: 500
+      unit: MPa
+  expect:
+    results:
+      gradient:
+        value: 0.5
+        unit: 1/mm
+        rel_tol: 1.0e-06
+- id: M-1209-B2
+  title: Very mild notch
+  kind: boundary
+  source: 'K_t = 1.05 is below n: K_f = 1.'
+  inputs:
+    notch: shaft_groove
+    loading: torsion
+    notch_radius:
+      value: 1
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    stress_concentration: 1.05
+  expect:
+    warnings:
+    - no_notch_effect
+    results:
+      fatigue_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sensitivity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-1209-R1
+  title: Flat bar by DIN 743
+  kind: reject
+  source: The standard is for shafts.
+  inputs:
+    notch: plate_hole
+    notch_radius:
+      value: 2
+      unit: mm
+    yield_strength:
+      value: 300
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1209-R2
+  title: No strength
+  kind: reject
+  source: The support depends on it.
+  inputs:
+    notch: shaft_groove
+    loading: torsion
+    notch_radius:
+      value: 2
+      unit: mm
+  expect_error: missing_input
+- id: M-1209-R3
+  title: Diameters swapped
+  kind: reject
+  source: The size at the notch is the smaller one.
+  inputs:
+    notch: shaft_groove
+    notch_radius:
+      value: 2
+      unit: mm
+    small_diameter:
+      value: 60
+      unit: mm
+    large_diameter:
+      value: 50
+      unit: mm
+    yield_strength:
+      value: 300
+      unit: MPa
+  expect_error: invalid_value
+- id: M-1209-R4
+  title: Crack-like notch
+  kind: reject
+  source: r = 0.01 mm.
+  inputs:
+    rule: fkm
+    notch: plate_hole
+    notch_radius:
+      value: 0.01
+      unit: mm
+    tensile_strength:
+      value: 300
+      unit: MPa
+  expect_error: out_of_scope
