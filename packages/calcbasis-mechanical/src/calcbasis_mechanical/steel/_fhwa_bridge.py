@@ -62,6 +62,7 @@ _VOLUMES = {
         41377,
         "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
     ),
+    "temporary_works": (68121, "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)"),
     "curved_tub": (
         42896,
         "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",

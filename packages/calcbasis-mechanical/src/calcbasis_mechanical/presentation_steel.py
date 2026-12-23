@@ -11608,4 +11608,51 @@ STEEL = {
             r"\mu_g = \min(\mu_l; \; \mu_m)",
         ],
     },
+    "mechanical/G-7672": {
+        "group": "steel-systems",
+        "slug": "g-7672-falsework-steel-beam",
+        "featured_case": "G-7672-V1",
+        "guidance": ("Enter the unbraced length of the top flange. Give the web bearing length to check crippling."),
+        "formulas_latex": [
+            r"M = \frac{w L_s^2}{8}, \quad V = \frac{w L_s}{2}",
+            r"f_b = \frac{M}{S}",
+            r"F_b = \frac{12\,000\,000\ \text{psi}}{L d / (b t)} \le 22\,000\ \text{psi}",
+            r"f_v = \frac{V}{d t_w} \le 14\,500\ \text{psi}",
+            r"f_w = \frac{V}{t_w l_w} \le 16\,000\ \text{psi}",
+            r"\delta = \frac{5 w_c L_s^4}{384 E I} \le \frac{L_s}{240}",
+            r"\eta = \max\left( \frac{f_b}{F_b}; \; \frac{f_v}{F_v}; \; \frac{f_w}{F_w}; \; \frac{240 \delta}{L_s} \right)",
+        ],
+    },
+    "mechanical/G-7673": {
+        "group": "steel-systems",
+        "slug": "g-7673-falsework-steel-post",
+        "featured_case": "G-7673-V1",
+        "guidance": (
+            "Use the least radius of gyration. Choose the traffic option for posts over or beside an open road."
+        ),
+        "formulas_latex": [
+            r"F_a = c \left( 16\,000 - 0.38 \left( \frac{L}{r} \right)^2 \right) \text{psi}, \quad \frac{L}{r} \le 120",
+            r"F_b = c \cdot \min\left( \frac{12\,000\,000}{L d / (b t)}; \; 22\,000 \right) \text{psi}",
+            r"c = 1 \text{ or } 1.33 \text{ (with wind)}",
+            r"f_a = \frac{k P}{A}, \quad k = 1.5 \text{ (open road) or } 1",
+            r"f_b = \frac{M}{S}",
+            r"\eta = \frac{f_a}{F_a} + \frac{f_b}{F_b} \le 1",
+            r"P_a = \frac{F_a A}{k}",
+        ],
+    },
+    "mechanical/G-7674": {
+        "group": "steel-systems",
+        "slug": "g-7674-falsework-overturning",
+        "featured_case": "G-7674-V1",
+        "guidance": ("Run it for both directions of the bent. A ratio below 1.2 means external bracing."),
+        "formulas_latex": [
+            r"Q = 1 + 0.2 W \le 10 \quad (W \text{ in ft})",
+            r"p_i = (1.5 + 0.5 i + 0.5 j) Q \ \text{psf}",
+            r"i = 0 \ldots 3 \text{ (from 0, 30, 50, 100 ft)}, \quad j = 0 \ldots 3 \text{ (70 to 100 mph)}",
+            r"F_w = \sum p_i B_f h_i, \quad M_w = \max\left( \sum p_i B_f h_i z_i; \; F_w h \right)",
+            r"H = \max(H_a; \; 0.02 G)",
+            r"M = H h \text{ or } M_w \text{ where } F_w > H",
+            r"SF = \frac{G B}{2 M} \ge 1.2",
+        ],
+    },
 }

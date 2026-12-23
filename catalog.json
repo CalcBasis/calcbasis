@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2187,
+    "available": 2190,
     "hosted": 294,
     "planned": 0
   },
@@ -264765,7 +264765,7 @@
       "group": "steel-systems",
       "slug": "g-7671-steel-buckling-ductility",
       "guidance": "Check each flange, web and wall in turn. Add the member slenderness for braces and struts.",
-      "updated": "2026-12-23T05:41:45+00:00",
+      "updated": "2026-12-23T05:43:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -264782,6 +264782,1013 @@
         }
       ],
       "featured_case": "G-7671-V1"
+    },
+    {
+      "id": "mechanical/G-7672",
+      "name": "Steel falsework beam of unknown grade: allowable stresses and deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending with lateral buckling, shear, web crippling and deflection of a simple beam of used steel whose grade is not known, as for bridge falsework.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the beam, simply supported.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "total_load",
+          "description": "Uniform load of concrete, forms, own weight and construction load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "concrete_load",
+          "description": "Part of the load from the concrete alone, for the deflection.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_c",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Unsupported length of the compression flange. Left out: the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "web_bearing_length",
+          "description": "Length of web at the root of the fillet that carries the support reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_use",
+          "description": "Largest ratio of the checks. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "allowable_bending_stress",
+          "description": "Allowable bending stress in compression.",
+          "unit": "MPa",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "bending_use",
+          "description": "Bending stress over the allowable one.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress on the gross web, depth times thickness.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear stress over the allowable one.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "crippling_stress",
+          "description": "Compression in the web at the support.",
+          "unit": "MPa",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "crippling_use",
+          "description": "Web compression over the allowable one.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection under the concrete alone.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "deflection_use",
+          "description": "Deflection over 1/240 of the span.",
+          "unit": "1",
+          "symbol": "η_δ",
+          "symbol_latex": "η_{\\delta}"
+        },
+        {
+          "name": "reaction",
+          "description": "Support reaction.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment",
+          "description": "Bending moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M = w·L_s²/8; V = w·L_s/2",
+          "latex": "M = \\frac{w L_s^2}{8}, \\quad V = \\frac{w L_s}{2}"
+        },
+        {
+          "text": "f_b = M/S",
+          "latex": "f_b = \\frac{M}{S}"
+        },
+        {
+          "text": "F_b = 12,000,000 psi/(L·d/(b·t)) ≤ 22,000 psi (151.7 MPa)",
+          "latex": "F_b = \\frac{12\\,000\\,000\\ \\text{psi}}{L d / (b t)} \\le 22\\,000\\ \\text{psi}"
+        },
+        {
+          "text": "f_v = V/(d·t_w) ≤ 14,500 psi (100.0 MPa)",
+          "latex": "f_v = \\frac{V}{d t_w} \\le 14\\,500\\ \\text{psi}"
+        },
+        {
+          "text": "f_w = V/(t_w·l_w) ≤ 16,000 psi (110.3 MPa)",
+          "latex": "f_w = \\frac{V}{t_w l_w} \\le 16\\,000\\ \\text{psi}"
+        },
+        {
+          "text": "δ = 5·w_c·L_s⁴/(384·E·I) ≤ L_s/240, E = 200,000 MPa",
+          "latex": "\\delta = \\frac{5 w_c L_s^4}{384 E I} \\le \\frac{L_s}{240}"
+        },
+        {
+          "text": "η = max(f_b/F_b; f_v/F_v; f_w/F_w; 240·δ/L_s)",
+          "latex": "\\eta = \\max\\left( \\frac{f_b}{F_b}; \\; \\frac{f_v}{F_v}; \\; \\frac{f_w}{F_w}; \\; \\frac{240 \\delta}{L_s} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Simple supports and a uniform load.",
+        "Rolled shape without holes, corrosion or damage beyond the limits of the mill standard."
+      ],
+      "limitations": [
+        "For steel of a known grade the normal allowable stresses apply, which are often higher.",
+        "The guide also asks for a total vertical load of at least 4.8 kPa (100 psf) and for extra load from prestressing. Include both in the load.",
+        "Continuous beams, uplift, loads from the side and beams set out of plumb are not covered.",
+        "The guide dates from 1993 and works with allowable stresses. Check the falsework rules of the road authority, which come first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "2.1.2.2 and 2.3.5",
+          "url": "https://rosap.ntl.bts.gov/view/dot/68121",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Allowable stresses for salvaged steel and the deflection limit. Moment, shear and deflection follow from statics."
+        }
+      ],
+      "related": [
+        "mechanical/G-7673",
+        "mechanical/G-7674"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7672.yaml"
+      },
+      "name_zh": "桥梁支架钢梁（旧钢材、牌号不明）：容许应力与挠度",
+      "keywords": [
+        "falsework steel beam design",
+        "salvaged used steel allowable stress unknown grade",
+        "falsework stringer deflection L/240",
+        "bridge temporary works beam",
+        "支架 钢梁 旧钢材 容许应力",
+        "桥梁 现浇支架 型钢 纵梁 计算",
+        "临时结构 钢梁 挠度 L/240"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7672-falsework-steel-beam",
+      "guidance": "Enter the unbraced length of the top flange. Give the web bearing length to check crippling.",
+      "updated": "2026-12-23T05:47:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7672-V1"
+    },
+    {
+      "id": "mechanical/G-7673",
+      "name": "Steel falsework post of unknown grade: compression and bending",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable axial load and combined stress of a falsework post of used steel whose grade is not known, with the higher load next to open traffic.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_load",
+          "description": "Axial load of the post without the increase for traffic.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "unsupported_length",
+          "description": "Unsupported length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Least radius of gyration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "moment",
+          "description": "Bending moment at the same section, with any increase for traffic already in it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Axial load only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus on the compression side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "load_group",
+          "description": "'with_wind' for load groups III and IV, which allow 133 % of the basic stress.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "without_wind",
+            "with_wind"
+          ],
+          "default": {
+            "value": "without_wind",
+            "reason": "Load groups I and II."
+          }
+        },
+        {
+          "name": "at_traffic_opening",
+          "description": "Whether the post carries falsework over or right beside an open road.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No traffic near the post."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "combined_use",
+          "description": "Sum of the axial and bending ratios. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "allowable_axial_load",
+          "description": "Axial load that the post carries without bending, before the increase for traffic.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the post.",
+          "unit": "1",
+          "symbol": "L/r",
+          "symbol_latex": "L/r"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress, with the increase for traffic.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "allowable_axial_stress",
+          "description": "Allowable axial stress.",
+          "unit": "MPa",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "allowable_bending_stress",
+          "description": "Allowable bending stress.",
+          "unit": "MPa",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_use",
+          "description": "Axial ratio.",
+          "unit": "1",
+          "symbol": "η_a",
+          "symbol_latex": "\\eta_a"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_a = c·(16,000 − 0.38·(L/r)²) psi, L/r ≤ 120",
+          "latex": "F_a = c \\left( 16\\,000 - 0.38 \\left( \\frac{L}{r} \\right)^2 \\right) \\text{psi}, \\quad \\frac{L}{r} \\le 120"
+        },
+        {
+          "text": "F_b = c·min(12,000,000/(L·d/(b·t)); 22,000) psi",
+          "latex": "F_b = c \\cdot \\min\\left( \\frac{12\\,000\\,000}{L d / (b t)}; \\; 22\\,000 \\right) \\text{psi}"
+        },
+        {
+          "text": "c = 1 (groups I and II) or 1.33 (groups III and IV, with wind)",
+          "latex": "c = 1 \\text{ or } 1.33 \\text{ (with wind)}"
+        },
+        {
+          "text": "f_a = k·P/A; k = 1.5 beside an open road, 1 elsewhere",
+          "latex": "f_a = \\frac{k P}{A}, \\quad k = 1.5 \\text{ (open road) or } 1"
+        },
+        {
+          "text": "f_b = M/S",
+          "latex": "f_b = \\frac{M}{S}"
+        },
+        {
+          "text": "η = f_a/F_a + f_b/F_b ≤ 1",
+          "latex": "\\eta = \\frac{f_a}{F_a} + \\frac{f_b}{F_b} \\le 1"
+        },
+        {
+          "text": "P_a = F_a·A/k",
+          "latex": "P_a = \\frac{F_a A}{k}"
+        }
+      ],
+      "assumptions": [
+        "The load acts along the axis, apart from the moment that is entered.",
+        "The section has no loss from corrosion, holes or bends."
+      ],
+      "limitations": [
+        "The deflection of the post does not raise the moment in this sum. Add second order moments to the moment.",
+        "Bending about both axes, screw jacks, sand jacks, base plates and splices are not covered.",
+        "A post beside open traffic must also hold 8.9 kN (2,000 lb) sideways at the base and 4.45 kN (1,000 lb) at the cap.",
+        "The guide dates from 1993 and works with allowable stresses. Check the falsework rules of the road authority, which come first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "2.1.2.2, 2.3.2, 2.3.4, 2.3.6 and 2.3.9",
+          "url": "https://rosap.ntl.bts.gov/view/dot/68121",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Allowable stresses for salvaged steel, Table 2.3 and Equation 2-2."
+        }
+      ],
+      "related": [
+        "mechanical/G-7672",
+        "mechanical/G-7674"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7673.yaml"
+      },
+      "name_zh": "桥梁支架钢立柱（旧钢材、牌号不明）：压弯与容许荷载",
+      "keywords": [
+        "falsework post column allowable load",
+        "used steel column unknown grade 16000 - 0.38(L/r)^2",
+        "falsework tower leg combined stress",
+        "shoring steel post near traffic opening",
+        "支架 立柱 钢管 旧钢材 容许荷载",
+        "桥梁 现浇支架 钢立柱 压弯",
+        "临时支墩 长细比 120"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7673-falsework-steel-post",
+      "guidance": "Use the least radius of gyration. Choose the traffic option for posts over or beside an open road.",
+      "updated": "2026-12-23T05:47:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7673-V1"
+    },
+    {
+      "id": "mechanical/G-7674",
+      "name": "Bridge falsework: wind, least horizontal load and overturning",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind on a falsework bent or tower by height zone, the least horizontal load of 2 % and the safety against overturning with and without the concrete.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the falsework to the top of its posts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "structure_depth",
+          "description": "Depth of the bridge above that is exposed to wind and not held elsewhere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The bridge is held or not there.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "face_width",
+          "description": "Width of the face that the wind meets, for the gross area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_{f}"
+        },
+        {
+          "name": "system_width",
+          "description": "Width of the falsework in the direction of the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "base_width",
+          "description": "Distance between the outer supports in the direction of the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "falsework_weight",
+          "description": "Weight of the falsework and forms.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_f",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_f"
+        },
+        {
+          "name": "supported_weight",
+          "description": "Weight of the concrete that it carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_{c}"
+        },
+        {
+          "name": "horizontal_load",
+          "description": "Actual horizontal load from equipment and work, without wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The least load governs.",
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{a}"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Basic wind speed of the guide (fastest mile), 31, 36, 40 or 45 m/s.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "70_mph",
+            "80_mph",
+            "90_mph",
+            "100_mph"
+          ]
+        },
+        {
+          "name": "at_traffic_opening",
+          "description": "Whether the falsework stands over or beside an open road.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No traffic near the falsework."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_ratio",
+          "description": "Lower ratio of resisting to overturning moment. At least 1.2.",
+          "unit": "1",
+          "symbol": "SF",
+          "symbol_latex": "SF"
+        },
+        {
+          "name": "loaded_ratio",
+          "description": "Ratio with the concrete.",
+          "unit": "1",
+          "symbol": "SF_1",
+          "symbol_latex": "\\mathrm{SF}_{1}"
+        },
+        {
+          "name": "unloaded_ratio",
+          "description": "Ratio without the concrete.",
+          "unit": "1",
+          "symbol": "SF_2",
+          "symbol_latex": "\\mathrm{SF}_{2}"
+        },
+        {
+          "name": "wind_force",
+          "description": "Wind force.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "horizontal_design_load",
+          "description": "Horizontal design load without wind, with the concrete.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment with the concrete.",
+          "unit": "kN*m",
+          "symbol": "M_o",
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "unloaded_overturning_moment",
+          "description": "Overturning moment without the concrete.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "bracing_moment",
+          "description": "Moment for the external bracing. 0 where none is needed.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "greatest_wind_pressure",
+          "description": "Wind pressure in the highest zone.",
+          "unit": "kPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "width_factor",
+          "description": "Width factor of the wind pressure.",
+          "unit": "1",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q = 1 + 0.2·W ≤ 10 (W in ft)",
+          "latex": "Q = 1 + 0.2 W \\le 10 \\quad (W \\text{ in ft})"
+        },
+        {
+          "text": "p_i = (1.5 + 0.5·i + 0.5·j)·Q psf; 5 psf more beside an open road",
+          "latex": "p_i = (1.5 + 0.5 i + 0.5 j) Q \\ \\text{psf}"
+        },
+        {
+          "text": "i = 0, 1, 2, 3 for heights from 0, 30, 50 and 100 ft; j = 0, 1, 2, 3 for 70, 80, 90 and 100 mph",
+          "latex": "i = 0 \\ldots 3 \\text{ (from 0, 30, 50, 100 ft)}, \\quad j = 0 \\ldots 3 \\text{ (70 to 100 mph)}"
+        },
+        {
+          "text": "F_w = Σ p_i·B_f·h_i; M_w = max(Σ p_i·B_f·h_i·z_i; F_w·h)",
+          "latex": "F_w = \\sum p_i B_f h_i, \\quad M_w = \\max\\left( \\sum p_i B_f h_i z_i; \\; F_w h \\right)"
+        },
+        {
+          "text": "H = max(H_a; 0.02·G), G = G_f + G_c or G_f",
+          "latex": "H = \\max(H_a; \\; 0.02 G)"
+        },
+        {
+          "text": "M = H·h, or M_w where F_w is larger than H",
+          "latex": "M = H h \\text{ or } M_w \\text{ where } F_w > H"
+        },
+        {
+          "text": "SF = G·B/(2·M) ≥ 1.2",
+          "latex": "SF = \\frac{G B}{2 M} \\ge 1.2"
+        }
+      ],
+      "assumptions": [
+        "The weight acts at the middle of the base and the falsework tips as one body.",
+        "All horizontal loads except wind act at the top of the posts. Wind acts at the middle of each zone, but its moment is not taken below that of the whole force at the top of the posts."
+      ],
+      "limitations": [
+        "Not for heavy shoring towers with legs above 130 kN (30 kip), whose own wind load comes from a building code.",
+        "The gross area is used. Areas between posts without diagonal bracing may be left out of the face width.",
+        "Stream flow, foundations, uplift of single posts and the strength of the bracing are not covered. Bracing against collapse must take the full horizontal design load with no concrete in place.",
+        "The guide dates from 1993 and works with allowable stresses. Check the falsework rules of the road authority, which come first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "2.2.1, 2.2.5.1, 2.3.3 and commentary",
+          "url": "https://rosap.ntl.bts.gov/view/dot/68121",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Table 2.2 with its note on Q. The rule in the first line of the pressures reproduces all 16 entries of the table."
+        }
+      ],
+      "related": [
+        "mechanical/G-7672",
+        "mechanical/G-7673"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7674.yaml"
+      },
+      "name_zh": "桥梁支架抗倾覆：风荷载、最小水平荷载与稳定系数",
+      "keywords": [
+        "falsework overturning stability",
+        "falsework wind pressure height zone",
+        "falsework minimum horizontal load 2 percent",
+        "shoring tower stability external bracing",
+        "支架 抗倾覆 稳定 风荷载",
+        "桥梁 现浇支架 水平荷载 2%",
+        "临时支墩 倾覆 安全系数 1.2"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7674-falsework-overturning",
+      "guidance": "Run it for both directions of the bent. A ratio below 1.2 means external bracing.",
+      "updated": "2026-12-23T05:47:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7674-V1"
     },
     {
       "id": "mechanical/G-8001",
