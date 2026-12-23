@@ -434,6 +434,271 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1009": {
+        "group": "fits-tolerances",
+        "slug": "m-1009-casting-general-tolerances",
+        "guidance": (
+            "Use this for casting dimensions that have no tolerance on the drawing, and for the machining "
+            "allowance and draft of steel castings. For machined parts take mechanical/M-1007. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/M-1019": {
+        "group": "fits-tolerances",
+        "slug": "m-1019-large-size-fits",
+        "guidance": (
+            "Use this for limits and fits above 3150 mm up to 10000 mm. For smaller sizes take "
+            "mechanical/M-1002, for the change of a fit with temperature mechanical/M-1014. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/M-1020": {
+        "group": "fits-tolerances",
+        "slug": "m-1020-open-die-forging-allowance",
+        "guidance": (
+            "Use this for the forged size of shafts, flat bars, discs and rings from open die forging. For "
+            "castings take mechanical/M-1009. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1021": {
+        "group": "fits-tolerances",
+        "slug": "m-1021-cone-tolerance-standard-taper",
+        "guidance": (
+            "Use this for standard tapers and for the tolerance of a cone angle. For the geometry of any "
+            "cone take mechanical/M-1018. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2022": {
+        "group": "shafts",
+        "slug": "m-2022-propeller-shaft",
+        "guidance": (
+            "Use this for the propeller shaft of a small vessel. For the torsion of any other shaft take "
+            "mechanical/M-2005, for keys of cylindrical shaft ends mechanical/M-2201. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/M-2023": {
+        "group": "shafts",
+        "slug": "m-2023-threaded-centre-hole",
+        "guidance": (
+            "Use this for the tapped centre hole in the end of a motor or gearbox shaft. For centre holes "
+            "without a thread take mechanical/M-2019. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2318": {
+        "group": "shafts",
+        "slug": "m-2318-machine-tool-spline",
+        "guidance": (
+            "Use this for splines of machine tools with 4 or 6 teeth, with undercuts for hobbing, milling or "
+            "grinding. For splines to ISO 14 take mechanical/M-2304, for the strength mechanical/M-2307. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2512": {
+        "group": "fits-tolerances",
+        "slug": "m-2512-thread-run-out",
+        "guidance": (
+            "Use this for the thread end of a screw or shaft and for the depth of a blind tapped hole. For "
+            "the relief groove of a ground shoulder take mechanical/M-1207, for the strength of the thread "
+            "mechanical/B-07. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2513": {
+        "group": "shafts",
+        "slug": "m-2513-grooved-pins",
+        "guidance": (
+            "Use this for grooved pins. For smooth parallel and taper pins take mechanical/M-2501, for "
+            "spiral spring pins mechanical/M-2502, for the pressure in shaft and hub mechanical/M-2503. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2514": {
+        "group": "fits-tolerances",
+        "slug": "m-2514-t-slot-nut",
+        "guidance": (
+            "Use this to choose a T-nut and to check the slot of a machine table under a clamping bolt. For "
+            "the bolt itself take mechanical/B-01. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3016": {
+        "group": "rolling-bearings",
+        "slug": "m-3016-bearing-chamfer-fillet",
+        "guidance": (
+            "Use this for the chamfer of a rolling bearing and the fillet of its seat. For the boundary "
+            "dimensions take mechanical/M-3002. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3017": {
+        "group": "rolling-bearings",
+        "slug": "m-3017-locating-snap-ring",
+        "guidance": (
+            "Use this for bearings with a snap ring groove in the outer ring (suffix N or NR). For circlips "
+            "on shafts and in bores take mechanical/M-2505, for the size of the bearing mechanical/M-3002. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3120": {
+        "group": "rolling-bearings",
+        "slug": "m-3120-slewing-ring-static",
+        "guidance": (
+            "Use this for a slewing ring, yaw or pitch bearing under a tilting moment. For the bolts of any "
+            "other round flange take the bolt group calculations. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3411": {
+        "group": "plain-bearings",
+        "slug": "m-3411-thick-walled-bush",
+        "guidance": (
+            "Use this for solid bushes, plain or with a flange. For rolled bushes take mechanical/M-3408, "
+            "for the bore after pressing into a real housing mechanical/M-3409, for pressure and speed "
+            "mechanical/M-3404. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3412": {
+        "group": "plain-bearings",
+        "slug": "m-3412-half-bearing-shell",
+        "guidance": (
+            "Use this for the thin steel-backed shells of connecting rods and crankshafts. For solid bushes "
+            "take mechanical/M-3411, for the running clearance mechanical/M-3308, for the oil film "
+            "mechanical/M-3301. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3508": {
+        "group": "linear-motion",
+        "slug": "m-3508-ball-screw-accuracy",
+        "guidance": (
+            "Use this for the accuracy of a ball screw: travel deviation, run-out and preload torque by "
+            "tolerance grade. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3509": {
+        "group": "linear-motion",
+        "slug": "m-3509-trapezoidal-thread-tolerances",
+        "guidance": (
+            "Use this for the dimensions, tolerances and play of a Tr thread. For the torque and efficiency "
+            "of the screw take mechanical/B-54, for ball screws mechanical/M-3508. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-3510": {
+        "group": "linear-motion",
+        "slug": "m-3510-buttress-thread",
+        "guidance": (
+            "Use this for screws loaded in one direction, such as press spindles. For trapezoidal threads "
+            "take mechanical/M-3509, for efficiency and strength of a power screw mechanical/B-54. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-3511": {
+        "group": "linear-motion",
+        "slug": "m-3511-knuckle-thread",
+        "guidance": (
+            "Use this for round threads of couplings, valves and hooks that must stand dirt and knocks. For "
+            "trapezoidal threads take mechanical/M-3509, for buttress threads mechanical/M-3510. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/M-4001": {
+        "group": "cylindrical-gears",
+        "slug": "m-4001-module-basic-rack",
+        "guidance": (
+            "Use this for the standard module and the dimensions of the basic rack. For the dimensions of a "
+            "gear take mechanical/M-4003. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6008": {
+        "group": "belt-drives",
+        "slug": "m-6008-flat-belt-selection",
+        "guidance": (
+            "Use this to choose the plies and the width of a rubber flat belt. For V-belts take the V-belt "
+            "calculations, for the tensions mechanical/M-6003. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6110": {
+        "group": "belt-drives",
+        "slug": "m-6110-automotive-v-belt",
+        "guidance": (
+            "Use this for the V-belt that drives alternator, fan and pumps of an engine. For industrial "
+            "V-belts take mechanical/M-6102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6111": {
+        "group": "belt-drives",
+        "slug": "m-6111-v-ribbed-belt",
+        "guidance": (
+            "Use this for V-ribbed (poly-V) belts and their pulleys. For classical and narrow V-belt pulleys "
+            "take mechanical/M-6101, for automotive V-belts mechanical/M-6110. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-6112": {
+        "group": "belt-drives",
+        "slug": "m-6112-variable-speed-v-belt",
+        "guidance": (
+            "Use this for the wide belts HG to HO of combine harvesters and other variators. For the speeds "
+            "and belt length of a variable drive take mechanical/M-6108. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6316": {
+        "group": "chain-drives",
+        "slug": "m-6316-double-pitch-chain",
+        "guidance": (
+            "Use this for double-pitch conveyor and transmission chains and their sprockets. For short-pitch "
+            "chains take mechanical/M-6301. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6317": {
+        "group": "chain-drives",
+        "slug": "m-6317-leaf-chain",
+        "guidance": (
+            "Use this for the leaf chains of fork-lift masts and counterweights. For roller chain drives "
+            "take mechanical/M-6301, for round link chain mechanical/M-6414. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-6318": {
+        "group": "chain-drives",
+        "slug": "m-6318-agricultural-roller-chain",
+        "guidance": (
+            "Use this for the steel chains S and C of farm machines and light conveyors. For precision "
+            "roller chains take mechanical/M-6301, for double-pitch chains mechanical/M-6316. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/M-6412": {
+        "group": "ropes-hoists",
+        "slug": "m-6412-ramshorn-hook",
+        "guidance": (
+            "Use this for double hooks from 40 t to 250 t. For single hooks take mechanical/M-6410. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-6413": {
+        "group": "ropes-hoists",
+        "slug": "m-6413-wire-rope-sling",
+        "guidance": (
+            "Use this for the safe working load of a wire rope sling, or to select its rope. For chain "
+            "slings take mechanical/M-6314, for the breaking force of a rope mechanical/M-6409. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/M-6414": {
+        "group": "ropes-hoists",
+        "slug": "m-6414-short-link-chain",
+        "guidance": (
+            "Use this for the size, dimensions and tolerances of grade 6 round link chain, above all the "
+            "calibrated chain of hoists. For chain slings, higher grades and worn chain take "
+            "mechanical/M-6314. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6415": {
+        "group": "ropes-hoists",
+        "slug": "m-6415-wire-rope-thimble",
+        "guidance": (
+            "Use this for the thimble in the eye of a wire rope. For the breaking force of the rope take "
+            "mechanical/M-6409, for slings mechanical/M-6413. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1103": {
         "group": "machine-fatigue",
         "slug": "m-1103-quenched-tempered-steels",
