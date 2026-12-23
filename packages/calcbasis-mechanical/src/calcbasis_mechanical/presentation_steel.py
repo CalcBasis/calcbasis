@@ -12359,4 +12359,30 @@ STEEL = {
             r"\delta_a = 0.15 x_f",
         ],
     },
+    "mechanical/G-7715": {
+        "group": "steel-plates",
+        "slug": "g-7715-diagonal-tension-web",
+        "featured_case": "G-7715-V1",
+        "guidance": (
+            "Enter the shear at working or factored level, because the share of diagonal tension grows with the load and results do not scale."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{V}{h_e t}, \quad k = \tanh\left(0.5 \log_{10} \frac{\tau}{\tau_c}\right), \quad k = 0 \text{ if } \tau \le \tau_c",
+            r"\tau_c = k_s E \left(\frac{t}{s}\right)^2 \left[R_1 + \frac{R_2 - R_1}{2} \left(\frac{s}{l}\right)^3\right]",
+            r"k_s = \frac{\pi^2 (5.34 + 4 (s/l)^2)}{12 (1 - \nu^2)}",
+            r"A_e = \frac{A_U}{1 + (e/\rho)^2}, \quad r_U = \frac{A_e}{d t} + 0.5 (1 - k)",
+            r"r_F = \frac{2 A_F}{h_e t} + 0.5 (1 - k)",
+            r"\sigma_U = \frac{k \tau \tan \alpha}{r_U}, \quad \sigma_F = \frac{k \tau \cot \alpha}{r_F}, \quad P_U = \sigma_U A_e",
+            r"\tan^2 \alpha = \frac{E \varepsilon + \sigma_F}{E \varepsilon + \sigma_U}",
+            r"E \varepsilon = \tau \left[\frac{2 k}{\sin 2\alpha} + (1 - k)(1 + \nu) \sin 2\alpha\right]",
+            r"\sigma_m = \sigma_U \left[1 + (1 - k)\left(0.78 - 0.65 \min\left(1, \frac{d}{h_U}\right)\right)\right]",
+            r"\lambda_U = \frac{h_U}{\rho \sqrt{1 + k^2 (3 - 2 d/h_U)}} \text{ (pairs)}",
+            r"\lambda_U = \frac{h_U}{2 \rho} \text{ (one side)}, \quad \sigma_E = \frac{\pi^2 E}{\lambda_U^2}",
+            r"\sigma_1 = \left[\frac{2 k \tau}{\sin 2\alpha} + \tau (1 - k) \sin 2\alpha\right] (1 + k C_2)",
+            r"\begin{aligned} \sigma_2 &= -\tau (1 - k) \sin 2\alpha \, (1 + k C_2) \\ \sigma_v &= \sqrt{\sigma_1^2 - \sigma_1 \sigma_2 + \sigma_2^2} \end{aligned}",
+            r"q_R = \frac{V}{h_e} (1 + 0.414 k), \quad M_F = \frac{k V d^2 \tan \alpha}{12 h_e}",
+            r"\frac{1}{g} = 1 - k + \frac{k}{2 (1 + \nu)} \left(\frac{4}{\sin^2 2\alpha} + \frac{\tan^2 \alpha}{r_U} + \frac{\cot^2 \alpha}{r_F}\right)",
+            r"\omega_d = 0.7 d \sqrt[4]{\frac{t}{h_e I_s}}",
+        ],
+    },
 }

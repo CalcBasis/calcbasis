@@ -574,7 +574,7 @@
     }
   },
   "counts": {
-    "available": 2244,
+    "available": 2245,
     "hosted": 387,
     "planned": 0
   },
@@ -286090,6 +286090,612 @@
         }
       ],
       "featured_case": "G-7714-V1"
+    },
+    {
+      "id": "mechanical/G-7715",
+      "name": "Thin web in incomplete diagonal tension: stiffener force, web stress and flange forces, NACA TN 2661",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stiffened thin web that carries shear after it has buckled: share of the shear in the diagonal folds, their angle, the force in the stiffeners and flanges, the web stress and the loss of shear stiffness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear",
+          "description": "Shear force in the web panel, with its load factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "depth",
+          "description": "Depth between the centroids of the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "spacing",
+          "description": "Centre distance of the stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "clear_depth",
+          "description": "Clear depth of the web panel. Left out: h_e.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "clear_spacing",
+          "description": "Clear width of the web panel. Left out: d.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "upright_length",
+          "description": "Length of a stiffener between its end joints. Left out: h_e.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_U",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{U}"
+        },
+        {
+          "name": "upright_area",
+          "description": "Area of a stiffener, both sides together, without any web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_U",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{U}"
+        },
+        {
+          "name": "upright_radius",
+          "description": "Radius of gyration of the stiffener about its centroid axis parallel to the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "upright_eccentricity",
+          "description": "Distance from the web to the centroid of a one-sided stiffener. Zero for a pair.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Stiffeners in pairs.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "flange_area",
+          "description": "Area of one flange. Left out: rigid flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_F",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{F}"
+        },
+        {
+          "name": "flange_inertia_sum",
+          "description": "Sum of the moments of inertia of the two flanges, each about its own axis across the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_s",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "flange_flexibility_factor",
+          "description": "Stress concentration factor of flexible flanges, from figure 18 of the report.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Stiff flanges, flexibility up to 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "upright_restraint",
+          "description": "Edge restraint along the stiffeners: 1 hinged, 1.62 clamped.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.62,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Hinged edge, safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "flange_restraint",
+          "description": "Edge restraint along the flanges: 1 hinged, 1.62 clamped.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.62,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Hinged edge, safe side.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_d"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Known shear buckling stress of the web, in place of the elastic formula.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_k",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_k"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web and the stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "upright_allowable",
+          "description": "Column strength of a stiffener as a stress, for its slenderness, from the design code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upright_stress",
+          "description": "Mean compression in a stiffener at the web.",
+          "unit": "MPa",
+          "symbol": "σ_U",
+          "symbol_latex": "\\sigma_{U}"
+        },
+        {
+          "name": "upright_peak_stress",
+          "description": "Largest value of this stress, at mid-height.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_m"
+        },
+        {
+          "name": "upright_force",
+          "description": "Force of a stiffener into the flange joint.",
+          "unit": "kN",
+          "symbol": "P_U",
+          "symbol_latex": "P_{U}"
+        },
+        {
+          "name": "upright_use",
+          "description": "Column stress over the column strength.",
+          "unit": "1",
+          "symbol": "η_U",
+          "symbol_latex": "η_{U}"
+        },
+        {
+          "name": "web_tension",
+          "description": "Largest tension along the folds.",
+          "unit": "MPa",
+          "symbol": "σ_1",
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "web_equivalent_stress",
+          "description": "Equivalent stress in the web.",
+          "unit": "MPa",
+          "symbol": "σ_v",
+          "symbol_latex": "\\sigma_v"
+        },
+        {
+          "name": "web_use",
+          "description": "Equivalent stress over the yield strength.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "flange_stress",
+          "description": "Added compression in each flange.",
+          "unit": "MPa",
+          "symbol": "σ_F",
+          "symbol_latex": "\\sigma_{F}"
+        },
+        {
+          "name": "flange_moment",
+          "description": "Bending moment of the flange over a stiffener.",
+          "unit": "N*m",
+          "symbol": "M_F",
+          "symbol_latex": "M_{F}"
+        },
+        {
+          "name": "flange_joint_flow",
+          "description": "Force per length in the joint of web and flange.",
+          "unit": "N/mm",
+          "symbol": "q_R",
+          "symbol_latex": "q_{R}"
+        },
+        {
+          "name": "shear_modulus_ratio",
+          "description": "Shear stiffness of the buckled web over that of the flat web.",
+          "unit": "1",
+          "symbol": "g",
+          "symbol_latex": "g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tension_factor",
+          "description": "Share of the shear carried by diagonal tension.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "tension_angle",
+          "description": "Angle of the folds to the beam axis.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Nominal shear stress.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "critical_shear",
+          "description": "Shear buckling stress.",
+          "unit": "MPa",
+          "symbol": "τ_c",
+          "symbol_latex": "\\tau_{c}"
+        },
+        {
+          "name": "effective_upright_area",
+          "description": "Effective area of a stiffener.",
+          "unit": "mm^2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "upright_slenderness",
+          "description": "Slenderness of the stiffener with the help of the web.",
+          "unit": "1",
+          "symbol": "λ_U",
+          "symbol_latex": "λ_{U}"
+        },
+        {
+          "name": "upright_euler_stress",
+          "description": "Euler stress for this slenderness.",
+          "unit": "MPa",
+          "symbol": "σ_E",
+          "symbol_latex": "\\sigma_{E}"
+        },
+        {
+          "name": "flange_flexibility",
+          "description": "Flexibility of the flanges.",
+          "unit": "1",
+          "symbol": "ω_d",
+          "symbol_latex": "ω_{d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "τ = V/(h_e·t); k = tanh(0.5·log10(τ/τ_c)), 0 if τ ≤ τ_c",
+          "latex": "\\tau = \\frac{V}{h_e t}, \\quad k = \\tanh\\left(0.5 \\log_{10} \\frac{\\tau}{\\tau_c}\\right), \\quad k = 0 \\text{ if } \\tau \\le \\tau_c"
+        },
+        {
+          "text": "τ_c = k_s·E·(t/s)²·(R_1 + 0.5·(R_2 − R_1)·(s/l)³), s ≤ l the clear sides",
+          "latex": "\\tau_c = k_s E \\left(\\frac{t}{s}\\right)^2 \\left[R_1 + \\frac{R_2 - R_1}{2} \\left(\\frac{s}{l}\\right)^3\\right]"
+        },
+        {
+          "text": "k_s = π²·(5.34 + 4·(s/l)²)/(12·(1 − ν²)); R_1 along the long sides",
+          "latex": "k_s = \\frac{\\pi^2 (5.34 + 4 (s/l)^2)}{12 (1 - \\nu^2)}"
+        },
+        {
+          "text": "A_e = A_U/(1 + (e/ρ)²); r_U = A_e/(d·t) + 0.5·(1 − k)",
+          "latex": "A_e = \\frac{A_U}{1 + (e/\\rho)^2}, \\quad r_U = \\frac{A_e}{d t} + 0.5 (1 - k)"
+        },
+        {
+          "text": "r_F = 2·A_F/(h_e·t) + 0.5·(1 − k)",
+          "latex": "r_F = \\frac{2 A_F}{h_e t} + 0.5 (1 - k)"
+        },
+        {
+          "text": "σ_U = k·τ·tan α/r_U; σ_F = k·τ·cot α/r_F; P_U = σ_U·A_e",
+          "latex": "\\sigma_U = \\frac{k \\tau \\tan \\alpha}{r_U}, \\quad \\sigma_F = \\frac{k \\tau \\cot \\alpha}{r_F}, \\quad P_U = \\sigma_U A_e"
+        },
+        {
+          "text": "tan² α = (E·ε + σ_F)/(E·ε + σ_U)",
+          "latex": "\\tan^2 \\alpha = \\frac{E \\varepsilon + \\sigma_F}{E \\varepsilon + \\sigma_U}"
+        },
+        {
+          "text": "E·ε = τ·(2·k/sin 2α + (1 − k)·(1 + ν)·sin 2α)",
+          "latex": "E \\varepsilon = \\tau \\left[\\frac{2 k}{\\sin 2\\alpha} + (1 - k)(1 + \\nu) \\sin 2\\alpha\\right]"
+        },
+        {
+          "text": "σ_m = σ_U·(1 + (1 − k)·(0.78 − 0.65·min(1, d/h_U)))",
+          "latex": "\\sigma_m = \\sigma_U \\left[1 + (1 - k)\\left(0.78 - 0.65 \\min\\left(1, \\frac{d}{h_U}\\right)\\right)\\right]"
+        },
+        {
+          "text": "pairs: λ_U = h_U/(ρ·√(1 + k²·(3 − 2·d/h_U))), h_U/ρ from d = 1.5·h_U",
+          "latex": "\\lambda_U = \\frac{h_U}{\\rho \\sqrt{1 + k^2 (3 - 2 d/h_U)}} \\text{ (pairs)}"
+        },
+        {
+          "text": "one side: λ_U = h_U/(2·ρ), with the stress σ_U·A_e/A_U; σ_E = π²·E/λ_U²",
+          "latex": "\\lambda_U = \\frac{h_U}{2 \\rho} \\text{ (one side)}, \\quad \\sigma_E = \\frac{\\pi^2 E}{\\lambda_U^2}"
+        },
+        {
+          "text": "σ_1 = (2·k·τ/sin 2α + τ·(1 − k)·sin 2α)·(1 + k·C_2)",
+          "latex": "\\sigma_1 = \\left[\\frac{2 k \\tau}{\\sin 2\\alpha} + \\tau (1 - k) \\sin 2\\alpha\\right] (1 + k C_2)"
+        },
+        {
+          "text": "σ_2 = −τ·(1 − k)·sin 2α·(1 + k·C_2); σ_v = √(σ_1² − σ_1·σ_2 + σ_2²)",
+          "latex": "\\begin{aligned} \\sigma_2 &= -\\tau (1 - k) \\sin 2\\alpha \\, (1 + k C_2) \\\\ \\sigma_v &= \\sqrt{\\sigma_1^2 - \\sigma_1 \\sigma_2 + \\sigma_2^2} \\end{aligned}"
+        },
+        {
+          "text": "q_R = V/h_e·(1 + 0.414·k); M_F = k·V·d²·tan α/(12·h_e)",
+          "latex": "q_R = \\frac{V}{h_e} (1 + 0.414 k), \\quad M_F = \\frac{k V d^2 \\tan \\alpha}{12 h_e}"
+        },
+        {
+          "text": "1/g = 1 − k + k·(4/sin² 2α + tan² α/r_U + cot² α/r_F)/(2·(1 + ν))",
+          "latex": "\\frac{1}{g} = 1 - k + \\frac{k}{2 (1 + \\nu)} \\left(\\frac{4}{\\sin^2 2\\alpha} + \\frac{\\tan^2 \\alpha}{r_U} + \\frac{\\cot^2 \\alpha}{r_F}\\right)"
+        },
+        {
+          "text": "ω_d = 0.7·d·(t/(h_e·I_s))^0.25",
+          "latex": "\\omega_d = 0.7 d \\sqrt[4]{\\frac{t}{h_e I_s}}"
+        }
+      ],
+      "assumptions": [
+        "The web is flat, the stiffeners stand at a right angle to the flanges and are fixed to the web.",
+        "Web, stiffeners and flanges have the same modulus of elasticity and stay elastic.",
+        "The shear is the part that the web carries, after the slope of the flanges is taken off."
+      ],
+      "limitations": [
+        "The share k and the effective width of the web come from tests on aluminium alloy beams. The stress theory holds for any elastic metal, the strength values of the report for those alloys do not, so they are left out.",
+        "Local crippling of the stiffener by the folds is not checked. Compare the peak stress with the local strength of the stiffener.",
+        "This is an analysis of the working stresses. A building or bridge girder also has to meet the shear rules of its design code.",
+        "The end panel needs an end post that takes the pull of the folds. It is not part of this page.",
+        "The flange moment leaves out the relief by flexible flanges."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Technical Note 2661, A Summary of Diagonal Tension, Part I: Methods of Analysis",
+          "license_status": "public_domain",
+          "publisher": "National Advisory Committee for Aeronautics, 1952",
+          "section": "Sections 2 to 4, formulas (12) to (35) and (39), figures 15 and 18; examples 1 and 2, pages 56 to 62",
+          "url": "https://ntrs.nasa.gov/citations/19930083335",
+          "note": "Work of a US federal agency. The line for the peak stress is read from figure 15."
+        },
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures, Part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex A.3, buckling coefficient in shear"
+        }
+      ],
+      "related": [
+        "mechanical/G-5107",
+        "mechanical/G-3402",
+        "mechanical/G-5101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7715.yaml"
+      },
+      "name_zh": "薄腹板不完全对角拉力场：加劲肋压力、腹板应力与屈曲后剪切刚度",
+      "keywords": [
+        "diagonal tension web",
+        "Wagner beam thin web",
+        "NACA TN 2661 diagonal tension factor",
+        "stiffener force after web buckling",
+        "Kuhn incomplete diagonal tension",
+        "不完全张力场 薄腹板",
+        "对角拉力场 加劲肋 压力",
+        "腹板 屈曲后 剪切刚度"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7715-diagonal-tension-web",
+      "guidance": "Enter the shear at working or factored level, because the share of diagonal tension grows with the load and results do not scale.",
+      "updated": "2026-12-23T09:54:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 535,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/535"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7715-V1"
     },
     {
       "id": "mechanical/G-8001",

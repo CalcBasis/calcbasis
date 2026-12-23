@@ -1347,6 +1347,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7715": "g-7715-diagonal-tension-web",
         "mechanical/G-7714": "g-7714-steel-pole-class",
         "mechanical/G-7713": "g-7713-elevator-guide-rail",
         "mechanical/G-7709": "g-7709-veneer-stud-wall",
