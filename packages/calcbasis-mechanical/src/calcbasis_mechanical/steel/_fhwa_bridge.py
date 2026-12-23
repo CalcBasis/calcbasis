@@ -105,3 +105,40 @@ def txdot_connectors(section: str, note: str = "") -> Source:
         section=section,
         note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
     )
+
+
+# State and university reports: not federal works, so only the method is cited
+_STATE_REPORTS = {
+    "signal_fatigue": (
+        34659,
+        "MD-17-SHA/UM/4-20, Fatigue Resistant Design Criteria for MD SHA Cantilevered Mast Arm Signal Structures (2017)",
+        "Maryland State Highway Administration and University of Maryland",
+    ),
+    "sign_lrfd": (
+        53580,
+        "MD-20-SHA/UM/5-01, The Calibration of the AASHTO ASD and LRFD for Maryland Sign and High Mast Lighting Structure Design (2020)",
+        "Maryland Department of Transportation and University of Maryland",
+    ),
+    "vms_fatigue": (
+        25439,
+        "UTCA Report 09203, Design of Overhead VMS Structures for Fatigue Loads (2011)",
+        "University of Alabama at Birmingham",
+    ),
+    "anchor_rods": (
+        53952,
+        "MN 2020-14, Implementation of New Guidelines for Tightening Large Anchor Rods of Support Structures for Signs and Luminaires (2020)",
+        "Minnesota Department of Transportation and Iowa State University",
+    ),
+}
+
+
+def state_report(report: str, section: str, note: str = "") -> Source:
+    number, title, publisher = _STATE_REPORTS[report]
+    return Source(
+        title=title,
+        publisher=publisher,
+        url=f"https://rosap.ntl.bts.gov/view/dot/{number}",
+        license_status="method_cited",
+        section=section,
+        note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
+    )

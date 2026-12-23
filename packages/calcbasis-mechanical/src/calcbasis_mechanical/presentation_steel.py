@@ -11827,4 +11827,56 @@ STEEL = {
             r"V_p = 2 T s \text{ (one post)}, \quad T s \text{ (two posts)}",
         ],
     },
+    "mechanical/G-7685": {
+        "group": "steel-systems",
+        "slug": "g-7685-cantilever-sign-fatigue",
+        "featured_case": "G-7685-V1",
+        "guidance": (
+            "Enter each sign, each signal head and each piece of the arm as a row. Put the 3.7 m strip above the truck lane in a row of its own when its centre differs from that of the sign."
+        ),
+        "formulas_latex": [
+            r"P_G = 21\,\text{psf} \cdot I_F, \quad F_G = P_G \sum A_g",
+            r"P_{NW} = 5.2\,\text{psf} \cdot I_F, \quad F_{NW} = P_{NW} \sum C_d A_f",
+            r"P_{TG} = 18.8\,\text{psf} \cdot I_F, \quad F_{TG} = P_{TG} \sum k_h C_d A_u",
+            r"k_h = \frac{10\,\text{m} - h}{4\,\text{m}}, \quad 0 \le k_h \le 1",
+            r"M = \sum F_i x_i",
+            r"f_r = \frac{M_{max}}{S} \le F_{TH}",
+        ],
+    },
+    "mechanical/G-7686": {
+        "group": "steel-systems",
+        "slug": "g-7686-high-mast-tower-fatigue",
+        "featured_case": "G-7686-V1",
+        "guidance": (
+            "Use the effective projected area from the maker of the lamp ring. It already contains the drag coefficient."
+        ),
+        "formulas_latex": [
+            r"V_m \le 9\,\text{mph}: \quad P_F = 6.5\,\text{psf} \ (L_r \le H), \quad 5.8\,\text{psf} \ (L_r > H)",
+            r"9\,\text{mph} < V_m \le 11\,\text{mph}: \quad P_F = 6.5\,\text{psf}; \quad V_m > 11\,\text{mph}: \quad P_F = 7.2\,\text{psf}",
+            r"D_t = D - k H, \quad F_L = P_F A_E, \quad F_P = P_F C_d H \frac{D + D_t}{2}",
+            r"y = \frac{H}{3} \cdot \frac{D + 2 D_t}{D + D_t}",
+            r"M = F_L H + F_P y, \quad f_r = \frac{M}{S}",
+            r"S = \frac{\pi (D^4 - (D - 2 t)^4)}{32 D}",
+            r"f_b = \frac{4 M}{n D_b A_t} \le 7\,\text{ksi}",
+        ],
+    },
+    "mechanical/G-7687": {
+        "group": "steel-joints",
+        "slug": "g-7687-anchor-rod-pretension",
+        "featured_case": "G-7687-V1",
+        "guidance": (
+            "Enter the plate thickness, the nut width and the thread pitch to also get the stiffness ratio and the elastic turn."
+        ),
+        "formulas_latex": [
+            r"F = 0.5 f_y A_t \text{ (grade 36)}, \quad 0.6 f_y A_t \text{ (grades 55, 105)}",
+            r"T_v = K d F, \quad T_r = 1.1 T_v, \quad F_a = \frac{T_a}{K d}",
+            r"\theta = 60^\circ \ (d \le 1.5\,\text{in}), \quad 30^\circ \text{ above (grade 36)}",
+            r"\theta = 120^\circ \ (d \le 1.5\,\text{in}), \quad 60^\circ \text{ above (grades 55, 105)}",
+            r"l = t_p + 2 t_w, \quad k_r = \frac{A_t E}{l + p}",
+            r"a = l \tan 30^\circ",
+            r"k_b = \frac{\pi E d \tan 30^\circ}{2 \ln \frac{(a + d_w - d)(d_w + d)}{(a + d_w + d)(d_w - d)}}",
+            r"C = \frac{k_r}{k_r + k_b}",
+            r"\theta_e = \frac{360^\circ (F - 0.1 f_y A_t)}{p} \left( \frac{1}{k_r} + \frac{1}{k_b} \right)",
+        ],
+    },
 }

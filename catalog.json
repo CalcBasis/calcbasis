@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2200,
+    "available": 2203,
     "hosted": 294,
     "planned": 0
   },
@@ -268914,7 +268914,7 @@
       "group": "steel-systems",
       "slug": "g-7683-corrugated-steel-culvert",
       "guidance": "Take the wall properties and the seam strength from the pipe maker. Enter the pressure at the crown.",
-      "updated": "2026-12-23T06:12:19+00:00",
+      "updated": "2026-12-23T06:13:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -269375,7 +269375,7 @@
       "group": "steel-beams",
       "slug": "g-7684-king-post-strengthened-beam",
       "guidance": "Enter the load that the bare beam carries before the rods are tightened as dead load. All other loads act on the beam with its tie.",
-      "updated": "2026-12-23T06:12:19+00:00",
+      "updated": "2026-12-23T06:13:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -269392,6 +269392,1117 @@
         }
       ],
       "featured_case": "G-7684-V1"
+    },
+    {
+      "id": "mechanical/G-7685",
+      "name": "Fatigue wind loads on a cantilevered sign or traffic signal structure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Galloping, natural gust and truck gust loads on a mast arm with signs or signals, with the moments and the stress range at the arm connection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "structure",
+          "description": "Sign structure or traffic signal structure.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sign",
+            "signal"
+          ]
+        },
+        {
+          "name": "category",
+          "description": "Importance category. I: high hazard, such as fast busy roads without effective dampers. III: roads of 60 km/h or less, or no traffic in reach. II: all others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "name": "galloping",
+          "description": "Include galloping.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Cantilevered arms can gallop."
+          }
+        },
+        {
+          "name": "items",
+          "description": "Signs, signal heads and pieces of the arm.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "front_area",
+              "description": "Area seen from the front, for natural gusts.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_f",
+              "unit": "m^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m^2"
+              },
+              "symbol_latex": "A_f"
+            },
+            {
+              "name": "drag",
+              "description": "Drag coefficient.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "C_d",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "C_{d}"
+            },
+            {
+              "name": "distance",
+              "description": "Distance from the arm connection to the centre of the area.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "x"
+            },
+            {
+              "name": "galloping_area",
+              "description": "Front area that takes part in galloping: signs and signal heads. Zero for the arm.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_g",
+              "unit": "m^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m^2"
+              },
+              "symbol_latex": "A_g"
+            },
+            {
+              "name": "under_area",
+              "description": "Area seen from below within the 3.7 m of arm above the truck lane.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_u",
+              "unit": "m^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m^2"
+              },
+              "symbol_latex": "A_{u}"
+            },
+            {
+              "name": "height",
+              "description": "Height of the underside above the road.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of the arm at the connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "threshold",
+          "description": "Fatigue threshold of the weld detail for infinite life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_TH",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{TH}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "greatest_moment",
+          "description": "Greatest of the three moments at the arm connection.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "galloping_force",
+          "description": "Vertical force from galloping.",
+          "unit": "kN",
+          "symbol": "F_G",
+          "symbol_latex": "F_{G}"
+        },
+        {
+          "name": "natural_force",
+          "description": "Horizontal force from natural gusts.",
+          "unit": "kN",
+          "symbol": "F_NW",
+          "symbol_latex": "F_{\\mathrm{NW}}"
+        },
+        {
+          "name": "truck_force",
+          "description": "Vertical force from truck gusts.",
+          "unit": "kN",
+          "symbol": "F_TG",
+          "symbol_latex": "F_{\\mathrm{TG}}"
+        },
+        {
+          "name": "galloping_moment",
+          "description": "Moment in the vertical plane from galloping.",
+          "unit": "kN*m",
+          "symbol": "M_G",
+          "symbol_latex": "M_G"
+        },
+        {
+          "name": "natural_moment",
+          "description": "Moment in the horizontal plane from natural gusts. It twists the pole.",
+          "unit": "kN*m",
+          "symbol": "M_NW",
+          "symbol_latex": "M_{\\mathrm{NW}}"
+        },
+        {
+          "name": "truck_moment",
+          "description": "Moment in the vertical plane from truck gusts.",
+          "unit": "kN*m",
+          "symbol": "M_TG",
+          "symbol_latex": "M_{\\mathrm{TG}}"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range in the arm at the connection.",
+          "unit": "MPa",
+          "symbol": "f_r",
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "fatigue_use",
+          "description": "Stress range over the threshold. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "galloping_pressure",
+          "description": "Pressure range for galloping.",
+          "unit": "kPa",
+          "symbol": "P_G",
+          "symbol_latex": "P_{G}"
+        },
+        {
+          "name": "natural_pressure",
+          "description": "Pressure range for natural gusts, before the drag coefficient.",
+          "unit": "kPa",
+          "symbol": "P_NW",
+          "symbol_latex": "P_{\\mathrm{NW}}"
+        },
+        {
+          "name": "truck_pressure",
+          "description": "Pressure range for truck gusts up to 6 m, before the drag coefficient.",
+          "unit": "kPa",
+          "symbol": "P_TG",
+          "symbol_latex": "P_{\\mathrm{TG}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_G = 21 psf·I_F; F_G = P_G·ΣA_g",
+          "latex": "P_G = 21\\,\\text{psf} \\cdot I_F, \\quad F_G = P_G \\sum A_g"
+        },
+        {
+          "text": "P_NW = 5.2 psf·I_F; F_NW = P_NW·Σ(C_d·A_f)",
+          "latex": "P_{NW} = 5.2\\,\\text{psf} \\cdot I_F, \\quad F_{NW} = P_{NW} \\sum C_d A_f"
+        },
+        {
+          "text": "P_TG = 18.8 psf·I_F; F_TG = P_TG·Σ(k_h·C_d·A_u)",
+          "latex": "P_{TG} = 18.8\\,\\text{psf} \\cdot I_F, \\quad F_{TG} = P_{TG} \\sum k_h C_d A_u"
+        },
+        {
+          "text": "k_h = (10 m − h)/4 m, between 0 and 1",
+          "latex": "k_h = \\frac{10\\,\\text{m} - h}{4\\,\\text{m}}, \\quad 0 \\le k_h \\le 1"
+        },
+        {
+          "text": "M = Σ(F_i·x_i) for each load",
+          "latex": "M = \\sum F_i x_i"
+        },
+        {
+          "text": "f_r = M_max/S ≤ F_TH",
+          "latex": "f_r = \\frac{M_{max}}{S} \\le F_{TH}"
+        }
+      ],
+      "assumptions": [
+        "Each load is an equivalent static range that acts alone.",
+        "Importance factors for galloping, natural gusts and truck gusts are 1.0, 1.0, 1.0 in category I. Signs have 0.70, 0.85, 0.90 in category II and 0.40, 0.70, 0.80 in category III. Signals have 0.65, 0.80, 0.85 and 0.30, 0.55, 0.70."
+      ],
+      "limitations": [
+        "The natural gust pressure belongs to a yearly mean wind of 5 m/s (11.2 mph), and the truck gust to 105 km/h (65 mph). Use site values where they are higher.",
+        "The wind on the pole, the pole base, the anchor rods and the strength under full wind are not included.",
+        "Take the threshold from the fatigue table of your code for the actual weld, plate and tube sizes.",
+        "The reports quote the AASHTO specifications for structural supports of 2013 and 2015. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MD-17-SHA/UM/4-20, Fatigue Resistant Design Criteria for MD SHA Cantilevered Mast Arm Signal Structures (2017)",
+          "license_status": "method_cited",
+          "publisher": "Maryland State Highway Administration and University of Maryland",
+          "section": "Sections 4.3.2 to 4.3.4, Table 4.4, pages 29 to 34",
+          "url": "https://rosap.ntl.bts.gov/view/dot/34659",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "UTCA Report 09203, Design of Overhead VMS Structures for Fatigue Loads (2011)",
+          "license_status": "method_cited",
+          "publisher": "University of Alabama at Birmingham",
+          "section": "Truck gust: 12 ft of structure, full up to 19.7 ft and zero at 32.8 ft",
+          "url": "https://rosap.ntl.bts.gov/view/dot/25439",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "MD-20-SHA/UM/5-01, The Calibration of the AASHTO ASD and LRFD for Maryland Sign and High Mast Lighting Structure Design (2020)",
+          "license_status": "method_cited",
+          "publisher": "Maryland Department of Transportation and University of Maryland",
+          "section": "Appendix C, Examples C2 and C3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/53580",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-9407",
+        "mechanical/G-7686"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7685.yaml"
+      },
+      "name_zh": "悬臂标志与信号灯支架的疲劳风荷载：驰振、自然阵风与卡车阵风",
+      "keywords": [
+        "cantilevered sign structure fatigue wind load",
+        "traffic signal mast arm galloping fatigue",
+        "truck induced gust sign structure",
+        "natural wind gust fatigue pressure sign support",
+        "悬臂标志 疲劳 风荷载",
+        "信号灯 悬臂 横臂 驰振 疲劳",
+        "标志杆 卡车 阵风 疲劳应力幅"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7685-cantilever-sign-fatigue",
+      "guidance": "Enter each sign, each signal head and each piece of the arm as a row. Put the 3.7 m strip above the truck lane in a row of its own when its centre differs from that of the sign.",
+      "updated": "2026-12-23T06:21:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7685-V1"
+    },
+    {
+      "id": "mechanical/G-7686",
+      "name": "Fatigue wind load on a high-mast lighting tower",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Equivalent static wind range on a tapered high-mast light pole, with the base moment and the stress ranges in the tube and the anchor rods.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the pole and the lamps above the base plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "road_distance",
+          "description": "Distance from the pole to the roadway.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "mean_wind",
+          "description": "Yearly mean wind speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V_{m}"
+        },
+        {
+          "name": "base_diameter",
+          "description": "Outside diameter of the tube at the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "taper",
+          "description": "Loss of diameter per metre of height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "mm/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Tube of constant diameter.",
+            "unit": "mm/m"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "drag",
+          "description": "Drag coefficient of the pole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Value that gives the pole force of the published example.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "luminaire_area",
+          "description": "Effective projected area of the lamps, drag included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_E",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_{E}"
+        },
+        {
+          "name": "section_height",
+          "description": "Height of another section to check, such as the top of the handhole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Base only.",
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "threshold",
+          "description": "Fatigue threshold of the weld at the base for infinite life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_TH",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{TH}"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of anchor rods.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_circle",
+          "description": "Diameter of the bolt circle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_b"
+        },
+        {
+          "name": "bolt_area",
+          "description": "Tensile area of one anchor rod.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_t",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_moment",
+          "description": "Moment range at the base.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "base_shear",
+          "description": "Shear range at the base.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "luminaire_force",
+          "description": "Force range on the lamps.",
+          "unit": "kN",
+          "symbol": "F_L",
+          "symbol_latex": "F_L"
+        },
+        {
+          "name": "pole_force",
+          "description": "Force range on the pole.",
+          "unit": "kN",
+          "symbol": "F_P",
+          "symbol_latex": "F_{P}"
+        },
+        {
+          "name": "base_stress",
+          "description": "Stress range in the tube at the base.",
+          "unit": "MPa",
+          "symbol": "f_r",
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "fatigue_use",
+          "description": "Stress range at the base over the threshold. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "bolt_stress",
+          "description": "Stress range in the outermost anchor rod.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "bolt_use",
+          "description": "Anchor rod stress range over 48 MPa. At most 1.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "section_moment",
+          "description": "Moment range at the other section.",
+          "unit": "kN*m",
+          "symbol": "M_z",
+          "symbol_latex": "M_z"
+        },
+        {
+          "name": "section_stress",
+          "description": "Stress range in the full tube at the other section.",
+          "unit": "MPa",
+          "symbol": "f_z",
+          "symbol_latex": "f_{z}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_range",
+          "description": "Pressure range, before the drag coefficient.",
+          "unit": "kPa",
+          "symbol": "P_F",
+          "symbol_latex": "P_{F}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_m ≤ 9 mph: P_F = 6.5 psf if L_r ≤ H, otherwise 5.8 psf",
+          "latex": "V_m \\le 9\\,\\text{mph}: \\quad P_F = 6.5\\,\\text{psf} \\ (L_r \\le H), \\quad 5.8\\,\\text{psf} \\ (L_r > H)"
+        },
+        {
+          "text": "9 mph < V_m ≤ 11 mph: P_F = 6.5 psf; above 11 mph: P_F = 7.2 psf",
+          "latex": "9\\,\\text{mph} < V_m \\le 11\\,\\text{mph}: \\quad P_F = 6.5\\,\\text{psf}; \\quad V_m > 11\\,\\text{mph}: \\quad P_F = 7.2\\,\\text{psf}"
+        },
+        {
+          "text": "D_t = D − k·H; F_L = P_F·A_E; F_P = P_F·C_d·H·(D + D_t)/2",
+          "latex": "D_t = D - k H, \\quad F_L = P_F A_E, \\quad F_P = P_F C_d H \\frac{D + D_t}{2}"
+        },
+        {
+          "text": "y = H/3·(D + 2·D_t)/(D + D_t)",
+          "latex": "y = \\frac{H}{3} \\cdot \\frac{D + 2 D_t}{D + D_t}"
+        },
+        {
+          "text": "M = F_L·H + F_P·y; f_r = M/S",
+          "latex": "M = F_L H + F_P y, \\quad f_r = \\frac{M}{S}"
+        },
+        {
+          "text": "S = π·(D⁴ − (D − 2·t)⁴)/(32·D)",
+          "latex": "S = \\frac{\\pi (D^4 - (D - 2 t)^4)}{32 D}"
+        },
+        {
+          "text": "f_b = 4·M/(n·D_b·A_t) ≤ 7 ksi (48.3 MPa)",
+          "latex": "f_b = \\frac{4 M}{n D_b A_t} \\le 7\\,\\text{ksi}"
+        }
+      ],
+      "assumptions": [
+        "One pressure range covers vortex shedding and natural gusts together. It acts alone.",
+        "The lamps sit at the top of the pole. The outermost rods lie on the axis of the wind.",
+        "Tubes with 12 sides or more are treated as round."
+      ],
+      "limitations": [
+        "The stress at the other section is that of the full tube. A handhole and its frame need the net section and their own threshold.",
+        "Take the threshold from the fatigue table of your code for the actual weld, plate and tube sizes.",
+        "Bending of the rods below the plate is not included. It matters when the gap to the concrete is larger than the rod diameter.",
+        "Strength under full wind, deflection and the foundation need their own checks.",
+        "The reports quote the AASHTO specifications for structural supports of 2013 and 2015. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MD-20-SHA/UM/5-01, The Calibration of the AASHTO ASD and LRFD for Maryland Sign and High Mast Lighting Structure Design (2020)",
+          "license_status": "method_cited",
+          "publisher": "Maryland Department of Transportation and University of Maryland",
+          "section": "Tables 7-1 and 7-2, page 37, and Example C4, pages 60 to 65",
+          "url": "https://rosap.ntl.bts.gov/view/dot/53580",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "MD-17-SHA/UM/4-20, Fatigue Resistant Design Criteria for MD SHA Cantilevered Mast Arm Signal Structures (2017)",
+          "license_status": "method_cited",
+          "publisher": "Maryland State Highway Administration and University of Maryland",
+          "section": "Section 4.3.2: threshold of anchor bolts",
+          "url": "https://rosap.ntl.bts.gov/view/dot/34659",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7685",
+        "mechanical/G-7687"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7686.yaml"
+      },
+      "name_zh": "高杆灯疲劳风荷载：灯杆底部弯矩、应力幅与锚杆应力幅",
+      "keywords": [
+        "high mast light tower fatigue",
+        "high-mast lighting pole combined wind effect",
+        "light pole base plate stress range fatigue",
+        "HMLT anchor bolt stress range",
+        "高杆灯 疲劳 风荷载",
+        "高杆灯 灯杆 底部 应力幅",
+        "高杆灯 地脚螺栓 疲劳"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7686-high-mast-tower-fatigue",
+      "guidance": "Use the effective projected area from the maker of the lamp ring. It already contains the drag coefficient.",
+      "updated": "2026-12-23T06:21:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7686-V1"
+    },
+    {
+      "id": "mechanical/G-7687",
+      "name": "Pretension of anchor rods in a double-nut base",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pretension, verification and retightening torque and nut turn for the anchor rods of sign, signal and light poles, with the share of the load that the rod feels.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rod_diameter",
+          "description": "Nominal diameter of the rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tensile_area",
+          "description": "Tensile stress area of the thread.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_t",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "grade",
+          "description": "Grade of the rod: ASTM F1554 with 36, 55 or 105 ksi yield strength.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "F1554_36",
+            "F1554_55",
+            "F1554_105"
+          ]
+        },
+        {
+          "name": "nut_factor",
+          "description": "Nut factor of greased threads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.12,
+            "reason": "Value for lubricated galvanized anchor rods in the US rules.",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "applied_torque",
+          "description": "Torque that was applied or measured.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_a",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the base plate. Needed for the stiffness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "nut_width",
+          "description": "Width across flats of the nut. Needed for the stiffness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_w"
+        },
+        {
+          "name": "washer_thickness",
+          "description": "Thickness of one washer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Washers left out.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "thread_pitch",
+          "description": "Pitch of the thread. Needed for the stiffness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pretension",
+          "description": "Needed pretension.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "verification_torque",
+          "description": "Verification torque.",
+          "unit": "N*m",
+          "symbol": "T_v",
+          "symbol_latex": "T_{v}"
+        },
+        {
+          "name": "retightening_torque",
+          "description": "Torque for the second round after 48 hours.",
+          "unit": "N*m",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "nut_turn",
+          "description": "Turn of the top nut after snug tight.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "reached_pretension",
+          "description": "Pretension from the applied torque.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "reached_ratio",
+          "description": "Reached over needed pretension. At least 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "load_share",
+          "description": "Share of an outside load that the rod feels between the nuts.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "elastic_turn",
+          "description": "Turn from snug to full pretension if everything stays elastic and in full contact.",
+          "unit": "deg",
+          "symbol": "θ_e",
+          "symbol_latex": "\\theta_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rod_stiffness",
+          "description": "Stiffness of the rod between the nuts.",
+          "unit": "kN/mm",
+          "symbol": "k_r",
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "plate_stiffness",
+          "description": "Stiffness of the clamped plate.",
+          "unit": "kN/mm",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = 0.5·f_y·A_t (grade 36); F = 0.6·f_y·A_t (grades 55, 105)",
+          "latex": "F = 0.5 f_y A_t \\text{ (grade 36)}, \\quad 0.6 f_y A_t \\text{ (grades 55, 105)}"
+        },
+        {
+          "text": "T_v = K·d·F; T_r = 1.1·T_v; F_a = T_a/(K·d)",
+          "latex": "T_v = K d F, \\quad T_r = 1.1 T_v, \\quad F_a = \\frac{T_a}{K d}"
+        },
+        {
+          "text": "θ = 60° up to 1.5 in, 30° above (grade 36)",
+          "latex": "\\theta = 60^\\circ \\ (d \\le 1.5\\,\\text{in}), \\quad 30^\\circ \\text{ above (grade 36)}"
+        },
+        {
+          "text": "θ = 120° up to 1.5 in, 60° above (grades 55, 105)",
+          "latex": "\\theta = 120^\\circ \\ (d \\le 1.5\\,\\text{in}), \\quad 60^\\circ \\text{ above (grades 55, 105)}"
+        },
+        {
+          "text": "l = t_p + 2·t_w; k_r = A_t·E/(l + p)",
+          "latex": "l = t_p + 2 t_w, \\quad k_r = \\frac{A_t E}{l + p}"
+        },
+        {
+          "text": "a = l·tan 30°",
+          "latex": "a = l \\tan 30^\\circ"
+        },
+        {
+          "text": "k_b = π·E·d·tan 30°/(2·ln((a + d_w − d)·(d_w + d)/((a + d_w + d)·(d_w − d))))",
+          "latex": "k_b = \\frac{\\pi E d \\tan 30^\\circ}{2 \\ln \\frac{(a + d_w - d)(d_w + d)}{(a + d_w + d)(d_w - d)}}"
+        },
+        {
+          "text": "C = k_r/(k_r + k_b)",
+          "latex": "C = \\frac{k_r}{k_r + k_b}"
+        },
+        {
+          "text": "θ_e = 360°·(F − 0.1·f_y·A_t)·(1/k_r + 1/k_b)/p",
+          "latex": "\\theta_e = \\frac{360^\\circ (F - 0.1 f_y A_t)}{p} \\left( \\frac{1}{k_r} + \\frac{1}{k_b} \\right)"
+        }
+      ],
+      "assumptions": [
+        "Threads and nut faces are greased. Leveling and top nuts are snug, about 10 % of yield, before the turn.",
+        "The clamped part of the plate is a pair of cones at 30° that start at the width of the nut."
+      ],
+      "limitations": [
+        "Only for bases with a leveling nut and a top nut. Rods with grout or concrete directly below the plate behave differently.",
+        "Torque scatters by up to 40 %. Check the turn and the torque together.",
+        "The elastic turn is own statics from the two stiffnesses. Real joints need more turn, because nuts, threads and zinc settle. The report also prints F = C·α·p·A·E/L, which is not used here.",
+        "The tolerance of the listed turn is plus 20°. Sloped plates above 1:40 need beveled washers.",
+        "The reports quote the AASHTO specifications for structural supports of 2013 and 2015. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "MN 2020-14, Implementation of New Guidelines for Tightening Large Anchor Rods of Support Structures for Signs and Luminaires (2020)",
+          "license_status": "method_cited",
+          "publisher": "Minnesota Department of Transportation and Iowa State University",
+          "section": "Table 1.1, Sections 2.2, 2.6 and 2.7.1, pages 4 to 15",
+          "url": "https://rosap.ntl.bts.gov/view/dot/53952",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7686",
+        "mechanical/M-3015"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7687.yaml"
+      },
+      "name_zh": "灯杆与标志杆双螺母锚杆的预紧力、拧紧扭矩与转角",
+      "keywords": [
+        "anchor rod pretension double nut base plate",
+        "anchor bolt tightening torque sign structure",
+        "anchor rod turn of nut",
+        "retightening torque anchor rods light pole",
+        "地脚螺栓 预紧力 双螺母",
+        "灯杆 标志杆 地脚螺栓 拧紧扭矩",
+        "地脚螺栓 转角法 复拧"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7687-anchor-rod-pretension",
+      "guidance": "Enter the plate thickness, the nut width and the thread pitch to also get the stiffness ratio and the elastic turn.",
+      "updated": "2026-12-23T06:21:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7687-V1"
     },
     {
       "id": "mechanical/G-8001",
