@@ -1,0 +1,147 @@
+calculation: mechanical/D-5305
+cases:
+- id: D-5305-V1
+  title: Column for 15 m³/h
+  kind: hand_calculation
+  source: 'u_0 = 0.01 x 0.02 x 200/(0.001 x 1000) = 0.04 m/s; 0.01 m/s at flooding, 0.005 used: 0.8333 m².'
+  inputs:
+    continuous_flow: 10 m**3/h
+    dispersed_flow: 5 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 800 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 20 mN/m
+    flooding_ratio: 0.25
+    stages: 4
+    stage_height: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      characteristic_velocity:
+        value: 40.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+      flooding_velocity:
+        value: 10.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+      total_velocity:
+        value: 5.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+      column_area:
+        value: 0.833333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      column_diameter:
+        value: 1030.06454
+        unit: mm
+        rel_tol: 1.0e-06
+      dispersed_velocity:
+        value: 1.66666667
+        unit: mm/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_height:
+        value: 4.8
+        unit: m
+        rel_tol: 1.0e-06
+      column_volume:
+        value: 4.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: D-5305-V2
+  title: MIBK and water
+  kind: cross_check
+  source: 'Same relation in grams, centimetres and centipoise: u_0 = σ·Δρ/(μ·ρ) in cm/s.'
+  inputs:
+    continuous_flow: 10 m**3/h
+    dispersed_flow: 5 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 802 kg/m**3
+    continuous_viscosity: 0.895 mPa*s
+    interfacial_tension: 15.7 mN/m
+    flooding_ratio: 0.25
+    flooding_share: 0.6
+  expect:
+    no_warnings: true
+    results:
+      characteristic_velocity:
+        value: 34.7329609
+        unit: mm/s
+        rel_tol: 1.0e-06
+      column_diameter:
+        value: 1009.09698
+        unit: mm
+        rel_tol: 1.0e-06
+- id: D-5305-B1
+  title: At flooding
+  kind: boundary
+  source: The least diameter.
+  inputs:
+    continuous_flow: 10 m**3/h
+    dispersed_flow: 5 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 800 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 20 mN/m
+    flooding_ratio: 0.25
+    flooding_share: 1
+  expect:
+    warnings:
+    - near_flooding
+    results:
+      column_area:
+        value: 0.416666667
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-5305-B2
+  title: Pilot column
+  kind: boundary
+  source: Below the range of the method.
+  inputs:
+    continuous_flow: 0.1 m**3/h
+    dispersed_flow: 0.05 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 800 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 20 mN/m
+    flooding_ratio: 0.25
+  expect:
+    warnings:
+    - outside_range
+    results:
+      column_area:
+        value: 0.00833333333
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-5305-R1
+  title: Equal densities
+  kind: reject
+  source: Nothing rises.
+  inputs:
+    continuous_flow: 10 m**3/h
+    dispersed_flow: 5 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 20 mN/m
+    flooding_ratio: 0.25
+  expect_error: out_of_scope
+- id: D-5305-R2
+  title: Stages without a height
+  kind: reject
+  source: Half of the data.
+  inputs:
+    continuous_flow: 10 m**3/h
+    dispersed_flow: 5 m**3/h
+    continuous_density: 1000 kg/m**3
+    dispersed_density: 800 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    interfacial_tension: 20 mN/m
+    flooding_ratio: 0.25
+    stages: 4
+  expect_error: out_of_scope

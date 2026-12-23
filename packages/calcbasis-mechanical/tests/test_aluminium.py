@@ -190,3 +190,122 @@ def test_weak_bracing_moves_the_frame_column_from_sway_to_braced():
     sway = {name: column[name] for name in ("height", "radius_of_gyration", "sway_factor")}
     assert factors[0] == pytest.approx(out("A-4402", frame="sway_first_order", **sway, **ALLOY)["column_factor"])
     assert factors[-1] == pytest.approx(factors[-2], rel=1e-3)
+
+
+EN_ALLOY = {"proof_strength": q(250.0, "MPa"), "ultimate_strength": q(290.0, "MPa")}
+
+
+def test_the_strut_check_uses_the_curve_of_the_reduction_factor():
+    curve = out(
+        "A-2202",
+        length=q(1800.0, "mm"),
+        ends="both_ends_pinned",
+        radius_of_gyration=q(25.0, "mm"),
+        area=q(1200.0, "mm**2"),
+        buckling_class="B",
+        proof_strength=EN_ALLOY["proof_strength"],
+    )
+    strut = out(
+        "A-2203",
+        force=q(10.0, "kN"),
+        buckling_length=q(1800.0, "mm"),
+        radius_of_gyration=q(25.0, "mm"),
+        area=q(1200.0, "mm**2"),
+        buckling_class="B",
+        proof_strength=EN_ALLOY["proof_strength"],
+        local_weld_factor=0.6,
+        weld_distance=q(400.0, "mm"),
+    )
+    assert strut["reduction_factor"] == pytest.approx(curve["reduction_factor"])
+    weld = out(
+        "A-2205",
+        mode="flexural_class_B",
+        relative_slenderness=curve["relative_slenderness"],
+        weakening="long_weld",
+        strength_factor=0.6,
+        distance=q(400.0, "mm"),
+        buckling_length=q(1800.0, "mm"),
+        **EN_ALLOY,
+    )
+    assert strut["resistance_at_weld"] == pytest.approx(weld["product"] * strut["squash_resistance"])
+
+
+@pytest.mark.parametrize("part", ["internal", "outstand"])
+@pytest.mark.parametrize("buckling_class", ["A", "B"])
+@pytest.mark.parametrize("welds", ["no", "yes"])
+def test_the_local_factor_starts_at_the_limit_of_class_3(part, buckling_class, welds):
+    key = {"part": part, "buckling_class": buckling_class, "welds": welds}
+    limit = out("A-1503", member="beam", slenderness_parameter=1.0, proof_strength=q(250.0, "MPa"), **key)["limit_3"]
+    shares = [
+        out("A-1605", slenderness_parameter=limit * k, thickness=q(5.0, "mm"), proof_strength=q(250.0, "MPa"), **key)[
+            "effective_share"
+        ]
+        for k in (1.0, 1.001, 1.5, 3.0)
+    ]
+    assert shares[0] == 1.0
+    assert shares[1] == pytest.approx(1.0, abs=0.02)
+    assert shares == sorted(shares, reverse=True)
+
+
+def test_a_tube_follows_the_internal_part_with_its_own_slenderness():
+    tube = out(
+        "A-1505",
+        member="beam",
+        outer_diameter=q(202.0, "mm"),
+        thickness=q(2.0, "mm"),
+        buckling_class="A",
+        proof_strength=q(200.0, "MPa"),
+    )
+    part = out(
+        "A-1605",
+        part="internal",
+        buckling_class="A",
+        slenderness_parameter=tube["slenderness_parameter"],
+        thickness=q(2.0, "mm"),
+        proof_strength=q(200.0, "MPa"),
+    )
+    assert tube["effective_share"] == pytest.approx(part["effective_share"])
+
+
+def test_the_factor_of_the_soft_zone_carries_over_to_the_weld_factor():
+    zone = out("A-1203", haz_proof_strength=q(125.0, "MPa"), haz_ultimate_strength=q(185.0, "MPa"), **EN_ALLOY)
+    weld = out(
+        "A-2205",
+        mode="flexural_class_A",
+        relative_slenderness=0.9,
+        weakening="weld",
+        strength_factor=zone["haz_ultimate_factor"],
+        distance=q(500.0, "mm"),
+        buckling_length=q(2000.0, "mm"),
+        **EN_ALLOY,
+    )
+    assert weld["local_factor"] == pytest.approx(zone["local_weld_factor"])
+
+
+def test_the_critical_moment_of_eurocode_9_falls_as_the_load_rises():
+    beam = {
+        "loading": "uniform_load",
+        "length": q(4000.0, "mm"),
+        "inertia_minor": q(1.0e6, "mm**4"),
+        "torsion_constant": q(1.0e5, "mm**4"),
+        "warping_constant": q(1.0e10, "mm**6"),
+    }
+    moments = [out("A-3103", load_height=q(z, "mm"), **beam)["critical_moment"] for z in (-100.0, 0.0, 100.0)]
+    assert moments == sorted(moments, reverse=True)
+
+
+def test_the_shear_reduction_has_no_step_at_half_the_resistance():
+    beam = {
+        "moment": q(10.0, "kN*m"),
+        "moment_resistance": q(54.0, "kN*m"),
+        "shear_resistance": q(100.0, "kN"),
+        "section": "i_class_1_2",
+        "depth": q(220.0, "mm"),
+        "flange_width": q(100.0, "mm"),
+        "flange_thickness": q(10.0, "mm"),
+        "web_thickness": q(6.0, "mm"),
+        "proof_strength": q(220.0, "MPa"),
+    }
+    at, above, full = (out("A-3403", shear=q(v, "kN"), **beam)["reduced_resistance"] for v in (50.0, 50.1, 100.0))
+    assert above == pytest.approx(at, rel=1e-4)
+    assert full == pytest.approx(42.0)

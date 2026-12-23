@@ -1,0 +1,139 @@
+calculation: mechanical/A-3402
+cases:
+- id: A-3402-V1
+  title: Two webs of a box
+  kind: hand_calculation
+  source: 2·4·100 = 800 mm²; 800·200/√3.
+  inputs:
+    shear:
+      value: 40.0
+      unit: kN
+    shape: webs
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    web_depth:
+      value: 100.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    web_count:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_area:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 92.3760431
+        unit: kN
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 41.5741397
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3402-V2
+  title: Welded web with holes
+  kind: hand_calculation
+  source: 5·(200 − 40 − 0.5·60) = 650 mm².
+  inputs:
+    shear:
+      value: 40.0
+      unit: kN
+    shape: webs
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    web_depth:
+      value: 200.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    hole_sum:
+      value: 40.0
+      unit: mm
+    haz_depth:
+      value: 60.0
+      unit: mm
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - reduce_bending
+    results:
+      shear_area:
+        value: 650.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      resistance:
+        value: 75.055535
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3402-V3
+  title: Round tube
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, 6.2.6(4): 0.6·A_e.'
+  inputs:
+    shear:
+      value: 20.0
+      unit: kN
+    shape: round_tube
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      shear_area:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-3402-B1
+  title: Solid bar at its limit
+  kind: boundary
+  source: 0.8·1000·200/√3 N.
+  inputs:
+    shear:
+      value: 92.3760430703
+      unit: kN
+    shape: solid_bar
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    area:
+      value: 1000.0
+      unit: mm**2
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3402-R1
+  title: Slender web
+  kind: reject
+  source: 300/4 = 75 is above 41.6.
+  inputs:
+    shear:
+      value: 40.0
+      unit: kN
+    shape: webs
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    web_depth:
+      value: 300.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+  expect_error: out_of_scope

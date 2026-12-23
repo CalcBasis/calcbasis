@@ -1,0 +1,126 @@
+calculation: mechanical/D-6007
+cases:
+- id: D-6007-V1
+  title: Water through sand of 1 mm
+  kind: cross_check
+  source: The equation is solved by bisection. 3000 kg/m² of solid take 6 m of water.
+  inputs:
+    bed_height: 2 m
+    particle_size: 1000 um
+    bed_voidage: 0.4
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+    bed_area: 10 m**2
+    liquid_per_solid: 2
+    solid_density: 2500 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      superficial_velocity:
+        value: 35.1633064
+        unit: m/h
+        rel_tol: 1.0e-06
+      pore_velocity:
+        value: 87.9082659
+        unit: m/h
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 0.0227509891
+        unit: hour
+        rel_tol: 1.0e-06
+      driving_pressure:
+        value: 19.6133
+        unit: kPa
+        rel_tol: 1.0e-06
+      liquid_flow:
+        value: 351.633064
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      percolation_time:
+        value: 0.170632418
+        unit: hour
+        rel_tol: 1.0e-06
+      viscous_share:
+        value: 0.840388912
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6007-V2
+  title: Thick liquid with pressure
+  kind: cross_check
+  source: One metre of liquid above and 50 kPa; particles of 300 µm with a sphericity of 0.8.
+  inputs:
+    bed_height: 2 m
+    particle_size: 300 um
+    bed_voidage: 0.35
+    density: 1200 kg/m**3
+    viscosity: 5 mPa*s
+    bed_area: 10 m**2
+    liquid_per_solid: 2
+    solid_density: 2500 kg/m**3
+    sphericity: 0.8
+    liquid_above: 1 m
+    pressure_difference: 50 kPa
+  expect:
+    no_warnings: true
+    results:
+      superficial_velocity:
+        value: 1.19627509
+        unit: m/h
+        rel_tol: 1.0e-06
+      permeability:
+        value: 3.89680473e-11
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-6007-B1
+  title: Fine powder
+  kind: boundary
+  source: 'Only viscosity counts: the law of Darcy.'
+  inputs:
+    bed_height: 2 m
+    particle_size: 10 um
+    bed_voidage: 0.4
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+    bed_area: 10 m**2
+    liquid_per_solid: 2
+    solid_density: 2500 kg/m**3
+  expect:
+    warnings:
+    - fine_solid
+    results:
+      superficial_velocity:
+        value: 0.00418417067
+        unit: m/h
+        rel_tol: 1.0e-05
+      viscous_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-6007-R1
+  title: No voids
+  kind: reject
+  source: Nothing can flow.
+  inputs:
+    bed_height: 2 m
+    particle_size: 1000 um
+    bed_voidage: 0
+    density: 1000 kg/m**3
+    viscosity: 1 mPa*s
+    bed_area: 10 m**2
+    liquid_per_solid: 2
+    solid_density: 2500 kg/m**3
+  expect_error: out_of_scope
+- id: D-6007-R2
+  title: No viscosity
+  kind: reject
+  source: Not a liquid.
+  inputs:
+    bed_height: 2 m
+    particle_size: 1000 um
+    bed_voidage: 0.4
+    density: 1000 kg/m**3
+    viscosity: 0 mPa*s
+    bed_area: 10 m**2
+    liquid_per_solid: 2
+    solid_density: 2500 kg/m**3
+  expect_error: out_of_scope

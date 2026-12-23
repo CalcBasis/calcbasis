@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,809** in total: 2,411 open source, 398 closed source in the hosted service |
-| **Verification cases** | **16,043**: 1,238 from published literature, 7,008 hand calculations, 628 cross-checks, 3,095 boundary and 4,074 reject cases |
+| **Calculations** | **2,860** in total: 2,462 open source, 398 closed source in the hosted service |
+| **Verification cases** | **16,330**: 1,255 from published literature, 7,098 hand calculations, 668 cross-checks, 3,151 boundary and 4,158 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -264,18 +264,18 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 46 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 76 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 6 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 7 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 8 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 5 |
-| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 4 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 10 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 10 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 11 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 14 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 12 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 7 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 16 |
 | [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 6 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
@@ -283,7 +283,8 @@ limits, effective thickness of slender and of welded plates, tension members, co
 bending and shear strength, elastic critical moment and lateral buckling, bolts and rivets, punching under bolt heads, butt
 and fillet welds and the metal beside them, plates with ribs, section properties after welding, buckling lengths in trusses,
 frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
-with their clips, to GB 50429-2007.
+with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
+bending, shear, beam-columns, bolts, rivets and welds.
 
 </details>
 
@@ -440,34 +441,37 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 98 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 119 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 29 |
-| [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 17 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 27 |
-| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 18 |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 32 |
+| [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 21 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 35 |
+| [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 24 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
 humidification, and the vapour pressure of water. Evaporators: properties of seawater and of salt brine,
 boiling point rise by solute and static head, heat of dilution, single effect, batch time and end point, the
 coefficient from plant data, temperatures and estimate for several effects, one effect more, vapour bleeding,
 flash also in many stages and of condensate, mechanical and thermal vapour recompression, brine blowdown,
-forced circulation, barometric condenser with its leg and vent, entrainment, evaporation ponds.
-Crystallization: solubility curve, yield also for hydrates, under vacuum, with an antisolvent and from a melt,
-purity after recrystallization and washing, supersaturation, growth, crystal size and its spread, scale-up,
-circulation, heat balance, cooling time, scraped surface units. Drying: moisture basis, constant and falling
-rate, diffusion, scale-up of a test, air, heat and leak air of dryers, efficiency, return air, reheating, heat
-recovery, heat pumps, direct firing, superheated steam, air through a bed, tray, belt, tunnel, bin, fluidized
-bed, flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of solvents.
-Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction also with a
-curved equilibrium line, loading of an extractant, pH also for metals, column height, best solvent flow,
-solvent loss, leaching, countercurrent washing, leaching time, diffusion out of particles, supercritical
-extraction.
+forced circulation, wetting of falling film tubes, submerged combustion, barometric condenser with its leg and
+vent, entrainment, evaporation ponds and open water surfaces. Crystallization: solubility curve also of small
+crystals, transition of hydrates and polymorphs, yield also for hydrates, under vacuum, with an antisolvent
+and from a melt, purity after recrystallization and washing, supersaturation, nucleation, growth, crystal
+size, its spread and rates from a sieve analysis, scale-up, circulation, heat balance, cooling time, scraped
+surface units. Drying: moisture basis, wood in balance with air and its shrinkage, constant and falling rate,
+curve from weighings, air film coefficient, thin layer models and their fit, diffusion and diffusivity,
+scale-up of a test, air, heat and leak air of dryers, efficiency, return air, reheating, heat recovery, heat
+pumps, desiccant wheels, direct firing, superheated steam, air through a bed, tray, belt, tunnel, bin,
+fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of
+solvents. Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction
+also with a curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their
+efficiency, column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing,
+leaching time, diffusion out of particles, percolation, supercritical extraction and solubility.
 
 </details>
 
@@ -602,7 +606,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,411 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,462 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

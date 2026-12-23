@@ -1,0 +1,262 @@
+calculation: mechanical/A-3103
+cases:
+- id: A-3103-V1
+  title: Equal end moments
+  kind: hand_calculation
+  source: 'μ = √(1 + κ²): κ = 0.75 gives 1.25.'
+  inputs:
+    loading: end_moments
+    length:
+      value: 4000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 35172925178.7
+      unit: mm**6
+    moment_ratio:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      relative_moment:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_moment:
+        value: 13.4967995
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3103-V2
+  title: Even load on the top flange
+  kind: hand_calculation
+  source: 'κ = 1: C_1 = 1.132, C_2·ζ = 0.459: 1.132·(√(2 + 0.459²) − 0.459).'
+  inputs:
+    loading: uniform_load
+    length:
+      value: 4000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 62529644762.1
+      unit: mm**6
+    load_height:
+      value: 250.059282495
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      relative_moment:
+        value: 1.16351024
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.459
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_parameter:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3103-V3
+  title: Cantilever with a tip load
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table I.3: κ_wt0 = 0, load at the shear centre: 1.280 (within 0.5 %).'
+  inputs:
+    loading: cantilever_tip_load
+    length:
+      value: 2000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      relative_moment:
+        value: 1.28
+        unit: '1'
+        rel_tol: 0.005
+- id: A-3103-V4
+  title: Cantilever with a tip load and warping
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table I.3: κ_wt0 = 1, that is κ_wt = 0.5: 2.431 (the formula is within 1.5
+    %).'
+  inputs:
+    loading: cantilever_tip_load
+    length:
+      value: 2000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 15632411190.5
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      relative_moment:
+        value: 2.431
+        unit: '1'
+        rel_tol: 0.015
+      warping_parameter:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3103-V5
+  title: Moments at the quarter points of an even load
+  kind: hand_calculation
+  source: '0.75, 1, 0.75: C_1 = 1.7/√2.125.'
+  inputs:
+    loading: any_diagram
+    length:
+      value: 4000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    largest_moment:
+      value: 10.0
+      unit: kN*m
+    moment_quarter:
+      value: 7.5
+      unit: kN*m
+    moment_middle:
+      value: 10.0
+      unit: kN*m
+    moment_three_quarters:
+      value: 7.5
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      moment_factor:
+        value: 1.16619038
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3103-V6
+  title: Load at mid-span, ends fixed in plan
+  kind: hand_calculation
+  source: 'k_z = 0.5, κ = 0: 1.030/0.5 = 2.06.'
+  inputs:
+    loading: midspan_load
+    length:
+      value: 4000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    ends_in_plan: fixed
+  expect:
+    no_warnings: true
+    results:
+      relative_moment:
+        value: 2.06
+        unit: '1'
+        rel_tol: 1.0e-06
+      reference_moment:
+        value: 10.7974396
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3103-B1
+  title: Opposite end moments
+  kind: boundary
+  source: 'ψ = −1: 1/√0.144 = 2.635.'
+  inputs:
+    loading: end_moments
+    length:
+      value: 4000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    moment_ratio:
+      value: -1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      relative_moment:
+        value: 2.63523138
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3103-R1
+  title: End moments without their ratio
+  kind: reject
+  source: ψ is needed.
+  inputs:
+    loading: end_moments
+    length:
+      value: 4000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+  expect_error: missing_input
+- id: A-3103-R2
+  title: Cantilever with very stiff warping
+  kind: reject
+  source: κ_wt = 5 is above 4.
+  inputs:
+    loading: cantilever_tip_load
+    length:
+      value: 2000.0
+      unit: mm
+    inertia_minor:
+      value: 1000000.0
+      unit: mm**4
+    torsion_constant:
+      value: 100000.0
+      unit: mm**4
+    warping_constant:
+      value: 1563241119050.0
+      unit: mm**6
+  expect_error: out_of_scope

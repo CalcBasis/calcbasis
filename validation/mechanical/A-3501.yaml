@@ -1,0 +1,204 @@
+calculation: mechanical/A-3501
+cases:
+- id: A-3501-V1
+  title: Load on one flange
+  kind: hand_calculation
+  source: k_F = 6, F_cr = 272.2 kN, m_1 = 16.67, m_2 = 18.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    loading: one_flange
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 300.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 272.16
+        unit: kN
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 237.756812
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.07384426
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 132.844298
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3501-V2
+  title: Reaction near the end
+  kind: hand_calculation
+  source: k_F = 2 + 6·150/300 = 5; l_e = 95.45 mm governs l_y.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    loading: near_end
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 300.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_strength:
+      value: 220.0
+      unit: MPa
+    end_distance:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 154.332951
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 97.7046291
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3501-V3
+  title: Load through the web with stiffeners
+  kind: hand_calculation
+  source: k_F = 3.5 + 2·(300/200)² = 8; l_y is cut to 200 mm.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    loading: both_flanges
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 300.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_strength:
+      value: 220.0
+      unit: MPa
+    stiffener_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3501-B1
+  title: Stout web
+  kind: boundary
+  source: 'λ_F below 0.5: m_2 = 0 and χ_F = 1, l_y = 50 + 20·(1 + √10).'
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    loading: one_flange
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_depth:
+      value: 100.0
+      unit: mm
+    web_thickness:
+      value: 10.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 133.245553
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 266.491106
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-3501-R1
+  title: End distance missing
+  kind: reject
+  source: A load near the end needs it.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    loading: near_end
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 300.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_strength:
+      value: 220.0
+      unit: MPa
+  expect_error: missing_input

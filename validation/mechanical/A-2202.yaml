@@ -1,0 +1,153 @@
+calculation: mechanical/A-2202
+cases:
+- id: A-2202-V1
+  title: Pinned strut, class A
+  kind: cross_check
+  source: Root of (1 − χ)(1 − χ·λ²) = 0.20·(λ − 0.10)·χ by bisection.
+  inputs:
+    length:
+      value: 2000.0
+      unit: mm
+    ends: both_ends_pinned
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      relative_slenderness:
+        value: 1.90226541
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.244169799
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 69.0872308
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2202-V2
+  title: Fixed ends, class B, slender walls
+  kind: cross_check
+  source: k = 0.7, A_eff/A = 0.81; the same equation with 0.32 and 0.
+  inputs:
+    length:
+      value: 2000.0
+      unit: mm
+    ends: both_ends_fixed
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: B
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    effective_area:
+      value: 810.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.19842721
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.464580009
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2202-V3
+  title: Cantilever post
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 6.8: k = 2.1.'
+  inputs:
+    length:
+      value: 1000.0
+      unit: mm
+    ends: cantilever
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      length_factor_used:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2202-B1
+  title: Very short strut
+  kind: boundary
+  source: 'λ_r below 0.10: χ = 1.'
+  inputs:
+    length:
+      value: 100.0
+      unit: mm
+    ends: both_ends_pinned
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2202-R1
+  title: Own factor missing
+  kind: reject
+  source: own_factor needs k.
+  inputs:
+    length:
+      value: 1000.0
+      unit: mm
+    ends: own_factor
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: missing_input

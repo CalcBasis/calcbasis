@@ -1,0 +1,116 @@
+calculation: mechanical/D-2007
+cases:
+- id: D-2007-V1
+  title: Example of the source
+  kind: published
+  source: 'Pool of 50 x 20 m with water of 20 °C under air of 25 °C and 50 %: 0.0466 kg/s with x_s = 0.014659; about 115
+    kW.'
+  inputs:
+    water_area: 1000 m**2
+    water_temperature: 20 degC
+    air_temperature: 25 degC
+    air_humidity_ratio: 0.0098
+    air_speed: 0.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      evaporation_factor:
+        value: 34.5
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      surface_humidity:
+        value: 0.014659
+        unit: '1'
+        rel_tol: 0.005
+      water_evaporated:
+        value: 167.76
+        unit: kg/h
+        rel_tol: 0.015
+      heat_loss:
+        value: 115.0
+        unit: kW
+        rel_tol: 0.02
+- id: D-2007-V2
+  title: Warm pool indoors
+  kind: cross_check
+  source: Humidities from the iapws package and PsychroLib.
+  inputs:
+    water_area: 300 m**2
+    water_temperature: 28 degC
+    air_temperature: 30 degC
+    air_speed: 0.1 m/s
+    air_relative_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      water_evaporated:
+        value: 65.1969787
+        unit: kg/h
+        rel_tol: 0.003
+      depth_per_day:
+        value: 5.2157583
+        unit: mm/day
+        rel_tol: 0.003
+      heat_loss:
+        value: 44.0910642
+        unit: kW
+        rel_tol: 0.003
+- id: D-2007-B1
+  title: Still, dry air
+  kind: boundary
+  source: The factor is 25 and only the water counts.
+  inputs:
+    water_area: 1000 m**2
+    water_temperature: 20 degC
+    air_temperature: 25 degC
+    air_humidity_ratio: 0
+    air_speed: 0 m/s
+  expect:
+    results:
+      evaporation_rate:
+        value: 0.367442387
+        unit: kg/(m**2*hour)
+        rel_tol: 0.002
+      humidity_driving_force:
+        value: 0.0146976955
+        unit: '1'
+        rel_tol: 0.002
+- id: D-2007-B2
+  title: Strong wind
+  kind: boundary
+  source: Outside the use of the relation.
+  inputs:
+    water_area: 1000 m**2
+    water_temperature: 20 degC
+    air_temperature: 25 degC
+    air_humidity_ratio: 0.0098
+    air_speed: 10 m/s
+  expect:
+    warnings:
+    - wind
+    results:
+      evaporation_factor:
+        value: 215.0
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+- id: D-2007-R1
+  title: Cold water in moist air
+  kind: reject
+  source: Vapour condenses on the water.
+  inputs:
+    water_area: 1000 m**2
+    water_temperature: 10 degC
+    air_temperature: 25 degC
+    air_humidity_ratio: 0.0098
+    air_speed: 0.5 m/s
+  expect_error: out_of_scope
+- id: D-2007-R2
+  title: No humidity
+  kind: reject
+  source: One of the three is needed.
+  inputs:
+    water_area: 1000 m**2
+    water_temperature: 20 degC
+    air_temperature: 25 degC
+    air_speed: 0.5 m/s
+  expect_error: missing_input

@@ -1,0 +1,81 @@
+calculation: mechanical/D-3107
+cases:
+- id: D-3107-V1
+  title: Crystals of 0.1 µm
+  kind: cross_check
+  source: 'Per molecule: 2·γ·v/(r·k·T).'
+  inputs:
+    crystal_size: 0.1 um
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    solubility: 10 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      ratio_result:
+        value: 1.03948559
+        unit: '1'
+        rel_tol: 1.0e-06
+      solubility_increase:
+        value: 0.0394855879
+        unit: '1'
+        rel_tol: 1.0e-05
+      small_solubility:
+        value: 10.3948559
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: D-3107-V2
+  title: Size in balance
+  kind: cross_check
+  source: Twice the critical radius of mechanical/D-3101 at a ratio of 5 with two ions.
+  inputs:
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    solubility_ratio: 5
+    ion_count: 2
+  expect:
+    warnings:
+    - few_molecules
+    results:
+      size_result:
+        value: 0.00120308971
+        unit: um
+        rel_tol: 1.0e-06
+- id: D-3107-B1
+  title: Large crystal
+  kind: boundary
+  source: 'One millimetre: the usual solubility.'
+  inputs:
+    crystal_size: 1 mm
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+  expect:
+    results:
+      ratio_result:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-3107-R1
+  title: Size and ratio
+  kind: reject
+  source: One gives the other.
+  inputs:
+    crystal_size: 0.1 um
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    solubility_ratio: 2
+  expect_error: invalid_value
+- id: D-3107-R2
+  title: Undersaturated
+  kind: reject
+  source: No crystal is in balance.
+  inputs:
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    solubility_ratio: 0.9
+  expect_error: out_of_scope
