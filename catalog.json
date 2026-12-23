@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2121,
+    "available": 2127,
     "hosted": 259,
     "planned": 0
   },
@@ -224834,7 +224834,7 @@
       "group": "steel-plates",
       "slug": "g-7196-longitudinal-web-stiffener",
       "guidance": "Use this for deep webs with D/t_w above 150. Put the stiffener at 0.4·D_c from the compression flange first. Then take R_b from mechanical/G-7185 and size the transverse stiffeners with mechanical/G-7186.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -225319,7 +225319,7 @@
       "group": "steel-joints",
       "slug": "g-7197-bridge-tension-member",
       "guidance": "Use this for truss diagonals, cross-frame members and tie plates of bridges. Check fatigue with mechanical/G-7195 as well, because it often decides the size.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -225751,7 +225751,7 @@
       "group": "steel-joints",
       "slug": "g-7198-eyebar-pin-plate",
       "guidance": "Use this for pin-and-hanger details, links and old eyebar trusses. Check the pin itself for bending and shear separately. Pin plates may be counted only when they are fully connected.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -226371,7 +226371,7 @@
       "group": "steel-columns",
       "slug": "g-7199-bridge-compression-member",
       "guidance": "Use this for truss chords, cross-frame members and steel towers. For a box member with bending take M_n from mechanical/G-7609. For a concrete-filled tube use mechanical/G-7608.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -241888,7 +241888,7 @@
       "group": "steel-composite",
       "slug": "g-7608-bridge-composite-column",
       "guidance": "Use this for composite piers and arch ribs in axial compression under AASHTO. For buildings use the AISC calculations of composite columns instead.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -242264,7 +242264,7 @@
       "group": "steel-beams",
       "slug": "g-7609-box-member-bending",
       "guidance": "Use this for box chords, arch ribs and tie girders. Take the axial part from mechanical/G-7199 and add the two there with the moment ratio.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -242660,7 +242660,7 @@
       "group": "steel-stability",
       "slug": "g-7610-nonprismatic-member",
       "guidance": "Use this for tapered or stepped members when a program gives the elastic buckling load factors. Give one row for each section where the stress may be largest. For one flange step between braces use mechanical/G-7193.",
-      "updated": "2026-12-23T03:47:53+00:00",
+      "updated": "2026-12-23T03:49:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -242677,6 +242677,2159 @@
         }
       ],
       "featured_case": "G-7610-V1"
+    },
+    {
+      "id": "mechanical/G-7611",
+      "name": "Live load distribution factors of a steel I-girder bridge (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the design lanes that one girder carries in bending and shear: approximate formulas for the interior girder, and lever rule, correction factor and rigid cross-section for the exterior girder.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "girder_spacing",
+          "description": "Spacing of the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "span",
+          "description": "Span. Near a pier, the mean of the two spans beside it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Structural thickness of the concrete deck, without the wearing surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "girders",
+          "description": "Number of girders in the cross-section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "curb_distance",
+          "description": "Distance from the exterior girder to the face of the curb. Negative when the girder lies outside the curb.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_e",
+          "unit": "mm",
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "steel_inertia",
+          "description": "Moment of inertia of the steel girder. Without it, the stiffness term is 1, as for a first design.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "deck_eccentricity",
+          "description": "Distance from the centroid of the steel girder to the middle of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{g}"
+        },
+        {
+          "name": "modular_ratio",
+          "description": "Modular ratio E/E_c.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 8.0,
+            "reason": "Concrete of 28 MPa (4 ksi).",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interior_moment",
+          "description": "Factor for bending of an interior girder, in lanes.",
+          "unit": "1",
+          "symbol": "g_m,int",
+          "symbol_latex": "g_{m,\\mathrm{int}}"
+        },
+        {
+          "name": "exterior_moment",
+          "description": "Factor for bending of the exterior girder, in lanes.",
+          "unit": "1",
+          "symbol": "g_m,ext",
+          "symbol_latex": "g_{m,\\mathrm{ext}}"
+        },
+        {
+          "name": "interior_shear",
+          "description": "Factor for shear of an interior girder, in lanes.",
+          "unit": "1",
+          "symbol": "g_v,int",
+          "symbol_latex": "g_{v,\\mathrm{int}}"
+        },
+        {
+          "name": "exterior_shear",
+          "description": "Factor for shear of the exterior girder, in lanes.",
+          "unit": "1",
+          "symbol": "g_v,ext",
+          "symbol_latex": "g_{v,\\mathrm{ext}}"
+        },
+        {
+          "name": "interior_moment_fatigue",
+          "description": "Fatigue factor for bending of an interior girder.",
+          "unit": "1",
+          "symbol": "g_mf,int",
+          "symbol_latex": "g_{\\mathrm{mf},\\mathrm{int}}"
+        },
+        {
+          "name": "exterior_fatigue",
+          "description": "Fatigue factor for bending and shear of the exterior girder.",
+          "unit": "1",
+          "symbol": "g_f,ext",
+          "symbol_latex": "g_{f,\\mathrm{ext}}"
+        },
+        {
+          "name": "interior_shear_fatigue",
+          "description": "Fatigue factor for shear of an interior girder.",
+          "unit": "1",
+          "symbol": "g_vf,int",
+          "symbol_latex": "g_{\\mathrm{vf},\\mathrm{int}}"
+        },
+        {
+          "name": "deflection_factor",
+          "description": "Factor for the live load deflection.",
+          "unit": "1",
+          "symbol": "DF",
+          "symbol_latex": "DF"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_lanes",
+          "description": "Number of design lanes.",
+          "unit": "1",
+          "symbol": "N_L",
+          "symbol_latex": "N_{L}"
+        },
+        {
+          "name": "one_lane_moment",
+          "description": "Interior bending factor for one lane.",
+          "unit": "1",
+          "symbol": "g_1",
+          "symbol_latex": "g_{1}"
+        },
+        {
+          "name": "two_lane_moment",
+          "description": "Interior bending factor for two or more lanes.",
+          "unit": "1",
+          "symbol": "g_2",
+          "symbol_latex": "g_{2}"
+        },
+        {
+          "name": "lever_rule",
+          "description": "Exterior girder by the lever rule, without the presence factor.",
+          "unit": "1",
+          "symbol": "R_1",
+          "symbol_latex": "R_1"
+        },
+        {
+          "name": "rigid_section",
+          "description": "Exterior girder with a rigid cross-section, with the presence factor.",
+          "unit": "1",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "moment_correction",
+          "description": "Correction factor for bending of the exterior girder.",
+          "unit": "1",
+          "symbol": "e_m",
+          "symbol_latex": "e_{m}"
+        },
+        {
+          "name": "shear_correction",
+          "description": "Correction factor for shear of the exterior girder.",
+          "unit": "1",
+          "symbol": "e_v",
+          "symbol_latex": "e_{v}"
+        },
+        {
+          "name": "stiffness_term",
+          "description": "Stiffness term.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "stiffness_parameter",
+          "description": "Longitudinal stiffness parameter.",
+          "unit": "cm^4",
+          "symbol": "K_g",
+          "symbol_latex": "K_{g}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S, L, d_e in ft, t_s in inches, K_g in in⁴",
+          "latex": "S, L, d_e \\ \\text{in ft}, \\quad t_s \\ \\text{in inches}, \\quad K_g \\ \\text{in in}^4"
+        },
+        {
+          "text": "k_s = [K_g/(12·L·t_s³)]^0.1, K_g = n·(I + A·e_g²)",
+          "latex": "k_s = \\left( \\frac{K_g}{12 L t_s^3} \\right)^{0.1}, \\quad K_g = n (I + A e_g^2)"
+        },
+        {
+          "text": "g_1 = 0.06 + (S/14)^0.4·(S/L)^0.3·k_s",
+          "latex": "g_1 = 0.06 + \\left( \\frac{S}{14} \\right)^{0.4} \\left( \\frac{S}{L} \\right)^{0.3} k_s"
+        },
+        {
+          "text": "g_2 = 0.075 + (S/9.5)^0.6·(S/L)^0.2·k_s",
+          "latex": "g_2 = 0.075 + \\left( \\frac{S}{9.5} \\right)^{0.6} \\left( \\frac{S}{L} \\right)^{0.2} k_s"
+        },
+        {
+          "text": "g_m,int = max(g_1, g_2)",
+          "latex": "g_{m,int} = \\max(g_1,\\ g_2)"
+        },
+        {
+          "text": "g_v,int = max[0.36 + S/25, 0.2 + S/12 − (S/35)²]",
+          "latex": "g_{v,int} = \\max\\left[ 0.36 + \\frac{S}{25},\\ 0.2 + \\frac{S}{12} - \\left( \\frac{S}{35} \\right)^2 \\right]"
+        },
+        {
+          "text": "e_m = 0.77 + d_e/9.1, e_v = 0.6 + d_e/10",
+          "latex": "e_m = 0.77 + \\frac{d_e}{9.1}, \\quad e_v = 0.6 + \\frac{d_e}{10}"
+        },
+        {
+          "text": "R_1 = 0.5·(S + d_e − 2)/S + 0.5·(S + d_e − 8)/S, terms ≥ 0",
+          "latex": "R_1 = 0.5 \\frac{S + d_e - 2}{S} + 0.5 \\frac{S + d_e - 8}{S}, \\quad \\text{terms} \\ge 0"
+        },
+        {
+          "text": "R_s = max over N: m·[N/N_b + X_ext·Σe/Σx²]",
+          "latex": "R_s = \\max_N\\ m \\left( \\frac{N}{N_b} + \\frac{X_{ext} \\sum e}{\\sum x^2} \\right)"
+        },
+        {
+          "text": "g_m,ext = max(1.2·R_1, e_m·g_2, R_s)",
+          "latex": "g_{m,ext} = \\max(1.2 R_1,\\ e_m g_2,\\ R_s)"
+        },
+        {
+          "text": "g_v,ext = max(1.2·R_1, e_v·g_v2, R_s)",
+          "latex": "g_{v,ext} = \\max(1.2 R_1,\\ e_v g_{v2},\\ R_s)"
+        },
+        {
+          "text": "Presence factor m = 1.2, 1.0, 0.85 for 1, 2, 3 lanes",
+          "latex": "m = 1.2,\\ 1.0,\\ 0.85 \\ \\text{for 1, 2, 3 lanes}"
+        },
+        {
+          "text": "Fatigue: one lane, without m. DF = m·N_L/N_b",
+          "latex": "\\text{Fatigue: one lane, without } m. \\quad DF = \\frac{m N_L}{N_b}"
+        }
+      ],
+      "assumptions": [
+        "All girders are parallel, equally spaced and of about the same stiffness.",
+        "The deck is concrete. Cross-frames tie the girders together.",
+        "The curbs lie symmetric to the girders. The first wheel stands 0.61 m (2 ft) from the curb."
+      ],
+      "limitations": [
+        "Correction factors for skew are not included.",
+        "Curved bridges and tub girders are not covered. For tub girders see mechanical/G-7612.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.2 (pages 27 to 38)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The factors of the example are met: 0.807, 0.950, 1.082 and 0.950 lanes."
+        }
+      ],
+      "related": [
+        "mechanical/G-7612",
+        "mechanical/G-7613",
+        "mechanical/G-7190"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7611.yaml"
+      },
+      "name_zh": "钢工字梁桥活载横向分布系数：内梁与外梁（AASHTO LRFD）",
+      "keywords": [
+        "live load distribution factor steel girder bridge",
+        "AASHTO 4.6.2.2 girder distribution factor",
+        "lever rule exterior girder",
+        "longitudinal stiffness parameter K_g",
+        "钢梁桥 活载 横向分布系数",
+        "杠杆原理法 外侧主梁 横向分布",
+        "AASHTO 车道 横向分布系数"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7611-live-load-distribution",
+      "guidance": "Use this first for a straight steel girder bridge. Multiply the moment and shear of one lane from mechanical/G-7613 by these factors. Use the fatigue factors for mechanical/G-7195.",
+      "updated": "2026-12-23T03:55:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7611-V1"
+    },
+    {
+      "id": "mechanical/G-7612",
+      "name": "Live load distribution factor of straight steel tub girders (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of design lanes that each steel tub girder carries in a straight bridge, for strength and for one lane, with the moment of the girder and the shear along each sloped web.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_lanes",
+          "description": "Number of design lanes on the roadway.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{L}"
+        },
+        {
+          "name": "girders",
+          "description": "Number of tub girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "lane_moment",
+          "description": "Live load moment of one lane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "lane_shear",
+          "description": "Live load shear of one lane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "web_slope",
+          "description": "Slope of the webs: horizontal over vertical. 0.25 for 1:4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "Usual slope of 1:4.",
+            "unit": "1"
+          },
+          "symbol_latex": "s_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distribution_factor",
+          "description": "Distribution factor for bending and shear of one tub girder, in lanes.",
+          "unit": "1",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "one_lane_factor",
+          "description": "Factor with one lane loaded.",
+          "unit": "1",
+          "symbol": "g_1",
+          "symbol_latex": "g_{1}"
+        },
+        {
+          "name": "girder_moment",
+          "description": "Live load moment of one tub girder.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "girder_shear",
+          "description": "Live load shear of one tub girder.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "web_shear",
+          "description": "Shear along one sloped web.",
+          "unit": "kN",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lane_ratio",
+          "description": "Lanes over girders.",
+          "unit": "1",
+          "symbol": "N_L/N_b",
+          "symbol_latex": "N_{\\mathrm{L/N_b}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "g = 0.05 + 0.85·N_L/N_b + 0.425/N_L",
+          "latex": "g = 0.05 + 0.85 \\frac{N_L}{N_b} + \\frac{0.425}{N_L}"
+        },
+        {
+          "text": "0.5 ≤ N_L/N_b ≤ 1.5",
+          "latex": "0.5 \\le \\frac{N_L}{N_b} \\le 1.5"
+        },
+        {
+          "text": "One lane: g_1 = 0.05 + 0.85/N_b + 0.425",
+          "latex": "\\text{One lane: } g_1 = 0.05 + \\frac{0.85}{N_b} + 0.425"
+        },
+        {
+          "text": "M = g·M_1, V = g·V_1",
+          "latex": "M = g M_1, \\quad V = g V_1"
+        },
+        {
+          "text": "V_i = V/(2·cos θ), tan θ = s_w",
+          "latex": "V_i = \\frac{V}{2 \\cos\\theta}, \\quad \\tan\\theta = s_w"
+        }
+      ],
+      "assumptions": [
+        "The bridge is straight, with a concrete deck and tub girders of equal spacing.",
+        "Both webs of a tub carry the same shear."
+      ],
+      "limitations": [
+        "Torsion from curvature or skew is not included.",
+        "The section rules for special restrictions of AASHTO 6.11.2.3 must be met.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.1 (pages 24 to 25)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42899",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Three lanes on two tubs give 1.467 lanes."
+        }
+      ],
+      "related": [
+        "mechanical/G-7611",
+        "mechanical/G-7613",
+        "mechanical/G-7180"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7612.yaml"
+      },
+      "name_zh": "钢槽形梁（箱梁）桥活载分布系数（AASHTO LRFD）",
+      "keywords": [
+        "tub girder live load distribution factor",
+        "steel box girder bridge lanes per girder AASHTO",
+        "Table 4.6.2.2.2b-1 multiple steel box girders",
+        "钢箱梁桥 活载 横向分布系数",
+        "槽形钢梁 车道 分布 AASHTO",
+        "斜腹板 剪力 槽形梁"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7612-tub-girder-distribution",
+      "guidance": "Use this for straight bridges with two or more steel tubs. Take the lane moment and shear from mechanical/G-7613. For I-girders use mechanical/G-7611.",
+      "updated": "2026-12-23T03:55:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7612-V1"
+    },
+    {
+      "id": "mechanical/G-7613",
+      "name": "HL-93 live load moment and shear of a simple span (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest moment and shear of one lane from the design truck or tandem with the lane load and the dynamic allowance, with the fatigue truck, values at a chosen section and the share of one girder.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span between the bearings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "section",
+          "description": "Distance from the support to a section for extra values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "dynamic_allowance",
+          "description": "Dynamic load allowance on truck and tandem.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IM",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.33,
+            "reason": "AASHTO value for strength and service.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{IM}"
+        },
+        {
+          "name": "fatigue_allowance",
+          "description": "Dynamic load allowance on the fatigue truck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IM_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.15,
+            "reason": "AASHTO value for fatigue.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{IM}_{f}"
+        },
+        {
+          "name": "moment_distribution",
+          "description": "Distribution factor for bending, for the moment of one girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "g_{m}"
+        },
+        {
+          "name": "shear_distribution",
+          "description": "Distribution factor for shear, for the shear of one girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "g_{v}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment",
+          "description": "Largest moment of one lane, with the dynamic allowance.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear",
+          "description": "Largest shear of one lane at the support.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "girder_moment",
+          "description": "Largest moment of one girder.",
+          "unit": "kN*m",
+          "symbol": "M_g",
+          "symbol_latex": "M_{g}"
+        },
+        {
+          "name": "girder_shear",
+          "description": "Largest shear of one girder.",
+          "unit": "kN",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "section_moment",
+          "description": "Largest moment at the section.",
+          "unit": "kN*m",
+          "symbol": "M_x",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "section_shear",
+          "description": "Largest shear at the section.",
+          "unit": "kN",
+          "symbol": "V_x",
+          "symbol_latex": "V_{x}"
+        },
+        {
+          "name": "fatigue_moment",
+          "description": "Largest moment of the fatigue truck.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "section_fatigue_moment",
+          "description": "Largest moment of the fatigue truck at the section.",
+          "unit": "kN*m",
+          "symbol": "M_fx",
+          "symbol_latex": "M_{\\mathrm{fx}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_position",
+          "description": "Distance of the largest moment from the support.",
+          "unit": "m",
+          "symbol": "x_m",
+          "symbol_latex": "x_{m}"
+        },
+        {
+          "name": "truck_moment",
+          "description": "Moment from truck and lane load.",
+          "unit": "kN*m",
+          "symbol": "M_tr",
+          "symbol_latex": "M_{\\mathrm{tr}}"
+        },
+        {
+          "name": "tandem_moment",
+          "description": "Moment from tandem and lane load.",
+          "unit": "kN*m",
+          "symbol": "M_ta",
+          "symbol_latex": "M_{ta}"
+        },
+        {
+          "name": "lane_moment",
+          "description": "Moment from the lane load alone at mid-span.",
+          "unit": "kN*m",
+          "symbol": "M_la",
+          "symbol_latex": "M_{\\mathrm{la}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Truck: 35.6, 142.3, 142.3 kN (8, 32, 32 kip), axles 4.27 m (14 ft) apart",
+          "latex": "\\text{Truck: } 35.6,\\ 142.3,\\ 142.3\\ \\text{kN, axles } 4.27\\ \\text{m apart}"
+        },
+        {
+          "text": "Tandem: 2 × 111.2 kN (25 kip), 1.22 m (4 ft) apart",
+          "latex": "\\text{Tandem: } 2 \\times 111.2\\ \\text{kN, axles } 1.22\\ \\text{m apart}"
+        },
+        {
+          "text": "Lane load: w = 9.34 kN/m (0.64 kip/ft)",
+          "latex": "\\text{Lane load: } w = 9.34\\ \\text{kN/m}"
+        },
+        {
+          "text": "M = max over places of (1 + IM)·M_axles + w·x·(L − x)/2",
+          "latex": "M = \\max\\left[ (1 + IM) M_{axles} + \\frac{w x (L - x)}{2} \\right]"
+        },
+        {
+          "text": "Axles: M(x) = Σ P_i·min(x_i, x)·[L − max(x_i, x)]/L",
+          "latex": "M_{axles}(x) = \\sum \\frac{P_i \\min(x_i, x) \\left[ L - \\max(x_i, x) \\right]}{L}"
+        },
+        {
+          "text": "V = max of (1 + IM)·Σ P_i·(L − x_i)/L + w·(L − x)²/(2·L)",
+          "latex": "V = \\max\\left[ (1 + IM) \\sum \\frac{P_i (L - x_i)}{L} + \\frac{w (L - x)^2}{2 L} \\right]"
+        },
+        {
+          "text": "Fatigue truck: rear axles 9.14 m (30 ft) apart, no lane load, IM = 15 %",
+          "latex": "\\text{Fatigue truck: rear axles } 9.14\\ \\text{m apart, no lane load, } IM = 0.15"
+        },
+        {
+          "text": "M_g = g_m·M, V_g = g_v·V",
+          "latex": "M_g = g_m M, \\quad V_g = g_v V"
+        }
+      ],
+      "assumptions": [
+        "The rear axles of the design truck stand 4.27 m apart, the worst case in a simple span.",
+        "Axles that leave the span do not count.",
+        "The load moves in either direction. Shears are absolute values."
+      ],
+      "limitations": [
+        "Continuous spans need influence lines and the second truck near the piers.",
+        "No load factors and no multiple presence factors are applied.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.2.1, 6.2.3 and 7.3 (axle loads, spacings, lane load and dynamic allowance)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The moments and shears are plain statics."
+        }
+      ],
+      "related": [
+        "mechanical/G-7611",
+        "mechanical/G-7190",
+        "mechanical/G-7195"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7613.yaml"
+      },
+      "name_zh": "HL-93 活载简支梁最大弯矩与剪力（AASHTO LRFD）",
+      "keywords": [
+        "HL-93 live load moment simple span",
+        "design truck tandem lane load AASHTO",
+        "absolute maximum moment moving axles bridge",
+        "fatigue truck moment range 30 ft axle",
+        "HL-93 活载 简支梁 弯矩",
+        "设计卡车 双轴 车道荷载 剪力",
+        "美标 桥梁 车辆荷载 最大弯矩"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7613-hl93-simple-span",
+      "guidance": "Use this for the live load of one lane on a simple span. Then multiply by the distribution factors of mechanical/G-7611 and by the load factor of the limit state.",
+      "updated": "2026-12-23T03:55:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7613-V1"
+    },
+    {
+      "id": "mechanical/G-7614",
+      "name": "Wind on steel bridge girders during construction, before the deck is cast",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral bending of the girder flanges from wind on the bare steel, shared by all girders, with the lateral deflection and the force in the diagonal of a braced end panel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_pressure",
+          "description": "Design wind pressure on the exposed area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_D",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{D}"
+        },
+        {
+          "name": "exposed_height",
+          "description": "Height of the steel seen by the wind, with superelevation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_exp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{exp}}"
+        },
+        {
+          "name": "effective_span",
+          "description": "Lateral span: between bearings, or to the braced panel that gives fixity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "end_condition",
+          "description": "Lateral support: simple, propped (one end fixed by a braced panel) or fixed (both ends).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simple",
+            "propped",
+            "fixed"
+          ],
+          "default": {
+            "value": "simple",
+            "reason": "No lateral bracing."
+          }
+        },
+        {
+          "name": "girders",
+          "description": "Number of girders that share the wind through the cross-frames.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{g}"
+        },
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{t}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_t"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{b}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "load_factor",
+          "description": "Load factor for wind in construction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Lowest AASHTO value for Strength III in construction.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{W}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Lower yield strength of the flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yf}}"
+        },
+        {
+          "name": "panel_length",
+          "description": "Length of the braced panel along the bridge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s_p"
+        },
+        {
+          "name": "panel_width",
+          "description": "Width of the braced panel: the girder spacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "top_flange_stress",
+          "description": "Lateral bending stress of the top flange.",
+          "unit": "MPa",
+          "symbol": "f_l,t",
+          "symbol_latex": "f_{l,t}"
+        },
+        {
+          "name": "bottom_flange_stress",
+          "description": "Lateral bending stress of the bottom flange.",
+          "unit": "MPa",
+          "symbol": "f_l,b",
+          "symbol_latex": "f_{l,b}"
+        },
+        {
+          "name": "deflection",
+          "description": "Lateral deflection of the bridge.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest stress over 0.6 times the yield strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "diagonal_force",
+          "description": "Force in the bracing diagonal of the end panel.",
+          "unit": "kN",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wind_load",
+          "description": "Factored wind load on the bridge.",
+          "unit": "kN/m",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "span_moment",
+          "description": "Largest lateral moment in the span.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "end_moment",
+          "description": "Lateral moment at a fixed end.",
+          "unit": "kN*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "end_shear",
+          "description": "Largest lateral shear at an end.",
+          "unit": "kN",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "top_flange_moment",
+          "description": "Lateral moment of one top flange.",
+          "unit": "kN*m",
+          "symbol": "M_t",
+          "symbol_latex": "M_t"
+        },
+        {
+          "name": "bottom_flange_moment",
+          "description": "Lateral moment of one bottom flange.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "lateral_inertia",
+          "description": "Sum of the lateral moments of inertia of all flanges.",
+          "unit": "cm^4",
+          "symbol": "ΣI",
+          "symbol_latex": "\\sum I"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = γ_W·P_D·h_exp",
+          "latex": "W = \\gamma_W P_D h_{exp}"
+        },
+        {
+          "text": "Simple: M_s = W·L_e²/8, V_e = W·L_e/2, δ = 5·W·L_e⁴/(384·E·ΣI)",
+          "latex": "\\begin{aligned} &\\text{Simple: } M_s = \\frac{W L_e^2}{8}, \\quad V_e = \\frac{W L_e}{2}, \\\\ &\\delta = \\frac{5 W L_e^4}{384 E \\sum I} \\end{aligned}"
+        },
+        {
+          "text": "Propped: M_s = 9·W·L_e²/128, M_e = W·L_e²/8, V_e = 5·W·L_e/8",
+          "latex": "\\text{Propped: } M_s = \\frac{9 W L_e^2}{128}, \\quad M_e = \\frac{W L_e^2}{8}, \\quad V_e = \\frac{5 W L_e}{8}"
+        },
+        {
+          "text": "Propped: δ = W·L_e⁴/(185·E·ΣI)",
+          "latex": "\\text{Propped: } \\delta = \\frac{W L_e^4}{185 E \\sum I}"
+        },
+        {
+          "text": "Fixed: M_s = W·L_e²/24, M_e = W·L_e²/12, V_e = W·L_e/2, δ = W·L_e⁴/(384·E·ΣI)",
+          "latex": "\\begin{aligned} &\\text{Fixed: } M_s = \\frac{W L_e^2}{24}, \\quad M_e = \\frac{W L_e^2}{12}, \\\\ &V_e = \\frac{W L_e}{2}, \\quad \\delta = \\frac{W L_e^4}{384 E \\sum I} \\end{aligned}"
+        },
+        {
+          "text": "ΣI = N_g·(I_t + I_b), I = t·b³/12",
+          "latex": "\\sum I = N_g (I_t + I_b), \\quad I = \\frac{t b^3}{12}"
+        },
+        {
+          "text": "M_t = M_s·I_t/ΣI, M_b = M_s·I_b/ΣI",
+          "latex": "M_t = M_s \\frac{I_t}{\\sum I}, \\quad M_b = M_s \\frac{I_b}{\\sum I}"
+        },
+        {
+          "text": "f_l = 6·M/(t·b²) ≤ 0.6·F_yf",
+          "latex": "f_l = \\frac{6 M}{t b^2} \\le 0.6 F_{yf}"
+        },
+        {
+          "text": "P_d = V_e·√(s_p² + S²)/S",
+          "latex": "P_d = \\frac{V_e \\sqrt{s_p^2 + S^2}}{S}"
+        }
+      ],
+      "assumptions": [
+        "Cross-frames act as struts and spread the wind to the flanges of all girders.",
+        "The flanges have one size along the span.",
+        "First-order values."
+      ],
+      "limitations": [
+        "Second-order growth of the stress in a compression flange is not included. See mechanical/G-7183.",
+        "The wind pressure must come from the bridge specification or from the erection plan.",
+        "The axial force of the diagonal from dead load must be added.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "10.2.1.3 (pages 66 to 69)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 0.403 kip/ft, 408 and 725 kip-ft, 9.70 and 10.91 ksi, 58.76 kip and 6.7 in."
+        }
+      ],
+      "related": [
+        "mechanical/G-7183",
+        "mechanical/G-7181",
+        "mechanical/G-7179"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7614.yaml"
+      },
+      "name_zh": "钢桥施工阶段风荷载：桥面板浇筑前主梁翼缘侧弯与侧移",
+      "keywords": [
+        "construction wind load bridge girder flange lateral bending",
+        "wind on erected steel girders before deck placement",
+        "top lateral bracing diagonal force wind",
+        "lateral deflection noncomposite girders wind",
+        "钢桥 施工阶段 风荷载 翼缘侧弯",
+        "未浇桥面板 主梁 横向风 侧移",
+        "上平联 斜杆 风力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7614-construction-wind-girders",
+      "guidance": "Use this for the time between erection and casting of the deck. When the deflection is too large, add a braced panel near the piers and use the end condition propped or fixed.",
+      "updated": "2026-12-23T03:55:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7614-V1"
+    },
+    {
+      "id": "mechanical/G-7615",
+      "name": "Curved I-girder bridge by the V-load method (simple span)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moments of the outer and inner girder of a curved bridge from the moments of straight girders: V-loads at the cross-frames, added moment, and the lateral bending of the flanges.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "girder_moments",
+          "description": "Mid-span moment of each girder as a straight beam, from the inner to the outer girder. Use the arc length of each girder.",
+          "kind": "table",
+          "required": true,
+          "symbol": "M_i",
+          "row_fields": [
+            {
+              "name": "moment",
+              "description": "Moment as a straight beam.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "M_p",
+              "unit": "kN*m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN*m"
+              },
+              "symbol_latex": "M_p"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 20,
+          "symbol_latex": "M_i"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the bridge centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "span",
+          "description": "Arc length of the span at the centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "panels",
+          "description": "Number of panels between cross-frames along the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "girder_spacing",
+          "description": "Spacing of the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "flange_distance",
+          "description": "Distance between the flange centroids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "lateral_constant",
+          "description": "Constant of the flange lateral moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 8.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "Value of the analysis volume. Practice uses 10 or 12.",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange for the lateral stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the flange for the lateral stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outer_moment",
+          "description": "Moment of the outer girder.",
+          "unit": "kN*m",
+          "symbol": "M_out",
+          "symbol_latex": "M_{out}"
+        },
+        {
+          "name": "inner_moment",
+          "description": "Moment of the inner girder.",
+          "unit": "kN*m",
+          "symbol": "M_in",
+          "symbol_latex": "M_{in}"
+        },
+        {
+          "name": "outer_ratio",
+          "description": "Moment of the outer girder over its straight value.",
+          "unit": "1",
+          "symbol": "η_out",
+          "symbol_latex": "η_{\\mathrm{out}}"
+        },
+        {
+          "name": "inner_ratio",
+          "description": "Moment of the inner girder over its straight value.",
+          "unit": "1",
+          "symbol": "η_in",
+          "symbol_latex": "η_{\\mathrm{in}}"
+        },
+        {
+          "name": "v_load",
+          "description": "V-load on the outer girder at a mid-span cross-frame.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "flange_lateral_moment",
+          "description": "Lateral moment of a flange of the outer girder at a cross-frame.",
+          "unit": "kN*m",
+          "symbol": "M_lat",
+          "symbol_latex": "M_{\\mathrm{lat}}"
+        },
+        {
+          "name": "flange_lateral_stress",
+          "description": "Lateral bending stress of the flange.",
+          "unit": "MPa",
+          "symbol": "f_l",
+          "symbol_latex": "f_l"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "added_moment",
+          "description": "Moment that the V-loads add to the outer girder.",
+          "unit": "kN*m",
+          "symbol": "M_V",
+          "symbol_latex": "M_{V}"
+        },
+        {
+          "name": "bracing_coefficient",
+          "description": "Coefficient of the girder layout.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "cross_frame_distance",
+          "description": "Distance between the cross-frames.",
+          "unit": "m",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "central_angle",
+          "description": "Angle of the span.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = L/n_p, x_o = (N_g − 1)·S/2",
+          "latex": "d = \\frac{L}{n_p}, \\quad x_o = \\frac{(N_g - 1) S}{2}"
+        },
+        {
+          "text": "V = ΣM_p·d/R·x_o/Σx² = ΣM_p·d/(R·C·D), D = (N_g − 1)·S",
+          "latex": "\\begin{aligned} &V = \\frac{\\sum M_p \\, d}{R} \\cdot \\frac{x_o}{\\sum x^2} = \\frac{\\sum M_p \\, d}{R C D}, \\\\ &D = (N_g - 1) S \\end{aligned}"
+        },
+        {
+          "text": "V-load at the cross-frame at z·L: V·4·z·(1 − z)",
+          "latex": "\\text{At the cross-frame at } z L: \\quad 4 V z (1 - z)"
+        },
+        {
+          "text": "M_V = V·L·Σ 2·z·(1 − z)·min(z, 1 − z), z = i/n_p",
+          "latex": "M_V = V L \\sum 2 z (1 - z) \\min(z,\\ 1 - z), \\quad z = \\frac{i}{n_p}"
+        },
+        {
+          "text": "M_out = M_p,out + M_V, M_in = M_p,in − M_V",
+          "latex": "M_{out} = M_{p,out} + M_V, \\quad M_{in} = M_{p,in} - M_V"
+        },
+        {
+          "text": "M_lat = M_out·d²/[N·(R + x_o)·h]",
+          "latex": "M_{lat} = \\frac{M_{out} d^2}{N (R + x_o) h}"
+        },
+        {
+          "text": "f_l = 6·M_lat/(t_f·b_f²)",
+          "latex": "f_l = \\frac{6 M_{lat}}{t_f b_f^2}"
+        },
+        {
+          "text": "L_b/R ≤ 0.1",
+          "latex": "\\frac{L_b}{R} \\le 0.1"
+        }
+      ],
+      "assumptions": [
+        "The supports are radial and the ends are simple supports.",
+        "The moment diagram of the straight girders is a parabola.",
+        "The cross-frames are rigid. V-loads grow in a straight line from the centre of the bridge.",
+        "The torsion of each open girder is carried by lateral bending of its flanges."
+      ],
+      "limitations": [
+        "For a first design or as a check of a computer model. Skewed supports and flared layouts are not covered.",
+        "Continuous spans need the V-loads on a continuous beam.",
+        "V-loads from the added moments of a second round cancel, because their sum is zero.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-12-052 Vol. 8, Steel Bridge Design Handbook: Structural Analysis (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "4.5 and 4.6 (pages 33 to 35)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49747",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The volume describes the free bodies. The formulas for V and M_V are worked out here by statics."
+        },
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "2.2.2 (Figure 8 and limit L_b/R = 0.1)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "FHWA-HIF-16-002 Vol. 23, Steel Bridge Design Handbook, Design Example 3: Curved I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.4.1.2 (lateral moment with N = 12)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42903",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7183",
+        "mechanical/G-7184",
+        "mechanical/G-7178"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7615.yaml"
+      },
+      "name_zh": "曲线钢工字梁桥 V-load 法：外梁弯矩增大与翼缘侧弯（简支）",
+      "keywords": [
+        "V-load method curved girder bridge",
+        "curved steel I-girder approximate analysis",
+        "load shifting outer girder curvature",
+        "flange lateral bending moment curvature M d²/(10 R h)",
+        "曲线钢梁桥 V-load 法",
+        "弯桥 外侧主梁 弯矩增大",
+        "曲线工字钢梁 横联 剪力 翼缘侧弯"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7615-v-load-curved-girders",
+      "guidance": "Use this for a first design of a curved bridge or as a check of a grid model. Then check the outer girder with mechanical/G-7616 and the flanges with mechanical/G-7183.",
+      "updated": "2026-12-23T03:55:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7615-V1"
+    },
+    {
+      "id": "mechanical/G-7616",
+      "name": "Noncompact composite bridge girder in positive bending (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength check with elastic flange stresses summed over the construction stages, with lateral bending in the bottom flange, the ductility limit and the deck stress. For sections that are not compact.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel_moment",
+          "description": "Factored moment on the bare steel section (DC1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_D1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moment in this stage.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{D1}}"
+        },
+        {
+          "name": "long_term_moment",
+          "description": "Factored moment on the long-term composite section (DC2 and DW).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_D2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moment in this stage.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{D2}}"
+        },
+        {
+          "name": "live_moment",
+          "description": "Factored live load moment on the short-term composite section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_LL",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{LL}}"
+        },
+        {
+          "name": "top_modulus_steel",
+          "description": "Section modulus for the top flange, bare steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_t,NC",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{t,\\mathrm{NC}}"
+        },
+        {
+          "name": "top_modulus_long",
+          "description": "Section modulus for the top flange, long-term composite section (3n).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_t,LT",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{t,\\mathrm{LT}}"
+        },
+        {
+          "name": "top_modulus_short",
+          "description": "Section modulus for the top flange, short-term composite section (n).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_t,ST",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{t,\\mathrm{ST}}"
+        },
+        {
+          "name": "bottom_modulus_steel",
+          "description": "Section modulus for the bottom flange, bare steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_b,NC",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{b,\\mathrm{NC}}"
+        },
+        {
+          "name": "bottom_modulus_long",
+          "description": "Section modulus for the bottom flange, long-term composite section (3n).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_b,LT",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{b,\\mathrm{LT}}"
+        },
+        {
+          "name": "bottom_modulus_short",
+          "description": "Section modulus for the bottom flange, short-term composite section (n).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_b,ST",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{b,\\mathrm{ST}}"
+        },
+        {
+          "name": "top_yield_strength",
+          "description": "Yield strength of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "bottom_yield_strength",
+          "description": "Yield strength of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yt",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yt}}"
+        },
+        {
+          "name": "lateral_stress",
+          "description": "Factored lateral bending stress of the bottom flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_l",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Straight girder without lateral load.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_l"
+        },
+        {
+          "name": "load_shedding_factor",
+          "description": "Web load-shedding factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Web within the limits for composite sections.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "hybrid_factor",
+          "description": "Hybrid factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Same strength in web and flanges.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "plastic_axis_depth",
+          "description": "Distance from the top of the deck to the plastic neutral axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "total_depth",
+          "description": "Total depth of the composite section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_t"
+        },
+        {
+          "name": "deck_stress",
+          "description": "Factored longitudinal compressive stress in the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the deck concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Largest ratio.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "top_ratio",
+          "description": "Top flange stress over its resistance.",
+          "unit": "1",
+          "symbol": "U_t",
+          "symbol_latex": "U_{t}"
+        },
+        {
+          "name": "bottom_ratio",
+          "description": "Bottom flange stress with one third of the lateral stress over its resistance.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_{b}"
+        },
+        {
+          "name": "ductility_ratio",
+          "description": "D_p over 0.42·D_t.",
+          "unit": "1",
+          "symbol": "U_d",
+          "symbol_latex": "U_{d}"
+        },
+        {
+          "name": "deck_ratio",
+          "description": "Deck stress over 0.6 times the concrete strength.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "top_stress",
+          "description": "Stress in the top flange.",
+          "unit": "MPa",
+          "symbol": "f_bu,t",
+          "symbol_latex": "f_{\\mathrm{bu},t}"
+        },
+        {
+          "name": "bottom_stress",
+          "description": "Stress in the bottom flange.",
+          "unit": "MPa",
+          "symbol": "f_bu,b",
+          "symbol_latex": "f_{\\mathrm{bu},b}"
+        },
+        {
+          "name": "top_resistance",
+          "description": "Design resistance of the top flange.",
+          "unit": "MPa",
+          "symbol": "φ_f·F_nc",
+          "symbol_latex": "\\varphi_{\\mathrm{f·F_nc}}"
+        },
+        {
+          "name": "bottom_resistance",
+          "description": "Design resistance of the bottom flange.",
+          "unit": "MPa",
+          "symbol": "φ_f·F_nt",
+          "symbol_latex": "\\varphi_{\\mathrm{f·F_nt}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_bu = M_D1/S_NC + M_D2/S_LT + M_LL/S_ST, for each flange",
+          "latex": "f_{bu} = \\frac{M_{D1}}{S_{NC}} + \\frac{M_{D2}}{S_{LT}} + \\frac{M_{LL}}{S_{ST}}"
+        },
+        {
+          "text": "Top flange: f_bu,t ≤ φ_f·F_nc, F_nc = R_b·R_h·F_yc",
+          "latex": "\\text{Top flange: } f_{bu,t} \\le \\phi_f F_{nc}, \\quad F_{nc} = R_b R_h F_{yc}"
+        },
+        {
+          "text": "Bottom flange: f_bu,b + f_l/3 ≤ φ_f·F_nt, F_nt = R_h·F_yt",
+          "latex": "\\text{Bottom flange: } f_{bu,b} + \\frac{f_l}{3} \\le \\phi_f F_{nt}, \\quad F_{nt} = R_h F_{yt}"
+        },
+        {
+          "text": "f_l ≤ 0.6·F_yt",
+          "latex": "f_l \\le 0.6 F_{yt}"
+        },
+        {
+          "text": "D_p ≤ 0.42·D_t",
+          "latex": "D_p \\le 0.42 D_t"
+        },
+        {
+          "text": "f_c ≤ 0.6·f'_c",
+          "latex": "f_c \\le 0.6 f'_c"
+        }
+      ],
+      "assumptions": [
+        "The deck has hardened and holds the top flange, so lateral bending counts only in the bottom flange.",
+        "The deck acts elastically. The moments are factored."
+      ],
+      "limitations": [
+        "Shear and fatigue must be checked separately. See mechanical/G-7182 and mechanical/G-7195.",
+        "For compact sections of straight bridges, mechanical/G-7188 gives more.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.3.3, 5.3.4 and 5.3.7 (equations 5.3.4-1 and 5.3.4-2)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7188",
+        "mechanical/G-7194",
+        "mechanical/G-7185"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7616.yaml"
+      },
+      "name_zh": "钢混组合梁桥非紧凑截面正弯矩强度：弹性翼缘应力（AASHTO LRFD）",
+      "keywords": [
+        "noncompact composite section positive flexure AASHTO",
+        "6.10.7.2 flange stress resistance F_nc F_nt",
+        "curved girder composite section strength limit state stress",
+        "ductility D_p/D_t 0.42 composite girder",
+        "非紧凑 组合截面 正弯矩 钢桥",
+        "钢混组合梁 翼缘应力 强度极限状态",
+        "曲线梁桥 组合截面 正弯矩 承载力"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7616-noncompact-composite-section",
+      "guidance": "Use this for curved girders and for sections that miss a limit of the compact class. Take the moments of a curved bridge from mechanical/G-7615. For the Service II check use mechanical/G-7194.",
+      "updated": "2026-12-23T03:55:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7616-V1"
     },
     {
       "id": "mechanical/G-8001",

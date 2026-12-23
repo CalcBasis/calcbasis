@@ -97,6 +97,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ΣI": r"\sum I",
     "ΔF_TH": r"\Delta F_{TH}",
     "Δf_I": r"\Delta f_I",
     "Δf_II": r"\Delta f_{II}",
@@ -10583,6 +10584,115 @@ STEEL = {
             r"\kappa_b \le \kappa_r: \quad \nu = R_b \kappa_b, \quad \kappa_r = \min\left( 0.7,\ \frac{F_{yw}}{F_y} \right) \ge 0.5",
             r"U_M = \frac{\rho_b}{\phi_f \nu}",
             r"\begin{aligned} &U_P < 0.2: \quad U = \frac{U_P}{2} + U_M, \\ &\text{otherwise } U = U_P + \frac{8}{9} U_M \end{aligned}",
+        ],
+    },
+    "mechanical/G-7611": {
+        "group": "steel-systems",
+        "slug": "g-7611-live-load-distribution",
+        "featured_case": "G-7611-V1",
+        "guidance": (
+            "Use this first for a straight steel girder bridge. Multiply the moment and shear of one lane from mechanical/G-7613 by these factors. Use the fatigue factors for mechanical/G-7195."
+        ),
+        "formulas_latex": [
+            r"S, L, d_e \ \text{in ft}, \quad t_s \ \text{in inches}, \quad K_g \ \text{in in}^4",
+            r"k_s = \left( \frac{K_g}{12 L t_s^3} \right)^{0.1}, \quad K_g = n (I + A e_g^2)",
+            r"g_1 = 0.06 + \left( \frac{S}{14} \right)^{0.4} \left( \frac{S}{L} \right)^{0.3} k_s",
+            r"g_2 = 0.075 + \left( \frac{S}{9.5} \right)^{0.6} \left( \frac{S}{L} \right)^{0.2} k_s",
+            r"g_{m,int} = \max(g_1,\ g_2)",
+            r"g_{v,int} = \max\left[ 0.36 + \frac{S}{25},\ 0.2 + \frac{S}{12} - \left( \frac{S}{35} \right)^2 \right]",
+            r"e_m = 0.77 + \frac{d_e}{9.1}, \quad e_v = 0.6 + \frac{d_e}{10}",
+            r"R_1 = 0.5 \frac{S + d_e - 2}{S} + 0.5 \frac{S + d_e - 8}{S}, \quad \text{terms} \ge 0",
+            r"R_s = \max_N\ m \left( \frac{N}{N_b} + \frac{X_{ext} \sum e}{\sum x^2} \right)",
+            r"g_{m,ext} = \max(1.2 R_1,\ e_m g_2,\ R_s)",
+            r"g_{v,ext} = \max(1.2 R_1,\ e_v g_{v2},\ R_s)",
+            r"m = 1.2,\ 1.0,\ 0.85 \ \text{for 1, 2, 3 lanes}",
+            r"\text{Fatigue: one lane, without } m. \quad DF = \frac{m N_L}{N_b}",
+        ],
+    },
+    "mechanical/G-7612": {
+        "group": "steel-systems",
+        "slug": "g-7612-tub-girder-distribution",
+        "featured_case": "G-7612-V1",
+        "guidance": (
+            "Use this for straight bridges with two or more steel tubs. Take the lane moment and shear from mechanical/G-7613. For I-girders use mechanical/G-7611."
+        ),
+        "formulas_latex": [
+            r"g = 0.05 + 0.85 \frac{N_L}{N_b} + \frac{0.425}{N_L}",
+            r"0.5 \le \frac{N_L}{N_b} \le 1.5",
+            r"\text{One lane: } g_1 = 0.05 + \frac{0.85}{N_b} + 0.425",
+            r"M = g M_1, \quad V = g V_1",
+            r"V_i = \frac{V}{2 \cos\theta}, \quad \tan\theta = s_w",
+        ],
+    },
+    "mechanical/G-7613": {
+        "group": "steel-systems",
+        "slug": "g-7613-hl93-simple-span",
+        "featured_case": "G-7613-V1",
+        "guidance": (
+            "Use this for the live load of one lane on a simple span. Then multiply by the distribution factors of mechanical/G-7611 and by the load factor of the limit state."
+        ),
+        "formulas_latex": [
+            r"\text{Truck: } 35.6,\ 142.3,\ 142.3\ \text{kN, axles } 4.27\ \text{m apart}",
+            r"\text{Tandem: } 2 \times 111.2\ \text{kN, axles } 1.22\ \text{m apart}",
+            r"\text{Lane load: } w = 9.34\ \text{kN/m}",
+            r"M = \max\left[ (1 + IM) M_{axles} + \frac{w x (L - x)}{2} \right]",
+            r"M_{axles}(x) = \sum \frac{P_i \min(x_i, x) \left[ L - \max(x_i, x) \right]}{L}",
+            r"V = \max\left[ (1 + IM) \sum \frac{P_i (L - x_i)}{L} + \frac{w (L - x)^2}{2 L} \right]",
+            r"\text{Fatigue truck: rear axles } 9.14\ \text{m apart, no lane load, } IM = 0.15",
+            r"M_g = g_m M, \quad V_g = g_v V",
+        ],
+    },
+    "mechanical/G-7614": {
+        "group": "steel-systems",
+        "slug": "g-7614-construction-wind-girders",
+        "featured_case": "G-7614-V1",
+        "guidance": (
+            "Use this for the time between erection and casting of the deck. When the deflection is too large, add a braced panel near the piers and use the end condition propped or fixed."
+        ),
+        "formulas_latex": [
+            r"W = \gamma_W P_D h_{exp}",
+            r"\begin{aligned} &\text{Simple: } M_s = \frac{W L_e^2}{8}, \quad V_e = \frac{W L_e}{2}, \\ &\delta = \frac{5 W L_e^4}{384 E \sum I} \end{aligned}",
+            r"\text{Propped: } M_s = \frac{9 W L_e^2}{128}, \quad M_e = \frac{W L_e^2}{8}, \quad V_e = \frac{5 W L_e}{8}",
+            r"\text{Propped: } \delta = \frac{W L_e^4}{185 E \sum I}",
+            r"\begin{aligned} &\text{Fixed: } M_s = \frac{W L_e^2}{24}, \quad M_e = \frac{W L_e^2}{12}, \\ &V_e = \frac{W L_e}{2}, \quad \delta = \frac{W L_e^4}{384 E \sum I} \end{aligned}",
+            r"\sum I = N_g (I_t + I_b), \quad I = \frac{t b^3}{12}",
+            r"M_t = M_s \frac{I_t}{\sum I}, \quad M_b = M_s \frac{I_b}{\sum I}",
+            r"f_l = \frac{6 M}{t b^2} \le 0.6 F_{yf}",
+            r"P_d = \frac{V_e \sqrt{s_p^2 + S^2}}{S}",
+        ],
+    },
+    "mechanical/G-7615": {
+        "group": "steel-systems",
+        "slug": "g-7615-v-load-curved-girders",
+        "featured_case": "G-7615-V1",
+        "guidance": (
+            "Use this for a first design of a curved bridge or as a check of a grid model. Then check the outer girder with mechanical/G-7616 and the flanges with mechanical/G-7183."
+        ),
+        "formulas_latex": [
+            r"d = \frac{L}{n_p}, \quad x_o = \frac{(N_g - 1) S}{2}",
+            r"\begin{aligned} &V = \frac{\sum M_p \, d}{R} \cdot \frac{x_o}{\sum x^2} = \frac{\sum M_p \, d}{R C D}, \\ &D = (N_g - 1) S \end{aligned}",
+            r"\text{At the cross-frame at } z L: \quad 4 V z (1 - z)",
+            r"M_V = V L \sum 2 z (1 - z) \min(z,\ 1 - z), \quad z = \frac{i}{n_p}",
+            r"M_{out} = M_{p,out} + M_V, \quad M_{in} = M_{p,in} - M_V",
+            r"M_{lat} = \frac{M_{out} d^2}{N (R + x_o) h}",
+            r"f_l = \frac{6 M_{lat}}{t_f b_f^2}",
+            r"\frac{L_b}{R} \le 0.1",
+        ],
+    },
+    "mechanical/G-7616": {
+        "group": "steel-composite",
+        "slug": "g-7616-noncompact-composite-section",
+        "featured_case": "G-7616-V1",
+        "guidance": (
+            "Use this for curved girders and for sections that miss a limit of the compact class. Take the moments of a curved bridge from mechanical/G-7615. For the Service II check use mechanical/G-7194."
+        ),
+        "formulas_latex": [
+            r"f_{bu} = \frac{M_{D1}}{S_{NC}} + \frac{M_{D2}}{S_{LT}} + \frac{M_{LL}}{S_{ST}}",
+            r"\text{Top flange: } f_{bu,t} \le \phi_f F_{nc}, \quad F_{nc} = R_b R_h F_{yc}",
+            r"\text{Bottom flange: } f_{bu,b} + \frac{f_l}{3} \le \phi_f F_{nt}, \quad F_{nt} = R_h F_{yt}",
+            r"f_l \le 0.6 F_{yt}",
+            r"D_p \le 0.42 D_t",
+            r"f_c \le 0.6 f'_c",
         ],
     },
 }

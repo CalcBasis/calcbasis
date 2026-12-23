@@ -29,6 +29,11 @@ _VOLUMES = {
         42899,
         "FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015)",
     ),
+    "analysis": (49747, "FHWA-IF-12-052 Vol. 8, Steel Bridge Design Handbook: Structural Analysis (2012)"),
+    "curved_i": (
+        42903,
+        "FHWA-HIF-16-002 Vol. 23, Steel Bridge Design Handbook, Design Example 3: Curved I-Girder Bridge (2015)",
+    ),
     "curved_tub": (
         42896,
         "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",

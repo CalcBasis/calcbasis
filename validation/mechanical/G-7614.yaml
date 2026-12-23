@@ -1,0 +1,271 @@
+calculation: mechanical/G-7614
+cases:
+- id: G-7614-V1
+  title: 'Design example 1: propped cantilever of 120 ft'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20, section 10.2.1.3: W = 0.403 kip/ft, M = 408 and 725.4 kip-ft, flange stresses
+    9.70 and 10.91 ksi, shear 30.23 kip, diagonal 58.76 kip, deflection 6.7 in. The example rounds W.'
+  inputs:
+    wind_pressure: 2.5376537259577994 kPa
+    exposed_height: 1854.1999999999998 mm
+    effective_span: 36.576 m
+    end_condition: propped
+    girders: 4
+    top_flange_width: 406.4 mm
+    top_flange_thickness: 25.4 mm
+    bottom_flange_width: 457.2 mm
+    bottom_flange_thickness: 34.925 mm
+    yield_strength: 345 MPa
+    panel_length: 6.096 m
+    panel_width: 3.6576000000000004 m
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      top_flange_stress:
+        value: 66.8822
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 75.2425
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 169.3
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.36349
+        unit: '1'
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 261.332
+        unit: kN
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 5.88165
+        unit: kN/m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 553.253
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 983.561
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 134.454
+        unit: kN
+        rel_tol: 1.0e-05
+      top_flange_moment:
+        value: 46.7628
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bottom_flange_moment:
+        value: 91.5505
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_inertia:
+        value: 168088.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7614-V2
+  title: Without top bracing
+  kind: hand_calculation
+  source: 'Simple span: M = W·L²/8, δ = 5·W·L⁴/(384·E·ΣI).'
+  inputs:
+    wind_pressure: 2.5 kPa
+    exposed_height: 1900 mm
+    effective_span: 42 m
+    end_condition: simple
+    girders: 4
+    top_flange_width: 450 mm
+    top_flange_thickness: 28 mm
+    bottom_flange_width: 500 mm
+    bottom_flange_thickness: 35 mm
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      top_flange_stress:
+        value: 127.586
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 141.762
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 520.975
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.68484
+        unit: '1'
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 5.9375
+        unit: kN/m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 1309.22
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      end_shear:
+        value: 124.688
+        unit: kN
+        rel_tol: 1.0e-05
+      top_flange_moment:
+        value: 120.569
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bottom_flange_moment:
+        value: 206.736
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_inertia:
+        value: 230883.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7614-V3
+  title: Fixed at both ends
+  kind: hand_calculation
+  source: M = W·L²/24 in the span and W·L²/12 at the ends.
+  inputs:
+    wind_pressure: 1.5 kPa
+    exposed_height: 2100 mm
+    effective_span: 50 m
+    end_condition: fixed
+    girders: 5
+    top_flange_width: 400 mm
+    top_flange_thickness: 25 mm
+    bottom_flange_width: 450 mm
+    bottom_flange_thickness: 32 mm
+    load_factor: 1.4
+    panel_length: 6 m
+    panel_width: 3 m
+  expect:
+    no_warnings: true
+    results:
+      top_flange_stress:
+        value: 48.8264
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 54.9297
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 190.728
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 246.526
+        unit: kN
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 4.41
+        unit: kN/m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 459.375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 918.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 110.25
+        unit: kN
+        rel_tol: 1.0e-05
+      top_flange_moment:
+        value: 32.5509
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bottom_flange_moment:
+        value: 59.3241
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_inertia:
+        value: 188167.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7614-V4
+  title: 'Two girders: the smallest system'
+  kind: boundary
+  source: N_g = 2 is the lower limit.
+  inputs:
+    wind_pressure: 1 kPa
+    exposed_height: 1500 mm
+    effective_span: 25 m
+    end_condition: simple
+    girders: 2
+    top_flange_width: 350 mm
+    top_flange_thickness: 20 mm
+    bottom_flange_width: 400 mm
+    bottom_flange_thickness: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      top_flange_stress:
+        value: 62.5874
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 71.5285
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 116.42
+        unit: mm
+        rel_tol: 1.0e-05
+      wind_load:
+        value: 1.875
+        unit: kN/m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 146.484
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      end_shear:
+        value: 23.4375
+        unit: kN
+        rel_tol: 1.0e-05
+      top_flange_moment:
+        value: 25.5565
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bottom_flange_moment:
+        value: 47.6857
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_inertia:
+        value: 40958.3
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7614-V5
+  title: Bracing panel without its width
+  kind: reject
+  source: panel_width is needed.
+  inputs:
+    wind_pressure: 1 kPa
+    exposed_height: 1500 mm
+    effective_span: 25 m
+    end_condition: simple
+    girders: 2
+    top_flange_width: 350 mm
+    top_flange_thickness: 20 mm
+    bottom_flange_width: 400 mm
+    bottom_flange_thickness: 25 mm
+    panel_length: 6 m
+  expect_error: missing_input
