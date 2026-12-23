@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2228,
+    "available": 2229,
     "hosted": 294,
     "planned": 0
   },
@@ -279977,8 +279977,12 @@
       ],
       "formulas": [
         {
-          "text": "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²); P_y = A_s·F_ym; V_u = A_s·F_um·cos α",
-          "latex": "A_s = n_s b_s t_s, \\quad \\cos \\alpha = \\frac{W}{\\sqrt{H^2 + W^2}}, \\quad \\sin \\alpha = \\frac{H}{\\sqrt{H^2 + W^2}}, \\quad P_y = A_s F_{ym}"
+          "text": "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²)",
+          "latex": "A_s = n_s b_s t_s, \\quad \\cos \\alpha = \\frac{W}{\\sqrt{H^2 + W^2}}, \\quad \\sin \\alpha = \\frac{H}{\\sqrt{H^2 + W^2}}"
+        },
+        {
+          "text": "P_y = A_s·F_ym; V_u = A_s·F_um·cos α",
+          "latex": "P_y = A_s F_{ym}, \\quad V_u = A_s F_{um} \\cos \\alpha"
         },
         {
           "text": "P_v = P_y·sin α − G/2; a = d_c − k − s_n/2",
@@ -280075,7 +280079,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7708-strap-panel-anchor",
       "guidance": "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold.",
-      "updated": "2026-12-23T07:11:55+00:00",
+      "updated": "2026-12-23T07:23:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -280501,7 +280505,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7709-veneer-stud-wall",
       "guidance": "Deflection governs most of these walls. Choose the stud for L/600 first, then read the capacity that the anchors need.",
-      "updated": "2026-12-23T07:15:15+00:00",
+      "updated": "2026-12-23T07:18:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -280762,7 +280766,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7710-slip-track",
       "guidance": "Take the gap from the deflection of the floor above plus some reserve. A double track is worth it when the gap is large.",
-      "updated": "2026-12-23T07:15:15+00:00",
+      "updated": "2026-12-23T07:18:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -281016,7 +281020,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7711-joist-floor-walking",
       "guidance": "Use it in the first layout of a floor in a house. A thicker board often helps as much as a deeper joist.",
-      "updated": "2026-12-23T07:15:15+00:00",
+      "updated": "2026-12-23T07:18:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -281283,7 +281287,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7712-stud-wall-brace",
       "guidance": "Use it for the walls of a light steel building where wind and earthquake are small and the gravity load still has to stay upright.",
-      "updated": "2026-12-23T07:15:15+00:00",
+      "updated": "2026-12-23T07:18:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -281300,6 +281304,339 @@
         }
       ],
       "featured_case": "G-7712-V1"
+    },
+    {
+      "id": "mechanical/G-7713",
+      "name": "Elevator guide rail under an earthquake: bending, deflection and bracket, UFC 3-310-04",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the steel guide rail of an elevator car or counterweight between its brackets for the sideways earthquake force, with the deflection limits of the rail and of the bracket and the spreader brackets of the counterweight.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moving_part",
+          "description": "Part that pushes on the rail.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "car",
+            "counterweight"
+          ]
+        },
+        {
+          "name": "lateral_force",
+          "description": "Sideways earthquake force on the car with its load, or on the counterweight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "rail_share",
+          "description": "Share of this force on one rail. 1 where the push goes toward one rail, 0.5 where both rails resist.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Push toward one rail.",
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "bracket_spacing",
+          "description": "Distance between the rail brackets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "rail_inertia",
+          "description": "Second moment of area of the rail for the direction of the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_r",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "rail_modulus",
+          "description": "Section modulus of the rail for the same direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_r",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Bending stress that the rail may carry, on the same design basis as the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bracket_length",
+          "description": "Free length of the bracket from the wall to the rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bracket_inertia",
+          "description": "Second moment of area of the bracket for the direction of the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_b",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{b}"
+        },
+        {
+          "name": "guide_distance",
+          "description": "Vertical distance between the top and the bottom guides. Entered: the page warns if both fit into one span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_g"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_use",
+          "description": "Bending stress over the allowed one. At most 1.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "rail_use",
+          "description": "Deflection of the rail over 12.7 mm. At most 1.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "bracket_use",
+          "description": "Deflection of the bracket over 6.4 mm. At most 1.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "roller_force",
+          "description": "Force of the bottom guides on one rail.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "rail_stress",
+          "description": "Bending stress of the rail.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "rail_deflection",
+          "description": "Deflection of the rail between the brackets.",
+          "unit": "mm",
+          "symbol": "δ_r",
+          "symbol_latex": "\\delta_r"
+        },
+        {
+          "name": "bracket_deflection",
+          "description": "Deflection of the bracket.",
+          "unit": "mm",
+          "symbol": "δ_b",
+          "symbol_latex": "\\delta_b"
+        },
+        {
+          "name": "spreaders",
+          "description": "Spreader brackets needed between two tie brackets of a counterweight.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rail_moment",
+          "description": "Bending moment of the rail.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P = 2/3·c·F_p",
+          "latex": "P = \\frac{2}{3} c F_p"
+        },
+        {
+          "text": "M = P·s/4; σ = M/S_r",
+          "latex": "M = \\frac{P s}{4}, \\quad \\sigma = \\frac{M}{S_r}"
+        },
+        {
+          "text": "δ_r = P·s³/(48·E·I_r) ≤ 12.7 mm",
+          "latex": "\\delta_r = \\frac{P s^3}{48 E I_r} \\le 12.7 \\text{ mm}"
+        },
+        {
+          "text": "δ_b = P·a³/(3·E·I_b) ≤ 6.4 mm",
+          "latex": "\\delta_b = \\frac{P a^3}{3 E I_b} \\le 6.4 \\text{ mm}"
+        },
+        {
+          "text": "η_f = σ/f_b; η_r = δ_r/12.7 mm; η_b = δ_b/6.4 mm",
+          "latex": "\\eta_f = \\frac{\\sigma}{f_b}, \\quad \\eta_r = \\frac{\\delta_r}{12.7 \\text{ mm}}, \\quad \\eta_b = \\frac{\\delta_b}{6.4 \\text{ mm}}"
+        },
+        {
+          "text": "counterweight: n_s = 0, 1, 2 for s ≤ 3.0 m, ≤ 4.3 m, > 4.3 m",
+          "latex": "\\begin{aligned} n_s &= 0 \\ (s \\le 3.0 \\text{ m}), \\quad n_s = 1 \\ (s \\le 4.3 \\text{ m}) \\\\ n_s &= 2 \\ (s > 4.3 \\text{ m}) \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The car stands where its bottom guides push in the middle between two brackets.",
+        "The rail counts as a beam on two supports. A rail that runs through is stiffer.",
+        "The bracket is a cantilever from the wall."
+      ],
+      "limitations": [
+        "The spacing rules for counterweights are meant for the higher seismic design categories, D to F.",
+        "A slender rail can also twist or buckle sideways. This is not part of the check.",
+        "The bolts of the brackets and the rail joints need their own check.",
+        "The manual gives the shares of the force and the limits. The beam formulas are plain statics.",
+        "The document is marked as cancelled, because a later edition replaced it. Compare the result with the elevator code of your project."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-04, Seismic Design for Buildings (22 June 2007)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Appendix F, Sections F-3.3.2 to F-3.3.5, pages F-23 and F-24; Figure F-13, page F-25",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_04_2007.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-8203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7713.yaml"
+      },
+      "name_zh": "电梯导轨与支架：地震侧向力下的弯曲、变形和对重支架间距",
+      "keywords": [
+        "elevator guide rail seismic",
+        "counterweight rail tie bracket spacing",
+        "guide rail deflection limit bracket",
+        "lift guide rail bending earthquake",
+        "电梯导轨 地震 弯曲",
+        "电梯对重 导轨支架 间距",
+        "导轨 侧移 支架 变形"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7713-elevator-guide-rail",
+      "guidance": "Check both directions of the rail. The direction toward one rail often governs for stress, the other for deflection.",
+      "updated": "2026-12-23T07:23:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7713-V1"
     },
     {
       "id": "mechanical/G-8001",

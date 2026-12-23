@@ -243,7 +243,8 @@ register(
             Output("edge_distance", "Smallest distance of the bolts from the edge of the concrete.", "mm", "m"),
         ),
         formulas=(
-            "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²); P_y = A_s·F_ym; V_u = A_s·F_um·cos α",
+            "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²)",
+            "P_y = A_s·F_ym; V_u = A_s·F_um·cos α",
             "P_v = P_y·sin α − G/2; a = d_c − k − s_n/2",
             "M_A = 0.9·F_ay·b_c·(t_a² + t_p²)/4; P_M = 2·M_A/a − P_v/2",
             "P_e = P_y·e/(h_c + t_a + k); P_c = P_M − P_e",

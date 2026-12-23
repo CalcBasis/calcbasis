@@ -12249,7 +12249,8 @@ STEEL = {
             "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold."
         ),
         "formulas_latex": [
-            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}, \quad P_y = A_s F_{ym}",
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}",
+            r"P_y = A_s F_{ym}, \quad V_u = A_s F_{um} \cos \alpha",
             r"P_v = P_y \sin \alpha - \frac{G}{2}, \quad a = d_c - k - \frac{s_n}{2}",
             r"M_A = \frac{0.9 F_{ay} b_c (t_a^2 + t_p^2)}{4}, \quad P_M = \frac{2 M_A}{a} - \frac{P_v}{2}",
             r"P_e = \frac{P_y e}{h_c + t_a + k}, \quad P_c = P_M - P_e",
@@ -12322,6 +12323,22 @@ STEEL = {
             r"A_b = \frac{C P L^3}{E h B^2}, \quad C = 4 \ \text{(ASD)}, \ 2.67 \ \text{(LRFD)}",
             r"F = F_{br} + \frac{H L}{B}",
             r"A_s = \frac{F}{f_d}, \quad A_r = \max(A_b; A_s), \quad \eta = \frac{A_r}{A}",
+        ],
+    },
+    "mechanical/G-7713": {
+        "group": "steel-systems",
+        "slug": "g-7713-elevator-guide-rail",
+        "featured_case": "G-7713-V1",
+        "guidance": (
+            "Check both directions of the rail. The direction toward one rail often governs for stress, the other for deflection."
+        ),
+        "formulas_latex": [
+            r"P = \frac{2}{3} c F_p",
+            r"M = \frac{P s}{4}, \quad \sigma = \frac{M}{S_r}",
+            r"\delta_r = \frac{P s^3}{48 E I_r} \le 12.7 \text{ mm}",
+            r"\delta_b = \frac{P a^3}{3 E I_b} \le 6.4 \text{ mm}",
+            r"\eta_f = \frac{\sigma}{f_b}, \quad \eta_r = \frac{\delta_r}{12.7 \text{ mm}}, \quad \eta_b = \frac{\delta_b}{6.4 \text{ mm}}",
+            r"\begin{aligned} n_s &= 0 \ (s \le 3.0 \text{ m}), \quad n_s = 1 \ (s \le 4.3 \text{ m}) \\ n_s &= 2 \ (s > 4.3 \text{ m}) \end{aligned}",
         ],
     },
 }
