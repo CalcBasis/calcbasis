@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from math import hypot
 
-from calcbasis import Calculation, Output, Param, register
+from calcbasis import CalcError, Calculation, Output, Param, register
 
 from ._fhwa_bridge import fhwa
 
@@ -13,6 +13,12 @@ _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 
 def _formula(v, ctx):
+    if max(v["end_length"], v["pier_length"] or 0.0) > v["radius"]:
+        raise CalcError(
+            "out_of_scope",
+            f"{CALC_ID}: the region turns by more than 1 rad, so F = P·L/R does not hold. No result is returned.",
+            hint="Check radius and the lengths, or find the radial force from a full model.",
+        )
     radius, deck = v["radius"], v["effective_width"] * v["slab_thickness"] * v["concrete_strength"] / 1000.0
     range1 = v["flange_area"] * v["flange_stress_range"] * v["brace_spacing"] / (v["deck_length"] * radius) / 1000.0
     range2 = 0.0

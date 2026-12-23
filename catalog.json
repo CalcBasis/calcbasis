@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2142,
+    "available": 2146,
     "hosted": 259,
     "planned": 0
   },
@@ -224259,7 +224259,7 @@
           "description": "Fatigue resistance for the design life.",
           "unit": "MPa",
           "symbol": "ΔF_n",
-          "symbol_latex": "\\Delta F_n"
+          "symbol_latex": "\\Delta F_{n}"
         }
       ],
       "formulas": [
@@ -247267,11 +247267,12 @@
         "1.0.0"
       ],
       "verification": {
-        "cases": 5,
+        "cases": 6,
         "by_kind": {
           "boundary": 1,
           "hand_calculation": 3,
-          "published": 1
+          "published": 1,
+          "reject": 1
         },
         "file": "validation/mechanical/G-7623.yaml"
       },
@@ -247288,7 +247289,7 @@
       "group": "steel-composite",
       "slug": "g-7623-curved-deck-radial-force",
       "guidance": "Use this for curved girders before the stud design. Put the results into mechanical/G-7189 as radial_range and radial_force.",
-      "updated": "2026-12-23T04:09:44+00:00",
+      "updated": "2026-12-23T04:25:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -249681,7 +249682,7 @@
       "group": "steel-joints",
       "slug": "g-7628-elastomeric-bridge-bearing",
       "guidance": "Use this for the usual rubber bearing under a beam. Enter the strains if you have the chart. For larger loads or rotations see mechanical/G-7629.",
-      "updated": "2026-12-23T04:18:06+00:00",
+      "updated": "2026-12-23T04:18:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -250054,7 +250055,7 @@
       "group": "steel-joints",
       "slug": "g-7629-pot-bearing",
       "guidance": "Start with the pot diameter at the pressure limit, round it up and read the smallest dimensions. The sliding surface and the guides are separate checks.",
-      "updated": "2026-12-23T04:18:06+00:00",
+      "updated": "2026-12-23T04:18:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -250332,7 +250333,7 @@
       "group": "steel-joints",
       "slug": "g-7630-curved-sliding-bearing",
       "guidance": "Use this for spherical and cylindrical bearings with PTFE. If the horizontal ratio is above 1, take the horizontal load with an outer restraint.",
-      "updated": "2026-12-23T04:18:06+00:00",
+      "updated": "2026-12-23T04:18:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -250563,7 +250564,7 @@
       "group": "steel-joints",
       "slug": "g-7631-rocker-roller-bearing",
       "guidance": "Use this for old bridges with steel rockers or rollers, and for new line rockers. The service load is compared, without load factors.",
-      "updated": "2026-12-23T04:18:06+00:00",
+      "updated": "2026-12-23T04:18:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -250580,6 +250581,1362 @@
         }
       ],
       "featured_case": "G-7631-V1"
+    },
+    {
+      "id": "mechanical/G-7632",
+      "name": "Disc bearing of a bridge: urethane disc, steel plates, limiting ring and shear force (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure and deflection of the elastomeric disc of a disc bearing, the smallest thickness of its steel plates, the depth of the limiting ring and the force for the shear pin.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "disc_diameter",
+          "description": "Diameter of the disc at its smallest section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{d}"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the hole in the disc for the shear pin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Solid disc.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "service_load",
+          "description": "Largest vertical service load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "support",
+          "description": "What the steel plates bear on: concrete or grout, or a steel girder or plate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "concrete",
+            "steel"
+          ]
+        },
+        {
+          "name": "strength_shear",
+          "description": "Horizontal load for strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{u}"
+        },
+        {
+          "name": "extreme_shear",
+          "description": "Horizontal load for the extreme event.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_EQ",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{\\mathrm{EQ}}"
+        },
+        {
+          "name": "disc_thickness",
+          "description": "Thickness of the unloaded disc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "deflection",
+          "description": "Instant deflection under the total load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{i}"
+        },
+        {
+          "name": "creep_deflection",
+          "description": "Added deflection from creep.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_cr",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{\\mathrm{cr}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_ratio",
+          "description": "Pressure on the disc over 34.5 MPa.",
+          "unit": "1",
+          "symbol": "σ_s/σ_lim",
+          "symbol_latex": "\\sigma_{\\mathrm{s/\\sigma_lim}}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Smallest thickness of the upper and lower steel plate.",
+          "unit": "mm",
+          "symbol": "t_PL",
+          "symbol_latex": "t_{\\mathrm{PL}}"
+        },
+        {
+          "name": "ring_depth",
+          "description": "Smallest depth of the limiting ring, if one is used.",
+          "unit": "mm",
+          "symbol": "h_ring",
+          "symbol_latex": "h_{\\mathrm{ring}}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Horizontal force for the shear-resisting mechanism, in any direction.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Largest deflection over its limit.",
+          "unit": "1",
+          "symbol": "η_δ",
+          "symbol_latex": "η_{\\delta}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "disc_stress",
+          "description": "Pressure on the disc.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "minimum_diameter",
+          "description": "Disc diameter at the pressure limit.",
+          "unit": "mm",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Limit of the instant deflection.",
+          "unit": "mm",
+          "symbol": "δ_i,lim",
+          "symbol_latex": "\\delta_{i,\\mathrm{lim}}"
+        },
+        {
+          "name": "creep_limit",
+          "description": "Limit of the creep deflection.",
+          "unit": "mm",
+          "symbol": "δ_cr,lim",
+          "symbol_latex": "\\delta_{\\mathrm{cr},\\mathrm{lim}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_s = 4·P_s/[π·(D_d² − d_o²)] ≤ 34.5 MPa (5.0 ksi)",
+          "latex": "\\sigma_s = \\frac{4 P_s}{\\pi (D_d^2 - d_o^2)} \\le 34.5\\ \\text{MPa (5.0 ksi)}"
+        },
+        {
+          "text": "On steel: t_PL = 0.045·D_d",
+          "latex": "\\text{On steel: } t_{PL} = 0.045 D_d"
+        },
+        {
+          "text": "On concrete: t_PL = 0.06·D_d",
+          "latex": "\\text{On concrete: } t_{PL} = 0.06 D_d"
+        },
+        {
+          "text": "h_ring = 0.03·D_d",
+          "latex": "h_{ring} = 0.03 D_d"
+        },
+        {
+          "text": "H = max(H_u, H_EQ, 0.15·P_s)",
+          "latex": "H = \\max(H_u, H_{EQ}, 0.15 P_s)"
+        },
+        {
+          "text": "δ_i ≤ 0.10·t_d, δ_cr ≤ 0.08·t_d",
+          "latex": "\\delta_i \\le 0.10 t_d, \\quad \\delta_{cr} \\le 0.08 t_d"
+        }
+      ],
+      "assumptions": [
+        "The disc has a hardness of 45 to 65 Shore D.",
+        "No part of the bearing lifts off."
+      ],
+      "limitations": [
+        "The moment from the disc and the shear pin itself are not worked out.",
+        "A PTFE sliding surface needs its own stress check.",
+        "The deflections come from tests or from the maker.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.4.2.2 (pages 8.40 to 8.41)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7629",
+        "mechanical/G-7633"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7632.yaml"
+      },
+      "name_zh": "桥梁盘式支座设计（AASHTO LRFD）",
+      "keywords": [
+        "disc bearing design AASHTO 14.7.8",
+        "polyether urethane disc bridge bearing",
+        "shear resisting mechanism disc bearing",
+        "limiting ring depth disc bearing",
+        "桥梁 盘式支座 设计 AASHTO",
+        "聚氨酯 圆盘支座 压应力",
+        "盘式支座 剪力销 水平力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7632-disc-bearing",
+      "guidance": "Start with the diameter at the pressure limit and round it up. Take the deflections from the maker. The anchor rods are in mechanical/G-7633.",
+      "updated": "2026-12-23T04:25:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7632-V1"
+    },
+    {
+      "id": "mechanical/G-7633",
+      "name": "Anchor rods of a bridge bearing: shear and embedment for horizontal load (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear resistance of the anchor rods of a bridge bearing and the embedment that they need in the concrete, for a horizontal load or for the least seismic connection force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "permanent_load",
+          "description": "Vertical reaction of the bearing from permanent load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_D",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{D}"
+        },
+        {
+          "name": "seismic_coefficient",
+          "description": "Share of the permanent reaction that is taken as horizontal connection force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_EQ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.15,
+            "reason": "Seismic zone 1 in the example. Enter 0 to leave it out.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{\\mathrm{EQ}}"
+        },
+        {
+          "name": "horizontal_load",
+          "description": "Other factored horizontal load on the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{u}"
+        },
+        {
+          "name": "rods",
+          "description": "Number of rods.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 40,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Nominal diameter of a rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the rods.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ub}}"
+        },
+        {
+          "name": "threads",
+          "description": "Threads in the shear plane or not.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "in_plane",
+            "not_in_plane"
+          ],
+          "default": {
+            "value": "in_plane",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "confinement_factor",
+          "description": "Factor m for concrete around the loaded area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Safe side, as in the example.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "embedment_length",
+          "description": "Embedment of the rods, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_emb",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{emb}}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Resistance factor for the rods in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "Value of the example, A307 rods.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "bearing_factor",
+          "description": "Resistance factor for bearing on concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "Value of the example.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\phi_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_ratio",
+          "description": "Horizontal force over the shear resistance.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "embedment",
+          "description": "Embedment that is needed.",
+          "unit": "mm",
+          "symbol": "L_req",
+          "symbol_latex": "L_{req}"
+        },
+        {
+          "name": "embedment_ratio",
+          "description": "Needed over present embedment.",
+          "unit": "1",
+          "symbol": "η_L",
+          "symbol_latex": "\\eta_L"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "horizontal_force",
+          "description": "Horizontal design force of the bearing.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Factored shear resistance of all rods.",
+          "unit": "kN",
+          "symbol": "R_r",
+          "symbol_latex": "R_r"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Largest bearing stress on the concrete.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "bearing_area",
+          "description": "Diameter times embedment that one rod needs.",
+          "unit": "mm^2",
+          "symbol": "A_1",
+          "symbol_latex": "A_1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H = max(k_EQ·P_D, H_u)",
+          "latex": "H = \\max(k_{EQ} P_D, H_u)"
+        },
+        {
+          "text": "R_r = φ_s·k_t·n·(π·d²/4)·F_ub",
+          "latex": "R_r = \\phi_s k_t n \\frac{\\pi d^2}{4} F_{ub}"
+        },
+        {
+          "text": "k_t = 0.48, or 0.38 with threads in the shear plane",
+          "latex": "k_t = 0.48, \\text{ or } 0.38 \\text{ with threads in the shear plane}"
+        },
+        {
+          "text": "f_b = φ_b·0.85·f'_c·m",
+          "latex": "f_b = \\phi_b \\cdot 0.85 f'_c m"
+        },
+        {
+          "text": "A_1 = 2·H/(n·f_b), L_req = A_1/d",
+          "latex": "A_1 = \\frac{2 H}{n f_b}, \\quad L_{req} = \\frac{A_1}{d}"
+        }
+      ],
+      "assumptions": [
+        "The bearing stress along the rod falls in a straight line from f_b at the top to zero at the end.",
+        "All rods share the load."
+      ],
+      "limitations": [
+        "Uplift, bending of the rods in a grout layer, edge distance and breakout of the concrete are not checked.",
+        "The coefficient 0.15 is for seismic zone 1. Other zones need a seismic analysis.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.6.3 (pages 8.46 to 8.47) and 6.6.4.2.5.2",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example prints 11.8 kip, 26.0 kip, 2.38 ksi, 5.0 in² and 5.7 in."
+        }
+      ],
+      "related": [
+        "mechanical/G-7632",
+        "mechanical/G-7628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7633.yaml"
+      },
+      "name_zh": "桥梁支座锚栓：水平力下的抗剪与埋深（AASHTO LRFD）",
+      "keywords": [
+        "bridge bearing anchor bolts horizontal load",
+        "anchor rod embedment length bearing on concrete AASHTO C14.8.3.1",
+        "minimum seismic connection force 0.15 dead load",
+        "masonry plate anchor rod shear",
+        "桥梁支座 锚栓 抗剪 埋深",
+        "支座锚固螺栓 水平力 AASHTO",
+        "桥梁 地脚螺栓 最小地震连接力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7633-bearing-anchor-rods",
+      "guidance": "Use this once the bearing is chosen. Enter the largest factored horizontal load. Uplift and concrete breakout need their own check.",
+      "updated": "2026-12-23T04:25:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7633-V1"
+    },
+    {
+      "id": "mechanical/G-7634",
+      "name": "Orthotropic steel deck panel in compression: buckling with trapezoidal ribs",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical stress of an orthotropic steel deck or box flange panel with trapezoidal ribs under longitudinal compression, one rib with its strip of deck plate as a column, with local buckling and the second order moment.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rib_top_width",
+          "description": "Width of the rib at the deck plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rib_bottom_width",
+          "description": "Width of the rib at the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{b}"
+        },
+        {
+          "name": "rib_depth",
+          "description": "Depth from the underside of the deck plate to the middle of the rib bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "rib_spacing",
+          "description": "Spacing of the ribs, a + e.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Thickness of the deck plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "rib_thickness",
+          "description": "Thickness of the rib.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "span",
+          "description": "Span between the floorbeams.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "effective_length_factor",
+          "description": "Effective length factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Pinned at the floorbeams.",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Factored axial stress from compression alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "moment",
+          "description": "Largest first order moment of one rib from the loads across the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_o",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection from these loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_o"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_stress",
+          "description": "Critical stress, without a resistance factor.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Axial stress over the critical stress.",
+          "unit": "1",
+          "symbol": "f_u/F_cr",
+          "symbol_latex": "f_{\\mathrm{u/F_cr}}"
+        },
+        {
+          "name": "compression_resistance",
+          "description": "Critical force of one rib with its deck strip.",
+          "unit": "kN",
+          "symbol": "P_cr",
+          "symbol_latex": "P_{\\mathrm{cr}}"
+        },
+        {
+          "name": "amplification",
+          "description": "Factor on the first order moment.",
+          "unit": "1",
+          "symbol": "B_1",
+          "symbol_latex": "B_{1}"
+        },
+        {
+          "name": "amplified_moment",
+          "description": "Moment with second order effect.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction for local buckling.",
+          "unit": "1",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the strut.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "area",
+          "description": "Area of one rib with its deck strip.",
+          "unit": "mm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area of the strut.",
+          "unit": "mm^4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "centroid",
+          "description": "Centroid below the middle of the deck plate.",
+          "unit": "mm",
+          "symbol": "z_c",
+          "symbol_latex": "z_c"
+        },
+        {
+          "name": "elastic_stress",
+          "description": "Elastic buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "wall_slenderness",
+          "description": "Slenderness of the rib wall.",
+          "unit": "1",
+          "symbol": "h'/t_r",
+          "symbol_latex": "\\mathrm{h'/t}_{r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_e = 1.92·t·√(E/F_y)·[1 − 0.38·(t/b)·√(E/F_y)] ≤ b",
+          "latex": "b_e = 1.92 t \\sqrt{\\frac{E}{F_y}} \\left[ 1 - 0.38 \\frac{t}{b} \\sqrt{\\frac{E}{F_y}} \\right] \\le b"
+        },
+        {
+          "text": "b_e = b for b/t < 1.4·√(E/F_y)",
+          "latex": "b_e = b \\text{ for } b/t < 1.4 \\sqrt{E/F_y}"
+        },
+        {
+          "text": "Q = A_eff/A",
+          "latex": "Q = \\frac{A_{eff}}{A}"
+        },
+        {
+          "text": "λ = K·L/√(I/A), F_e = π²·E/λ²",
+          "latex": "\\lambda = \\frac{K L}{\\sqrt{I/A}}, \\quad F_e = \\frac{\\pi^2 E}{\\lambda^2}"
+        },
+        {
+          "text": "Stocky: F_cr = Q·0.658^(Q·F_y/F_e)·F_y",
+          "latex": "\\text{Stocky: } F_{cr} = Q \\cdot 0.658^{Q F_y / F_e} F_y"
+        },
+        {
+          "text": "Slender: F_cr = 0.877·F_e",
+          "latex": "\\text{Slender: } F_{cr} = 0.877 F_e"
+        },
+        {
+          "text": "Stocky means λ ≤ 4.71·√[E/(Q·F_y)]",
+          "latex": "\\text{Stocky means } \\lambda \\le 4.71 \\sqrt{\\frac{E}{Q F_y}}"
+        },
+        {
+          "text": "ψ = π²·δ_o·E·I/(M_o·L²) − 1",
+          "latex": "\\psi = \\frac{\\pi^2 \\delta_o E I}{M_o L^2} - 1"
+        },
+        {
+          "text": "B_1 = [1 + ψ·f_u/F_e]/(1 − f_u/F_e)",
+          "latex": "B_1 = \\frac{1 + \\psi f_u / F_e}{1 - f_u / F_e}"
+        },
+        {
+          "text": "M_u = B_1·M_o",
+          "latex": "M_u = B_1 M_o"
+        }
+      ],
+      "assumptions": [
+        "The rib is made of straight plates. The rounded corners are left out.",
+        "Local buckling is worked out with f = F_y, on the safe side.",
+        "Without M_o and δ_o the factor C_m is 1."
+      ],
+      "limitations": [
+        "The bending across the panel and the torsional stiffness of the ribs are neglected, on the safe side.",
+        "For stocky panels residual stresses can make the result a little unsafe, as the manual notes.",
+        "No resistance factor is applied. Use the one of your code.",
+        "Open ribs and wheel load effects are not covered.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-12-027, Manual for Design, Construction, and Maintenance of Orthotropic Steel Deck Bridges (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "4.8.1, 4.8.2 and 4.8.5, equations 4-7 to 4-15 (pages 62 to 68)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41395",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7635",
+        "mechanical/G-7609"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7634.yaml"
+      },
+      "name_zh": "正交异性钢桥面板（U 肋）受压稳定",
+      "keywords": [
+        "orthotropic steel deck panel buckling",
+        "trapezoidal rib stiffened panel compression strut",
+        "closed rib local buckling reduction factor Q",
+        "orthotropic deck P-delta amplification",
+        "正交异性钢桥面板 受压稳定",
+        "U 肋 加劲板 屈曲 有效宽度",
+        "U形肋 钢箱梁 顶板 受压"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7634-orthotropic-panel-buckling",
+      "guidance": "Use this for the deck or a box flange with closed ribs under compression along the ribs. Add the moment and deflection if wheels also load the panel.",
+      "updated": "2026-12-23T04:25:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7634-V1"
+    },
+    {
+      "id": "mechanical/G-7635",
+      "name": "Fatigue of an orthotropic steel deck detail from local structural stress (FHWA manual)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue check of a weld, splice or cut-out of an orthotropic steel bridge deck: stress range by extrapolation to the weld toe, for infinite life and for a design life with the daily truck traffic.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "detail",
+          "description": "Detail of the deck. The two at_cutout welds are for floorbeams with a cut-out below the rib.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rib_to_deck_weld",
+            "rib_splice_welded",
+            "rib_splice_bolted",
+            "deck_splice_in_plane",
+            "deck_splice_out_of_plane",
+            "rib_at_floorbeam",
+            "floorbeam_at_rib",
+            "rib_wall_at_cutout",
+            "floorbeam_at_cutout",
+            "cutout_edge"
+          ]
+        },
+        {
+          "name": "stress_max",
+          "description": "Largest live load stress at 0.5·t from the weld toe, or the nominal stress. Tension is positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1,max",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{1,\\max}"
+        },
+        {
+          "name": "stress_max_far",
+          "description": "The same at 1.5·t. Leave it out for a nominal stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_2,max",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{2,\\max}"
+        },
+        {
+          "name": "stress_min",
+          "description": "Smallest live load stress at 0.5·t, or the nominal stress. Compression is negative.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_1,min",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "No stress reversal.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{1,\\min}"
+        },
+        {
+          "name": "stress_min_far",
+          "description": "The same at 1.5·t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_2,min",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{2,\\min}"
+        },
+        {
+          "name": "dynamic_allowance",
+          "description": "Dynamic load allowance for fatigue.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IM",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.15,
+            "reason": "AASHTO LRFD value for fatigue.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{IM}"
+        },
+        {
+          "name": "trucks_per_day",
+          "description": "Trucks per day in one lane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ADTT_SL",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{ADTT}_{\\mathrm{SL}}"
+        },
+        {
+          "name": "design_life",
+          "description": "Design life in years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 75.0,
+            "reason": "AASHTO LRFD design life.",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "infinite_life_ratio",
+          "description": "Fatigue I range over the threshold.",
+          "unit": "1",
+          "symbol": "η_I",
+          "symbol_latex": "η_{I}"
+        },
+        {
+          "name": "finite_life_ratio",
+          "description": "Fatigue II range over the resistance.",
+          "unit": "1",
+          "symbol": "η_II",
+          "symbol_latex": "η_{\\mathrm{II}}"
+        },
+        {
+          "name": "range_infinite",
+          "description": "Factored stress range, Fatigue I.",
+          "unit": "MPa",
+          "symbol": "Δσ_I",
+          "symbol_latex": "\\Delta \\sigma_{I}"
+        },
+        {
+          "name": "threshold",
+          "description": "Constant amplitude fatigue threshold.",
+          "unit": "MPa",
+          "symbol": "ΔF_TH",
+          "symbol_latex": "\\Delta F_{TH}"
+        },
+        {
+          "name": "range_finite",
+          "description": "Factored stress range, Fatigue II.",
+          "unit": "MPa",
+          "symbol": "Δσ_II",
+          "symbol_latex": "\\Delta \\sigma_{II}"
+        },
+        {
+          "name": "finite_resistance",
+          "description": "Fatigue resistance for the design life.",
+          "unit": "MPa",
+          "symbol": "ΔF_n",
+          "symbol_latex": "\\Delta F_{n}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_range",
+          "description": "Stress range without factors.",
+          "unit": "MPa",
+          "symbol": "Δσ",
+          "symbol_latex": "\\Delta\\sigma"
+        },
+        {
+          "name": "load_factor",
+          "description": "Load factor of Fatigue I.",
+          "unit": "1",
+          "symbol": "γ_I",
+          "symbol_latex": "\\gamma_{I}"
+        },
+        {
+          "name": "cycles",
+          "description": "Stress cycles in the design life.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ = 1.5·σ_1 − 0.5·σ_2, Δσ = |σ_max − σ_min|",
+          "latex": "\\sigma = 1.5 \\sigma_1 - 0.5 \\sigma_2, \\quad \\Delta\\sigma = |\\sigma_{max} - \\sigma_{min}|"
+        },
+        {
+          "text": "Δσ_I = γ_I·(1 + IM)·Δσ ≤ ΔF_TH",
+          "latex": "\\Delta\\sigma_I = \\gamma_I (1 + IM) \\Delta\\sigma \\le \\Delta F_{TH}"
+        },
+        {
+          "text": "γ_I = 2.25 at the deck plate and at the cut-out, else 1.5",
+          "latex": "\\gamma_I = 2.25 \\text{ at the deck plate and at the cut-out, else } 1.5"
+        },
+        {
+          "text": "Δσ_II = 0.75·(1 + IM)·Δσ ≤ ΔF_n",
+          "latex": "\\Delta\\sigma_{II} = 0.75 (1 + IM) \\Delta\\sigma \\le \\Delta F_n"
+        },
+        {
+          "text": "ΔF_n = (A_c/N)^(1/3)",
+          "latex": "\\Delta F_n = \\left( \\frac{A_c}{N} \\right)^{1/3}"
+        },
+        {
+          "text": "N = 365·Y·n·ADTT_SL, n = 5 at the deck plate, else 1",
+          "latex": "\\begin{aligned} N &= 365 \\cdot Y n \\cdot ADTT_{SL}, \\\\ n &= 5 \\text{ at the deck plate, else } 1 \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The stresses come from a shell model with the refined truck of the manual, without load factors.",
+        "Rib-to-deck welds have at least 70 % penetration and a root gap of at most 0.5 mm.",
+        "The cut-out edge is ground smooth (category A)."
+      ],
+      "limitations": [
+        "One of the two checks must be met: infinite life, or the design life with the traffic given.",
+        "Cracks from the weld root are not covered.",
+        "Nominal stresses may be used only where they are defined: rib splices, deck splices and the rib-to-deck weld.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-12-027, Manual for Design, Construction, and Maintenance of Orthotropic Steel Deck Bridges (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.2.3, 5.3, 5.5.1.3, 5.7 and table 5-1, examples 11.1.6 and 11.2.5",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41395",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The examples print factored ranges of 55.9, 40.0, 39.5 and 28.3 MPa, and 47.7 and 65.3 MPa for a finite life. The 34.3 MPa printed for the rib splice does not follow from its stresses, which give 30.5 MPa."
+        },
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "tables 6.5.5.2.2.1.1-1 and -2 (pages 6.405 to 6.406)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Thresholds and constants of the detail categories."
+        }
+      ],
+      "related": [
+        "mechanical/G-7634",
+        "mechanical/G-7195"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7635.yaml"
+      },
+      "name_zh": "正交异性钢桥面板细节疲劳（热点应力外推）",
+      "keywords": [
+        "orthotropic steel deck fatigue",
+        "rib-to-deck weld fatigue",
+        "local structural stress extrapolation weld toe",
+        "hot spot stress orthotropic deck",
+        "rib to floorbeam cut-out fatigue",
+        "正交异性钢桥面板 疲劳",
+        "U 肋 焊缝 热点应力 疲劳",
+        "钢桥面板 横隔板 弧形切口 疲劳"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7635-orthotropic-deck-fatigue",
+      "guidance": "Take the stresses from a shell model at half and one and a half plate thicknesses from the weld toe. For girder details use mechanical/G-7195.",
+      "updated": "2026-12-23T04:25:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7635-V1"
     },
     {
       "id": "mechanical/G-8001",
@@ -330779,7 +332136,7 @@
           "description": "Additional seismic action at the top.",
           "unit": "kN",
           "symbol": "ΔF_n",
-          "symbol_latex": "\\Delta F_n"
+          "symbol_latex": "\\Delta F_{n}"
         },
         {
           "name": "top_factor",

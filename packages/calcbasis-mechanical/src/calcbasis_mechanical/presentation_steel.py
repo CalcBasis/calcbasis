@@ -97,6 +97,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "Δσ_I": r"\Delta \sigma_{I}",
+    "Δσ_II": r"\Delta \sigma_{II}",
+    "ΔF_n": r"\Delta F_{n}",
     "φ_cg": r"\varphi_{cg}",
     "φF": r"\varphi F",
     "ΣI": r"\sum I",
@@ -10945,6 +10948,73 @@ STEEL = {
             r"\begin{aligned} D_{eq} &= \frac{D_1}{1 - D_1 / D_2}, \\ &\text{flat: } D_{eq} = D_1, \ \text{convex: } D_2 \text{ negative} \end{aligned}",
             r"\text{Cylindrical: } P_r = 8 W D_{eq} \frac{F_y^2}{E}",
             r"\text{Spherical: } P_r = 40 D_{eq}^2 \frac{F_y^3}{E^2}",
+        ],
+    },
+    "mechanical/G-7632": {
+        "group": "steel-joints",
+        "slug": "g-7632-disc-bearing",
+        "featured_case": "G-7632-V1",
+        "guidance": (
+            "Start with the diameter at the pressure limit and round it up. Take the deflections from the maker. The anchor rods are in mechanical/G-7633."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = \frac{4 P_s}{\pi (D_d^2 - d_o^2)} \le 34.5\ \text{MPa (5.0 ksi)}",
+            r"\text{On steel: } t_{PL} = 0.045 D_d",
+            r"\text{On concrete: } t_{PL} = 0.06 D_d",
+            r"h_{ring} = 0.03 D_d",
+            r"H = \max(H_u, H_{EQ}, 0.15 P_s)",
+            r"\delta_i \le 0.10 t_d, \quad \delta_{cr} \le 0.08 t_d",
+        ],
+    },
+    "mechanical/G-7633": {
+        "group": "steel-joints",
+        "slug": "g-7633-bearing-anchor-rods",
+        "featured_case": "G-7633-V1",
+        "guidance": (
+            "Use this once the bearing is chosen. Enter the largest factored horizontal load. Uplift and concrete breakout need their own check."
+        ),
+        "formulas_latex": [
+            r"H = \max(k_{EQ} P_D, H_u)",
+            r"R_r = \phi_s k_t n \frac{\pi d^2}{4} F_{ub}",
+            r"k_t = 0.48, \text{ or } 0.38 \text{ with threads in the shear plane}",
+            r"f_b = \phi_b \cdot 0.85 f'_c m",
+            r"A_1 = \frac{2 H}{n f_b}, \quad L_{req} = \frac{A_1}{d}",
+        ],
+    },
+    "mechanical/G-7634": {
+        "group": "steel-plates",
+        "slug": "g-7634-orthotropic-panel-buckling",
+        "featured_case": "G-7634-V1",
+        "guidance": (
+            "Use this for the deck or a box flange with closed ribs under compression along the ribs. Add the moment and deflection if wheels also load the panel."
+        ),
+        "formulas_latex": [
+            r"b_e = 1.92 t \sqrt{\frac{E}{F_y}} \left[ 1 - 0.38 \frac{t}{b} \sqrt{\frac{E}{F_y}} \right] \le b",
+            r"b_e = b \text{ for } b/t < 1.4 \sqrt{E/F_y}",
+            r"Q = \frac{A_{eff}}{A}",
+            r"\lambda = \frac{K L}{\sqrt{I/A}}, \quad F_e = \frac{\pi^2 E}{\lambda^2}",
+            r"\text{Stocky: } F_{cr} = Q \cdot 0.658^{Q F_y / F_e} F_y",
+            r"\text{Slender: } F_{cr} = 0.877 F_e",
+            r"\text{Stocky means } \lambda \le 4.71 \sqrt{\frac{E}{Q F_y}}",
+            r"\psi = \frac{\pi^2 \delta_o E I}{M_o L^2} - 1",
+            r"B_1 = \frac{1 + \psi f_u / F_e}{1 - f_u / F_e}",
+            r"M_u = B_1 M_o",
+        ],
+    },
+    "mechanical/G-7635": {
+        "group": "steel-plates",
+        "slug": "g-7635-orthotropic-deck-fatigue",
+        "featured_case": "G-7635-V1",
+        "guidance": (
+            "Take the stresses from a shell model at half and one and a half plate thicknesses from the weld toe. For girder details use mechanical/G-7195."
+        ),
+        "formulas_latex": [
+            r"\sigma = 1.5 \sigma_1 - 0.5 \sigma_2, \quad \Delta\sigma = |\sigma_{max} - \sigma_{min}|",
+            r"\Delta\sigma_I = \gamma_I (1 + IM) \Delta\sigma \le \Delta F_{TH}",
+            r"\gamma_I = 2.25 \text{ at the deck plate and at the cut-out, else } 1.5",
+            r"\Delta\sigma_{II} = 0.75 (1 + IM) \Delta\sigma \le \Delta F_n",
+            r"\Delta F_n = \left( \frac{A_c}{N} \right)^{1/3}",
+            r"\begin{aligned} N &= 365 \cdot Y n \cdot ADTT_{SL}, \\ n &= 5 \text{ at the deck plate, else } 1 \end{aligned}",
         ],
     },
 }

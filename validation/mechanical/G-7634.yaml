@@ -1,0 +1,337 @@
+calculation: mechanical/G-7634
+cases:
+- id: G-7634-V1
+  title: Panel with 12 in ribs at 26 in, span 15 ft
+  kind: hand_calculation
+  source: Second moment of area found about the underside of the deck plate. All plates are stocky, so Q = 1.
+  inputs:
+    rib_top_width: 13 in
+    rib_bottom_width: 6.5 in
+    rib_depth: 12 in
+    rib_spacing: 26 in
+    deck_thickness: 0.625 in
+    rib_thickness: 0.375 in
+    span: 15 ft
+    yield_strength: 50 ksi
+    elastic_modulus: 29000.0 ksi
+    axial_stress: 15 ksi
+    moment: 30 kip*ft
+    deflection: 0.08 in
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 306.949
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.336933
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 5547.2
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.10185
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplified_moment:
+        value: 44.8172
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 39.8484
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 18072.1
+        unit: mm^2
+        rel_tol: 1.0e-05
+      inertia:
+        value: 237902000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 80.5849
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 1242.78
+        unit: MPa
+        rel_tol: 1.0e-05
+      wall_slenderness:
+        value: 33.1528
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7634-V2
+  title: Slender rib walls
+  kind: hand_calculation
+  source: Q is below 1 and no deflection is given, so C_m = 1.
+  inputs:
+    rib_top_width: 13 in
+    rib_bottom_width: 6 in
+    rib_depth: 14 in
+    rib_spacing: 26 in
+    deck_thickness: 0.625 in
+    rib_thickness: 0.25 in
+    span: 20 ft
+    yield_strength: 50 ksi
+    elastic_modulus: 29000.0 ksi
+    axial_stress: 12 ksi
+    moment: 25 kip*ft
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 265.77
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.31131
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 4280.68
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.11365
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplified_moment:
+        value: 37.7477
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.905796
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 49.3369
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 16106.7
+        unit: mm^2
+        rel_tol: 1.0e-05
+      inertia:
+        value: 245897000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 75.5237
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 810.725
+        unit: MPa
+        rel_tol: 1.0e-05
+      wall_slenderness:
+        value: 57.7235
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7634-V3
+  title: Rib wall above 60 thicknesses
+  kind: hand_calculation
+  source: The warning slender_wall is given.
+  inputs:
+    rib_top_width: 12 in
+    rib_bottom_width: 6 in
+    rib_depth: 16.5 in
+    rib_spacing: 28 in
+    deck_thickness: 0.5 in
+    rib_thickness: 0.25 in
+    span: 12 ft
+    yield_strength: 50 ksi
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - slender_wall
+    results:
+      critical_stress:
+        value: 284.865
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 4389.71
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.857912
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 24.4552
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 15409.8
+        unit: mm^2
+        rel_tol: 1.0e-05
+      inertia:
+        value: 344704000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 102.513
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 3299.69
+        unit: MPa
+        rel_tol: 1.0e-05
+      wall_slenderness:
+        value: 67.082
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7634-V4
+  title: Long panel with shallow ribs
+  kind: hand_calculation
+  source: 'The strut is slender: F_cr = 0.877·F_e.'
+  inputs:
+    rib_top_width: 12 in
+    rib_bottom_width: 6 in
+    rib_depth: 5 in
+    rib_spacing: 24 in
+    deck_thickness: 0.625 in
+    rib_thickness: 0.3125 in
+    span: 25 ft
+    yield_strength: 50 ksi
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 65.539
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 867.622
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 162.502
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 13238.3
+        unit: mm^2
+        rel_tol: 1.0e-05
+      inertia:
+        value: 29108800.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 25.0179
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 74.7308
+        unit: MPa
+        rel_tol: 1.0e-05
+      wall_slenderness:
+        value: 18.659
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7634-V5
+  title: Rib with straight sides, axial load at zero moment
+  kind: boundary
+  source: 'a = b: the walls stand upright.'
+  inputs:
+    rib_top_width: 10 in
+    rib_bottom_width: 10 in
+    rib_depth: 10 in
+    rib_spacing: 24 in
+    deck_thickness: 0.625 in
+    rib_thickness: 0.375 in
+    span: 15 ft
+    yield_strength: 36 ksi
+    elastic_modulus: 29000.0 ksi
+    axial_stress: 10 ksi
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 224.126
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.307628
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 3795.68
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.07266
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 44.0325
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 16935.4
+        unit: mm^2
+        rel_tol: 1.0e-05
+      inertia:
+        value: 182584000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      centroid:
+        value: 75.9732
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 1017.82
+        unit: MPa
+        rel_tol: 1.0e-05
+      wall_slenderness:
+        value: 26.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7634-V6
+  title: Rib wider than the spacing
+  kind: reject
+  source: a must be below s.
+  inputs:
+    rib_top_width: 13 in
+    rib_bottom_width: 6.5 in
+    rib_depth: 12 in
+    rib_spacing: 12 in
+    deck_thickness: 0.625 in
+    rib_thickness: 0.375 in
+    span: 15 ft
+    yield_strength: 50 ksi
+    elastic_modulus: 29000.0 ksi
+  expect_error: invalid_value
+- id: G-7634-V7
+  title: Axial stress above the elastic buckling stress
+  kind: reject
+  source: f_u is above F_e.
+  inputs:
+    rib_top_width: 12 in
+    rib_bottom_width: 6 in
+    rib_depth: 5 in
+    rib_spacing: 24 in
+    deck_thickness: 0.625 in
+    rib_thickness: 0.3125 in
+    span: 25 ft
+    yield_strength: 50 ksi
+    elastic_modulus: 29000.0 ksi
+    axial_stress: 45 ksi
+  expect_error: out_of_scope

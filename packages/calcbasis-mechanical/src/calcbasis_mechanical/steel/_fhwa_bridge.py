@@ -27,6 +27,10 @@ _VOLUMES = {
         43721,
         "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
     ),
+    "orthotropic": (
+        41395,
+        "FHWA-IF-12-027, Manual for Design, Construction, and Maintenance of Orthotropic Steel Deck Bridges (2012)",
+    ),
     "gusset_rating": (
         49981,
         "FHWA-IF-09-014, Load Rating Guidance and Examples for Bolted and Riveted Gusset Plates in Truss Bridges (2009)",
