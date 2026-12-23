@@ -679,8 +679,8 @@
     }
   },
   "counts": {
-    "available": 2599,
-    "hosted": 430,
+    "available": 2602,
+    "hosted": 433,
     "planned": 0
   },
   "engine_changes": [
@@ -480636,7 +480636,7 @@
       "group": "machine-fatigue",
       "slug": "m-1106-sae-steel-strength",
       "guidance": "Use this to look up what strength a common SAE steel reaches in a bar of your size. Compare conditions before you choose the steel, because a thick bar gains much less from quenching than a thin one. The values are typical, so use the standard or the certificate for the final check. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -481247,7 +481247,7 @@
       "group": "machine-fatigue",
       "slug": "m-1112-friction-coefficients",
       "guidance": "Use this to look up a friction coefficient for two materials. Take the lowest static value where friction has to hold a part, and the highest sliding value where a drive has to overcome it. The values are laboratory values, so test the real pair where safety depends on it. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -497409,7 +497409,7 @@
       "group": "shafts",
       "slug": "m-2017-shaft-steels",
       "guidance": "Use this to choose a steel for a shaft and to get a first allowable stress. Find the fatigue factor with the shaft fatigue calculations, because surface, size and notches often take away more than half of the strength of a polished specimen. Use the values of the material certificate for the final check. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -502291,7 +502291,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -503331,7 +503331,7 @@
       "group": "shafts",
       "slug": "m-2207-parallel-key-method-b",
       "guidance": "Use this when the simple check of a key is too coarse: for long keys, stepped hubs, an interference fit or high torque peaks. Take the key sizes from the parallel key table first. Check the fatigue strength of the shaft at the end of the keyway as well. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -503759,7 +503759,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "safety",
@@ -504137,7 +504137,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -505105,7 +505105,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "allowable_shear_stress",
@@ -505297,6 +505297,367 @@
         }
       ],
       "featured_case": "M-2307-V1"
+    },
+    {
+      "id": "mechanical/M-2311",
+      "name": "Sliding involute spline: tooth pressure and wear limit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure on the tooth sides of a sliding or flexible involute spline against the allowable value for its hardness, with the torque it can carry, the length it needs and the force to slide it under torque.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque that the spline carries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "module",
+          "description": "Module of the spline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "engaged_length",
+          "description": "Length over which the teeth touch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "material",
+          "description": "Steel and hardness of the softer part.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_160_200_HB",
+            "steel_230_260_HB",
+            "steel_302_351_HB",
+            "surface_hardened_48_53_HRC",
+            "case_hardened_58_63_HRC"
+          ]
+        },
+        {
+          "name": "root",
+          "description": "flat_root: about 0.9 modules of the tooth touch; fillet_root: about 1 module.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flat_root",
+            "fillet_root"
+          ],
+          "default": {
+            "value": "flat_root",
+            "reason": "gives the higher pressure"
+          }
+        },
+        {
+          "name": "application_factor",
+          "description": "Factor for shocks of the drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "steady torque",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{A}"
+        },
+        {
+          "name": "load_distribution_factor",
+          "description": "Highest load on a tooth over the mean one, from misalignment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "perfect alignment",
+            "unit": "1"
+          },
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "wear_life_factor",
+          "description": "Factor on the allowable pressure for the number of cycles, from tests or a standard.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the plain value of the table",
+            "unit": "1"
+          },
+          "symbol_latex": "K_w"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction of the tooth sides, for the force to slide the spline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Pressure angle of the spline, for the force to slide it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 15.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg",
+            "reason": "involute splines have angles in this range"
+          },
+          "default": {
+            "value": 30.0,
+            "reason": "the usual angle of involute splines",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tooth_pressure",
+          "description": "Pressure on the tooth sides with all factors.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "allowable_pressure",
+          "description": "Allowable pressure.",
+          "unit": "MPa",
+          "symbol": "p_zul",
+          "symbol_latex": "p_{zul}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over the allowable one.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "torque_capacity",
+          "description": "Torque at which the allowable pressure is reached.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "needed_length",
+          "description": "Engaged length that brings the pressure to the allowable one.",
+          "unit": "mm",
+          "symbol": "L_req",
+          "symbol_latex": "L_{req}"
+        },
+        {
+          "name": "sliding_force",
+          "description": "Axial force to slide the spline under the torque.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "pitch_diameter",
+          "description": "Pitch diameter.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "engaged_depth",
+          "description": "Depth over which the teeth touch.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "tooth_force",
+          "description": "Mean force around the axis on one tooth.",
+          "unit": "N",
+          "symbol": "F_z",
+          "symbol_latex": "F_{z}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = m·z, h = 0.9·m (flat root) or 1.0·m (fillet root)",
+          "latex": "d = m \\, z, \\quad h = 0.9 \\, m \\text{ or } 1.0 \\, m"
+        },
+        {
+          "text": "p = 2·T·K_A·K_m/(d·z·L·h)",
+          "latex": "p = \\frac{2 T K_A K_m}{d \\, z \\, L \\, h}"
+        },
+        {
+          "text": "u = p/(p_zul), p_zul = table(material)·K_w",
+          "latex": "u = \\frac{p}{p_{zul}}, \\quad p_{zul} = \\text{table}(\\text{material}) \\, K_w"
+        },
+        {
+          "text": "T_max = T/u, L_req = L·u",
+          "latex": "T_{max} = \\frac{T}{u}, \\quad L_{req} = L \\, u"
+        },
+        {
+          "text": "F_a = μ·2·T/(d·cos α)",
+          "latex": "F_a = \\frac{2 \\mu T}{d \\cos \\alpha}"
+        }
+      ],
+      "assumptions": [
+        "Straight teeth, not crowned. All teeth share the torque; K_m raises the pressure where they do not.",
+        "Lubricated steel on steel. The table is meant for splines that move or tilt under load."
+      ],
+      "limitations": [
+        "No life in hours or cycles is given. The factor K_w has to come from tests or from a standard.",
+        "Fixed splines may carry more; see mechanical/M-2307 for their strength.",
+        "The shear strength of the teeth and the bursting of the hub are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Autodesk Inventor Help, Allowable Compressive Stresses for Involute Splines",
+          "license_status": "method_cited",
+          "publisher": "Autodesk",
+          "url": "https://help.autodesk.com/cloudhelp/2026/ENU/Inventor-Help/files/GUID-8CF3131F-5FF5-4CE1-AC20-1059DCF4C6AB.htm",
+          "note": "Read on 2026-12-23. The table is in psi, and the column for straight teeth is used. It prints the third hardness as 302 to 251 HB; 302 to 351 HB is meant, as in the table of the shear stresses."
+        },
+        {
+          "title": "Autodesk Inventor Help, Involute Spline Calculation Formulas in English Units",
+          "license_status": "method_cited",
+          "publisher": "Autodesk",
+          "section": "Compressive stresses at the sides of the teeth",
+          "url": "https://help.autodesk.com/cloudhelp/2025/ENU/Inventor-Help/files/GUID-6936BB65-F41D-48AA-9389-5B91A9055D0C.htm",
+          "note": "Read on 2026-12-23: the depth of engagement of about 0.9 modules for a flat root and 1 module for a fillet root, and why the allowable stress is far below that of gears."
+        },
+        {
+          "title": "Pressure on the sides of spline teeth (own derivation)",
+          "license_status": "own_derivation",
+          "note": "The torque is carried at the pitch diameter by all teeth over the depth h and the length L; friction follows Coulomb's law."
+        }
+      ],
+      "related": [
+        "mechanical/M-2307",
+        "mechanical/M-1418",
+        "mechanical/M-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2311.yaml"
+      },
+      "name_zh": "滑移花键齿面比压与磨损校核",
+      "keywords": [
+        "sliding spline allowable pressure",
+        "spline wear",
+        "flexible spline compressive stress",
+        "involute spline allowable compressive stress",
+        "spline tooth pressure",
+        "splined shaft sliding under load",
+        "滑移花键 许用比压",
+        "花键 磨损",
+        "滑动花键 比压",
+        "花键 齿面压力",
+        "花键 滑动力",
+        "how fast does a splined shaft wear when it slides",
+        "花键轴来回滑动会不会磨坏"
+      ],
+      "group": "shafts",
+      "slug": "m-2311-sliding-spline-pressure",
+      "guidance": "Use this when a splined shaft has to slide or tilt in its hub while it carries torque. The allowable pressure is far below that of a fixed spline, because the teeth rub. If the pressure is too high, take a longer or larger spline, or harden both parts.",
+      "updated": "2026-12-23T21:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2311-H1"
     },
     {
       "id": "mechanical/M-2312",
@@ -505818,7 +506179,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "yield_strength",
@@ -506141,7 +506502,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "yield_strength",
@@ -506438,7 +506799,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -506766,7 +507127,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -509069,6 +509430,292 @@
         }
       ],
       "featured_case": "M-2405-V2"
+    },
+    {
+      "id": "mechanical/M-2406",
+      "name": "Friction coefficients of interference fits (DIN 7190)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction coefficient of a shrink fit or press fit by the material of the hub, the lubrication and the way of joining, with the force and torque at which the joint slips and the interference lost by smoothing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "shrink: hub heated, shaft cooled or hub widened with oil pressure; press: pushed together at room temperature.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "shrink",
+            "press"
+          ]
+        },
+        {
+          "name": "material",
+          "description": "Material against the steel shaft. steel, magnesium_aluminium and brass are for shrink fits, cast_iron for both, the others for press fits.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel",
+            "cast_iron",
+            "magnesium_aluminium",
+            "brass",
+            "steel_E335",
+            "steel_S235",
+            "ductile_iron",
+            "aluminium_AlSi12",
+            "bronze_CuPb10Sn",
+            "titanium_TiAl6V4"
+          ]
+        },
+        {
+          "name": "surface",
+          "description": "Shrink fit: oil_pressure (mineral oil), oil_pressure_degreased (glycerine on clean surfaces), heated, heated_degreased or dry. Press fit: dry or lubricated.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "oil_pressure",
+            "oil_pressure_degreased",
+            "heated",
+            "heated_degreased",
+            "dry",
+            "lubricated"
+          ]
+        },
+        {
+          "name": "joint_pressure",
+          "description": "Pressure in the joint. Give it with the diameter and the length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "joint_diameter",
+          "description": "Diameter of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "joint_length",
+          "description": "Length of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shaft_roughness",
+          "description": "Average roughness depth Rz of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Rz_i",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}_{i}"
+        },
+        {
+          "name": "hub_roughness",
+          "description": "Average roughness depth Rz of the hub bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Rz_a",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sliding_friction",
+          "description": "Friction coefficient against sliding, lower value.",
+          "unit": "1",
+          "symbol": "ν_r",
+          "symbol_latex": "\\nu_r"
+        },
+        {
+          "name": "highest_sliding_friction",
+          "description": "Upper value of the same.",
+          "unit": "1",
+          "symbol": "ν_r,max",
+          "symbol_latex": "\\nu_{r,max}"
+        },
+        {
+          "name": "loosening_friction",
+          "description": "Friction coefficient at the start of the movement of a press fit.",
+          "unit": "1",
+          "symbol": "ν_ll",
+          "symbol_latex": "\\nu_{ll}"
+        },
+        {
+          "name": "sliding_force",
+          "description": "Axial force at which the joint slides.",
+          "unit": "kN",
+          "symbol": "F_r",
+          "symbol_latex": "F_r"
+        },
+        {
+          "name": "loosening_force",
+          "description": "Axial force that starts the movement.",
+          "unit": "kN",
+          "symbol": "F_ll",
+          "symbol_latex": "F_{ll}"
+        },
+        {
+          "name": "slip_torque",
+          "description": "Torque at which the joint slides.",
+          "unit": "N*m",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "smoothing_loss",
+          "description": "Interference that is lost as the surfaces smooth.",
+          "unit": "um",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "normal_force",
+          "description": "Pressure times the area of the joint.",
+          "unit": "kN",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ν_r, ν_ll = table(joint, material, surface)",
+          "latex": "\\nu_r, \\ \\nu_{ll} = \\text{table}(\\text{joint}, \\text{material}, \\text{surface})"
+        },
+        {
+          "text": "F_n = p·π·D·L",
+          "latex": "F_n = p \\, \\pi D L"
+        },
+        {
+          "text": "F_r = ν_r·F_n, F_ll = ν_ll·F_n",
+          "latex": "F_r = \\nu_r F_n, \\quad F_{ll} = \\nu_{ll} F_n"
+        },
+        {
+          "text": "T_r = F_r·D/2",
+          "latex": "T_r = F_r \\frac{D}{2}"
+        },
+        {
+          "text": "s = 0.8·(Rz_i + Rz_a)",
+          "latex": "s = 0.8 \\, (Rz_i + Rz_a)"
+        }
+      ],
+      "assumptions": [
+        "Shaft of steel; the values for press fits were measured with shafts of the tool steel X210CrW12.",
+        "Steady load. The pressure is even along the joint, and the lower coefficient is used for the force and the torque."
+      ],
+      "limitations": [
+        "The values are guide values on the safe side. Tests with your surfaces come first.",
+        "A press fit should rest for about 24 hours before the first load.",
+        "Heating beyond 300 °C, changing loads and fretting are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GWJ Technology, eAssistant handbook, chapter 15: Interference Fits According to DIN 7190 (tables of DIN 7190:2001-02)",
+          "license_status": "method_cited",
+          "publisher": "GWJ Technology GmbH",
+          "section": "15.8 Coefficients of friction; 15.10 Subsidence",
+          "url": "https://www.eassistant.eu/fileadmin/dokumente/eassistant/etc/HTMLHandbuch/en/eAssistantHandbch15.html",
+          "note": "Read on 2026-12-23. The handbook gives the tables of DIN 7190:2001-02. The standard itself, and DIN 7190-1:2017-02 that replaced it, were not read."
+        },
+        {
+          "title": "Friction force of a pressed cylinder (own derivation)",
+          "license_status": "own_derivation",
+          "note": "F = ν·p·π·D·L and T = F·D/2 with an even pressure in the joint."
+        }
+      ],
+      "related": [
+        "mechanical/M-2401",
+        "mechanical/M-2402",
+        "mechanical/M-2404",
+        "mechanical/M-2405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-2406.yaml"
+      },
+      "name_zh": "过盈连接摩擦系数",
+      "keywords": [
+        "interference fit friction coefficient",
+        "press fit friction coefficient",
+        "shrink fit coefficient of friction",
+        "coefficient of adhesion DIN 7190",
+        "slip torque shrink fit",
+        "oil pressed fit friction",
+        "surface smoothing interference",
+        "过盈配合 摩擦系数",
+        "过盈连接 摩擦系数",
+        "热装 摩擦系数",
+        "压入 摩擦系数",
+        "液压装配 过盈 摩擦系数",
+        "how much grip does a press fit have when oiled",
+        "压装时涂油摩擦系数是多少"
+      ],
+      "group": "interference-fits",
+      "slug": "m-2406-interference-fit-friction",
+      "guidance": "Use this before you design a press or shrink fit, to pick the friction coefficient for your materials and your way of joining. Clean, degreased surfaces carry about half as much again as oiled ones. Take the lower value for the torque and the higher one for the press force.",
+      "updated": "2026-12-23T21:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2406-H1"
     },
     {
       "id": "mechanical/M-2407",
@@ -513243,7 +513890,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "collar_width",
@@ -529122,7 +529769,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "allowed_speed",
@@ -529435,7 +530082,7 @@
           "description": "Guide value of the pressure at this speed.",
           "unit": "MPa",
           "symbol": "p_zul",
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "utilization",
@@ -530156,7 +530803,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "allowable_pv",
@@ -541030,7 +541677,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4205-gear-application-factor",
       "guidance": "Use this to choose the application factor before you rate a gear. Name the machines, or give the class of their shocks when a machine is not in the list. A measured torque or a load spectrum is better than the table. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -541429,7 +542076,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4215-thin-gear-rim-stress",
       "guidance": "Use this for internal gears, planets and rims thinner than about 3.5 modules, where a crack can run through the rim instead of the tooth. Get the root stress and the moment arm from the gear root calculations first. Make the rim thicker when the safety is too small. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -541474,7 +542121,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4216-gear-load-spectrum-life",
       "guidance": "Use this when a gear runs with changing torque and one application factor would be too rough. Rate the gear once at a reference torque, then enter the torque classes with their load cycles. Do it for pinion and wheel, because their numbers of cycles differ. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -541519,7 +542166,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4217-gear-static-strength",
       "guidance": "Use this for starting torques, emergency stops and short circuits that happen only a few times in the life of a gear. Take the two stresses from the normal gear rating. Loads that come back more than a thousand times belong in a load spectrum. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -541564,7 +542211,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4218-tooth-flank-fracture",
       "guidance": "Use this for case-hardened gears with large teeth or a thin case, where a crack can start inside the tooth and not at the surface. Take the contact pressure from the rating against pitting, with all load factors. Then check the pitch point and both ends of single tooth contact, and look at the depth of the highest exposure. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -546041,7 +546688,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4406-slow-speed-gear-wear",
       "guidance": "Use this for gears that run slower than about 0.5 m/s, such as final stages, ring gears and winches, where the oil film is too thin to keep the teeth apart. Give the torque of one mesh and the oil viscosity at the working temperature. Then compare the life with the planned service, and use a thicker oil or a harder pair when it is too short. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -548504,7 +549151,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4502-spiral-bevel-geometry",
       "guidance": "Use this to lay out a spiral or Zerol bevel gear set that is face-milled with parallel tooth depth, and to see which cutter and machine settings belong to it. Start with the numbers of teeth, the gear diameter and a cutter radius a little smaller than the mean cone distance. For a pinion with few teeth, try a positive profile shift against undercut. The maker of the gears adds the crowning. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -549429,7 +550076,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4506-spiral-bevel-contact-strength",
       "guidance": "Use this to check the flanks of spiral bevel gears against pitting. Work out the tooth geometry first, and take the load factors from the design or from measurements. Check the tooth root as well, because it often decides for hard gears. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -549474,7 +550121,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4507-spiral-bevel-root-strength",
       "guidance": "Use this to check the teeth of spiral bevel gears against breakage. Use the same geometry and torque as for the contact strength. The tool data matter much, because a larger tip radius of the tool lowers the stress in the root. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -551743,7 +552390,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4609-globoid-worm-geometry",
       "guidance": "Use this for the first layout of a double-enveloping worm gear, where worm and gear wrap around each other and more teeth share the load than in a common worm gear. Start with the centre distance and the ratio, and keep the worm diameter in its usual range. Then check the start angle of meshing and give the dimensions to the maker of the gears. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -554707,7 +555354,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -555915,6 +556562,354 @@
         }
       ],
       "featured_case": "M-4712-V1"
+    },
+    {
+      "id": "mechanical/M-4713",
+      "name": "Gearbox housing dimensions by rules of thumb",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First sizes of a cast or welded gearbox housing: wall and cover, flanges, cover and foundation bolts, bearing boss and the gap beside the gears.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "output_torque",
+          "description": "Torque of the slow shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "construction",
+          "description": "Way the housing is made.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cast_iron",
+            "cast_steel",
+            "welded"
+          ],
+          "default": {
+            "value": "cast_iron",
+            "reason": "the usual housing of a standard gearbox"
+          }
+        },
+        {
+          "name": "center_distance",
+          "description": "Center distance of the slow gear pair, for a second rule with cast iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "largest_dimension",
+          "description": "Largest outside dimension of the housing, for the rule by size.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "gears",
+          "description": "Hardness of the gears; it only counts for the rule by size.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "not_case_hardened",
+            "case_hardened"
+          ],
+          "default": {
+            "value": "case_hardened",
+            "reason": "gives the thicker wall"
+          }
+        },
+        {
+          "name": "bearing_outside_diameter",
+          "description": "Outside diameter of the largest bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wall_thickness",
+          "description": "Wall of the lower half: the largest value of the rules.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Wall of the cover.",
+          "unit": "mm",
+          "symbol": "s_c",
+          "symbol_latex": "s_c"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange between the two halves.",
+          "unit": "mm",
+          "symbol": "s_f",
+          "symbol_latex": "s_{f}"
+        },
+        {
+          "name": "cover_bolt",
+          "description": "Standard bolt that holds the cover.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "foundation_bolt",
+          "description": "Standard foundation bolt.",
+          "unit": "mm",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        },
+        {
+          "name": "foundation_flange_thickness",
+          "description": "Least thickness of the foundation flange.",
+          "unit": "mm",
+          "symbol": "s_ff",
+          "symbol_latex": "s_{ff}"
+        },
+        {
+          "name": "cover_flange_width_least",
+          "description": "Least width of the flange between the halves.",
+          "unit": "mm",
+          "symbol": "w_1",
+          "symbol_latex": "w_1"
+        },
+        {
+          "name": "cover_flange_width_largest",
+          "description": "Usual largest width of this flange.",
+          "unit": "mm",
+          "symbol": "w_2",
+          "symbol_latex": "w_2"
+        },
+        {
+          "name": "base_flange_width_least",
+          "description": "Least width of the foundation flange.",
+          "unit": "mm",
+          "symbol": "w_f1",
+          "symbol_latex": "w_{f1}"
+        },
+        {
+          "name": "base_flange_width_largest",
+          "description": "Usual largest width of the foundation flange.",
+          "unit": "mm",
+          "symbol": "w_f2",
+          "symbol_latex": "w_{f2}"
+        },
+        {
+          "name": "bolt_spacing_least",
+          "description": "Closest usual spacing of the cover bolts.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "bolt_spacing_largest",
+          "description": "Widest usual spacing of the cover bolts.",
+          "unit": "mm",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "bearing_boss_diameter",
+          "description": "Outside diameter of the bearing boss.",
+          "unit": "mm",
+          "symbol": "D_h",
+          "symbol_latex": "D_{h}"
+        },
+        {
+          "name": "gear_gap",
+          "description": "Least gap between a gear and the side wall.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_by_torque",
+          "description": "Wall from the torque.",
+          "unit": "mm",
+          "symbol": "s_T",
+          "symbol_latex": "s_{T}"
+        },
+        {
+          "name": "wall_by_center_distance",
+          "description": "Wall from the center distance.",
+          "unit": "mm",
+          "symbol": "s_a",
+          "symbol_latex": "s_{a}"
+        },
+        {
+          "name": "wall_by_size",
+          "description": "Wall from the largest dimension.",
+          "unit": "mm",
+          "symbol": "s_L",
+          "symbol_latex": "s_{L}"
+        },
+        {
+          "name": "cover_bolt_calculated",
+          "description": "Cover bolt before rounding up.",
+          "unit": "mm",
+          "symbol": "d_calc",
+          "symbol_latex": "d_{calc}"
+        },
+        {
+          "name": "foundation_bolt_calculated",
+          "description": "Foundation bolt before rounding up.",
+          "unit": "mm",
+          "symbol": "d_f,calc",
+          "symbol_latex": "d_{f,\\mathrm{calc}}"
+        },
+        {
+          "name": "flange_screw_by_wall",
+          "description": "Flange screw by the other rule, from the wall.",
+          "unit": "mm",
+          "symbol": "d_s",
+          "symbol_latex": "d_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s_T = 2·(0.1·T)^0.25 ≥ 6 mm (cast iron, T in N·m)",
+          "latex": "s_T = 2 \\, (0.1 \\, T)^{0.25} \\ge 6 \\text{ mm}"
+        },
+        {
+          "text": "s_a = 0.025·a + 1 mm ≥ 7 mm (cast iron)",
+          "latex": "s_a = 0.025 \\, a + 1 \\text{ mm} \\ge 7 \\text{ mm}"
+        },
+        {
+          "text": "s_L = k·L + c: k = 0.007 or 0.010, c = 6 mm for cast iron; 0.005 or 0.007, 4 mm for cast steel; 0.004 or 0.005, 4 mm welded",
+          "latex": "s_L = k L + c"
+        },
+        {
+          "text": "s = max(s_T, s_a, s_L), s_c = 0.9·s, s_f = 1.5·s (welded: 2·s)",
+          "latex": "s = \\max(s_T, s_a, s_L), \\quad s_c = 0.9 \\, s, \\quad s_f = 1.5 \\, s \\text{ (welded: } 2 s)"
+        },
+        {
+          "text": "d = T^(1/3) ≥ 10 mm, d_f = (2·T)^(1/3) ≥ 12 mm, rounded up to a standard size",
+          "latex": "d = \\sqrt[3]{T} \\ge 10 \\text{ mm}, \\quad d_f = \\sqrt[3]{2 T} \\ge 12 \\text{ mm}"
+        },
+        {
+          "text": "s_ff = 1.5·d_f, w = 2.1·d to 2.5·d, t = 6·d to 10·d, D_h = 1.2·D_b",
+          "latex": "s_{ff} = 1.5 \\, d_f, \\quad w = 2.1 \\, d \\ldots 2.5 \\, d, \\quad t = 6 \\, d \\ldots 10 \\, d, \\quad D_h = 1.2 \\, D_b"
+        }
+      ],
+      "assumptions": [
+        "Gearbox of ordinary size with a split housing on feet."
+      ],
+      "limitations": [
+        "These are rules of thumb for the first drawing. They do not replace a check of stiffness, strength, noise and heat.",
+        "Other textbooks give other factors. Room for the wrench may ask for wider flanges.",
+        "The number of foundation bolts is not given; their load has to be checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "K. Gopinath and M. M. Mayuram, Machine Design II, module 2, lecture 16, item 9: gear box housing design",
+          "license_status": "method_cited",
+          "publisher": "Indian Institute of Technology Madras (NPTEL)",
+          "section": "Equations 16.6 to 16.11 and table 16.5",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/2_16.pdf",
+          "note": "Read on 2026-12-23."
+        },
+        {
+          "title": "Yu. A. Serov and B. P. Semenov, Design of a gear reducer (in Russian)",
+          "license_status": "method_cited",
+          "publisher": "Nizhny Novgorod State University of Architecture and Civil Engineering, 2010",
+          "section": "17.2, housing of a reducer with one pair of cylindrical gears",
+          "url": "https://bibl.nngasu.ru/electronicresources/uch-metod/handling_equipment/4803.pdf",
+          "note": "Read on 2026-12-23: only the wall thickness 0.025·a + 1 mm, at least 7 mm, is used."
+        }
+      ],
+      "related": [
+        "mechanical/M-4712",
+        "mechanical/M-4704",
+        "mechanical/M-4201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-4713.yaml"
+      },
+      "name_zh": "减速器箱体主要结构尺寸",
+      "keywords": [
+        "gearbox housing design",
+        "gearbox wall thickness",
+        "reducer housing dimensions",
+        "gearbox foundation bolt size",
+        "gearbox flange thickness",
+        "gear case design rules",
+        "减速器箱体 结构尺寸",
+        "减速器箱体 壁厚",
+        "箱座壁厚",
+        "地脚螺栓直径 减速器",
+        "箱盖壁厚",
+        "齿轮箱 箱体设计",
+        "what size foundation bolts does a gearbox need",
+        "减速机地脚螺栓用多大的"
+      ],
+      "group": "gear-trains",
+      "slug": "m-4713-gearbox-housing-dimensions",
+      "guidance": "Use this for the first drawing of a gearbox housing, before any stress calculation. Give the center distance and the largest dimension too if you know them, so that the rules can be compared. Then check stiffness, heat and the load on the foundation bolts.",
+      "updated": "2026-12-23T21:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4713-H1"
     },
     {
       "id": "mechanical/M-4801",
@@ -557545,6 +558540,56 @@
         }
       ],
       "featured_case": "M-5009-V1"
+    },
+    {
+      "id": "mechanical/M-5010",
+      "name": "Standard diameter and tolerance of spring wire (EN 10270-1)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Picks the standard diameter of cold drawn spring wire next to a calculated one, with its tolerance, its neighbours in the series and the effect on the spring rate and the stress.",
+      "methods": [
+        "IS 4454-1 tables of standard wire diameters and their tolerances"
+      ],
+      "related": [
+        "mechanical/M-5001",
+        "mechanical/M-5002",
+        "mechanical/M-5003",
+        "mechanical/M-5101"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "弹簧钢丝标准直径与直径公差（IS 4454-1）",
+      "keywords": [
+        "standard spring wire sizes",
+        "preferred wire diameters",
+        "spring wire diameter tolerance",
+        "EN 10270-1 diameter tolerance",
+        "IS 4454-1",
+        "music wire metric sizes",
+        "wire ovality",
+        "弹簧钢丝 标准直径",
+        "标准线径系列",
+        "弹簧线径 公差",
+        "GB/T 4357"
+      ],
+      "group": "springs",
+      "slug": "m-5010-standard-wire-diameter",
+      "guidance": "Use this after a spring calculation gave you a wire diameter that nobody sells. Pick the grade of the wire first, because the grades start and end at different sizes. Then run the spring again with the standard diameter and look at the spread of the rate. It is part of the hosted service.",
+      "updated": "2026-12-23T21:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mechanical/M-5101",
@@ -564183,6 +565228,56 @@
         }
       ],
       "featured_case": "M-5303-V1"
+    },
+    {
+      "id": "mechanical/M-5304",
+      "name": "Manufacturing tolerances of torsion springs (GB/T 1239.3)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Tolerances of the torque, the coil diameter, the free angle, the free length and the arms of a cold coiled torsion spring in three grades of accuracy.",
+      "methods": [
+        "GB/T 1239.3 tables of torsion spring tolerances"
+      ],
+      "related": [
+        "mechanical/M-5301",
+        "mechanical/M-5302",
+        "mechanical/M-5303"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "扭转弹簧的制造公差（GB/T 1239.3）",
+      "keywords": [
+        "torsion spring tolerance",
+        "torsion spring torque tolerance",
+        "free angle tolerance",
+        "GB/T 1239.3",
+        "DIN 2194",
+        "torsion spring manufacturing grade",
+        "spring coil diameter tolerance",
+        "扭转弹簧 制造公差",
+        "扭簧 公差",
+        "扭簧 扭矩偏差",
+        "扭簧 自由角度公差",
+        "弹簧 精度等级"
+      ],
+      "group": "springs",
+      "slug": "m-5304-torsion-spring-tolerances",
+      "guidance": "Use this when you write the drawing of a torsion spring or judge a delivered one. Choose the grade that your function needs, because grade 1 costs more. Specify either the torque or the free angle with a tolerance, not both. It is part of the hosted service.",
+      "updated": "2026-12-23T21:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mechanical/M-5305",
@@ -583480,7 +584575,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -584445,7 +585540,7 @@
       "group": "ropes-hoists",
       "slug": "m-6408-wire-rope-bending-life",
       "guidance": "Use this to choose sheaves and rope for a hoist, or to plan when a rope has to be replaced. Count how often the most used part of the rope bends in one trip. A larger sheave helps more than a stronger rope. Keep the inspections that the rules ask for. It is part of the hosted service.",
-      "updated": "2026-12-23T21:17:17+00:00",
+      "updated": "2026-12-23T21:55:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -585996,7 +587091,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "allowable_bending",
@@ -586304,7 +587399,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "lobe_thickness",
@@ -586734,7 +587829,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "allowable_sliding_speed",
@@ -589604,7 +590699,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "speed",
@@ -589983,7 +591078,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -590281,7 +591376,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -591504,7 +592599,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -591876,7 +592971,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "allowable_stress",
@@ -592266,7 +593361,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -593645,7 +594740,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -594333,7 +595428,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -594686,7 +595781,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -595024,7 +596119,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -595385,7 +596480,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         },
         {
           "name": "wheel_diameter",
@@ -601791,7 +602886,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "p_{\\mathrm{zul}}"
+          "symbol_latex": "p_{zul}"
         }
       ],
       "outputs": [
@@ -612040,6 +613135,58 @@
         }
       ],
       "featured_case": "M-8212-V1"
+    },
+    {
+      "id": "mechanical/M-8213",
+      "name": "Groove of a reciprocating hydraulic seal (ISO 7425 style)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Groove diameter, width and radius, the O-ring section, the largest clearance and the lead-in chamfer for a PTFE rod or piston seal that is energised by an O-ring.",
+      "methods": [
+        "Trelleborg installation tables of rod and piston seals"
+      ],
+      "related": [
+        "mechanical/M-8201",
+        "mechanical/M-8203",
+        "mechanical/M-8206"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "液压活塞杆与活塞密封的沟槽尺寸（Stepseal、Glyd Ring）",
+      "keywords": [
+        "hydraulic seal groove dimensions",
+        "ISO 7425",
+        "ISO 5597",
+        "Stepseal groove",
+        "Glyd Ring groove",
+        "rod seal housing",
+        "piston seal housing",
+        "PTFE seal groove",
+        "extrusion gap rod seal",
+        "液压密封沟槽尺寸",
+        "往复密封 沟槽",
+        "斯特封 沟槽",
+        "格莱圈 沟槽",
+        "活塞杆密封 沟槽"
+      ],
+      "group": "seals",
+      "slug": "m-8213-hydraulic-seal-groove",
+      "guidance": "Use this to draw the groove of a rod or piston seal in a hydraulic cylinder. Start with the standard duty. If the clearance that you can hold is too large, take the heavy duty row, a tighter fit behind the seal, or a stiffer guide. It is part of the hosted service.",
+      "updated": "2026-12-23T21:55:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "mechanical/M-8301",
