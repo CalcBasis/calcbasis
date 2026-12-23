@@ -71,6 +71,18 @@ _VOLUMES = {
         30241,
         "FHWA-RD-78-133, Extending the Service Life of Existing Bridges by Increasing Their Load Carrying Capacity (1978)",
     ),
+    "tunnels": (
+        50019,
+        "FHWA-NHI-10-034, Technical Manual for Design and Construction of Road Tunnels: Civil Elements (2009)",
+    ),
+    "driven_piles": (
+        39220,
+        "FHWA-NHI-16-009, Design and Construction of Driven Pile Foundations, Volume I (GEC 012, 2016)",
+    ),
+    "pile_examples": (
+        39219,
+        "FHWA-NHI-16-064, Design and Construction of Driven Pile Foundations: Comprehensive Design Examples (GEC 012, 2016)",
+    ),
     "fatigue_repair": (
         38780,
         "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",

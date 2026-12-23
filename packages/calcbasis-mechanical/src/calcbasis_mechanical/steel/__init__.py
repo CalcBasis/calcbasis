@@ -522,6 +522,8 @@ from . import (  # noqa: F401
     g7685_cantilever_sign_fatigue,
     g7686_high_mast_tower_fatigue,
     g7687_anchor_rod_pretension,
+    g7688_blocked_steel_rib,
+    g7689_steel_pile_resistance,
     g8001_gb_deflection_limits,
     g8002_gb_drift_limits,
     g8003_en_deflection_definitions,

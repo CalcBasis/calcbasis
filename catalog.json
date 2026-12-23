@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2203,
+    "available": 2205,
     "hosted": 294,
     "planned": 0
   },
@@ -269743,7 +269743,7 @@
       "group": "steel-systems",
       "slug": "g-7685-cantilever-sign-fatigue",
       "guidance": "Enter each sign, each signal head and each piece of the arm as a row. Put the 3.7 m strip above the truck lane in a row of its own when its centre differs from that of the sign.",
-      "updated": "2026-12-23T06:21:15+00:00",
+      "updated": "2026-12-23T06:23:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -270142,7 +270142,7 @@
       "group": "steel-systems",
       "slug": "g-7686-high-mast-tower-fatigue",
       "guidance": "Use the effective projected area from the maker of the lamp ring. It already contains the drag coefficient.",
-      "updated": "2026-12-23T06:21:15+00:00",
+      "updated": "2026-12-23T06:23:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -270486,7 +270486,7 @@
       "group": "steel-joints",
       "slug": "g-7687-anchor-rod-pretension",
       "guidance": "Enter the plate thickness, the nut width and the thread pitch to also get the stiffness ratio and the elastic turn.",
-      "updated": "2026-12-23T06:21:15+00:00",
+      "updated": "2026-12-23T06:23:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -270503,6 +270503,1040 @@
         }
       ],
       "featured_case": "G-7687-V1"
+    },
+    {
+      "id": "mechanical/G-7688",
+      "name": "Blocked steel rib of a tunnel: thrust, bending and support stiffness",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thrust, moments and stress in a circular steel rib that is blocked against the rock at equal distances, with the greatest support pressure and the support stiffness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pressure",
+          "description": "Rock pressure on the support, equal all around.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "tunnel_radius",
+          "description": "Radius of the excavated rock surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_i",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 15.0,
+            "unit": "m"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "rib_spacing",
+          "description": "Spacing of the ribs along the tunnel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "block_spacing",
+          "description": "Distance between blocks along the rock surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a_b"
+        },
+        {
+          "name": "block_thickness",
+          "description": "Thickness of the blocks between rock and rib.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Rib against the rock.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{B}"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the rib section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "area",
+          "description": "Area of the rib section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the rib in the plane of the ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Yield strength or allowable stress of the rib.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "block_width",
+          "description": "Side of a square block.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "block_modulus",
+          "description": "Modulus of elasticity of the blocks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_B",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{B}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress",
+          "description": "Greatest stress in the rib.",
+          "unit": "MPa",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "use",
+          "description": "Stress over the allowable stress. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "greatest_pressure",
+          "description": "Support pressure at which the rib reaches the allowable stress.",
+          "unit": "kPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "thrust",
+          "description": "Thrust halfway between two blocks.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment_at_block",
+          "description": "Moment at a block. It bends the rib inwards there.",
+          "unit": "kN*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "moment_between",
+          "description": "Moment halfway between two blocks, in the other direction.",
+          "unit": "kN*m",
+          "symbol": "M_2",
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "block_force",
+          "description": "Force of one block.",
+          "unit": "kN",
+          "symbol": "F_B",
+          "symbol_latex": "F_{B}"
+        },
+        {
+          "name": "block_stress",
+          "description": "Pressure on a block.",
+          "unit": "MPa",
+          "symbol": "f_B",
+          "symbol_latex": "f_{B}"
+        },
+        {
+          "name": "movement",
+          "description": "Inward movement of the rock at a block.",
+          "unit": "mm",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "support_stiffness",
+          "description": "Support stiffness: pressure over relative inward movement.",
+          "unit": "MPa",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hoop_stress",
+          "description": "Stress of a rib with full contact, without bending.",
+          "unit": "MPa",
+          "symbol": "f_0",
+          "symbol_latex": "f_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ϑ = a_b/(2·r_i); r = r_i − t_B − X/2",
+          "latex": "\\vartheta = \\frac{a_b}{2 r_i}, \\quad r = r_i - t_B - \\frac{X}{2}"
+        },
+        {
+          "text": "F_B = p·S_r·2·ϑ·r_i; N = F_B/(2·sin ϑ)",
+          "latex": "F_B = 2 p S_r \\vartheta r_i, \\quad N = \\frac{F_B}{2 \\sin \\vartheta}"
+        },
+        {
+          "text": "M_1 = N·r·(sin ϑ/ϑ − cos ϑ); M_2 = N·r·(1 − sin ϑ/ϑ)",
+          "latex": "M_1 = N r \\left( \\frac{\\sin \\vartheta}{\\vartheta} - \\cos \\vartheta \\right), \\quad M_2 = N r \\left( 1 - \\frac{\\sin \\vartheta}{\\vartheta} \\right)"
+        },
+        {
+          "text": "f = max(N·cos ϑ/A + M_1/S; N/A + M_2/S); S = 2·I/X",
+          "latex": "f = \\max \\left( \\frac{N \\cos \\vartheta}{A} + \\frac{M_1}{S}; \\ \\frac{N}{A} + \\frac{M_2}{S} \\right), \\quad S = \\frac{2 I}{X}"
+        },
+        {
+          "text": "g = ϑ + sin ϑ·cos ϑ",
+          "latex": "g = \\vartheta + \\sin \\vartheta \\cos \\vartheta"
+        },
+        {
+          "text": "u = F_B·r/(4·E·sin²ϑ)·(g/A + r²·(g − 2·sin²ϑ/ϑ)/I) + F_B·t_B/(E_B·W²)",
+          "latex": "u = \\frac{F_B r}{4 E \\sin^2 \\vartheta} \\left( \\frac{g}{A} + \\frac{r^2 (g - 2 \\sin^2 \\vartheta / \\vartheta)}{I} \\right) + \\frac{F_B t_B}{E_B W^2}"
+        },
+        {
+          "text": "K = p·r_i/u; p_max = p·f_a/f",
+          "latex": "K = \\frac{p r_i}{u}, \\quad p_{max} = \\frac{p f_a}{f}"
+        }
+      ],
+      "assumptions": [
+        "The rib is a closed thin ring, pushed by equal radial forces at equal distances. All blocks touch, and the steel stays elastic.",
+        "The rock between two blocks loads the rib only through these blocks."
+      ],
+      "limitations": [
+        "Uneven rock loads, such as a loose roof, bend the rib far more. Use a frame analysis for them.",
+        "The manual prints the stiffness without the term −1 in the bending part, and its formula for the greatest pressure rests on another model. Both are replaced here by ring statics.",
+        "With shotcrete instead of blocks, the manual takes a distance between blocks of at most 508 mm.",
+        "Horseshoe shapes, joints, footings and ground that keeps squeezing are not covered.",
+        "The tie rods and collars between the ribs must stop sideways buckling. This is not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic thin ring under equal radial point loads: one redundant moment per sector, movement from the strain energy",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "N(x) = N·cos x and M(x) = N·r·(cos x − sin ϑ/ϑ) for x between −ϑ and ϑ; the rotation over the sector is zero; u = 2·U/F_B."
+        },
+        {
+          "title": "FHWA-NHI-10-034, Technical Manual for Design and Construction of Road Tunnels: Civil Elements (2009)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Section 6.5.3 and Table 6-11, pages 6-29 and 6-41",
+          "url": "https://rosap.ntl.bts.gov/view/dot/50019",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7683"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7688.yaml"
+      },
+      "name_zh": "隧道圆形钢拱架：楔块点支承下的轴力、弯矩与支护刚度",
+      "keywords": [
+        "tunnel steel rib design",
+        "blocked steel sets support pressure",
+        "steel arch support tunnel blocking points",
+        "steel set support stiffness",
+        "隧道 钢拱架 内力",
+        "钢拱架 支护 刚度 支护压力",
+        "隧道 型钢 钢架 楔块 间距"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7688-tunnel-steel-rib",
+      "guidance": "Enter the radius of the rock surface, not that of the rib. The rib sits inside it by the thickness of the blocks.",
+      "updated": "2026-12-23T06:27:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7688-V1"
+    },
+    {
+      "id": "mechanical/G-7689",
+      "name": "Structural resistance of a driven steel H-pile or pipe pile",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial, bending and shear resistance of a steel pile as a structural member, with buckling of the free length, depth to fixity, combined loads and the driving stress limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "H-pile, or open or empty pipe pile.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_pile",
+            "pipe"
+          ]
+        },
+        {
+          "name": "axial_load",
+          "description": "Factored compression in the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "weak_moment",
+          "description": "Factored moment about the weak axis, or any axis of a pipe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_uy",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Axial load only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{uy}}"
+        },
+        {
+          "name": "strong_moment",
+          "description": "Factored moment about the strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ux",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moment about the strong axis.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{ux}}"
+        },
+        {
+          "name": "shear",
+          "description": "Factored shear in the plane of the web of an H-pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "driving",
+          "description": "Good: no damage expected and no pile tip needed. Severe: a pile tip is needed.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "good",
+            "severe"
+          ]
+        },
+        {
+          "name": "driving_stress",
+          "description": "Greatest compression stress during driving, from a wave equation analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_d"
+        },
+        {
+          "name": "free_length",
+          "description": "Length through air, water or soil that gives no support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Fully embedded pile.",
+            "unit": "m"
+          },
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "soil",
+          "description": "Soil below the free length. It gives the depth to fixity. none: no depth is added.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "clay",
+            "sand"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Free length only."
+          }
+        },
+        {
+          "name": "undrained_strength",
+          "description": "Undrained shear strength of clay.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_u",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "s_{u}"
+        },
+        {
+          "name": "modulus_rate",
+          "description": "Growth of the soil modulus of sand per metre of depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "length_factor",
+          "description": "Effective length factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "Toe fixed; head free to move but not to rotate.",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "torsion_length_factor",
+          "description": "Effective length factor for twisting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Both ends held against twisting.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{z}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the pile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "pipe_diameter",
+          "description": "Outside diameter of a pipe pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "pipe_wall",
+          "description": "Wall thickness of a pipe pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the H-pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "area",
+          "description": "Area of the H-pile.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "strong_inertia",
+          "description": "Moment of inertia about the strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_x",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "weak_inertia",
+          "description": "Moment of inertia about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_y",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "weak_elastic_modulus",
+          "description": "Elastic section modulus about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S_y"
+        },
+        {
+          "name": "weak_plastic_modulus",
+          "description": "Plastic section modulus about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_y",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the H-pile. Left out: found from the plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "strong_moment_resistance",
+          "description": "Factored bending resistance of the H-pile about the strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_rx",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{rx}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_use",
+          "description": "Axial load over the axial resistance. At most 1.",
+          "unit": "1",
+          "symbol": "η_P",
+          "symbol_latex": "\\eta_P"
+        },
+        {
+          "name": "combined_use",
+          "description": "Axial load and bending together. At most 1.",
+          "unit": "1",
+          "symbol": "η_PM",
+          "symbol_latex": "η_{\\mathrm{PM}}"
+        },
+        {
+          "name": "axial_resistance",
+          "description": "Factored axial resistance for axial load alone.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "combined_axial_resistance",
+          "description": "Factored axial resistance for the check with bending.",
+          "unit": "kN",
+          "symbol": "P_rc",
+          "symbol_latex": "P_{\\mathrm{rc}}"
+        },
+        {
+          "name": "nominal_axial",
+          "description": "Nominal axial resistance.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "weak_moment_resistance",
+          "description": "Bending resistance about the weak axis, or of the pipe.",
+          "unit": "kN*m",
+          "symbol": "M_ry",
+          "symbol_latex": "M_{\\mathrm{ry}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance of an H-pile in the plane of the web.",
+          "unit": "kN",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear over the shear resistance. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "driving_stress_limit",
+          "description": "Greatest compression stress during driving.",
+          "unit": "MPa",
+          "symbol": "σ_dr",
+          "symbol_latex": "\\sigma_{\\mathrm{dr}}"
+        },
+        {
+          "name": "driving_use",
+          "description": "Driving stress over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_d",
+          "symbol_latex": "\\eta_d"
+        },
+        {
+          "name": "fixity_depth",
+          "description": "Depth to fixity below the ground.",
+          "unit": "m",
+          "symbol": "d_f",
+          "symbol_latex": "d_{f}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the unbraced length.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "critical_load",
+          "description": "Elastic buckling load.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "torsional_buckling",
+          "description": "Elastic buckling load for twisting.",
+          "unit": "kN",
+          "symbol": "P_ez",
+          "symbol_latex": "P_{\\mathrm{ez}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Clay: d_f = 1.4·(E·I_y/(67·s_u))^0.25",
+          "latex": "d_f = 1.4 \\left( \\frac{E I_y}{67 s_u} \\right)^{0.25} \\text{ (clay)}"
+        },
+        {
+          "text": "Sand: d_f = 1.8·(E·I_y/n_h)^0.2",
+          "latex": "d_f = 1.8 \\left( \\frac{E I_y}{n_h} \\right)^{0.2} \\text{ (sand)}"
+        },
+        {
+          "text": "l = L_0 + d_f; r = √(I_y/A_g); λ = K·l/r ≤ 120",
+          "latex": "l = L_0 + d_f, \\quad r = \\sqrt{\\frac{I_y}{A_g}}, \\quad \\lambda = \\frac{K l}{r} \\le 120"
+        },
+        {
+          "text": "P_e = π²·E·A_g/λ²",
+          "latex": "P_e = \\frac{\\pi^2 E A_g}{\\lambda^2}"
+        },
+        {
+          "text": "P_ez = (π²·E·C_w/(K_z·l)² + 0.385·E·J)·A_g/(I_x + I_y); C_w = I_y·(d − t_f)²/4",
+          "latex": "P_{ez} = \\left( \\frac{\\pi^2 E C_w}{(K_z l)^2} + 0.385 E J \\right) \\frac{A_g}{I_x + I_y}, \\quad C_w = \\frac{I_y (d - t_f)^2}{4}"
+        },
+        {
+          "text": "P_o = F_y·A_g; P_e/P_o ≥ 0.44: P_n = P_o·0.658^(P_o/P_e); below: P_n = 0.877·P_e",
+          "latex": "P_o = F_y A_g, \\quad P_n = 0.658^{P_o / P_e} P_o \\ (P_e \\ge 0.44 P_o), \\quad P_n = 0.877 P_e \\ (P_e < 0.44 P_o)"
+        },
+        {
+          "text": "P_r = φ_c·P_n; φ_c for H: 0.60 good, 0.50 severe; pipe: 0.70 good, 0.60 severe",
+          "latex": "P_r = \\varphi_c P_n, \\quad \\varphi_c = 0.60, 0.50 \\text{ (H)}, \\ 0.70, 0.60 \\text{ (pipe)}"
+        },
+        {
+          "text": "P_rc = φ·P_n; φ = 0.70 H-pile, 0.80 pipe",
+          "latex": "P_{rc} = \\varphi P_n, \\quad \\varphi = 0.70 \\text{ (H)}, \\ 0.80 \\text{ (pipe)}"
+        },
+        {
+          "text": "H-pile: M_ry = 1.5·F_y·S_y up to b_f/(2·t_f) = 0.38·√(E/F_y)",
+          "latex": "M_{ry} = 1.5 F_y S_y, \\quad \\frac{b_f}{2 t_f} \\le 0.38 \\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "Above: M_ry = (1 − (1 − S_y/Z_y)·(λ_f − 0.38·√(E/F_y))/(0.45·√(E/F_y)))·F_y·Z_y",
+          "latex": "M_{ry} = \\left( 1 - \\left( 1 - \\frac{S_y}{Z_y} \\right) \\frac{\\lambda_f - 0.38 \\sqrt{E / F_y}}{0.45 \\sqrt{E / F_y}} \\right) F_y Z_y"
+        },
+        {
+          "text": "Pipe: M_r = F_y·Z up to D/t = 0.07·E/F_y; above, (0.021·E·t/D + F_y)·S",
+          "latex": "M_r = F_y Z \\ \\left( \\frac{D}{t} \\le \\frac{0.07 E}{F_y} \\right), \\quad \\left( \\frac{0.021 E t}{D} + F_y \\right) S \\text{ above}"
+        },
+        {
+          "text": "V_r = 0.58·F_y·d·t_w; σ_dr = 0.9·F_y",
+          "latex": "V_r = 0.58 F_y d t_w, \\quad \\sigma_{dr} = 0.9 F_y"
+        },
+        {
+          "text": "P_u/P_rc < 0.2: η_PM = P_u/(2·P_rc) + m; else P_u/P_rc + 8·m/9; m = M_ux/M_rx + M_uy/M_ry",
+          "latex": "\\eta_{PM} = \\frac{P_u}{2 P_{rc}} + m \\ (P_u < 0.2 P_{rc}), \\quad \\frac{P_u}{P_{rc}} + \\frac{8 m}{9} \\text{ above}, \\quad m = \\frac{M_{ux}}{M_{rx}} + \\frac{M_{uy}}{M_{ry}}"
+        }
+      ],
+      "assumptions": [
+        "The pile is vertical and straight, and the soil supports the embedded part against buckling.",
+        "The two moments of a pipe are combined as vectors."
+      ],
+      "limitations": [
+        "Structural strength only. The soil often governs, so check the geotechnical resistance and the settlement too.",
+        "Enter the section that is left after corrosion.",
+        "The depth to fixity is for a first design. Use a lateral pile analysis for the final one.",
+        "Growth of the soil modulus in the manual: loose 0.417, medium 1.11, dense 2.78 ksi/ft in dry or moist sand (9400, 25 100 and 62 900 kN/m³); half of that under water.",
+        "Pipes filled with concrete, battered piles, splices and pile caps are not covered.",
+        "The manual follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-16-009, Design and Construction of Driven Pile Foundations, Volume I (GEC 012, 2016)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Sections 8.2.3, 8.3 and 8.5, pages 433 to 458",
+          "url": "https://rosap.ntl.bts.gov/view/dot/39220",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "FHWA-NHI-16-064, Design and Construction of Driven Pile Foundations: Comprehensive Design Examples (GEC 012, 2016)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Tables D-2 and D-3, pages 21 and 22",
+          "url": "https://rosap.ntl.bts.gov/view/dot/39219",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7688"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7689.yaml"
+      },
+      "name_zh": "打入钢桩（H 型钢桩、钢管桩）的结构承载力与锤击应力限值",
+      "keywords": [
+        "steel H-pile structural resistance",
+        "pipe pile axial and bending resistance LRFD",
+        "pile depth to fixity buckling",
+        "driving stress limit steel pile",
+        "H 型钢桩 结构承载力",
+        "钢管桩 压弯 结构强度",
+        "钢桩 锤击应力 限值 嵌固深度"
+      ],
+      "group": "steel-columns",
+      "slug": "g-7689-steel-pile-resistance",
+      "guidance": "For an H-pile, enter the section values from the table of the maker. For a pipe pile, the diameter and the wall are enough.",
+      "updated": "2026-12-23T06:27:55+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7689-V1"
     },
     {
       "id": "mechanical/G-8001",

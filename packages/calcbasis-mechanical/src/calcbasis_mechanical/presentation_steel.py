@@ -11879,4 +11879,44 @@ STEEL = {
             r"\theta_e = \frac{360^\circ (F - 0.1 f_y A_t)}{p} \left( \frac{1}{k_r} + \frac{1}{k_b} \right)",
         ],
     },
+    "mechanical/G-7688": {
+        "group": "steel-systems",
+        "slug": "g-7688-tunnel-steel-rib",
+        "featured_case": "G-7688-V1",
+        "guidance": (
+            "Enter the radius of the rock surface, not that of the rib. The rib sits inside it by the thickness of the blocks."
+        ),
+        "formulas_latex": [
+            r"\vartheta = \frac{a_b}{2 r_i}, \quad r = r_i - t_B - \frac{X}{2}",
+            r"F_B = 2 p S_r \vartheta r_i, \quad N = \frac{F_B}{2 \sin \vartheta}",
+            r"M_1 = N r \left( \frac{\sin \vartheta}{\vartheta} - \cos \vartheta \right), \quad M_2 = N r \left( 1 - \frac{\sin \vartheta}{\vartheta} \right)",
+            r"f = \max \left( \frac{N \cos \vartheta}{A} + \frac{M_1}{S}; \ \frac{N}{A} + \frac{M_2}{S} \right), \quad S = \frac{2 I}{X}",
+            r"g = \vartheta + \sin \vartheta \cos \vartheta",
+            r"u = \frac{F_B r}{4 E \sin^2 \vartheta} \left( \frac{g}{A} + \frac{r^2 (g - 2 \sin^2 \vartheta / \vartheta)}{I} \right) + \frac{F_B t_B}{E_B W^2}",
+            r"K = \frac{p r_i}{u}, \quad p_{max} = \frac{p f_a}{f}",
+        ],
+    },
+    "mechanical/G-7689": {
+        "group": "steel-columns",
+        "slug": "g-7689-steel-pile-resistance",
+        "featured_case": "G-7689-V1",
+        "guidance": (
+            "For an H-pile, enter the section values from the table of the maker. For a pipe pile, the diameter and the wall are enough."
+        ),
+        "formulas_latex": [
+            r"d_f = 1.4 \left( \frac{E I_y}{67 s_u} \right)^{0.25} \text{ (clay)}",
+            r"d_f = 1.8 \left( \frac{E I_y}{n_h} \right)^{0.2} \text{ (sand)}",
+            r"l = L_0 + d_f, \quad r = \sqrt{\frac{I_y}{A_g}}, \quad \lambda = \frac{K l}{r} \le 120",
+            r"P_e = \frac{\pi^2 E A_g}{\lambda^2}",
+            r"P_{ez} = \left( \frac{\pi^2 E C_w}{(K_z l)^2} + 0.385 E J \right) \frac{A_g}{I_x + I_y}, \quad C_w = \frac{I_y (d - t_f)^2}{4}",
+            r"P_o = F_y A_g, \quad P_n = 0.658^{P_o / P_e} P_o \ (P_e \ge 0.44 P_o), \quad P_n = 0.877 P_e \ (P_e < 0.44 P_o)",
+            r"P_r = \varphi_c P_n, \quad \varphi_c = 0.60, 0.50 \text{ (H)}, \ 0.70, 0.60 \text{ (pipe)}",
+            r"P_{rc} = \varphi P_n, \quad \varphi = 0.70 \text{ (H)}, \ 0.80 \text{ (pipe)}",
+            r"M_{ry} = 1.5 F_y S_y, \quad \frac{b_f}{2 t_f} \le 0.38 \sqrt{\frac{E}{F_y}}",
+            r"M_{ry} = \left( 1 - \left( 1 - \frac{S_y}{Z_y} \right) \frac{\lambda_f - 0.38 \sqrt{E / F_y}}{0.45 \sqrt{E / F_y}} \right) F_y Z_y",
+            r"M_r = F_y Z \ \left( \frac{D}{t} \le \frac{0.07 E}{F_y} \right), \quad \left( \frac{0.021 E t}{D} + F_y \right) S \text{ above}",
+            r"V_r = 0.58 F_y d t_w, \quad \sigma_{dr} = 0.9 F_y",
+            r"\eta_{PM} = \frac{P_u}{2 P_{rc}} + m \ (P_u < 0.2 P_{rc}), \quad \frac{P_u}{P_{rc}} + \frac{8 m}{9} \text{ above}, \quad m = \frac{M_{ux}}{M_{rx}} + \frac{M_{uy}}{M_{ry}}",
+        ],
+    },
 }

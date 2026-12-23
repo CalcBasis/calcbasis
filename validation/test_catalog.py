@@ -1316,6 +1316,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7688": "g-7688-tunnel-steel-rib",
+        "mechanical/G-7689": "g-7689-steel-pile-resistance",
         "mechanical/G-7685": "g-7685-cantilever-sign-fatigue",
         "mechanical/G-7686": "g-7686-high-mast-tower-fatigue",
         "mechanical/G-7687": "g-7687-anchor-rod-pretension",
