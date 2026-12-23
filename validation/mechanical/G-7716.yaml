@@ -1,0 +1,325 @@
+calculation: mechanical/G-7716
+cases:
+- id: G-7716-V1
+  title: Panels 9 to 12 of a miter gate leaf
+  kind: published
+  source: 'EM 1110-2-2105, Appendix B, pages B-11 to B-13: load 2.174 ksf, least thickness 0.486 in, deflection
+    0.067 in, moment 104.7 kip·in, effective width 15.83 in, inertia 19.7 in⁴, strength 125.4 kip·in.'
+  inputs:
+    pressure: 0.010402777777777778 ksi
+    added_pressure: 0.0005381944444444444 ksi
+    load_factor: 1.4
+    clear_height: 42 in
+    spacing: 32 in
+    girder_spacing: 48 in
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+    stem_depth: 5 in
+    stem_thickness: 0.5 in
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 12.3487
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.945447
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_deflection:
+        value: 1.70768
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.336157
+        unit: '1'
+        rel_tol: 1.0e-05
+      intercostal_moment:
+        value: 11.8395
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_reaction:
+        value: 27.9458
+        unit: kN
+        rel_tol: 1.0e-05
+      intercostal_strength:
+        value: 14.1705
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_use:
+        value: 0.8355
+        unit: '1'
+        rel_tol: 1.0e-05
+      factored_pressure:
+        value: 104.125
+        unit: kPa
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 402.167
+        unit: mm
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 70482.3
+        unit: mm^3
+        rel_tol: 1.0e-05
+- id: G-7716-V2
+  title: The same panel at working load for fatigue
+  kind: published
+  source: 'EM 1110-2-2105, page B-11: 0.0104 ksi with a limit of 21 ksi needs 0.475 in. The yield strength is set
+    to 21/0.81 ksi to give that limit.'
+  inputs:
+    pressure: 0.010402777777777778 ksi
+    added_pressure: 0.0 ksi
+    load_factor: 1
+    clear_height: 42 in
+    spacing: 32 in
+    girder_spacing: 48 in
+    plate_thickness: 0.5 in
+    yield_strength: 25.925925925925924 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 12.0771
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.904311
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_deflection:
+        value: 1.70768
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.336157
+        unit: '1'
+        rel_tol: 1.0e-05
+      intercostal_moment:
+        value: 8.1554
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_reaction:
+        value: 19.2499
+        unit: kN
+        rel_tol: 1.0e-05
+      factored_pressure:
+        value: 71.7246
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7716-V3
+  title: Panel lower than the spacing of the ribs
+  kind: hand_calculation
+  source: The load of the rib is a triangle.
+  inputs:
+    pressure: 0.006944444444444444 ksi
+    added_pressure: 0.0 ksi
+    load_factor: 1.4
+    clear_height: 30 in
+    spacing: 40 in
+    girder_spacing: 36 in
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+    stem_depth: 6 in
+    stem_thickness: 0.5 in
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 9.33459
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.540236
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_deflection:
+        value: 0.895056
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.176192
+        unit: '1'
+        rel_tol: 1.0e-05
+      intercostal_moment:
+        value: 3.21301
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_reaction:
+        value: 9.73048
+        unit: kN
+        rel_tol: 1.0e-05
+      intercostal_strength:
+        value: 19.7698
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_use:
+        value: 0.162521
+        unit: '1'
+        rel_tol: 1.0e-05
+      factored_pressure:
+        value: 67.0324
+        unit: kPa
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 402.167
+        unit: mm
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 98332.2
+        unit: mm^3
+        rel_tol: 1.0e-05
+- id: G-7716-V4
+  title: Thin plate with a slender bar
+  kind: boundary
+  source: Plate, deflection and rib are all beyond their limits.
+  inputs:
+    pressure: 0.013888888888888888 ksi
+    added_pressure: 0.0 ksi
+    load_factor: 1.4
+    clear_height: 48 in
+    spacing: 36 in
+    girder_spacing: 54 in
+    plate_thickness: 0.25 in
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+    stem_depth: 8 in
+    stem_thickness: 0.3 in
+  expect:
+    warnings:
+    - intercostal_too_weak
+    - plate_too_soft
+    - plate_too_thin
+    - slender_stem
+    results:
+      needed_thickness:
+        value: 15.8413
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 6.22351
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_deflection:
+        value: 29.6958
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 11.6913
+        unit: '1'
+        rel_tol: 1.0e-05
+      intercostal_moment:
+        value: 22.0659
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_reaction:
+        value: 46.7063
+        unit: kN
+        rel_tol: 1.0e-05
+      intercostal_strength:
+        value: 17.5661
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_use:
+        value: 1.25616
+        unit: '1'
+        rel_tol: 1.0e-05
+      factored_pressure:
+        value: 134.065
+        unit: kPa
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 201.083
+        unit: mm
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 87371.4
+        unit: mm^3
+        rel_tol: 1.0e-05
+- id: G-7716-V5
+  title: Flood closure gate without ribs entered
+  kind: hand_calculation
+  source: Reliability factor 1.0 after Appendix H.
+  inputs:
+    pressure: 0.004166666666666667 ksi
+    added_pressure: 0.0 ksi
+    load_factor: 1.4
+    clear_height: 40 in
+    spacing: 24 in
+    girder_spacing: 46 in
+    plate_thickness: 0.25 in
+    yield_strength: 36 ksi
+    reliability_factor: 1
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 5.70157
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.806196
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_deflection:
+        value: 2.03374
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.800683
+        unit: '1'
+        rel_tol: 1.0e-05
+      intercostal_moment:
+        value: 3.4483
+        unit: kN*m
+        rel_tol: 1.0e-05
+      intercostal_reaction:
+        value: 8.71851
+        unit: kN
+        rel_tol: 1.0e-05
+      factored_pressure:
+        value: 40.2194
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7716-V6
+  title: Only one size of the bar
+  kind: reject
+  source: Depth without thickness.
+  inputs:
+    pressure: 0.006944444444444444 ksi
+    added_pressure: 0.0 ksi
+    load_factor: 1.4
+    clear_height: 42 in
+    spacing: 32 in
+    girder_spacing: 48 in
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+    stem_depth: 5 in
+  expect_error: missing_input
+- id: G-7716-V7
+  title: Girder spacing below the clear height
+  kind: reject
+  source: Sizes that do not fit.
+  inputs:
+    pressure: 0.006944444444444444 ksi
+    added_pressure: 0.0 ksi
+    load_factor: 1.4
+    clear_height: 42 in
+    spacing: 32 in
+    girder_spacing: 40 in
+    plate_thickness: 0.5 in
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect_error: invalid_value
