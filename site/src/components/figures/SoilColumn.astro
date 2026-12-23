@@ -1,0 +1,15 @@
+---
+/** Layered ground with a water table and the stresses at a depth. Slots: q, z, zw, sv, u. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 276" role="img" aria-label="Section through layered ground with a water table. Beside it the stresses grow with the depth.">
+  <Defs />
+  <rect x="70" y="50" width="150" height="90" fill="#efe6d5" /><rect x="70" y="140" width="150" height="100" fill="#e2d0a6" /><path d="M70 140 H220" stroke="#7d6b45" stroke-width="2" stroke-dasharray="6 4" /><path d="M60 50 H230" stroke="#7d6b45" stroke-width="2" /><path d="M70 100 H220" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="10 4" />
+  <path d="M90 20 H200" stroke="#b93a0a" stroke-width="1.5" /><line x1="90" y1="20" x2="90" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="118" y1="20" x2="118" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="145" y1="20" x2="145" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="172" y1="20" x2="172" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="200" y1="20" x2="200" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><circle cx="145" cy="240" r="4.5" fill="#b93a0a" />
+  <path d="M270 50 H284 L300 100 L352 240 H270 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M270 100 L270 240 H320 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" transform="translate(110 0)" /><path d="M270 44 V246 M380 44 V246" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M58 50 H20 M66 240 H20" /><line x1="30" y1="52" x2="30" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M224 50 H250 M224 100 H250" /><line x1="242" y1="52" x2="242" y2="98" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.z} x={12} y={150} /><Sym s={l.zw} x={246} y={80} /><Sym s={l.u} x={392} y={264} /></g><g class="sym load"><Sym s={l.q} x={212} y={34} /><Sym s={l.sv} x={292} y={264} /></g>
+</svg>

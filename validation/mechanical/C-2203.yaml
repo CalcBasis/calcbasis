@@ -1,0 +1,429 @@
+calculation: mechanical/C-2203
+cases:
+- id: C-2203-V1
+  title: Square footing on silty sand, vertical load
+  kind: published
+  source: UFC 3-220-20, Figure 5-12 prints 18 061 psf, 5540 psf net and s_q·d_q = 1.82.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.8504956615
+      unit: kN/m**3
+    width:
+      value: 1.6764
+      unit: m
+    length:
+      value: 1.6764
+      unit: m
+    depth:
+      value: 1.2192
+      unit: m
+    water_depth:
+      value: 1.8288
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 864.765357
+        unit: kPa
+        rel_tol: 0.005
+      net_allowable_capacity:
+        value: 265.256635
+        unit: kPa
+        rel_tol: 0.005
+      n_gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 0.006
+      shape_q:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_gamma:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_q:
+        value: 1.21
+        unit: '1'
+        rel_tol: 0.001
+- id: C-2203-V2
+  title: The same footing with a load that leans 15°
+  kind: hand_calculation
+  source: Figure 5-12 prints i_q = 0.487 and i_γ = 0.354. With s_γ from the formula of the table instead of 0.6
+    the capacity is 5 % above its 7149 psf.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.8504956615
+      unit: kN/m**3
+    width:
+      value: 1.6764
+      unit: m
+    length:
+      value: 1.6764
+      unit: m
+    depth:
+      value: 1.2192
+      unit: m
+    water_depth:
+      value: 1.8288
+      unit: m
+    vertical_load:
+      value: 257.81892482
+      unit: kN
+    horizontal_force:
+      value: 69.0363994688
+      unit: kN
+  expect:
+    results:
+      incline_q:
+        value: 0.487
+        unit: '1'
+        rel_tol: 0.002
+      incline_gamma:
+        value: 0.354
+        unit: '1'
+        rel_tol: 0.002
+      shape_q:
+        value: 1.24
+        unit: '1'
+        rel_tol: 0.004
+      shape_gamma:
+        value: 0.858310319
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 358.596304
+        unit: kPa
+        rel_tol: 1.0e-06
+      safety:
+        value: 3.90882584
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing_side:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2203-V3
+  title: Printed factors at 40°
+  kind: published
+  source: Table 5-2 prints N_c = 75, N_q = 64 and N_γ = 80.
+  inputs:
+    friction_angle:
+      value: 40.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+  expect:
+    results:
+      n_c:
+        value: 75.0
+        unit: '1'
+        rel_tol: 0.006
+      n_q:
+        value: 64.0
+        unit: '1'
+        rel_tol: 0.004
+      n_gamma:
+        value: 80.0
+        unit: '1'
+        rel_tol: 0.01
+- id: C-2203-V4
+  title: Clay under quick loading with a horizontal force and an inclined base
+  kind: hand_calculation
+  source: Table 5-7; shape left out.
+  inputs:
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    cohesion:
+      value: 50.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 600.0
+      unit: kN
+    horizontal_force:
+      value: 120.0
+      unit: kN
+    base_adhesion:
+      value: 50.0
+      unit: kPa
+    base_angle:
+      value: 5.0
+      unit: deg
+  expect:
+    results:
+      sum_factor:
+        value: 1.05335303
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 288.79561
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2203-V5
+  title: Long footing with the force along its length
+  kind: hand_calculation
+  source: Both directions by hand; the smaller one counts.
+  inputs:
+    friction_angle:
+      value: 28.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    cohesion:
+      value: 10.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 500.0
+      unit: kN
+    horizontal_force:
+      value: 100.0
+      unit: kN
+    base_adhesion:
+      value: 8.0
+      unit: kPa
+    force_direction: length
+  expect:
+    results:
+      ultimate_capacity:
+        value: 862.322426
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing_side:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2203-V6
+  title: Inclined base on sloping ground
+  kind: hand_calculation
+  source: b_q, b_γ and g_q of Table 5-8.
+  inputs:
+    friction_angle:
+      value: 36.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    base_angle:
+      value: 6.0
+      unit: deg
+    ground_angle:
+      value: 15.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      base_q:
+        value: 0.85884509
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_gamma:
+        value: 0.814301116
+        unit: '1'
+        rel_tol: 1.0e-06
+      ground_factor:
+        value: 0.48713929
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 605.394407
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2203-B1
+  title: Depth equal to the width
+  kind: boundary
+  source: From here k is arctan(D_f/B_d) = π/4.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 1.5
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+  expect:
+    results:
+      depth_q:
+        value: 1.22672492
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2203-B2
+  title: Square pad on clay
+  kind: boundary
+  source: 1 + 0.2 + 0.4·0.5 = 1.4.
+  inputs:
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    cohesion:
+      value: 40.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+  expect:
+    results:
+      sum_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 305.929189
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2203-B3
+  title: Ground steeper than 1 in 2
+  kind: boundary
+  source: Warning.
+  inputs:
+    friction_angle:
+      value: 35.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    ground_angle:
+      value: 30.0
+      unit: deg
+  expect:
+    warnings:
+    - steep_ground
+    results:
+      ground_factor:
+        value: 0.182112582
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2203-R1
+  title: Horizontal force above the friction
+  kind: reject
+  source: 300·tan 30° = 173 kN.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    vertical_load:
+      value: 300.0
+      unit: kN
+    horizontal_force:
+      value: 180.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-2203-R2
+  title: Slope with cohesion and friction
+  kind: reject
+  source: The method has no c factor for sloping ground.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    cohesion:
+      value: 5.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    ground_angle:
+      value: 10.0
+      unit: deg
+  expect_error: out_of_scope
+- id: C-2203-R3
+  title: Horizontal force without the vertical load
+  kind: reject
+  source: Both are needed.
+  inputs:
+    friction_angle:
+      value: 30.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    horizontal_force:
+      value: 20.0
+      unit: kN
+  expect_error: missing_input

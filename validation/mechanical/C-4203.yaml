@@ -1,0 +1,416 @@
+calculation: mechanical/C-4203
+cases:
+- id: C-4203-V1
+  title: Rectangular footing
+  kind: cross_check
+  source: Moments by summing strips, steel by bisection.
+  inputs:
+    load:
+      value: 2280.0
+      unit: kN
+    width:
+      value: 2.5
+      unit: m
+    length:
+      value: 3.6
+      unit: m
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 100.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_l:
+        value: 785.53125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 479.085
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 4368.28278
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 2610.38175
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 2700.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_b:
+        value: 3888.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 4368.28278
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 3888.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_share:
+        value: 0.819672131
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 3186.88525
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_width:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4203-V2
+  title: Footing with a moment and bars of 300 MPa
+  kind: cross_check
+  source: The pressure rises along the length.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 3.6
+      unit: m
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 100.0
+      unit: mm
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    moment:
+      value: 250.0
+      unit: kN*m
+    yield_strength:
+      value: 300.0
+      unit: MPa
+  expect:
+    results:
+      moment_l:
+        value: 562.789352
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 344.53125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 4264.31628
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 2575.30531
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 2880.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_b:
+        value: 4320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 4264.31628
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 4320.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 3456.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4203-V3
+  title: Footing wider than long
+  kind: cross_check
+  source: The short bars now lie along the length.
+  inputs:
+    load:
+      value: 2280.0
+      unit: kN
+    width:
+      value: 3.6
+      unit: m
+    length:
+      value: 2.5
+      unit: m
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 100.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    results:
+      moment_l:
+        value: 479.085
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 785.53125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 2610.38175
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 4368.28278
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 3888.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_b:
+        value: 2700.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 3888.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 4368.28278
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_share:
+        value: 0.819672131
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 3186.88525
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4203-B1
+  title: Small load on a square footing
+  kind: boundary
+  source: The smallest steel decides, and all bars lie in the band.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 100.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      moment_l:
+        value: 96.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 96.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 649.748846
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 649.748846
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_b:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 1800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4203-B2
+  title: Thin footing
+  kind: boundary
+  source: 3·h = 450 mm is below 18 in.
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    width:
+      value: 1.2
+      unit: m
+    length:
+      value: 1.2
+      unit: m
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 150.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    results:
+      largest_spacing:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4203-R1
+  title: Footing too thin for its moment
+  kind: reject
+  source: More than 75 % of the balanced steel.
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 300.0
+      unit: mm
+    steel_cover:
+      value: 100.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-4203-R2
+  title: Bars above 80 000 psi
+  kind: reject
+  source: Outside the code.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 100.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 600.0
+      unit: MPa
+  expect_error: out_of_scope

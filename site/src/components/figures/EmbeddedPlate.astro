@@ -1,0 +1,14 @@
+---
+/** Steel plate on concrete with anchor bars. Slots: V, N, M, z, t, d. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Section through a steel plate on the face of a concrete wall. Anchor bars run from the plate into the concrete.">
+  <Defs />
+  <path d="M20 20 H230 V250 H20 Z" fill="#dfe5e7" /><path d="M230 20 V250" stroke="#14232b" stroke-width="2" /><rect x="230" y="60" width="16" height="150" fill="#8fa0a8" stroke="#14232b" stroke-width="1.5" /><path d="M230 90 H70 M230 180 H70" stroke="#2f6f8f" stroke-width="7" /><path d="M66 78 V102 M66 168 V192" stroke="#2f6f8f" stroke-width="7" />
+  {l.N && <g><line x1="250" y1="135" x2="330" y2="135" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}<line x1="280" y1="60" x2="280" y2="112" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />{l.M && <g><path d="M352 96 A 44 44 0 0 1 352 174" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="130" y1="94" x2="130" y2="176" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M230 214 V240 M246 214 V240" /><path d="M208 232 H228" marker-end="url(#ah)" /><path d="M268 232 H248" marker-end="url(#ah)" /><path d="M96 54 L108 84" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.z} x={144} y={140} /><Sym s={l.t} x={282} y={238} /><Sym s={l.d} x={92} y={48} /></g><g class="sym load"><Sym s={l.N} x={318} y={124} /><Sym s={l.V} x={294} y={76} /><Sym s={l.M} x={386} y={140} /></g>
+</svg>
