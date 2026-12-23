@@ -285,6 +285,49 @@ class Calculation:
         }
 
 
+@dataclass(frozen=True, slots=True)
+class LazyCalculation:
+    """What search and the listings need to know about a calculation whose module is not imported yet.
+
+    The hosted engine registers these instead of importing every module (scripts/bundle_engine.py): the
+    registry imports ``module`` when the calculation is described or run.
+    """
+
+    id: str
+    name: str
+    version: str
+    tier: Tier
+    summary: str
+    module: str
+    methods: tuple[str, ...] = ()  # titles of the sources
+    keywords: tuple[str, ...] = ()
+    related: tuple[str, ...] = ()
+
+    @classmethod
+    def of(cls, calc: Calculation, module: str) -> LazyCalculation:
+        return cls(
+            id=calc.id,
+            name=calc.name,
+            version=calc.version,
+            tier=calc.tier,
+            summary=calc.summary,
+            module=module,
+            methods=tuple(source.title for source in calc.sources),
+            keywords=calc.keywords,
+            related=calc.related,
+        )
+
+    def summary_dict(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "name": self.name,
+            "version": self.version,
+            "tier": self.tier,
+            "availability": "available",
+            "summary": self.summary,
+        }
+
+
 @dataclass(frozen=True)
 class PlannedCalculation:
     """A catalog entry for a calculation that this open-source engine cannot run by itself.
