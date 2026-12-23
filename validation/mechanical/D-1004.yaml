@@ -1,0 +1,118 @@
+calculation: mechanical/D-1004
+cases:
+- id: D-1004-V1
+  title: Pad cooler to 90 %
+  kind: cross_check
+  source: PsychroLib gives the wet bulb and the humidity on its line; the outlet follows by bisection.
+  inputs:
+    inlet_temperature: 35 degC
+    inlet_relative_humidity: 0.3
+    outlet_relative_humidity: 0.9
+    volume_flow: 10000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      saturation_temperature:
+        value: 21.5235561
+        unit: degC
+        rel_tol: 1.0e-05
+      outlet_temperature_result:
+        value: 22.7373467
+        unit: degC
+        rel_tol: 1.0e-05
+      outlet_humidity:
+        value: 0.0156655002
+        unit: '1'
+        rel_tol: 1.0e-05
+      evaporated_water:
+        value: 57.7488165
+        unit: kg/h
+        rel_tol: 0.0001
+      effectiveness:
+        value: 0.909932427
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-1004-V2
+  title: Outlet temperature known
+  kind: cross_check
+  source: 25 °C on the same wet bulb line.
+  inputs:
+    inlet_temperature: 35 degC
+    inlet_relative_humidity: 0.3
+    outlet_temperature: 25 degC
+    dry_air_flow: 1000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      outlet_humidity:
+        value: 0.0147123971
+        unit: '1'
+        rel_tol: 1.0e-05
+      evaporated_water:
+        value: 4.173522
+        unit: kg/h
+        rel_tol: 0.0001
+      outlet_relative_humidity_result:
+        value: 0.738826316
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-1004-P1
+  title: Air of a dryer
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.3-4: air of 60 °C with 0.0135 kg/kg has its wet bulb at 29.5 °C. Here
+    the air is saturated on that line.'
+  inputs:
+    inlet_temperature: 60 degC
+    inlet_humidity_ratio: 0.0135
+    outlet_relative_humidity: 1
+  expect:
+    no_warnings: true
+    results:
+      outlet_temperature_result:
+        value: 29.5
+        unit: degC
+        rel_tol: 0.005
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1004-B1
+  title: Saturated outlet
+  kind: boundary
+  source: The air reaches its wet bulb temperature.
+  inputs:
+    inlet_temperature: 35 degC
+    inlet_relative_humidity: 0.3
+    outlet_relative_humidity: 1
+  expect:
+    results:
+      outlet_temperature_result:
+        value: 21.5235561
+        unit: degC
+        rel_tol: 1.0e-05
+      outlet_humidity:
+        value: 0.0161781372
+        unit: '1'
+        rel_tol: 1.0e-05
+      effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1004-R1
+  title: Colder than the wet bulb
+  kind: reject
+  source: Water alone cannot cool the air to 15 °C.
+  inputs:
+    inlet_temperature: 35 degC
+    inlet_relative_humidity: 0.3
+    outlet_temperature: 15 degC
+  expect_error: invalid_value
+- id: D-1004-R2
+  title: Frost
+  kind: reject
+  source: Air of 5 °C and 10 % has its wet bulb below 0 °C.
+  inputs:
+    inlet_temperature: 5 degC
+    inlet_relative_humidity: 0.1
+    outlet_relative_humidity: 0.9
+  expect_error: out_of_scope

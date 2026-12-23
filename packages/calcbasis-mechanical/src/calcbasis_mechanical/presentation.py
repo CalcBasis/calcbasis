@@ -19,6 +19,7 @@ from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
+from .presentation_unitops import UNITOPS, UNITOPS_GROUPS, UNITOPS_SYMBOLS
 from .presentation_vessels import VESSEL_GROUPS, VESSEL_SYMBOLS, VESSELS
 
 GROUPS = {
@@ -6233,6 +6234,9 @@ GROUPS.update(VESSEL_GROUPS)
 CALCULATIONS.update(VESSELS)
 SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(UNITOPS)
+GROUPS.update(UNITOPS_GROUPS)
+SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS

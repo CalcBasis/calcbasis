@@ -1,0 +1,139 @@
+calculation: mechanical/D-5103
+cases:
+- id: D-5103-V1
+  title: Three stages with E = 2
+  kind: hand_calculation
+  source: X_F/X_N = 1 + E + E² + E³ = 15 from the balance stage by stage.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 1000 kg/h
+    feed_ratio: 0.15
+    distribution: 2
+    stages: 3
+  expect:
+    no_warnings: true
+    results:
+      raffinate:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      extract:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_solvent:
+        value: 466.666667
+        unit: kg/h
+        rel_tol: 1.0e-06
+      solute_moved:
+        value: 140.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-5103-V2
+  title: Stages for the same raffinate
+  kind: hand_calculation
+  source: The way back.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 1000 kg/h
+    feed_ratio: 0.15
+    distribution: 2
+    raffinate_ratio: 0.01
+  expect:
+    no_warnings: true
+    results:
+      ideal_stages:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_excess:
+        value: 2.14285714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5103-V3
+  title: Five stages, solvent not clean
+  kind: hand_calculation
+  source: Stage by stage from the raffinate end, with bisection on the raffinate.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 800 kg/h
+    feed_ratio: 0.2
+    distribution: 1.6
+    solvent_ratio: 0.01
+    stages: 5
+  expect:
+    no_warnings: true
+    results:
+      raffinate:
+        value: 0.0222150552
+        unit: '1'
+        rel_tol: 1.0e-06
+      extract:
+        value: 0.232231181
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5103-B1
+  title: Extraction factor of 1
+  kind: boundary
+  source: N = X_F/X_R - 1 = 4.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 1000 kg/h
+    feed_ratio: 0.15
+    distribution: 1
+    raffinate_ratio: 0.03
+  expect:
+    results:
+      ideal_stages:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extraction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5103-V4
+  title: Factor below one
+  kind: hand_calculation
+  source: Stage by stage.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 1000 kg/h
+    feed_ratio: 0.15
+    distribution: 0.8
+    stages: 4
+  expect:
+    warnings:
+    - factor_below_one
+    results:
+      raffinate:
+        value: 0.0446216088
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5103-R1
+  title: Not reachable
+  kind: reject
+  source: With E = 0.5 at most half is extracted.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 1000 kg/h
+    feed_ratio: 0.15
+    distribution: 0.5
+    raffinate_ratio: 0.05
+  expect_error: out_of_scope
+- id: D-5103-R2
+  title: Solvent richer than the feed
+  kind: reject
+  source: Nothing is extracted.
+  inputs:
+    carrier_flow: 1000 kg/h
+    solvent_flow: 1000 kg/h
+    feed_ratio: 0.15
+    distribution: 2
+    solvent_ratio: 0.4
+    stages: 3
+  expect_error: invalid_value

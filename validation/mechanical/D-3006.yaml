@@ -1,0 +1,103 @@
+calculation: mechanical/D-3006
+cases:
+- id: D-3006-V1
+  title: Sugar at 40 °C
+  kind: hand_calculation
+  source: S = 1.2; Δμ = 8.314463 x 313.15 x ln 1.2.
+  inputs:
+    concentration: 2.82
+    solubility: 2.35
+    solubility_slope: 0.0235 1/K
+    temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      concentration_difference:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-06
+      supersaturation_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_supersaturation:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      log_supersaturation:
+        value: 0.182321557
+        unit: '1'
+        rel_tol: 1.0e-06
+      undercooling:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      driving_force:
+        value: 0.474705913
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: D-3006-V2
+  title: Salt with two ions
+  kind: hand_calculation
+  source: Twice the value of one particle.
+  inputs:
+    concentration: 0.37
+    solubility: 0.36
+    temperature: 25 degC
+    ions: 2
+  expect:
+    no_warnings: true
+    results:
+      driving_force:
+        value: 0.135841766
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+- id: D-3006-B1
+  title: Saturated
+  kind: boundary
+  source: No driving force.
+  inputs:
+    concentration: 0.36
+    solubility: 0.36
+    temperature: 25 degC
+  expect:
+    results:
+      supersaturation_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_supersaturation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      driving_force:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-09
+- id: D-3006-V3
+  title: Undersaturated
+  kind: hand_calculation
+  source: S = 0.5.
+  inputs:
+    concentration: 0.18
+    solubility: 0.36
+  expect:
+    warnings:
+    - undersaturated
+    results:
+      supersaturation_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      log_supersaturation:
+        value: -0.693147181
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3006-R1
+  title: No solubility
+  kind: reject
+  source: The ratio needs it.
+  inputs:
+    concentration: 0.18
+    solubility: 0
+  expect_error: out_of_scope

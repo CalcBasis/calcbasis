@@ -1,0 +1,15 @@
+---
+/** Drying rate over the moisture. Slots: Rc (constant rate), X1, X2, Xc, Xe (moistures). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Drying rate over the moisture: constant from the initial moisture down to the critical one, then falling in a line to zero at the equilibrium moisture.">
+  <Defs />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50" y1="210" x2="410" y2="210" marker-end="url(#ah)" /><line x1="50" y1="210" x2="50" y2="24" marker-end="url(#ah)" /></g>
+  <path d="M360 70 H200 L90 210" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 3"><line x1="360" y1="70" x2="360" y2="210" /><line x1="200" y1="70" x2="200" y2="210" /><line x1="50" y1="70" x2="200" y2="70" />{l.X2 && <line x1="129" y1="160" x2="129" y2="210" />}</g>
+  <circle cx="360" cy="70" r="4" fill="#b93a0a" /><circle cx="129" cy="160" r="4" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.Rc} x={42} y={75} anchor="end" /><Sym s={l.X1} x={360} y={228} anchor="middle" /><Sym s={l.Xc} x={200} y={228} anchor="middle" /><Sym s={l.X2} x={129} y={228} anchor="middle" /><Sym s={l.Xe} x={88} y={228} anchor="middle" /></g>
+  <g class="note"><text x="58" y="34">rate</text><text x="410" y="246" text-anchor="end">moisture</text><text x="280" y="60" text-anchor="middle">constant rate</text><text x="138" y="128" text-anchor="end">falling rate</text></g>
+</svg>
