@@ -1,0 +1,15 @@
+---
+/** Concentration in front of a crystal. Slots: cb (solution), ci (surface), cs (saturation), kd (film), k1 (surface). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Concentration falls through the film in front of the crystal and drops at its surface to saturation.">
+  <Defs />
+  <rect x="40" y="30" width="110" height="200" fill="#e9dfc4" stroke="#14232b" stroke-width="2" /><rect x="150" y="30" width="110" height="200" fill="#eef4f7" /><rect x="260" y="30" width="150" height="200" fill="#cfe3ee" /><line x1="260" y1="30" x2="260" y2="230" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="5 4" />
+  <path d="M410 64 H260 L150 124" stroke="#b93a0a" stroke-width="2" fill="none" /><path d="M150 176 H410" stroke="#14232b" stroke-width="1" stroke-dasharray="4 3" /><circle cx="150" cy="124" r="3.5" fill="#b93a0a" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="236" y1="206" x2="176" y2="206" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.cb} x={360} y={54} /><Sym s={l.ci} x={142} y={128} anchor="end" /><Sym s={l.cs} x={360} y={168} /><Sym s={l.kd} x={206} y={52} anchor="middle" /><Sym s={l.k1} x={142} y={210} anchor="end" /></g>
+  <g class="note"><text x="95" y="250" text-anchor="middle">crystal</text><text x="205" y="250" text-anchor="middle">film</text><text x="335" y="250" text-anchor="middle">solution</text></g>
+</svg>

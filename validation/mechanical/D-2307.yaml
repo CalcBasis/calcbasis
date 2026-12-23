@@ -1,0 +1,83 @@
+calculation: mechanical/D-2307
+cases:
+- id: D-2307-V1
+  title: Vapour of 50 °C
+  kind: cross_check
+  source: IAPWS-IF97 (iapws package) gives 49.998 °C and the latent heat; the balance per kg follows.
+  inputs:
+    vapor_flow: 5000 kg/h
+    absolute_pressure: 12.35 kPa
+    water_temperature: 25 degC
+  expect:
+    no_warnings: true
+    results:
+      condensing_temperature:
+        value: 49.9979272
+        unit: degC
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 46.9979272
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_water:
+        value: 130020.127
+        unit: kg/h
+        rel_tol: 1.0e-05
+      heat_duty:
+        value: 3325.74593
+        unit: kW
+        rel_tol: 1.0e-05
+      leg_flow:
+        value: 135020.127
+        unit: kg/h
+        rel_tol: 1.0e-05
+- id: D-2307-V2
+  title: Deeper vacuum
+  kind: cross_check
+  source: Same route at 7 kPa with an approach of 5 °C.
+  inputs:
+    vapor_flow: 1000 kg/h
+    absolute_pressure: 7 kPa
+    water_temperature: 20 degC
+    approach: 5 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      water_ratio:
+        value: 41.4505965
+        unit: '1'
+        rel_tol: 1.0e-05
+      outlet_temperature:
+        value: 34.0008632
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-2307-B1
+  title: No approach at all
+  kind: boundary
+  source: The water leaves at the condensing temperature.
+  inputs:
+    vapor_flow: 1000 kg/h
+    absolute_pressure: 101.325 kPa
+    water_temperature: 20 degC
+    approach: 0 delta_degC
+  expect:
+    warnings:
+    - small_approach
+    results:
+      outlet_temperature:
+        value: 99.9743
+        unit: degC
+        rel_tol: 1.0e-06
+      water_ratio:
+        value: 6.74052166
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-2307-R1
+  title: Water too warm
+  kind: reject
+  source: At 4 kPa water condenses at 29 °C.
+  inputs:
+    vapor_flow: 1000 kg/h
+    absolute_pressure: 4 kPa
+    water_temperature: 28 degC
+  expect_error: out_of_scope

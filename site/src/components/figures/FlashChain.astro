@@ -1,0 +1,14 @@
+---
+/** Three flash tanks in a row. Slots: m0 (condensate), t0, t1, t2, t3 (temperatures), V1, V2, V3 (vapour), ma (added), me (out). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Condensate runs through three tanks at falling pressure and gives off vapour in each.">
+  <Defs />
+  {[80, 210, 340].map((x, i) => <><path d={`M${x} 86 A30 14 0 0 1 ${x + 60} 86 V166 A30 14 0 0 1 ${x} 166 Z`} fill="#eef4f7" /><path d={`M${x} ${128 + 0 * i} H${x + 60} V166 A30 14 0 0 1 ${x} 166 Z`} fill="#cfe3ee" /><path d={`M${x} 86 A30 14 0 0 1 ${x + 60} 86 V166 A30 14 0 0 1 ${x} 166 Z`} stroke="#14232b" stroke-width="2" fill="none" /></>)}
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M20 106 H78" marker-end="url(#ah)" /><path d="M110 181 V206 H176 V106 H208" marker-end="url(#ah)" /><path d="M240 181 V206 H306 V106 H338" marker-end="url(#ah)" /><path d="M370 181 V206 H440" marker-end="url(#ah)" />{l.ma && <><line x1="150" y1="234" x2="150" y2="210" marker-end="url(#ah)" /><line x1="280" y1="234" x2="280" y2="210" marker-end="url(#ah)" /></>}</g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="110" y1="71" x2="110" y2="30" marker-end="url(#af)" /><line x1="240" y1="71" x2="240" y2="30" marker-end="url(#af)" /><line x1="370" y1="71" x2="370" y2="30" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.m0} x={26} y={98} /><Sym s={l.t0} x={26} y={124} /><Sym s={l.t1} x={110} y={154} anchor="middle" /><Sym s={l.t2} x={240} y={154} anchor="middle" /><Sym s={l.t3} x={370} y={154} anchor="middle" /><Sym s={l.V1} x={118} y={44} /><Sym s={l.V2} x={248} y={44} /><Sym s={l.V3} x={378} y={44} /><Sym s={l.ma} x={158} y={236} /><Sym s={l.ma} x={288} y={236} /><Sym s={l.me} x={404} y={196} /></g>
+</svg>

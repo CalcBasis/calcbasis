@@ -1,0 +1,127 @@
+calculation: mechanical/D-1207
+cases:
+- id: D-1207-V1
+  title: Lye from 50 to 10 %
+  kind: hand_calculation
+  source: 50 kg are 1250 mol; 16 kJ/mol give 20 MJ, which warm 500 kg by 20 000/1900 °C.
+  inputs:
+    start_mass: 100 kg
+    start_fraction: 0.5
+    end_fraction: 0.1
+    molar_mass: 40 g/mol
+    start_heat_of_solution: -26 kJ/mol
+    end_heat_of_solution: -42 kJ/mol
+    start_specific_heat: 3200 J/(kg*K)
+    end_specific_heat: 3800 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      heat_released:
+        value: 20.0
+        unit: MJ
+        rel_tol: 1.0e-06
+      water_added:
+        value: 400.0
+        unit: kg
+        rel_tol: 1.0e-06
+      end_mass:
+        value: 500.0
+        unit: kg
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 10.5263158
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      mixing_temperature:
+        value: 35.5263158
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_per_solute:
+        value: 400.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: D-1207-V2
+  title: Warm lye and cold water, cooled to 20 °C
+  kind: hand_calculation
+  source: 'Enthalpies above 25 °C: 4800 and -25 116 kJ, with 20 000 kJ of dilution.'
+  inputs:
+    start_mass: 100 kg
+    start_fraction: 0.5
+    end_fraction: 0.1
+    molar_mass: 40 g/mol
+    start_heat_of_solution: -26 kJ/mol
+    end_heat_of_solution: -42 kJ/mol
+    start_specific_heat: 3200 J/(kg*K)
+    end_specific_heat: 3800 J/(kg*K)
+    start_temperature: 40 degC
+    water_temperature: 10 degC
+    wanted_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      mixing_temperature:
+        value: 24.8336842
+        unit: degC
+        rel_tol: 1.0e-06
+      cooling_duty:
+        value: 9.184
+        unit: MJ
+        rel_tol: 1.0e-06
+- id: D-1207-B1
+  title: No heat of dilution
+  kind: boundary
+  source: 'Equal heats of solution: the temperature stays at 25 °C.'
+  inputs:
+    start_mass: 100 kg
+    start_fraction: 0.5
+    end_fraction: 0.1
+    molar_mass: 40 g/mol
+    start_heat_of_solution: -26 kJ/mol
+    end_heat_of_solution: -26 kJ/mol
+    start_specific_heat: 3200 J/(kg*K)
+    end_specific_heat: 3800 J/(kg*K)
+  expect:
+    results:
+      heat_released:
+        value: 0.0
+        unit: MJ
+        abs_tol: 1.0e-09
+      mixing_temperature:
+        value: 25.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1207-B2
+  title: Strong acid with little water
+  kind: boundary
+  source: 500 mol with 40 kJ/mol warm 65.33 kg by more than 75 °C.
+  inputs:
+    start_mass: 50 kg
+    start_fraction: 0.98
+    end_fraction: 0.75
+    molar_mass: 98 g/mol
+    start_heat_of_solution: -10 kJ/mol
+    end_heat_of_solution: -50 kJ/mol
+    start_specific_heat: 1400 J/(kg*K)
+    end_specific_heat: 2000 J/(kg*K)
+  expect:
+    warnings:
+    - may_boil
+    results:
+      temperature_rise:
+        value: 153.061224
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: D-1207-R1
+  title: Stronger at the end
+  kind: reject
+  source: That is no dilution.
+  inputs:
+    start_mass: 100 kg
+    start_fraction: 0.5
+    end_fraction: 0.6
+    molar_mass: 40 g/mol
+    start_heat_of_solution: -26 kJ/mol
+    end_heat_of_solution: -42 kJ/mol
+    start_specific_heat: 3200 J/(kg*K)
+    end_specific_heat: 3800 J/(kg*K)
+  expect_error: invalid_value

@@ -1,0 +1,120 @@
+calculation: mechanical/D-2404
+cases:
+- id: D-2404-V1
+  title: Brine at 20 kPa
+  kind: cross_check
+  source: Vapour pressures of the iapws package.
+  inputs:
+    absolute_pressure: 20 kPa
+    boiling_temperature: 68 degC
+    pass_temperature_rise: 4 delta_degC
+    liquid_density: 1250 kg/m**3
+    circulation_flow: 1500 m**3/h
+    tube_velocity: 2 m/s
+    tube_length: 6 m
+    tube_diameter: 35 mm
+    friction_factor: 0.02
+    loss_coefficients: 6
+    pump_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      water_activity:
+        value: 0.699335519
+        unit: '1'
+        rel_tol: 0.0002
+      boiling_pressure:
+        value: 23.7774905
+        unit: kPa
+        rel_tol: 0.0001
+      submergence:
+        value: 0.308157461
+        unit: m
+        rel_tol: 0.001
+      pump_head:
+        value: 1.92289343
+        unit: m
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 13.0952381
+        unit: kW
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 72.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-2404-V2
+  title: Margin of 1 m
+  kind: hand_calculation
+  source: 'Friction 0.02 x 5/0.05 = 2, with 2 more: 4 velocity heads of 1/(2 g) at 1 m/s.'
+  inputs:
+    absolute_pressure: 20 kPa
+    boiling_temperature: 68 degC
+    pass_temperature_rise: 4 delta_degC
+    liquid_density: 1250 kg/m**3
+    circulation_flow: 1500 m**3/h
+    tube_velocity: 1 m/s
+    tube_length: 5 m
+    tube_diameter: 50 mm
+    friction_factor: 0.02
+    loss_coefficients: 2
+    pump_efficiency: 0.75
+    margin: 1 m
+  expect:
+    no_warnings: true
+    results:
+      pump_head:
+        value: 0.203943243
+        unit: m
+        rel_tol: 1.0e-06
+      tube_friction_head:
+        value: 0.101971621
+        unit: m
+        rel_tol: 1.0e-06
+      submergence:
+        value: 1.30815746
+        unit: m
+        rel_tol: 0.001
+- id: D-2404-B1
+  title: No rise per pass
+  kind: boundary
+  source: The liquor already boils at the pressure of the vessel, so no height is needed.
+  inputs:
+    absolute_pressure: 20 kPa
+    boiling_temperature: 68 degC
+    pass_temperature_rise: 0 delta_degC
+    liquid_density: 1250 kg/m**3
+    circulation_flow: 1500 m**3/h
+    tube_velocity: 2 m/s
+    tube_length: 6 m
+    tube_diameter: 35 mm
+    friction_factor: 0.02
+    loss_coefficients: 6
+    pump_efficiency: 0.75
+  expect:
+    results:
+      submergence:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      boiling_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: D-2404-R1
+  title: Colder than boiling water
+  kind: reject
+  source: Water boils at 60 °C at 20 kPa.
+  inputs:
+    absolute_pressure: 20 kPa
+    boiling_temperature: 50 degC
+    pass_temperature_rise: 4 delta_degC
+    liquid_density: 1250 kg/m**3
+    circulation_flow: 1500 m**3/h
+    tube_velocity: 2 m/s
+    tube_length: 6 m
+    tube_diameter: 35 mm
+    friction_factor: 0.02
+    loss_coefficients: 6
+    pump_efficiency: 0.75
+  expect_error: out_of_scope

@@ -1,0 +1,94 @@
+calculation: mechanical/D-4108
+cases:
+- id: D-4108-V1
+  title: Atmospheric dryer
+  kind: cross_check
+  source: Enthalpies and volumes from the iapws package.
+  inputs:
+    evaporation: 1000 kg/h
+    steam_inlet_temperature: 180 degC
+    steam_outlet_temperature: 120 degC
+    feed_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      heater_duty:
+        value: 731.319648
+        unit: kW
+        rel_tol: 1.0e-05
+      circulating_steam:
+        value: 22044.9001
+        unit: kg/h
+        rel_tol: 2.0e-05
+      surplus_steam:
+        value: 1000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      recoverable_heat:
+        value: 626.816875
+        unit: kW
+        rel_tol: 2.0e-05
+      inlet_volume_flow:
+        value: 45218.1007
+        unit: m**3/h
+        rel_tol: 0.0002
+      outlet_volume_flow:
+        value: 40777.9571
+        unit: m**3/h
+        rel_tol: 0.0002
+      boiling_temperature_result:
+        value: 99.9743
+        unit: degC
+        rel_tol: 1.0e-05
+- id: D-4108-V2
+  title: Dryer at 300 kPa with solid and losses
+  kind: cross_check
+  source: 800 kg/h of solid are warmed to the boiling temperature, and 5 % of the heat is lost.
+  inputs:
+    evaporation: 1000 kg/h
+    steam_inlet_temperature: 200 degC
+    steam_outlet_temperature: 150 degC
+    feed_temperature: 20 degC
+    absolute_pressure: 300 kPa
+    dry_solid_flow: 800 kg/h
+    loss_share: 0.05
+  expect:
+    no_warnings: true
+    results:
+      heater_duty:
+        value: 820.660147
+        unit: kW
+        rel_tol: 1.0e-05
+      heat_per_water:
+        value: 2954.37653
+        unit: kJ/kg
+        rel_tol: 1.0e-05
+      net_heat_per_water:
+        value: 790.940272
+        unit: kJ/kg
+        rel_tol: 0.0001
+- id: D-4108-B1
+  title: Feed at the boiling point, outlet just above it
+  kind: boundary
+  source: Only the latent heat is needed, and the surplus steam gives all of it back.
+  inputs:
+    evaporation: 1000 kg/h
+    steam_inlet_temperature: 180 degC
+    steam_outlet_temperature: 99.98 degC
+    feed_temperature: 99.97 degC
+  expect:
+    results:
+      heat_per_water:
+        value: 2256.5521
+        unit: kJ/kg
+        rel_tol: 0.0005
+- id: D-4108-R1
+  title: Outlet below the boiling point
+  kind: reject
+  source: The steam would condense.
+  inputs:
+    evaporation: 1000 kg/h
+    steam_inlet_temperature: 180 degC
+    steam_outlet_temperature: 95 degC
+    feed_temperature: 20 degC
+  expect_error: out_of_scope

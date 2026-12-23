@@ -1,0 +1,126 @@
+calculation: mechanical/D-5004
+cases:
+- id: D-5004-V1
+  title: Acid above its pKa
+  kind: cross_check
+  source: Balance of 1 mol over all forms, solved by bisection.
+  inputs:
+    substance: acid
+    ph: 5
+    pka: 4.2
+    partition_coefficient: 100
+    ion_partition: 0.01
+    phase_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      distribution_ratio:
+        value: 13.6893208
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.872524756
+        unit: '1'
+        rel_tol: 1.0e-06
+      neutral_share:
+        value: 0.136806889
+        unit: '1'
+        rel_tol: 1.0e-06
+      log_distribution_ratio:
+        value: 1.1363819
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5004-V2
+  title: Base above its pKa
+  kind: hand_calculation
+  source: 'pH 10 and pKa 9: 10/11 are neutral; D = 45.45.'
+  inputs:
+    substance: base
+    ph: 10
+    pka: 9
+    partition_coefficient: 50
+    phase_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      neutral_share:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      distribution_ratio:
+        value: 45.4545455
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.978473581
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5004-V3
+  title: pH for 90 %
+  kind: cross_check
+  source: Bisection on the same balance.
+  inputs:
+    substance: acid
+    ph: 5
+    pka: 4.2
+    partition_coefficient: 100
+    ion_partition: 0.01
+    phase_ratio: 0.5
+    wanted_share: 0.9
+  expect:
+    no_warnings: true
+    results:
+      ph_for_share:
+        value: 4.85878269
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5004-B1
+  title: pH equal to pKa
+  kind: boundary
+  source: Half is neutral.
+  inputs:
+    substance: acid
+    ph: 4.2
+    pka: 4.2
+    partition_coefficient: 100
+  expect:
+    results:
+      neutral_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      distribution_ratio:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5004-B2
+  title: Share out of reach
+  kind: boundary
+  source: One stage extracts at most 50/51.
+  inputs:
+    substance: acid
+    ph: 5
+    pka: 4.2
+    partition_coefficient: 100
+    ion_partition: 0.01
+    phase_ratio: 0.5
+    wanted_share: 0.99
+  expect:
+    warnings:
+    - no_ph
+    results:
+      distribution_ratio:
+        value: 13.6893208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5004-R1
+  title: Share without the phase ratio
+  kind: reject
+  source: It depends on it.
+  inputs:
+    substance: acid
+    ph: 5
+    pka: 4.2
+    partition_coefficient: 100
+    wanted_share: 0.9
+  expect_error: missing_input

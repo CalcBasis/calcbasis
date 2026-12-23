@@ -1,0 +1,82 @@
+calculation: mechanical/D-5001
+cases:
+- id: D-5001-V1
+  title: Two metals
+  kind: hand_calculation
+  source: '8/2 = 4 and 0.5/5 = 0.1; at a ratio of 1.5: 6/7 and 0.15/1.15.'
+  inputs:
+    extract_concentration: 8
+    raffinate_concentration: 2
+    other_extract_concentration: 0.5
+    other_raffinate_concentration: 5
+    phase_ratio: 1.5
+  expect:
+    no_warnings: true
+    results:
+      distribution_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extraction_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.857142857
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_extracted_share:
+        value: 0.130434783
+        unit: '1'
+        rel_tol: 1.0e-06
+      enrichment:
+        value: 6.57142857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5001-X1
+  title: Best phase ratio
+  kind: cross_check
+  source: Search on a grid of 0.0001 for the greatest difference of the shares.
+  inputs:
+    extract_concentration: 8
+    raffinate_concentration: 2
+    other_extract_concentration: 0.5
+    other_raffinate_concentration: 5
+  expect:
+    no_warnings: true
+    results:
+      best_phase_ratio:
+        value: 1.5811
+        unit: '1'
+        rel_tol: 0.001
+- id: D-5001-B1
+  title: Half extracted
+  kind: boundary
+  source: At R = 1/D the share is one half.
+  inputs:
+    extract_concentration: 8
+    raffinate_concentration: 2
+    phase_ratio: 0.25
+  expect:
+    results:
+      extracted_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      phase_ratio_for_half:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5001-R1
+  title: Second substance half given
+  kind: reject
+  source: One phase is missing.
+  inputs:
+    extract_concentration: 8
+    raffinate_concentration: 2
+    other_extract_concentration: 1
+  expect_error: missing_input

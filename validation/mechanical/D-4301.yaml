@@ -1,0 +1,111 @@
+calculation: mechanical/D-4301
+cases:
+- id: D-4301-V1
+  title: 48 trays
+  kind: hand_calculation
+  source: 0.32 m² x 0.025 x 600 = 4.8 kg per tray; 230.4 kg give 115.2 kg of product in 10 h.
+  inputs:
+    tray_length: 800 mm
+    tray_width: 400 mm
+    layer_thickness: 25 mm
+    bulk_density: 600 kg/m**3
+    initial_moisture: 0.6
+    final_moisture: 0.2
+    drying_time: 8 hour
+    handling_time: 2 hour
+    tray_count: 48
+  expect:
+    no_warnings: true
+    results:
+      load_per_tray:
+        value: 4.8
+        unit: kg
+        rel_tol: 1.0e-06
+      batch_mass:
+        value: 230.4
+        unit: kg
+        rel_tol: 1.0e-06
+      product_per_batch:
+        value: 115.2
+        unit: kg
+        rel_tol: 1.0e-06
+      mean_product_rate:
+        value: 11.52
+        unit: kg/h
+        rel_tol: 1.0e-06
+      mean_evaporation:
+        value: 14.4
+        unit: kg/h
+        rel_tol: 1.0e-06
+      tray_area:
+        value: 15.36
+        unit: m**2
+        rel_tol: 1.0e-06
+      solid_per_area:
+        value: 6.0
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      drying_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4301-V2
+  title: Output wanted
+  kind: hand_calculation
+  source: 20 kg/h x 10 h/2.4 kg = 83.3 trays.
+  inputs:
+    tray_length: 800 mm
+    tray_width: 400 mm
+    layer_thickness: 25 mm
+    bulk_density: 600 kg/m**3
+    initial_moisture: 0.6
+    final_moisture: 0.2
+    drying_time: 8 hour
+    handling_time: 2 hour
+    product_rate: 20 kg/h
+  expect:
+    no_warnings: true
+    results:
+      trays:
+        value: 84.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_product_rate:
+        value: 20.16
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-4301-B1
+  title: Exactly 50 trays
+  kind: boundary
+  source: 12 kg/h x 10 h/2.4 kg = 50, not rounded up further.
+  inputs:
+    tray_length: 800 mm
+    tray_width: 400 mm
+    layer_thickness: 25 mm
+    bulk_density: 600 kg/m**3
+    initial_moisture: 0.6
+    final_moisture: 0.2
+    drying_time: 8 hour
+    handling_time: 2 hour
+    product_rate: 12 kg/h
+  expect:
+    results:
+      trays:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4301-R1
+  title: Moisture rises
+  kind: reject
+  source: The two are swapped.
+  inputs:
+    tray_length: 800 mm
+    tray_width: 400 mm
+    layer_thickness: 25 mm
+    bulk_density: 600 kg/m**3
+    initial_moisture: 0.1
+    final_moisture: 0.2
+    drying_time: 8 hour
+    handling_time: 2 hour
+    tray_count: 48
+  expect_error: invalid_value

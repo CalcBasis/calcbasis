@@ -1,0 +1,136 @@
+calculation: mechanical/D-6103
+cases:
+- id: D-6103-V1
+  title: Two vessels, day and night
+  kind: hand_calculation
+  source: 12 batches of 83.33 kg; 30 x 83.33 kg of carbon dioxide in 3 h.
+  inputs:
+    raw_material_per_day: 1000 kg/day
+    bulk_density: 400 kg/m**3
+    solvent_ratio: 30
+    extraction_time: 3 hour
+    handling_time: 1 hour
+    fluid_density: 840 kg/m**3
+    extract_yield: 0.05
+    loss_density: 150 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      batches_per_day:
+        value: 12.0
+        unit: 1/day
+        rel_tol: 1.0e-06
+      charge:
+        value: 83.3333333
+        unit: kg
+        rel_tol: 1.0e-06
+      vessel_volume:
+        value: 208.333333
+        unit: L
+        rel_tol: 1.0e-06
+      vessel_diameter:
+        value: 375.750551
+        unit: mm
+        rel_tol: 1.0e-06
+      vessel_height:
+        value: 1878.75275
+        unit: mm
+        rel_tol: 1.0e-06
+      fluid_flow:
+        value: 833.333333
+        unit: kg/h
+        rel_tol: 1.0e-06
+      mean_plant_flow:
+        value: 1250.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      superficial_velocity:
+        value: 2.48512269
+        unit: mm/s
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 5.04
+        unit: min
+        rel_tol: 1.0e-06
+      extract_per_day:
+        value: 50.0
+        unit: kg/day
+        rel_tol: 1.0e-06
+      fluid_loss_per_batch:
+        value: 31.25
+        unit: kg
+        rel_tol: 1.0e-06
+      extract_in_fluid:
+        value: 1.66666667
+        unit: g/kg
+        rel_tol: 1.0e-06
+- id: D-6103-V2
+  title: Three vessels, basket not full
+  kind: hand_calculation
+  source: 3 x 16/4 = 12 batches; the volume grows by 1/0.8.
+  inputs:
+    raw_material_per_day: 1000 kg/day
+    bulk_density: 400 kg/m**3
+    solvent_ratio: 30
+    extraction_time: 3 hour
+    handling_time: 1 hour
+    fluid_density: 840 kg/m**3
+    extract_yield: 0.05
+    loss_density: 150 kg/m**3
+    vessel_count: 3
+    hours_per_day: 16 hour/day
+    fill_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      batches_per_day:
+        value: 12.0
+        unit: 1/day
+        rel_tol: 1.0e-06
+      vessel_volume:
+        value: 260.416667
+        unit: L
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 5.04
+        unit: min
+        rel_tol: 1.0e-06
+- id: D-6103-B1
+  title: As high as wide
+  kind: boundary
+  source: V = pi/4 d^3.
+  inputs:
+    raw_material_per_day: 1000 kg/day
+    bulk_density: 400 kg/m**3
+    solvent_ratio: 30
+    extraction_time: 3 hour
+    handling_time: 1 hour
+    fluid_density: 840 kg/m**3
+    extract_yield: 0.05
+    loss_density: 150 kg/m**3
+    height_ratio: 1
+  expect:
+    results:
+      vessel_diameter:
+        value: 642.524403
+        unit: mm
+        rel_tol: 1.0e-06
+      vessel_height:
+        value: 642.524403
+        unit: mm
+        rel_tol: 1.0e-06
+- id: D-6103-R1
+  title: More than 24 hours a day
+  kind: reject
+  source: Outside the limits.
+  inputs:
+    raw_material_per_day: 1000 kg/day
+    bulk_density: 400 kg/m**3
+    solvent_ratio: 30
+    extraction_time: 3 hour
+    handling_time: 1 hour
+    fluid_density: 840 kg/m**3
+    extract_yield: 0.05
+    loss_density: 150 kg/m**3
+    hours_per_day: 30 hour/day
+  expect_error: out_of_scope

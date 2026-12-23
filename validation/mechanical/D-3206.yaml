@@ -1,0 +1,85 @@
+calculation: mechanical/D-3206
+cases:
+- id: D-3206-V1
+  title: Sieve analysis
+  kind: hand_calculation
+  source: (700 - 300)/(2 x 500) = 0.4; (840 - 240)/500 = 1.2.
+  inputs:
+    size_16: 300 um
+    size_50: 500 um
+    size_84: 700 um
+    size_10: 240 um
+    size_90: 840 um
+  expect:
+    no_warnings: true
+    results:
+      variation_coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      span:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_deviation:
+        value: 1.52752523
+        unit: '1'
+        rel_tol: 1.0e-06
+      skewness_ratio:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3206-V2
+  title: Lognormal distribution
+  kind: cross_check
+  source: Geometric deviation 1.5; mean and variance are integrated numerically.
+  inputs:
+    size_16: 200 um
+    size_50: 300 um
+    size_84: 450 um
+  expect:
+    no_warnings: true
+    results:
+      geometric_deviation:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      lognormal_variation:
+        value: 0.422715032
+        unit: '1'
+        rel_tol: 1.0e-06
+      skewness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3206-B1
+  title: All crystals alike
+  kind: boundary
+  source: No spread.
+  inputs:
+    size_16: 300 um
+    size_50: 300 um
+    size_84: 300 um
+  expect:
+    results:
+      variation_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      geometric_deviation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lognormal_variation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-3206-R1
+  title: Sizes in the wrong order
+  kind: reject
+  source: The size must rise with the share.
+  inputs:
+    size_16: 500 um
+    size_50: 300 um
+    size_84: 700 um
+  expect_error: invalid_value
