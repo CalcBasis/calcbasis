@@ -1,0 +1,688 @@
+calculation: mechanical/G-7715
+cases:
+- id: G-7715-V1
+  title: Thin-web test beam I-40-4Da
+  kind: published
+  source: 'NACA TN 2661, example 1: shear 18.8 ksi, buckling 0.416 ksi, k 0.680, stiffener stress 16.9 ksi, tan
+    α 0.81, column length 28.0 in, allowable 15.5 ksi. The charts give the panel coefficient 5.92 for the 5.95 here.
+    The beam is of aluminium alloy; the yield strength is an assumed 47 ksi.'
+  inputs:
+    shear: 30.3 kip
+    depth: 41.4 in
+    web_thickness: 0.039 in
+    spacing: 20 in
+    upright_area: 0.353 in^2
+    upright_radius: 0.351 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1.62
+    flange_restraint: 1.62
+    yield_strength: 47 ksi
+    elastic_modulus: 10600 ksi
+    poisson_ratio: 0.3333333333333333
+    clear_depth: 37.1 in
+    clear_spacing: 19.37 in
+    upright_length: 38.6 in
+    upright_allowable: 15.5 ksi
+  expect:
+    warnings:
+    - upright_too_slender
+    results:
+      upright_stress:
+        value: 117.084
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_peak_stress:
+        value: 133.719
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_force:
+        value: 26.665
+        unit: kN
+        rel_tol: 1.0e-05
+      upright_use:
+        value: 1.09559
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_tension:
+        value: 220.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 242.979
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.749812
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 1528.59
+        unit: N*m
+        rel_tol: 1.0e-05
+      flange_joint_flow:
+        value: 164.245
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 0.602659
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.679449
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_angle:
+        value: 39.221
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 129.389
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 2.85573
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 227.741
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 79.6444
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 113.714
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7715-V2
+  title: Thick-web test beam V-12-10S with one-sided stiffeners
+  kind: published
+  source: 'NACA TN 2661, example 2: buckling 16.10 ksi after the correction for plasticity, shear 28.56 ksi, k 0.123,
+    effective area 0.0497 in², stiffener stress 6.48 ksi. The yield strength is an assumed 47 ksi.'
+  inputs:
+    shear: 34.5 kip
+    depth: 11.58 in
+    web_thickness: 0.1043 in
+    spacing: 7 in
+    upright_area: 0.1443 in^2
+    upright_radius: 0.182 in
+    upright_eccentricity: 0.251 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1
+    flange_restraint: 1
+    yield_strength: 47 ksi
+    elastic_modulus: 10600 ksi
+    poisson_ratio: 0.3333333333333333
+    clear_depth: 9.875 in
+    clear_spacing: 7 in
+    upright_length: 9.875 in
+    flange_area: 2.32 in^2
+    critical_stress: 16.1 ksi
+  expect:
+    warnings:
+    - web_yields
+    results:
+      upright_stress:
+        value: 45.1871
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_peak_stress:
+        value: 57.8259
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_force:
+        value: 1.44962
+        unit: kN
+        rel_tol: 1.0e-05
+      web_tension:
+        value: 221.083
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 341.464
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 1.05373
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 6.07884
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 159.631
+        unit: N*m
+        rel_tol: 1.0e-05
+      flange_joint_flow:
+        value: 548.519
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 0.865261
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.123861
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_angle:
+        value: 43.1567
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 196.945
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 111.006
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 32.0804
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 27.1291
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 980.061
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7715-V3
+  title: Steel girder with a thin web and flexible flanges
+  kind: hand_calculation
+  source: Flange inertias entered without the factor from the figure.
+  inputs:
+    shear: 90 kip
+    depth: 60 in
+    web_thickness: 0.125 in
+    spacing: 60 in
+    upright_area: 3 in^2
+    upright_radius: 1.4 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1
+    flange_restraint: 1
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    poisson_ratio: 0.3
+    flange_area: 6 in^2
+    flange_inertia_sum: 10 in^4
+    upright_allowable: 30 ksi
+  expect:
+    warnings:
+    - flange_off_chart
+    - flexible_flange
+    results:
+      upright_stress:
+        value: 55.3451
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_peak_stress:
+        value: 59.0674
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_force:
+        value: 107.119
+        unit: kN
+        rel_tol: 1.0e-05
+      upright_use:
+        value: 0.267571
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_tension:
+        value: 122.824
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 148.79
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.431604
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 23.5337
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 22402.0
+        unit: N*m
+        rel_tol: 1.0e-05
+      flange_joint_flow:
+        value: 315.206
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 0.616989
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.48264
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_angle:
+        value: 42.3934
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 82.7371
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 7.32586
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 1935.48
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 38.5969
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 1324.69
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_flexibility:
+        value: 5.0459
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7715-V4
+  title: The same girder with the flange factor
+  kind: hand_calculation
+  source: Factor read from figure 18 of the report.
+  inputs:
+    shear: 90 kip
+    depth: 60 in
+    web_thickness: 0.125 in
+    spacing: 60 in
+    upright_area: 3 in^2
+    upright_radius: 1.4 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0.2
+    upright_restraint: 1
+    flange_restraint: 1
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    poisson_ratio: 0.3
+    flange_area: 6 in^2
+    flange_inertia_sum: 150 in^4
+  expect:
+    no_warnings: true
+    results:
+      upright_stress:
+        value: 55.3451
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_peak_stress:
+        value: 59.0674
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_force:
+        value: 107.119
+        unit: kN
+        rel_tol: 1.0e-05
+      web_tension:
+        value: 134.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 163.153
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.473266
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 23.5337
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 22402.0
+        unit: N*m
+        rel_tol: 1.0e-05
+      flange_joint_flow:
+        value: 315.206
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 0.616989
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.48264
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_angle:
+        value: 42.3934
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 82.7371
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 7.32586
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 1935.48
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 38.5969
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 1324.69
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_flexibility:
+        value: 2.56399
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7715-V5
+  title: Panel wider than deep
+  kind: hand_calculation
+  source: The short side is the depth, so the flanges give the main restraint.
+  inputs:
+    shear: 60 kip
+    depth: 30 in
+    web_thickness: 0.1 in
+    spacing: 50 in
+    upright_area: 1.5 in^2
+    upright_radius: 1 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1
+    flange_restraint: 1.3
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    poisson_ratio: 0.3
+  expect:
+    no_warnings: true
+    results:
+      upright_stress:
+        value: 84.2827
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_peak_stress:
+        value: 90.6051
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_force:
+        value: 81.5637
+        unit: kN
+        rel_tol: 1.0e-05
+      web_tension:
+        value: 196.721
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 245.596
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.712413
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 16934.0
+        unit: N*m
+        rel_tol: 1.0e-05
+      flange_joint_flow:
+        value: 411.617
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 0.692091
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.422961
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_angle:
+        value: 40.3796
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 137.895
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 17.2569
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 967.74
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 2192.67
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7715-V6
+  title: Web that does not buckle
+  kind: boundary
+  source: The stiffeners stay without force.
+  inputs:
+    shear: 60 kip
+    depth: 40 in
+    web_thickness: 0.375 in
+    spacing: 40 in
+    upright_area: 3 in^2
+    upright_radius: 1.4 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1
+    flange_restraint: 1
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    poisson_ratio: 0.3
+    flange_area: 8 in^2
+  expect:
+    warnings:
+    - no_diagonal_tension
+    results:
+      upright_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      upright_peak_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      upright_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_tension:
+        value: 27.579
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 47.7683
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.138564
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      flange_joint_flow:
+        value: 262.69
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 27.579
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 148.349
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 1935.48
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 28.5714
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 2417.42
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7715-V7
+  title: Overloaded panel with a weak stiffener
+  kind: boundary
+  source: Web and stiffener are both too weak.
+  inputs:
+    shear: 200 kip
+    depth: 60 in
+    web_thickness: 0.1 in
+    spacing: 40 in
+    upright_area: 0.4 in^2
+    upright_radius: 0.3 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1
+    flange_restraint: 1
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    poisson_ratio: 0.3
+    flange_area: 6 in^2
+  expect:
+    warnings:
+    - upright_too_slender
+    - upright_yields
+    - web_yields
+    results:
+      upright_stress:
+        value: 387.871
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_peak_stress:
+        value: 438.712
+        unit: MPa
+        rel_tol: 1.0e-05
+      upright_force:
+        value: 100.096
+        unit: kN
+        rel_tol: 1.0e-05
+      web_tension:
+        value: 378.72
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_equivalent_stress:
+        value: 427.218
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 1.23925
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_stress:
+        value: 83.2357
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 24496.5
+        unit: N*m
+        rel_tol: 1.0e-05
+      flange_joint_flow:
+        value: 734.13
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_modulus_ratio:
+        value: 0.480968
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 0.621895
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_angle:
+        value: 38.1114
+        unit: deg
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 229.825
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear:
+        value: 8.03931
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_upright_area:
+        value: 258.064
+        unit: mm^2
+        rel_tol: 1.0e-05
+      upright_slenderness:
+        value: 155.956
+        unit: '1'
+        rel_tol: 1.0e-05
+      upright_euler_stress:
+        value: 81.1361
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7715-V8
+  title: Clear depth above the full depth
+  kind: reject
+  source: Sizes that do not fit.
+  inputs:
+    shear: 60 kip
+    depth: 40 in
+    web_thickness: 0.1 in
+    spacing: 40 in
+    upright_area: 3 in^2
+    upright_radius: 1.4 in
+    upright_eccentricity: 0 in
+    flange_flexibility_factor: 0
+    upright_restraint: 1
+    flange_restraint: 1
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    poisson_ratio: 0.3
+    clear_depth: 41 in
+  expect_error: invalid_value
