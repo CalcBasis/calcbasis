@@ -836,7 +836,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-4610": ("helical gears on crossed shafts 90 degrees", "交错 90 度的轴用斜齿轮"),
     "mechanical/M-4707": ("power goes through the variator", "多少功率走变速器支路"),
     "mechanical/M-5110": ("spring gets shorter when pressed solid", "弹簧压并后缩短多少"),
-    "mechanical/M-5305": ("two coils and a loop mousetrap", "两段扭簧中间横杆"),
+    "mechanical/M-5305": ("two coils and a loop mousetrap", "两段扭簧中间横杆", "双扭弹簧刚度"),
     "mechanical/M-5601": ("rubber pad between steel plates", "钢板之间的橡胶垫"),
     "mechanical/M-5602": ("silent block twisted and pushed", "悬架的橡胶套多硬"),
     "mechanical/M-6108": ("pulley halves move for the speed range", "带轮两半移动多少"),

@@ -1,0 +1,266 @@
+calculation: mechanical/G-7137
+cases:
+- id: G-7137-V1
+  title: Double, leg 200 mm, span 2.4 m, LRFD
+  kind: hand_calculation
+  source: M_no = 12·0.230 = 2.76 kN·m, L_h/t = 160, R = 0.225.
+  inputs:
+    design_basis: LRFD
+    angles: double
+    leg: 200 mm
+    flange: 38.1 mm
+    thickness: 1.25 mm
+    span: 2.4 m
+    yield_strength: 230 MPa
+    section_modulus: 12 cm^3
+    gravity_moment: 2 kN*m
+    uplift_moment: 0.3 kN*m
+  expect:
+    no_warnings: true
+    results:
+      gravity_moment_strength:
+        value: 2.484
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uplift_moment_strength:
+        value: 0.4968
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gravity_line_load:
+        value: 3.45
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uplift_line_load:
+        value: 0.69
+        unit: kN/m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.805153
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_gravity_moment:
+        value: 2.76
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_uplift_moment:
+        value: 0.621
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 2.76
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uplift_factor:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7137-V2
+  title: Double, deep leg and short span, ASD
+  kind: hand_calculation
+  source: 'L_h = 254 mm, L/L_h = 7.87 < 10: 0.9·M_no with Ω = 2.25; L_h/t = 176.9 gives R = 0.20.'
+  inputs:
+    design_basis: ASD
+    angles: double
+    leg: 254 mm
+    flange: 38.1 mm
+    thickness: 1.436 mm
+    span: 2.0 m
+    yield_strength: 345 MPa
+    section_modulus: 18 cm^3
+  expect:
+    no_warnings: true
+    results:
+      gravity_moment_strength:
+        value: 2.484
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uplift_moment_strength:
+        value: 0.5589
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gravity_line_load:
+        value: 4.968
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uplift_line_load:
+        value: 1.1178
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_gravity_moment:
+        value: 5.589
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_uplift_moment:
+        value: 1.1178
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uplift_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 7.87402
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7137-V3
+  title: Double with inverted angles
+  kind: hand_calculation
+  source: Sum of the gravity and uplift strengths, φ = 0.80 as the lesser of 0.90 and 0.80.
+  inputs:
+    design_basis: LRFD
+    angles: double
+    leg: 200 mm
+    flange: 38.1 mm
+    thickness: 1.25 mm
+    span: 2.4 m
+    yield_strength: 230 MPa
+    section_modulus: 12 cm^3
+    inverted_header: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      gravity_moment_strength:
+        value: 2.7048
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uplift_moment_strength:
+        value: 2.7048
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gravity_line_load:
+        value: 3.75667
+        unit: kN/m
+        rel_tol: 1.0e-05
+      uplift_line_load:
+        value: 3.75667
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_gravity_moment:
+        value: 3.381
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_uplift_moment:
+        value: 3.381
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 2.76
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uplift_factor:
+        value: 0.225
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7137-V4
+  title: Single, leg 203 mm, longest span
+  kind: boundary
+  source: L = 1.219 m is the limit; the leg above 152 mm gives 0.9·M_no.
+  inputs:
+    design_basis: LSD
+    angles: single
+    leg: 203 mm
+    flange: 38.1 mm
+    thickness: 1.146 mm
+    span: 1.219 m
+    yield_strength: 230 MPa
+    section_modulus: 6 cm^3
+  expect:
+    no_warnings: true
+    results:
+      gravity_moment_strength:
+        value: 1.0557
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gravity_line_load:
+        value: 5.68359
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_gravity_moment:
+        value: 1.242
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 1.38
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 6.00493
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7137-V5
+  title: Single, leg 152 mm
+  kind: hand_calculation
+  source: M_ng = M_no.
+  inputs:
+    design_basis: LRFD
+    angles: single
+    leg: 152 mm
+    flange: 38.1 mm
+    thickness: 0.879 mm
+    span: 1.0 m
+    yield_strength: 230 MPa
+    section_modulus: 4 cm^3
+  expect:
+    no_warnings: true
+    results:
+      gravity_moment_strength:
+        value: 0.828
+        unit: kN*m
+        rel_tol: 1.0e-05
+      gravity_line_load:
+        value: 6.624
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_gravity_moment:
+        value: 0.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 0.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 6.57895
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7137-V6
+  title: Uplift on a single L-header
+  kind: reject
+  source: The standard gives no strength.
+  inputs:
+    design_basis: LRFD
+    angles: single
+    leg: 152 mm
+    flange: 38.1 mm
+    thickness: 0.879 mm
+    span: 1.0 m
+    yield_strength: 230 MPa
+    section_modulus: 4 cm^3
+    uplift_moment: 0.1 kN*m
+  expect_error: out_of_scope
+- id: G-7137-V7
+  title: Span above the limit
+  kind: reject
+  source: 5.2 m for a double L-header.
+  inputs:
+    design_basis: LRFD
+    angles: double
+    leg: 200 mm
+    flange: 38.1 mm
+    thickness: 1.25 mm
+    span: 5.2 m
+    yield_strength: 230 MPa
+    section_modulus: 12 cm^3
+  expect_error: out_of_scope

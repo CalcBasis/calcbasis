@@ -97,6 +97,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "P_anc": r"P_{anc}",
     "k_φ": r"k_\phi",
     "k_φc": r"k_{\phi c}",
     "k_φfe": r"k_{\phi fe}",
@@ -9340,21 +9341,22 @@ STEEL = {
             "Use this for a stud wall with thin steel sheet on one face that carries wind or seismic shear. Take the strength of one sheathing screw from mechanical/G-7120. Compare the result with the tabulated value of the standard when your assembly is in its table. The deflection is in mechanical/G-7134."
         ),
         "formulas_latex": [
-            r"v_n = \min \left( \frac{1.33 P_n \cos \alpha}{w}, \frac{1.33 w_e t F_y \cos \alpha}{w} \right), \quad \alpha = \arctan \frac{h}{w}",
+            r"\begin{aligned} &v_n = \frac{k \cos \alpha}{w} \min(P_n, w_e t F_y), \quad \alpha = \arctan \frac{h}{w} \\ &k = 1.33\ \text{(seismic)}\ \text{or}\ 1.23 \end{aligned}",
             r"w_e = \rho \frac{w}{\sin \alpha}, \quad \rho = 1\ \text{for}\ \lambda \le 0.0819",
             r"\rho = \frac{1 - 0.55 (\lambda - 0.08)^{0.12}}{\lambda^{0.12}}",
             r"\lambda = 1.736 \frac{\alpha_1 \alpha_2}{\beta_1 \beta_2 \beta_3^2 (h/w)}",
             r"\begin{aligned} &\alpha_1 = \frac{F_{ush}}{310.3}, \quad \alpha_2 = \frac{F_{uf}}{310.3} \\ &\beta_1 = \frac{t}{0.457}, \quad \beta_2 = \frac{t_f}{0.457}, \quad \beta_3 = \frac{s}{152.4} \end{aligned}",
             r"P_n = n P_{ns}, \quad n = 1 + \left\lfloor \frac{w_e}{2 s \sin \alpha} \right\rfloor + \left\lfloor \frac{w_e}{2 s \cos \alpha} \right\rfloor",
             r"V_n = v_n w \min \left( 1, \frac{2 w}{h} \right)",
-            r"V_a = 0.60 V_n\ \text{(LRFD)}\ \text{or}\ \frac{V_n}{2.50}\ \text{(ASD)}",
+            r"\text{Seismic:}\ V_a = 0.60 V_n\ \text{(LRFD)}\ \text{or}\ \frac{V_n}{2.50}\ \text{(ASD)}",
+            r"\text{Wind and other:}\ V_a = 0.65 V_n\ \text{(LRFD)}\ \text{or}\ \frac{V_n}{2.00}\ \text{(ASD)}",
             r"\Omega_E = \frac{1.1 v_n + v_{fin}}{v_n} \le 1.8, \quad v_{fin} \ge 0.1 v_n",
-            r"V_E = \Omega_E V_n, \quad C_E = V_E \frac{h}{w}",
+            r"V_E = \Omega_E V_n, \quad C_E = V_E \frac{h}{w}\ \text{(seismic)}\ \text{or}\ V \frac{h}{w}",
         ],
     },
     "mechanical/G-7134": {
         "group": "steel-cold-formed",
-        "slug": "g-7134-cold-formed-shear-wall-deflection",
+        "slug": "g-7134-shear-wall-deflection",
         "featured_case": "G-7134-V1",
         "guidance": (
             "Use this for the drift of a stud wall sheathed with wood panels or thin steel sheet. Take the hold-down deformation from its product report at the force of the wall. Check the strength first, because the equation holds only up to the nominal strength."
@@ -9388,6 +9390,59 @@ STEEL = {
             r"V_F = R_y V_n \frac{k_F}{k_F + k_T}",
             r"M_b = \frac{V_F h}{2} \cdot \frac{3 i + 1}{6 i + 1}, \quad i = \frac{I_b h}{I_c w}",
             r"M_h = M_b - 0.5 V_F h_0",
+        ],
+    },
+    "mechanical/G-7136": {
+        "group": "steel-cold-formed",
+        "slug": "g-7136-box-header",
+        "featured_case": "G-7136-V1",
+        "guidance": (
+            "Use this for a header of two C-sections boxed with tracks over a door or window. Get the web crippling strength from mechanical/G-7116 and the shear strength from mechanical/G-7119, each for both webs. Check the section below each stud that lands on the header."
+        ),
+        "formulas_latex": [
+            r"M_n = S_e F_y, \quad M_a = 0.90 M_n\ \text{or}\ \frac{M_n}{1.67}",
+            r"\alpha = 2.3 \frac{0.879}{t_c} \ge 1\ \text{within the limits, else}\ 1",
+            r"P_a = \phi \alpha P_n\ \text{or}\ \frac{\alpha P_n}{\Omega}, \quad \phi = 0.85,\ 0.80\ \text{(LSD)},\ \Omega = 1.80",
+            r"U_{MP} = \left( \frac{P}{\alpha P_n} + \frac{M}{M_n} \right) \frac{1}{1.5 \phi}\ \text{or}\ \frac{\Omega}{1.5}, \quad \Omega = 1.85",
+            r"\begin{aligned} &\text{Flanges up:} \\ &U_{MP} = \left( 0.91 \frac{P}{P_n} + \frac{M}{M_n} \right) \frac{1}{1.33 \phi}\ \text{or}\ \frac{\Omega}{1.33} \end{aligned}",
+            r"\text{Flanges up:}\ \phi = 0.90,\ 0.75\ \text{(LSD)},\ \Omega = 1.70",
+            r"\begin{aligned} &U_M = \frac{M}{M_a}, \quad U_P = \frac{P}{P_a}, \quad U_V = \frac{V}{V_a} \\ &U_{MV} = \sqrt{U_M^2 + U_V^2} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7137": {
+        "group": "steel-cold-formed",
+        "slug": "g-7137-l-header",
+        "featured_case": "G-7137-V1",
+        "guidance": (
+            "Use this for a light header of one or two long-legged angles over a door or window. Give the effective section modulus of the angles for the top flange. For uplift on a roof, use two angles or add inverted ones."
+        ),
+        "formulas_latex": [
+            r"M_{no} = S_{xc} F_y",
+            r"\begin{aligned} &\text{Double:}\ M_{ng} = M_{no} \\ &0.9 M_{no}\ \text{for}\ L_h > 203\ \text{mm and}\ L/L_h < 10 \end{aligned}",
+            r"M_{nu} = R M_{ng}, \quad 0.20 \le R = 0.25 - 0.0025 \left( \frac{L_h}{t} - 150 \right) \le 0.25",
+            r"\text{Single:}\ M_{ng} = M_{no}\ \text{for}\ L_h \le 152\ \text{mm, else}\ 0.9 M_{no}",
+            r"\begin{aligned} &\text{Gravity:}\ \phi = 0.90,\ 0.85\ \text{(LSD)},\ \Omega = 1.67 \\ &\text{double},\ L_h > 203\ \text{mm:}\ 0.70,\ 0.65,\ 2.25 \end{aligned}",
+            r"\text{Uplift:}\ \phi = 0.80,\ 0.75\ \text{(LSD)},\ \Omega = 2.0",
+            r"\text{Double with inverted angles:}\ M_n = M_{ng} + M_{nu}",
+            r"q = \frac{8 M_a}{L^2}",
+        ],
+    },
+    "mechanical/G-7138": {
+        "group": "steel-cold-formed",
+        "slug": "g-7138-c-z-brace-force",
+        "featured_case": "G-7138-V1",
+        "guidance": (
+            "Use this for the bridging of wall studs, girts and purlins that have no sheathing to hold them. Enter the loads near one brace, then the axial force if there is one. Multiply by the number of members between anchors, because the forces of a row add up."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_{L1} = f \left( W_y K' - \frac{W_x}{2} + \frac{M_z}{d} \right) \\ &P_{L2} = f \left( W_y K' - \frac{W_x}{2} - \frac{M_z}{d} \right) \end{aligned}",
+            r"f = 1.5,\ W = w a\ \text{(uniform load)}, \quad f = 1.0\ \text{(point loads)}",
+            r"M_z = -W_x e_{sy} + W_y e_{sx}, \quad e_{sx} = m + e_w\ \text{(C)}\ \text{or}\ e_w\ \text{(Z)}",
+            r"K' = 0\ \text{(C)}, \quad K' = \frac{I_{xy}}{2 I_x}\ \text{(Z)}",
+            r"\text{Share of a point load:}\ 1\ (l \le 0.3 a), \quad 1.4 \left( 1 - \frac{l}{a} \right)\ (l \le a)",
+            r"P_{rb} = 0.02 P\ \text{(stud)}\ \text{or}\ 0.01 P",
+            r"\begin{aligned} &\beta_{rb} = \frac{2 (4 - 2/n)}{a} \Omega P\ \text{or}\ \frac{2 (4 - 2/n)}{a} \cdot \frac{P}{\phi} \\ &\Omega = 2.0,\ \phi = 0.75,\ 0.70\ \text{(LSD)} \end{aligned}",
+            r"P_b = \max(|P_{L1}|, |P_{L2}|) + P_{rb}, \quad P_{anc} = n_m P_b",
         ],
     },
 }

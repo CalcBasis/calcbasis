@@ -5,6 +5,7 @@ cases:
   kind: hand_calculation
   source: tan α = 2, λ = 1.6687, w_e = 536.9 mm, 19 screws in the strip; the screws govern.
   inputs:
+    load_type: seismic
     wall_height: 2.44 m
     wall_length: 1.22 m
     sheet_thickness: 0.879 mm
@@ -73,6 +74,7 @@ cases:
   kind: hand_calculation
   source: V_n is reduced by 2w/h, and the finish of 2 kN/m counts in the expected strength.
   inputs:
+    load_type: seismic
     wall_height: 2.44 m
     wall_length: 0.75 m
     sheet_thickness: 0.719 mm
@@ -137,6 +139,7 @@ cases:
   kind: hand_calculation
   source: 'Eight screws of 20 kN: the sheet yields first.'
   inputs:
+    load_type: seismic
     wall_height: 2.4 m
     wall_length: 1.2 m
     sheet_thickness: 0.719 mm
@@ -202,6 +205,7 @@ cases:
   kind: boundary
   source: 'The lower limit of the ratio: sin α = cos α.'
   inputs:
+    load_type: seismic
     wall_height: 2.4 m
     wall_length: 2.4 m
     sheet_thickness: 0.879 mm
@@ -260,11 +264,73 @@ cases:
         value: 1.2
         unit: '1'
         rel_tol: 1.0e-05
+- id: G-7133-V7
+  title: The first wall under wind
+  kind: hand_calculation
+  source: Factor 1.23 with φ = 0.65 and Ω = 2.00. The end force is V·h/w.
+  inputs:
+    load_type: wind_or_other
+    wall_height: 2.44 m
+    wall_length: 1.22 m
+    sheet_thickness: 0.879 mm
+    framing_thickness: 1.146 mm
+    sheet_yield: 230 MPa
+    sheet_tensile: 310 MPa
+    framing_tensile: 310 MPa
+    screw_spacing: 50 mm
+    screw_strength: 3.4 kN
+    design_basis: LRFD
+    shear_force: 15 kN
+  expect:
+    warnings:
+    - compare_table
+    results:
+      available_strength:
+        value: 23.0976
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.649419
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 35.5347
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_unit_strength:
+        value: 29.1268
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strip_width:
+        value: 536.925
+        unit: mm
+        rel_tol: 1.0e-05
+      strip_slenderness:
+        value: 1.66866
+        unit: '1'
+        rel_tol: 1.0e-05
+      screws_in_strip:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_by_screws:
+        value: 29.1268
+        unit: kN/m
+        rel_tol: 1.0e-05
+      strength_by_yield:
+        value: 48.943
+        unit: kN/m
+        rel_tol: 1.0e-05
 - id: G-7133-V5
   title: Wall longer than high
   kind: reject
   source: h/w = 0.8 is outside the method.
   inputs:
+    load_type: seismic
     wall_height: 2.4 m
     wall_length: 3.0 m
     sheet_thickness: 0.879 mm
@@ -281,6 +347,7 @@ cases:
   kind: reject
   source: w = 500 mm.
   inputs:
+    load_type: seismic
     wall_height: 1.5 m
     wall_length: 0.5 m
     sheet_thickness: 0.879 mm

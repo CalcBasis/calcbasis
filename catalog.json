@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2020,
+    "available": 2023,
     "hosted": 230,
     "planned": 0
   },
@@ -200236,11 +200236,11 @@
     },
     {
       "id": "mechanical/G-7133",
-      "name": "Cold-formed steel shear wall with steel sheet: effective strip method (AISI S400)",
+      "name": "Cold-formed steel shear wall with steel sheet: effective strip method (AISI S400, S240)",
       "version": "1.0.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Shear strength of a wall of cold-formed steel studs with thin steel sheet on one face, from the diagonal tension strip, with the expected strength for the chords and hold-downs.",
+      "summary": "Shear strength of a wall of cold-formed steel studs with thin steel sheet on one face, from the diagonal tension strip, for seismic, wind and other loads, with the force in the chords and hold-downs.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -200251,6 +200251,16 @@
           "choices": [
             "LRFD",
             "ASD"
+          ]
+        },
+        {
+          "name": "load_type",
+          "description": "Seismic (AISI S400) or wind and other in-plane loads (AISI S240).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "seismic",
+            "wind_or_other"
           ]
         },
         {
@@ -200399,7 +200409,7 @@
         },
         {
           "name": "finish_strength",
-          "description": "Mean shear strength of the wall finish, for the expected strength.",
+          "description": "Mean shear strength of the wall finish, for the expected strength (seismic).",
           "kind": "quantity",
           "required": false,
           "symbol": "v_fin",
@@ -200457,14 +200467,14 @@
         },
         {
           "name": "expected_strength",
-          "description": "Expected shear strength of the wall.",
+          "description": "Expected shear strength of the wall (seismic).",
           "unit": "kN",
           "symbol": "V_E",
           "symbol_latex": "V_E"
         },
         {
           "name": "chord_force",
-          "description": "Force in the end stud and hold-down at the expected strength.",
+          "description": "Force in the end stud and hold-down: at the expected strength (seismic) or at V.",
           "unit": "kN",
           "symbol": "C_E",
           "symbol_latex": "C_{E}"
@@ -200516,8 +200526,8 @@
       ],
       "formulas": [
         {
-          "text": "v_n = min(1.33·P_n·cos α/w, 1.33·w_e·t·F_y·cos α/w), α = arctan(h/w)",
-          "latex": "v_n = \\min \\left( \\frac{1.33 P_n \\cos \\alpha}{w}, \\frac{1.33 w_e t F_y \\cos \\alpha}{w} \\right), \\quad \\alpha = \\arctan \\frac{h}{w}"
+          "text": "v_n = k·cos α/w·min(P_n, w_e·t·F_y), α = arctan(h/w), k = 1.33 (seismic) or 1.23",
+          "latex": "\\begin{aligned} &v_n = \\frac{k \\cos \\alpha}{w} \\min(P_n, w_e t F_y), \\quad \\alpha = \\arctan \\frac{h}{w} \\\\ &k = 1.33\\ \\text{(seismic)}\\ \\text{or}\\ 1.23 \\end{aligned}"
         },
         {
           "text": "w_e = ρ·w/sin α, ρ = 1 for λ ≤ 0.0819",
@@ -200544,16 +200554,20 @@
           "latex": "V_n = v_n w \\min \\left( 1, \\frac{2 w}{h} \\right)"
         },
         {
-          "text": "V_a = 0.60·V_n (LRFD) or V_n/2.50 (ASD)",
-          "latex": "V_a = 0.60 V_n\\ \\text{(LRFD)}\\ \\text{or}\\ \\frac{V_n}{2.50}\\ \\text{(ASD)}"
+          "text": "Seismic: V_a = 0.60·V_n (LRFD) or V_n/2.50 (ASD)",
+          "latex": "\\text{Seismic:}\\ V_a = 0.60 V_n\\ \\text{(LRFD)}\\ \\text{or}\\ \\frac{V_n}{2.50}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "Wind and other: V_a = 0.65·V_n (LRFD) or V_n/2.00 (ASD)",
+          "latex": "\\text{Wind and other:}\\ V_a = 0.65 V_n\\ \\text{(LRFD)}\\ \\text{or}\\ \\frac{V_n}{2.00}\\ \\text{(ASD)}"
         },
         {
           "text": "Ω_E = (1.1·v_n + v_fin)/v_n ≤ 1.8, v_fin ≥ 0.1·v_n",
           "latex": "\\Omega_E = \\frac{1.1 v_n + v_{fin}}{v_n} \\le 1.8, \\quad v_{fin} \\ge 0.1 v_n"
         },
         {
-          "text": "V_E = Ω_E·V_n, C_E = V_E·h/w",
-          "latex": "V_E = \\Omega_E V_n, \\quad C_E = V_E \\frac{h}{w}"
+          "text": "V_E = Ω_E·V_n, C_E = V_E·h/w (seismic) or V·h/w",
+          "latex": "V_E = \\Omega_E V_n, \\quad C_E = V_E \\frac{h}{w}\\ \\text{(seismic)}\\ \\text{or}\\ V \\frac{h}{w}"
         }
       ],
       "assumptions": [
@@ -200563,7 +200577,7 @@
       ],
       "limitations": [
         "h/w from 1 to 4, wall at least 610 mm long, screws no. 8 or larger at 50 to 152 mm.",
-        "The result can be above the tested values in table E2.3-1: 7 % at 152 mm and 33 % at 51 mm screw spacing for 33 mil sheet on 43 mil studs with no. 8 screws and h/w = 2.",
+        "The seismic result can be above the tested values in S400 table E2.3-1: 7 % at 152 mm and 33 % at 51 mm screw spacing for 33 mil sheet on 43 mil studs with no. 8 screws and h/w = 2.",
         "Studs of at least 33 mil, sheet of 18 to 33 mil, F_y of the sheet up to 345 MPa.",
         "Chords, hold-downs, collectors and anchors need their own check at the expected strength. Forces need not be above those with overstrength in the building code.",
         "Walls with openings (Type II) and sheet on both faces are not covered."
@@ -200575,6 +200589,14 @@
           "license_status": "method_cited",
           "publisher": "American Iron and Steel Institute",
           "section": "E2.3.1.1, E2.3.1.1.1, E2.3.2, E2.3.3",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        },
+        {
+          "title": "AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "B5.2.2.3.2.1, B5.2.3",
           "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
           "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
         }
@@ -200589,10 +200611,10 @@
         "1.0.0"
       ],
       "verification": {
-        "cases": 6,
+        "cases": 7,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 3,
+          "hand_calculation": 4,
           "reject": 2
         },
         "file": "validation/mechanical/G-7133.yaml"
@@ -200610,7 +200632,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7133-steel-sheet-shear-wall",
       "guidance": "Use this for a stud wall with thin steel sheet on one face that carries wind or seismic shear. Take the strength of one sheathing screw from mechanical/G-7120. Compare the result with the tabulated value of the standard when your assembly is in its table. The deflection is in mechanical/G-7134.",
-      "updated": "2026-12-23T01:10:54+00:00",
+      "updated": "2026-12-23T01:19:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -200959,9 +200981,9 @@
         "AISI S400 剪力墙 变形计算"
       ],
       "group": "steel-cold-formed",
-      "slug": "g-7134-cold-formed-shear-wall-deflection",
+      "slug": "g-7134-shear-wall-deflection",
       "guidance": "Use this for the drift of a stud wall sheathed with wood panels or thin steel sheet. Take the hold-down deformation from its product report at the force of the wall. Check the strength first, because the equation holds only up to the nominal strength.",
-      "updated": "2026-12-23T01:10:54+00:00",
+      "updated": "2026-12-23T01:12:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -201438,7 +201460,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7135-strap-braced-wall",
       "guidance": "Use this for a stud wall braced by flat diagonal straps. Size the strap from the shear force, then use the expected strength for the end studs, the hold-downs and the strap connections. For a wall higher than 1.9 times its length, add the track and stud properties to get the stud moments.",
-      "updated": "2026-12-23T01:10:54+00:00",
+      "updated": "2026-12-23T01:12:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -201455,6 +201477,1167 @@
         }
       ],
       "featured_case": "G-7135-V1"
+    },
+    {
+      "id": "mechanical/G-7136",
+      "name": "Box header of cold-formed steel C-sections: bending, shear and web crippling (AISI S240)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a box header over an opening in a stud wall: bending, shear, web crippling with the help of the track, and the two interactions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "section_modulus",
+          "description": "Effective section modulus at the yield stress, both C-sections together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_e",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_e"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the C-sections.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "section_depth",
+          "description": "Depth of the C-sections.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "section_thickness",
+          "description": "Design thickness of the C-sections.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "track_thickness",
+          "description": "Design thickness of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_t"
+        },
+        {
+          "name": "track_flange",
+          "description": "Flange width of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{t}"
+        },
+        {
+          "name": "track_position",
+          "description": "Top track with its flanges down over the C-sections, or with its flanges up.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flanges_over_sections",
+            "flanges_up"
+          ]
+        },
+        {
+          "name": "web_strength",
+          "description": "Nominal web crippling strength of both webs, interior one-flange loading, from mechanical/G-7116.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_n",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "web_strength_available",
+          "description": "Available web crippling strength of both webs. Only for a track with its flanges up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_a0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{a0}}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Available shear strength of both webs, from mechanical/G-7119.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "moment",
+          "description": "Moment at the point load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "point_load",
+          "description": "Load of the stud on the header.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force at the same section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Greatest of the five checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Bending alone.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Web crippling alone.",
+          "unit": "1",
+          "symbol": "U_P",
+          "symbol_latex": "U_{P}"
+        },
+        {
+          "name": "moment_web_ratio",
+          "description": "Bending with web crippling.",
+          "unit": "1",
+          "symbol": "U_MP",
+          "symbol_latex": "U_{\\mathrm{MP}}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Shear alone.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_{V}"
+        },
+        {
+          "name": "moment_shear_ratio",
+          "description": "Bending with shear.",
+          "unit": "1",
+          "symbol": "U_MV",
+          "symbol_latex": "U_{\\mathrm{MV}}"
+        },
+        {
+          "name": "moment_strength",
+          "description": "Available moment.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "web_strength_with_track",
+          "description": "Available web crippling strength used.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_moment",
+          "description": "Nominal moment.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "track_factor",
+          "description": "Factor for the help of the track.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_n = S_e·F_y, M_a = 0.90·M_n or M_n/1.67",
+          "latex": "M_n = S_e F_y, \\quad M_a = 0.90 M_n\\ \\text{or}\\ \\frac{M_n}{1.67}"
+        },
+        {
+          "text": "α = 2.3·0.879/t_c ≥ 1 within the limits of the standard, else 1",
+          "latex": "\\alpha = 2.3 \\frac{0.879}{t_c} \\ge 1\\ \\text{within the limits, else}\\ 1"
+        },
+        {
+          "text": "P_a = α·P_n·φ or α·P_n/Ω, φ = 0.85 (LRFD), 0.80 (LSD), Ω = 1.80",
+          "latex": "P_a = \\phi \\alpha P_n\\ \\text{or}\\ \\frac{\\alpha P_n}{\\Omega}, \\quad \\phi = 0.85,\\ 0.80\\ \\text{(LSD)},\\ \\Omega = 1.80"
+        },
+        {
+          "text": "U_MP = (P/(α·P_n) + M/M_n)/(1.5·φ) or ·Ω/1.5, Ω = 1.85",
+          "latex": "U_{MP} = \\left( \\frac{P}{\\alpha P_n} + \\frac{M}{M_n} \\right) \\frac{1}{1.5 \\phi}\\ \\text{or}\\ \\frac{\\Omega}{1.5}, \\quad \\Omega = 1.85"
+        },
+        {
+          "text": "Flanges up: U_MP = (0.91·P/P_n + M/M_n)/(1.33·φ) or ·Ω/1.33",
+          "latex": "\\begin{aligned} &\\text{Flanges up:} \\\\ &U_{MP} = \\left( 0.91 \\frac{P}{P_n} + \\frac{M}{M_n} \\right) \\frac{1}{1.33 \\phi}\\ \\text{or}\\ \\frac{\\Omega}{1.33} \\end{aligned}"
+        },
+        {
+          "text": "Flanges up: φ = 0.90 (LRFD), 0.75 (LSD), Ω = 1.70",
+          "latex": "\\text{Flanges up:}\\ \\phi = 0.90,\\ 0.75\\ \\text{(LSD)},\\ \\Omega = 1.70"
+        },
+        {
+          "text": "U_M = M/M_a, U_P = P/P_a, U_V = V/V_a, U_MV = √(U_M² + U_V²)",
+          "latex": "\\begin{aligned} &U_M = \\frac{M}{M_a}, \\quad U_P = \\frac{P}{P_a}, \\quad U_V = \\frac{V}{V_a} \\\\ &U_{MV} = \\sqrt{U_M^2 + U_V^2} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The C-sections alone carry the moment. The compression flange is held against lateral buckling.",
+        "Limits for α: t_t and t_c at least 0.879 mm, b_t at least 25.4 mm, d at most 305 mm, flanges of the track down.",
+        "The web crippling input is for two webs: twice the value of one web."
+      ],
+      "limitations": [
+        "Two C-sections with the same thickness. Back-to-back headers go to mechanical/G-7111 and mechanical/G-7128.",
+        "The studs beside the opening and the clips at the ends need their own check.",
+        "Deflection is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "B3.3.2 and commentary",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        },
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "F3, H2, H3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7116",
+        "mechanical/G-7119",
+        "mechanical/G-7111",
+        "mechanical/G-7137",
+        "mechanical/G-7114"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7136.yaml"
+      },
+      "name_zh": "美标冷弯型钢箱形过梁（AISI S240）",
+      "keywords": [
+        "box header cold-formed steel framing",
+        "header beam steel stud wall opening",
+        "web crippling box header track AISI S240",
+        "light gauge steel lintel C-section",
+        "轻钢龙骨 门窗洞口 过梁 箱形",
+        "冷弯薄壁型钢 箱形过梁 腹板压屈",
+        "AISI S240 过梁"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7136-box-header",
+      "guidance": "Use this for a header of two C-sections boxed with tracks over a door or window. Get the web crippling strength from mechanical/G-7116 and the shear strength from mechanical/G-7119, each for both webs. Check the section below each stud that lands on the header.",
+      "updated": "2026-12-23T01:19:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7136-V1"
+    },
+    {
+      "id": "mechanical/G-7137",
+      "name": "L-header of cold-formed steel angles: moment strength (AISI S240)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment strength under gravity load and uplift of a single or double L-header over a door or window, with or without inverted angles below, and the uniform load it carries.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "angles",
+          "description": "One angle or two angles over the opening.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "double",
+            "single"
+          ]
+        },
+        {
+          "name": "inverted_header",
+          "description": "Yes when the same angles are also placed inverted at the bottom of the header.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The plain L-header."
+          }
+        },
+        {
+          "name": "leg",
+          "description": "Vertical leg of the angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "flange",
+          "description": "Top flange of the angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 38.1,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Design thickness of the angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.838,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "span",
+          "description": "Span of the header.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 227.0,
+            "hard_min_exclusive": false,
+            "hard_max": 345.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Effective section modulus for the top flange at the yield stress, all angles of the L-header together (without the inverted ones).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_xc",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{xc}"
+        },
+        {
+          "name": "gravity_moment",
+          "description": "Moment from gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_g",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{g}"
+        },
+        {
+          "name": "uplift_moment",
+          "description": "Moment from uplift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_u",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gravity_moment_strength",
+          "description": "Available moment under gravity load.",
+          "unit": "kN*m",
+          "symbol": "M_ag",
+          "symbol_latex": "M_{\\mathrm{ag}}"
+        },
+        {
+          "name": "uplift_moment_strength",
+          "description": "Available moment under uplift.",
+          "unit": "kN*m",
+          "symbol": "M_au",
+          "symbol_latex": "M_{\\mathrm{au}}"
+        },
+        {
+          "name": "gravity_line_load",
+          "description": "Uniform gravity load on a simple span.",
+          "unit": "kN/m",
+          "symbol": "q_g",
+          "symbol_latex": "q_{g}"
+        },
+        {
+          "name": "uplift_line_load",
+          "description": "Uniform uplift on a simple span.",
+          "unit": "kN/m",
+          "symbol": "q_u",
+          "symbol_latex": "q_{u}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Greatest moment over its strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_gravity_moment",
+          "description": "Nominal gravity moment.",
+          "unit": "kN*m",
+          "symbol": "M_ng",
+          "symbol_latex": "M_{\\mathrm{ng}}"
+        },
+        {
+          "name": "nominal_uplift_moment",
+          "description": "Nominal uplift moment.",
+          "unit": "kN*m",
+          "symbol": "M_nu",
+          "symbol_latex": "M_{\\mathrm{nu}}"
+        },
+        {
+          "name": "section_moment",
+          "description": "Moment of the effective section.",
+          "unit": "kN*m",
+          "symbol": "M_no",
+          "symbol_latex": "M_{\\mathrm{no}}"
+        },
+        {
+          "name": "uplift_factor",
+          "description": "Uplift factor.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "span_ratio",
+          "description": "Span over leg.",
+          "unit": "1",
+          "symbol": "L/L_h",
+          "symbol_latex": "\\mathrm{L/L}_{h}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_no = S_xc·F_y",
+          "latex": "M_{no} = S_{xc} F_y"
+        },
+        {
+          "text": "Double: M_ng = M_no; 0.9·M_no for L_h > 203 mm and L/L_h < 10",
+          "latex": "\\begin{aligned} &\\text{Double:}\\ M_{ng} = M_{no} \\\\ &0.9 M_{no}\\ \\text{for}\\ L_h > 203\\ \\text{mm and}\\ L/L_h < 10 \\end{aligned}"
+        },
+        {
+          "text": "Double: M_nu = R·M_ng, R = 0.25 − 0.0025·(L_h/t − 150), 0.20 ≤ R ≤ 0.25",
+          "latex": "M_{nu} = R M_{ng}, \\quad 0.20 \\le R = 0.25 - 0.0025 \\left( \\frac{L_h}{t} - 150 \\right) \\le 0.25"
+        },
+        {
+          "text": "Single: M_ng = M_no for L_h ≤ 152 mm, else 0.9·M_no",
+          "latex": "\\text{Single:}\\ M_{ng} = M_{no}\\ \\text{for}\\ L_h \\le 152\\ \\text{mm, else}\\ 0.9 M_{no}"
+        },
+        {
+          "text": "Gravity: φ = 0.90, 0.85 (LSD), Ω = 1.67; double with L_h > 203 mm: 0.70, 0.65, 2.25",
+          "latex": "\\begin{aligned} &\\text{Gravity:}\\ \\phi = 0.90,\\ 0.85\\ \\text{(LSD)},\\ \\Omega = 1.67 \\\\ &\\text{double},\\ L_h > 203\\ \\text{mm:}\\ 0.70,\\ 0.65,\\ 2.25 \\end{aligned}"
+        },
+        {
+          "text": "Uplift: φ = 0.80, 0.75 (LSD), Ω = 2.0",
+          "latex": "\\text{Uplift:}\\ \\phi = 0.80,\\ 0.75\\ \\text{(LSD)},\\ \\Omega = 2.0"
+        },
+        {
+          "text": "Double with inverted angles: M_n = M_ng + M_nu for both directions",
+          "latex": "\\text{Double with inverted angles:}\\ M_n = M_{ng} + M_{nu}"
+        },
+        {
+          "text": "q = 8·M_a/L²",
+          "latex": "q = \\frac{8 M_a}{L^2}"
+        }
+      ],
+      "assumptions": [
+        "The section modulus is that of the effective section with the top flange at F_y.",
+        "With inverted double angles the standard gives only the sum of the nominal moments. This calculation applies the more severe of the gravity and uplift factors to that sum.",
+        "Shear and web crippling need no check when the header is built after the standard."
+      ],
+      "limitations": [
+        "Top flange at least 38.1 mm, base steel at least 0.838 mm, F_y 230 to 345 MPa (33 to 50 ksi).",
+        "Double: leg up to 254 mm, t up to 1.829 mm, span up to 4.88 m. Single: 203 mm, 1.448 mm, 1.22 m.",
+        "A cripple stud stands at every load point with at least 38.1 mm bearing, and the wall is at least 88.9 mm wide.",
+        "The deflection of an L-header has no calculation method in the standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "B3.3.3, B3.3.4, B3.3.5 and commentary",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7136",
+        "mechanical/G-7114",
+        "mechanical/G-7117"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7137.yaml"
+      },
+      "name_zh": "美标冷弯型钢 L 形过梁（AISI S240）：受弯承载力",
+      "keywords": [
+        "L-header cold-formed steel",
+        "double L-header steel stud wall opening",
+        "single L-header light gauge angle lintel",
+        "inverted L-header uplift AISI S240",
+        "轻钢龙骨 L形过梁",
+        "冷弯薄壁型钢 角形过梁 门窗洞口",
+        "AISI S240 双L过梁 上吸"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7137-l-header",
+      "guidance": "Use this for a light header of one or two long-legged angles over a door or window. Give the effective section modulus of the angles for the top flange. For uplift on a roof, use two angles or add inverted ones.",
+      "updated": "2026-12-23T01:19:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7137-V1"
+    },
+    {
+      "id": "mechanical/G-7138",
+      "name": "Brace forces of cold-formed steel C- and Z-beams, studs and columns (AISI S100, S240)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force in the braces at the two flanges of a C- or Z-section without sheathing, from uniform and point loads, with the force and stiffness for bracing an axial load, and the force that a row of members adds up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "section_type",
+          "description": "C-section or Z-section.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "C",
+            "Z"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "brace_spacing",
+          "description": "Distance between the braces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "shear_centre_distance",
+          "description": "C-section: distance from the shear centre to the middle of the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "inertia",
+          "description": "Z-section: second moment of area of the full section about the axis square to the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_x",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "product_of_inertia",
+          "description": "Z-section: product of inertia of the full section, positive with a flange in the quadrant +x, +y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_xy",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_{\\mathrm{xy}}"
+        },
+        {
+          "name": "line_load_y",
+          "description": "Uniform load along the web, positive from the centre towards flange 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_y",
+          "unit": "kN/m",
+          "default": {
+            "value": 0.0,
+            "reason": "No uniform load.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{y}"
+        },
+        {
+          "name": "line_load_x",
+          "description": "Uniform load square to the web, positive towards the tip of flange 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_x",
+          "unit": "kN/m",
+          "default": {
+            "value": 0.0,
+            "reason": "Load in the plane of the web.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{x}"
+        },
+        {
+          "name": "point_loads",
+          "description": "Point loads near the brace, with their distance from it.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "distance",
+              "description": "Distance from the brace.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "l"
+            },
+            {
+              "name": "force_y",
+              "description": "Force along the web.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_y",
+              "unit": "kN",
+              "symbol_latex": "P_{y}"
+            },
+            {
+              "name": "force_x",
+              "description": "Force square to the web.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_x",
+              "unit": "kN",
+              "symbol_latex": "P_{x}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "load_offset",
+          "description": "Distance of the load from the middle of the web, positive towards the tip of flange 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_w",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Load in the plane of the web.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{w}"
+        },
+        {
+          "name": "load_height",
+          "description": "Height of the load above the shear centre. Left out: at flange 1, half the depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_sy",
+          "unit": "mm",
+          "symbol_latex": "e_{\\mathrm{sy}}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compression in the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A beam without axial force.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "member",
+          "description": "Wall stud (2 % of the axial force, AISI S240) or another member (1 %, AISI S100).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "stud",
+            "other"
+          ],
+          "default": {
+            "value": "stud",
+            "reason": "The larger share."
+          }
+        },
+        {
+          "name": "brace_count",
+          "description": "Number of equally spaced braces between the ends of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "member_count",
+          "description": "Number of members between two anchor points of the brace line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "The brace of one member.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "brace_force",
+          "description": "Brace force at the worse flange, with the axial part.",
+          "unit": "kN",
+          "symbol": "P_b",
+          "symbol_latex": "P_{b}"
+        },
+        {
+          "name": "anchor_force",
+          "description": "Force that the row of members adds up at the anchor.",
+          "unit": "kN",
+          "symbol": "P_anc",
+          "symbol_latex": "P_{anc}"
+        },
+        {
+          "name": "flange_force_1",
+          "description": "Brace force at flange 1.",
+          "unit": "kN",
+          "symbol": "P_L1",
+          "symbol_latex": "P_{\\mathrm{L1}}"
+        },
+        {
+          "name": "flange_force_2",
+          "description": "Brace force at flange 2.",
+          "unit": "kN",
+          "symbol": "P_L2",
+          "symbol_latex": "P_{\\mathrm{L2}}"
+        },
+        {
+          "name": "axial_brace_force",
+          "description": "Brace force from the axial force.",
+          "unit": "kN",
+          "symbol": "P_rb",
+          "symbol_latex": "P_{\\mathrm{rb}}"
+        },
+        {
+          "name": "brace_stiffness",
+          "description": "Least stiffness of one brace for the axial force.",
+          "unit": "kN/mm",
+          "symbol": "β_rb",
+          "symbol_latex": "\\beta_{\\mathrm{rb}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "governing_flange_force",
+          "description": "Greater size of the two forces.",
+          "unit": "kN",
+          "symbol": "P_L",
+          "symbol_latex": "P_L"
+        },
+        {
+          "name": "torsion_arm",
+          "description": "Distance of the load from the shear centre.",
+          "unit": "mm",
+          "symbol": "e_sx",
+          "symbol_latex": "e_{\\mathrm{sx}}"
+        },
+        {
+          "name": "section_factor",
+          "description": "Factor of the section.",
+          "unit": "1",
+          "symbol": "K'",
+          "symbol_latex": "\\mathrm{K'}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_L1 = f·(W_y·K' − W_x/2 + M_z/d), P_L2 = f·(W_y·K' − W_x/2 − M_z/d)",
+          "latex": "\\begin{aligned} &P_{L1} = f \\left( W_y K' - \\frac{W_x}{2} + \\frac{M_z}{d} \\right) \\\\ &P_{L2} = f \\left( W_y K' - \\frac{W_x}{2} - \\frac{M_z}{d} \\right) \\end{aligned}"
+        },
+        {
+          "text": "f = 1.5 and W = w·a for uniform load, f = 1.0 for point loads",
+          "latex": "f = 1.5,\\ W = w a\\ \\text{(uniform load)}, \\quad f = 1.0\\ \\text{(point loads)}"
+        },
+        {
+          "text": "M_z = −W_x·e_sy + W_y·e_sx, e_sx = m + e_w (C) or e_w (Z)",
+          "latex": "M_z = -W_x e_{sy} + W_y e_{sx}, \\quad e_{sx} = m + e_w\\ \\text{(C)}\\ \\text{or}\\ e_w\\ \\text{(Z)}"
+        },
+        {
+          "text": "K' = 0 (C), I_xy/(2·I_x) (Z)",
+          "latex": "K' = 0\\ \\text{(C)}, \\quad K' = \\frac{I_{xy}}{2 I_x}\\ \\text{(Z)}"
+        },
+        {
+          "text": "Point load: all of it for l ≤ 0.3·a, 1.4·(1 − l/a) of it for l ≤ a",
+          "latex": "\\text{Share of a point load:}\\ 1\\ (l \\le 0.3 a), \\quad 1.4 \\left( 1 - \\frac{l}{a} \\right)\\ (l \\le a)"
+        },
+        {
+          "text": "P_rb = 0.02·P (stud) or 0.01·P",
+          "latex": "P_{rb} = 0.02 P\\ \\text{(stud)}\\ \\text{or}\\ 0.01 P"
+        },
+        {
+          "text": "β_rb = 2·(4 − 2/n)/a·Ω·P (ASD, Ω = 2.0) or ·P/φ, φ = 0.75 (LRFD), 0.70 (LSD)",
+          "latex": "\\begin{aligned} &\\beta_{rb} = \\frac{2 (4 - 2/n)}{a} \\Omega P\\ \\text{or}\\ \\frac{2 (4 - 2/n)}{a} \\cdot \\frac{P}{\\phi} \\\\ &\\Omega = 2.0,\\ \\phi = 0.75,\\ 0.70\\ \\text{(LSD)} \\end{aligned}"
+        },
+        {
+          "text": "P_b = max(|P_L1|, |P_L2|) + P_rb, P_anc = n_m·P_b",
+          "latex": "P_b = \\max(|P_{L1}|, |P_{L2}|) + P_{rb}, \\quad P_{anc} = n_m P_b"
+        }
+      ],
+      "assumptions": [
+        "Loads are those of the design basis: service loads for ASD, factored loads for LRFD and LSD.",
+        "A positive force holds the flange against moving towards −x, that is away from the tip of flange 1.",
+        "Braces have equal spacing, and the forces from uniform and point loads add up.",
+        "The axial part is added to the worse flange. All members of a row push the same way."
+      ],
+      "limitations": [
+        "Neither flange is held by deck or sheathing. With sheathing on one flange see AISI S100 I6.4.",
+        "The braces also hold both flanges at the supports.",
+        "The strength of the brace and its connections needs its own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "C2.2.1, C2.3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        },
+        {
+          "title": "AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "B3.4",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7118",
+        "mechanical/G-7119",
+        "mechanical/G-7114",
+        "mechanical/G-7120"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7138.yaml"
+      },
+      "name_zh": "美标冷弯型钢 C、Z 形构件的支撑力（AISI S100、S240）",
+      "keywords": [
+        "brace force C-section Z-section cold-formed beam",
+        "bridging force steel stud wall",
+        "purlin girt bracing AISI S100 C2.2.1",
+        "stud bridging 2 percent axial load AISI S240",
+        "column brace stiffness AISI C2.3",
+        "冷弯薄壁型钢 C形 Z形 檩条 支撑力",
+        "轻钢龙骨 墙骨 横撑 支撑力",
+        "AISI S100 侧向支撑 刚度"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7138-c-z-brace-force",
+      "guidance": "Use this for the bridging of wall studs, girts and purlins that have no sheathing to hold them. Enter the loads near one brace, then the axial force if there is one. Multiply by the number of members between anchors, because the forces of a row add up.",
+      "updated": "2026-12-23T01:19:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7138-V1"
     },
     {
       "id": "mechanical/G-7201",
@@ -380569,7 +381752,8 @@
         "对称扭簧",
         "扭簧扭矩",
         "two coils and a loop mousetrap",
-        "两段扭簧中间横杆"
+        "两段扭簧中间横杆",
+        "双扭弹簧刚度"
       ],
       "group": "springs",
       "slug": "m-5305-double-torsion-spring",
