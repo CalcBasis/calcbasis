@@ -94,7 +94,7 @@ register(
             ),
             Param(
                 "force_y",
-                "Design force, vertical, such as weight.",
+                "Design force, vertical, positive upwards. Weight has a minus sign.",
                 unit="kN",
                 symbol="V_y",
                 default=0.0,
