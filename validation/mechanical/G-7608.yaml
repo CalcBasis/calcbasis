@@ -1,0 +1,259 @@
+calculation: mechanical/G-7608
+cases:
+- id: G-7608-V1
+  title: Concrete-filled round tube
+  kind: hand_calculation
+  source: P_o = 345·18470 + 0.85·35·178000 N. Own hand calculation after the formulas of volume 4.
+  inputs:
+    kind: filled
+    steel_area: 18470 mm^2
+    concrete_area: 178000 mm^2
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    concrete_modulus: 28000 MPa
+    radius_of_gyration: 173 mm
+    overall_width: 500 mm
+    effective_length: 8 m
+    wall_slenderness: 41.7
+    shape: circular
+    compression: 6000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 8718.32
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 9687.02
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.688206
+        unit: '1'
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11667.6
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 26250.7
+        unit: kN
+        rel_tol: 1.0e-05
+      modified_yield_strength:
+        value: 631.708
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_modulus:
+        value: 307937.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_radius:
+        value: 173.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 46.2428
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.0940093
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7608-V2
+  title: Encased W-shape with bars
+  kind: hand_calculation
+  source: c_1 = 0.7, c_2 = 0.6, c_3 = 0.2, r_m = 0.3·B_c.
+  inputs:
+    kind: encased
+    steel_area: 20000 mm^2
+    concrete_area: 335000 mm^2
+    yield_strength: 345 MPa
+    concrete_strength: 30 MPa
+    concrete_modulus: 26000 MPa
+    radius_of_gyration: 80 mm
+    overall_width: 600 mm
+    effective_length: 10 m
+    rebar_area: 5000 mm^2
+    rebar_yield_strength: 415 MPa
+    compression: 7000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 9325.97
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 10362.2
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.750593
+        unit: '1'
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 14382.5
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 18361.5
+        unit: kN
+        rel_tol: 1.0e-05
+      modified_yield_strength:
+        value: 719.125
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_modulus:
+        value: 287100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_radius:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 55.5556
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.0555556
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7608-V3
+  title: 'Long column: elastic buckling'
+  kind: hand_calculation
+  source: P_e is below 0.44·P_o.
+  inputs:
+    kind: filled
+    steel_area: 9000 mm^2
+    concrete_area: 81000 mm^2
+    yield_strength: 345 MPa
+    concrete_strength: 40 MPa
+    concrete_modulus: 30000 MPa
+    radius_of_gyration: 118 mm
+    overall_width: 300 mm
+    effective_length: 16 m
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1174.52
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1305.02
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 5859.0
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 1488.05
+        unit: kN
+        rel_tol: 1.0e-05
+      modified_yield_strength:
+        value: 651.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_modulus:
+        value: 308000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_radius:
+        value: 118.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 135.593
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7608-V4
+  title: Steel share of exactly 4 %
+  kind: boundary
+  source: A_s = 0.04·(A_s + A_c).
+  inputs:
+    kind: encased
+    steel_area: 10000 mm^2
+    concrete_area: 240000 mm^2
+    yield_strength: 345 MPa
+    concrete_strength: 30 MPa
+    concrete_modulus: 26000 MPa
+    radius_of_gyration: 80 mm
+    overall_width: 500 mm
+    effective_length: 5 m
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 6247.54
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 6941.71
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 7770.0
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 28850.8
+        unit: kN
+        rel_tol: 1.0e-05
+      modified_yield_strength:
+        value: 777.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_modulus:
+        value: 324800.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modified_radius:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 33.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7608-V5
+  title: Too little steel
+  kind: reject
+  source: The steel is 2 % of the area.
+  inputs:
+    kind: encased
+    steel_area: 5000 mm^2
+    concrete_area: 245000 mm^2
+    yield_strength: 345 MPa
+    concrete_strength: 30 MPa
+    concrete_modulus: 26000 MPa
+    radius_of_gyration: 80 mm
+    overall_width: 500 mm
+    effective_length: 5 m
+  expect_error: out_of_scope
+- id: G-7608-V6
+  title: Tube wall too slender
+  kind: reject
+  source: 1.7·√(200000/345) = 40.9.
+  inputs:
+    kind: filled
+    steel_area: 9000 mm^2
+    concrete_area: 81000 mm^2
+    yield_strength: 345 MPa
+    concrete_strength: 40 MPa
+    concrete_modulus: 30000 MPa
+    radius_of_gyration: 118 mm
+    overall_width: 300 mm
+    effective_length: 6 m
+    wall_slenderness: 60
+  expect_error: out_of_scope

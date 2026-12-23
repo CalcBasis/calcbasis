@@ -1,0 +1,178 @@
+calculation: mechanical/G-7646
+cases:
+- id: G-7646-V1
+  title: Welded single angle of a cross-frame
+  kind: hand_calculation
+  source: Category E, infinite life.
+  inputs:
+    force_range: 6 kip
+    area: 3.75 in^2
+    centroid_distance: 1.18 in
+    connection_length: 8 in
+    connection: welded_category_e
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.625611
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 12.9403
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_force_range:
+        value: 42.6612
+        unit: kN
+        rel_tol: 1.0e-05
+      finite_life_cycles:
+        value: 394396000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 31.0264
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.8525
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7646-V2
+  title: The same angle in category E′ with a finite life
+  kind: hand_calculation
+  source: 'Warning fatigue: both checks fail.'
+  inputs:
+    force_range: 8 kip
+    area: 3.75 in^2
+    centroid_distance: 1.18 in
+    connection_length: 8 in
+    connection: welded_category_e_prime
+    cycles: 100000000.0
+  expect:
+    warnings:
+    - fatigue
+    results:
+      infinite_life_ratio:
+        value: 1.44372
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 1.19235
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 17.2537
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_force_range:
+        value: 24.6487
+        unit: kN
+        rel_tol: 1.0e-05
+      finite_life_cycles:
+        value: 58991300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 17.9264
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.8525
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7646-V3
+  title: Tee with punched holes
+  kind: hand_calculation
+  source: Category D, warning finite_life.
+  inputs:
+    force_range: 40 kip
+    area: 6.5 in^2
+    centroid_distance: 1.3 in
+    connection_length: 9 in
+    connection: bolted_punched_holes
+    cycles: 2000000.0
+  expect:
+    warnings:
+    - finite_life
+    results:
+      infinite_life_ratio:
+        value: 1.54132
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 0.522591
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 49.5927
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_force_range:
+        value: 115.44
+        unit: kN
+        rel_tol: 1.0e-05
+      finite_life_cycles:
+        value: 14013400.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 48.2633
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.855556
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7646-V4
+  title: Drilled holes, centroid on the gusset
+  kind: boundary
+  source: Without eccentricity the shear lag factor is 1.
+  inputs:
+    force_range: 20 kip
+    area: 5 in^2
+    centroid_distance: 0 in
+    connection_length: 9 in
+    connection: bolted_drilled_holes
+    cycles: 2000000.0
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 0.165096
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 27.579
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowed_force_range:
+        value: 237.238
+        unit: kN
+        rel_tol: 1.0e-05
+      finite_life_cycles:
+        value: 444444000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 110.316
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7646-V5
+  title: Connection shorter than the eccentricity
+  kind: reject
+  source: The shear lag factor would not be positive.
+  inputs:
+    force_range: 6 kip
+    area: 3.75 in^2
+    centroid_distance: 1.18 in
+    connection_length: 1 in
+    connection: welded_category_e
+  expect_error: out_of_scope

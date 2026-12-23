@@ -1,0 +1,311 @@
+calculation: mechanical/G-7198
+cases:
+- id: G-7198-V1
+  title: Plate with welded pin plates
+  kind: hand_calculation
+  source: T = 30 + 2·12 = 54 mm, P_rn = 0.8·450·(300 − 101.5875 − 0)·54/1.4. Own hand calculation after the formulas
+    of volume 4.
+  inputs:
+    member: pin_plate
+    width: 300 mm
+    thickness: 40 mm
+    pin_diameter: 100 mm
+    hole_diameter: 100 mm
+    end_distance: 130 mm
+    yield_strength: 345 MPa
+    pin_plate_thickness: 12 mm
+    tensile_strength: 450 MPa
+    tension: 2500 kN
+  expect:
+    warnings:
+    - overstressed
+    results:
+      design_resistance:
+        value: 2208.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.13225
+        unit: '1'
+        rel_tol: 1.0e-05
+      dimension_ratio:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 3933.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 3265.3
+        unit: kN
+        rel_tol: 1.0e-05
+      end_resistance:
+        value: 2995.2
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 2208.0
+        unit: kN
+        rel_tol: 1.0e-05
+      width_thickness_ratio:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 0.186012
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7198-V2
+  title: Plate with bolted pin plates
+  kind: hand_calculation
+  source: The bolt holes of 24 mm reduce both net sections.
+  inputs:
+    member: pin_plate
+    width: 400 mm
+    thickness: 50 mm
+    pin_diameter: 120 mm
+    hole_diameter: 120.5 mm
+    end_distance: 180 mm
+    yield_strength: 345 MPa
+    pin_plate_thickness: 16 mm
+    bolt_hole_diameter: 24 mm
+    tensile_strength: 450 MPa
+    tension: 3500 kN
+  expect:
+    warnings:
+    - overstressed
+    results:
+      design_resistance:
+        value: 3394.8
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.03099
+        unit: '1'
+        rel_tol: 1.0e-05
+      dimension_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 6555.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 4780.92
+        unit: kN
+        rel_tol: 1.0e-05
+      end_resistance:
+        value: 4558.26
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 3394.8
+        unit: kN
+        rel_tol: 1.0e-05
+      width_thickness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 0.165905
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7198-V3
+  title: Eyebar
+  kind: hand_calculation
+  source: P_ry = 0.95·345·200·30/1000 = 1966.5 kN.
+  inputs:
+    member: eyebar
+    width: 200 mm
+    thickness: 30 mm
+    pin_diameter: 180 mm
+    hole_diameter: 180.5 mm
+    end_distance: 155 mm
+    yield_strength: 345 MPa
+    head_diameter: 490 mm
+    transition_radius: 500 mm
+    tension: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1863.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.805153
+        unit: '1'
+        rel_tol: 1.0e-05
+      dimension_ratio:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1966.5
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 1863.0
+        unit: kN
+        rel_tol: 1.0e-05
+      width_thickness_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      head_ratio:
+        value: 0.55102
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 0.967742
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_ratio:
+        value: 0.98
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7198-V4
+  title: Eyebar with a short end
+  kind: hand_calculation
+  source: 'a = 0.6·w is below 0.75·w: the warning dimensions is given.'
+  inputs:
+    member: eyebar
+    width: 200 mm
+    thickness: 30 mm
+    pin_diameter: 180 mm
+    hole_diameter: 182 mm
+    end_distance: 120 mm
+    yield_strength: 345 MPa
+    head_diameter: 420 mm
+    transition_radius: 420 mm
+  expect:
+    warnings:
+    - dimensions
+    - loose_pin
+    results:
+      design_resistance:
+        value: 1863.0
+        unit: kN
+        rel_tol: 1.0e-05
+      dimension_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1966.5
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 1863.0
+        unit: kN
+        rel_tol: 1.0e-05
+      width_thickness_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      head_ratio:
+        value: 0.642857
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7198-V5
+  title: High strength plate with a hole of exactly five thicknesses
+  kind: boundary
+  source: d_h = 5·T.
+  inputs:
+    member: pin_plate
+    width: 400 mm
+    thickness: 50 mm
+    pin_diameter: 249.5 mm
+    hole_diameter: 250 mm
+    end_distance: 200 mm
+    yield_strength: 690 MPa
+    tensile_strength: 760 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 3222.67
+        unit: kN
+        rel_tol: 1.0e-05
+      dimension_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 13110.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 3222.67
+        unit: kN
+        rel_tol: 1.0e-05
+      end_resistance:
+        value: 6080.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 8607.75
+        unit: kN
+        rel_tol: 1.0e-05
+      width_thickness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 0.178095
+        unit: '1'
+        rel_tol: 1.0e-05
+      high_strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7198-V6
+  title: Pin larger than the hole
+  kind: reject
+  source: d_p must be at most d_h.
+  inputs:
+    member: pin_plate
+    width: 300 mm
+    thickness: 40 mm
+    pin_diameter: 110 mm
+    hole_diameter: 100 mm
+    end_distance: 130 mm
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+  expect_error: invalid_value
+- id: G-7198-V7
+  title: Eyebar without head
+  kind: reject
+  source: head_diameter and transition_radius are needed.
+  inputs:
+    member: eyebar
+    width: 200 mm
+    thickness: 30 mm
+    pin_diameter: 180 mm
+    hole_diameter: 180 mm
+    end_distance: 155 mm
+    yield_strength: 345 MPa
+  expect_error: missing_input
+- id: G-7198-V8
+  title: Pin plate without tensile strength
+  kind: reject
+  source: tensile_strength is needed.
+  inputs:
+    member: pin_plate
+    width: 300 mm
+    thickness: 40 mm
+    pin_diameter: 100 mm
+    hole_diameter: 100 mm
+    end_distance: 130 mm
+    yield_strength: 345 MPa
+  expect_error: missing_input

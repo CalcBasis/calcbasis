@@ -1,0 +1,277 @@
+calculation: mechanical/G-7648
+cases:
+- id: G-7648-V1
+  title: Steel girder in a cold climate, strip seal
+  kind: hand_calculation
+  source: Temperatures of the manual, −30 to 120 °F, set at 68 °F.
+  inputs:
+    expansion_length: 140 ft
+    hottest: 48.888888888888886 degC
+    coldest: -34.44444444444444 degC
+    setting_temperature: 20.0 degC
+    load_factor: 1.2
+    skew_angle: 0 deg
+    joint_type: single_gap
+    gaps: 2
+    least_opening: 1 in
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 49.9262
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_opening:
+        value: 75.3262
+        unit: mm
+        rel_tol: 1.0e-05
+      setting_opening:
+        value: 42.7078
+        unit: mm
+        rel_tol: 1.0e-05
+      racking:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      gap_opening:
+        value: 75.3262
+        unit: mm
+        rel_tol: 1.0e-05
+      gap_ratio:
+        value: 0.7414
+        unit: '1'
+        rel_tol: 1.0e-05
+      modular_gaps:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thermal_range:
+        value: 41.6052
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7648-V2
+  title: Long bridge with a modular joint and skew
+  kind: hand_calculation
+  source: Shrinkage and end rotation add 0.5 in. Skew 30 degrees.
+  inputs:
+    expansion_length: 900 ft
+    hottest: 48.888888888888886 degC
+    coldest: -34.44444444444444 degC
+    setting_temperature: 10.0 degC
+    load_factor: 1.2
+    skew_angle: 30 deg
+    joint_type: modular
+    gaps: 5
+    least_opening: 0.25 in
+    other_movement: 0.5 in
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 333.654
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_opening:
+        value: 320.703
+        unit: mm
+        rel_tol: 1.0e-05
+      setting_opening:
+        value: 161.462
+        unit: mm
+        rel_tol: 1.0e-05
+      racking:
+        value: 166.827
+        unit: mm
+        rel_tol: 1.0e-05
+      gap_opening:
+        value: 64.1406
+        unit: mm
+        rel_tol: 1.0e-05
+      gap_ratio:
+        value: 0.841741
+        unit: '1'
+        rel_tol: 1.0e-05
+      modular_gaps:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thermal_range:
+        value: 267.462
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7648-V3
+  title: Finger plate
+  kind: hand_calculation
+  source: Total opening above 8 in, so the fingers may be 2 in apart.
+  inputs:
+    expansion_length: 600 ft
+    hottest: 48.888888888888886 degC
+    coldest: -17.77777777777778 degC
+    setting_temperature: 20.0 degC
+    load_factor: 1.2
+    skew_angle: 10 deg
+    joint_type: finger_plate
+    gaps: 2
+    least_opening: 1 in
+    finger_length: 12 in
+    finger_gap: 1.75 in
+  expect:
+    no_warnings: true
+    results:
+      movement:
+        value: 171.176
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_opening:
+        value: 193.975
+        unit: mm
+        rel_tol: 1.0e-05
+      setting_opening:
+        value: 98.4492
+        unit: mm
+        rel_tol: 1.0e-05
+      racking:
+        value: 29.7243
+        unit: mm
+        rel_tol: 1.0e-05
+      finger_overlap:
+        value: 110.825
+        unit: mm
+        rel_tol: 1.0e-05
+      finger_gap_limit:
+        value: 76.2
+        unit: mm
+        rel_tol: 1.0e-05
+      thermal_range:
+        value: 142.646
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7648-V4
+  title: Gap too wide for one seal
+  kind: boundary
+  source: Warning gap_too_wide.
+  inputs:
+    expansion_length: 400 ft
+    hottest: 48.888888888888886 degC
+    coldest: -34.44444444444444 degC
+    setting_temperature: 20.0 degC
+    load_factor: 1.2
+    skew_angle: 0 deg
+    joint_type: single_gap
+    gaps: 2
+    least_opening: 1 in
+  expect:
+    warnings:
+    - gap_too_wide
+    results:
+      movement:
+        value: 142.646
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_opening:
+        value: 168.046
+        unit: mm
+        rel_tol: 1.0e-05
+      setting_opening:
+        value: 74.8508
+        unit: mm
+        rel_tol: 1.0e-05
+      racking:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      gap_opening:
+        value: 168.046
+        unit: mm
+        rel_tol: 1.0e-05
+      gap_ratio:
+        value: 1.654
+        unit: '1'
+        rel_tol: 1.0e-05
+      modular_gaps:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thermal_range:
+        value: 118.872
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7648-V5
+  title: Finger plate with short fingers
+  kind: boundary
+  source: Warnings small_overlap and wide_finger_gap.
+  inputs:
+    expansion_length: 600 ft
+    hottest: 48.888888888888886 degC
+    coldest: -17.77777777777778 degC
+    setting_temperature: -17.77777777777778 degC
+    load_factor: 1.2
+    skew_angle: 0 deg
+    joint_type: finger_plate
+    gaps: 2
+    least_opening: 1 in
+    finger_length: 8 in
+    finger_gap: 3.5 in
+  expect:
+    warnings:
+    - small_overlap
+    - wide_finger_gap
+    results:
+      movement:
+        value: 171.176
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_opening:
+        value: 196.576
+        unit: mm
+        rel_tol: 1.0e-05
+      setting_opening:
+        value: 196.576
+        unit: mm
+        rel_tol: 1.0e-05
+      racking:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      finger_overlap:
+        value: 6.62432
+        unit: mm
+        rel_tol: 1.0e-05
+      finger_gap_limit:
+        value: 76.2
+        unit: mm
+        rel_tol: 1.0e-05
+      thermal_range:
+        value: 142.646
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7648-V6
+  title: Finger plate without its size
+  kind: reject
+  source: The length and spacing of the fingers are needed.
+  inputs:
+    expansion_length: 140 ft
+    hottest: 48.888888888888886 degC
+    coldest: -34.44444444444444 degC
+    setting_temperature: 20.0 degC
+    load_factor: 1.2
+    skew_angle: 0 deg
+    joint_type: finger_plate
+    gaps: 2
+    least_opening: 1 in
+  expect_error: missing_input
+- id: G-7648-V7
+  title: Set above the hottest temperature
+  kind: reject
+  source: The temperatures are not in order.
+  inputs:
+    expansion_length: 140 ft
+    hottest: 48.888888888888886 degC
+    coldest: -34.44444444444444 degC
+    setting_temperature: 60 degC
+    load_factor: 1.2
+    skew_angle: 0 deg
+    joint_type: single_gap
+    gaps: 2
+    least_opening: 1 in
+  expect_error: invalid_value

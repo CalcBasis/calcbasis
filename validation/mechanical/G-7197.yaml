@@ -1,0 +1,246 @@
+calculation: mechanical/G-7197
+cases:
+- id: G-7197-V1
+  title: Cross-frame angle with one bolted leg
+  kind: hand_calculation
+  source: A_n = 2900 − 24·10, U_e = max(1 − 28/225, 0.5). Own hand calculation after the formulas of volume 4.
+  inputs:
+    gross_area: 2900 mm^2
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    holes_in_path: 1
+    hole_diameter: 24 mm
+    thickness: 10 mm
+    eccentricity: 28 mm
+    connection_length: 225 mm
+    connected_area: 1450 mm^2
+    tension: 600 kN
+    length: 3.2 m
+    radius_of_gyration: 19.8 mm
+    member_type: bracing
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 838.432
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.715622
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 950.475
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 838.432
+        unit: kN
+        rel_tol: 1.0e-05
+      net_area:
+        value: 2660.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.875556
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 161.616
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7197-V2
+  title: Plate with staggered holes punched to full size
+  kind: hand_calculation
+  source: A_n = 6000 − 3·24·20 + 2·20·60²/(4·80).
+  inputs:
+    gross_area: 6000 mm^2
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    holes_in_path: 3
+    hole_diameter: 24 mm
+    thickness: 20 mm
+    diagonals: 2
+    pitch: 60 mm
+    gage: 80 mm
+    hole_making: punched
+    tension: 1400 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1623.24
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.862473
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1966.5
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 1623.24
+        unit: kN
+        rel_tol: 1.0e-05
+      net_area:
+        value: 5010.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7197-V3
+  title: Welded member
+  kind: hand_calculation
+  source: 'No holes and all parts connected: yielding governs.'
+  inputs:
+    gross_area: 8000 mm^2
+    yield_strength: 345 MPa
+    tensile_strength: 485 MPa
+    tension: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2622.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.762777
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 2622.0
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 3104.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_area:
+        value: 8000.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7197-V4
+  title: Connected area gives the lower limit
+  kind: hand_calculation
+  source: 1 − 60/100 = 0.4 is below A_con/A_g = 0.6.
+  inputs:
+    gross_area: 5000 mm^2
+    yield_strength: 250 MPa
+    tensile_strength: 400 MPa
+    eccentricity: 60 mm
+    connection_length: 100 mm
+    connected_area: 3000 mm^2
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 960.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1187.5
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 960.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_area:
+        value: 5000.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7197-V5
+  title: Slenderness at the limit for stress reversal
+  kind: boundary
+  source: L/r = 7000/50 = 140.
+  inputs:
+    gross_area: 8000 mm^2
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    length: 7 m
+    radius_of_gyration: 50 mm
+    member_type: main_reversal
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2622.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 2622.0
+        unit: kN
+        rel_tol: 1.0e-05
+      fracture_resistance:
+        value: 2880.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_area:
+        value: 8000.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      shear_lag:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 140.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7197-V6
+  title: Stagger without gage
+  kind: reject
+  source: pitch and gage are needed.
+  inputs:
+    gross_area: 6000 mm^2
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    holes_in_path: 2
+    hole_diameter: 24 mm
+    thickness: 20 mm
+    diagonals: 1
+  expect_error: missing_input
+- id: G-7197-V7
+  title: Connection shorter than the eccentricity
+  kind: reject
+  source: 1 − x_e/l_c would be negative.
+  inputs:
+    gross_area: 6000 mm^2
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    eccentricity: 60 mm
+    connection_length: 50 mm
+  expect_error: invalid_value

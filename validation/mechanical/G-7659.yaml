@@ -1,0 +1,174 @@
+calculation: mechanical/G-7659
+cases:
+- id: G-7659-V1
+  title: Span of 45 m with a skew of 45°
+  kind: hand_calculation
+  source: The difference is largest where the cross-frame meets the support of one girder.
+  inputs:
+    span: 45 m
+    skew: 45 deg
+    girder_spacing: 3.2 m
+    girder_depth: 1900 mm
+    deflection: 90 mm
+    unbraced_length: 6 m
+    first_offset: 3.2 m
+    layover_limit: 20 mm
+  expect:
+    warnings:
+    - square_cross_frames
+    results:
+      end_layover:
+        value: 12.16
+        unit: mm
+        rel_tol: 1.0e-05
+      end_twist:
+        value: 0.366693
+        unit: deg
+        rel_tol: 1.0e-05
+      span_layover:
+        value: 12.0414
+        unit: mm
+        rel_tol: 1.0e-05
+      span_twist:
+        value: 0.363116
+        unit: deg
+        rel_tol: 1.0e-05
+      differential_deflection:
+        value: 20.2802
+        unit: mm
+        rel_tol: 1.0e-05
+      least_offset:
+        value: 2850.0
+        unit: mm
+        rel_tol: 1.0e-05
+      offset_ratio:
+        value: 0.890625
+        unit: '1'
+        rel_tol: 1.0e-05
+      layover_ratio:
+        value: 0.608
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rotation:
+        value: 0.366693
+        unit: deg
+        rel_tol: 1.0e-05
+      girder_offset:
+        value: 3200.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7659-V2
+  title: Skew of 20°, cross-frames may follow the supports
+  kind: boundary
+  source: The limit for skewed cross-frames, so there is no warning.
+  inputs:
+    span: 30 m
+    skew: 20 deg
+    girder_spacing: 2.5 m
+    girder_depth: 1300 mm
+    deflection: 45 mm
+  expect:
+    no_warnings: true
+    results:
+      end_layover:
+        value: 2.27117
+        unit: mm
+        rel_tol: 1.0e-05
+      end_twist:
+        value: 0.100099
+        unit: deg
+        rel_tol: 1.0e-05
+      span_layover:
+        value: 2.26706
+        unit: mm
+        rel_tol: 1.0e-05
+      span_twist:
+        value: 0.0999176
+        unit: deg
+        rel_tol: 1.0e-05
+      differential_deflection:
+        value: 4.35973
+        unit: mm
+        rel_tol: 1.0e-05
+      least_offset:
+        value: 1950.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_rotation:
+        value: 0.27502
+        unit: deg
+        rel_tol: 1.0e-05
+      girder_offset:
+        value: 909.926
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7659-V3
+  title: Sharp skew with a cross-frame near the support
+  kind: boundary
+  source: Warnings square_cross_frames, cross_frame_too_near and large_layover.
+  inputs:
+    span: 60 m
+    skew: 60 deg
+    girder_spacing: 3.6 m
+    girder_depth: 2400 mm
+    deflection: 160 mm
+    unbraced_length: 7 m
+    first_offset: 1.5 m
+    layover_limit: 15 mm
+  expect:
+    warnings:
+    - cross_frame_too_near
+    - large_layover
+    - square_cross_frames
+    results:
+      end_layover:
+        value: 35.4724
+        unit: mm
+        rel_tol: 1.0e-05
+      end_twist:
+        value: 0.846841
+        unit: deg
+        rel_tol: 1.0e-05
+      span_layover:
+        value: 34.746
+        unit: mm
+        rel_tol: 1.0e-05
+      span_twist:
+        value: 0.8295
+        unit: deg
+        rel_tol: 1.0e-05
+      differential_deflection:
+        value: 52.119
+        unit: mm
+        rel_tol: 1.0e-05
+      least_offset:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      offset_ratio:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      layover_ratio:
+        value: 2.36483
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rotation:
+        value: 0.488924
+        unit: deg
+        rel_tol: 1.0e-05
+      girder_offset:
+        value: 6235.38
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7659-V4
+  title: Skew longer than the span
+  kind: reject
+  source: The two girders would share no cross-frame.
+  inputs:
+    span: 5 m
+    skew: 70 deg
+    girder_spacing: 3 m
+    girder_depth: 900 mm
+    deflection: 5 mm
+  expect_error: out_of_scope

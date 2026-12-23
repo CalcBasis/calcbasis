@@ -1,0 +1,315 @@
+calculation: mechanical/G-7618
+cases:
+- id: G-7618-V1
+  title: 'Design example 5: pier diaphragm of girder G2'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 25, section 7.12.1: shear flows 0.129 and 2.43 kip/in, stresses 2.56, 15.46, 18.02
+    and 12.66 ksi, principal stress 25.43 ksi, shear resistance 2,262 kip. The combined stress is 33.7 ksi, because
+    the example drops the sign of the smaller principal stress.'
+  inputs:
+    noncomposite_shear: 2574.408259832014 kN
+    composite_shear: 3678.6792758204333 kN
+    diaphragm_depth: 1981.1999999999998 mm
+    diaphragm_thickness: 25.4 mm
+    yield_strength: 344.73786465841806 MPa
+    noncomposite_torque: 235.5733685225808 kN*m
+    noncomposite_area: 5203215.399999999 mm^2
+    composite_torque: 4830.779349904779 kN*m
+    composite_area: 5673537.04 mm^2
+    bearing_eccentricity: 552.4499999999999 mm
+    inertia: 3311745.3377864 cm^4
+    extreme_distance: 975.106 mm
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.673682
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.533179
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 232.244
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 10061.9
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 124.26
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsion_shear_stress:
+        value: 17.6522
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear_stress:
+        value: 106.608
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear:
+        value: 5364.78
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 87.265
+        unit: MPa
+        rel_tol: 1.0e-05
+      diaphragm_moment:
+        value: 2963.77
+        unit: kN*m
+        rel_tol: 1.0e-05
+      principal_tension:
+        value: 175.331
+        unit: MPa
+        rel_tol: 1.0e-05
+      principal_compression:
+        value: -88.0657
+        unit: MPa
+        rel_tol: 1.0e-05
+      noncomposite_shear_flow:
+        value: 22.6373
+        unit: N/mm
+        rel_tol: 1.0e-05
+      composite_shear_flow:
+        value: 425.729
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-7618-V2
+  title: Shear without torsion or bending
+  kind: hand_calculation
+  source: τ = 3000 kN/(1800·20 mm²), σ_c = √3·τ.
+  inputs:
+    noncomposite_shear: 1000 kN
+    composite_shear: 2000 kN
+    diaphragm_depth: 1800 mm
+    diaphragm_thickness: 20 mm
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.41837
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.416458
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 144.338
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 7203.6
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsion_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bending_shear_stress:
+        value: 83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      principal_tension:
+        value: 83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      principal_compression:
+        value: -83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      noncomposite_shear_flow:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+      composite_shear_flow:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+- id: G-7618-V3
+  title: Thin diaphragm with large torque
+  kind: hand_calculation
+  source: 'The combined stress is above F_y: the warning overstressed is given.'
+  inputs:
+    noncomposite_shear: 2500 kN
+    composite_shear: 3500 kN
+    diaphragm_depth: 1800 mm
+    diaphragm_thickness: 16 mm
+    yield_strength: 345 MPa
+    noncomposite_torque: 800 kN*m
+    noncomposite_area: 4500000.0 mm^2
+    composite_torque: 6000 kN*m
+    composite_area: 5500000.0 mm^2
+    bearing_eccentricity: 550 mm
+    inertia: 2500000.0 cm^4
+    extreme_distance: 950 mm
+    shear_buckling_ratio: 0.85
+  expect:
+    warnings:
+    - overstressed
+    results:
+      stress_ratio:
+        value: 1.08654
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.99178
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 374.857
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 4898.45
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 208.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsion_shear_stress:
+        value: 39.6465
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear_stress:
+        value: 168.687
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear:
+        value: 4858.18
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 101.536
+        unit: MPa
+        rel_tol: 1.0e-05
+      diaphragm_moment:
+        value: 2672.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      principal_tension:
+        value: 265.198
+        unit: MPa
+        rel_tol: 1.0e-05
+      principal_compression:
+        value: -163.662
+        unit: MPa
+        rel_tol: 1.0e-05
+      noncomposite_shear_flow:
+        value: 88.8889
+        unit: N/mm
+        rel_tol: 1.0e-05
+      composite_shear_flow:
+        value: 545.455
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-7618-V4
+  title: No load before the deck acts
+  kind: boundary
+  source: V_1 = 0 leaves only the composite stage.
+  inputs:
+    noncomposite_shear: 0 kN
+    composite_shear: 2500 kN
+    diaphragm_depth: 1600 mm
+    diaphragm_thickness: 20 mm
+    yield_strength: 345 MPa
+    composite_torque: 1500 kN*m
+    composite_area: 5000000.0 mm^2
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.392222
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.352949
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 135.316
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 6403.2
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 78.125
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsion_shear_stress:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear_stress:
+        value: 70.625
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_shear:
+        value: 2260.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      principal_tension:
+        value: 78.125
+        unit: MPa
+        rel_tol: 1.0e-05
+      principal_compression:
+        value: -78.125
+        unit: MPa
+        rel_tol: 1.0e-05
+      noncomposite_shear_flow:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+      composite_shear_flow:
+        value: 150.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+- id: G-7618-V5
+  title: Torque without enclosed area
+  kind: reject
+  source: composite_area is needed.
+  inputs:
+    noncomposite_shear: 1000 kN
+    composite_shear: 2000 kN
+    diaphragm_depth: 1800 mm
+    diaphragm_thickness: 20 mm
+    yield_strength: 345 MPa
+    composite_torque: 500 kN*m
+  expect_error: missing_input
+- id: G-7618-V6
+  title: Shear smaller than its torsional part
+  kind: reject
+  source: q·D = 1080 kN is above 1000 kN.
+  inputs:
+    noncomposite_shear: 0 kN
+    composite_shear: 1000 kN
+    diaphragm_depth: 1800 mm
+    diaphragm_thickness: 20 mm
+    yield_strength: 345 MPa
+    composite_torque: 6000 kN*m
+    composite_area: 5000000.0 mm^2
+  expect_error: invalid_value

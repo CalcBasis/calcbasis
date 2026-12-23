@@ -1,0 +1,221 @@
+calculation: mechanical/G-7656
+cases:
+- id: G-7656-V1
+  title: Crack in the middle of a wide plate
+  kind: cross_check
+  source: The closed form of equation 3.5-2 against a numerical integration of the growth law.
+  inputs:
+    initial_crack: 0.5 in
+    crack_position: center
+    stress_range: 10 ksi
+    final_crack: 3 in
+  expect:
+    no_warnings: true
+    results:
+      cycles:
+        value: 1180740.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_length:
+        value: 76.2
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 9.73825
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+      category_constant:
+        value: 387001000000.0
+        unit: MPa^3
+        rel_tol: 1.0e-05
+- id: G-7656-V2
+  title: Edge crack up to the critical length
+  kind: cross_check
+  source: Toughness of 60 ksi√in and a peak stress of 30 ksi, 2,000 cycles per day, inspection after 5 years.
+  inputs:
+    initial_crack: 0.25 in
+    crack_position: edge
+    stress_range: 4 ksi
+    toughness: 65.93060964652528 MPa*m^0.5
+    peak_stress: 30 ksi
+    cycles_per_day: 2000
+    interval: 5
+  expect:
+    no_warnings: true
+    results:
+      cycles:
+        value: 11178000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 15.3124
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_length:
+        value: 25.7815
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_crack:
+        value: 25.7815
+        unit: mm
+        rel_tol: 1.0e-05
+      crack_after_interval:
+        value: 9.09618
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 27.579
+        unit: MPa
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 4.36273
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+      category_constant:
+        value: 234478000000.0
+        unit: MPa^3
+        rel_tol: 1.0e-05
+- id: G-7656-V3
+  title: Stress spectrum at a weld toe
+  kind: cross_check
+  source: The effective range is the cube root of the weighted cubes.
+  inputs:
+    initial_crack: 0.1 in
+    crack_position: edge
+    local_factor: 1.3
+    spectrum:
+    - range: 2 ksi
+      share: 0.6
+    - range: 4 ksi
+      share: 0.3
+    - range: 7 ksi
+      share: 0.1
+    final_crack: 1.5 in
+    cycles_per_day: 850
+  expect:
+    no_warnings: true
+    results:
+      cycles:
+        value: 13005300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 41.9188
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 26.7347
+        unit: MPa
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 3.47719
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+      category_constant:
+        value: 248511000000.0
+        unit: MPa^3
+        rel_tol: 1.0e-05
+- id: G-7656-V4
+  title: Inspection interval beyond the life
+  kind: boundary
+  source: Warning interval_too_long.
+  inputs:
+    initial_crack: 1 in
+    crack_position: center
+    stress_range: 8 ksi
+    final_crack: 4 in
+    cycles_per_day: 3000
+    interval: 30
+  expect:
+    warnings:
+    - interval_too_long
+    results:
+      cycles:
+        value: 1377850.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 1.25831
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_length:
+        value: 101.6
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 55.1581
+        unit: MPa
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 11.0176
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+      category_constant:
+        value: 231221000000.0
+        unit: MPa^3
+        rel_tol: 1.0e-05
+- id: G-7656-V5
+  title: Critical length shorter than the wanted length
+  kind: boundary
+  source: The critical length governs.
+  inputs:
+    initial_crack: 0.5 in
+    crack_position: center
+    stress_range: 6 ksi
+    final_crack: 12 in
+    toughness: 49.44795723489397 MPa*m^0.5
+    peak_stress: 33 ksi
+  expect:
+    no_warnings: true
+    results:
+      cycles:
+        value: 3234110.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_length:
+        value: 30.0684
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_crack:
+        value: 30.0684
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 41.3685
+        unit: MPa
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 5.84295
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+      category_constant:
+        value: 228963000000.0
+        unit: MPa^3
+        rel_tol: 1.0e-05
+- id: G-7656-V6
+  title: First crack longer than the final crack
+  kind: reject
+  source: No growth is left.
+  inputs:
+    initial_crack: 0.5 in
+    crack_position: center
+    stress_range: 10 ksi
+    final_crack: 10 mm
+  expect_error: invalid_value
+- id: G-7656-V7
+  title: No final crack
+  kind: reject
+  source: The end of the growth is unknown.
+  inputs:
+    initial_crack: 0.5 in
+    crack_position: center
+    stress_range: 10 ksi
+  expect_error: missing_input
