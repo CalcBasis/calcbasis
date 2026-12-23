@@ -2343,6 +2343,12 @@ CATALOG_CHANGES = {
     'mechanical/G-1321': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
     ],
+    'mechanical/G-1315': [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/G-8501': [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/V-6602': [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release."},
     ],
@@ -4288,6 +4294,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-9405": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 314},
+    ],
+    "mechanical/G-4608": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 508},
+    ],
+    "mechanical/G-7111": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 508},
+    ],
+    "mechanical/G-7115": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 508},
     ],
     "mechanical/G-4607": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 508},

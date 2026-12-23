@@ -2330,6 +2330,8 @@ _PLANNED = (
         methods=('section properties from the outline of the shape',),
         keywords=('Chinese angle steel dimensions', 'GB/T 706 angle table', 'L100x100x10 GB section properties', 'L125x80x10 unequal angle GB', '国标 角钢', '国标 等边角钢 截面特性', '国标 不等边角钢 规格表'),
         related=('mechanical/G-1310', 'mechanical/G-1204', 'mechanical/G-1214', 'mechanical/G-1314'),
+    ),
+    PlannedCalculation(
         id="mechanical/M-1001",
         name="Standard tolerance IT01 to IT18 of a nominal size (ISO 286-1)",
         tier="cloud",
@@ -2748,6 +2750,30 @@ _PLANNED = (
         methods=("ISO 3601 metric sizes and groove dimensions",),
         keywords=("O-ring size chart", "O-ring selection", "O-ring groove dimensions", "ISO 3601", "IS 9975", "o ring for piston", "o ring for rod", "face seal o ring groove", "O 形圈尺寸", "O 形圈选型", "O 形圈沟槽尺寸", "密封圈规格", "GB/T 3452.1", "GB/T 3452.3",),
         related=("mechanical/M-8204", "mechanical/M-8207",),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1315',
+        name='Chinese square and rectangular steel tubes (cold formed): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Section properties and weight of 287 Chinese cold-formed square and rectangular hollow sections, calculated from the nominal size with rounded corners.'
+        ),
+        methods=('section properties of a rounded rectangular tube',),
+        keywords=('Chinese square tube section properties', 'Chinese rectangular hollow section', 'GB/T 6728 hollow section table', 'square tube 200x200x8 weight', 'cold formed square tube China', '国标 方管 截面特性', '国标 矩形管 规格表', '方矩管 理论重量', '冷弯空心型钢 惯性矩'),
+        related=('mechanical/G-1202', 'mechanical/G-1203', 'mechanical/G-1201', 'mechanical/G-1313'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8501',
+        name='Expected steel strength for seismic design, Ry and Rt (AISC 341)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'R_y and R_t of American structural steels in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.'
+        ),
+        methods=('ANSI/AISC 341, R_y and R_t as quoted in published tables',),
+        keywords=('Ry Rt AISC 341', 'expected yield stress RyFy', 'expected tensile strength RtFu', 'Ry for A992', 'Ry for A500 HSS brace', 'expected plastic moment RyMp', 'AISC 341 table A3.2', '预期强度系数 Ry Rt', '美标 抗震 预期屈服强度'),
+        related=('mechanical/G-8503', 'mechanical/G-1101', 'mechanical/G-1407'),
     ),
 )  # fmt: skip
 

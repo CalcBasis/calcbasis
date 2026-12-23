@@ -8942,4 +8942,59 @@ STEEL = {
             r"\frac{M_x / Z_x + M_y / Z_y - N / A}{f_t} \le 1, \quad \frac{Q}{A_w f_s} \le 1",
         ],
     },
+    "mechanical/G-4608": {
+        "group": "steel-combined",
+        "slug": "g-4608-sp-member-design",
+        "featured_case": "G-4608-V1",
+        "guidance": (
+            "Use this to check a rolled I-section by the Russian steel code SP 16.13330, the update of SNiP II-23-81. Enter the design resistance R_y of the steel, the section properties and the effective lengths. The result gives the buckling factor φ, the lateral buckling factor φ_b and the capacities. Compression with bending at the same time is not covered."
+        ),
+        "formulas_latex": [
+            r"\bar\lambda = \frac{l}{i} \sqrt{\frac{R_y}{E}}",
+            r"\varphi = \frac{0.5 \left( \delta - \sqrt{\delta^2 - 39.48 \bar\lambda^2} \right)}{\bar\lambda^2}",
+            r"\delta = 9.87 (1 - a + b \bar\lambda) + \bar\lambda^2",
+            r"\begin{aligned} \text{type a:} &\ a = 0.03,\ b = 0.06 \\ \text{type b:} &\ a = 0.04,\ b = 0.09 \\ \text{type c:} &\ a = 0.04,\ b = 0.14 \end{aligned}",
+            r"N_b = \varphi A R_y \gamma_c, \quad N_t = A_n R_y \gamma_c",
+            r"\alpha = 1.54 \frac{I_t}{I_y} \left( \frac{l_{ef}}{h} \right)^2",
+            r"\varphi_1 = \psi \frac{I_y}{I_x} \left( \frac{h}{l_{ef}} \right)^2 \frac{E}{R_y}",
+            r"\varphi_b = \begin{cases} \varphi_1 & \varphi_1 \le 0.85 \\ 0.68 + 0.21 \varphi_1 \le 1 & \varphi_1 > 0.85 \end{cases}",
+            r"M_b = \varphi_b W_x R_y \gamma_c",
+            r"\psi = 1.60 + 0.08 \alpha \quad (\text{uniform load, compression flange},\ \alpha \le 40)",
+        ],
+    },
+    "mechanical/G-7111": {
+        "group": "steel-cold-formed",
+        "slug": "g-7111-aisi-bending-web-crippling",
+        "featured_case": "G-7111-V1",
+        "guidance": (
+            "Use this at a support or a point load of a cold-formed beam, where a moment and a concentrated load act on the same web. Enter the nominal web crippling strength and the nominal moment strength. Choose nested_z for purlins that overlap at the support. The available moment can come from mechanical/G-7106."
+        ),
+        "formulas_latex": [
+            r"0.91 \frac{P}{P_n} + \frac{M}{M_{no}} \le 1.33 \phi \quad (\text{single web})",
+            r"0.88 \frac{P}{P_n} + \frac{M}{M_{no}} \le 1.46 \phi \quad (\text{back to back})",
+            r"0.86 \frac{P}{P_n} + \frac{M}{M_{no}} \le 1.65 \phi \quad (\text{nested Z})",
+            r"\phi = 0.90\ \text{(LRFD)}, \quad \frac{1}{\Omega} = \frac{1}{1.70}\ \text{(ASD)}",
+            r"M \le M_{ao} = \phi_b M_{no},\ \phi_b = 0.90\ \text{or}\ \tfrac{1}{1.67}; \quad P \le P_a",
+        ],
+    },
+    "mechanical/G-7115": {
+        "group": "steel-cold-formed",
+        "slug": "g-7115-aisi-web-shear",
+        "featured_case": "G-7115-V1",
+        "guidance": (
+            "Use this for the shear strength of the web of a cold-formed C-, Z- or built-up beam by AISI S100-16. Add a hole depth for studs with punchouts, or the spacing of transverse stiffeners. Add a moment and the nominal moment strength to check shear and bending together."
+        ),
+        "formulas_latex": [
+            r"V_y = 0.6 h t F_y",
+            r"V_{cr} = h t \frac{\pi^2 E k_v}{12 (1 - \mu^2) (h/t)^2}",
+            r"k_v = \begin{cases} 5.34 & \text{no stiffeners} \\ 4.00 + 5.34 / (a/h)^2 & a/h \le 1 \\ 5.34 + 4.00 / (a/h)^2 & a/h > 1 \end{cases}",
+            r"V_n = \begin{cases} V_y & \lambda_v \le 0.815 \\ 0.815 \sqrt{V_{cr} V_y} & 0.815 < \lambda_v \le 1.227 \\ V_{cr} & \lambda_v > 1.227 \end{cases}",
+            r"\begin{aligned} V_n &= \left[ 1 - 0.15 \left( \frac{V_{cr}}{V_y} \right)^{0.4} \right] \left( \frac{V_{cr}}{V_y} \right)^{0.4} V_y \\ &\quad (\text{stiffeners},\ a/h \le 2,\ \lambda_v > 0.776) \end{aligned}",
+            r"q_s = \frac{c}{54 t} \quad (5 \le c/t < 54)",
+            r"c = \frac{h}{2} - \frac{d_h}{2.83}\ \text{(circular)}, \quad \frac{h}{2} - \frac{d_h}{2}\ \text{(noncircular)}",
+            r"\begin{aligned} V_a &= \phi_v V_n\ \text{or}\ \frac{V_n}{\Omega_v} \\ \phi_v &= 0.95\ \text{(LRFD)},\ 0.80\ \text{(LSD)}, \quad \Omega_v = 1.60 \end{aligned}",
+            r"\left( \frac{M}{M_{ao}} \right)^2 + \left( \frac{V}{V_a} \right)^2 \le 1 \quad (\text{no stiffeners})",
+            r"\begin{aligned} &0.6 \frac{M}{M_{ao}} + \frac{V}{V_a} \le 1.3 \\ &(\text{stiffeners},\ M/M_{ao} > 0.5,\ V/V_a > 0.7) \end{aligned}",
+        ],
+    },
 }

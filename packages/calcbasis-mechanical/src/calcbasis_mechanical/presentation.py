@@ -2947,6 +2947,20 @@ PIPING = {
             "Use this to get the dimensions, weight, centroid and section properties of a Chinese equal or unequal angle, for example L100x100x10. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1315": {
+        "group": "steel-sections",
+        "slug": "g-1315-chinese-hollow-sections",
+        "guidance": (
+            "Use this to get the weight and section properties of a Chinese square or rectangular steel tube, named by depth, width and wall, for example 200x100x6. The tubes are cold formed, so the corners are rounded. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8501": {
+        "group": "steel-systems",
+        "slug": "g-8501-expected-steel-strength",
+        "guidance": (
+            "Use this for the ratios R_y and R_t of American steels in seismic design, for example 1.1 for A992 or 1.3 for an A500 grade C brace. Choose the edition of AISC 341. Add an area or a plastic modulus to get the expected yield force or moment. The forces of a whole brace are in mechanical/G-8503. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
