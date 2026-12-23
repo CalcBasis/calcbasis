@@ -59,7 +59,7 @@ register(
             "IS 8147 slenderness limit aluminium tie strut",
             "aluminium deflection limit purlin mullion span/175",
             "minimum thickness aluminium section 1.2 mm",
-            "铝合金 印标 长细比限值 挠度限值",
+            "铝合金 印标 长细比 挠度 壁厚",
             "铝合金 IS 8147 最小壁厚",
         ),
         inputs=(

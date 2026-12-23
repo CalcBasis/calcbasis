@@ -225,7 +225,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "aluminium permissible stress increase wind earthquake erection",
         "印标铝合金许用应力提高系数",
     ),
-    "mechanical/A-1010": ("aluminium mullion purlin deflection limit IS 8147", "印标铝合金挠度限值"),
+    "mechanical/A-1010": ("aluminium mullion purlin deflection limit IS 8147", "印标铝合金构件挠度"),
     "mechanical/A-1113": ("aluminium permissible stress proof stress appendix F", "印标铝合金许用应力推导"),
     "mechanical/A-1201": ("aluminium strength lost by welding", "铝合金焊接强度降低"),
     "mechanical/A-1202": ("soft zone width beside an aluminium weld", "铝焊缝软化区宽度"),
