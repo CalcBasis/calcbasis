@@ -9576,4 +9576,76 @@ STEEL = {
             r"V_{bp} = \frac{V_e}{N} \frac{t_p}{t_w + t_p}",
         ],
     },
+    "mechanical/G-7146": {
+        "group": "steel-cold-formed",
+        "slug": "g-7146-perforated-shear-wall",
+        "featured_case": "G-7146-V1",
+        "guidance": (
+            "Use this for a sheathed wall with doors or windows that has hold-downs only at its two ends. Take the unit strength of the sheathing from tests or from mechanical/G-7133. A wall without openings, or with a hold-down at every segment, is checked segment by segment."
+        ),
+        "formulas_latex": [
+            r"V_n = C_a v_n L_{eff}",
+            r"C_a = \frac{F L}{\Sigma L_i} \le 1, \quad F = \frac{r}{3 - 2 r}",
+            r"r = \frac{1}{1 + \frac{A_o}{h \Sigma L_i}}, \quad A_o = h_o (L - \Sigma L_i)",
+            r"L_{eff} = \Sigma L_i \min \left( 1, \frac{2 L_i}{h} \right)",
+            r"V_a = 0.65 V_n\ \text{(LRFD)},\ 0.70 V_n\ \text{(LSD)},\ \frac{V_n}{2.00}\ \text{(ASD)}",
+            r"v = \frac{V}{C_a \Sigma L_i}, \quad C = \frac{V h}{C_a \Sigma L_i}",
+        ],
+    },
+    "mechanical/G-7147": {
+        "group": "steel-cold-formed",
+        "slug": "g-7147-truss-web-member",
+        "featured_case": "G-7147-V1",
+        "guidance": (
+            "Use this for diagonals and verticals of light steel trusses that are screwed back-to-back to the chord. The strengths come from mechanical/G-7118 and mechanical/G-7119. Check the chord at the joint with mechanical/G-7150."
+        ),
+        "formulas_latex": [
+            r"\eta_1 = \frac{R P}{P_a} + \frac{C_{my} R P e}{M_{ay} \alpha_y} \le 1",
+            r"R = - \left( \frac{L / r_y}{173} \right)^2 + \frac{L / r_y}{88} - 0.22 \ge 0.6",
+            r"\alpha_y = 1 - \frac{c P}{P_{Ey}}, \quad c = 1.80\ \text{(ASD)},\ 1.0\ \text{(LRFD, LSD)}",
+            r"P_{Ey} = \frac{\pi^2 E A}{(L / r_y)^2}, \quad E = 203000\ \text{MPa}",
+            r"\eta = \max \left( \eta_1, \frac{P}{P_a} \right)",
+        ],
+    },
+    "mechanical/G-7148": {
+        "group": "steel-cold-formed",
+        "slug": "g-7148-truss-gusset-plate",
+        "featured_case": "G-7148-V1",
+        "guidance": (
+            "Use this for flat gusset plates of 1.4 to 2.6 mm at the heel or ridge of a light steel truss. The fasteners come from mechanical/G-7120. For plates of hot-rolled trusses use the gusset calculations of the joint group."
+        ),
+        "formulas_latex": [
+            r"P_n = R_g b t F_y",
+            r"R_g = 0.47 \frac{W_{min}}{L_{eff}} + 0.3\ \left( \frac{W_{min}}{L_{eff}} \le 1.5 \right),\ 1.0\ \text{above}",
+            r"W_{min} = \min(W_p, g + 2 l_c \tan 30^\circ)",
+            r"b = \rho W_{min}, \quad \rho = 1\ (\lambda \le 0.673),\ \frac{1 - 0.22 / \lambda}{\lambda}\ \text{above}",
+            r"\lambda = \sqrt{\frac{F_y}{F_{cr}}}, \quad F_{cr} = \frac{4 \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{W_{min}} \right)^2",
+            r"P_a = 0.60 P_n\ \text{(LRFD)},\ 0.50 P_n\ \text{(LSD)},\ \frac{P_n}{2.50}\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7149": {
+        "group": "steel-cold-formed",
+        "slug": "g-7149-coped-truss-heel",
+        "featured_case": "G-7149-V1",
+        "guidance": (
+            "Use this where the flange of a C-shaped chord is cut back at the support or at a pitch break. Take the web crippling strength without cope from mechanical/G-7116 and the bearing stiffener from mechanical/G-7126."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &I_{min} \ge 6.7\ \text{cm}^4:\ R_a = R V_{a0} \\ &R = 0.976 - \frac{0.556 c}{h} - \frac{0.532 d_c}{h} \le 1 \end{aligned}",
+            r"\begin{aligned} &I_{min} < 6.7\ \text{cm}^4:\ R_a = R P_{a0} \\ &R = 1.036 - \frac{0.668 c}{h} - \frac{0.0505 d_c}{h} \le 1 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7150": {
+        "group": "steel-cold-formed",
+        "slug": "g-7150-truss-chord-panel-point",
+        "featured_case": "G-7150-V1",
+        "guidance": (
+            "Use this where a purlin or another load presses on the C-shaped compression chord at a panel point. The nominal strengths come from mechanical/G-7118, mechanical/G-7119 and mechanical/G-7116, before any safety or resistance factor."
+        ),
+        "formulas_latex": [
+            r"\Sigma = \frac{P}{P_{no}} + \frac{M_x}{M_{nxo}} + \frac{R}{R_n} \le \Sigma_{lim}",
+            r"\Sigma_{lim} = \frac{1.49}{1.95}\ \text{(ASD)},\ 1.49 \cdot 0.85\ \text{(LRFD)},\ 1.49 \cdot 0.80\ \text{(LSD)}",
+            r"\eta = \frac{\Sigma}{\Sigma_{lim}}",
+        ],
+    },
 }
