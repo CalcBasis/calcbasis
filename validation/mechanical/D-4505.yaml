@@ -1,0 +1,161 @@
+calculation: mechanical/D-4505
+cases:
+- id: D-4505-P1
+  title: Paste on two drums under air
+  kind: published
+  source: 'NPTEL course 103103027, module 4, exercise 1: air of 1.5 m/s and 350 - 22 mm of mercury; film surface 3.02 m²,
+    drums of 4.368 m² together and 562 mm. The coefficient is set so high here that the air decides, as in the source.'
+  inputs:
+    feed_rate: 100 kg/h
+    initial_moisture: 0.6
+    final_moisture: 0.1
+    solid_specific_heat: 2300 J/(kg*K)
+    feed_temperature: 30 degC
+    film_temperature: 70 degC
+    steam_temperature: 100 degC
+    coefficient: 2000 W/(m**2*K)
+    wetted_share: 0.6913919413919414
+    air_velocity: 1.5 m/s
+    vapor_pressure_difference: 43.729743 kPa
+  expect:
+    no_warnings: true
+    results:
+      area_for_vapor:
+        value: 3.02
+        unit: m**2
+        rel_tol: 0.015
+      film_area:
+        value: 3.02
+        unit: m**2
+        rel_tol: 0.015
+      drum_surface:
+        value: 4.368
+        unit: m**2
+        rel_tol: 0.015
+      drum_diameter:
+        value: 562.0
+        unit: mm
+        rel_tol: 0.008
+- id: D-4505-V1
+  title: Heat decides
+  kind: cross_check
+  source: Latent heat from the iapws package. The speed lays 100 kg/h of a film of 0.3 mm and 1100 kg/m³ on the drums.
+  inputs:
+    feed_rate: 100 kg/h
+    initial_moisture: 0.6
+    final_moisture: 0.1
+    solid_specific_heat: 2300 J/(kg*K)
+    feed_temperature: 30 degC
+    film_temperature: 70 degC
+    steam_temperature: 100 degC
+    coefficient: 800 W/(m**2*K)
+    wetted_share: 0.7
+    film_thickness: 0.3 mm
+    film_density: 1100 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 55.5555556
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 39.8172235
+        unit: kW
+        rel_tol: 1.0e-05
+      area_for_heat:
+        value: 1.65905098
+        unit: m**2
+        rel_tol: 1.0e-05
+      drum_surface:
+        value: 2.37007283
+        unit: m**2
+        rel_tol: 1.0e-05
+      drum_diameter:
+        value: 414.075534
+        unit: mm
+        rel_tol: 1.0e-05
+      speed:
+        value: 2.13094931
+        unit: rpm
+        rel_tol: 1.0e-05
+      contact_time:
+        value: 19.7095256
+        unit: s
+        rel_tol: 1.0e-05
+      evaporation_per_area:
+        value: 33.4863462
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-05
+- id: D-4505-B1
+  title: One drum fully covered
+  kind: boundary
+  source: The film surface is the drum surface.
+  inputs:
+    feed_rate: 100 kg/h
+    initial_moisture: 0.6
+    final_moisture: 0.1
+    solid_specific_heat: 2300 J/(kg*K)
+    feed_temperature: 30 degC
+    film_temperature: 70 degC
+    steam_temperature: 100 degC
+    coefficient: 800 W/(m**2*K)
+    wetted_share: 1
+    drums: 1
+    length_ratio: 1
+  expect:
+    results:
+      drum_surface:
+        value: 1.65905098
+        unit: m**2
+        rel_tol: 1.0e-05
+      drum_length:
+        value: 0.726699614
+        unit: m
+        rel_tol: 1.0e-05
+- id: D-4505-R1
+  title: Film hotter than the steam
+  kind: reject
+  source: No heat would flow.
+  inputs:
+    feed_rate: 100 kg/h
+    initial_moisture: 0.6
+    final_moisture: 0.1
+    solid_specific_heat: 2300 J/(kg*K)
+    feed_temperature: 30 degC
+    film_temperature: 110 degC
+    steam_temperature: 100 degC
+    coefficient: 800 W/(m**2*K)
+    wetted_share: 0.6913919413919414
+  expect_error: out_of_scope
+- id: D-4505-R2
+  title: Air velocity alone
+  kind: reject
+  source: The pressure difference is missing.
+  inputs:
+    feed_rate: 100 kg/h
+    initial_moisture: 0.6
+    final_moisture: 0.1
+    solid_specific_heat: 2300 J/(kg*K)
+    feed_temperature: 30 degC
+    film_temperature: 70 degC
+    steam_temperature: 100 degC
+    coefficient: 800 W/(m**2*K)
+    wetted_share: 0.6913919413919414
+    air_velocity: 1.5 m/s
+  expect_error: missing_input
+- id: D-4505-R3
+  title: Product wetter than the feed
+  kind: reject
+  source: This is no drying.
+  inputs:
+    feed_rate: 100 kg/h
+    initial_moisture: 0.6
+    final_moisture: 0.7
+    solid_specific_heat: 2300 J/(kg*K)
+    feed_temperature: 30 degC
+    film_temperature: 70 degC
+    steam_temperature: 100 degC
+    coefficient: 800 W/(m**2*K)
+    wetted_share: 0.6913919413919414
+  expect_error: invalid_value

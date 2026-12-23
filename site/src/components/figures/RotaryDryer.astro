@@ -1,0 +1,20 @@
+---
+/** An inclined turning shell with flights. Slots: F (feed), P (product), G2, G1 (gas in and out), t2, t1 (gas temperatures), tS1, tS2 (solid), L, D, S (slope), N (speed), Q (heat), n1, n2, n3 (zones), tA, tB (gas between zones), y (filling). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 300" role="img" aria-label="An inclined shell turns slowly; the material falls through hot gas that flows the other way.">
+  <Defs />
+
+  <g transform="rotate(3 240 140)"><rect x="80" y="92" width="320" height="92" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M81 168 Q240 160 399 170 V183 H81 Z" fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1" />
+  <g fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1"><circle cx="110" cy="108" r="3" /><circle cx="141" cy="145" r="3" /><circle cx="172" cy="132" r="3" /><circle cx="203" cy="119" r="3" /><circle cx="234" cy="156" r="3" /><circle cx="265" cy="143" r="3" /><circle cx="296" cy="130" r="3" /><circle cx="327" cy="117" r="3" /><circle cx="358" cy="154" r="3" /><circle cx="389" cy="141" r="3" /></g>
+  <g fill="#fff" stroke="#14232b" stroke-width="2"><rect x="136" y="84" width="16" height="108" /><rect x="326" y="84" width="16" height="108" /></g>
+  {l.n1 && <g stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 4"><line x1="172" y1="92" x2="172" y2="184" /><line x1="306" y1="92" x2="306" y2="184" /></g>}</g>
+  <g fill="#fff" stroke="#14232b" stroke-width="1.5"><circle cx="140" cy="200" r="11" /><circle cx="330" cy="211" r="11" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="466" y1="140" x2="412" y2="140" marker-end="url(#af)" /><line x1="70" y1="116" x2="18" y2="116" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M44 58 H92 V96" marker-end="url(#ah)" /><path d="M392 196 V236" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <line x1="78" y1="258" x2="398" y2="258" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.D && <><line x1="256" y1="96" x2="252" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" /></>}{l.y && <line x1="222" y1="172" x2="210" y2="193" />}{l.N && <path d="M222 74 A30 12 0 0 1 270 76" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.F} x={36} y={50} anchor="end" /><Sym s={l.P} x={402} y={232} /><Sym s={l.G2} x={448} y={130} anchor="middle" /><Sym s={l.t2} x={448} y={162} anchor="middle" /><Sym s={l.G1} x={42} y={106} anchor="middle" /><Sym s={l.t1} x={42} y={138} anchor="middle" /><Sym s={l.tS1} x={100} y={54} /><Sym s={l.tS2} x={402} y={254} /><Sym s={l.L} x={238} y={278} anchor="middle" /><Sym s={l.D} x={264} y={132} /><Sym s={l.S} x={116} y={250} anchor="middle" /><Sym s={l.N} x={280} y={76} /><Sym s={l.n1} x={112} y={150} anchor="middle" /><Sym s={l.n2} x={238} y={134} anchor="middle" /><Sym s={l.n3} x={362} y={140} anchor="middle" /><Sym s={l.tA} x={170} y={78} anchor="middle" /><Sym s={l.tB} x={308} y={84} anchor="middle" /><Sym s={l.Ua} x={200} y={132} anchor="middle" /><Sym s={l.y} x={200} y={206} anchor="middle" /></g>
+</svg>

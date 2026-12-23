@@ -1,0 +1,102 @@
+calculation: mechanical/D-2408
+cases:
+- id: D-2408-P1
+  title: Drum of the example
+  kind: published
+  source: 'NPTEL course 103103027, module 3: 2.57 m³/s of vapour, 1050 and 0.757 kg/m³, wire mesh with 1.3: 3.087 m², 1.98
+    m wide and 4 x 0.788 = 3.152 m high.'
+  inputs:
+    vapor_flow: 7003.764 kg/h
+    liquid_density: 1050 kg/m**3
+    vapor_density: 0.757 kg/m**3
+    tube_sheet_diameter: 788 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 3.087
+        unit: m**2
+        rel_tol: 0.001
+      diameter:
+        value: 1980.0
+        unit: mm
+        rel_tol: 0.002
+      height:
+        value: 3.152
+        unit: m
+        rel_tol: 1.0e-06
+      vapor_volume_flow:
+        value: 2.57
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: D-2408-V1
+  title: Vacuum evaporator
+  kind: cross_check
+  source: Density of saturated steam of 20 kPa from the iapws package.
+  inputs:
+    vapor_flow: 3000 kg/h
+    liquid_density: 1100 kg/m**3
+    absolute_pressure: 20 kPa
+    chosen_diameter: 2200 mm
+  expect:
+    no_warnings: true
+    results:
+      vapor_density_used:
+        value: 0.130750549
+        unit: kg/m**3
+        rel_tol: 0.0001
+      allowed_velocity:
+        value: 2.05078706
+        unit: m/s
+        rel_tol: 0.0001
+      diameter:
+        value: 1989.21805
+        unit: mm
+        rel_tol: 0.0001
+      chosen_velocity:
+        value: 1.67664064
+        unit: m/s
+        rel_tol: 0.0001
+      chosen_ratio:
+        value: 1.06282748
+        unit: '1'
+        rel_tol: 0.0001
+- id: D-2408-B1
+  title: Chosen drum too narrow
+  kind: boundary
+  source: The vapour is faster than allowed.
+  inputs:
+    vapor_flow: 7003.764 kg/h
+    liquid_density: 1050 kg/m**3
+    vapor_density: 0.757 kg/m**3
+    tube_sheet_diameter: 788 mm
+    chosen_diameter: 1500 mm
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      chosen_velocity:
+        value: 1.4543225
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: D-2408-R1
+  title: Densities exchanged
+  kind: reject
+  source: The vapour cannot be heavier.
+  inputs:
+    vapor_flow: 7003.764 kg/h
+    liquid_density: 0.757 kg/m**3
+    vapor_density: 1050 kg/m**3
+    tube_sheet_diameter: 788 mm
+  expect_error: out_of_scope
+- id: D-2408-R2
+  title: Density and pressure
+  kind: reject
+  source: One of them is enough.
+  inputs:
+    vapor_flow: 7003.764 kg/h
+    liquid_density: 1050 kg/m**3
+    vapor_density: 0.757 kg/m**3
+    tube_sheet_diameter: 788 mm
+    absolute_pressure: 100 kPa
+  expect_error: invalid_value

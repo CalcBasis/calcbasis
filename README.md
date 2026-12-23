@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,029** in total: 2,614 open source, 415 closed source in the hosted service |
-| **Verification cases** | **17,442**: 1,417 from published literature, 7,476 hand calculations, 818 cross-checks, 3,343 boundary and 4,388 reject cases |
+| **Calculations** | **3,044** in total: 2,629 open source, 415 closed source in the hosted service |
+| **Verification cases** | **17,529**: 1,432 from published literature, 7,486 hand calculations, 831 cross-checks, 3,363 boundary and 4,417 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -476,37 +476,39 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 119 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 134 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 32 |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 35 |
 | [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 21 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 35 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 47 |
 | [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 24 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
 humidification, and the vapour pressure of water. Evaporators: properties of seawater and of salt brine,
 boiling point rise by solute and static head, heat of dilution, single effect, batch time and end point, the
-coefficient from plant data, temperatures and estimate for several effects, one effect more, vapour bleeding,
-flash also in many stages and of condensate, mechanical and thermal vapour recompression, brine blowdown,
-forced circulation, wetting of falling film tubes, submerged combustion, barometric condenser with its leg and
-vent, entrainment, evaporation ponds and open water surfaces. Crystallization: solubility curve also of small
-crystals, transition of hydrates and polymorphs, yield also for hydrates, under vacuum, with an antisolvent
-and from a melt, purity after recrystallization and washing, supersaturation, nucleation, growth, crystal
-size, its spread and rates from a sieve analysis, scale-up, circulation, heat balance, cooling time, scraped
-surface units. Drying: moisture basis, wood in balance with air and its shrinkage, constant and falling rate,
+coefficient from plant data, temperatures and estimate for several effects, one effect more, best number of
+effects, vapour bleeding, flash also in many stages and of condensate, mechanical and thermal vapour
+recompression, brine blowdown, forced circulation, calandria and vapour space, wetting of falling film tubes,
+submerged combustion, barometric condenser with its leg and vent, entrainment, evaporation ponds and open
+water surfaces. Crystallization: solubility curve also of small crystals, transition of hydrates and
+polymorphs, yield also for hydrates, under vacuum, with an antisolvent and from a melt, purity after
+recrystallization and washing, supersaturation, nucleation, growth, crystal size, its spread and rates from a
+sieve analysis, scale-up, circulation, heat balance, cooling time, scraped surface units. Drying: moisture
+basis, grain and wood in balance with air, shrinkage of wood, heat of bound water, constant and falling rate,
 curve from weighings, air film coefficient, thin layer models and their fit, diffusion and diffusivity,
-scale-up of a test, air, heat and leak air of dryers, efficiency, return air, reheating, heat recovery, heat
-pumps, desiccant wheels, direct firing, superheated steam, air through a bed, tray, belt, tunnel, bin,
-fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of
-solvents. Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction
-also with a curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their
-efficiency, column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing,
-leaching time, diffusion out of particles, percolation, supercritical extraction and solubility.
+scale-up of a test, air, heat, fans and leak air of dryers, efficiency, return air, reheating, heat recovery,
+heat pumps, desiccant wheels, direct firing, superheated steam, air through a bed, rotary dryers with
+diameter, length, residence time, filling, flights and drive, drum, tray, belt, tunnel, bin, fluidized bed,
+flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of solvents.
+Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction also with a
+curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
+column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
+diffusion out of particles, percolation, supercritical extraction and solubility.
 
 </details>
 
@@ -641,7 +643,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,614 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,629 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

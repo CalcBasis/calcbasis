@@ -1,0 +1,102 @@
+calculation: mechanical/D-1103
+cases:
+- id: D-1103-V1
+  title: Corn at 27 °C and 60 %
+  kind: cross_check
+  source: 'The equation of the source in its own units: 1 - RH = exp[-3.82e-5·(T + 50)·M²] with T = 80.6 °F gives 13.55
+    % on dry basis.'
+  inputs:
+    air_temperature: 27 degC
+    relative_humidity: 0.6
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_moisture:
+        value: 0.135523115
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_basis_moisture:
+        value: 0.119348619
+        unit: '1'
+        rel_tol: 1.0e-06
+      equilibrium_humidity:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1103-V2
+  title: Air between stored corn
+  kind: cross_check
+  source: Corn of 15 % on wet basis has 17.65 % on dry basis; the equation is used in °F.
+  inputs:
+    air_temperature: 10 degC
+    moisture: 0.17647058823529413
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_humidity:
+        value: 0.69566292
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_basis_moisture:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1103-V3
+  title: Chung-Pfost equation
+  kind: cross_check
+  source: Constants of one corn sample of the second source for wetting; the moisture is found by bisection of the humidity.
+  inputs:
+    equation: chung_pfost
+    air_temperature: 25 degC
+    relative_humidity: 0.65
+    chung_pfost_a: 363.7 delta_degC
+    chung_pfost_b: 0.13
+    chung_pfost_c: 91.7 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_moisture:
+        value: 0.152221062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1103-B1
+  title: Very humid air
+  kind: boundary
+  source: The curve rises steeply here.
+  inputs:
+    air_temperature: 20 degC
+    relative_humidity: 0.95
+  expect:
+    warnings:
+    - outside_data
+    results:
+      equilibrium_moisture:
+        value: 0.257797567
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1103-R1
+  title: Saturated air
+  kind: reject
+  source: The curve has no end point.
+  inputs:
+    air_temperature: 20 degC
+    relative_humidity: 1
+  expect_error: out_of_scope
+- id: D-1103-R2
+  title: Constants missing
+  kind: reject
+  source: No constants are built in for this form.
+  inputs:
+    equation: chung_pfost
+    air_temperature: 25 degC
+    relative_humidity: 0.6
+  expect_error: missing_input
+- id: D-1103-R3
+  title: Humidity and moisture
+  kind: reject
+  source: One gives the other.
+  inputs:
+    air_temperature: 25 degC
+    relative_humidity: 0.6
+    moisture: 0.15
+  expect_error: invalid_value

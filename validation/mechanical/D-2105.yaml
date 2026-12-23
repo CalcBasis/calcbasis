@@ -1,0 +1,136 @@
+calculation: mechanical/D-2105
+cases:
+- id: D-2105-V1
+  title: 10 t/h of water
+  kind: cross_check
+  source: The closed form S = S_1·(1 - S_2^n)/(1 - S_2) of the source, tried for every number of effects.
+  inputs:
+    evaporation: 10000 kg/h
+    operating_hours: 8000
+    single_effect_cost: 1000000
+    payback_years: 10
+    steam_price: 20
+    economy_factor: 0.95
+  expect:
+    no_warnings: true
+    results:
+      best_effects:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_cost:
+        value: 760855.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_economy:
+        value: 4.23852975
+        unit: '1'
+        rel_tol: 1.0e-06
+      fixed_cost:
+        value: 383365.863
+        unit: '1'
+        rel_tol: 1.0e-06
+      one_effect_more:
+        value: 992.524149
+        unit: '1'
+        rel_tol: 1.0e-07
+      one_effect_less:
+        value: 15564.2985
+        unit: '1'
+        rel_tol: 1.0e-07
+      saving_against_one:
+        value: 1339144.75
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: D-2105-V2
+  title: Each effect as good as the first
+  kind: hand_calculation
+  source: 'With S_2 = 1 and a cost in proportion to the effects, C = a·n + b/n is lowest at the root of b/a: a = 100000,
+    b = 1.6e6/0.8 = 2e6 gives 4.47; four effects cost 900000 and five 900000, so a little dearer steam makes it five.'
+  inputs:
+    evaporation: 10000 kg/h
+    operating_hours: 8000
+    single_effect_cost: 1000000
+    payback_years: 10
+    steam_price: 20.2
+    economy_factor: 1
+    cost_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      best_effects:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      fixed_cost:
+        value: 500000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_cost:
+        value: 404000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_economy:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_flow:
+        value: 2500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-2105-B1
+  title: Cheap steam
+  kind: boundary
+  source: A single effect is best.
+  inputs:
+    evaporation: 10000 kg/h
+    operating_hours: 8000
+    single_effect_cost: 1000000
+    payback_years: 10
+    steam_price: 1
+    economy_factor: 0.95
+  expect:
+    results:
+      best_effects:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      saving_against_one:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      total_cost:
+        value: 200000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2105-B2
+  title: Very dear steam
+  kind: boundary
+  source: The search ends at the limit.
+  inputs:
+    evaporation: 10000 kg/h
+    operating_hours: 8000
+    single_effect_cost: 1000000
+    payback_years: 10
+    steam_price: 2000
+    economy_factor: 0.95
+    most_effects: 5
+  expect:
+    warnings:
+    - limit_reached
+    results:
+      best_effects:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2105-R1
+  title: No steam price
+  kind: reject
+  source: There is nothing to balance.
+  inputs:
+    evaporation: 10000 kg/h
+    operating_hours: 8000
+    single_effect_cost: 1000000
+    payback_years: 10
+    economy_factor: 0.95
+  expect_error: missing_input
