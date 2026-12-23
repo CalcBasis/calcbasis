@@ -3826,8 +3826,8 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-1317': {
     figure: 'corrosion-fatigue-chart', title: 'Fatigue strength in water over its value in air',
-    labels: { k: 'k_c', R: 'R_m', one: '1', f: 'fresh water', s: 'salt water', r1: '275', r2: '550', r3: '1240 MPa' },
-    caption: 'The factor k_c falls with the tensile strength R_m, in fresh water (dark line) and more in salt water (red line). The dots are the test results. The shaded band is the range with a protected surface.',
+    labels: { k: 'k', R: 'R_m', one: '1', f: 'fresh water', s: 'salt water', r1: '275', r2: '550', r3: '1240 MPa' },
+    caption: 'The factor k falls with the tensile strength R_m, in fresh water (dark line) and more in salt water (red line). The dots are the test results. The shaded band is the range with a protected surface.',
   },
   'mechanical/M-1319': {
     figure: 'drop-mass', title: 'Mass that falls onto a beam',
