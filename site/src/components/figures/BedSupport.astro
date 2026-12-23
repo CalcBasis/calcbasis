@@ -1,0 +1,21 @@
+---
+/** Layers of balls between a bed and its grid. Slots: H (bed), Hk (ball layers), db (lowest balls), dt (upper balls), dp (particles), D (diameter), F (load on the grid). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 340" role="img" aria-label="Section through the lower end of a fixed bed: fine particles on three layers of growing balls on a grid.">
+  <Defs />
+  <rect x="110" y="30" width="180" height="112" fill="#e9dfc4" /><g fill="#a07a1c">{Array.from({length: 11}).flatMap((_, r) => Array.from({length: 18}).map((_, c) => <circle cx={115 + c * 10 + (r % 2) * 4} cy={37 + r * 10} r="1.8" />))}</g>
+  <g fill="#f4f6f7" stroke="#6b7c85" stroke-width="1">{Array.from({length: 5}).flatMap((_, r) => Array.from({length: 22}).map((_, c) => <circle cx={114.5 + c * 8} cy={146 + r * 8} r="4" />))}{Array.from({length: 3}).flatMap((_, r) => Array.from({length: 11}).map((_, c) => <circle cx={118.5 + c * 16.2} cy={190 + r * 16} r="8" />))}{Array.from({length: 2}).flatMap((_, r) => Array.from({length: 7}).map((_, c) => <circle cx={123 + c * 25.7} cy={243 + r * 25} r="12.4" />))}</g>
+  <path d="M110 24 V292 M290 24 V292" stroke="#14232b" stroke-width="2.5" fill="none" /><g fill="#14232b">{Array.from({length: 11}).map((_, c) => <rect x={111 + c * 17.4} y="282" width="6" height="12" />)}</g>
+  <line x1="200" y1="298" x2="200" y2="332" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.H && <><line x1="290" y1="30" x2="336" y2="30" /><line x1="328" y1="32" x2="328" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Hk && <><line x1="290" y1="142" x2="336" y2="142" /><line x1="290" y1="281" x2="336" y2="281" /><line x1="328" y1="144" x2="328" y2="279" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.dp && <line x1="116" y1="97" x2="80" y2="97" />}{l.dt && <line x1="114" y1="162" x2="80" y2="162" />}{l.db && <line x1="120" y1="256" x2="80" y2="256" />}
+    {l.D && <line x1="112" y1="16" x2="288" y2="16" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.H} x={336} y={90} /><Sym s={l.Hk} x={336} y={216} /><Sym s={l.dp} x={74} y={102} anchor="end" /><Sym s={l.dt} x={74} y={167} anchor="end" /><Sym s={l.db} x={74} y={261} anchor="end" /><Sym s={l.F} x={212} y={326} /></g>
+</svg>

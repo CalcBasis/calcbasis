@@ -1,0 +1,23 @@
+---
+/** A column with corrugated sheets. Slots: D (diameter), H (height), Q (gas), Ql (liquid), th (angle of the channels to the horizontal). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="Section through a column with structured packing: corrugated sheets with sloping channels, liquid from the top, gas from below.">
+  <Defs />
+  <clipPath id="sp-c"><rect x="152" y="80" width="136" height="70" /></clipPath><clipPath id="sp-d"><rect x="152" y="152" width="136" height="70" /></clipPath>
+  <rect x="152" y="80" width="136" height="142" fill="#f4efe0" />
+  <g stroke="#8a6a1c" stroke-width="1.5" clip-path="url(#sp-c)">{Array.from({length: 20}).map((_, i) => <line x1={70 + i * 14} y1="150" x2={140 + i * 14} y2="80" />)}</g>
+  <g stroke="#8a6a1c" stroke-width="1.5" clip-path="url(#sp-d)">{Array.from({length: 20}).map((_, i) => <line x1={70 + i * 14} y1="152" x2={140 + i * 14} y2="222" />)}</g>
+  <line x1="152" y1="151" x2="288" y2="151" stroke="#14232b" stroke-width="1.5" /><path d="M150 20 V304 M290 20 V304" stroke="#14232b" stroke-width="2.5" fill="none" /><line x1="150" y1="224" x2="290" y2="224" stroke="#14232b" stroke-width="3" stroke-dasharray="6 4" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="190" y1="40" x2="190" y2="74" marker-end="url(#ah)" /><line x1="250" y1="40" x2="250" y2="74" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{[180, 220, 260].map((x) => <line x1={x} y1="272" x2={x} y2="234" marker-end="url(#af)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.H && <><line x1="290" y1="80" x2="336" y2="80" /><line x1="290" y1="224" x2="336" y2="224" /><line x1="328" y1="82" x2="328" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.D && <line x1="152" y1="292" x2="288" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.th && <><line x1="148" y1="150" x2="86" y2="150" /><line x1="86" y1="150" x2="130" y2="106" /><path d="M116 150 A30 30 0 0 0 107 129" /></>}
+  </g>
+  <g class="sym"><Sym s={l.H} x={336} y={158} /><Sym s={l.D} x={298} y={297} /><Sym s={l.Q} x={230} y={262} /><Sym s={l.Ql} x={220} y={54} anchor="middle" /><Sym s={l.th} x={122} y={142} /></g>
+</svg>

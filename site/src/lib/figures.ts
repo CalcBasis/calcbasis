@@ -15,6 +15,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
+  | 'gas-coalescer' | 'steam-drum' | 'fibre-bed' | 'bed-support' | 'float-valve' | 'pulsation-bottle' | 'reflux-drum' | 'structured-packing'
   | 'separator-heights' | 'level-settings' | 'agitator-shaft'
   | 'water-boot' | 'plate-pack' | 'oil-basin' | 'upright-decanter' | 'liquid-distributor' | 'bag-filter' | 'deaerator' | 'batch-vessels'
   | 'flash-tank' | 'three-phase-drum' | 'aerated-tank' | 'jet-tank' | 'cyclone-dimensions' | 'thickener' | 'open-expansion-tank' | 'suction-vessel' | 'seal-drum'
@@ -3514,6 +3515,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Lt: 'L', hz: 'h' },
     caption: 'The liquid takes the segment below the level h, the gas the rest of the circle. Near the middle the area changes fastest with the level.',
   },
+  'mechanical/S-2105': {
+    figure: 'gas-drum', title: 'Gas over a flowing liquid',
+    labels: { v: 'v_g' },
+    caption: 'Fast gas makes waves on the liquid and tears droplets off their crests. These droplets were already separated once.',
+  },
   'mechanical/S-2201': {
     figure: 'vertical-separator', title: 'Mist eliminator in a separator',
     labels: { v: 'v_d' },
@@ -3524,10 +3530,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { v: 'v_g' },
     caption: 'The gas flows up through the pad of knitted wire. Droplets hit the wires, run together and fall back against the gas.',
   },
+  'mechanical/S-2205': {
+    figure: 'gas-coalescer', title: 'Filter coalescer',
+    labels: { D: 'D', dc: 'd_c', Q: 'Q_g', va: 'v_a', d: 'd' },
+    caption: 'The gas leaves the elements outwards and rises between them. All of it passes the upper end, so there the droplets are most likely to be carried away.',
+  },
   'mechanical/S-2301': {
     figure: 'gas-drum', title: 'Droplet in the knock-out drum',
     labels: { D: 'D', h: 'h_l', L: 'L', v: 'v_g', w: 'w', d: 'd' },
     caption: 'The liquid of the relief fills part of the drum. A droplet that starts at the top must reach it before the gas leaves.',
+  },
+  'mechanical/S-2302': {
+    figure: 'vertical-separator', title: 'Drum in front of a compressor',
+    labels: { D: 'D', dn: 'd_i' },
+    caption: 'The compressor draws the gas in pulses. The drum must hold back the droplets at the highest velocity, not at the mean one.',
   },
   'mechanical/S-2303': {
     figure: 'flash-tank', title: 'Flash drum',
@@ -3538,6 +3554,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'flash-tank', title: 'Flash tank with vent',
     labels: { W: 'W', x: 'x_s', D: 'D_t', v: 'v_t', da: 'd_a' },
     caption: 'Boiling water enters at the side and gives off steam. The tank is wide enough for the steam to leave the droplets behind; the vent takes it away.',
+  },
+  'mechanical/S-2305': {
+    figure: 'steam-drum', title: 'Steam drum',
+    labels: { D: 'D', hn: 'h_n', h1: 'h_1', W: 'W', A: 'A_g' },
+    caption: 'Above the water the steam must stay slow. The water between the normal level and the low trip is the reserve when the feed fails.',
+  },
+  'mechanical/S-2308': {
+    figure: 'reflux-drum', title: 'Reflux drum',
+    labels: { D: 'D', L: 'L', Q: 'Q', Qr: 'Q_r', Qd: 'Q_d' },
+    caption: 'The drum is half full at its normal level. The liquid keeps pumps and column going while the operator reacts.',
   },
   'mechanical/S-3001': {
     figure: 'settling-droplet', title: 'Droplet in another liquid',
@@ -3569,6 +3595,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L', H: 'H', Q: 'Q', w: 'w', u: 'v_w' },
     caption: 'A droplet that enters at the bottom must reach the surface before the outlet. The factor F adds length for eddies and uneven flow.',
   },
+  'mechanical/S-3008': {
+    figure: 'fibre-bed', title: 'Fibre coalescer',
+    labels: { L: 'L', Q: 'Q', d: 'd' },
+    caption: 'Small droplets touch the fibres, join and leave as large drops that settle quickly.',
+  },
+  'mechanical/S-3009': {
+    figure: 'upright-decanter', title: 'Upright oil treater',
+    labels: { D: 'D', hh: 'h_w', hl: 'h_o', wf: 'w' },
+    caption: 'The warm oil rises slowly while water droplets sink through it. The oil layer is as high as the retention time asks for.',
+  },
   'mechanical/S-3105': {
     figure: 'three-phase-drum', title: 'Oil weir and water weir',
     labels: { Ho: 'H_o', Hw: 'H_wu', Hi: 'H_i', s: 's_o' },
@@ -3598,6 +3634,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'sieve-tray', title: 'Tray that weeps',
     labels: { uh: 'u_h', weep: 'u_w' },
     caption: 'When the vapour in the holes is slower than the weep velocity, liquid drips through the holes. It then misses the contact with the vapour on the tray.',
+  },
+  'mechanical/S-4006': {
+    figure: 'sieve-tray', title: 'Droplets between two trays',
+    labels: { Ht: 'H_t' },
+    caption: 'Vapour throws droplets out of the froth. The more free height is left below the next tray, the fewer arrive there.',
+  },
+  'mechanical/S-4008': {
+    figure: 'float-valve', title: 'Float valve',
+    labels: { d0: 'd_0', u0: 'u_0' },
+    caption: 'The vapour lifts the disc and leaves sideways through the liquid. With little vapour the valves close and liquid runs through.',
   },
   'mechanical/S-4010': {
     figure: 'tray-column', title: 'Real trays of a column',
@@ -3654,6 +3700,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', h: 'h', d: 'd_o', Q: 'Q', q: 'q' },
     caption: 'The depth of the liquid drives the same flow through every hole. The deeper it stands, the less waves and a tilted pan matter.',
   },
+  'mechanical/S-4110': {
+    figure: 'structured-packing', title: 'Column with structured packing',
+    labels: { H: 'H', D: 'D', Q: 'Q_g', Ql: 'Q_l', th: 'θ' },
+    caption: 'Liquid runs down the sheets as a film while the gas climbs through sloping channels between them.',
+  },
   'mechanical/S-5001': {
     figure: 'stirred-tank', title: 'Stirred tank',
     labels: { D: 'D', N: 'N' },
@@ -3673,6 +3724,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'stirred-tank', title: 'Solids kept off the bottom',
     labels: { D: 'D', N: 'N_js', dp: 'd_p' },
     caption: 'At the speed N_js no particle rests on the bottom for more than a second or two. The solids are not yet spread evenly up to the surface.',
+  },
+  'mechanical/S-5007': {
+    figure: 'aerated-tank', title: 'Disc turbine with gas',
+    labels: { T: 'T', Q: 'Q_g', Pg: 'P_m' },
+    caption: 'Bubbles gather behind the blades and lower the power. With too much gas the impeller is flooded and only stirs a column of bubbles.',
   },
   'mechanical/S-5008': {
     figure: 'aerated-tank', title: 'Aerated stirred tank',
@@ -3789,6 +3845,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'H', u: 'u' },
     caption: 'The bed loads up from the side where the flow enters. It is switched before the front reaches the other end, so a part always stays unused.',
   },
+  'mechanical/S-6305': {
+    figure: 'bed-support', title: 'Balls under a fixed bed',
+    labels: { H: 'H', Hk: 'H_k', dp: 'd_p', dt: 'd_t', db: 'd_b', F: 'F' },
+    caption: 'Each layer has balls at most twice as large as the one above, so nothing slips through. The grid carries bed, balls and the push of the flow.',
+  },
   'mechanical/S-6306': {
     figure: 'particle-bed', title: 'Bed of carbon or resin',
     labels: { L: 'H', u: 'u' },
@@ -3813,6 +3874,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'suction-vessel', title: 'Vessel above its pump',
     labels: { hmin: 'h_min', hn: 'h_n', z: 'z', ps: 'p_s', hf: 'h_f', Vw: 'V_w' },
     caption: 'The liquid above the pump gives it the pressure it needs. Below the lowest level the pump cavitates or draws gas.',
+  },
+  'mechanical/S-7005': {
+    figure: 'pulsation-bottle', title: 'Pulsation bottle on a cylinder',
+    labels: { b: 'b', s: 's', D: 'D', L: 'L_1', p: 'p', di: 'd_i' },
+    caption: 'The bottle takes up the pulses of the piston, so that the line sees an almost steady flow.',
   },
   'mechanical/S-7006': {
     figure: 'deaerator', title: 'Deaerator on its tank',
