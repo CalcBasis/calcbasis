@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2220,
+    "available": 2224,
     "hosted": 294,
     "planned": 0
   },
@@ -271429,7 +271429,7 @@
         },
         {
           "text": "P_o = F_y·A_g; P_e/P_o ≥ 0.44: P_n = P_o·0.658^(P_o/P_e); below: P_n = 0.877·P_e",
-          "latex": "P_o = F_y A_g, \\quad P_n = 0.658^{P_o / P_e} P_o \\ (P_e \\ge 0.44 P_o), \\quad P_n = 0.877 P_e \\ (P_e < 0.44 P_o)"
+          "latex": "\\begin{aligned} P_n &= 0.658^{P_o / P_e} P_o \\quad (P_e \\ge 0.44 P_o), \\\\ P_n &= 0.877 P_e \\quad (P_e < 0.44 P_o), \\quad P_o = F_y A_g \\end{aligned}"
         },
         {
           "text": "P_r = φ_c·P_n; φ_c for H: 0.60 good, 0.50 severe; pipe: 0.70 good, 0.60 severe",
@@ -276931,7 +276931,7 @@
       "group": "steel-systems",
       "slug": "g-7701-collapse-tie-forces",
       "guidance": "Start with the slab: the reinforcement over the steel deck usually carries the internal and edge ties. The columns need splices for the vertical tie.",
-      "updated": "2026-12-23T07:02:17+00:00",
+      "updated": "2026-12-23T07:04:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -277307,7 +277307,7 @@
       "group": "steel-joints",
       "slug": "g-7702-collapse-connection-static",
       "guidance": "Remove one column in an elastic frame model and read the moment and shear at the connection for unfactored dead and live load.",
-      "updated": "2026-12-23T07:02:17+00:00",
+      "updated": "2026-12-23T07:04:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -277733,7 +277733,7 @@
       "group": "steel-systems",
       "slug": "g-7703-lost-column-frame",
       "guidance": "Use it to size the beams of a moment frame before you build the full model for the loss of a column.",
-      "updated": "2026-12-23T07:02:17+00:00",
+      "updated": "2026-12-23T07:04:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -278008,7 +278008,7 @@
       "group": "steel-columns",
       "slug": "g-7704-enhanced-local-resistance",
       "guidance": "Check the shear in the direction out of the facade. For a column that bends about its weak axis, enter the two flanges as the web.",
-      "updated": "2026-12-23T07:02:17+00:00",
+      "updated": "2026-12-23T07:04:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -278025,6 +278025,2073 @@
         }
       ],
       "featured_case": "G-7704-V1"
+    },
+    {
+      "id": "mechanical/G-7705",
+      "name": "Cold-formed steel shear panel with diagonal straps: strength and drift, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral design strength, stiffness and seismic storey drift of a stud wall panel braced by flat diagonal straps, with the stability coefficient and the greatest shear that the straps can bring into the rest of the panel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panel_width",
+          "description": "Overall width of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "panel_height",
+          "description": "Overall height of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "strap_grade",
+          "description": "Strap steel, ASTM A653: yield and tensile strength 228 and 310 MPa, or 345 and 448 MPa.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_33",
+            "grade_50"
+          ]
+        },
+        {
+          "name": "strap_width",
+          "description": "Width of one strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "strap_thickness",
+          "description": "Thickness of one strap without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "strap_faces",
+          "description": "Panel faces with a diagonal strap.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "Straps on both faces give no eccentricity."
+          }
+        },
+        {
+          "name": "storey_shear",
+          "description": "Factored seismic shear of the storey that falls on this panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_x",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{x}"
+        },
+        {
+          "name": "torsion_shear",
+          "description": "Extra shear of this panel from the torsion of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No torsion entered.",
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_t"
+        },
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor for tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "Manual, strap in tension.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "deflection_factor",
+          "description": "Deflection amplification factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.5,
+            "reason": "Manual, diagonal strap panels.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Importance factor of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Common building.",
+            "unit": "1"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "drift_limit_ratio",
+          "description": "Greatest storey drift over the storey height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.02,
+            "reason": "Value of the example in the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "gravity_load",
+          "description": "Vertical design load at and above this storey that belongs to the panel, with load factors of at most 1. Entered: the stability coefficient is found.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_x",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{x}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength_use",
+          "description": "Shear over the design strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "drift_use",
+          "description": "Storey drift over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Lateral design strength of the panel.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Shear at which the straps yield.",
+          "unit": "kN",
+          "symbol": "Q_sy",
+          "symbol_latex": "Q_{\\mathrm{sy}}"
+        },
+        {
+          "name": "stiffness",
+          "description": "Lateral stiffness of the panel.",
+          "unit": "kN/mm",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "storey_drift",
+          "description": "Design storey drift.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "drift_limit",
+          "description": "Greatest storey drift allowed.",
+          "unit": "mm",
+          "symbol": "Δ_a",
+          "symbol_latex": "\\Delta_{a}"
+        },
+        {
+          "name": "greatest_yield_shear",
+          "description": "Shear with the greatest expected yield stress of the straps.",
+          "unit": "kN",
+          "symbol": "V_ym",
+          "symbol_latex": "V_{\\mathrm{ym}}"
+        },
+        {
+          "name": "greatest_shear",
+          "description": "Shear with the greatest expected tensile strength of the straps, for the columns and anchors.",
+          "unit": "kN",
+          "symbol": "V_um",
+          "symbol_latex": "V_{\\mathrm{um}}"
+        },
+        {
+          "name": "stability_coefficient",
+          "description": "Stability coefficient.",
+          "unit": "1",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "stability_limit",
+          "description": "Greatest stability coefficient allowed.",
+          "unit": "1",
+          "symbol": "θ_m",
+          "symbol_latex": "\\theta_m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_deflection",
+          "description": "Deflection when the straps yield.",
+          "unit": "mm",
+          "symbol": "δ_sy",
+          "symbol_latex": "\\delta_{\\mathrm{sy}}"
+        },
+        {
+          "name": "elastic_deflection",
+          "description": "Deflection under the design shear, elastic.",
+          "unit": "mm",
+          "symbol": "δ_xe",
+          "symbol_latex": "\\delta_{xe}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²)",
+          "latex": "A_s = n_s b_s t_s, \\quad \\cos \\alpha = \\frac{W}{\\sqrt{H^2 + W^2}}, \\quad \\sin \\alpha = \\frac{H}{\\sqrt{H^2 + W^2}}"
+        },
+        {
+          "text": "Q_sy = A_s·F_sy·cos α; V_d = φ·Q_sy; V = V_x + Q_t",
+          "latex": "Q_{sy} = A_s F_{sy} \\cos \\alpha, \\quad V_d = \\varphi Q_{sy}, \\quad V = V_x + Q_t"
+        },
+        {
+          "text": "δ_sy = F_sy/E·(H² + W²)/W; k_s = Q_sy/δ_sy",
+          "latex": "\\delta_{sy} = \\frac{F_{sy}}{E} \\cdot \\frac{H^2 + W^2}{W}, \\quad k_s = \\frac{Q_{sy}}{\\delta_{sy}}"
+        },
+        {
+          "text": "δ_xe = δ_sy·V/Q_sy; Δ = C_d·δ_xe/I",
+          "latex": "\\delta_{xe} = \\delta_{sy} \\frac{V}{Q_{sy}}, \\quad \\Delta = \\frac{C_d \\delta_{xe}}{I}"
+        },
+        {
+          "text": "θ = P_x·Δ/(V·H·C_d); θ_m = min(0.25; 0.5/C_d); θ > 0.1: Δ/(1 − θ)",
+          "latex": "\\begin{aligned} \\theta &= \\frac{P_x \\Delta}{V H C_d}, \\quad \\theta_m = \\min \\left( 0.25; \\frac{0.5}{C_d} \\right) \\\\ &\\theta > 0.1 \\text{: } \\Delta / (1 - \\theta) \\end{aligned}"
+        },
+        {
+          "text": "η_V = V/V_d; η_D = Δ/(r·H)",
+          "latex": "\\eta_V = \\frac{V}{V_d}, \\quad \\eta_D = \\frac{\\Delta}{r H}"
+        },
+        {
+          "text": "V_ym = A_s·F_ym·cos α; V_um = A_s·F_um·cos α",
+          "latex": "V_{ym} = A_s F_{ym} \\cos \\alpha, \\quad V_{um} = A_s F_{um} \\cos \\alpha"
+        }
+      ],
+      "assumptions": [
+        "Only the strap in tension works. Columns, tracks and boards add nothing.",
+        "The straps are pulled tight on site.",
+        "The panel stands on a stiff floor and does not lift."
+      ],
+      "limitations": [
+        "Equation 3-2 of the manual gives a stiffness without the factor cos α, and the example prints 41 kip/in for the first panel. This does not agree with its own yield shear and deflection, 7.8 kip and 0.239 in. Here the stiffness is their ratio.",
+        "The deflection leaves out the slip of the screws, the shortening of the columns and the give of the anchors.",
+        "The expected strap stress is an upper limit from the manual: 2 and 1.5 times the yield strength, 1.5 and 1.25 times the tensile strength, for the two grades.",
+        "The straps must not be of re-rolled steel.",
+        "The columns, connections and anchors have to resist the greatest shear. See G-7706 to G-7708.",
+        "The document dates from 1998 and is marked as cancelled. It suits the check of an existing building or a comparison. For a new building use the current code, for example AISI S400 in G-7135."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 3, paragraphs 5 to 7, pages 3-4 to 3-6; Appendix C, paragraphs C11 and C12; Table D-5, page D-8",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7706",
+        "mechanical/G-7707",
+        "mechanical/G-7708",
+        "mechanical/G-7135"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7705.yaml"
+      },
+      "name_zh": "冷弯薄壁斜拉带墙板：抗剪强度、刚度与地震侧移（TI 809-07）",
+      "keywords": [
+        "diagonal strap shear panel cold-formed steel",
+        "TI 809-07 shear panel",
+        "UFC 3-310-07A strap bracing",
+        "flat strap X bracing stud wall drift",
+        "strap braced panel storey drift",
+        "冷弯薄壁 斜拉带 剪力墙 侧移",
+        "轻钢墙 扁钢带 支撑 抗震",
+        "TI 809-07 斜拉带墙板"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7705-strap-shear-panel",
+      "guidance": "Start here for a strap-braced stud wall. The greatest shear from this page loads the columns, the strap ends and the anchors.",
+      "updated": "2026-12-23T07:10:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7705-V1"
+    },
+    {
+      "id": "mechanical/G-7706",
+      "name": "Column of a cold-formed steel strap-braced panel: axial force, bending and stitch welds, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the stud pack or tube at the edge of a shear panel with diagonal straps, for the greatest strap force: axial strength with holes, combined bending from the sway, shear strength and the spacing of the welds between the studs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panel_width",
+          "description": "Overall width of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "panel_height",
+          "description": "Overall height of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "strap_grade",
+          "description": "Strap steel, ASTM A653: yield and tensile strength 228 and 310 MPa, or 345 and 448 MPa.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_33",
+            "grade_50"
+          ]
+        },
+        {
+          "name": "strap_width",
+          "description": "Width of one strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "strap_thickness",
+          "description": "Thickness of one strap without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "strap_faces",
+          "description": "Panel faces with a diagonal strap.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "Straps on both faces give no eccentricity."
+          }
+        },
+        {
+          "name": "gravity_load",
+          "description": "Greatest factored gravity load on the whole panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "column_yield",
+          "description": "Yield strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cy",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{cy}}"
+        },
+        {
+          "name": "column_ultimate",
+          "description": "Tensile strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cu",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{cu}}"
+        },
+        {
+          "name": "column_thickness",
+          "description": "Thickness of the studs or of the tube wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "stud_count",
+          "description": "Number of studs in one column. Take 2 for a tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stud_depth",
+          "description": "Depth of a stud, out of the plane of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "stud_flange",
+          "description": "Flange width of a stud, or the width of the tube in the plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of holes in the stud webs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "column_area",
+          "description": "Area of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "inertia_in_plane",
+          "description": "Second moment of area for bending in the plane of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_c",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_c"
+        },
+        {
+          "name": "inertia_out_of_plane",
+          "description": "Second moment of area for the other direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column in the plane of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "extreme_fibre",
+          "description": "Greatest distance from the centroid to the edge in the plane of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "effective_length_factor",
+          "description": "Effective length factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Manual, column taken as pinned.",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "weld_side_area",
+          "description": "Area of the column on the outer side of the weld that is nearest to the centroid. Entered: the weld spacing is found.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "weld_side_centroid",
+          "description": "Distance of the centroid of that area from the centroid of the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "weld_length",
+          "description": "Length of one stitch weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_use",
+          "description": "Axial load over the axial strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_N",
+          "symbol_latex": "\\eta_N"
+        },
+        {
+          "name": "combined_use",
+          "description": "Axial force and bending together. At most 1.",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "axial_load",
+          "description": "Greatest axial load of the column.",
+          "unit": "kN",
+          "symbol": "P_u",
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Axial design strength.",
+          "unit": "kN",
+          "symbol": "P_d",
+          "symbol_latex": "P_{d}"
+        },
+        {
+          "name": "applied_moment",
+          "description": "Moment from the sway of the panel, second-order part included.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "moment_strength",
+          "description": "Moment strength of the column.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear strength of the column alone.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "shear_missing",
+          "description": "Shear that the anchors must carry beside the column.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "column_shear",
+          "description": "Column shear when both ends reach the yield moment.",
+          "unit": "kN",
+          "symbol": "V_m",
+          "symbol_latex": "V_{m}"
+        },
+        {
+          "name": "weld_spacing",
+          "description": "Greatest spacing of the stitch welds, centre to centre.",
+          "unit": "mm",
+          "symbol": "s_w",
+          "symbol_latex": "s_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "column_stress",
+          "description": "Buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area.",
+          "unit": "mm^2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "panel_sway",
+          "description": "Sway at the greatest expected yield stress of the straps.",
+          "unit": "mm",
+          "symbol": "δ_m",
+          "symbol_latex": "\\delta_{m}"
+        },
+        {
+          "name": "weld_flow",
+          "description": "Shear flow at the weld.",
+          "unit": "kN/mm",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²)",
+          "latex": "A_s = n_s b_s t_s, \\quad \\cos \\alpha = \\frac{W}{\\sqrt{H^2 + W^2}}, \\quad \\sin \\alpha = \\frac{H}{\\sqrt{H^2 + W^2}}"
+        },
+        {
+          "text": "P_u = G/2 + A_s·F_um·sin α; V_a = A_s·F_um·cos α − V_c ≥ 0",
+          "latex": "P_u = \\frac{G}{2} + A_s F_{um} \\sin \\alpha, \\quad V_a = A_s F_{um} \\cos \\alpha - V_c \\ge 0"
+        },
+        {
+          "text": "F_e = π²·E/(K·H/r)²; F_n = 0.658^(F_cy/F_e)·F_cy, or 0.877·F_e if F_cy/F_e > 2.25",
+          "latex": "\\begin{aligned} F_e &= \\frac{\\pi^2 E}{(K H / r)^2}, \\quad F_n = 0.658^{F_{cy} / F_e} F_{cy} \\\\ F_n &= 0.877 F_e \\quad (F_{cy} / F_e > 2.25) \\end{aligned}"
+        },
+        {
+          "text": "w = d_s − 4·t_c; λ = 0.526·(w/t_c)·√(F_n/E)",
+          "latex": "w = d_s - 4 t_c, \\quad \\lambda = 0.526 \\frac{w}{t_c} \\sqrt{\\frac{F_n}{E}}"
+        },
+        {
+          "text": "λ ≤ 0.673: b = w − d_h; otherwise b = w·(1 − 0.22/λ − 0.8·d_h/w)/λ",
+          "latex": "\\begin{aligned} b &= w - d_h \\quad (\\lambda \\le 0.673) \\\\ b &= \\frac{w (1 - 0.22 / \\lambda - 0.8 d_h / w)}{\\lambda} \\quad (\\lambda > 0.673) \\end{aligned}"
+        },
+        {
+          "text": "A_e = A_c − n·t_c·(w − b); P_d = 0.85·A_e·F_n; V_c = 0.6·F_cy·h_c·n_s·t_c",
+          "latex": "\\begin{aligned} A_e &= A_c - n t_c (w - b), \\quad P_d = 0.85 A_e F_n \\\\ V_c &= 0.6 F_{cy} h_c n_s t_c \\end{aligned}"
+        },
+        {
+          "text": "δ_m = F_ym/E·(H² + W²)/W; M_a = 6·E·I_c·δ_m/H² + P_u·δ_m",
+          "latex": "\\delta_m = \\frac{F_{ym}}{E} \\cdot \\frac{H^2 + W^2}{W}, \\quad M_a = \\frac{6 E I_c \\delta_m}{H^2} + P_u \\delta_m"
+        },
+        {
+          "text": "M_n = F_cy·I_c/(h_c − c); η_N = P_u/P_d; η_M = P_u/(F_cy·A_c) + M_a/M_n",
+          "latex": "M_n = \\frac{F_{cy} I_c}{h_c - c}, \\quad \\eta_N = \\frac{P_u}{P_d}, \\quad \\eta_M = \\frac{P_u}{F_{cy} A_c} + \\frac{M_a}{M_n}"
+        },
+        {
+          "text": "V_m = 2·F_cy·I_c/(H·c); q = V_m·A_1·y_1/I_c; s_w = 1.5·0.55·t_c·F_cu·L_w/q",
+          "latex": "V_m = \\frac{2 F_{cy} I_c}{H c}, \\quad q = \\frac{V_m A_1 y_1}{I_c}, \\quad s_w = \\frac{1.5 \\cdot 0.55 \\, t_c F_{cu} L_w}{q}"
+        }
+      ],
+      "assumptions": [
+        "One column takes half of the gravity load and the whole vertical part of the strap force.",
+        "The column is fixed at both ends for the moment, and pinned for buckling.",
+        "The studs form a closed section and are welded over their full thickness."
+      ],
+      "limitations": [
+        "The moment strength uses h_c − c as the manual has it. With an unequal section this is the near edge, not the far one.",
+        "The expected strap stress is an upper limit from the manual: 2 and 1.5 times the yield strength, 1.5 and 1.25 times the tensile strength, for the two grades.",
+        "Welds also go at the top and bottom end of the column.",
+        "The distance between holes must be at least half of the flat width and three hole diameters.",
+        "The document dates from 1998 and is marked as cancelled. It suits the check of an existing building or a comparison. For a new building use the current code, for example AISI S400 in G-7135."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 3, paragraph 8, equations 3-5 to 3-14, pages 3-6 to 3-9; Appendix C, paragraphs C13 and C14; Tables D-8 to D-11, pages D-10 to D-12",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7705",
+        "mechanical/G-7707",
+        "mechanical/G-7708"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7706.yaml"
+      },
+      "name_zh": "斜拉带墙板的组合边立柱：轴力、压弯与立柱间断焊缝间距",
+      "keywords": [
+        "strap braced panel chord stud pack",
+        "built-up stud column shear panel overstrength",
+        "boundary stud welded intermittent groove weld spacing",
+        "TI 809-07 column design",
+        "斜拉带墙板 边柱 组合立柱",
+        "轻钢墙 端立柱 超强 轴力",
+        "冷弯立柱 间断焊缝 间距 拼合"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7706-strap-panel-column",
+      "guidance": "Take the section values of the stud pack from the maker or from a section calculation, with the bending in the plane of the wall first.",
+      "updated": "2026-12-23T07:10:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7706-V1"
+    },
+    {
+      "id": "mechanical/G-7707",
+      "name": "Connection of a diagonal strap to a cold-formed steel wall column: screws or fillet welds, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of screws for the greatest force that a flat strap can reach, rupture of the strap between the screws, or the strength of the fillet welds against the yield force of the strap.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "strap_grade",
+          "description": "Strap steel, ASTM A653: yield and tensile strength 228 and 310 MPa, or 345 and 448 MPa.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_33",
+            "grade_50"
+          ]
+        },
+        {
+          "name": "strap_width",
+          "description": "Width of one strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "strap_thickness",
+          "description": "Thickness of one strap without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "strap_faces",
+          "description": "Panel faces with a diagonal strap.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "Straps on both faces give no eccentricity."
+          }
+        },
+        {
+          "name": "connection",
+          "description": "Kind of connection.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "screws",
+            "welds"
+          ]
+        },
+        {
+          "name": "column_thickness",
+          "description": "Thickness of the column wall under the strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "column_ultimate",
+          "description": "Tensile strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cu",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{cu}}"
+        },
+        {
+          "name": "screw_diameter",
+          "description": "Nominal diameter of the screws. A number 10 screw has 4.83 mm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "screw_head",
+          "description": "Diameter of the screw head or washer. More than 12.7 mm does not count.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_w"
+        },
+        {
+          "name": "screw_strength",
+          "description": "Nominal shear strength of one screw from tests, already divided by 1.25.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "screw_count",
+          "description": "Screws on one face at one end of the strap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "net_shear_area",
+          "description": "Net area of the strap on one face along lines parallel to the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nv",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such line.",
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{nv}}"
+        },
+        {
+          "name": "net_slanted_area",
+          "description": "The same for lines at about 45 degrees to the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_ns",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such line.",
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{ns}}"
+        },
+        {
+          "name": "net_tension_area",
+          "description": "The same for lines at right angles to the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nt",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such line.",
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{nt}}"
+        },
+        {
+          "name": "weld_longitudinal",
+          "description": "Weld length on one face along the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such weld.",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "weld_transverse",
+          "description": "Weld length on one face across the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such weld.",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "weld_slanted",
+          "description": "Weld length on one face at about 45 degrees to the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such weld.",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_3"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Highest use of the connection. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "greatest_force",
+          "description": "Greatest expected force of all straps in one direction.",
+          "unit": "kN",
+          "symbol": "P_um",
+          "symbol_latex": "P_{\\mathrm{um}}"
+        },
+        {
+          "name": "yield_force",
+          "description": "Yield force of these straps.",
+          "unit": "kN",
+          "symbol": "P_y",
+          "symbol_latex": "P_{y}"
+        },
+        {
+          "name": "screws_needed",
+          "description": "Screws needed on each face.",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "screw_design",
+          "description": "Design strength of one screw.",
+          "unit": "kN",
+          "symbol": "P_s",
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "rupture_strength",
+          "description": "Rupture strength of the straps without a resistance factor.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_n"
+        },
+        {
+          "name": "needed_resistance_factor",
+          "description": "Resistance factor that the rupture check needs.",
+          "unit": "1",
+          "symbol": "φ_a",
+          "symbol_latex": "\\varphi_{a}"
+        },
+        {
+          "name": "weld_strength",
+          "description": "Design strength of the welds.",
+          "unit": "kN",
+          "symbol": "P_w",
+          "symbol_latex": "P_{w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "screw_shear",
+          "description": "Nominal strength in tilting and bearing.",
+          "unit": "kN",
+          "symbol": "P_ns",
+          "symbol_latex": "P_{\\mathrm{ns}}"
+        },
+        {
+          "name": "pull_over",
+          "description": "Nominal pull-over strength.",
+          "unit": "kN",
+          "symbol": "P_o",
+          "symbol_latex": "P_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_um = n_s·b_s·t_s·F_um; P_y = n_s·b_s·t_s·F_sy",
+          "latex": "P_{um} = n_s b_s t_s F_{um}, \\quad P_y = n_s b_s t_s F_{sy}"
+        },
+        {
+          "text": "P_b = 2.7·d·min(t_s·F_su; t_c·F_cu); P_a = min(4.2·√(t_c³·d)·F_cu; P_b)",
+          "latex": "\\begin{aligned} P_b &= 2.7 d \\min(t_s F_{su}; t_c F_{cu}) \\\\ P_a &= \\min \\left( 4.2 \\sqrt{t_c^3 d} \\, F_{cu}; P_b \\right) \\end{aligned}"
+        },
+        {
+          "text": "P_ns = P_a + (P_b − P_a)·(t_c/t_s − 1)/1.5, with t_c/t_s from 1 to 2.5",
+          "latex": "P_{ns} = P_a + (P_b - P_a) \\frac{t_c / t_s - 1}{1.5}, \\quad 1 \\le \\frac{t_c}{t_s} \\le 2.5"
+        },
+        {
+          "text": "P_o = 1.5·t_s·d_w·F_su; P_s = 0.5·min(P_ns; P_o; P_t); n_r ≥ P_um/(n_s·P_s)",
+          "latex": "\\begin{aligned} P_o &= 1.5 t_s d_w F_{su}, \\quad P_s = 0.5 \\min(P_{ns}; P_o; P_t) \\\\ n_r &\\ge \\frac{P_{um}}{n_s P_s} \\end{aligned}"
+        },
+        {
+          "text": "R_n = n_s·F_su·(0.6·A_nv + 0.8·A_ns + A_nt); φ_a = P_y/R_n",
+          "latex": "R_n = n_s F_{su} (0.6 A_{nv} + 0.8 A_{ns} + A_{nt}), \\quad \\varphi_a = \\frac{P_y}{R_n}"
+        },
+        {
+          "text": "P_w = n_s·t·F_u·(β·L_1 + 0.6·L_2 + 0.505·L_3); t, F_u = lower values of both parts",
+          "latex": "P_w = n_s t F_u (\\beta L_1 + 0.6 L_2 + 0.505 L_3)"
+        },
+        {
+          "text": "L_1/t < 25: β = 0.6·(1 − 0.01·L_1/t); otherwise β = 0.413",
+          "latex": "\\begin{aligned} \\beta &= 0.6 \\left( 1 - \\frac{0.01 L_1}{t} \\right) \\quad (L_1 / t < 25) \\\\ \\beta &= 0.413 \\quad (L_1 / t \\ge 25) \\end{aligned}"
+        },
+        {
+          "text": "screws: η = max(P_um/(n_s·P_s·n_1); φ_a); welds: η = P_y/P_w",
+          "latex": "\\begin{aligned} \\text{screws: } \\eta &= \\max \\left( \\frac{P_{um}}{n_s P_s n_1}; \\varphi_a \\right) \\\\ \\text{welds: } \\eta &= \\frac{P_y}{P_w} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The screw head lies on the strap.",
+        "All screws of a face share the force equally.",
+        "The welds are as thick as the thinner part, and the plate governs, not the weld throat."
+      ],
+      "limitations": [
+        "The weld rule holds for parts up to 3.8 mm thick. Thicker parts also need a check of the weld throat.",
+        "Screws need a spacing and an end distance of three diameters. At a side edge 1.5 diameters are enough.",
+        "The pull-out strength of screws must not carry seismic forces.",
+        "The table of the example gives 25 screws where the rule gives 25.5 with a rounded screw value. Here the number goes up to the next whole one.",
+        "The expected strap stress is an upper limit from the manual: 2 and 1.5 times the yield strength, 1.5 and 1.25 times the tensile strength, for the two grades.",
+        "The document dates from 1998 and is marked as cancelled. It suits the check of an existing building or a comparison. For a new building use the current code, for example AISI S400 in G-7135."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 3, paragraph 9, equations 3-15 to 3-21, pages 3-9 to 3-12; Appendix C, paragraphs C15 and C16; Tables D-12 and D-13, pages D-12 to D-14",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7705",
+        "mechanical/G-7706",
+        "mechanical/G-7708"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7707.yaml"
+      },
+      "name_zh": "斜拉带与立柱的连接：自攻螺钉数量、拉带撕裂或薄板角焊缝",
+      "keywords": [
+        "strap to column connection screws",
+        "diagonal strap screw count overstrength",
+        "strap rupture between fasteners cold-formed",
+        "fillet weld thin strap connection",
+        "斜拉带 连接 自攻螺钉 数量",
+        "扁钢带 立柱 连接 角焊缝",
+        "冷弯 斜拉带 撕裂 净截面"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7707-strap-panel-connection",
+      "guidance": "Count first with the screw data of the maker, then draw the pattern and enter the net areas along the line where the strap would tear.",
+      "updated": "2026-12-23T07:10:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7707-V1"
+    },
+    {
+      "id": "mechanical/G-7708",
+      "name": "Anchor of a cold-formed steel strap-braced panel: angles, plate, welds and bolts, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the two angles with loose plates that tie the column of a shear panel to the concrete, for the greatest strap force: bending of angle and plate, welds to the column, shear, anchor bolts and the concrete cone.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panel_width",
+          "description": "Overall width of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "panel_height",
+          "description": "Overall height of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "strap_grade",
+          "description": "Strap steel, ASTM A653: yield and tensile strength 228 and 310 MPa, or 345 and 448 MPa.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_33",
+            "grade_50"
+          ]
+        },
+        {
+          "name": "strap_width",
+          "description": "Width of one strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "strap_thickness",
+          "description": "Thickness of one strap without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "strap_faces",
+          "description": "Panel faces with a diagonal strap.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "Straps on both faces give no eccentricity."
+          }
+        },
+        {
+          "name": "gravity_load",
+          "description": "Smallest factored gravity load on the whole panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No load that holds the panel down.",
+            "unit": "kN"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "strap_eccentricity",
+          "description": "Distance from the centre of the strap connection to the centre of the anchor weld, at right angles to the strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column in the plane of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "column_width",
+          "description": "Width of the column out of the plane, also the length of the angles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{c}"
+        },
+        {
+          "name": "column_thickness",
+          "description": "Thickness of the column wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "column_ultimate",
+          "description": "Tensile strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cu",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{cu}}"
+        },
+        {
+          "name": "column_shear",
+          "description": "Shear strength of the column, from G-7706.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Angles alone.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "angle_leg",
+          "description": "Length of the angle leg on the floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_a"
+        },
+        {
+          "name": "angle_thickness",
+          "description": "Thickness of the angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "angle_fillet",
+          "description": "Distance from the heel of the angle to the end of its fillet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "angle_yield",
+          "description": "Yield strength of angle and plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ay",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ay}}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the loose plate on the angle leg.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No plate.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "weld_thickness",
+          "description": "Thickness of the welds between column and angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "vertical_weld",
+          "description": "Length of the vertical welds at both column corners together, for one angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_v"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Anchor bolts at one column, both sides together.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "2",
+            "4"
+          ],
+          "default": {
+            "value": "4",
+            "reason": "Two bolts on each side."
+          }
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the anchor bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "bolt_distance",
+          "description": "Distance of the bolts from the column face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "nut_width",
+          "description": "Width of the nut across the flats.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{n}"
+        },
+        {
+          "name": "bolt_shear_stress",
+          "description": "Nominal shear strength of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "bolt_tension_stress",
+          "description": "Nominal tensile strength of the bolts, reduced for the shear stress where the code asks for it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "embedment",
+          "description": "Depth of the bolts in the concrete. Entered: the concrete cone is checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "bolt_spacing",
+          "description": "Distance between the two bolts on one side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_b"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Cylinder strength of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 27.579,
+            "reason": "4000 psi, as in the example.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weld_use",
+          "description": "Uplift of one angle over the strength of its welds. At most 1.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "shear_use",
+          "description": "Greatest shear over the strength of column and angles. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "bolt_shear_use",
+          "description": "Shear use of the bolts. At most 1.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "bolt_tension_use",
+          "description": "Tension use of the bolts. At most 1.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "cone_use",
+          "description": "Bolt tension over the strength of the concrete cone. At most 1.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "uplift",
+          "description": "Net uplift of the column at the greatest yield stress of the straps.",
+          "unit": "kN",
+          "symbol": "P_v",
+          "symbol_latex": "P_{v}"
+        },
+        {
+          "name": "spare_uplift",
+          "description": "Uplift that one angle can take beside half of the net uplift.",
+          "unit": "kN",
+          "symbol": "P_M",
+          "symbol_latex": "P_M"
+        },
+        {
+          "name": "bending_uplift",
+          "description": "Part of it that is left for bending of the column. Not below zero.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "weld_strength",
+          "description": "Design strength of the welds of one angle.",
+          "unit": "kN",
+          "symbol": "P_A",
+          "symbol_latex": "P_{A}"
+        },
+        {
+          "name": "bolt_tension",
+          "description": "Tension in one bolt, prying included.",
+          "unit": "kN",
+          "symbol": "T_b",
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "cone_strength",
+          "description": "Design strength of the concrete cone for one bolt.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Smallest distance of the bolts from the edge of the concrete.",
+          "unit": "mm",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "angle_moment",
+          "description": "Plastic moment of angle and plate.",
+          "unit": "kN*m",
+          "symbol": "M_A",
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "cone_area",
+          "description": "Surface of the concrete cone for one bolt.",
+          "unit": "mm^2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_s = n_s·b_s·t_s; cos α = W/√(H² + W²); sin α = H/√(H² + W²); P_y = A_s·F_ym; V_u = A_s·F_um·cos α",
+          "latex": "A_s = n_s b_s t_s, \\quad \\cos \\alpha = \\frac{W}{\\sqrt{H^2 + W^2}}, \\quad \\sin \\alpha = \\frac{H}{\\sqrt{H^2 + W^2}}, \\quad P_y = A_s F_{ym}"
+        },
+        {
+          "text": "P_v = P_y·sin α − G/2; a = d_c − k − s_n/2",
+          "latex": "P_v = P_y \\sin \\alpha - \\frac{G}{2}, \\quad a = d_c - k - \\frac{s_n}{2}"
+        },
+        {
+          "text": "M_A = 0.9·F_ay·b_c·(t_a² + t_p²)/4; P_M = 2·M_A/a − P_v/2",
+          "latex": "M_A = \\frac{0.9 F_{ay} b_c (t_a^2 + t_p^2)}{4}, \\quad P_M = \\frac{2 M_A}{a} - \\frac{P_v}{2}"
+        },
+        {
+          "text": "P_e = P_y·e/(h_c + t_a + k); P_c = P_M − P_e",
+          "latex": "P_e = \\frac{P_y e}{h_c + t_a + k}, \\quad P_c = P_M - P_e"
+        },
+        {
+          "text": "P_A = 0.6·t_c·b_c·F_cu + β·0.55·t_c·L_v·F_cu; β = 1.5 if t_w ≥ 2·t_c, otherwise 0.75",
+          "latex": "\\begin{aligned} P_A &= 0.6 t_c b_c F_{cu} + 0.55 \\beta t_c L_v F_{cu} \\\\ \\beta &= 1.5 \\ (t_w \\ge 2 t_c), \\quad \\beta = 0.75 \\ (t_w < 2 t_c) \\end{aligned}"
+        },
+        {
+          "text": "η_w = (P_v/2 + P_M)/P_A; η_V = V_u/(V_c + 1.2·F_ay·b_c·t_a)",
+          "latex": "\\eta_w = \\frac{P_v / 2 + P_M}{P_A}, \\quad \\eta_V = \\frac{A_s F_{um} \\cos \\alpha}{V_c + 1.2 F_{ay} b_c t_a}"
+        },
+        {
+          "text": "T_b = (max(P_c; 0) + P_e + P_v/2)·(l_a − t_a/2)/((l_a − d_c)·n/2)",
+          "latex": "T_b = \\frac{(\\max(P_c; 0) + P_e + P_v / 2) (l_a - t_a / 2)}{(l_a - d_c) \\, n / 2}"
+        },
+        {
+          "text": "η_v = V_u/(n·0.75·F_v·A_b); η_t = T_b/(0.75·F_t·A_b); A_b = π·d_b²/4",
+          "latex": "\\eta_v = \\frac{A_s F_{um} \\cos \\alpha}{0.75 n F_v A_b}, \\quad \\eta_t = \\frac{T_b}{0.75 F_t A_b}, \\quad A_b = \\frac{\\pi d_b^2}{4}"
+        },
+        {
+          "text": "A_n = √2·π·l_b²; n = 4: also at most l_b·(π·l_b + 2·s_b)/√2",
+          "latex": "A_n = \\sqrt{2} \\pi l_b^2, \\quad n = 4: \\ A_n \\le \\frac{l_b (\\pi l_b + 2 s_b)}{\\sqrt{2}}"
+        },
+        {
+          "text": "N_c = 4·0.85·√f_c·A_n; m = d_b·√(F_t/(73·√f_c)), both in psi and inches",
+          "latex": "N_c = 4 \\cdot 0.85 \\sqrt{f_c} A_n, \\quad m = d_b \\sqrt{\\frac{F_t}{73 \\sqrt{f_c}}}"
+        },
+        {
+          "text": "η_c = T_b/N_c",
+          "latex": "\\eta_c = \\frac{T_b}{N_c}"
+        }
+      ],
+      "assumptions": [
+        "Angles stand on both sides of the column, with the same bolts.",
+        "Angle and plate yield in bending between the bolt and the fillet.",
+        "The concrete is not cracked, and the cone opens at 45 degrees."
+      ],
+      "limitations": [
+        "The cone rule comes from a report of 1991. New anchors in concrete need the current rules of ACI 318, which give lower values for cracked concrete and near edges.",
+        "Where the bending uplift is below zero, it counts as zero in the bolt tension. The example of the manual subtracts it.",
+        "The bolt tension takes the full plastic moment of the angle as acting, so a thicker plate also loads the bolts more.",
+        "The weld must not be thicker than the column wall, or 1.5 mm less from 6 mm on.",
+        "The expected strap stress is an upper limit from the manual: 2 and 1.5 times the yield strength, 1.5 and 1.25 times the tensile strength, for the two grades.",
+        "The document dates from 1998 and is marked as cancelled. It suits the check of an existing building or a comparison. For a new building use the current code, for example AISI S400 in G-7135."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 3, paragraph 10, equations 3-22 to 3-37, pages 3-12 to 3-16; Appendix C, paragraphs C16 to C18; Tables D-14 to D-17, pages D-15 to D-17",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7705",
+        "mechanical/G-7706",
+        "mechanical/G-7707"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7708.yaml"
+      },
+      "name_zh": "斜拉带墙板的抗拔锚固：角钢、垫板、焊缝与锚栓",
+      "keywords": [
+        "shear panel hold-down angle anchor",
+        "strap braced wall anchor bolts uplift",
+        "column to anchor weld flare bevel cold-formed",
+        "concrete cone anchor bolt shear panel",
+        "斜拉带墙板 抗拔 锚固 角钢",
+        "轻钢剪力墙 锚栓 抗拔件",
+        "墙板 柱脚 角钢 垫板 锚栓"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7708-strap-panel-anchor",
+      "guidance": "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold.",
+      "updated": "2026-12-23T07:10:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7708-V1"
     },
     {
       "id": "mechanical/G-8001",

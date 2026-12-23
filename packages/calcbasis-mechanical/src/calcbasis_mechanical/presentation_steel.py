@@ -11909,7 +11909,7 @@ STEEL = {
             r"l = L_0 + d_f, \quad r = \sqrt{\frac{I_y}{A_g}}, \quad \lambda = \frac{K l}{r} \le 120",
             r"P_e = \frac{\pi^2 E A_g}{\lambda^2}",
             r"P_{ez} = \left( \frac{\pi^2 E C_w}{(K_z l)^2} + 0.385 E J \right) \frac{A_g}{I_x + I_y}, \quad C_w = \frac{I_y (d - t_f)^2}{4}",
-            r"P_o = F_y A_g, \quad P_n = 0.658^{P_o / P_e} P_o \ (P_e \ge 0.44 P_o), \quad P_n = 0.877 P_e \ (P_e < 0.44 P_o)",
+            r"\begin{aligned} P_n &= 0.658^{P_o / P_e} P_o \quad (P_e \ge 0.44 P_o), \\ P_n &= 0.877 P_e \quad (P_e < 0.44 P_o), \quad P_o = F_y A_g \end{aligned}",
             r"P_r = \varphi_c P_n, \quad \varphi_c = 0.60, 0.50 \text{ (H)}, \ 0.70, 0.60 \text{ (pipe)}",
             r"P_{rc} = \varphi P_n, \quad \varphi = 0.70 \text{ (H)}, \ 0.80 \text{ (pipe)}",
             r"M_{ry} = 1.5 F_y S_y, \quad \frac{b_f}{2 t_f} \le 0.38 \sqrt{\frac{E}{F_y}}",
@@ -12185,6 +12185,81 @@ STEEL = {
             r"q_r = q \ \text{(II, III)}, \quad q_r = \max \left( q; \frac{2 k f_{ye} Z_g}{H^2} \right) \ \text{(IV)}",
             r"V_u = s q_r H, \quad V_2 = (1 - s) q_r H, \quad V_n = 0.6 f_{ye} h t_w",
             r"t = \frac{k s Z / H - 0.6 h t_w}{0.6 h - k s h^2 / (4 H)}",
+        ],
+    },
+    "mechanical/G-7705": {
+        "group": "steel-cold-formed",
+        "slug": "g-7705-strap-shear-panel",
+        "featured_case": "G-7705-V1",
+        "guidance": (
+            "Start here for a strap-braced stud wall. The greatest shear from this page loads the columns, the strap ends and the anchors."
+        ),
+        "formulas_latex": [
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}",
+            r"Q_{sy} = A_s F_{sy} \cos \alpha, \quad V_d = \varphi Q_{sy}, \quad V = V_x + Q_t",
+            r"\delta_{sy} = \frac{F_{sy}}{E} \cdot \frac{H^2 + W^2}{W}, \quad k_s = \frac{Q_{sy}}{\delta_{sy}}",
+            r"\delta_{xe} = \delta_{sy} \frac{V}{Q_{sy}}, \quad \Delta = \frac{C_d \delta_{xe}}{I}",
+            r"\begin{aligned} \theta &= \frac{P_x \Delta}{V H C_d}, \quad \theta_m = \min \left( 0.25; \frac{0.5}{C_d} \right) \\ &\theta > 0.1 \text{: } \Delta / (1 - \theta) \end{aligned}",
+            r"\eta_V = \frac{V}{V_d}, \quad \eta_D = \frac{\Delta}{r H}",
+            r"V_{ym} = A_s F_{ym} \cos \alpha, \quad V_{um} = A_s F_{um} \cos \alpha",
+        ],
+    },
+    "mechanical/G-7706": {
+        "group": "steel-cold-formed",
+        "slug": "g-7706-strap-panel-column",
+        "featured_case": "G-7706-V1",
+        "guidance": (
+            "Take the section values of the stud pack from the maker or from a section calculation, with the bending in the plane of the wall first."
+        ),
+        "formulas_latex": [
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}",
+            r"P_u = \frac{G}{2} + A_s F_{um} \sin \alpha, \quad V_a = A_s F_{um} \cos \alpha - V_c \ge 0",
+            r"\begin{aligned} F_e &= \frac{\pi^2 E}{(K H / r)^2}, \quad F_n = 0.658^{F_{cy} / F_e} F_{cy} \\ F_n &= 0.877 F_e \quad (F_{cy} / F_e > 2.25) \end{aligned}",
+            r"w = d_s - 4 t_c, \quad \lambda = 0.526 \frac{w}{t_c} \sqrt{\frac{F_n}{E}}",
+            r"\begin{aligned} b &= w - d_h \quad (\lambda \le 0.673) \\ b &= \frac{w (1 - 0.22 / \lambda - 0.8 d_h / w)}{\lambda} \quad (\lambda > 0.673) \end{aligned}",
+            r"\begin{aligned} A_e &= A_c - n t_c (w - b), \quad P_d = 0.85 A_e F_n \\ V_c &= 0.6 F_{cy} h_c n_s t_c \end{aligned}",
+            r"\delta_m = \frac{F_{ym}}{E} \cdot \frac{H^2 + W^2}{W}, \quad M_a = \frac{6 E I_c \delta_m}{H^2} + P_u \delta_m",
+            r"M_n = \frac{F_{cy} I_c}{h_c - c}, \quad \eta_N = \frac{P_u}{P_d}, \quad \eta_M = \frac{P_u}{F_{cy} A_c} + \frac{M_a}{M_n}",
+            r"V_m = \frac{2 F_{cy} I_c}{H c}, \quad q = \frac{V_m A_1 y_1}{I_c}, \quad s_w = \frac{1.5 \cdot 0.55 \, t_c F_{cu} L_w}{q}",
+        ],
+    },
+    "mechanical/G-7707": {
+        "group": "steel-cold-formed",
+        "slug": "g-7707-strap-panel-connection",
+        "featured_case": "G-7707-V1",
+        "guidance": (
+            "Count first with the screw data of the maker, then draw the pattern and enter the net areas along the line where the strap would tear."
+        ),
+        "formulas_latex": [
+            r"P_{um} = n_s b_s t_s F_{um}, \quad P_y = n_s b_s t_s F_{sy}",
+            r"\begin{aligned} P_b &= 2.7 d \min(t_s F_{su}; t_c F_{cu}) \\ P_a &= \min \left( 4.2 \sqrt{t_c^3 d} \, F_{cu}; P_b \right) \end{aligned}",
+            r"P_{ns} = P_a + (P_b - P_a) \frac{t_c / t_s - 1}{1.5}, \quad 1 \le \frac{t_c}{t_s} \le 2.5",
+            r"\begin{aligned} P_o &= 1.5 t_s d_w F_{su}, \quad P_s = 0.5 \min(P_{ns}; P_o; P_t) \\ n_r &\ge \frac{P_{um}}{n_s P_s} \end{aligned}",
+            r"R_n = n_s F_{su} (0.6 A_{nv} + 0.8 A_{ns} + A_{nt}), \quad \varphi_a = \frac{P_y}{R_n}",
+            r"P_w = n_s t F_u (\beta L_1 + 0.6 L_2 + 0.505 L_3)",
+            r"\begin{aligned} \beta &= 0.6 \left( 1 - \frac{0.01 L_1}{t} \right) \quad (L_1 / t < 25) \\ \beta &= 0.413 \quad (L_1 / t \ge 25) \end{aligned}",
+            r"\begin{aligned} \text{screws: } \eta &= \max \left( \frac{P_{um}}{n_s P_s n_1}; \varphi_a \right) \\ \text{welds: } \eta &= \frac{P_y}{P_w} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7708": {
+        "group": "steel-cold-formed",
+        "slug": "g-7708-strap-panel-anchor",
+        "featured_case": "G-7708-V1",
+        "guidance": (
+            "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold."
+        ),
+        "formulas_latex": [
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}, \quad P_y = A_s F_{ym}",
+            r"P_v = P_y \sin \alpha - \frac{G}{2}, \quad a = d_c - k - \frac{s_n}{2}",
+            r"M_A = \frac{0.9 F_{ay} b_c (t_a^2 + t_p^2)}{4}, \quad P_M = \frac{2 M_A}{a} - \frac{P_v}{2}",
+            r"P_e = \frac{P_y e}{h_c + t_a + k}, \quad P_c = P_M - P_e",
+            r"\begin{aligned} P_A &= 0.6 t_c b_c F_{cu} + 0.55 \beta t_c L_v F_{cu} \\ \beta &= 1.5 \ (t_w \ge 2 t_c), \quad \beta = 0.75 \ (t_w < 2 t_c) \end{aligned}",
+            r"\eta_w = \frac{P_v / 2 + P_M}{P_A}, \quad \eta_V = \frac{A_s F_{um} \cos \alpha}{V_c + 1.2 F_{ay} b_c t_a}",
+            r"T_b = \frac{(\max(P_c; 0) + P_e + P_v / 2) (l_a - t_a / 2)}{(l_a - d_c) \, n / 2}",
+            r"\eta_v = \frac{A_s F_{um} \cos \alpha}{0.75 n F_v A_b}, \quad \eta_t = \frac{T_b}{0.75 F_t A_b}, \quad A_b = \frac{\pi d_b^2}{4}",
+            r"A_n = \sqrt{2} \pi l_b^2, \quad n = 4: \ A_n \le \frac{l_b (\pi l_b + 2 s_b)}{\sqrt{2}}",
+            r"N_c = 4 \cdot 0.85 \sqrt{f_c} A_n, \quad m = d_b \sqrt{\frac{F_t}{73 \sqrt{f_c}}}",
+            r"\eta_c = \frac{T_b}{N_c}",
         ],
     },
 }
