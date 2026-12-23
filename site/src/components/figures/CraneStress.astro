@@ -1,0 +1,12 @@
+---
+/** Stress over strain of a steel with the allowable stress. Slots: fy, fu, sa. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Stress over strain of a structural steel. The allowable stress lies below the yield strength and below the tensile strength.">
+  <Defs />
+  <path d="M60 20 V240 H416" fill="none" stroke="#14232b" stroke-width="2" /><path d="M60 240 L96 104 H150 C200 100 230 44 300 44 C350 44 376 62 392 84" fill="none" stroke="#14232b" stroke-width="3" /><path d="M60 156 H400" fill="none" stroke="#b93a0a" stroke-width="2.5" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M96 104 H60 M300 44 H60" stroke-dasharray="5 4" /><line x1="120" y1="106" x2="120" y2="154" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="344" y1="54" x2="344" y2="154" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.fy} x={28} y={110} /><Sym s={l.fu} x={28} y={50} /></g><g class="sym load"><Sym s={l.sa} x={22} y={162} /></g><g class="note"><text x="110" y="176" text-anchor="start">safety on yield</text><text x="336" y="142" text-anchor="end">safety on tensile strength</text><text x="404" y="262" text-anchor="end">strain</text><text x="70" y="28" text-anchor="start">stress</text></g>
+</svg>

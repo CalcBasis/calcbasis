@@ -1,0 +1,425 @@
+calculation: mechanical/K-5203
+cases:
+- id: K-5203-V1
+  title: Force along the wall
+  kind: hand_calculation
+  source: 'Only the sloping rod can take it: −100·√2. Its pull toward the wall and its moment go to the straight
+    rods.'
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: -1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 3.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 100.0
+      unit: kN
+    force_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      third_rod:
+        value: -141.421356
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rod:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      first_rod:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_rod:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      third_length:
+        value: 5.65685425
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-5203-V2
+  title: Force toward the wall
+  kind: hand_calculation
+  source: 'The two straight rods share it: 50 kN of compression each.'
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: -1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 3.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 100.0
+      unit: kN
+    force_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      first_rod:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rod:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      third_rod:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-5203-V3
+  title: Torsion only
+  kind: hand_calculation
+  source: 'The straight rods form a pair 2 m apart: 60/2 kN.'
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: -1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 3.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 0.0
+      unit: kN
+    torsion:
+      value: 60.0
+      unit: kN*m
+    force_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      first_rod:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rod:
+        value: -30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      third_rod:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-5203-V4
+  title: Worst case of all directions
+  kind: cross_check
+  source: 72,000 directions and both senses of torsion in the script of this page.
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.2
+        unit: m
+      mast_y:
+        value: 0.9
+        unit: m
+      wall_x:
+        value: -4.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 1.2
+        unit: m
+      mast_y:
+        value: 0.9
+        unit: m
+      wall_x:
+        value: 4.5
+        unit: m
+      wall_y:
+        value: 5.2
+        unit: m
+    - mast_x:
+        value: 1.2
+        unit: m
+      mast_y:
+        value: 0.9
+        unit: m
+      wall_x:
+        value: -2.5
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 80.0
+      unit: kN
+    torsion:
+      value: 45.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      first_rod:
+        value: 83.2525045
+        unit: kN
+        rel_tol: 1.0e-05
+      second_rod:
+        value: 84.1225614
+        unit: kN
+        rel_tol: 1.0e-05
+      third_rod:
+        value: 51.4956873
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_force:
+        value: 84.1225614
+        unit: kN
+        rel_tol: 1.0e-05
+- id: K-5203-B1
+  title: No load
+  kind: boundary
+  source: No force in any rod.
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: -1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 3.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 0.0
+      unit: kN
+    force_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      largest_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-5203-R1
+  title: Rods that meet in one point
+  kind: reject
+  source: All three lines run through (0; 5).
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 0.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 0.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: 0.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 0.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 100.0
+      unit: kN
+  expect_error: out_of_scope
+- id: K-5203-R2
+  title: Rod without length
+  kind: reject
+  source: Both ends are at one place.
+  inputs:
+    rods:
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: -1.0
+        unit: m
+      wall_y:
+        value: 1.0
+        unit: m
+    - mast_x:
+        value: 1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 1.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    - mast_x:
+        value: -1.0
+        unit: m
+      mast_y:
+        value: 1.0
+        unit: m
+      wall_x:
+        value: 3.0
+        unit: m
+      wall_y:
+        value: 5.0
+        unit: m
+    force:
+      value: 100.0
+      unit: kN
+  expect_error: invalid_value

@@ -1,0 +1,202 @@
+calculation: mechanical/K-5201
+cases:
+- id: K-5201-V1
+  title: One tie, fixed foot
+  kind: cross_check
+  source: M at the tie = 1000 + 20·20 + 0.5·20²/2 = 1500 kN·m. Beam model in the script of this page.
+  inputs:
+    ties:
+    - height:
+        value: 30.0
+        unit: m
+    mast_height:
+      value: 50.0
+      unit: m
+    top_moment:
+      value: 1000.0
+      unit: kN*m
+    top_force:
+      value: 20.0
+      unit: kN
+    wind_load:
+      value: 0.5
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      top_tie_moment:
+        value: 1500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_tie:
+        value: 110.625
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_shear:
+        value: -65.625
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: -693.75
+        unit: kN*m
+        rel_tol: 1.0e-06
+      free_height:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-5201-V2
+  title: One tie, hinged foot, moment only
+  kind: hand_calculation
+  source: 'A pair of forces: 1000/30 kN at the tie and at the foot.'
+  inputs:
+    ties:
+    - height:
+        value: 30.0
+        unit: m
+    mast_height:
+      value: 50.0
+      unit: m
+    top_moment:
+      value: 1000.0
+      unit: kN*m
+    foot: hinged
+  expect:
+    no_warnings: true
+    results:
+      top_tie:
+        value: 33.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_shear:
+        value: -33.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-5201-V3
+  title: Three ties at uneven heights
+  kind: cross_check
+  source: Beam model in the script of this page.
+  inputs:
+    ties:
+    - height:
+        value: 25.0
+        unit: m
+    - height:
+        value: 45.0
+        unit: m
+    - height:
+        value: 62.0
+        unit: m
+    mast_height:
+      value: 85.0
+      unit: m
+    top_moment:
+      value: 1800.0
+      unit: kN*m
+    top_force:
+      value: 45.0
+      unit: kN
+    wind_load:
+      value: 0.6
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      top_tie:
+        value: 282.356509
+        unit: kN
+        rel_tol: 1.0e-06
+      next_tie:
+        value: -254.18089
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      foot_moment:
+        value: -61.3384724
+        unit: kN*m
+        rel_tol: 1.0e-06
+      foot_shear:
+        value: -3.61061668
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5201-B1
+  title: Tie at the top of the mast, wind only
+  kind: boundary
+  source: 'No free part. Two equal spans, fixed at the foot: moments 200/7 and 300/7 kN·m.'
+  inputs:
+    ties:
+    - height:
+        value: 20.0
+        unit: m
+    - height:
+        value: 40.0
+        unit: m
+    mast_height:
+      value: 40.0
+      unit: m
+    top_moment:
+      value: 0.0
+      unit: kN*m
+    wind_load:
+      value: 1.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      top_tie:
+        value: 7.85714286
+        unit: kN
+        rel_tol: 1.0e-06
+      next_tie:
+        value: 22.8571429
+        unit: kN
+        rel_tol: 1.0e-06
+      top_tie_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      free_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: K-5201-R1
+  title: Ties not in order
+  kind: reject
+  source: 40 m before 20 m.
+  inputs:
+    ties:
+    - height:
+        value: 40.0
+        unit: m
+    - height:
+        value: 20.0
+        unit: m
+    mast_height:
+      value: 50.0
+      unit: m
+    top_moment:
+      value: 1000.0
+      unit: kN*m
+  expect_error: invalid_value
+- id: K-5201-R2
+  title: Tie above the mast
+  kind: reject
+  source: 60 m on a mast of 50 m.
+  inputs:
+    ties:
+    - height:
+        value: 60.0
+        unit: m
+    mast_height:
+      value: 50.0
+      unit: m
+    top_moment:
+      value: 1000.0
+      unit: kN*m
+  expect_error: invalid_value

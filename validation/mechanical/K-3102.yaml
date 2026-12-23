@@ -1,0 +1,120 @@
+calculation: mechanical/K-3102
+cases:
+- id: K-3102-V1
+  title: Wheel load of 6 t on a rail with 100 cm³
+  kind: hand_calculation
+  source: 7600·100/6000 = 126.7 cm.
+  inputs:
+    wheel_load:
+      value: 58.8399
+      unit: kN
+    rail_modulus:
+      value: 100.0
+      unit: cm**3
+    spacing:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 1266.66667
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.9473684
+        unit: percent
+        rel_tol: 1.0e-06
+      required_modulus:
+        value: 78.9473684
+        unit: cm**3
+        rel_tol: 1.0e-06
+      rail_stress:
+        value: 98.0665
+        unit: MPa
+        rel_tol: 1.0e-06
+      simple_beam_stress:
+        value: 147.09975
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3102-V2
+  title: Only the largest distance
+  kind: hand_calculation
+  source: Twice the load, half the distance.
+  inputs:
+    wheel_load:
+      value: 117.6798
+      unit: kN
+    rail_modulus:
+      value: 100.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 633.333333
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_at_limit:
+        value: 124.217567
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3102-B1
+  title: Diaphragms at the largest distance
+  kind: boundary
+  source: The stress is the limit stress.
+  inputs:
+    wheel_load:
+      value: 58.8399
+      unit: kN
+    rail_modulus:
+      value: 100.0
+      unit: cm**3
+    spacing:
+      value: 1266.66666667
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      rail_stress:
+        value: 124.217567
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3102-V3
+  title: Diaphragms too far apart
+  kind: hand_calculation
+  source: 1.6 m.
+  inputs:
+    wheel_load:
+      value: 58.8399
+      unit: kN
+    rail_modulus:
+      value: 100.0
+      unit: cm**3
+    spacing:
+      value: 1600.0
+      unit: mm
+  expect:
+    warnings:
+    - too_far_apart
+    results:
+      utilization:
+        value: 126.315789
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3102-R1
+  title: Wheel without load
+  kind: reject
+  source: Zero load.
+  inputs:
+    wheel_load:
+      value: 0.0
+      unit: kN
+    rail_modulus:
+      value: 100.0
+      unit: cm**3
+  expect_error: out_of_scope
