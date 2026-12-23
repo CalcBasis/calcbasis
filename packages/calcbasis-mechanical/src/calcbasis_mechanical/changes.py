@@ -810,6 +810,12 @@ CATALOG_CHANGES = {
     "mechanical/D-1101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
     ],
+    "mechanical/D-1201": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-1202": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
     "mechanical/D-1203": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
     ],
@@ -818,6 +824,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-1205": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
+    ],
+    "mechanical/D-1206": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-1207": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
@@ -846,6 +855,9 @@ CATALOG_CHANGES = {
     "mechanical/D-2106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
     ],
+    "mechanical/D-2107": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
     "mechanical/D-2108": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
@@ -854,6 +866,18 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-2201": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
+    ],
+    "mechanical/D-2202": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-2206": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-2301": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-2303": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-2307": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
@@ -936,6 +960,9 @@ CATALOG_CHANGES = {
     "mechanical/D-4010": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
+    "mechanical/D-4012": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
     "mechanical/D-4101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
     ],
@@ -954,6 +981,12 @@ CATALOG_CHANGES = {
     "mechanical/D-4106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
+    "mechanical/D-4107": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-4108": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
     "mechanical/D-4110": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
@@ -963,10 +996,22 @@ CATALOG_CHANGES = {
     "mechanical/D-4301": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
+    "mechanical/D-4302": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
     "mechanical/D-4303": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-4306": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-4308": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-4401": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-4405": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-4503": [
@@ -976,6 +1021,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-4602": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
+    ],
+    "mechanical/D-4603": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-5001": [
@@ -998,6 +1046,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-5103": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 532},
+    ],
+    "mechanical/D-5106": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},
     ],
     "mechanical/D-5108": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 537},

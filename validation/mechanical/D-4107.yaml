@@ -1,0 +1,97 @@
+calculation: mechanical/D-4107
+cases:
+- id: D-4107-V1
+  title: Methane burned in the air stream
+  kind: cross_check
+  source: The fuel is found by bisection on the heat balance of all gas from 25 °C.
+  inputs:
+    ambient_temperature: 20 degC
+    ambient_humidity_ratio: 0.007
+    dry_air_flow: 10000 kg/h
+    gas_temperature: 150 degC
+    lower_heating_value: 50000 kJ/kg
+    water_per_fuel: 2.25
+    stoichiometric_air: 17.2
+  expect:
+    no_warnings: true
+    results:
+      fuel_flow:
+        value: 26.6898564
+        unit: kg/h
+        rel_tol: 1.0e-06
+      gas_humidity:
+        value: 0.0130487513
+        unit: '1'
+        rel_tol: 1.0e-06
+      added_humidity:
+        value: 0.00604875135
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_gas_flow:
+        value: 9966.63768
+        unit: kg/h
+        rel_tol: 1.0e-06
+      heat_input:
+        value: 370.69245
+        unit: kW
+        rel_tol: 1.0e-06
+      excess_air_ratio:
+        value: 21.7833824
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_bulb_direct:
+        value: 43.2470324
+        unit: degC
+        rel_tol: 0.0003
+      wet_bulb_indirect:
+        value: 41.4141839
+        unit: degC
+        rel_tol: 0.0003
+      gas_volume_flow:
+        value: 12198.0193
+        unit: m**3/h
+        rel_tol: 0.0002
+- id: D-4107-B1
+  title: Hot gas without the wet bulb temperature
+  kind: boundary
+  source: 'Near the flame temperature: 1.1 times the air of complete combustion.'
+  inputs:
+    ambient_temperature: 20 degC
+    ambient_humidity_ratio: 0.007
+    dry_air_flow: 10000 kg/h
+    gas_temperature: 1500 degC
+    lower_heating_value: 50000 kJ/kg
+    water_per_fuel: 2.25
+    stoichiometric_air: 17.2
+  expect:
+    results:
+      heat_input:
+        value: 4585.29637
+        unit: kW
+        rel_tol: 1.0e-06
+- id: D-4107-R1
+  title: Beyond the flame
+  kind: reject
+  source: The fuel would need more air than there is.
+  inputs:
+    ambient_temperature: 20 degC
+    ambient_humidity_ratio: 0.007
+    dry_air_flow: 10000 kg/h
+    gas_temperature: 1500 degC
+    lower_heating_value: 30000 kJ/kg
+    water_per_fuel: 2.25
+    stoichiometric_air: 17.2
+  expect_error: out_of_scope
+- id: D-4107-R2
+  title: Colder than the air
+  kind: reject
+  source: Nothing to heat.
+  inputs:
+    ambient_temperature: 20 degC
+    ambient_humidity_ratio: 0.007
+    dry_air_flow: 10000 kg/h
+    gas_temperature: 15 degC
+    lower_heating_value: 50000 kJ/kg
+    water_per_fuel: 2.25
+    stoichiometric_air: 17.2
+  expect_error: out_of_scope

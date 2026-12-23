@@ -1,0 +1,122 @@
+calculation: mechanical/D-2107
+cases:
+- id: D-2107-V1
+  title: Vapour from the first of three effects
+  kind: hand_calculation
+  source: S + 2 (S - 1500) = 12 000, S = 5000. The plant saves 1500 - 1000 kg/h.
+  inputs:
+    evaporation: 12000 kg/h
+    effects: 3
+    bleed_flow: 1500 kg/h
+    bleed_effect: 1
+  expect:
+    no_warnings: true
+    results:
+      steam_flow:
+        value: 5000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      steam_without_bleeding:
+        value: 4000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      extra_steam:
+        value: 1000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      steam_saved_outside:
+        value: 500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      saved_share:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      economy:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      condenser_vapor:
+        value: 3500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-2107-V2
+  title: Two places
+  kind: hand_calculation
+  source: S + (S - 1500) + (S - 2400) = 12 000, S = 5300; 2900 stay for the condenser.
+  inputs:
+    evaporation: 12000 kg/h
+    effects: 3
+    bleed_flow: 1500 kg/h
+    bleed_effect: 1
+    second_bleed_flow: 900 kg/h
+    second_bleed_effect: 2
+  expect:
+    no_warnings: true
+    results:
+      steam_flow:
+        value: 5300.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      steam_saved_outside:
+        value: 1100.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      condenser_vapor:
+        value: 2900.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-2107-B1
+  title: Vapour from the last effect
+  kind: boundary
+  source: 'It would go to the condenser anyway: no extra steam.'
+  inputs:
+    evaporation: 12000 kg/h
+    effects: 3
+    bleed_flow: 1500 kg/h
+    bleed_effect: 3
+  expect:
+    results:
+      extra_steam:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      saved_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      condenser_vapor:
+        value: 2500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-2107-R1
+  title: Too much bleeding
+  kind: reject
+  source: More vapour than the first effect gives.
+  inputs:
+    evaporation: 12000 kg/h
+    effects: 3
+    bleed_flow: 13000 kg/h
+    bleed_effect: 1
+  expect_error: out_of_scope
+- id: D-2107-R2
+  title: Effect that is not there
+  kind: reject
+  source: Three effects only.
+  inputs:
+    evaporation: 12000 kg/h
+    effects: 3
+    bleed_flow: 1500 kg/h
+    bleed_effect: 4
+  expect_error: out_of_scope
+- id: D-2107-R3
+  title: Flow without a place
+  kind: reject
+  source: The effect is missing.
+  inputs:
+    evaporation: 12000 kg/h
+    effects: 3
+    bleed_flow: 1500 kg/h
+    bleed_effect: 1
+    second_bleed_flow: 900 kg/h
+  expect_error: missing_input

@@ -1,0 +1,17 @@
+---
+/** An evaporator heated by its own compressed vapour. Slots: t1 (boiling temperature), t2 (condensing), G (vapour), p1, p2, Pe (power, draws a compressor), pm, Gm (motive steam, draws an ejector), Gd (steam to the heater). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 320" role="img" aria-label="The vapour of an evaporator is compressed and goes back into its heating chamber.">
+  <Defs />
+
+  <path d="M60 120 A60 30 0 0 1 180 120 V240 L136 280 H104 L60 240 Z" fill="#eef4f7" /><path d="M60 158 H180 V240 L136 280 H104 L60 240 Z" fill="#cfe3ee" /><line x1="60" y1="158" x2="180" y2="158" stroke="#2f6f8f" stroke-width="1.5" />
+  <rect x="78" y="182" width="102" height="44" fill="#f3d9cf" stroke="#14232b" stroke-width="1.5" /><path d="M60 120 A60 30 0 0 1 180 120 V240 L136 280 H104 L60 240 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">{l.Pe && <path d="M120 88 V52 H268" marker-end="url(#ah)" />}{l.pm && <path d="M120 88 V52 H260" marker-end="url(#ah)" />}<line x1="120" y1="282" x2="120" y2="312" marker-end="url(#ah)" /></g>
+  {l.Pe && <><path d="M270 30 L330 42 V62 L270 74 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><line x1="332" y1="52" x2="356" y2="52" stroke="#14232b" stroke-width="2" /><circle cx="374" cy="52" r="18" fill="#fff" stroke="#14232b" stroke-width="2" /><text class="unit" x="374" y="57" text-anchor="middle">M</text><path d="M318 62 V204 H184" stroke="#b93a0a" stroke-width="1.5" fill="none" marker-end="url(#af)" /></>}
+  {l.pm && <><path d="M262 34 H292 L318 46 L352 38 V66 L318 58 L292 70 H262 Z" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M277 4 V32" stroke="#b93a0a" stroke-width="1.5" fill="none" marker-end="url(#af)" /><path d="M352 52 H384 V204 H184" stroke="#b93a0a" stroke-width="1.5" fill="none" marker-end="url(#af)" /></>}
+  <g class="sym"><Sym s={l.t1} x={120} y={146} anchor="middle" /><Sym s={l.G} x={186} y={44} /><Sym s={l.Gv} x={186} y={44} /><Sym s={l.t2} x={l.Pe ? 250 : 270} y={196} anchor="middle" /><Sym s={l.p1} x={l.Pe ? 226 : 214} y={72} /><Sym s={l.p2} x={326} y={96} /><Sym s={l.pd} x={392} y={96} /><Sym s={l.pm} x={286} y={18} /><Sym s={l.Gm} x={312} y={18} /><Sym s={l.Pe} x={400} y={57} /><Sym s={l.Gd} x={392} y={130} /><Sym s={l.td} x={326} y={122} /></g>
+</svg>

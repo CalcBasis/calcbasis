@@ -1,0 +1,17 @@
+---
+/** A vertical tube in which gas carries the solid. Slots: G, t1, W1 (hot gas), Gs (solid), di (tube), L (length), u1 (gas), up (particles), t2, W2 (exhaust). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 340" role="img" aria-label="Hot gas lifts wet powder through a tall tube into a cyclone, where the dry product falls out.">
+  <Defs />
+
+  <path d="M150 300 V52 H290" fill="none" stroke="#14232b" stroke-width="30" /><path d="M20 300 H150 V52 H294" fill="none" stroke="#14232b" stroke-width="30" /><path d="M20 300 H150 V52 H296" fill="none" stroke="#eef4f7" stroke-width="26" />
+  <path d="M96 262 L104 250 H120 L128 262" fill="none" /><path d="M290 36 H350 V110 L326 176 H314 L290 110 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M320 60 V14" stroke="#14232b" stroke-width="18" /><path d="M320 62 V12" stroke="#eef4f7" stroke-width="14" />
+  <g fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1">{[[142, 262], [156, 240], [146, 214], [154, 186], [144, 160], [157, 134], [147, 108], [153, 82], [176, 48], [206, 56], [236, 47], [266, 55], [306, 100], [334, 112], [318, 134], [322, 158]].map(([x, y]) => <circle cx={x} cy={y} r="3" />)}</g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="8" y1="300" x2="70" y2="300" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M88 236 H122 L142 256" marker-end="url(#ah)" /><line x1="320" y1="30" x2="320" y2="2" marker-end="url(#ah)" /><line x1="320" y1="180" x2="320" y2="220" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="168" y1="284" x2="222" y2="284" /><line x1="168" y1="68" x2="222" y2="68" /><line x1="212" y1="70" x2="212" y2="282" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="104" y1="150" x2="134" y2="150" marker-end="url(#ah)" /><line x1="196" y1="150" x2="166" y2="150" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.G} x={10} y={278} /><Sym s={l.t1} x={38} y={278} /><Sym s={l.W1} x={64} y={278} /><Sym s={l.Gs} x={62} y={240} /><Sym s={l.L} x={222} y={182} /><Sym s={l.di} x={98} y={155} anchor="end" /><Sym s={l.t2} x={340} y={22} /><Sym s={l.W2} x={366} y={22} /><Sym s={l.u1} x={174} y={216} /><Sym s={l.up} x={174} y={240} /><Sym s={l.Gp} x={330} y={216} /></g>
+</svg>
