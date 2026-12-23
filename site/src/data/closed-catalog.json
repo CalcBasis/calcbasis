@@ -108906,6 +108906,723 @@
       ]
     },
     {
+      "id": "mechanical/M-1313",
+      "name": "Fatigue check with the local elastic stress at a notch (FKM)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fatigue limit of the notch surface for the elastic stress of a finite element model, from tensile strength, size, stress gradient and roughness, and the damage, life and stress reserve for one load or a load spectrum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Kind of material; take quenched_tempered_steel for most alloy steels.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plain_carbon_steel",
+            "fine_grained_steel",
+            "quenched_tempered_steel",
+            "normalized_steel",
+            "case_hardened_steel",
+            "nitriding_steel",
+            "forged_tempered_steel",
+            "forged_normalized_steel",
+            "cast_steel",
+            "cast_tempered_steel",
+            "ductile_iron",
+            "malleable_iron",
+            "grey_iron",
+            "wrought_aluminium",
+            "cast_aluminium"
+          ]
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the small standard bar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{u}"
+        },
+        {
+          "name": "stress_kind",
+          "description": "normal: the stress is a normal (principal) stress; shear: it is a shear stress.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "shear"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "usual for a finite element result"
+          }
+        },
+        {
+          "name": "load_blocks",
+          "description": "Loads at the notch: the elastic stress amplitude, the mean stress with its sign and the number of cycles. One row for a constant load, more rows for a spectrum.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "stress_amplitude",
+              "description": "Elastic stress amplitude.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "σ_a,i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\sigma_{a,i}"
+            },
+            {
+              "name": "mean_stress",
+              "description": "Elastic mean stress, negative for compression.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "σ_m,i",
+              "unit": "MPa",
+              "default": {
+                "value": 0.0,
+                "reason": "fully reversed",
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\sigma_{m,i}"
+            },
+            {
+              "name": "cycles",
+              "description": "Number of cycles, at least 1.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "n_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "effective_diameter",
+          "description": "Effective diameter for the size factor. Round bar: its diameter. Flat bar b × s: 2·b·s/(b + s), but s for normalized, forged, case-hardened and nitrided steel and cast iron; tube wall s: 2·s, or s for these.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{eff}"
+        },
+        {
+          "name": "stress_gradient",
+          "description": "Related stress gradient at the notch. Left out with no stresses for it: 0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/mm"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "surface_stress",
+          "description": "To get the gradient: stress at the notch surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{o}"
+        },
+        {
+          "name": "inner_stress",
+          "description": "To get the gradient: stress a small way below the surface, for the same load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_i",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{i}"
+        },
+        {
+          "name": "inner_depth",
+          "description": "Depth of the inner stress below the surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δs",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta s"
+        },
+        {
+          "name": "roughness",
+          "description": "Mean roughness depth Rz; 200 µm for a rolled, forged or cast skin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Rz",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "um"
+          },
+          "default": {
+            "value": 12.5,
+            "reason": "machined",
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}"
+        },
+        {
+          "name": "surface_factor",
+          "description": "Factor of a surface treatment, from mechanical/M-1316.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no treatment counted",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{S}"
+        },
+        {
+          "name": "hardened",
+          "description": "yes: the surface is hardened, which makes the S-N curve flatter.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "no hardened layer"
+          }
+        },
+        {
+          "name": "strength_is",
+          "description": "minimum: the strength is a guaranteed or 97.5 % value; mean: it is an average and is reduced for the reliability.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "minimum",
+            "mean"
+          ],
+          "default": {
+            "value": "minimum",
+            "reason": "standards list least values"
+          }
+        },
+        {
+          "name": "reliability",
+          "description": "Share of parts that reach the strength, when the strength is a mean value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99999,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.975,
+            "reason": "usual in the guideline",
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "critical_damage",
+          "description": "Damage sum at failure. Left out: 0.3 for steel, cast steel and aluminium, 1 for cast iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "wanted_reserve",
+          "description": "Wanted stress reserve, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_reserve",
+          "description": "Factor on all stresses at which the part just lasts the given cycles.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "damage",
+          "description": "Damage sum of the given cycles.",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "damage_utilization",
+          "description": "Damage over the critical damage. 1 means failure.",
+          "unit": "1",
+          "symbol": "D/D_c",
+          "symbol_latex": "D / D_c"
+        },
+        {
+          "name": "life_repeats",
+          "description": "How often the given cycles can be repeated. Left out for endless life.",
+          "unit": "1",
+          "symbol": "N_r",
+          "symbol_latex": "N_{r}"
+        },
+        {
+          "name": "largest_equivalent",
+          "description": "Largest fully reversed amplitude with the same effect.",
+          "unit": "MPa",
+          "symbol": "σ_ar",
+          "symbol_latex": "\\sigma_{\\mathrm{ar}}"
+        },
+        {
+          "name": "local_limit",
+          "description": "Elastic stress amplitude at the notch for one million cycles.",
+          "unit": "MPa",
+          "symbol": "σ_E",
+          "symbol_latex": "\\sigma_E"
+        },
+        {
+          "name": "lasting_limit",
+          "description": "Limit for endless life; for aluminium at one hundred million cycles.",
+          "unit": "MPa",
+          "symbol": "σ_L",
+          "symbol_latex": "\\sigma_{L}"
+        },
+        {
+          "name": "endless_reserve",
+          "description": "Lasting limit over the largest equivalent amplitude.",
+          "unit": "1",
+          "symbol": "S_∞",
+          "symbol_latex": "S_\\infty"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "support_factor",
+          "description": "Support factor of the stress gradient.",
+          "unit": "1",
+          "symbol": "n_K",
+          "symbol_latex": "n_{K}"
+        },
+        {
+          "name": "gradient",
+          "description": "Related stress gradient used.",
+          "unit": "1/mm",
+          "symbol": "G_r",
+          "symbol_latex": "G_{r}"
+        },
+        {
+          "name": "roughness_factor",
+          "description": "Roughness factor.",
+          "unit": "1",
+          "symbol": "C_σR",
+          "symbol_latex": "C_{\\sigma R}"
+        },
+        {
+          "name": "smooth_limit",
+          "description": "Fatigue limit of a smooth polished bar of this size.",
+          "unit": "MPa",
+          "symbol": "S_E,s",
+          "symbol_latex": "S_{E,s}"
+        },
+        {
+          "name": "strength_at_size",
+          "description": "Tensile strength at this size and reliability.",
+          "unit": "MPa",
+          "symbol": "S_tu",
+          "symbol_latex": "S_{tu}"
+        },
+        {
+          "name": "mean_sensitivity",
+          "description": "Mean stress sensitivity.",
+          "unit": "1",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "critical_damage_used",
+          "description": "Critical damage sum used.",
+          "unit": "1",
+          "symbol": "D_c",
+          "symbol_latex": "D_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G = (1 − σ_i/σ_o)/Δs",
+          "latex": "G = \\frac{1 - \\sigma_i / \\sigma_o}{\\Delta s}"
+        },
+        {
+          "text": "G ≤ 0.1: n_K = 1 + G·10^−(a_G − 0.5 + S/b_G); G ≤ 1: 1 + √G·10^−(a_G + S/b_G); above: 1 + G^¼·10^−(a_G + S/b_G)",
+          "latex": "n_K = \\begin{cases} 1 + G \\cdot 10^{-(a_G - 0.5 + S / b_G)} & G \\le 0.1 \\\\ 1 + \\sqrt{G} \\cdot 10^{-(a_G + S / b_G)} & G \\le 1 \\\\ 1 + \\sqrt[4]{G} \\cdot 10^{-(a_G + S / b_G)} & G > 1 \\end{cases}"
+        },
+        {
+          "text": "S = C_τ·S_tu, S_E,s = C_τ·C_E·C_T·S_tu, S_tu = C_D·C_R·S_u",
+          "latex": "S = C_\\tau S_{tu}, \\quad S_{E,s} = C_\\tau C_E C_T S_{tu}, \\quad S_{tu} = C_D C_R S_u"
+        },
+        {
+          "text": "C_σR = 1 − C_τ·a_R·lg(Rz/µm)·lg(2·S_tu/S_min)",
+          "latex": "C_{\\sigma R} = 1 - C_\\tau a_R \\lg R_z\\, \\lg \\frac{2 S_{tu}}{S_{min}}"
+        },
+        {
+          "text": "σ_E = C_S·n_K·C_σR·S_E,s",
+          "latex": "\\sigma_E = C_S\\, n_K\\, C_{\\sigma R}\\, S_{E,s}"
+        },
+        {
+          "text": "M = C_τ·(a_M·S_tu + b_M), σ_ar = σ_a + M·σ_m for −σ_a ≤ σ_m ≤ σ_a",
+          "latex": "M = C_\\tau (a_M S_{tu} + b_M), \\quad \\sigma_{ar} = \\sigma_a + M \\sigma_m \\text{ for } |\\sigma_m| \\le \\sigma_a"
+        },
+        {
+          "text": "σ_a < σ_m: σ_ar = (1 + M)·(σ_a + M·σ_m/3)/(1 + M/3), σ_m counted up to 3·σ_a",
+          "latex": "\\sigma_{ar} = (1 + M)\\, \\frac{\\sigma_a + \\frac{M}{3} \\min(\\sigma_m,\\, 3 \\sigma_a)}{1 + \\frac{M}{3}} \\text{ for } \\sigma_m > \\sigma_a"
+        },
+        {
+          "text": "N = 10⁶·(σ_E/σ_ar)^k above σ_E, 10⁶·(σ_E/σ_ar)^k₂ below",
+          "latex": "\\begin{gathered} N = 10^6 \\left( \\frac{\\sigma_E}{\\sigma_{ar}} \\right)^{k} \\text{ for } \\sigma_{ar} \\ge \\sigma_E \\\\ N = 10^6 \\left( \\frac{\\sigma_E}{\\sigma_{ar}} \\right)^{k_2} \\text{ for } \\sigma_{ar} < \\sigma_E \\end{gathered}"
+        },
+        {
+          "text": "k = 5, or 8 for shear, hardened 15 or 25; k₂ = 2·k − 1, for aluminium 15 or 25",
+          "latex": "\\begin{gathered} k = 5 \\text{ (shear 8, hardened 15 or 25)} \\\\ k_2 = 2 k - 1 \\text{ (aluminium 15 or 25)} \\end{gathered}"
+        },
+        {
+          "text": "D = Σ n_i/N_i, D = 0 when all σ_ar ≤ σ_L, N_r = D_c/D",
+          "latex": "D = \\sum \\frac{n_i}{N_i}, \\quad D = 0 \\text{ when all } \\sigma_{ar} \\le \\sigma_L, \\quad N_r = \\frac{D_c}{D}"
+        }
+      ],
+      "assumptions": [
+        "The stress is linear elastic, at the surface of the notch, and one stress component does the damage.",
+        "Once one block exceeds the lasting limit, all blocks count. Below the knee the S-N curve goes on with the flatter slope (Miner-Haibach).",
+        "The gradient of the model holds both the notch and the bending of the section, so there is no second support factor.",
+        "The roughness counts in full, whatever the sharpness of the notch. The complete guideline reduces it for sharp notches.",
+        "Beyond the range of the mean stress formulas the reduction stays at its last value, so the curve has no jump."
+      ],
+      "limitations": [
+        "For one stress component. For combined or turning principal stresses use mechanical/M-1310.",
+        "Not for welds, stainless steel, corrosion or creep. Aluminium only up to 50 °C.",
+        "It holds no safety factor for the load or the material. Compare the reserve with the one that your rules ask for.",
+        "The static strength needs its own check.",
+        "It comes from a paper and a course sheet about the guideline; the guideline itself was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stress-Based Uniaxial Fatigue Analysis Using Methods Described in FKM-Guideline (McKelvey, Lee and Barkey)",
+          "license_status": "method_cited",
+          "publisher": "Journal of Failure Analysis and Prevention 12 (2012) 445–484",
+          "section": "Equations 1 to 95, Tables 1 to 12",
+          "url": "https://doi.org/10.1007/s11668-012-9599-4",
+          "note": "Read on 2026-12-23. The paper restates the FKM guideline, which itself was not read."
+        },
+        {
+          "title": "Vereinfachter Ermüdungsfestigkeitsnachweis nach der FKM-Richtlinie (flow chart for the FEM course)",
+          "license_status": "method_cited",
+          "publisher": "Hochschule Anhalt (Anhalt University of Applied Sciences)",
+          "section": "Stress gradient from two finite element stresses, support factor, component fatigue limit",
+          "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/goedeke_a/FEM_II/FEM2-Praktikum-02-FKM_Organigramm_Vereinfacht.pdf",
+          "note": "Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/M-1312",
+        "mechanical/M-1314",
+        "mechanical/M-1316",
+        "mechanical/M-1310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "FKM local stress",
+        "notch stress fatigue",
+        "finite element fatigue check",
+        "pseudo-stress life curve",
+        "stress gradient support factor",
+        "load spectrum damage",
+        "FKM örtliche Spannungen",
+        "局部应力法",
+        "有限元疲劳校核",
+        "缺口应力疲劳",
+        "FKM 局部应力",
+        "应力梯度支撑系数"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1313-fkm-local-stress",
+      "guidance": "Use this when a finite element model gives the elastic stress at a notch and no nominal stress is known. Take the stress amplitude and the mean stress of the most stressed point, and a second stress just below it for the gradient. Then compare the stress reserve with the safety factor that your rules ask for. It is part of the hosted service.",
+      "updated": "2026-12-23T18:24:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "446e169f3a785913",
+      "featured_case": "M-1313-P1",
+      "featured_cases": [
+        {
+          "id": "M-1313-P1",
+          "title": "Grooved shaft in tension",
+          "kind": "published",
+          "source": "McKelvey, Lee and Barkey 2012, example 1: n = 1.142, C_R = 0.823, S_E = 504 MPa; the limit at the notch is their product (equation 82).",
+          "inputs": {
+            "material": "quenched_tempered_steel",
+            "tensile_strength": "1400 MPa",
+            "strength_is": "mean",
+            "effective_diameter": "25.5 mm",
+            "roughness": "12 um",
+            "stress_gradient": "1.825 1/mm",
+            "load_blocks": [
+              {
+                "stress_amplitude": "400 MPa",
+                "mean_stress": "0 MPa",
+                "cycles": 1000000.0
+              }
+            ]
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "support_factor": {
+                "value": 1.142,
+                "unit": "1",
+                "rel_tol": 0.002
+              },
+              "roughness_factor": {
+                "value": 0.823,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "smooth_limit": {
+                "value": 504.0,
+                "unit": "MPa",
+                "rel_tol": 0.002
+              },
+              "local_limit": {
+                "value": 473.692464,
+                "unit": "MPa",
+                "rel_tol": 0.003
+              },
+              "damage": {
+                "value": 0.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-1313-H1",
+          "title": "Spectrum of five blocks, gradient from two stresses of the model",
+          "kind": "hand_calculation",
+          "source": "G = (1 − 300/400)/0.2 = 1.25 1/mm. Each block by hand, then the damage sum; the reserve by trial.",
+          "inputs": {
+            "material": "quenched_tempered_steel",
+            "tensile_strength": "1000 MPa",
+            "effective_diameter": "40 mm",
+            "roughness": "25 um",
+            "surface_stress": "400 MPa",
+            "inner_stress": "300 MPa",
+            "inner_depth": "0.2 mm",
+            "load_blocks": [
+              {
+                "stress_amplitude": "450 MPa",
+                "mean_stress": "100 MPa",
+                "cycles": 20000.0
+              },
+              {
+                "stress_amplitude": "330 MPa",
+                "mean_stress": "200 MPa",
+                "cycles": 200000.0
+              },
+              {
+                "stress_amplitude": "250 MPa",
+                "mean_stress": "-60 MPa",
+                "cycles": 3000000.0
+              },
+              {
+                "stress_amplitude": "180 MPa",
+                "mean_stress": "400 MPa",
+                "cycles": 20000000.0
+              },
+              {
+                "stress_amplitude": "120 MPa",
+                "mean_stress": "-300 MPa",
+                "cycles": 100000000.0
+              }
+            ],
+            "wanted_reserve": 1.5
+          },
+          "expect": {
+            "warnings": [
+              "not_enough",
+              "reserve_low"
+            ],
+            "results": {
+              "gradient": {
+                "value": 1.25,
+                "unit": "1/mm",
+                "rel_tol": 1e-06
+              },
+              "support_factor": {
+                "value": 1.15510701,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "roughness_factor": {
+                "value": 0.799001345,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "smooth_limit": {
+                "value": 405.319221,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "local_limit": {
+                "value": 374.082103,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "mean_sensitivity": {
+                "value": 0.215248283,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "largest_equivalent": {
+                "value": 471.524828,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "damage": {
+                "value": 0.633092843,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "damage_utilization": {
+                "value": 2.11030948,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "life_repeats": {
+                "value": 0.473864147,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "stress_reserve": {
+                "value": 0.916154266,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "endless_reserve": {
+                "value": 0.793345505,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "critical_damage_used": {
+                "value": 0.3,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-1314",
       "name": "Fatigue life from the local strain, FKM nonlinear",
       "version": "1.0.0",
@@ -109301,7 +110018,7 @@
       "group": "machine-fatigue",
       "slug": "m-1314-fkm-nonlinear",
       "guidance": "Use this for a notch that yields a little under the highest loads, when a stress-based check is too strict or not allowed. Take the elastic stresses from a finite element model. The surface, the size and the wanted safety are counted. Test parts where a crack would hurt people. It is part of the hosted service.",
-      "updated": "2026-12-23T18:07:45+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -145660,7 +146377,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4312-high-speed-gear-rating",
       "guidance": "Use this to compare the rating of a turbo or compressor gear set after API 613, AGMA 6011 and API 617. Find the geometry factors with mechanical/M-4303 and mechanical/M-4304, and check scuffing with mechanical/M-4401. It is part of the hosted service.",
-      "updated": "2026-12-23T16:57:33+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -147350,7 +148067,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4402-scuffing-integral-temperature",
       "guidance": "Use this to check gears for scuffing with the FZG load stage of the oil. The flash temperature method in mechanical/M-4401 looks at the hottest point of the contact instead of the mean; check both if the gears are fast or highly loaded. It is part of the hosted service.",
-      "updated": "2026-12-23T16:57:33+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -148076,7 +148793,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4409-gearbox-thermal-rating",
       "guidance": "Use this to see how hot the oil of a gearbox gets and how much power it can carry without a cooler. Find the losses with mechanical/M-4407 and mechanical/M-4408 first. Still air gives the safe value; a fan or fins raise the thermal power. It is part of the hosted service.",
-      "updated": "2026-12-23T17:30:57+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -149424,7 +150141,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4612-plastic-worm-wheel",
       "guidance": "Use this for a small actuator or appliance drive with a steel worm and a plastic wheel. For the point contact of crossed gears with any helix angles take mechanical/M-4611, for metal worm gears mechanical/M-4602. It is part of the hosted service.",
-      "updated": "2026-12-23T16:57:33+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -150050,7 +150767,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4801-plastic-gear-temperature",
       "guidance": "Use this first when you size plastic gears: the strength values for mechanical/M-4802 depend on this temperature. It is part of the hosted service.",
-      "updated": "2026-12-23T16:57:33+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -150893,7 +151610,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4802-plastic-gear-strength",
       "guidance": "Use this after mechanical/M-4801 with material values for the temperature found there. For steel gears take mechanical/M-4212 and mechanical/M-4213. It is part of the hosted service.",
-      "updated": "2026-12-23T16:57:33+00:00",
+      "updated": "2026-12-23T18:20:10+00:00",
       "changes": [
         {
           "version": "1.0.0",

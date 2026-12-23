@@ -447,12 +447,15 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-4103` 1.0.0 · added · First release.
 - `mechanical/L-4104` 1.0.0 · added · First release.
 - `mechanical/L-4105` 1.0.0 · added · First release.
+- `mechanical/L-4110` 1.0.0 · added · First release.
+- `mechanical/L-4111` 1.0.0 · added · First release.
 - `mechanical/L-4202` 1.0.0 · added · First release.
 - `mechanical/L-4206` 1.0.0 · added · First release.
 - `mechanical/L-4207` 1.0.0 · added · First release.
 - `mechanical/L-4211` 1.0.0 · added · First release.
 - `mechanical/L-5018` 1.0.0 · added · First release.
 - `mechanical/L-5201` 1.0.0 · added · First release.
+- `mechanical/L-5205` 1.0.0 · added · First release. ([#546](https://github.com/CalcBasis/calcbasis/pull/546))
 - `mechanical/L-6003` 1.0.0 · added · First release.
 - `mechanical/L-6011` 1.0.0 · added · First release.
 - `mechanical/L-6101` 1.0.0 · added · First release.
@@ -499,6 +502,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-1211` 1.0.0 · added · First release. ([#539](https://github.com/CalcBasis/calcbasis/pull/539))
 - `mechanical/M-1310` 1.0.0 · added · First release.
 - `mechanical/M-1312` 1.0.0 · added · First release.
+- `mechanical/M-1313` 1.0.0 · added · First release.
 - `mechanical/M-1314` 1.0.0 · added · First release.
 - `mechanical/M-1316` 1.0.0 · added · First release.
 - `mechanical/M-2012` 1.0.0 · added · First release.

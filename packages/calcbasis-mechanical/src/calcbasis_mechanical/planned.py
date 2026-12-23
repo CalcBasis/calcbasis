@@ -4971,6 +4971,42 @@ _PLANNED = (
         keywords=("plastic gear", "polymer gear", "VDI 2736", "tooth root stress", "flank pressure", "gear wear", "tooth deflection", "tooth deformation", "POM gear", "PA66 gear", "nylon gear", "塑料齿轮", "塑料齿轮强度", "塑料齿轮磨损", "尼龙齿轮",),
         related=("mechanical/M-4801", "mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4407",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-4110",
+        name="Wind load on light portal frames (GB 51022)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind coefficients μw and characteristic wind pressures on the main frames of light gabled or monopitch portal frame buildings after GB 51022-2015 4.2: wind across and along the building, enclosed, partially enclosed and open, with end zones and the line loads of an inner frame."
+        ),
+        methods=("GB 51022-2015 Section 4.2.2, Tables 4.2.2-1 and 4.2.2-2",),
+        keywords=("GB 51022", "portal frame wind load", "light steel building wind", "gabled frame wind coefficient", "end zone 1E 2E 3E 4E", "partially enclosed building wind", "门式刚架风荷载", "门式刚架风荷载系数", "主刚架横向风荷载系数", "主刚架纵向风荷载系数", "轻型房屋风荷载", "部分封闭式",),
+        related=("mechanical/L-4111", "mechanical/L-4102", "mechanical/L-4003", "mechanical/L-5205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4111",
+        name="Wind load on purlins, girts and panels of portal frame buildings (GB 51022)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind coefficients μw and pressures on purlins, girts, roof and wall panels and their fixings of light portal frame buildings after GB 51022-2015 4.2: walls, gable, multispan gable, monopitch and sawtooth roofs and eaves overhangs, by zone and effective area, for suction and inward pressure."
+        ),
+        methods=("GB 51022-2015 Sections 4.2.2 and 4.2.3, Tables 4.2.2-3a to 4.2.2-7b",),
+        keywords=("GB 51022", "purlin wind load", "girt wind load", "roof panel wind uplift", "cladding wind coefficient", "effective wind area", "sawtooth roof wind", "檩条风荷载", "墙梁风荷载", "屋面板风吸力", "围护结构风荷载系数", "有效风荷载面积", "挑檐风荷载系数", "锯齿形屋面风荷载",),
+        related=("mechanical/L-4110", "mechanical/L-4007", "mechanical/L-4108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1313",
+        name="Fatigue check with the local elastic stress at a notch (FKM)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue limit of the notch surface for the elastic stress of a finite element model, from tensile strength, size, stress gradient and roughness, and the damage, life and stress reserve for one load or a load spectrum."
+        ),
+        methods=("FKM guideline local stress method as given in an open paper",),
+        keywords=("FKM local stress", "notch stress fatigue", "finite element fatigue check", "pseudo-stress life curve", "stress gradient support factor", "load spectrum damage", "FKM örtliche Spannungen", "局部应力法", "有限元疲劳校核", "缺口应力疲劳", "FKM 局部应力", "应力梯度支撑系数",),
+        related=("mechanical/M-1312", "mechanical/M-1314", "mechanical/M-1316", "mechanical/M-1310",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

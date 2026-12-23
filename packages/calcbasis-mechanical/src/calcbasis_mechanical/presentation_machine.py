@@ -520,6 +520,16 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1313": {
+        "group": "machine-fatigue",
+        "slug": "m-1313-fkm-local-stress",
+        "guidance": (
+            "Use this when a finite element model gives the elastic stress at a notch and no nominal stress "
+            "is known. Take the stress amplitude and the mean stress of the most stressed point, and a "
+            "second stress just below it for the gradient. Then compare the stress reserve with the safety "
+            "factor that your rules ask for. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1314": {
         "group": "machine-fatigue",
         "slug": "m-1314-fkm-nonlinear",

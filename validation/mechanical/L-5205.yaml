@@ -1,0 +1,427 @@
+calculation: mechanical/L-5205
+cases:
+- id: L-5205-V1
+  title: Gable roof of 30 degrees
+  kind: hand_calculation
+  source: 'μ_r = 0.85: 0.425, 0.75·0.425 = 0.31875, 1.25·0.425 = 0.53125 kN/m2.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 30 deg
+    basic_snow_pressure: 0.5 kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      uniform_load:
+        value: 0.425
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uneven_low_load:
+        value: 0.31875
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uneven_high_load:
+        value: 0.53125
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 0.53125
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5205-V2
+  title: Drift below a 4 m step in the northeast
+  kind: hand_calculation
+  source: 'GB 51022-2015 4.3.3: h_b = 45/180 = 0.25 m; h_d = 0.416·30^(1/3)·0.929^0.25 - 0.457 = 0.812 m; w_d = 4·h_d; S_max
+    = 1.8·h_d.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: higher_roof
+    region: northeast
+    step_height: 4 m
+    upper_length: 30 m
+    lower_length: 18 m
+  expect:
+    no_warnings: true
+    results:
+      base_height:
+        value: 0.25
+        unit: m
+        rel_tol: 1.0e-06
+      drift_height:
+        value: 0.812027434
+        unit: m
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 3.24810973
+        unit: m
+        rel_tol: 1.0e-06
+      drift_peak:
+        value: 1.46164938
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 1.91164938
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_line_load:
+        value: 2.37379879
+        unit: kN/m
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 1.91164938
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uniform_load:
+        value: 0.45
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5205-V3
+  title: 'Low step, long upper roof: the step limits the drift'
+  kind: hand_calculation
+  source: 'GB 51022-2015 4.3.3-4: h_d = 1.339 m is above h_r - h_b = 0.575 m, so w_d = min(4·h_d²/0.575, 8·0.575) = 4.6 m.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 1.0 kN/m^2
+    drift: higher_roof
+    region: northwest
+    step_height: 1.2 m
+    upper_length: 60 m
+    lower_length: 18 m
+  expect:
+    no_warnings: true
+    results:
+      free_drift_height:
+        value: 1.33898398
+        unit: m
+        rel_tol: 1.0e-06
+      drift_height:
+        value: 0.575
+        unit: m
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 4.6
+        unit: m
+        rel_tol: 1.0e-06
+      drift_peak:
+        value: 0.92
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      peak_load:
+        value: 1.92
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5205-V4
+  title: Steep higher roof 2 m away, no snow guards
+  kind: hand_calculation
+  source: 'GB 51022-2015 4.3.3: 1.4·h_d·(6 - 2)/6 at the edge; length 4·h_d - 2.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.6 kN/m^2
+    drift: higher_roof
+    region: south
+    step_height: 5 m
+    upper_length: 24 m
+    lower_length: 18 m
+    gap: 2 m
+    upper_roof_angle: 15 deg
+  expect:
+    no_warnings: true
+    results:
+      drift_height:
+        value: 0.714914012
+        unit: m
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 1.06391719
+        unit: m
+        rel_tol: 1.0e-06
+      drift_peak:
+        value: 1.28684522
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_line_load:
+        value: 0.684548378
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-5205-V5
+  title: 'Short upper roof, long lower roof: snow blown against the step'
+  kind: hand_calculation
+  source: 'GB 51022-2015 4.3.3-2: h_d = 0.208·200^(1/3)·0.979^0.25 - 0.457; upper length raised to 7.5 m.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.5 kN/m^2
+    drift: higher_roof
+    region: jiangxi_zhejiang
+    step_height: 4 m
+    upper_length: 5 m
+    lower_length: 200 m
+    upper_roof_angle: 30 deg
+    snow_guards: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      drift_height:
+        value: 0.752954409
+        unit: m
+        rel_tol: 1.0e-06
+      snow_density_used:
+        value: 230.0
+        unit: kg/m^3
+        rel_tol: 1.0e-06
+      drift_peak:
+        value: 1.73179514
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      base_height:
+        value: 0.217391304
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5205-V6
+  title: Two-span roof of 10 degrees
+  kind: hand_calculation
+  source: 'GB 51022-2015 Table 4.3.2 item 3: 1.0, 1.4 and 2.0 times 0.4.'
+  inputs:
+    roof_shape: multi_span_gable
+    roof_angle: 10 deg
+    basic_snow_pressure: 0.4 kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      uniform_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uneven_low_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      uneven_high_load:
+        value: 0.56
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      valley_peak_load:
+        value: 0.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 0.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5205-V7
+  title: Parapet projection between roof parts of 15 and 40 m
+  kind: hand_calculation
+  source: 'GB 51022-2015 4.3.3 item 4: both wind directions, so 40 m is upwind once; h_d = 0.416·40^(1/3)·0.929^0.25 - 0.457.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: projection
+    region: northeast
+    step_height: 2.5 m
+    upper_length: 15 m
+    lower_length: 40 m
+    projection_length: 8 m
+    snow_density: 200 kg/m^3
+  expect:
+    no_warnings: true
+    results:
+      drift_height:
+        value: 0.939745421
+        unit: m
+        rel_tol: 1.0e-06
+      drift_peak:
+        value: 1.87949084
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      drift_length:
+        value: 3.75898168
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5205-B1
+  title: Two-span roof with a slope of 1/20 or less
+  kind: boundary
+  source: 'GB 51022-2015 4.3.2 note 1: 1.4 and 2.0 become 1.0.'
+  inputs:
+    roof_shape: multi_span_gable
+    roof_angle: 2.86 deg
+    basic_snow_pressure: 0.4 kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      uneven_high_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      valley_peak_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      panel_load:
+        value: 0.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5205-B2
+  title: Step hidden in the snow
+  kind: boundary
+  source: 'GB 51022-2015 4.3.3: h_b = 0.25 m; (0.29 - 0.25)/0.25 = 0.16 is not above 0.2.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: higher_roof
+    region: northeast
+    step_height: 0.29 m
+    upper_length: 30 m
+    lower_length: 18 m
+  expect:
+    warnings:
+    - no_drift
+    results:
+      drift_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_peak:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+      peak_load:
+        value: 0.45
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5205-B3
+  title: Buildings exactly 6 m apart
+  kind: boundary
+  source: GB 51022-2015 4.3.3 item 2.
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: higher_roof
+    region: northeast
+    step_height: 4 m
+    upper_length: 30 m
+    lower_length: 18 m
+    gap: 6 m
+  expect:
+    warnings:
+    - no_drift
+    results:
+      drift_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_peak:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-5205-B4
+  title: Projection of exactly 4.5 m
+  kind: boundary
+  source: GB 51022-2015 4.3.3 item 4.
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: projection
+    region: northeast
+    step_height: 4 m
+    upper_length: 30 m
+    lower_length: 18 m
+    projection_length: 4.5 m
+  expect:
+    warnings:
+    - no_drift
+    results:
+      drift_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_peak:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-5205-B5
+  title: Drift longer than the lower roof
+  kind: boundary
+  source: 'GB 51022-2015 4.3.3: 4·0.812 = 3.25 m on a roof of 3 m.'
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: higher_roof
+    region: northeast
+    step_height: 4 m
+    upper_length: 30 m
+    lower_length: 3 m
+  expect:
+    warnings:
+    - drift_longer_than_roof
+    results:
+      drift_length:
+        value: 3.24810973
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5205-B6
+  title: Roof of 60 degrees
+  kind: boundary
+  source: 'GB 51022-2015 Table 4.3.2: μ_r = 0.'
+  inputs:
+    roof_shape: single_slope
+    roof_angle: 60 deg
+    basic_snow_pressure: 0.4 kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      uniform_load:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+      panel_load:
+        value: 0.0
+        unit: kN/m^2
+        abs_tol: 1.0e-09
+- id: L-5205-R1
+  title: Drift without a snow density
+  kind: reject
+  source: The density sets the snow depth.
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: higher_roof
+    step_height: 4 m
+    upper_length: 30 m
+    lower_length: 18 m
+  expect_error: missing_input
+- id: L-5205-R2
+  title: Projection with a gap
+  kind: reject
+  source: A projection stands on the roof.
+  inputs:
+    roof_shape: single_span_gable
+    roof_angle: 5.7 deg
+    basic_snow_pressure: 0.45 kN/m^2
+    drift: projection
+    region: northeast
+    step_height: 4 m
+    upper_length: 30 m
+    lower_length: 18 m
+    gap: 1 m
+  expect_error: conflicting_inputs

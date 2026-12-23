@@ -137,6 +137,7 @@ from . import (  # noqa: F401
     l5202_gb_roof_snow_load,
     l5203_gb_snow_distribution,
     l5204_gb_snow_load_cases,
+    l5205_gb_portal_frame_snow,
     l5206_gb_mountain_snow_pressure,
     l5210_snow_code_comparison,
     l5301_asce7_02_design_ice_thickness,
