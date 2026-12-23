@@ -5,7 +5,9 @@ cases:
   kind: hand_calculation
   source: (327·3.2·10⁹/2·10⁵)^0.333 = 173 MPa. The form in ksi, (3.2·10⁹/2·10⁵)^0.333, gives 25.1 ksi = 173 MPa.
   inputs:
-    detail: category_iii
+    detail: table_category
+    constant: 3200000000.0
+    table_threshold: 110 MPa
     cycles: 200000
     stress_range: 120 MPa
   expect:
@@ -40,7 +42,9 @@ cases:
   kind: hand_calculation
   source: The curve falls below the threshold of 103 MPa.
   inputs:
-    detail: category_ii
+    detail: table_category
+    constant: 10000000000.0
+    table_threshold: 103 MPa
     cycles: 10000000
     stress_range: 80 MPa
   expect:
@@ -108,7 +112,9 @@ cases:
   kind: boundary
   source: Intermittent weld, C_f = 1.0·10⁹.
   inputs:
-    detail: category_iv
+    detail: table_category
+    constant: 1000000000.0
+    table_threshold: 62 MPa
     cycles: 20000
   expect:
     no_warnings: true
@@ -134,6 +140,14 @@ cases:
   kind: reject
   source: The number of cycles must be at least 1.
   inputs:
-    detail: category_i
+    detail: fastener_shear
     cycles: 0
   expect_error: out_of_scope
+- id: G-7152-V6
+  title: Table category without its constant
+  kind: reject
+  source: The constant and the threshold come from table M1-1.
+  inputs:
+    detail: table_category
+    cycles: 100000
+  expect_error: missing_input

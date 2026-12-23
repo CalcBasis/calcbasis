@@ -9,18 +9,6 @@ from calcbasis import CalcError, Calculation, Output, Param, register
 from ._aisi_s100 import s100
 
 CALC_ID = "mechanical/G-7153"
-COMPONENTS = {  # M_m, V_M, F_m, V_F, connection
-    "member": (1.10, 0.10, 1.00, 0.05, False),
-    "member_combined_forces": (1.05, 0.10, 1.00, 0.05, False),
-    "member_other_limit_state": (1.00, 0.10, 1.00, 0.05, False),
-    "weld": (1.10, 0.10, 1.00, 0.10, True),
-    "bolt": (1.10, 0.08, 1.00, 0.05, True),
-    "screw": (1.10, 0.10, 1.00, 0.10, True),
-    "power_actuated": (1.10, 0.10, 1.00, 0.10, True),
-    "other_connector": (1.10, 0.10, 1.00, 0.15, True),
-    "to_concrete": (1.10, 0.10, 0.90, 0.10, True),
-    "to_wood": (1.10, 0.15, 1.00, 0.15, True),
-}
 
 
 def _formula(v, ctx):
@@ -61,11 +49,11 @@ def _formula(v, ctx):
     vp = max(scatter, 0.065)
     m = n - 1.0
     cp = 5.7 if n == 3 else (1.0 + 1.0 / n) * m / (m - 2.0)
-    mm, vm, fm, vf, connection = COMPONENTS[v["component"]]
+    mm, vm, fm, vf = (v[key] for key in ("material_mean", "material_variation", "size_mean", "size_variation"))
     lsd = v["country"] == "canada"
     beta = v["reliability_index"]
     if beta is None:
-        beta = (3.5 if connection else 2.5) + (0.5 if lsd else 0.0)
+        beta = (3.5 if v["component"] == "connection" else 2.5) + (0.5 if lsd else 0.0)
     calibration = 1.42 if lsd else 1.52
     total = sqrt(vm**2 + vf**2 + cp * vp**2 + 0.21**2)
     phi = calibration * mm * fm * pm * exp(-beta * total)
@@ -85,6 +73,18 @@ def _formula(v, ctx):
         if not lsd:
             out["allowable_strength"] = mean * phi / 1.6
     return out
+
+
+def _factor(name, text, symbol):
+    return Param(
+        name,
+        f"{text}, from table K2.1.1-1 for the part.",
+        unit="1",
+        symbol=symbol,
+        hard_min=0.0,
+        hard_min_exclusive=True,
+        hard_max=2.0,
+    )
 
 
 register(
@@ -126,10 +126,14 @@ register(
             ),
             Param(
                 "component",
-                "Kind of part, for the scatter of material and sizes.",
+                "Kind of part, for the target reliability.",
                 kind="choice",
-                choices=tuple(COMPONENTS),
+                choices=("member", "connection"),
             ),
+            _factor("material_mean", "Mean of the material factor", "M_m"),
+            _factor("material_variation", "Coefficient of variation of the material factor", "V_M"),
+            _factor("size_mean", "Mean of the fabrication factor", "F_m"),
+            _factor("size_variation", "Coefficient of variation of the fabrication factor", "V_F"),
             Param(
                 "country",
                 "usa: factors for the United States and Mexico, with φ and Ω. canada: factors for limit states design.",
@@ -175,7 +179,7 @@ register(
         assumptions=(
             "The tests fail in the same way. The predictions use the measured sizes and strengths.",
             "The strengths are already reduced where the steel of the tests was stronger than specified.",
-            "M_m, V_M, F_m and V_F are those of the specification for the part.",
+            "M_m, V_M, F_m and V_F come from table K2.1.1-1 of the specification, or from documented statistics.",
         ),
         limitations=(
             "Not for beams under uplift with the panel on the tension flange, which have their own factors.",

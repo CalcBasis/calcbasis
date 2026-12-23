@@ -2,23 +2,34 @@
 
 from __future__ import annotations
 
-from calcbasis import Calculation, Output, Param, register
+from calcbasis import CalcError, Calculation, Output, Param, register
 
 from ._aisi_s100 import s100
 
 CALC_ID = "mechanical/G-7152"
-DETAILS = {  # constant C_f, threshold in MPa
-    "category_i": (3.2e10, 172.0),
-    "category_ii": (1.0e10, 103.0),
-    "category_iii": (3.2e9, 110.0),
-    "category_iv": (1.0e9, 62.0),
+RULES = {  # section M4: constant C_f, threshold in MPa
     "fastener_shear": (22.0e8, 48.0),
     "threaded_tension": (3.9e8, 48.0),
 }
 
 
 def _formula(v, ctx):
-    constant, threshold = DETAILS[v["detail"]]
+    if v["detail"] == "table_category":
+        constant, threshold = v["constant"], v["table_threshold"]
+        if constant is None or threshold is None:
+            raise CalcError(
+                "missing_input",
+                f"{CALC_ID}: constant and table_threshold are needed for table_category. No result is returned.",
+                hint="Take both from table M1-1 of AISI S100-16 for the stress category of the detail.",
+            )
+    else:
+        if v["constant"] is not None or v["table_threshold"] is not None:
+            raise CalcError(
+                "invalid_value",
+                f"{CALC_ID}: constant and table_threshold belong to table_category only. No result is returned.",
+                hint="Leave both out: section M4 fixes them for fasteners.",
+            )
+        constant, threshold = RULES[v["detail"]]
     cycles = v["cycles"]
     curve = (327.0 * constant / cycles) ** 0.333
     design = max(curve, threshold)
@@ -63,12 +74,28 @@ register(
         inputs=(
             Param(
                 "detail",
-                "category_i: as-rolled surface, sheared edges, bends. category_ii: continuous longitudinal weld. "
-                "category_iii: welded attachment up to 50.8 mm long, transverse fillet weld, bolt, screw or spot weld. "
-                "category_iv: longitudinal attachment over 50.8 mm, intermittent weld. fastener_shear: sheet at fasteners in "
-                "shear. threaded_tension: bolt or rod in tension on the net area.",
+                "table_category: a detail of table M1-1, with its constant and threshold. fastener_shear: sheet at fasteners "
+                "in shear. threaded_tension: bolt or rod in tension on the net area.",
                 kind="choice",
-                choices=tuple(DETAILS),
+                choices=("table_category", *RULES),
+            ),
+            Param(
+                "constant",
+                "Constant C_f of the stress category, as printed in table M1-1.",
+                unit="1",
+                symbol="C_f",
+                required=False,
+                hard_min=0.0,
+                hard_min_exclusive=True,
+            ),
+            Param(
+                "table_threshold",
+                "Threshold stress range of the stress category in table M1-1.",
+                unit="MPa",
+                symbol="F_TH,t",
+                required=False,
+                hard_min=0.0,
+                hard_min_exclusive=True,
             ),
             Param("cycles", "Number of stress cycles in the design life.", unit="1", symbol="N", hard_min=1.0),
             Param(
@@ -90,10 +117,7 @@ register(
         ),
         formulas=(
             "F_SR = max(F_c, F_TH), F_c = (327·C_f/N)^0.333 (MPa)",
-            "Category I: C_f = 3.2·10^10, F_TH = 172 MPa",
-            "Category II: C_f = 1.0·10^10, F_TH = 103 MPa",
-            "Category III: C_f = 3.2·10^9, F_TH = 110 MPa",
-            "Category IV: C_f = 1.0·10^9, F_TH = 62 MPa",
+            "C_f and F_TH: from table M1-1 for the stress category, or",
             "Sheet at fasteners in shear: C_f = 22·10^8, F_TH = 48 MPa",
             "Threads in tension: C_f = 3.9·10^8, F_TH = 48 MPa",
             "N_f = 327·C_f/f_r^(1/0.333) for f_r > F_TH",

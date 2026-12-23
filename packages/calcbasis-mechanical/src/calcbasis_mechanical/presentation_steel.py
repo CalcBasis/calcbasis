@@ -9677,10 +9677,7 @@ STEEL = {
         ),
         "formulas_latex": [
             r"F_{SR} = \max(F_c, F_{TH}), \quad F_c = \left( \frac{327 C_f}{N} \right)^{0.333}\ \text{(MPa)}",
-            r"\text{Category I: } C_f = 3.2 \cdot 10^{10}, \quad F_{TH} = 172\ \text{MPa}",
-            r"\text{Category II: } C_f = 1.0 \cdot 10^{10}, \quad F_{TH} = 103\ \text{MPa}",
-            r"\text{Category III: } C_f = 3.2 \cdot 10^{9}, \quad F_{TH} = 110\ \text{MPa}",
-            r"\text{Category IV: } C_f = 1.0 \cdot 10^{9}, \quad F_{TH} = 62\ \text{MPa}",
+            r"C_f, F_{TH}: \text{from table M1-1 for the stress category, or}",
             r"\text{Fasteners in shear: } C_f = 22 \cdot 10^{8}, \quad F_{TH} = 48\ \text{MPa}",
             r"\text{Threads in tension: } C_f = 3.9 \cdot 10^{8}, \quad F_{TH} = 48\ \text{MPa}",
             r"N_f = \frac{327 C_f}{f_r^{1/0.333}} \quad (f_r > F_{TH})",
@@ -9839,6 +9836,22 @@ STEEL = {
             r"P_{cre} = A_g F_{cre}, \quad F_{cre} = \text{smallest root } F",
             r"M_{cre} = C_s C_b \frac{\pi}{KL_y} \sqrt{E I_{y,avg} \left[ G J_{avg} + \frac{\pi^2 E C_{wn}}{(KL_t)^2} \right]}",
             r"C_s = 1\ \text{(C, I, box)},\ 0.5\ \text{(Z)}, \quad C_{wn} = 0\ \text{(box)}",
+        ],
+    },
+    "mechanical/G-7162": {
+        "group": "steel-cold-formed",
+        "slug": "g-7162-deck-fastener-wood",
+        "featured_case": "G-7162-V1",
+        "guidance": (
+            "Use this for metal roof and wall panels on wood purlins or framing. Put the nominal strength into mechanical/G-7131 and the flexibility into mechanical/G-7132. For steel supports use mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"P_{nf} = \min(P_w, P_s, P_{ss})",
+            r"P_w = k_h p_w G_w, \quad k_h = \frac{h}{h_f} \le 1",
+            r"\text{Screw: } h_f = 7 d,\ h \ge 4 d. \quad \text{Nail: } h \ge \frac{h_f}{3}",
+            r"P_s = k_s t d F_u",
+            r"P_a = 0.55 P_{nf}\ \text{(LRFD)},\ 0.50 P_{nf}\ \text{(LSD)},\ \frac{P_{nf}}{3.00}\ \text{(ASD)}",
+            r"S_f = \frac{1.5 \cdot 28.8}{1000 \sqrt{t}} \quad (t\ \text{in mm},\ S_f\ \text{in mm/kN})",
         ],
     },
 }

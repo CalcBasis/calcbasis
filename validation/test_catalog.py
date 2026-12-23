@@ -1299,6 +1299,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7162": "g-7162-deck-fastener-wood",
         "mechanical/G-7161": "g-7161-global-buckling-holes",
         "mechanical/G-7157": "g-7157-cold-work-yield-stress",
         "mechanical/G-7158": "g-7158-intermediate-stiffener-width",

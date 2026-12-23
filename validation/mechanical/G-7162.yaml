@@ -1,0 +1,208 @@
+calculation: mechanical/G-7162
+cases:
+- id: G-7162-V1
+  title: No. 10 screw through thin sheet into Douglas fir
+  kind: hand_calculation
+  source: 'P_w = 4.98·0.55 = 2.74 kN, P_s = 2.2·0.45·4.83·550/1000 = 2.63 kN: the sheet governs.'
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 38 mm
+    wood_factor: 4.98 kN
+    sheet_factor: 2.2
+    specific_gravity: 0.55
+    thickness: 0.45 mm
+    tensile_strength: 550 MPa
+    fastener_strength: 6 kN
+    shear: 1.0 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1.44646
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2.62994
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.0643988
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.691341
+        unit: '1'
+        rel_tol: 1.0e-05
+      wood_strength:
+        value: 2.739
+        unit: kN
+        rel_tol: 1.0e-05
+      sheet_strength:
+        value: 2.62994
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7162-V2
+  title: Short screw in light wood
+  kind: hand_calculation
+  source: 'h = 25 mm is between 4·d and 7·d: P_w is reduced by h/(7·d).'
+  inputs:
+    design_basis: ASD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 25 mm
+    wood_factor: 4.98 kN
+    sheet_factor: 2.2
+    specific_gravity: 0.35
+    thickness: 0.6 mm
+    tensile_strength: 450 MPa
+    fastener_strength: 6 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.429607
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1.28882
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.055771
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      wood_strength:
+        value: 1.28882
+        unit: kN
+        rel_tol: 1.0e-05
+      sheet_strength:
+        value: 2.86902
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 0.739426
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7162-V3
+  title: Nail of 3.76 mm in southern pine
+  kind: hand_calculation
+  source: Full depth 11·d = 41.4 mm, given 30 mm.
+  inputs:
+    design_basis: LSD
+    fastener: nail
+    diameter: 3.76 mm
+    penetration: 30 mm
+    wood_factor: 2.99 kN
+    sheet_factor: 2.2
+    specific_gravity: 0.55
+    thickness: 0.45 mm
+    tensile_strength: 550 MPa
+    fastener_strength: 4 kN
+    full_penetration: 41.4 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.595833
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1.19167
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.0643988
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      wood_strength:
+        value: 1.19167
+        unit: kN
+        rel_tol: 1.0e-05
+      sheet_strength:
+        value: 2.04732
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 0.724638
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7162-V4
+  title: Screw at the least depth of 4·d
+  kind: boundary
+  source: k_h = 4/7.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 5 mm
+    penetration: 20 mm
+    wood_factor: 5 kN
+    sheet_factor: 2.2
+    specific_gravity: 0.5
+    thickness: 0.5 mm
+    tensile_strength: 500 MPa
+    fastener_strength: 6 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 0.785714
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1.42857
+        unit: kN
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.061094
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      wood_strength:
+        value: 1.42857
+        unit: kN
+        rel_tol: 1.0e-05
+      sheet_strength:
+        value: 2.75
+        unit: kN
+        rel_tol: 1.0e-05
+      penetration_factor:
+        value: 0.571429
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7162-V5
+  title: Screw too short
+  kind: reject
+  source: 15 mm is below 4·d = 19.3 mm.
+  inputs:
+    design_basis: LRFD
+    fastener: screw
+    diameter: 4.83 mm
+    penetration: 15 mm
+    wood_factor: 4.98 kN
+    sheet_factor: 2.2
+    specific_gravity: 0.55
+    thickness: 0.45 mm
+    tensile_strength: 550 MPa
+    fastener_strength: 6 kN
+  expect_error: out_of_scope
+- id: G-7162-V6
+  title: Nail without its full depth
+  kind: reject
+  source: The depth for full strength depends on the wood group.
+  inputs:
+    design_basis: LRFD
+    fastener: nail
+    diameter: 3.76 mm
+    penetration: 30 mm
+    wood_factor: 2.99 kN
+    sheet_factor: 2.2
+    specific_gravity: 0.55
+    thickness: 0.45 mm
+    tensile_strength: 550 MPa
+    fastener_strength: 4 kN
+  expect_error: missing_input
