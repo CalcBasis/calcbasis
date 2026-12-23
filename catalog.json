@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2108,
+    "available": 2114,
     "hosted": 259,
     "planned": 0
   },
@@ -218356,7 +218356,7 @@
         },
         "file": "validation/mechanical/G-7182.yaml"
       },
-      "name_zh": "钢桥主梁腹板抗剪承载力：剪切屈曲与拉力场（AASHTO LRFD）",
+      "name_zh": "钢桥主梁腹板抗剪承载力与拉力场（AASHTO LRFD）",
       "keywords": [
         "AASHTO 6.10.9 web shear resistance",
         "bridge plate girder shear buckling",
@@ -221498,6 +221498,2881 @@
         }
       ],
       "featured_case": "G-7189-V1"
+    },
+    {
+      "id": "mechanical/G-7190",
+      "name": "Load rating of a steel bridge member (LRFR)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rating factor of a steel bridge member for a vehicle by load and resistance factor rating, for moment, shear and service stress, with the rated weight of the vehicle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment_capacity",
+          "description": "Nominal moment resistance as inspected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_n",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "moment_components",
+          "description": "Unfactored bending moment from the structure and its attachments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_DC",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{DC}}"
+        },
+        {
+          "name": "moment_wearing",
+          "description": "Unfactored bending moment from the wearing surface and utilities.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_DW",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{DW}}"
+        },
+        {
+          "name": "moment_live",
+          "description": "Unfactored bending moment from the rating vehicle, with the dynamic load allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_LL",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{LL}}"
+        },
+        {
+          "name": "shear_capacity",
+          "description": "Nominal shear resistance as inspected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_n",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "shear_components",
+          "description": "Unfactored shear from the structure and its attachments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_DC",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{DC}}"
+        },
+        {
+          "name": "shear_wearing",
+          "description": "Unfactored shear from the wearing surface and utilities.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_DW",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{DW}}"
+        },
+        {
+          "name": "shear_live",
+          "description": "Unfactored shear from the rating vehicle, with the dynamic load allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_LL",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{LL}}"
+        },
+        {
+          "name": "service_stress_capacity",
+          "description": "Allowable service stress, such as 0.95·R_h·F_yf.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_R",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{R}"
+        },
+        {
+          "name": "service_stress_components",
+          "description": "Unfactored flange stress from the structure and its attachments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_DC",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{DC}}"
+        },
+        {
+          "name": "service_stress_wearing",
+          "description": "Unfactored flange stress from the wearing surface and utilities.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_DW",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{DW}}"
+        },
+        {
+          "name": "service_stress_live",
+          "description": "Unfactored flange stress from the rating vehicle, with the dynamic load allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_LL",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{LL}}"
+        },
+        {
+          "name": "live_factor",
+          "description": "Live load factor of the strength rating. 1.75 for inventory and 1.35 for operating with the design load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_L"
+        },
+        {
+          "name": "service_live_factor",
+          "description": "Live load factor of the Service II rating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_L,ser",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "Service II, inventory and legal loads. Operating: 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{L,\\mathrm{ser}}"
+        },
+        {
+          "name": "component_factor",
+          "description": "Load factor for the structure and its attachments.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_DC",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Strength I and II.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{DC}}"
+        },
+        {
+          "name": "wearing_factor",
+          "description": "Load factor for the wearing surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_DW",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "Strength I and II.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{DW}}"
+        },
+        {
+          "name": "condition_factor",
+          "description": "Condition factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Good condition, or not used by the owner.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{c}"
+        },
+        {
+          "name": "system_factor",
+          "description": "System factor. Not used for shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Redundant structure.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Resistance factor for shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{v}"
+        },
+        {
+          "name": "vehicle_weight",
+          "description": "Weight of the rating vehicle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rating_factor",
+          "description": "Lowest rating factor.",
+          "unit": "1",
+          "symbol": "RF",
+          "symbol_latex": "\\mathrm{RF}"
+        },
+        {
+          "name": "rated_weight",
+          "description": "Rating factor times the vehicle weight.",
+          "unit": "kN",
+          "symbol": "RT",
+          "symbol_latex": "\\mathrm{RT}"
+        },
+        {
+          "name": "moment_rating",
+          "description": "Rating factor for bending.",
+          "unit": "1",
+          "symbol": "RF_M",
+          "symbol_latex": "\\mathrm{RF}_{M}"
+        },
+        {
+          "name": "shear_rating",
+          "description": "Rating factor for shear.",
+          "unit": "1",
+          "symbol": "RF_V",
+          "symbol_latex": "\\mathrm{RF}_{V}"
+        },
+        {
+          "name": "service_stress_rating",
+          "description": "Rating factor for the service stress.",
+          "unit": "1",
+          "symbol": "RF_ser",
+          "symbol_latex": "\\mathrm{RF}_{\\mathrm{ser}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_available",
+          "description": "Moment left for the factored live load.",
+          "unit": "kN*m",
+          "symbol": "M_av",
+          "symbol_latex": "M_{\\mathrm{av}}"
+        },
+        {
+          "name": "shear_available",
+          "description": "Shear left for the factored live load.",
+          "unit": "kN",
+          "symbol": "V_av",
+          "symbol_latex": "V_{\\mathrm{av}}"
+        },
+        {
+          "name": "service_stress_available",
+          "description": "Stress left for the factored live load.",
+          "unit": "MPa",
+          "symbol": "f_av",
+          "symbol_latex": "f_{\\mathrm{av}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "RF = (C − γ_DC·DC − γ_DW·DW)/(γ_L·(LL + IM))",
+          "latex": "RF = \\frac{C - \\gamma_{DC} DC - \\gamma_{DW} DW}{\\gamma_L (LL + IM)}"
+        },
+        {
+          "text": "Bending: C = φ_c·φ_s·φ_f·M_n, φ_c·φ_s ≥ 0.85",
+          "latex": "\\text{Bending: } C = \\varphi_c \\varphi_s \\phi_f M_n, \\quad \\varphi_c \\varphi_s \\ge 0.85"
+        },
+        {
+          "text": "Shear: C = φ_c·φ_v·V_n, φ_c ≥ 0.85",
+          "latex": "\\text{Shear: } C = \\varphi_c \\phi_v V_n, \\quad \\varphi_c \\ge 0.85"
+        },
+        {
+          "text": "Service II: C = f_R, γ_DC = γ_DW = 1",
+          "latex": "\\text{Service II: } C = f_R, \\quad \\gamma_{DC} = \\gamma_{DW} = 1"
+        },
+        {
+          "text": "RT = RF·W",
+          "latex": "RT = RF \\cdot W"
+        }
+      ],
+      "assumptions": [
+        "All load effects are at the same section and have the sign that makes the check worse.",
+        "There are no other permanent loads than the structure and the wearing surface.",
+        "The resistance is that of the member in its present state, with loss of section."
+      ],
+      "limitations": [
+        "The factors for legal and permit loads depend on the traffic and must be entered.",
+        "The fatigue rating is not included. See mechanical/G-7195.",
+        "Gusset plates and their connections need a system factor of 0.90 for all effects, also shear and service. They are not covered.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 18, Steel Bridge Design Handbook: Load Rating of Steel Bridges (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.1 (general equation, factors, Tables 3 and 4)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42900",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7191",
+        "mechanical/G-7182",
+        "mechanical/G-7194"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7190.yaml"
+      },
+      "name_zh": "既有钢桥荷载评定：评定系数 RF（LRFR）",
+      "keywords": [
+        "LRFR rating factor steel bridge",
+        "bridge load rating inventory operating",
+        "condition factor system factor",
+        "HL-93 legal load permit load rating",
+        "钢桥 荷载评定 评定系数 LRFR",
+        "既有桥梁 承载能力评定",
+        "限载 车辆 总重"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7190-bridge-load-rating",
+      "guidance": "Use this for an existing bridge. Take the resistances from mechanical/G-7191, mechanical/G-7188 and mechanical/G-7182 with the section as inspected. Rate for the design load first, then for legal loads when the rating factor is below 1.",
+      "updated": "2026-12-23T03:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7190-V1"
+    },
+    {
+      "id": "mechanical/G-7191",
+      "name": "Bending of a bridge girder with a compact or noncompact web (AASHTO LRFD Appendix A6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment resistance of an I-girder in negative bending or without a composite deck, when its web is compact or noncompact, with web plastification, flange local buckling and lateral torsional buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "How the beam is made.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "built_up",
+            "rolled"
+          ]
+        },
+        {
+          "name": "web_depth",
+          "description": "Web depth between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{fc}}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fc}"
+        },
+        {
+          "name": "tension_flange_width",
+          "description": "Width of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_ft",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{ft}}"
+        },
+        {
+          "name": "tension_flange_thickness",
+          "description": "Thickness of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_ft",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{ft}}"
+        },
+        {
+          "name": "web_compression_depth",
+          "description": "Elastic depth of the web in compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "plastic_web_compression_depth",
+          "description": "Depth of the web in compression at the plastic moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_cp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\mathrm{cp}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 485.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "tension_yield_strength",
+          "description": "Yield strength of the tension flange. Without it, that of the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yt",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 485.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yt}}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web. Without it, that of the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 485.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yw}"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment of the section, with the deck reinforcement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_p",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "yield_moment_compression",
+          "description": "Yield moment for the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_yc",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{yc}}"
+        },
+        {
+          "name": "yield_moment_tension",
+          "description": "Yield moment for the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_yt",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{yt}}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between the braces of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Smaller over larger end moment of the unbraced length. Negative when the moment changes sign. Without it C_b = 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_1/M_2",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_1/M_2"
+        },
+        {
+          "name": "moment",
+          "description": "Factored bending moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_u",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "lateral_stress",
+          "description": "Lateral bending stress in the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_l",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No lateral bending.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_l"
+        },
+        {
+          "name": "hybrid_factor",
+          "description": "Hybrid factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Web and flanges of the same strength.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compression_resistance",
+          "description": "Nominal moment resistance of the compression flange.",
+          "unit": "kN*m",
+          "symbol": "M_nc",
+          "symbol_latex": "M_{\\mathrm{nc}}"
+        },
+        {
+          "name": "tension_resistance",
+          "description": "Nominal moment resistance of the tension flange.",
+          "unit": "kN*m",
+          "symbol": "M_nt",
+          "symbol_latex": "M_{\\mathrm{nt}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest ratio of moment to design resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "local_buckling_moment",
+          "description": "Resistance to flange local buckling.",
+          "unit": "kN*m",
+          "symbol": "M_nc,FLB",
+          "symbol_latex": "M_{\\mathrm{nc},\\mathrm{FLB}}"
+        },
+        {
+          "name": "lateral_buckling_moment",
+          "description": "Resistance to lateral torsional buckling.",
+          "unit": "kN*m",
+          "symbol": "M_nc,LTB",
+          "symbol_latex": "M_{\\mathrm{nc},\\mathrm{LTB}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastification_compression",
+          "description": "Web plastification factor, compression flange.",
+          "unit": "1",
+          "symbol": "R_pc",
+          "symbol_latex": "R_{pc}"
+        },
+        {
+          "name": "plastification_tension",
+          "description": "Web plastification factor, tension flange.",
+          "unit": "1",
+          "symbol": "R_pt",
+          "symbol_latex": "R_{pt}"
+        },
+        {
+          "name": "gradient_factor",
+          "description": "Moment gradient factor.",
+          "unit": "1",
+          "symbol": "C_b",
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "compact_length",
+          "description": "Unbraced length for the full resistance.",
+          "unit": "m",
+          "symbol": "L_p",
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "noncompact_length",
+          "description": "Unbraced length where elastic buckling starts.",
+          "unit": "m",
+          "symbol": "L_r",
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Effective radius of gyration.",
+          "unit": "mm",
+          "symbol": "r_t",
+          "symbol_latex": "r_{t}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St. Venant torsion constant.",
+          "unit": "cm^4",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "onset_stress",
+          "description": "Stress at the onset of yielding.",
+          "unit": "MPa",
+          "symbol": "F_yr",
+          "symbol_latex": "F_{\\mathrm{yr}}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "Web slenderness.",
+          "unit": "1",
+          "symbol": "λ_w",
+          "symbol_latex": "\\lambda_w"
+        },
+        {
+          "name": "compact_web_limit",
+          "description": "Limit of a compact web, for 2·D_cp/t_w.",
+          "unit": "1",
+          "symbol": "λ_pw,p",
+          "symbol_latex": "λ_{\\mathrm{pw},p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_w = 2·D_c/t_w ≤ λ_rw = 5.7·√(E/F_yc)",
+          "latex": "\\lambda_w = \\frac{2 D_c}{t_w} \\le \\lambda_{rw} = 5.7 \\sqrt{\\frac{E}{F_{yc}}}"
+        },
+        {
+          "text": "λ_pw,p = √(E/F_yc)/(0.54·M_p/(R_h·M_y) − 0.09)² ≤ λ_rw·D_cp/D_c",
+          "latex": "\\lambda_{pw,p} = \\frac{\\sqrt{E / F_{yc}}}{\\left( 0.54 \\frac{M_p}{R_h M_y} - 0.09 \\right)^2} \\le \\lambda_{rw} \\frac{D_{cp}}{D_c}"
+        },
+        {
+          "text": "2·D_cp/t_w ≤ λ_pw,p: R_pc = M_p/M_yc, R_pt = M_p/M_yt",
+          "latex": "\\frac{2 D_{cp}}{t_w} \\le \\lambda_{pw,p}: \\quad R_{pc} = \\frac{M_p}{M_{yc}}, \\quad R_{pt} = \\frac{M_p}{M_{yt}}"
+        },
+        {
+          "text": "Otherwise R_p = [1 − (1 − R_h·M_y/M_p)·(λ_w − λ_pw)/(λ_rw − λ_pw)]·M_p/M_y",
+          "latex": "\\text{Otherwise } R_p = \\left[ 1 - \\left( 1 - \\frac{R_h M_y}{M_p} \\right) \\frac{\\lambda_w - \\lambda_{pw}}{\\lambda_{rw} - \\lambda_{pw}} \\right] \\frac{M_p}{M_y}"
+        },
+        {
+          "text": "λ_pw = λ_pw,p·D_c/D_cp ≤ λ_rw",
+          "latex": "\\lambda_{pw} = \\lambda_{pw,p} \\frac{D_c}{D_{cp}} \\le \\lambda_{rw}"
+        },
+        {
+          "text": "F_yr = min(0.7·F_yc, R_h·F_yt·S_xt/S_xc, F_yw) ≥ 0.5·F_yc",
+          "latex": "F_{yr} = \\min\\left( 0.7 F_{yc},\\ R_h F_{yt} \\frac{S_{xt}}{S_{xc}},\\ F_{yw} \\right) \\ge 0.5 F_{yc}"
+        },
+        {
+          "text": "FLB: M_nc = [1 − (1 − ρ)·(λ_f − λ_pf)/(λ_rf − λ_pf)]·R_pc·M_yc",
+          "latex": "\\text{FLB: } M_{nc} = \\left[ 1 - (1 - \\rho) \\frac{\\lambda_f - \\lambda_{pf}}{\\lambda_{rf} - \\lambda_{pf}} \\right] R_{pc} M_{yc}"
+        },
+        {
+          "text": "ρ = F_yr·S_xc/(R_pc·M_yc), λ_f = b_fc/(2·t_fc)",
+          "latex": "\\rho = \\frac{F_{yr} S_{xc}}{R_{pc} M_{yc}}, \\quad \\lambda_f = \\frac{b_{fc}}{2 t_{fc}}"
+        },
+        {
+          "text": "λ_pf = 0.38·√(E/F_yc), λ_rf = 0.95·√(k_c·E/F_yr)",
+          "latex": "\\lambda_{pf} = 0.38 \\sqrt{\\frac{E}{F_{yc}}}, \\quad \\lambda_{rf} = 0.95 \\sqrt{\\frac{k_c E}{F_{yr}}}"
+        },
+        {
+          "text": "k_c = 4/√(D/t_w), from 0.35 to 0.76. Rolled beams: 0.76",
+          "latex": "k_c = \\frac{4}{\\sqrt{D / t_w}}, \\quad 0.35 \\le k_c \\le 0.76\\ \\text{(rolled: 0.76)}"
+        },
+        {
+          "text": "L_p = r_t·√(E/F_yc), x = J/(S_xc·h), h = D + (t_fc + t_ft)/2",
+          "latex": "L_p = r_t \\sqrt{\\frac{E}{F_{yc}}}, \\quad x = \\frac{J}{S_{xc} h}, \\quad h = D + \\frac{t_{fc} + t_{ft}}{2}"
+        },
+        {
+          "text": "L_r = 1.95·r_t·(E/F_yr)·√x·√(1 + √(1 + 6.76·(F_yr/(E·x))²))",
+          "latex": "L_r = 1.95 r_t \\frac{E}{F_{yr}} \\sqrt{x} \\sqrt{1 + \\sqrt{1 + 6.76 \\left( \\frac{F_{yr}}{E x} \\right)^2}}"
+        },
+        {
+          "text": "LTB: M_nc = C_b·[1 − (1 − ρ)·(L_b − L_p)/(L_r − L_p)]·R_pc·M_yc",
+          "latex": "\\text{LTB: } M_{nc} = C_b \\left[ 1 - (1 - \\rho) \\frac{L_b - L_p}{L_r - L_p} \\right] R_{pc} M_{yc}"
+        },
+        {
+          "text": "L_b > L_r: M_nc = S_xc·C_b·π²·E/(L_b/r_t)²·√(1 + 0.078·x·(L_b/r_t)²)",
+          "latex": "\\begin{aligned} &L_b > L_r: \\\\ &M_{nc} = S_{xc} \\frac{C_b \\pi^2 E}{(L_b / r_t)^2} \\sqrt{1 + 0.078 x \\left( \\frac{L_b}{r_t} \\right)^2} \\end{aligned}"
+        },
+        {
+          "text": "C_b = 1.75 − 1.05·(M_1/M_2) + 0.3·(M_1/M_2)² ≤ 2.3",
+          "latex": "C_b = 1.75 - 1.05 \\frac{M_1}{M_2} + 0.3 \\left( \\frac{M_1}{M_2} \\right)^2 \\le 2.3"
+        },
+        {
+          "text": "J = [D·t_w³ + Σ b_f·t_f³·(1 − 0.63·t_f/b_f)]/3",
+          "latex": "J = \\frac{1}{3} \\left[ D t_w^3 + \\sum b_f t_f^3 \\left( 1 - 0.63 \\frac{t_f}{b_f} \\right) \\right]"
+        },
+        {
+          "text": "U = max((M_u + f_l·S_xc/3)/(φ_f·M_nc), M_u/(φ_f·R_pt·M_yt))",
+          "latex": "U = \\max\\left( \\frac{M_u + f_l S_{xc} / 3}{\\phi_f M_{nc}},\\ \\frac{M_u}{\\phi_f R_{pt} M_{yt}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The bridge is straight. Girders that are kinked or curved in plan are not covered.",
+        "The tension flange is held by the deck.",
+        "The section is constant over the unbraced length.",
+        "The moment M_1 is that of the brace with the smaller moment, or 2·M_mid − M_2 when the moment curve bulges between the braces."
+      ],
+      "limitations": [
+        "Webs with 2·D_c/t_w above λ_rw, slender flanges and yield strengths above 485 MPa are refused.",
+        "The plastic and the yield moments must be worked out first, with the deck reinforcement.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 21, Steel Bridge Design Handbook, Design Example 2A: Two-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.4.1 to 7.4.4 (Appendix A6)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42891",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example prints R_pc = 1.113 with 47.82 where its own limit is 63.5."
+        },
+        {
+          "title": "FHWA-IF-12-052 Vol. 22, Steel Bridge Design Handbook, Design Example 2B: Two-Span Wide-Flange Beam Bridge (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.1 (Appendix A6)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49761",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example uses 0.1 in place of 0.09 in the compact web limit."
+        },
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.3.5 (equations 5.3.5-1 to 5.3.5-27) and Table 5",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7184",
+        "mechanical/G-7192",
+        "mechanical/G-7188"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7191.yaml"
+      },
+      "name_zh": "钢桥主梁负弯矩截面受弯承载力：紧凑与非紧凑腹板（AASHTO LRFD 附录 A6）",
+      "keywords": [
+        "AASHTO Appendix A6 flexural resistance",
+        "web plastification factor R_pc",
+        "noncompact web I-girder negative bending",
+        "bridge beam pier section moment resistance",
+        "钢桥 负弯矩截面 受弯承载力",
+        "腹板塑性系数 附录 A6",
+        "非紧凑腹板 工字梁 支点截面"
+      ],
+      "group": "steel-stability",
+      "slug": "g-7191-compact-web-bending",
+      "guidance": "Use this at the pier of a straight bridge when the web is not slender. It gives more than mechanical/G-7184. When the pier section is still too weak, go on with mechanical/G-7192.",
+      "updated": "2026-12-23T03:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7191-V1"
+    },
+    {
+      "id": "mechanical/G-7192",
+      "name": "Moment redistribution at the piers of a continuous bridge girder (AASHTO LRFD Appendix B6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment that a continuous straight girder may move from the pier to the spans at the strength limit state, with the effective plastic moment and the limits on web, flange and bracing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Web depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness at the pier.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{fc}}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fc}"
+        },
+        {
+          "name": "web_compression_depth",
+          "description": "Elastic depth of the web in compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "plastic_web_compression_depth",
+          "description": "Depth of the web in compression at the plastic moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_cp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\mathrm{cp}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 485.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "nominal_resistance",
+          "description": "Nominal moment resistance of the pier section, such as from mechanical/G-7191.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_n",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "elastic_moment",
+          "description": "Factored elastic moment at the pier, as a positive value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_e",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance from the pier to the first brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Moment at that brace over the moment at the pier. Negative when the moment changes sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1/M_2",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_1/M_2"
+        },
+        {
+          "name": "lateral_stress",
+          "description": "Lateral bending stress in the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_l",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No lateral bending.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_l"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Larger elastic section modulus of the two flanges. Needed with a lateral stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_x",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "cm^3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No lateral bending.",
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_x"
+        },
+        {
+          "name": "shear_force",
+          "description": "Factored shear at the pier.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_buckling_resistance",
+          "description": "Shear buckling resistance, without the tension field.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_cr",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{cr}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Resistance factor for shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{v}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "redistribution_moment",
+          "description": "Moment to move from the pier to the spans.",
+          "unit": "kN*m",
+          "symbol": "M_rd",
+          "symbol_latex": "M_{\\mathrm{rd}}"
+        },
+        {
+          "name": "effective_plastic_moment",
+          "description": "Effective plastic moment of the pier section.",
+          "unit": "kN*m",
+          "symbol": "M_pe",
+          "symbol_latex": "M_{\\mathrm{pe}}"
+        },
+        {
+          "name": "redistribution_ratio",
+          "description": "Moved moment over the elastic moment.",
+          "unit": "1",
+          "symbol": "M_rd/M_e",
+          "symbol_latex": "M_{\\mathrm{rd/M_e}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Moved moment over the largest moment that may be moved.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "redistribution_limit",
+          "description": "Largest moment that may be moved.",
+          "unit": "kN*m",
+          "symbol": "M_rd,max",
+          "symbol_latex": "M_{\\mathrm{rd},\\max}"
+        },
+        {
+          "name": "effective_factor",
+          "description": "Factor of the effective plastic moment, before the limit of 1.",
+          "unit": "1",
+          "symbol": "k_pe",
+          "symbol_latex": "k_{\\mathrm{pe}}"
+        },
+        {
+          "name": "bracing_limit",
+          "description": "Largest unbraced length next to the pier.",
+          "unit": "m",
+          "symbol": "L_b,max",
+          "symbol_latex": "L_{b,max}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Effective radius of gyration of the compression flange.",
+          "unit": "mm",
+          "symbol": "r_t",
+          "symbol_latex": "r_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_pe = k_pe·M_n ≤ M_n",
+          "latex": "M_{pe} = k_{pe} M_n \\le M_n"
+        },
+        {
+          "text": "k_pe = 2.63 − 2.3·c − 0.35·D/b_fc + 0.39·c·D/b_fc, c = (b_fc/t_fc)·√(F_yc/E)",
+          "latex": "\\begin{aligned} &k_{pe} = 2.63 - 2.3 c - 0.35 \\frac{D}{b_{fc}} + 0.39 c \\frac{D}{b_{fc}}, \\\\ &c = \\frac{b_{fc}}{t_{fc}} \\sqrt{\\frac{F_{yc}}{E}} \\end{aligned}"
+        },
+        {
+          "text": "M_rd = M_e + f_l·S_x/3 − φ_f·M_pe, 0 ≤ M_rd ≤ 0.2·M_e",
+          "latex": "M_{rd} = M_e + \\frac{f_l S_x}{3} - \\phi_f M_{pe}, \\quad 0 \\le M_{rd} \\le 0.2 M_e"
+        },
+        {
+          "text": "D/t_w ≤ 150, 2·D_c/t_w ≤ 6.8·√(E/F_yc), D_cp ≤ 0.75·D",
+          "latex": "\\frac{D}{t_w} \\le 150, \\quad \\frac{2 D_c}{t_w} \\le 6.8 \\sqrt{\\frac{E}{F_{yc}}}, \\quad D_{cp} \\le 0.75 D"
+        },
+        {
+          "text": "b_fc/(2·t_fc) ≤ 0.38·√(E/F_yc), b_fc ≥ D/4.25",
+          "latex": "\\frac{b_{fc}}{2 t_{fc}} \\le 0.38 \\sqrt{\\frac{E}{F_{yc}}}, \\quad b_{fc} \\ge \\frac{D}{4.25}"
+        },
+        {
+          "text": "L_b ≤ [0.1 − 0.06·(M_1/M_2)]·r_t·E/F_yc",
+          "latex": "L_b \\le \\left( 0.1 - 0.06 \\frac{M_1}{M_2} \\right) \\frac{r_t E}{F_{yc}}"
+        },
+        {
+          "text": "V ≤ φ_v·V_cr",
+          "latex": "V \\le \\phi_v V_{cr}"
+        }
+      ],
+      "assumptions": [
+        "The girder is a straight continuous I-section with a skew of at most 10° and no staggered cross-frames.",
+        "There is no change of section within the unbraced length next to the pier.",
+        "The moved moment is added to the spans, as a line from zero at the end supports to M_rd at the pier."
+      ],
+      "limitations": [
+        "The higher rule for ultracompact webs and the rule for the service limit state are not included.",
+        "The refined method of Article B6.6 is not included.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-12-052 Vol. 22, Steel Bridge Design Handbook, Design Example 2B: Two-Span Wide-Flange Beam Bridge (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.1.4 (Appendix B6)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49761",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "FHWA-HIF-16-002 Vol. 21, Steel Bridge Design Handbook, Design Example 2A: Two-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.4.5 (Appendix B6)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42891",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7191",
+        "mechanical/G-7182",
+        "mechanical/G-7188"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7192.yaml"
+      },
+      "name_zh": "连续钢梁桥支点弯矩重分布（AASHTO LRFD 附录 B6）",
+      "keywords": [
+        "AASHTO Appendix B6 moment redistribution",
+        "effective plastic moment pier section",
+        "continuous steel girder redistribution moment",
+        "连续钢梁 支点 弯矩重分布",
+        "连续梁桥 弯矩调幅 有效塑性弯矩",
+        "中支点 负弯矩 调幅 20%"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7192-pier-moment-redistribution",
+      "guidance": "Use this when the pier section of a continuous straight girder is a little too weak. Take M_n from mechanical/G-7191. Then add the moved moment to the spans and check them with mechanical/G-7188.",
+      "updated": "2026-12-23T03:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7192-V1"
+    },
+    {
+      "id": "mechanical/G-7193",
+      "name": "Lateral torsional buckling of a girder with a flange transition between braces",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral torsional buckling resistance of the compression flange when its size changes once between two braces, from the buckling load of a stepped column.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_width",
+          "description": "Width of the larger compression flange, at the larger moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_fc2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{fc2}}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the larger compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fc2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{fc2}}"
+        },
+        {
+          "name": "small_flange_width",
+          "description": "Width of the smaller compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_fc1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{fc1}}"
+        },
+        {
+          "name": "small_flange_thickness",
+          "description": "Thickness of the smaller compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fc1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{fc1}}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "web_compression_depth",
+          "description": "Depth of the web in compression in the larger section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus for the compression flange, larger section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_xc2",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{xc2}}"
+        },
+        {
+          "name": "small_section_modulus",
+          "description": "Section modulus for the compression flange, smaller section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_xcs",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{xcs}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the larger flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc2}}"
+        },
+        {
+          "name": "small_yield_strength",
+          "description": "Yield strength of the smaller flange. Without it, that of the larger flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yc1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc1}}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web. Without it, that of the flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yw}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between the braces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "large_section_length",
+          "description": "Length of the larger section, from the brace with the larger moment to the step.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Smaller over larger end moment. Negative when the moment changes sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1/M_2",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_1/M_2"
+        },
+        {
+          "name": "moment",
+          "description": "Factored moment at the brace with the larger moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "load_shedding_factor",
+          "description": "Web load-shedding factor of the larger section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_b2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The web is not slender.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{b2}}"
+        },
+        {
+          "name": "small_load_shedding_factor",
+          "description": "Web load-shedding factor of the smaller section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_b1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The web is not slender.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{b1}}"
+        },
+        {
+          "name": "hybrid_factor",
+          "description": "Hybrid factor of the larger section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Same strength in web and flanges.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{h2}}"
+        },
+        {
+          "name": "small_hybrid_factor",
+          "description": "Hybrid factor of the smaller section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Same strength in web and flanges.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{h1}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_resistance",
+          "description": "Nominal moment at the larger end when one of the sections reaches its resistance.",
+          "unit": "kN*m",
+          "symbol": "M_n2",
+          "symbol_latex": "M_{\\mathrm{n2}}"
+        },
+        {
+          "name": "resistance_large",
+          "description": "Nominal stress resistance at the larger moment.",
+          "unit": "MPa",
+          "symbol": "F_nc2",
+          "symbol_latex": "F_{\\mathrm{nc2}}"
+        },
+        {
+          "name": "resistance_small",
+          "description": "Nominal stress resistance of the smaller section at the step.",
+          "unit": "MPa",
+          "symbol": "F_ncs",
+          "symbol_latex": "F_{\\mathrm{ncs}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Moment over the design resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "column_ratio",
+          "description": "Buckling load of the stepped column over that of the larger column.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "χ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_stress_large",
+          "description": "Elastic buckling stress at the larger moment.",
+          "unit": "MPa",
+          "symbol": "F_cr2",
+          "symbol_latex": "F_{\\mathrm{cr2}}"
+        },
+        {
+          "name": "critical_stress_small",
+          "description": "Stress in the smaller section at that moment.",
+          "unit": "MPa",
+          "symbol": "F_crs",
+          "symbol_latex": "F_{\\mathrm{crs}}"
+        },
+        {
+          "name": "gradient_factor",
+          "description": "Moment gradient factor.",
+          "unit": "1",
+          "symbol": "C_b",
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length of the larger section over the unbraced length.",
+          "unit": "1",
+          "symbol": "α_2",
+          "symbol_latex": "\\alpha_2"
+        },
+        {
+          "name": "inertia_ratio",
+          "description": "Ratio of the lateral inertias of the flanges.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "moment_share",
+          "description": "Moment at the step over the larger end moment.",
+          "unit": "1",
+          "symbol": "M_s/M_2",
+          "symbol_latex": "M_{\\mathrm{s/M_2}}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Effective radius of gyration of the larger flange.",
+          "unit": "mm",
+          "symbol": "r_t2",
+          "symbol_latex": "r_{\\mathrm{t2}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α_2 = L_2/L_b, β = t_fc2·b_fc2³/(t_fc1·b_fc1³)",
+          "latex": "\\alpha_2 = \\frac{L_2}{L_b}, \\quad \\beta = \\frac{t_{fc2} b_{fc2}^3}{t_{fc1} b_{fc1}^3}"
+        },
+        {
+          "text": "tan(k_1·(1 − α_2))/k_1 + tan(k_2·α_2)/k_2 = 0, k_2 = π·√χ, k_1 = π·√(χ·β)",
+          "latex": "\\begin{aligned} &\\frac{\\tan[k_1 (1 - \\alpha_2)]}{k_1} + \\frac{\\tan(k_2 \\alpha_2)}{k_2} = 0, \\\\ &k_2 = \\pi \\sqrt{\\chi}, \\quad k_1 = \\pi \\sqrt{\\chi \\beta} \\end{aligned}"
+        },
+        {
+          "text": "C_b = 1.75 − 1.05·(M_1/M_2) + 0.3·(M_1/M_2)² ≤ 2.3",
+          "latex": "C_b = 1.75 - 1.05 \\frac{M_1}{M_2} + 0.3 \\left( \\frac{M_1}{M_2} \\right)^2 \\le 2.3"
+        },
+        {
+          "text": "F_cr2 = χ·C_b·R_b2·π²·E/(L_b/r_t2)²",
+          "latex": "F_{cr2} = \\chi \\frac{C_b R_{b2} \\pi^2 E}{(L_b / r_{t2})^2}"
+        },
+        {
+          "text": "M_s/M_2 = 1 + α_2·(M_1/M_2 − 1)",
+          "latex": "\\frac{M_s}{M_2} = 1 + \\alpha_2 \\left( \\frac{M_1}{M_2} - 1 \\right)"
+        },
+        {
+          "text": "F_crs = F_cr2·(S_xc2/S_xcs)·(R_b1/R_b2)·(M_s/M_2)",
+          "latex": "F_{crs} = F_{cr2} \\frac{S_{xc2}}{S_{xcs}} \\frac{R_{b1}}{R_{b2}} \\frac{M_s}{M_2}"
+        },
+        {
+          "text": "F_cr ≥ π²·F_yc: F_nc = R_b·R_h·F_yc",
+          "latex": "F_{cr} \\ge \\pi^2 F_{yc}: \\quad F_{nc} = R_b R_h F_{yc}"
+        },
+        {
+          "text": "F_yr ≤ F_cr < π²·F_yc: F_nc = [1 − (1 − F_yr/(R_h·F_yc))·κ]·R_b·R_h·F_yc",
+          "latex": "\\begin{aligned} &F_{yr} \\le F_{cr} < \\pi^2 F_{yc}: \\\\ &F_{nc} = \\left[ 1 - \\left( 1 - \\frac{F_{yr}}{R_h F_{yc}} \\right) \\kappa \\right] R_b R_h F_{yc} \\end{aligned}"
+        },
+        {
+          "text": "κ = (π·√(F_yc/F_cr) − 1)/(π·√(F_yc/F_yr) − 1)",
+          "latex": "\\kappa = \\frac{\\pi \\sqrt{F_{yc} / F_{cr}} - 1}{\\pi \\sqrt{F_{yc} / F_{yr}} - 1}"
+        },
+        {
+          "text": "F_cr < F_yr: F_nc = F_cr, F_yr = min(0.7·F_yc, F_yw) ≥ 0.5·F_yc",
+          "latex": "\\begin{aligned} &F_{cr} < F_{yr}: \\quad F_{nc} = F_{cr}, \\\\ &F_{yr} = \\min(0.7 F_{yc}, F_{yw}) \\ge 0.5 F_{yc} \\end{aligned}"
+        },
+        {
+          "text": "M_n2 = min(F_nc2·S_xc2, F_ncs·S_xcs/(M_s/M_2))",
+          "latex": "M_{n2} = \\min\\left( F_{nc2} S_{xc2},\\ \\frac{F_{ncs} S_{xcs}}{M_s / M_2} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The flange has one step between the braces, with the larger flange at the larger moment.",
+        "The moment is taken as a straight line between the braces.",
+        "The ratio χ is worked out for a pinned column with one step, in place of the chart in the handbook."
+      ],
+      "limitations": [
+        "Local buckling of the flange must be checked with mechanical/G-7184.",
+        "Lateral bending of the flange is not included.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Appendix C (equations C1 to C9 and Figure C1)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7184",
+        "mechanical/G-7185",
+        "mechanical/G-7191"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7193.yaml"
+      },
+      "name_zh": "变截面翼缘钢梁侧扭屈曲：支撑间一次变厚（AASHTO LRFD）",
+      "keywords": [
+        "stepped flange lateral torsional buckling",
+        "flange transition within unbraced length",
+        "nonprismatic girder LTB resistance",
+        "stepped column buckling ratio",
+        "变截面翼缘 侧扭屈曲",
+        "翼缘 变厚 无支撑长度",
+        "阶形 钢梁 整体稳定"
+      ],
+      "group": "steel-stability",
+      "slug": "g-7193-stepped-flange-buckling",
+      "guidance": "Use this when the bottom flange changes size between the pier and the first brace. For a uniform flange use mechanical/G-7184. Take R_b and R_h of both sections from mechanical/G-7185.",
+      "updated": "2026-12-23T03:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7193-V1"
+    },
+    {
+      "id": "mechanical/G-7194",
+      "name": "Service II stresses of a composite bridge girder built in stages (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flange stresses of a composite steel girder from loads on the bare steel, the long-term and the short-term section, with the Service II limits against permanent deformation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel_moment",
+          "description": "Moment on the bare steel girder. Negative moments get a minus sign.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_D1",
+          "unit": "kN*m",
+          "symbol_latex": "M_{\\mathrm{D1}}"
+        },
+        {
+          "name": "long_term_moment",
+          "description": "Moment from permanent loads on the composite section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_D2",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "No permanent load after the deck.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{D2}}"
+        },
+        {
+          "name": "live_moment",
+          "description": "Unfactored live load moment, with the dynamic load allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_LL",
+          "unit": "kN*m",
+          "symbol_latex": "M_{\\mathrm{LL}}"
+        },
+        {
+          "name": "steel_top_modulus",
+          "description": "Section modulus for the top flange, steel girder alone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_NC,t",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{NC},t}"
+        },
+        {
+          "name": "steel_bottom_modulus",
+          "description": "Section modulus for the bottom flange, steel girder alone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_NC,b",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{NC},b}"
+        },
+        {
+          "name": "long_term_top_modulus",
+          "description": "Section modulus for the top flange, long-term composite section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_LT,t",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{LT},t}"
+        },
+        {
+          "name": "long_term_bottom_modulus",
+          "description": "Section modulus for the bottom flange, long-term composite section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_LT,b",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{LT},b}"
+        },
+        {
+          "name": "short_term_top_modulus",
+          "description": "Section modulus for the top flange, short-term composite section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_ST,t",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{ST},t}"
+        },
+        {
+          "name": "short_term_bottom_modulus",
+          "description": "Section modulus for the bottom flange, short-term composite section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_ST,b",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{ST},b}"
+        },
+        {
+          "name": "top_yield_strength",
+          "description": "Yield strength of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yt",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yt}}"
+        },
+        {
+          "name": "bottom_yield_strength",
+          "description": "Yield strength of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        },
+        {
+          "name": "lateral_stress",
+          "description": "Service II lateral bending stress in the bottom flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_l",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Straight bridge with cross-frames in line.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_l"
+        },
+        {
+          "name": "web_buckling_stress",
+          "description": "Web bend-buckling stress, such as from mechanical/G-7184. Leave it out for positive bending with D/t_w up to 150.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_crw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{crw}}"
+        },
+        {
+          "name": "hybrid_factor",
+          "description": "Hybrid factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Same strength in web and flanges.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "live_factor",
+          "description": "Live load factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "Service II.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Largest ratio of stress to limit.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "top_stress",
+          "description": "Stress in the top flange.",
+          "unit": "MPa",
+          "symbol": "f_t",
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "bottom_stress",
+          "description": "Stress in the bottom flange, without lateral bending.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "top_limit",
+          "description": "Stress limit of the top flange.",
+          "unit": "MPa",
+          "symbol": "f_t,lim",
+          "symbol_latex": "f_{t,\\mathrm{lim}}"
+        },
+        {
+          "name": "bottom_limit",
+          "description": "Stress limit of the bottom flange.",
+          "unit": "MPa",
+          "symbol": "f_b,lim",
+          "symbol_latex": "f_{b,\\mathrm{lim}}"
+        },
+        {
+          "name": "web_buckling_ratio",
+          "description": "Compression flange stress over the web bend-buckling stress.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_{w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "top_steel_part",
+          "description": "Part of the top flange stress from loads on the steel girder.",
+          "unit": "MPa",
+          "symbol": "f_t1",
+          "symbol_latex": "f_{\\mathrm{t1}}"
+        },
+        {
+          "name": "top_long_term_part",
+          "description": "Part of the top flange stress from long-term loads.",
+          "unit": "MPa",
+          "symbol": "f_t2",
+          "symbol_latex": "f_{\\mathrm{t2}}"
+        },
+        {
+          "name": "top_live_part",
+          "description": "Part of the top flange stress from the factored live load.",
+          "unit": "MPa",
+          "symbol": "f_t3",
+          "symbol_latex": "f_{\\mathrm{t3}}"
+        },
+        {
+          "name": "bottom_steel_part",
+          "description": "Part of the bottom flange stress from loads on the steel girder.",
+          "unit": "MPa",
+          "symbol": "f_b1",
+          "symbol_latex": "f_{\\mathrm{b1}}"
+        },
+        {
+          "name": "bottom_long_term_part",
+          "description": "Part of the bottom flange stress from long-term loads.",
+          "unit": "MPa",
+          "symbol": "f_b2",
+          "symbol_latex": "f_{\\mathrm{b2}}"
+        },
+        {
+          "name": "bottom_live_part",
+          "description": "Part of the bottom flange stress from the factored live load.",
+          "unit": "MPa",
+          "symbol": "f_b3",
+          "symbol_latex": "f_{\\mathrm{b3}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f = M_D1/S_NC + M_D2/S_LT + γ_L·M_LL/S_ST",
+          "latex": "f = \\frac{M_{D1}}{S_{NC}} + \\frac{M_{D2}}{S_{LT}} + \\frac{\\gamma_L M_{LL}}{S_{ST}}"
+        },
+        {
+          "text": "Top flange: f_t ≤ 0.95·R_h·F_yt",
+          "latex": "\\text{Top flange: } f_t \\le 0.95 R_h F_{yt}"
+        },
+        {
+          "text": "Bottom flange: f_b + f_l/2 ≤ 0.95·R_h·F_yb",
+          "latex": "\\text{Bottom flange: } f_b + \\frac{f_l}{2} \\le 0.95 R_h F_{yb}"
+        },
+        {
+          "text": "Compression flange: f_c ≤ F_crw",
+          "latex": "\\text{Compression flange: } f_c \\le F_{crw}"
+        }
+      ],
+      "assumptions": [
+        "The girder is not propped during deck casting.",
+        "Permanent loads have a load factor of 1.",
+        "The top flange is held by the deck, so its lateral bending is left out."
+      ],
+      "limitations": [
+        "Elastic deflections and cracking of the deck are separate checks.",
+        "The section moduli must match the sign of the moment: in negative bending the deck may only count when the standard allows it.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "10.2.2.2 (AASHTO LRFD 6.10.4.2)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.4.2 (Service II check of a tub girder)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42899",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7188",
+        "mechanical/G-7184",
+        "mechanical/G-7190"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7194.yaml"
+      },
+      "name_zh": "钢混组合梁桥分阶段应力与 Service II 验算（AASHTO LRFD）",
+      "keywords": [
+        "Service II flange stress composite girder",
+        "permanent deformation steel girder bridge 6.10.4.2",
+        "noncomposite long-term short-term section stresses",
+        "staged construction composite girder stress",
+        "钢混组合梁 分阶段 应力 使用极限状态",
+        "Service II 翼缘应力 永久变形",
+        "施工阶段 长期 短期 截面 应力叠加"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7194-bridge-service-stress",
+      "guidance": "Use this after the strength check of mechanical/G-7188. It often decides the bottom flange of compact composite sections. Leave out the web stress for positive bending with D/t_w up to 150.",
+      "updated": "2026-12-23T03:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7194-V1"
+    },
+    {
+      "id": "mechanical/G-7195",
+      "name": "Fatigue check of a steel bridge detail (AASHTO LRFD Fatigue I and II)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress range of a welded or bolted bridge detail from the fatigue truck, checked for infinite life and for a finite life with the daily truck traffic.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tensile_stress",
+          "description": "Unfactored tensile stress from the fatigue truck, with its dynamic load allowance of 15 %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_LL,t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{LL},t}"
+        },
+        {
+          "name": "compressive_stress",
+          "description": "Unfactored compressive stress from the fatigue truck, as a positive value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_LL,c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The stress does not change sign.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{LL},c}"
+        },
+        {
+          "name": "fatigue_threshold",
+          "description": "Constant amplitude fatigue threshold of the detail category.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔF_TH",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta F_{TH}"
+        },
+        {
+          "name": "permanent_compression",
+          "description": "Unfactored permanent compressive stress at the detail, as a positive value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_DC",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The detail is in tension.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{DC}}"
+        },
+        {
+          "name": "detail_constant",
+          "description": "Constant A of the detail category. Needed for a finite life. 1 ksi³ = 327.7 MPa³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "MPa^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa^3"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "trucks_per_day",
+          "description": "Trucks per day in one direction, averaged over the design life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ADTT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{ADTT}"
+        },
+        {
+          "name": "lane_fraction",
+          "description": "Share of the trucks in a single lane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "One lane. The example uses 0.80 for three lanes.",
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "cycles_per_truck",
+          "description": "Stress cycles per truck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Value used in the example for a long girder.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "design_life",
+          "description": "Design life in years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 75.0,
+            "reason": "AASHTO LRFD design life.",
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Stress range over the fatigue resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "infinite_life_ratio",
+          "description": "Ratio for infinite life (Fatigue I).",
+          "unit": "1",
+          "symbol": "U_I",
+          "symbol_latex": "U_{I}"
+        },
+        {
+          "name": "finite_life_ratio",
+          "description": "Ratio for the design life (Fatigue II).",
+          "unit": "1",
+          "symbol": "U_II",
+          "symbol_latex": "U_{\\mathrm{II}}"
+        },
+        {
+          "name": "life",
+          "description": "Life in years when infinite life is not reached.",
+          "unit": "1",
+          "symbol": "Y_f",
+          "symbol_latex": "Y_{f}"
+        },
+        {
+          "name": "traffic_limit",
+          "description": "Trucks per day in one lane above which infinite life is needed.",
+          "unit": "1",
+          "symbol": "ADTT_lim",
+          "symbol_latex": "\\mathrm{ADTT}_{\\mathrm{lim}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_range",
+          "description": "Unfactored stress range.",
+          "unit": "MPa",
+          "symbol": "Δf",
+          "symbol_latex": "\\Delta f"
+        },
+        {
+          "name": "range_infinite",
+          "description": "Fatigue I stress range.",
+          "unit": "MPa",
+          "symbol": "Δf_I",
+          "symbol_latex": "\\Delta f_I"
+        },
+        {
+          "name": "range_finite",
+          "description": "Fatigue II stress range.",
+          "unit": "MPa",
+          "symbol": "Δf_II",
+          "symbol_latex": "\\Delta f_{II}"
+        },
+        {
+          "name": "single_lane_trucks",
+          "description": "Trucks per day in a single lane.",
+          "unit": "1",
+          "symbol": "ADTT_SL",
+          "symbol_latex": "\\mathrm{ADTT}_{\\mathrm{SL}}"
+        },
+        {
+          "name": "cycles",
+          "description": "Stress cycles in the design life.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "finite_resistance",
+          "description": "Fatigue resistance for the design life.",
+          "unit": "MPa",
+          "symbol": "ΔF_n",
+          "symbol_latex": "\\Delta F_n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δf = f_LL,t + f_LL,c",
+          "latex": "\\Delta f = f_{LL,t} + f_{LL,c}"
+        },
+        {
+          "text": "Fatigue I: Δf_I = 1.5·Δf ≤ ΔF_TH",
+          "latex": "\\text{Fatigue I: } \\Delta f_I = 1.5 \\Delta f \\le \\Delta F_{TH}"
+        },
+        {
+          "text": "Fatigue II: Δf_II = 0.75·Δf ≤ ΔF_n = (A/N)^(1/3)",
+          "latex": "\\text{Fatigue II: } \\Delta f_{II} = 0.75 \\Delta f \\le \\Delta F_n = \\left( \\frac{A}{N} \\right)^{1/3}"
+        },
+        {
+          "text": "N = 365·Y·n·ADTT_SL, ADTT_SL = p·ADTT",
+          "latex": "N = 365 \\, Y n \\, ADTT_{SL}, \\quad ADTT_{SL} = p \\cdot ADTT"
+        },
+        {
+          "text": "ADTT_lim = A/(ΔF_TH/2)³/(365·Y·n)",
+          "latex": "ADTT_{lim} = \\frac{A}{(\\Delta F_{TH} / 2)^3 \\cdot 365 \\, Y n}"
+        },
+        {
+          "text": "ADTT_SL < ADTT_lim: U = min(U_I, U_II), otherwise U = U_I",
+          "latex": "\\begin{aligned} &ADTT_{SL} < ADTT_{lim}: \\quad U = \\min(U_I, U_{II}), \\\\ &\\text{otherwise } U = U_I \\end{aligned}"
+        },
+        {
+          "text": "Y_f = A/(0.75·Δf)³/(365·n·ADTT_SL)",
+          "latex": "Y_f = \\frac{A}{(0.75 \\Delta f)^3 \\cdot 365 \\, n \\, ADTT_{SL}}"
+        },
+        {
+          "text": "No check is needed for f_DC > 1.5·f_LL,t",
+          "latex": "\\text{No check is needed for } f_{DC} > 1.5 f_{LL,t}"
+        }
+      ],
+      "assumptions": [
+        "The stresses are nominal stresses at the detail from one fatigue truck with a rear axle spacing of 9.14 m.",
+        "ADTT_lim is where the two limit states give the same result. It agrees with the values 745 and 1,290 that the example quotes for categories C′ and C."
+      ],
+      "limitations": [
+        "The threshold and the constant A come from the detail category table and must be entered.",
+        "Fatigue from distortion of the web and the special rule for web shear are not covered.",
+        "The shear range of stud connectors is in mechanical/G-7189.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 12, Steel Bridge Design Handbook: Design for Fatigue (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.1 (Fatigue I and II)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42898",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        },
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "10.2.3.1 (load-induced fatigue)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7189",
+        "mechanical/G-7152",
+        "mechanical/G-7194"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7195.yaml"
+      },
+      "name_zh": "钢桥细节疲劳验算：无限寿命与有限寿命（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO fatigue limit state Fatigue I Fatigue II",
+        "bridge detail category fatigue stress range",
+        "infinite life fatigue threshold steel bridge",
+        "ADTT single lane truck traffic fatigue",
+        "钢桥 疲劳 验算 应力幅 细节类别",
+        "无限寿命 常幅疲劳极限 桥梁",
+        "日均卡车交通量 疲劳寿命"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7195-bridge-fatigue-check",
+      "guidance": "Use this for welds of stiffeners and connection plates, studs and bolted joints in tension. Take the threshold and the constant A from the detail category table. Check infinite life first.",
+      "updated": "2026-12-23T03:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7195-V1"
     },
     {
       "id": "mechanical/G-7201",
@@ -538113,7 +540988,7 @@
       "group": "tank-bottoms",
       "slug": "t-3006-bottom-plate-layout",
       "guidance": "Use this for a first count of plates and weld metres for the bottom of a new or repaired tank. Try the plate sizes that your mill can deliver. The welds of the bottom are long, and each metre must be tested for leaks, so fewer and larger plates save work. Order the ring of thicker plates under the shell separately.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -538454,7 +541329,7 @@
       "group": "tank-foundations",
       "slug": "t-3101-ringwall-foundation",
       "guidance": "Use this for a first size of the concrete ring under the shell. If the wall presses harder on the ground than the fill next to it, the edge of the tank sinks more than the middle. The width for equal pressure avoids this. The fill pushes the ring outwards like water in a barrel, and the hoop bars hold it.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -544722,7 +547597,7 @@
       "group": "tank-floating-roofs",
       "slug": "t-4209-rolling-ladder",
       "guidance": "Use this for an open tank with a floating roof. The ladder hangs from the platform and rolls on a track on the roof while the roof moves. It is steepest when the roof is low and nearly flat when the roof is high. The low position sets the length, the high one the bending and the space for the track.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -547533,7 +550408,7 @@
       "group": "tank-wind",
       "slug": "t-5105-anchor-strap",
       "guidance": "Use this when flat straps hold the tank down instead of bolts. The straps are cast into the ringwall and welded to the shell. Weld and concrete are sized for the full yield force of the strap, so that the strap stretches before anything breaks. Run it once for each load case, with the uplift from the page on anchor loads.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -555478,7 +558353,7 @@
       "group": "tank-yards",
       "slug": "t-8201-dike-volume",
       "guidance": "Use this when you lay out a tank yard. The dike must hold everything that can run out of the largest tank. The other tanks take up space inside, so their footprint is deducted. If the wall gets too high, make the yard larger. Leave some height free for rain, and check your local fire code, which can ask for more.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -555700,7 +558575,7 @@
       "group": "tank-yards",
       "slug": "t-8202-tank-spacing",
       "guidance": "Use this for a first layout of tanks for fuel, solvents or crude oil. Measure from shell to shell, not from the centres. A larger distance slows the spread of a fire and leaves room for the fire crew. Many countries have their own fire code with other distances, so use this page only where the rule of the United States applies.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -555963,7 +558838,7 @@
       "group": "tank-shop-built",
       "slug": "t-9001-horizontal-steel-tank",
       "guidance": "Use this for a fuel or oil tank that lies on saddles above ground. The steel is much thicker than the liquid needs, because the tank must survive transport, rust and dents. Both volume and diameter set the plate. Take the wetted area to the page on venting to size the fire vent.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -556386,7 +559261,7 @@
       "group": "tank-shop-built",
       "slug": "t-9002-buried-tank-flotation",
       "guidance": "Use this for a tank in the ground where the ground water can rise or the pit can flood. An empty tank then floats like a boat and can break through the surface. Earth, a slab and concrete blocks with straps hold it down. Check the worst case: tank empty and water up to the surface.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -556660,7 +559535,7 @@
       "group": "tank-shop-built",
       "slug": "t-9003-small-vertical-tank",
       "guidance": "Use this for a small standing tank that comes finished from a shop. Up to 1100 gallons one thin sheet does for all parts. Larger tanks need thicker steel, most of all in the bottom and low in a tall shell. Set the roof slope with care: a thin roof needs exactly 2 in 12. Large tanks built on site follow API 650 instead.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -557286,7 +560161,7 @@
       "group": "tank-shells",
       "slug": "t-9105-sphere-zones",
       "guidance": "Use this for a sphere that stores propane, butane or another liquefied gas. The gas presses everywhere the same, and the liquid adds pressure below its level. So each ring of plates can have its own thickness. Run it a second time for the water test, because water weighs about twice as much as propane.",
-      "updated": "2026-12-23T03:31:24+00:00",
+      "updated": "2026-12-23T03:30:28+00:00",
       "changes": [
         {
           "version": "1.0.0",

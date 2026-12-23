@@ -97,6 +97,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ΔF_TH": r"\Delta F_{TH}",
+    "Δf_I": r"\Delta f_I",
+    "Δf_II": r"\Delta f_{II}",
     "P_anc": r"P_{anc}",
     "k_φ": r"k_\phi",
     "k_φc": r"k_{\phi c}",
@@ -10340,6 +10343,118 @@ STEEL = {
             r"P = \sqrt{(P_p + P_n)^2 + F^2}, \quad N = \frac{P}{Q_r}",
             r"n_r = \left\lceil \frac{N}{n} \right\rceil, \quad p_s = \frac{L}{n_r - 1}",
             r"p = \min(p_f, p_s, 610\ \text{mm}) \ge 6 d",
+        ],
+    },
+    "mechanical/G-7190": {
+        "group": "steel-systems",
+        "slug": "g-7190-bridge-load-rating",
+        "featured_case": "G-7190-V1",
+        "guidance": (
+            "Use this for an existing bridge. Take the resistances from mechanical/G-7191, mechanical/G-7188 and mechanical/G-7182 with the section as inspected. Rate for the design load first, then for legal loads when the rating factor is below 1."
+        ),
+        "formulas_latex": [
+            r"RF = \frac{C - \gamma_{DC} DC - \gamma_{DW} DW}{\gamma_L (LL + IM)}",
+            r"\text{Bending: } C = \varphi_c \varphi_s \phi_f M_n, \quad \varphi_c \varphi_s \ge 0.85",
+            r"\text{Shear: } C = \varphi_c \phi_v V_n, \quad \varphi_c \ge 0.85",
+            r"\text{Service II: } C = f_R, \quad \gamma_{DC} = \gamma_{DW} = 1",
+            r"RT = RF \cdot W",
+        ],
+    },
+    "mechanical/G-7191": {
+        "group": "steel-stability",
+        "slug": "g-7191-compact-web-bending",
+        "featured_case": "G-7191-V1",
+        "guidance": (
+            "Use this at the pier of a straight bridge when the web is not slender. It gives more than mechanical/G-7184. When the pier section is still too weak, go on with mechanical/G-7192."
+        ),
+        "formulas_latex": [
+            r"\lambda_w = \frac{2 D_c}{t_w} \le \lambda_{rw} = 5.7 \sqrt{\frac{E}{F_{yc}}}",
+            r"\lambda_{pw,p} = \frac{\sqrt{E / F_{yc}}}{\left( 0.54 \frac{M_p}{R_h M_y} - 0.09 \right)^2} \le \lambda_{rw} \frac{D_{cp}}{D_c}",
+            r"\frac{2 D_{cp}}{t_w} \le \lambda_{pw,p}: \quad R_{pc} = \frac{M_p}{M_{yc}}, \quad R_{pt} = \frac{M_p}{M_{yt}}",
+            r"\text{Otherwise } R_p = \left[ 1 - \left( 1 - \frac{R_h M_y}{M_p} \right) \frac{\lambda_w - \lambda_{pw}}{\lambda_{rw} - \lambda_{pw}} \right] \frac{M_p}{M_y}",
+            r"\lambda_{pw} = \lambda_{pw,p} \frac{D_c}{D_{cp}} \le \lambda_{rw}",
+            r"F_{yr} = \min\left( 0.7 F_{yc},\ R_h F_{yt} \frac{S_{xt}}{S_{xc}},\ F_{yw} \right) \ge 0.5 F_{yc}",
+            r"\text{FLB: } M_{nc} = \left[ 1 - (1 - \rho) \frac{\lambda_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}} \right] R_{pc} M_{yc}",
+            r"\rho = \frac{F_{yr} S_{xc}}{R_{pc} M_{yc}}, \quad \lambda_f = \frac{b_{fc}}{2 t_{fc}}",
+            r"\lambda_{pf} = 0.38 \sqrt{\frac{E}{F_{yc}}}, \quad \lambda_{rf} = 0.95 \sqrt{\frac{k_c E}{F_{yr}}}",
+            r"k_c = \frac{4}{\sqrt{D / t_w}}, \quad 0.35 \le k_c \le 0.76\ \text{(rolled: 0.76)}",
+            r"L_p = r_t \sqrt{\frac{E}{F_{yc}}}, \quad x = \frac{J}{S_{xc} h}, \quad h = D + \frac{t_{fc} + t_{ft}}{2}",
+            r"L_r = 1.95 r_t \frac{E}{F_{yr}} \sqrt{x} \sqrt{1 + \sqrt{1 + 6.76 \left( \frac{F_{yr}}{E x} \right)^2}}",
+            r"\text{LTB: } M_{nc} = C_b \left[ 1 - (1 - \rho) \frac{L_b - L_p}{L_r - L_p} \right] R_{pc} M_{yc}",
+            r"\begin{aligned} &L_b > L_r: \\ &M_{nc} = S_{xc} \frac{C_b \pi^2 E}{(L_b / r_t)^2} \sqrt{1 + 0.078 x \left( \frac{L_b}{r_t} \right)^2} \end{aligned}",
+            r"C_b = 1.75 - 1.05 \frac{M_1}{M_2} + 0.3 \left( \frac{M_1}{M_2} \right)^2 \le 2.3",
+            r"J = \frac{1}{3} \left[ D t_w^3 + \sum b_f t_f^3 \left( 1 - 0.63 \frac{t_f}{b_f} \right) \right]",
+            r"U = \max\left( \frac{M_u + f_l S_{xc} / 3}{\phi_f M_{nc}},\ \frac{M_u}{\phi_f R_{pt} M_{yt}} \right)",
+        ],
+    },
+    "mechanical/G-7192": {
+        "group": "steel-composite",
+        "slug": "g-7192-pier-moment-redistribution",
+        "featured_case": "G-7192-V1",
+        "guidance": (
+            "Use this when the pier section of a continuous straight girder is a little too weak. Take M_n from mechanical/G-7191. Then add the moved moment to the spans and check them with mechanical/G-7188."
+        ),
+        "formulas_latex": [
+            r"M_{pe} = k_{pe} M_n \le M_n",
+            r"\begin{aligned} &k_{pe} = 2.63 - 2.3 c - 0.35 \frac{D}{b_{fc}} + 0.39 c \frac{D}{b_{fc}}, \\ &c = \frac{b_{fc}}{t_{fc}} \sqrt{\frac{F_{yc}}{E}} \end{aligned}",
+            r"M_{rd} = M_e + \frac{f_l S_x}{3} - \phi_f M_{pe}, \quad 0 \le M_{rd} \le 0.2 M_e",
+            r"\frac{D}{t_w} \le 150, \quad \frac{2 D_c}{t_w} \le 6.8 \sqrt{\frac{E}{F_{yc}}}, \quad D_{cp} \le 0.75 D",
+            r"\frac{b_{fc}}{2 t_{fc}} \le 0.38 \sqrt{\frac{E}{F_{yc}}}, \quad b_{fc} \ge \frac{D}{4.25}",
+            r"L_b \le \left( 0.1 - 0.06 \frac{M_1}{M_2} \right) \frac{r_t E}{F_{yc}}",
+            r"V \le \phi_v V_{cr}",
+        ],
+    },
+    "mechanical/G-7193": {
+        "group": "steel-stability",
+        "slug": "g-7193-stepped-flange-buckling",
+        "featured_case": "G-7193-V1",
+        "guidance": (
+            "Use this when the bottom flange changes size between the pier and the first brace. For a uniform flange use mechanical/G-7184. Take R_b and R_h of both sections from mechanical/G-7185."
+        ),
+        "formulas_latex": [
+            r"\alpha_2 = \frac{L_2}{L_b}, \quad \beta = \frac{t_{fc2} b_{fc2}^3}{t_{fc1} b_{fc1}^3}",
+            r"\begin{aligned} &\frac{\tan[k_1 (1 - \alpha_2)]}{k_1} + \frac{\tan(k_2 \alpha_2)}{k_2} = 0, \\ &k_2 = \pi \sqrt{\chi}, \quad k_1 = \pi \sqrt{\chi \beta} \end{aligned}",
+            r"C_b = 1.75 - 1.05 \frac{M_1}{M_2} + 0.3 \left( \frac{M_1}{M_2} \right)^2 \le 2.3",
+            r"F_{cr2} = \chi \frac{C_b R_{b2} \pi^2 E}{(L_b / r_{t2})^2}",
+            r"\frac{M_s}{M_2} = 1 + \alpha_2 \left( \frac{M_1}{M_2} - 1 \right)",
+            r"F_{crs} = F_{cr2} \frac{S_{xc2}}{S_{xcs}} \frac{R_{b1}}{R_{b2}} \frac{M_s}{M_2}",
+            r"F_{cr} \ge \pi^2 F_{yc}: \quad F_{nc} = R_b R_h F_{yc}",
+            r"\begin{aligned} &F_{yr} \le F_{cr} < \pi^2 F_{yc}: \\ &F_{nc} = \left[ 1 - \left( 1 - \frac{F_{yr}}{R_h F_{yc}} \right) \kappa \right] R_b R_h F_{yc} \end{aligned}",
+            r"\kappa = \frac{\pi \sqrt{F_{yc} / F_{cr}} - 1}{\pi \sqrt{F_{yc} / F_{yr}} - 1}",
+            r"\begin{aligned} &F_{cr} < F_{yr}: \quad F_{nc} = F_{cr}, \\ &F_{yr} = \min(0.7 F_{yc}, F_{yw}) \ge 0.5 F_{yc} \end{aligned}",
+            r"M_{n2} = \min\left( F_{nc2} S_{xc2},\ \frac{F_{ncs} S_{xcs}}{M_s / M_2} \right)",
+        ],
+    },
+    "mechanical/G-7194": {
+        "group": "steel-composite",
+        "slug": "g-7194-bridge-service-stress",
+        "featured_case": "G-7194-V1",
+        "guidance": (
+            "Use this after the strength check of mechanical/G-7188. It often decides the bottom flange of compact composite sections. Leave out the web stress for positive bending with D/t_w up to 150."
+        ),
+        "formulas_latex": [
+            r"f = \frac{M_{D1}}{S_{NC}} + \frac{M_{D2}}{S_{LT}} + \frac{\gamma_L M_{LL}}{S_{ST}}",
+            r"\text{Top flange: } f_t \le 0.95 R_h F_{yt}",
+            r"\text{Bottom flange: } f_b + \frac{f_l}{2} \le 0.95 R_h F_{yb}",
+            r"\text{Compression flange: } f_c \le F_{crw}",
+        ],
+    },
+    "mechanical/G-7195": {
+        "group": "steel-systems",
+        "slug": "g-7195-bridge-fatigue-check",
+        "featured_case": "G-7195-V1",
+        "guidance": (
+            "Use this for welds of stiffeners and connection plates, studs and bolted joints in tension. Take the threshold and the constant A from the detail category table. Check infinite life first."
+        ),
+        "formulas_latex": [
+            r"\Delta f = f_{LL,t} + f_{LL,c}",
+            r"\text{Fatigue I: } \Delta f_I = 1.5 \Delta f \le \Delta F_{TH}",
+            r"\text{Fatigue II: } \Delta f_{II} = 0.75 \Delta f \le \Delta F_n = \left( \frac{A}{N} \right)^{1/3}",
+            r"N = 365 \, Y n \, ADTT_{SL}, \quad ADTT_{SL} = p \cdot ADTT",
+            r"ADTT_{lim} = \frac{A}{(\Delta F_{TH} / 2)^3 \cdot 365 \, Y n}",
+            r"\begin{aligned} &ADTT_{SL} < ADTT_{lim}: \quad U = \min(U_I, U_{II}), \\ &\text{otherwise } U = U_I \end{aligned}",
+            r"Y_f = \frac{A}{(0.75 \Delta f)^3 \cdot 365 \, n \, ADTT_{SL}}",
+            r"\text{No check is needed for } f_{DC} > 1.5 f_{LL,t}",
         ],
     },
 }

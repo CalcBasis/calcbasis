@@ -23,3 +23,13 @@ def shear_ratio(slenderness: float, e: float, k: float, fy: float) -> float:
     if slenderness <= 1.40 * root:
         return 1.12 * root / slenderness
     return 1.57 * e * k / (fy * slenderness**2)
+
+
+def moment_gradient(ratio: float) -> float:
+    """Moment gradient factor C_b from the ratio of the end moments (6.10.8.2.3-7 and A6.3.3-7)."""
+    return min(1.75 - 1.05 * ratio + 0.3 * ratio**2, 2.3)
+
+
+def onset_stress(fyc: float, fyw: float, tension: float | None = None) -> float:
+    """Stress F_yr at the nominal onset of yielding (6.10.8.2.2 and A6.3.2)."""
+    return max(min(0.7 * fyc, fyw, fyc if tension is None else tension), 0.5 * fyc)

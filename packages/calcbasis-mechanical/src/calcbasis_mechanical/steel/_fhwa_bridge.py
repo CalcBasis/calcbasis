@@ -14,6 +14,15 @@ _VOLUMES = {
         42891,
         "FHWA-HIF-16-002 Vol. 21, Steel Bridge Design Handbook, Design Example 2A: Two-Span Straight I-Girder Bridge (2015)",
     ),
+    "wide_flange": (
+        49761,
+        "FHWA-IF-12-052 Vol. 22, Steel Bridge Design Handbook, Design Example 2B: Two-Span Wide-Flange Beam Bridge (2012)",
+    ),
+    "load_rating": (
+        42900,
+        "FHWA-HIF-16-002 Vol. 18, Steel Bridge Design Handbook: Load Rating of Steel Bridges (2015)",
+    ),
+    "fatigue": (42898, "FHWA-HIF-16-002 Vol. 12, Steel Bridge Design Handbook: Design for Fatigue (2015)"),
     "bracing": (49752, "FHWA-IF-12-052 Vol. 13, Steel Bridge Design Handbook: Bracing System Design (2012)"),
     "splice": (49753, "FHWA-IF-12-052 Vol. 14, Steel Bridge Design Handbook: Splice Design (2012)"),
     "straight_tub": (
