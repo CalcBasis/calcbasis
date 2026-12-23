@@ -204,6 +204,9 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "K_ts": r"K_{ts}",
+    "T_allow": r"T_{allow}",
+    "d_τ": r"d_{\tau}",
     "A_lim": r"A_{lim}",
     "C_0r": r"C_{0r}",
     "F_40": r"F_{40}",
@@ -3317,6 +3320,26 @@ MACHINE = {
             r"\tau_t = \frac{16 T}{\pi d_f^3 \left[ 1 - (d_0 / d_f)^4 \right]}",
             r"u_p = \frac{p}{p_{zul}}, \quad u_z = \frac{\tau_z}{\tau_{zul}}, \quad u_t = \frac{\tau_t}{\tau_{zul}}",
             r"l_{req} = l u_p, \quad T_{zul} = \frac{T}{\max(u_p, u_z, u_t)}",
+        ],
+    },
+    "mechanical/M-2312": {
+        "group": "shafts",
+        "slug": "m-2312-spline-shaft-torsion",
+        "featured_case": "M-2312-X1",
+        "guidance": (
+            "Use this for the free length of a splined shaft, outside the hub. The teeth make the shaft a "
+            "little stiffer than its root circle, but the notch at the root of each tooth makes it weaker. "
+            "Often the shaft is no stronger than a round one that is thinner than the root. A larger fillet "
+            "radius helps most. Take the smallest radius of the drawing, not the usual one. Check the teeth "
+            "in the hub with mechanical/M-2307."
+        ),
+        "formulas_latex": [
+            r"\nabla^2 \psi = 0, \quad \psi = \frac{r^2}{2} \text{ on the edge}",
+            r"J_t = \int r^2 \, dA - \oint \frac{r^2}{2} \frac{\partial \psi}{\partial n} \, ds",
+            r"\frac{\tau}{G \theta'} = r \cos(n, r) - \frac{\partial \psi}{\partial n} \quad \text{on the edge}",
+            r"W_t = \frac{J_t}{\max(\tau / (G \theta'))}, \quad \tau_{max} = \frac{T}{W_t}, \quad \theta' = \frac{T}{G J_t}",
+            r"d_\tau = \left(\frac{16 W_t}{\pi}\right)^{1/3}, \quad d_J = \left(\frac{32 J_t}{\pi} + d_b^4\right)^{1/4}",
+            r"K_{ts} = \frac{\pi (d^4 - d_b^4)}{16 \, d \, W_t}",
         ],
     },
     "mechanical/M-2314": {

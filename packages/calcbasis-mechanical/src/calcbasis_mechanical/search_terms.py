@@ -1323,6 +1323,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-3205": ("the thermal reference speed of a deep groove ball bearing", "深沟球轴承的热参考转速"),
     "mechanical/M-3206": ("my bearing turn before it gets hotter", "轴承转多快温度会超过"),
     "mechanical/M-3207": ("above its catalogue limiting speed", "重载时轴承的极限转速"),
+    "mechanical/M-2312": ("round shaft as strong as a spline", "相当于多粗的光轴"),
     "mechanical/M-2103": ("扭多少度",),
     "mechanical/M-2104": ("fan shaft", "风机转子", "轴会不会共振"),
     "mechanical/M-2105": ("several gears on a shaft", "轴上多个齿轮", "轴上多个圆盘"),

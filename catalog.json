@@ -629,7 +629,7 @@
     }
   },
   "counts": {
-    "available": 2436,
+    "available": 2437,
     "hosted": 415,
     "planned": 0
   },
@@ -443907,7 +443907,7 @@
       "group": "machine-fatigue",
       "slug": "m-1312-fkm-nominal-stress",
       "guidance": "Use this for a first fatigue check of a machine part with one kind of load. For shafts with combined loads take mechanical/M-2012, for the gain by shot peening or hardening mechanical/M-1316. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -443952,7 +443952,7 @@
       "group": "machine-fatigue",
       "slug": "m-1313-fkm-local-stress",
       "guidance": "Use this when a finite element model gives the elastic stress at a notch and no nominal stress is known. Take the stress amplitude and the mean stress of the most stressed point, and a second stress just below it for the gradient. Then compare the stress reserve with the safety factor that your rules ask for. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -443999,7 +443999,7 @@
       "group": "machine-fatigue",
       "slug": "m-1314-fkm-nonlinear",
       "guidance": "Use this for a notch that yields a little under the highest loads, when a stress-based check is too strict or not allowed. Take the elastic stresses from a finite element model. The surface, the size and the wanted safety are counted. Test parts where a crack would hurt people. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -444340,7 +444340,7 @@
       "group": "machine-fatigue",
       "slug": "m-1316-surface-strengthening-factor",
       "guidance": "Use this for the factor K_V of a shaft check by mechanical/M-2012 or C_S in mechanical/M-1312. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -452602,7 +452602,7 @@
       "group": "shafts",
       "slug": "m-2012-din-743-fatigue",
       "guidance": "Use this for the fatigue check of a shaft section with a shoulder, groove, keyway, press fit, spline or cross hole. Check yielding with mechanical/M-2013 as well. For the ASME and Goodman way take mechanical/M-2007. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -452644,7 +452644,7 @@
       "group": "shafts",
       "slug": "m-2013-din-743-yield",
       "guidance": "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -452963,7 +452963,7 @@
       "group": "shafts",
       "slug": "m-2020-crankshaft-fatigue",
       "guidance": "Use this for the crankshaft of a marine or stationary diesel engine when the moments of the crankthrow are known. For other shafts take mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -460120,6 +460120,385 @@
         }
       ],
       "featured_case": "M-2307-V1"
+    },
+    {
+      "id": "mechanical/M-2312",
+      "name": "Torsion of a splined shaft and its equivalent diameter",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Torsional stiffness and highest shear stress of a straight-sided or involute splined shaft, solid or hollow, with the round diameters that are as stiff and as strong.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "profile",
+          "description": "Form of the teeth: straight_sided or involute.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "form",
+          "choices": [
+            "straight_sided",
+            "involute"
+          ],
+          "symbol_latex": "\\mathrm{form}"
+        },
+        {
+          "name": "teeth",
+          "description": "Number of teeth, 3 or more.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 3.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "major_diameter",
+          "description": "Diameter over the teeth of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "minor_diameter",
+          "description": "Diameter at the root of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "fillet_radius",
+          "description": "Radius between tooth flank and root. The stress depends on it strongly.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "tooth_width",
+          "description": "Straight-sided spline: width of a tooth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "module",
+          "description": "Involute spline: module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Involute spline: pressure angle at the pitch circle m·N.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 14.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 30.0,
+            "reason": "usual for splines",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "tooth_thickness",
+          "description": "Involute spline: arc thickness of the tooth at the pitch circle. Left out: half the pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "bore",
+          "description": "Diameter of a central bore.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "torque",
+          "description": "Torque in the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable shear stress at the root.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_allow",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{allow}"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 80.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength_diameter",
+          "description": "Diameter of a solid round shaft with the same highest stress.",
+          "unit": "mm",
+          "symbol": "d_τ",
+          "symbol_latex": "d_{\\tau}"
+        },
+        {
+          "name": "stiffness_diameter",
+          "description": "Diameter of a round shaft, with the same bore, that twists the same.",
+          "unit": "mm",
+          "symbol": "d_J",
+          "symbol_latex": "d_{J}"
+        },
+        {
+          "name": "max_stress",
+          "description": "Highest shear stress, in the root fillet.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{max}"
+        },
+        {
+          "name": "torque_capacity",
+          "description": "Torque at the allowable stress.",
+          "unit": "N*m",
+          "symbol": "T_allow",
+          "symbol_latex": "T_{allow}"
+        },
+        {
+          "name": "twist_rate",
+          "description": "Twist for each metre of length.",
+          "unit": "deg/m",
+          "symbol": "θ'",
+          "symbol_latex": "\\theta'"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the section.",
+          "unit": "mm**4",
+          "symbol": "J_t",
+          "symbol_latex": "J_{t}"
+        },
+        {
+          "name": "torsion_modulus",
+          "description": "Torque over highest stress.",
+          "unit": "mm**3",
+          "symbol": "W_t",
+          "symbol_latex": "W_t"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Highest stress over the stress of a round shaft with the minor diameter.",
+          "unit": "1",
+          "symbol": "K_ts",
+          "symbol_latex": "K_{ts}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "peak_diameter",
+          "description": "Diameter at which the highest stress acts.",
+          "unit": "mm",
+          "symbol": "d_p",
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "∇²ψ = 0 in the section, ψ = r²/2 on the edge",
+          "latex": "\\nabla^2 \\psi = 0, \\quad \\psi = \\frac{r^2}{2} \\text{ on the edge}"
+        },
+        {
+          "text": "J_t = ∫r² dA − ∮(r²/2)·(∂ψ/∂n) ds",
+          "latex": "J_t = \\int r^2 \\, dA - \\oint \\frac{r^2}{2} \\frac{\\partial \\psi}{\\partial n} \\, ds"
+        },
+        {
+          "text": "τ/(G·θ') = r·cos(n, r) − ∂ψ/∂n on the edge",
+          "latex": "\\frac{\\tau}{G \\theta'} = r \\cos(n, r) - \\frac{\\partial \\psi}{\\partial n} \\quad \\text{on the edge}"
+        },
+        {
+          "text": "W_t = J_t/max(τ/(G·θ')), τ_max = T/W_t, θ' = T/(G·J_t)",
+          "latex": "W_t = \\frac{J_t}{\\max(\\tau / (G \\theta'))}, \\quad \\tau_{max} = \\frac{T}{W_t}, \\quad \\theta' = \\frac{T}{G J_t}"
+        },
+        {
+          "text": "d_τ = (16·W_t/π)^(1/3), d_J = (32·J_t/π + d_b⁴)^(1/4)",
+          "latex": "d_\\tau = \\left(\\frac{16 W_t}{\\pi}\\right)^{1/3}, \\quad d_J = \\left(\\frac{32 J_t}{\\pi} + d_b^4\\right)^{1/4}"
+        },
+        {
+          "text": "K_ts = π·(d⁴ − d_b⁴)/(16·d·W_t)",
+          "latex": "K_{ts} = \\frac{\\pi (d^4 - d_b^4)}{16 \\, d \\, W_t}"
+        }
+      ],
+      "assumptions": [
+        "The torque is constant along the splined length and the section can warp freely.",
+        "The material is elastic. All teeth are equal, and the fillet is a circular arc that touches flank and root circle."
+      ],
+      "limitations": [
+        "Only the shaft outside the hub. In the hub the pressure on the teeth adds bending and shear at the root, see mechanical/M-2307.",
+        "The end of the spline, a shoulder or a groove raises the stress further.",
+        "The error of the numerical solution is mostly below 0.5 %. In deep, narrow spaces between many teeth it can reach 2 %.",
+        "For repeated torque use the stress with a fatigue check. The stress factor already holds the notch effect of the fillet."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Saint-Venant torsion of a shaft with equal teeth",
+          "license_status": "own_derivation",
+          "note": "The torsion function is harmonic in the section and equals r²/2 on the edge. The map W = z^N lays all teeth on each other, so the edge of one half tooth is enough. Its stress is found with about 100 straight boundary elements in the plane W. The method gives the exact values of a circle, an ellipse and a square within 0.1 %, and those of separate finite element models of seven splines within 0.5 %."
+        }
+      ],
+      "related": [
+        "mechanical/M-2005",
+        "mechanical/M-2301",
+        "mechanical/M-2307",
+        "mechanical/M-1502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 7,
+          "hand_calculation": 3,
+          "reject": 5
+        },
+        "file": "validation/mechanical/M-2312.yaml"
+      },
+      "name_zh": "花键轴的扭转强度、刚度与当量直径",
+      "keywords": [
+        "spline shaft torsion",
+        "equivalent diameter of spline",
+        "torsion constant spline",
+        "spline root stress",
+        "splined shaft strength",
+        "torsional stiffness of splined shaft",
+        "花键轴 扭转强度",
+        "花键 当量直径",
+        "花键轴刚度",
+        "花键齿根应力",
+        "round shaft as strong as a spline",
+        "相当于多粗的光轴"
+      ],
+      "group": "shafts",
+      "slug": "m-2312-spline-shaft-torsion",
+      "guidance": "Use this for the free length of a splined shaft, outside the hub. The teeth make the shaft a little stiffer than its root circle, but the notch at the root of each tooth makes it weaker. Often the shaft is no stronger than a round one that is thinner than the root. A larger fillet radius helps most. Take the smallest radius of the drawing, not the usual one. Check the teeth in the hub with mechanical/M-2307.",
+      "updated": "2026-12-23T18:58:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 547,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/547"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2312-X1"
     },
     {
       "id": "mechanical/M-2313",
@@ -477786,7 +478165,7 @@
       "group": "rolling-bearings",
       "slug": "m-3211-bearing-fit-selection",
       "guidance": "Use this to choose the tolerance of a bearing seat. For the ring stress and lost clearance of a known interference take mechanical/M-3212, for the clearance groups mechanical/M-3008. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -494564,7 +494943,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4206-gear-stress-numbers",
       "guidance": "Use this for the material values that mechanical/M-4212 (contact) and mechanical/M-4213 (tooth root) ask for. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -498382,7 +498761,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4312-high-speed-gear-rating",
       "guidance": "Use this to compare the rating of a turbo or compressor gear set after API 613, AGMA 6011 and API 617. Find the geometry factors with mechanical/M-4303 and mechanical/M-4304, and check scuffing with mechanical/M-4401. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -498477,7 +498856,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4402-scuffing-integral-temperature",
       "guidance": "Use this to check gears for scuffing with the FZG load stage of the oil. The flash temperature method in mechanical/M-4401 looks at the hottest point of the contact instead of the mean; check both if the gears are fast or highly loaded. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -500435,7 +500814,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4409-gearbox-thermal-rating",
       "guidance": "Use this to see how hot the oil of a gearbox gets and how much power it can carry without a cooler. Find the losses with mechanical/M-4407 and mechanical/M-4408 first. Still air gives the safe value; a fan or fins raise the thermal power. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -505102,7 +505481,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4612-plastic-worm-wheel",
       "guidance": "Use this for a small actuator or appliance drive with a steel worm and a plastic wheel. For the point contact of crossed gears with any helix angles take mechanical/M-4611, for metal worm gears mechanical/M-4602. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -508777,7 +509156,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4801-plastic-gear-temperature",
       "guidance": "Use this first when you size plastic gears: the strength values for mechanical/M-4802 depend on this temperature. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -508825,7 +509204,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4802-plastic-gear-strength",
       "guidance": "Use this after mechanical/M-4801 with material values for the temperature found there. For steel gears take mechanical/M-4212 and mechanical/M-4213. It is part of the hosted service.",
-      "updated": "2026-12-23T18:36:31+00:00",
+      "updated": "2026-12-23T18:35:15+00:00",
       "changes": [
         {
           "version": "1.0.0",

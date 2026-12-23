@@ -86,6 +86,7 @@ from . import (  # noqa: F401
     m2301_involute_spline_geometry,
     m2306_spline_over_pins,
     m2307_spline_pressure,
+    m2312_spline_shaft_torsion,
     m2314_polygon_p3g,
     m2315_polygon_p4c,
     m2316_profile_shaft,

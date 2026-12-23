@@ -2269,6 +2269,7 @@ def test_published_slugs_never_change():
         "mechanical/M-1310": "m-1310-critical-plane-fatigue",
         "mechanical/M-2108": "m-2108-multi-disk-critical-speeds",
         "mechanical/M-2302": "m-2302-involute-spline-tolerances",
+        "mechanical/M-2312": "m-2312-spline-shaft-torsion",
         "mechanical/M-2313": "m-2313-crowned-spline-misalignment",
         "mechanical/M-2410": "m-2410-press-fit-bending-slip",
         "mechanical/M-2502": "m-2502-spiral-pin-shear-force",
