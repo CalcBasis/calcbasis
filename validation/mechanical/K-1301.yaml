@@ -1,0 +1,181 @@
+calculation: mechanical/K-1301
+cases:
+- id: K-1301-V1
+  title: Workshop crane, span 24 m, wheel base 4 m
+  kind: hand_calculation
+  source: l/a = 6; straight line between (2.3; 0.034) and (8; 0.15) of figure 5.
+  inputs:
+    span:
+      value: 24.0
+      unit: m
+    outer_distance:
+      value: 4.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.109298246
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 10.9298246
+        unit: kN
+        rel_tol: 1.0e-06
+      couple:
+        value: 43.7192982
+        unit: kN*m
+        rel_tol: 1.0e-06
+      effective_base:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-1301-V2
+  title: Value read from figure 5 at l/a = 8
+  kind: published
+  source: 'IS 807:2006, figure 5: λ = 0.15 at l/a = 8.'
+  inputs:
+    span:
+      value: 32.0
+      unit: m
+    outer_distance:
+      value: 4.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1301-V3
+  title: Twelve wheels on a rail
+  kind: hand_calculation
+  source: 'The second wheels from the ends count: 40/8 = 5.'
+  inputs:
+    span:
+      value: 40.0
+      unit: m
+    outer_distance:
+      value: 12.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+    wheels_per_rail: 12
+    second_distance:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      effective_base:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.0889473684
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1301-V4
+  title: Twelve wheels with guide rollers
+  kind: hand_calculation
+  source: The rollers are 12 m apart and count.
+  inputs:
+    span:
+      value: 40.0
+      unit: m
+    outer_distance:
+      value: 12.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+    wheels_per_rail: 12
+    guide_rollers: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      effective_base:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 0.0550292398
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1301-B1
+  title: 'Short span: first value of the chart'
+  kind: boundary
+  source: l/a = 1.5.
+  inputs:
+    span:
+      value: 6.0
+      unit: m
+    outer_distance:
+      value: 4.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+  expect:
+    warnings:
+    - below_chart
+    results:
+      side_factor:
+        value: 0.034
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_force:
+        value: 3.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1301-R1
+  title: Wheel base too short
+  kind: reject
+  source: l/a = 12.
+  inputs:
+    span:
+      value: 24.0
+      unit: m
+    outer_distance:
+      value: 2.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+  expect_error: out_of_scope
+- id: K-1301-R2
+  title: Twelve wheels without the second distance
+  kind: reject
+  source: The effective wheel base is not known.
+  inputs:
+    span:
+      value: 24.0
+      unit: m
+    outer_distance:
+      value: 12.0
+      unit: m
+    wheel_load:
+      value: 100.0
+      unit: kN
+    wheels_per_rail: 12
+  expect_error: missing_input

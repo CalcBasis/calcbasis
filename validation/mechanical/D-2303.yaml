@@ -1,0 +1,97 @@
+calculation: mechanical/D-2303
+cases:
+- id: D-2303-V1
+  title: Lift from 50 to 70 °C
+  kind: cross_check
+  source: 'Worked out by hand with pressures from the iapws package: 1.34 kg of steam per kg of vapour.'
+  inputs:
+    vapor_flow: 1000 kg/h
+    motive_pressure: 1500 kPa
+    suction_temperature: 50 degC
+    discharge_temperature: 70 degC
+  expect:
+    no_warnings: true
+    results:
+      motive_ratio:
+        value: 1.34028334
+        unit: '1'
+        rel_tol: 0.0001
+      motive_steam:
+        value: 1340.28334
+        unit: kg/h
+        rel_tol: 0.0001
+      compression_ratio:
+        value: 2.5261074
+        unit: '1'
+        rel_tol: 0.0001
+      steam_saved_share:
+        value: 0.427298688
+        unit: '1'
+        rel_tol: 0.0001
+      heating_duty:
+        value: 1516.6862
+        unit: kW
+        rel_tol: 0.0001
+- id: D-2303-V2
+  title: Steam of 800 kPa
+  kind: cross_check
+  source: As the first case; lower motive pressure takes more steam.
+  inputs:
+    vapor_flow: 1000 kg/h
+    motive_pressure: 800 kPa
+    suction_temperature: 60 degC
+    discharge_temperature: 78 degC
+  expect:
+    no_warnings: true
+    results:
+      motive_ratio:
+        value: 1.39235555
+        unit: '1'
+        rel_tol: 0.0001
+- id: D-2303-B1
+  title: Pressure above the minimum of the fit
+  kind: boundary
+  source: At 3000 kPa the pressure factor is 1.6101 again, as the parabola is symmetric about 1500 kPa.
+  inputs:
+    vapor_flow: 1000 kg/h
+    motive_pressure: 3000 kPa
+    suction_temperature: 50 degC
+    discharge_temperature: 70 degC
+  expect:
+    warnings:
+    - high_pressure
+    results:
+      motive_ratio:
+        value: 2.33188357
+        unit: '1'
+        rel_tol: 0.0001
+- id: D-2303-R1
+  title: Small lift
+  kind: reject
+  source: The ratio of the pressures is below 1.89.
+  inputs:
+    vapor_flow: 1000 kg/h
+    motive_pressure: 1500 kPa
+    suction_temperature: 50 degC
+    discharge_temperature: 60 degC
+  expect_error: out_of_scope
+- id: D-2303-R2
+  title: Great lift
+  kind: reject
+  source: More than 4 kg of steam per kg of vapour.
+  inputs:
+    vapor_flow: 1000 kg/h
+    motive_pressure: 1500 kPa
+    suction_temperature: 50 degC
+    discharge_temperature: 100 degC
+  expect_error: out_of_scope
+- id: D-2303-R3
+  title: Motive steam too weak
+  kind: reject
+  source: 150 kPa cannot reach 120 °C.
+  inputs:
+    vapor_flow: 1000 kg/h
+    motive_pressure: 150 kPa
+    suction_temperature: 50 degC
+    discharge_temperature: 120 degC
+  expect_error: out_of_scope

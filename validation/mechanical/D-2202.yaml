@@ -1,0 +1,148 @@
+calculation: mechanical/D-2202
+cases:
+- id: D-2202-V1
+  title: Plant with 24 stages
+  kind: cross_check
+  source: One kilogram of brine is flashed stage by stage; latent heats of the iapws package.
+  inputs:
+    distillate_flow: 100000 kg/h
+    stages: 24
+    top_brine_temperature: 106 degC
+    last_stage_temperature: 40 degC
+    steam_temperature: 116 degC
+    terminal_difference: 3 delta_degC
+    stage_loss: 1.25 delta_degC
+    specific_heat: 4000 J/(kg*K)
+    feed_salinity: 0.042
+    blowdown_salinity: 0.07
+  expect:
+    no_warnings: true
+    results:
+      stage_drop:
+        value: 2.75
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      circulation_flow:
+        value: 929780.688
+        unit: kg/h
+        rel_tol: 2.0e-05
+      steam_flow:
+        value: 11762.6078
+        unit: kg/h
+        rel_tol: 2.0e-05
+      gain_ratio:
+        value: 8.50151616
+        unit: '1'
+        rel_tol: 2.0e-05
+      makeup_flow:
+        value: 250000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      blowdown_flow:
+        value: 150000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      circulation_salinity:
+        value: 0.0624713429
+        unit: '1'
+        rel_tol: 2.0e-05
+      heat_per_distillate:
+        value: 260.338593
+        unit: kJ/kg
+        rel_tol: 2.0e-05
+- id: D-2202-B1
+  title: One stage
+  kind: boundary
+  source: 'The whole drop in one step without losses: about one kilogram per kilogram of steam.'
+  inputs:
+    distillate_flow: 100000 kg/h
+    stages: 1
+    top_brine_temperature: 106 degC
+    last_stage_temperature: 40 degC
+    steam_temperature: 116 degC
+    terminal_difference: 0 delta_degC
+    stage_loss: 0 delta_degC
+    specific_heat: 4000 J/(kg*K)
+    feed_salinity: 0.042
+    blowdown_salinity: 0.07
+  expect:
+    results:
+      circulation_ratio:
+        value: 8.80917644
+        unit: '1'
+        rel_tol: 2.0e-05
+      gain_ratio:
+        value: 0.951690429
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: D-2202-V2
+  title: Hot top brine
+  kind: cross_check
+  source: 30 stages from 125 to 35 °C.
+  inputs:
+    distillate_flow: 100000 kg/h
+    stages: 30
+    top_brine_temperature: 125 degC
+    last_stage_temperature: 35 degC
+    steam_temperature: 135 degC
+    terminal_difference: 3 delta_degC
+    stage_loss: 1.25 delta_degC
+    specific_heat: 4000 J/(kg*K)
+    feed_salinity: 0.042
+    blowdown_salinity: 0.07
+  expect:
+    warnings:
+    - scaling
+    results:
+      circulation_flow:
+        value: 690763.883
+        unit: kg/h
+        rel_tol: 2.0e-05
+- id: D-2202-R1
+  title: Too many stages
+  kind: reject
+  source: 66 °C over 60 stages leave less than the loss.
+  inputs:
+    distillate_flow: 100000 kg/h
+    stages: 60
+    top_brine_temperature: 106 degC
+    last_stage_temperature: 40 degC
+    steam_temperature: 116 degC
+    terminal_difference: 3 delta_degC
+    stage_loss: 1.25 delta_degC
+    specific_heat: 4000 J/(kg*K)
+    feed_salinity: 0.042
+    blowdown_salinity: 0.07
+  expect_error: out_of_scope
+- id: D-2202-R2
+  title: Steam too cold
+  kind: reject
+  source: It cannot heat the brine.
+  inputs:
+    distillate_flow: 100000 kg/h
+    stages: 24
+    top_brine_temperature: 106 degC
+    last_stage_temperature: 40 degC
+    steam_temperature: 100 degC
+    terminal_difference: 3 delta_degC
+    stage_loss: 1.25 delta_degC
+    specific_heat: 4000 J/(kg*K)
+    feed_salinity: 0.042
+    blowdown_salinity: 0.07
+  expect_error: out_of_scope
+- id: D-2202-R3
+  title: Blowdown weaker than the feed
+  kind: reject
+  source: Exchanged salinities.
+  inputs:
+    distillate_flow: 100000 kg/h
+    stages: 24
+    top_brine_temperature: 106 degC
+    last_stage_temperature: 40 degC
+    steam_temperature: 116 degC
+    terminal_difference: 3 delta_degC
+    stage_loss: 1.25 delta_degC
+    specific_heat: 4000 J/(kg*K)
+    feed_salinity: 0.042
+    blowdown_salinity: 0.03
+  expect_error: invalid_value

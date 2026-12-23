@@ -184,6 +184,143 @@ SUPERSATURATION = _own(
     "Definitions of the difference, the ratio and the relative excess over the solubility, and the difference of "
     "the chemical potential of an ideal solution.",
 )
+SCALING = _own(
+    "Evaporation with a growing layer of scale",
+    "Derived from a heat transfer resistance that grows in proportion to the heat that has passed at a constant "
+    "temperature difference; the best interval follows by setting the derivative of the production to zero.",
+)
+MCCABE_GROWTH = _own(
+    "Growth of seed crystals",
+    "Derived from the balance of mass for a constant number of crystals of one size and shape.",
+)
+EXTRACTION_TERMS = _own(
+    "Terms of liquid-liquid extraction",
+    "Definitions of the distribution ratio, the separation factor and the extraction factor, with the balance of one "
+    "stage; the best phase ratio follows by setting the derivative of the difference of the shares to zero.",
+)
+ACID_BASE = _own(
+    "Partition of a weak acid or base",
+    "Derived from the law of mass action for the dissociation in water and the partition of each form.",
+)
+TRANSFER_UNITS = _own(
+    "Transfer units with straight lines",
+    "Integral of dx/(x - x*) over the column for a straight equilibrium line and a straight operating line.",
+)
+SHRINKING_CORE = _own(
+    "Shrinking core model for a sphere",
+    "Derived from the steady flow of the reagent through the film and the layer to the core and its reaction there; "
+    "the times of the three steps in series add up.",
+)
+DILUTION = _own(
+    "Crystallization by a second solvent",
+    "Derived from the balance of the solute; the best amount follows by setting the derivative of the solute left "
+    "in solution to zero for a solubility that falls exponentially with the share of the antisolvent.",
+)
+GROWTH = _own(
+    "Crystal growth with two steps in series",
+    "Derived from equal flows through the film and into the lattice, with a surface reaction of first or second order.",
+)
+METAL_EXCHANGE = _own(
+    "Extraction of metal ions by ion exchange",
+    "Derived from the law of mass action for one metal ion that replaces as many hydrogen ions as it has charges.",
+)
+ARRHENIUS = _own(
+    "Scaling of a reaction time",
+    "Derived from the law of Arrhenius with the gas constant 8.314463 J/(mol·K) and from the way the time of the "
+    "shrinking core model grows with the particle size.",
+)
+VANT_HOFF = _own(
+    "Solubility and temperature",
+    "Derived from the relation of van 't Hoff with a constant heat of solution and the gas constant "
+    "8.314463 J/(mol·K); the line runs through the two measured points.",
+)
+SIZE_SPREAD = _own(
+    "Measures of the width of a size distribution",
+    "Definitions; one standard deviation of a normal distribution lies at 15.87 and 84.13 %, rounded to 16 and 84 %.",
+)
+DRYING_SCALE = _own(
+    "Scaling of a drying time",
+    "Derived from the water per area, which grows with the thickness, for a rate set by the surface, and from Fick's "
+    "second law, in which the time grows with the square of the thickness.",
+)
+LOADING = _own(
+    "Isotherm of an extractant with a limited capacity",
+    "Derived from the law of mass action for a fixed number of like places; the line of X/Y over X runs through the "
+    "two measured points.",
+)
+TWO_SOLVENTS = _own(
+    "Cascade with a feed in the middle",
+    "Derived from the balance of each stage with a constant extraction factor, solved for the share that leaves at "
+    "either end.",
+)
+SOLVENT_COST = _own(
+    "Solvent flow with the lowest cost",
+    "Derived from the balance of ideal stages in counterflow; the best flow follows by setting the derivative of the "
+    "cost to zero.",
+)
+
+
+def _watertap(title: str, section: str, note: str, url: str) -> Source:
+    return Source(
+        title=title,
+        publisher="WaterTAP 1.9.0, open source library of the National Alliance for Water Innovation",
+        year=2026,
+        license_status="method_cited",
+        section=section,
+        url=url,
+        note=note,
+    )
+
+
+WATERTAP_SEAWATER = _watertap(
+    "Thermophysical properties of seawater after Sharqawy, Lienhard and Zubair (2010) and Nayar et al. (2016)",
+    "seawater_prop_pack.py; equations 8, 9, 13, 22, 23, 36, 37, 49 and 54 of the 2010 paper, 5, 6, 25 and 26 of "
+    "the 2016 paper",
+    "The constants were read from the source of the library. The papers themselves were not opened. The results were "
+    "compared with the IAPWS formulation for seawater.",
+    "https://watertap.readthedocs.io/en/stable/technical_reference/property_models/seawater.html",
+)
+WATERTAP_BRINE = _watertap(
+    "Equations for the properties of sodium chloride solutions after Sparrow (2003), Desalination 159",
+    "NaCl_T_dep_prop_pack.py and cryst_prop_pack.py; equations 5 to 8 of the paper",
+    "The constants were read from the source of the library, where two files agree. The paper itself was not opened.",
+    "https://watertap.readthedocs.io/en/stable/technical_reference/property_models/NaCl_T_dep.html",
+)
+WATERTAP_EJECTOR = _watertap(
+    "Steam jet ejector for thermal vapour compression after El-Dessouky (1997)",
+    "Steam ejector model, equations of the entrainment ratio and the two correction factors",
+    "Taken from the documentation of the library. In the source of version 1.9.0 the linear term of the pressure "
+    "correction has the other sign, which would raise the steam use with the pressure; the documentation is followed.",
+    "https://watertap.readthedocs.io/en/stable/technical_reference/unit_models/steam_ejector.html",
+)
+SALT_BALANCE = _own(
+    "Balance of water and salt in a desalination plant",
+    "Derived from the balances of water and salt, with a distillate free of salt.",
+)
+FLASH_STAGES = _own(
+    "Heat balance of a multistage flash plant",
+    "Derived from the heat balance of equal flash stages that preheat the brine with their own vapour.",
+)
+BLEEDING = _own(
+    "Vapour bleeding from several effects",
+    "Derived from the heat balance of each effect with equal latent heats.",
+)
+THROUGH_BED = _own(
+    "Drying with air through a bed",
+    "Derived from the heat that the air gives to a wet bed, with the number of transfer units of the bed.",
+)
+COMBUSTION = _own(
+    "Direct firing of drying air",
+    "Derived from the balances of water and heat of air mixed with the products of combustion.",
+)
+TRUCKS = _own(
+    "Drying along a tunnel",
+    "Derived from the heat that the goods take from the air at each place, integrated over the moisture.",
+)
+EQUILIBRIUM_STEPS = _own(
+    "Stages stepped off between the operating line and the equilibrium line",
+    "Derived from the balance of each stage for two liquids that do not mix.",
+)
 DIFFUSION = _own(
     "Diffusion in a slab, a long cylinder and a sphere",
     "Solution of Fick's second law by separation of variables for a constant diffusivity, an even content at the "

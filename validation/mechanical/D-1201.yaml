@@ -1,0 +1,122 @@
+calculation: mechanical/D-1201
+cases:
+- id: D-1201-V1
+  title: Sea water of 25 °C
+  kind: cross_check
+  source: IAPWS formulation for seawater (iapws package); vapour pressure and conductivity from the test values of WaterTAP.
+  inputs:
+    temperature: 25 degC
+    salinity: 0.035
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 1023.21954
+        unit: kg/m**3
+        rel_tol: 0.0005
+      specific_heat:
+        value: 3999.76754
+        unit: J/(kg*K)
+        rel_tol: 0.0005
+      enthalpy:
+        value: 99.8213691
+        unit: kJ/kg
+        rel_tol: 0.001
+      vapor_pressure:
+        value: 3.111
+        unit: kPa
+        rel_tol: 0.0005
+      thermal_conductivity:
+        value: 0.6086
+        unit: W/(m*K)
+        rel_tol: 0.0002
+      latent_heat:
+        value: 2356.0
+        unit: kJ/kg
+        rel_tol: 0.0003
+- id: D-1201-V2
+  title: Thin seawater of 50 °C
+  kind: cross_check
+  source: IAPWS formulation; conductivity .6400 and vapour pressure 12.29 kPa from the test values of WaterTAP.
+  inputs:
+    temperature: 50 degC
+    salinity: 0.01
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 995.389346
+        unit: kg/m**3
+        rel_tol: 0.0005
+      specific_heat:
+        value: 4129.84339
+        unit: J/(kg*K)
+        rel_tol: 0.0005
+      enthalpy:
+        value: 206.654039
+        unit: kJ/kg
+        rel_tol: 0.001
+      vapor_pressure:
+        value: 12.29
+        unit: kPa
+        rel_tol: 0.0005
+      thermal_conductivity:
+        value: 0.64
+        unit: W/(m*K)
+        rel_tol: 0.0002
+- id: D-1201-B1
+  title: No salt
+  kind: boundary
+  source: Water of 80 °C from IAPWS-IF97.
+  inputs:
+    temperature: 80 degC
+    salinity: 0
+  expect:
+    results:
+      density:
+        value: 971.778794
+        unit: kg/m**3
+        rel_tol: 0.0003
+      specific_heat:
+        value: 4195.63392
+        unit: J/(kg*K)
+        rel_tol: 0.002
+      enthalpy:
+        value: 334.948695
+        unit: kJ/kg
+        rel_tol: 0.001
+      vapor_pressure:
+        value: 47.4147199
+        unit: kPa
+        rel_tol: 0.0005
+      latent_heat:
+        value: 2308.06565
+        unit: kJ/kg
+        rel_tol: 0.001
+      salt_concentration:
+        value: 0.0
+        unit: kg/m**3
+        abs_tol: 1.0e-09
+- id: D-1201-B2
+  title: Hot brine without enthalpy
+  kind: boundary
+  source: The enthalpy ends at 120 °C.
+  inputs:
+    temperature: 150 degC
+    salinity: 0.05
+  expect:
+    warnings:
+    - no_enthalpy
+    results:
+      latent_heat:
+        value: 2007.9842
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: D-1201-R1
+  title: Too much salt
+  kind: reject
+  source: The equations end at 120 g/kg.
+  inputs:
+    temperature: 50 degC
+    salinity: 0.2
+  expect_error: out_of_scope

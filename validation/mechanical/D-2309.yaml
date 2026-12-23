@@ -1,0 +1,82 @@
+calculation: mechanical/D-2309
+cases:
+- id: D-2309-V1
+  title: 10 kg/h of air at 10 kPa and 30 °C
+  kind: cross_check
+  source: The iapws package gives 4.2467 kPa; the rest is Dalton's law.
+  inputs:
+    gas_flow: 10 kg/h
+    absolute_pressure: 10 kPa
+    vent_temperature: 30 degC
+  expect:
+    no_warnings: true
+    results:
+      vapor_pressure:
+        value: 4.24668834
+        unit: kPa
+        rel_tol: 1.0e-05
+      vapor_flow:
+        value: 4.59085127
+        unit: kg/h
+        rel_tol: 1.0e-05
+      suction_volume:
+        value: 151.251728
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      vapor_share:
+        value: 0.424668834
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_molar_mass:
+        value: 24.3148763
+        unit: g/mol
+        rel_tol: 1.0e-05
+- id: D-2309-V2
+  title: Carbon dioxide
+  kind: cross_check
+  source: Same route with 44.01 g/mol at 40 °C and 12 kPa.
+  inputs:
+    gas_flow: 10 kg/h
+    absolute_pressure: 12 kPa
+    vent_temperature: 40 degC
+    gas_molar_mass: 44.01 g/mol
+  expect:
+    no_warnings: true
+    results:
+      vapor_flow:
+        value: 6.54898732
+        unit: kg/h
+        rel_tol: 1.0e-05
+      total_flow:
+        value: 16.5489873
+        unit: kg/h
+        rel_tol: 1.0e-05
+      gas_partial_pressure:
+        value: 4.61557251
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: D-2309-B1
+  title: Close to boiling
+  kind: boundary
+  source: At 45.5 °C and 10 kPa nearly all of the vent is vapour.
+  inputs:
+    gas_flow: 1 kg/h
+    absolute_pressure: 10 kPa
+    vent_temperature: 45.5 degC
+  expect:
+    warnings:
+    - mostly_vapor
+    results:
+      vapor_share:
+        value: 0.984382091
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-2309-R1
+  title: Boiling
+  kind: reject
+  source: Water of 50 °C boils at 12.35 kPa.
+  inputs:
+    gas_flow: 1 kg/h
+    absolute_pressure: 10 kPa
+    vent_temperature: 50 degC
+  expect_error: out_of_scope

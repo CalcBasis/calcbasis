@@ -1,0 +1,269 @@
+calculation: mechanical/A-2001
+cases:
+- id: A-2001-V1
+  title: Flat 100 × 10 with an 18 mm hole
+  kind: hand_calculation
+  source: A_en = 820 mm², 123 kN give 150 MPa.
+  inputs:
+    axial_force:
+      value: 123.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    hole_area:
+      value: 180.0
+      unit: mm**2
+    haz_area:
+      value: 0.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 820.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      gross_stress:
+        value: 123.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 164.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2001-V2
+  title: With a lengthwise weld
+  kind: hand_calculation
+  source: '600 mm² of zone lose half: 2000 − 300 = 1700 mm².'
+  inputs:
+    axial_force:
+      value: 255.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 2000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+    haz_area:
+      value: 600.0
+      unit: mm**2
+    haz_factor: 0.5
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 1700.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 340.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2001-V3
+  title: Friction-type joint, 2 of 8 bolts in the first row
+  kind: hand_calculation
+  source: 1 − 0.5·2/8 = 0.875 of the force in the net section of 1640 mm².
+  inputs:
+    axial_force:
+      value: 300.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 2000.0
+      unit: mm**2
+    hole_area:
+      value: 360.0
+      unit: mm**2
+    haz_area:
+      value: 0.0
+      unit: mm**2
+    connection: friction
+    bolt_count: 8
+    row_bolts: 2
+  expect:
+    no_warnings: true
+    results:
+      force_share:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 160.060976
+        unit: MPa
+        rel_tol: 1.0e-06
+      gross_stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 374.857143
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2001-V4
+  title: Friction moves the check to the gross section
+  kind: hand_calculation
+  source: 0.75·N/900 is less than N/1000.
+  inputs:
+    axial_force:
+      value: 210.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    hole_area:
+      value: 100.0
+      unit: mm**2
+    haz_area:
+      value: 0.0
+      unit: mm**2
+    connection: friction
+    bolt_count: 4
+    row_bolts: 2
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      net_stress:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      gross_stress:
+        value: 210.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2001-B1
+  title: Fully used
+  kind: boundary
+  source: 1000 mm² at 200 MPa.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+    haz_area:
+      value: 0.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2001-B2
+  title: Alloy with a high yield ratio
+  kind: boundary
+  source: 235/245 is above 0.923.
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    design_strength:
+      value: 195.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+    haz_area:
+      value: 0.0
+      unit: mm**2
+    proof_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 245.0
+      unit: MPa
+  expect:
+    warnings:
+    - high_yield_ratio
+    results:
+      net_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2001-R1
+  title: Zone without its factor
+  kind: reject
+  source: haz_factor is missing.
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+    haz_area:
+      value: 200.0
+      unit: mm**2
+  expect_error: missing_input
+- id: A-2001-R2
+  title: Hole larger than the bar
+  kind: reject
+  source: 1200 mm² of holes in 1000 mm².
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    hole_area:
+      value: 1200.0
+      unit: mm**2
+    haz_area:
+      value: 0.0
+      unit: mm**2
+  expect_error: invalid_value

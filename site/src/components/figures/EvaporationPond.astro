@@ -1,0 +1,15 @@
+---
+/** A shallow pond in the sun. Slots: Q1, c1 (brine in), Q2, c2 (brine out), Ew (evaporation), Pr (rain), sg (seepage), hb (depth), A (area). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A shallow lined pond: brine flows in on the left and strong brine out on the right, water evaporates and rain falls.">
+  <Defs />
+  <path d="M10 130 H70 L110 200 H350 L390 130 H450 V240 H10 Z" fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1.5" />
+  <path d="M81 150 L110 200 H350 L379 150 Z" fill="#cfe3ee" /><line x1="81" y1="150" x2="379" y2="150" stroke="#2f6f8f" stroke-width="1.5" /><path d="M70 130 L110 200 H350 L390 130" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M14 96 H96 V146" marker-end="url(#ah)" /><path d="M356 176 V96 H446" marker-end="url(#ah)" />{[180, 230, 280].map((x) => <path d={`M${x} 144 q-8 -14 0 -28 t0 -28 t0 -28`} marker-end="url(#ah)" />)}<g stroke-dasharray="5 4"><line x1="140" y1="56" x2="140" y2="142" marker-end="url(#ah)" /><line x1="230" y1="204" x2="230" y2="234" marker-end="url(#ah)" /></g></g>
+  <g stroke="#3a4a52" stroke-width="1"><line x1="310" y1="152" x2="310" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Q1} x={20} y={86} /><Sym s={l.c1} x={54} y={86} /><Sym s={l.Q2} x={380} y={86} /><Sym s={l.c2} x={414} y={86} /><Sym s={l.Ew} x={230} y={46} anchor="middle" /><Sym s={l.Pr} x={140} y={46} anchor="middle" /><Sym s={l.sg} x={240} y={226} /><Sym s={l.hb} x={318} y={180} /><Sym s={l.A} x={180} y={182} anchor="middle" /></g>
+</svg>

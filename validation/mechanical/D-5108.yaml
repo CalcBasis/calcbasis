@@ -1,0 +1,151 @@
+calculation: mechanical/D-5108
+cases:
+- id: D-5108-V1
+  title: Eight stages with the feed in the fourth
+  kind: cross_check
+  source: The balances of all stages are iterated until they are steady.
+  inputs:
+    feed_a: 10 kg/h
+    feed_b: 30 kg/h
+    distribution_a: 4
+    distribution_b: 1
+    solvent_flow: 500 kg/h
+    scrub_flow: 1000 kg/h
+    stages: 8
+    feed_stage: 4
+  expect:
+    no_warnings: true
+    results:
+      recovery_a:
+        value: 0.970645793
+        unit: '1'
+        rel_tol: 1.0e-08
+      recovery_b:
+        value: 0.939334638
+        unit: '1'
+        rel_tol: 1.0e-08
+      purity_a:
+        value: 0.842105263
+        unit: '1'
+        rel_tol: 1.0e-08
+      purity_b:
+        value: 0.989690722
+        unit: '1'
+        rel_tol: 1.0e-08
+      extraction_factor_a:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extraction_factor_b:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_solvent_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_solvent_flow:
+        value: 500.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5108-V2
+  title: Too much solvent
+  kind: cross_check
+  source: Same route with factors 4.8 and 1.2.
+  inputs:
+    feed_a: 10 kg/h
+    feed_b: 30 kg/h
+    distribution_a: 4
+    distribution_b: 1
+    solvent_flow: 1200 kg/h
+    scrub_flow: 1000 kg/h
+    stages: 5
+    feed_stage: 2
+  expect:
+    warnings:
+    - poor_ratio
+    results:
+      recovery_a:
+        value: 0.998197814
+        unit: '1'
+        rel_tol: 1.0e-08
+      recovery_b:
+        value: 0.221552641
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: D-5108-B1
+  title: One stage
+  kind: boundary
+  source: The share is E/(1 + E).
+  inputs:
+    feed_a: 10 kg/h
+    feed_b: 30 kg/h
+    distribution_a: 4
+    distribution_b: 1
+    solvent_flow: 500 kg/h
+    scrub_flow: 1000 kg/h
+    stages: 1
+    feed_stage: 1
+  expect:
+    results:
+      recovery_a:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_b:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5108-B2
+  title: Extraction factor 1
+  kind: boundary
+  source: 'B moves up and down alike: (8 + 1 - 4)/9 leave with the extract.'
+  inputs:
+    feed_a: 10 kg/h
+    feed_b: 30 kg/h
+    distribution_a: 4
+    distribution_b: 1
+    solvent_flow: 1000 kg/h
+    scrub_flow: 1000 kg/h
+    stages: 8
+    feed_stage: 4
+  expect:
+    warnings:
+    - poor_ratio
+    results:
+      recovery_b:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5108-R1
+  title: Feed beyond the last stage
+  kind: reject
+  source: Stage 9 of 8.
+  inputs:
+    feed_a: 10 kg/h
+    feed_b: 30 kg/h
+    distribution_a: 4
+    distribution_b: 1
+    solvent_flow: 500 kg/h
+    scrub_flow: 1000 kg/h
+    stages: 8
+    feed_stage: 9
+  expect_error: out_of_scope
+- id: D-5108-R2
+  title: B is extracted better
+  kind: reject
+  source: Names exchanged.
+  inputs:
+    feed_a: 10 kg/h
+    feed_b: 30 kg/h
+    distribution_a: 4
+    distribution_b: 5
+    solvent_flow: 500 kg/h
+    scrub_flow: 1000 kg/h
+    stages: 8
+    feed_stage: 4
+  expect_error: out_of_scope

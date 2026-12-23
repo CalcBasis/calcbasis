@@ -1,0 +1,133 @@
+calculation: mechanical/D-2008
+cases:
+- id: D-2008-V1
+  title: Sea water concentrated four times
+  kind: hand_calculation
+  source: 75 of 100 m3/day evaporate; 0.9 x 6 - 0.4 = 5 mm/day.
+  inputs:
+    feed_flow: 100 m**3/day
+    feed_concentration: 35 kg/m**3
+    end_concentration: 140 kg/m**3
+    water_evaporation: 6 mm/day
+    brine_factor: 0.9
+    rain: 0.4 mm/day
+  expect:
+    no_warnings: true
+    results:
+      pond_area:
+        value: 15000.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      net_evaporation:
+        value: 5.0
+        unit: mm/day
+        rel_tol: 1.0e-06
+      water_evaporated:
+        value: 75.0
+        unit: m**3/day
+        rel_tol: 1.0e-06
+      brine_out:
+        value: 25.0
+        unit: m**3/day
+        rel_tol: 1.0e-06
+      salt_out:
+        value: 3500.0
+        unit: kg/day
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 45.0
+        unit: day
+        rel_tol: 1.0e-06
+      salt_lost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-2008-V2
+  title: Leaking pond
+  kind: cross_check
+  source: 'A pond of 15 000 m2 is stepped in time until its salt content is steady: 140 kg/m3 with 1 mm/day of seepage.'
+  inputs:
+    feed_flow: 100 m**3/day
+    feed_concentration: 35 kg/m**3
+    end_concentration: 140 kg/m**3
+    water_evaporation: 6 mm/day
+    brine_factor: 0.9
+    rain: 0.4 mm/day
+    seepage: 1 mm/day
+    brine_depth: 0.5 m
+  expect:
+    no_warnings: true
+    results:
+      pond_area:
+        value: 15000.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      brine_out:
+        value: 10.0
+        unit: m**3/day
+        rel_tol: 1.0e-06
+      salt_lost:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 75.0
+        unit: day
+        rel_tol: 1.0e-06
+- id: D-2008-B1
+  title: Fresh water rate
+  kind: boundary
+  source: 'Factor 1 and no rain: the pond evaporates like fresh water.'
+  inputs:
+    feed_flow: 10 m**3/day
+    feed_concentration: 50 kg/m**3
+    end_concentration: 100 kg/m**3
+    water_evaporation: 5 mm/day
+    brine_factor: 1
+  expect:
+    results:
+      net_evaporation:
+        value: 5.0
+        unit: mm/day
+        rel_tol: 1.0e-06
+      pond_area:
+        value: 1000.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-2008-R1
+  title: Rainy climate
+  kind: reject
+  source: More rain than evaporation.
+  inputs:
+    feed_flow: 100 m**3/day
+    feed_concentration: 35 kg/m**3
+    end_concentration: 140 kg/m**3
+    water_evaporation: 6 mm/day
+    brine_factor: 0.9
+    rain: 6 mm/day
+  expect_error: out_of_scope
+- id: D-2008-R2
+  title: All brine seeps away
+  kind: reject
+  source: 2 mm/day over 15 000 m2 are 30 m3/day, but 25 are left.
+  inputs:
+    feed_flow: 100 m**3/day
+    feed_concentration: 35 kg/m**3
+    end_concentration: 140 kg/m**3
+    water_evaporation: 6 mm/day
+    brine_factor: 0.9
+    rain: 0.4 mm/day
+    seepage: 2 mm/day
+  expect_error: out_of_scope
+- id: D-2008-R3
+  title: Brine gets weaker
+  kind: reject
+  source: Exchanged concentrations.
+  inputs:
+    feed_flow: 100 m**3/day
+    feed_concentration: 35 kg/m**3
+    end_concentration: 30 kg/m**3
+    water_evaporation: 6 mm/day
+    brine_factor: 0.9
+    rain: 0.4 mm/day
+  expect_error: invalid_value

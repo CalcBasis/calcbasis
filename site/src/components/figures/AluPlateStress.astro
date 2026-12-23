@@ -1,0 +1,17 @@
+---
+/** Stress over the width of a web plate in bending. Slots: b, t, hi (largest compression), lo (stress at the other edge). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="A web plate between two flanges and beside it the stress over its width: compression at the upper edge falls to tension at the lower edge.">
+  <Defs />
+  <path d="M60 36 H180 V50 H127 V210 H180 V224 H60 V210 H113 V50 H60 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="280" y1="50" x2="280" y2="210" stroke="#14232b" stroke-width="2" />
+  <path d="M280 50 H380 L280 156 Z" fill="#f6dfd5" stroke="#b93a0a" stroke-width="1.8" /><path d="M280 156 L229 210 H280 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.8"><line x1="372" y1="50" x2="284" y2="50" marker-end="url(#af)" /><line x1="333" y1="92" x2="284" y2="92" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M131 50 H276 M131 210 H224" /><line x1="196" y1="52" x2="196" y2="208" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="92" y1="120" x2="112" y2="120" marker-end="url(#ah)" /><line x1="150" y1="120" x2="128" y2="120" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={204} y={134} /><Sym s={l.t} x={78} y={124} /><Sym s={l.lo} x={236} y={234} /></g><g class="sym load"><Sym s={l.hi} x={340} y={40} /></g>
+  <g class="note"><text x="350" y="108">compression</text><text x="292" y="202">tension</text></g>
+</svg>

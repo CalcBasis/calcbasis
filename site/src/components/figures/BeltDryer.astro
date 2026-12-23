@@ -1,0 +1,14 @@
+---
+/** A loaded belt. Slots: F (feed), P (product), z (depth), lb (length), ub (speed), mv (water). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 220" role="img" aria-label="A belt carries a layer of wet material through warm air.">
+  <Defs />
+  <path d="M80 110 L400 116 V136 H80 Z" fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1" /><path d="M80 136 H400 A14 14 0 0 1 400 164 H80 A14 14 0 0 1 80 136 Z" stroke="#14232b" stroke-width="2.5" fill="none" /><circle cx="80" cy="150" r="9" fill="#fff" stroke="#14232b" stroke-width="2" /><circle cx="400" cy="150" r="9" fill="#fff" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="90" y1="40" x2="90" y2="106" marker-end="url(#ah)" /><path d="M402 124 H434 V176" marker-end="url(#ah)" /><line x1="210" y1="180" x2="270" y2="180" marker-end="url(#ah)" />{[180, 240, 300].map((x) => <path d={`M${x} 104 c-8 -10 8 -18 0 -28 s8 -14 0 -26`} marker-end="url(#ah)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="80" y1="168" x2="80" y2="206" /><line x1="400" y1="168" x2="400" y2="206" /><line x1="82" y1="200" x2="398" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="30" y1="110" x2="78" y2="110" /><line x1="30" y1="136" x2="66" y2="136" /><line x1="40" y1="94" x2="40" y2="108" marker-end="url(#ah)" /><line x1="40" y1="152" x2="40" y2="138" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.F} x={100} y={54} /><Sym s={l.P} x={424} y={196} /><Sym s={l.z} x={24} y={128} anchor="end" /><Sym s={l.lb} x={330} y={188} anchor="middle" /><Sym s={l.ub} x={200} y={186} anchor="end" /><Sym s={l.mv} x={316} y={64} /></g>
+</svg>

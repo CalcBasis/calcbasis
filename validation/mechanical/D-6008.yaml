@@ -1,0 +1,107 @@
+calculation: mechanical/D-6008
+cases:
+- id: D-6008-V1
+  title: Hotter and coarser
+  kind: hand_calculation
+  source: exp[50000/8.314463 x (1/353.15 - 1/333.15)] = 0.35978; the size counts squared.
+  inputs:
+    test_time: 4 hour
+    test_temperature: 60 degC
+    temperature: 80 degC
+    control: layer_diffusion
+    activation_energy: 50 kJ/mol
+    size_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      leaching_time:
+        value: 5.75642149
+        unit: hour
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 0.359776343
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rate_per_ten_degrees:
+        value: 1.69220392
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6008-V2
+  title: Energy from two tests
+  kind: cross_check
+  source: The activation energy that makes the 40 °C test three times as long is found by bisection.
+  inputs:
+    test_time: 4 hour
+    test_temperature: 60 degC
+    second_test_time: 12 hour
+    second_test_temperature: 40 degC
+    temperature: 60 degC
+    control: reaction
+    size_ratio: 0.5
+    concentration_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      activation_energy_used:
+        value: 47.6475852
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      leaching_time:
+        value: 1.0
+        unit: hour
+        rel_tol: 1.0e-06
+      concentration_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6008-B1
+  title: Same conditions
+  kind: boundary
+  source: The time of the test.
+  inputs:
+    test_time: 4 hour
+    test_temperature: 60 degC
+    temperature: 60 degC
+    control: layer_diffusion
+    activation_energy: 50 kJ/mol
+  expect:
+    results:
+      leaching_time:
+        value: 4.0
+        unit: hour
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6008-R1
+  title: Faster in the cold
+  kind: reject
+  source: No Arrhenius law fits.
+  inputs:
+    test_time: 4 hour
+    test_temperature: 60 degC
+    temperature: 80 degC
+    control: layer_diffusion
+    second_test_time: 2 hour
+    second_test_temperature: 40 degC
+  expect_error: invalid_value
+- id: D-6008-R2
+  title: Second test without temperature
+  kind: reject
+  source: It cannot be used.
+  inputs:
+    test_time: 4 hour
+    test_temperature: 60 degC
+    temperature: 80 degC
+    control: layer_diffusion
+    second_test_time: 12 hour
+  expect_error: missing_input

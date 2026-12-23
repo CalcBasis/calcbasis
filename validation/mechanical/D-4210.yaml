@@ -1,0 +1,136 @@
+calculation: mechanical/D-4210
+cases:
+- id: D-4210-V1
+  title: Filter cake at 100 °C
+  kind: cross_check
+  source: 600 kg of solids leave as 666.7 kg; latent heats of the iapws package.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.4
+    final_moisture: 0.1
+    solid_specific_heat: 1500 J/(kg*K)
+    feed_temperature: 20 degC
+    drying_temperature: 100 degC
+    steam_temperature: 150 degC
+    coefficient: 80 W/(m**2*K)
+    tube_diameter: 100 mm
+    tube_length: 10 m
+    loss_share: 0.1
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 333.333333
+        unit: kg/h
+        rel_tol: 1.0e-06
+      warming_heat:
+        value: 57.2088889
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 292.755719
+        unit: kW
+        rel_tol: 1.0e-05
+      area:
+        value: 66.5353906
+        unit: m**2
+        rel_tol: 1.0e-05
+      tubes:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chosen_area:
+        value: 69.1150384
+        unit: m**2
+        rel_tol: 1.0e-06
+      steam_flow:
+        value: 498.62173
+        unit: kg/h
+        rel_tol: 1.0e-05
+      evaporation_per_area:
+        value: 5.00986513
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-05
+- id: D-4210-V2
+  title: Feed already hot
+  kind: cross_check
+  source: Only evaporation, no loss.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.4
+    final_moisture: 0.1
+    solid_specific_heat: 1500 J/(kg*K)
+    feed_temperature: 100 degC
+    drying_temperature: 100 degC
+    steam_temperature: 150 degC
+    coefficient: 80 W/(m**2*K)
+    tube_diameter: 100 mm
+    tube_length: 10 m
+    loss_share: 0
+  expect:
+    no_warnings: true
+    results:
+      warming_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      steam_per_water:
+        value: 1.0675628
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-4210-B1
+  title: Dry product
+  kind: boundary
+  source: All 400 kg evaporate.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.4
+    final_moisture: 0
+    solid_specific_heat: 1500 J/(kg*K)
+    feed_temperature: 20 degC
+    drying_temperature: 100 degC
+    steam_temperature: 150 degC
+    coefficient: 80 W/(m**2*K)
+    tube_diameter: 100 mm
+    tube_length: 10 m
+    loss_share: 0.1
+  expect:
+    results:
+      evaporation:
+        value: 400.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-4210-R1
+  title: Wetter product
+  kind: reject
+  source: Nothing dries.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.4
+    final_moisture: 0.5
+    solid_specific_heat: 1500 J/(kg*K)
+    feed_temperature: 20 degC
+    drying_temperature: 100 degC
+    steam_temperature: 150 degC
+    coefficient: 80 W/(m**2*K)
+    tube_diameter: 100 mm
+    tube_length: 10 m
+    loss_share: 0.1
+  expect_error: invalid_value
+- id: D-4210-R2
+  title: Steam too cold
+  kind: reject
+  source: 90 °C cannot heat 100 °C.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.4
+    final_moisture: 0.1
+    solid_specific_heat: 1500 J/(kg*K)
+    feed_temperature: 20 degC
+    drying_temperature: 100 degC
+    steam_temperature: 90 degC
+    coefficient: 80 W/(m**2*K)
+    tube_diameter: 100 mm
+    tube_length: 10 m
+    loss_share: 0.1
+  expect_error: out_of_scope

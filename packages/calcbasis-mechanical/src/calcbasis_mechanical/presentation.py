@@ -12,6 +12,8 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 
 from __future__ import annotations
 
+from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
+from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
@@ -6280,12 +6282,18 @@ GROUPS.update(PROCESS_GROUPS)
 SYMBOLS.update({k: v for k, v in PROCESS_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(TANKS)
 GROUPS.update(TANK_GROUPS)
+CALCULATIONS.update(ALUMINIUM)
+GROUPS.update(ALUMINIUM_GROUPS)
+CALCULATIONS.update(CRANES)
+GROUPS.update(CRANE_GROUPS)
 GROUPS.update(STEEL_GROUPS)
 SYMBOLS.update(STEEL_SYMBOLS)
 SYMBOLS.update(VESSEL_SYMBOLS)
 GROUPS.update(VESSEL_GROUPS)
 CALCULATIONS.update(VESSELS)
+SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
+SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
 SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})

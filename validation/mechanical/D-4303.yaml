@@ -1,0 +1,106 @@
+calculation: mechanical/D-4303
+cases:
+- id: D-4303-V1
+  title: 1 t/h of vegetables
+  kind: hand_calculation
+  source: '20 kg/m²: 1500 kg need 75 m², 37.5 m of belt at 25 m/h; product 277.8 kg/h.'
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.75
+    final_moisture: 0.1
+    bulk_density: 400 kg/m**3
+    layer_depth: 50 mm
+    belt_width: 2000 mm
+    drying_time: 1.5 hour
+    pass_length: 10 m
+  expect:
+    no_warnings: true
+    results:
+      belt_area:
+        value: 75.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      belt_length:
+        value: 37.5
+        unit: m
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 0.416666667
+        unit: m/min
+        rel_tol: 1.0e-06
+      product:
+        value: 277.777778
+        unit: kg/h
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 722.222222
+        unit: kg/h
+        rel_tol: 1.0e-06
+      evaporation_per_area:
+        value: 9.62962963
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      passes:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holdup:
+        value: 1500.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-4303-V2
+  title: From the product
+  kind: hand_calculation
+  source: The way back.
+  inputs:
+    initial_moisture: 0.75
+    final_moisture: 0.1
+    bulk_density: 400 kg/m**3
+    layer_depth: 50 mm
+    belt_width: 2000 mm
+    drying_time: 1.5 hour
+    product_rate: 277.777777778 kg/h
+  expect:
+    no_warnings: true
+    results:
+      feed:
+        value: 1000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      belt_length:
+        value: 37.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: D-4303-B1
+  title: One pass, exactly filled
+  kind: boundary
+  source: 37.5 m on a pass of 37.5 m.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.75
+    final_moisture: 0.1
+    bulk_density: 400 kg/m**3
+    layer_depth: 50 mm
+    belt_width: 2000 mm
+    drying_time: 1.5 hour
+    pass_length: 37.5 m
+  expect:
+    results:
+      passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4303-R1
+  title: Feed and product
+  kind: reject
+  source: One gives the other.
+  inputs:
+    feed_rate: 1000 kg/h
+    initial_moisture: 0.75
+    final_moisture: 0.1
+    bulk_density: 400 kg/m**3
+    layer_depth: 50 mm
+    belt_width: 2000 mm
+    drying_time: 1.5 hour
+    product_rate: 100 kg/h
+  expect_error: invalid_value

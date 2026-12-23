@@ -1,0 +1,120 @@
+calculation: mechanical/A-1003
+cases:
+- id: A-1003-V1
+  title: Truss chord in compression
+  kind: hand_calculation
+  source: 3000/25 = 120 against 150.
+  inputs:
+    member: column_or_truss_compression
+    effective_length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_radius:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 3.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-1003-V2
+  title: Space frame rods next to a support
+  kind: hand_calculation
+  source: 4000/12.5 = 320 against 300.
+  inputs:
+    member: space_frame_tension_at_support
+    effective_length:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 12.5
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      slenderness:
+        value: 320.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_slenderness:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1003-V3
+  title: Truss of 60 m, chord in compression
+  kind: hand_calculation
+  source: 100 instead of 150.
+  inputs:
+    member: long_truss_chord_compression
+    effective_length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1003-B1
+  title: Brace in tension at its limit
+  kind: boundary
+  source: 4000/10 = 400.
+  inputs:
+    member: bracing_tension
+    effective_length:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1003-R1
+  title: Radius of zero
+  kind: reject
+  source: A member needs a radius of gyration.
+  inputs:
+    member: bracing_tension
+    effective_length:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope

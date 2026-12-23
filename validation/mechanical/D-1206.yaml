@@ -1,0 +1,95 @@
+calculation: mechanical/D-1206
+cases:
+- id: D-1206-V1
+  title: Brine of 20 % at 25 °C
+  kind: cross_check
+  source: Density 1145 kg/m3 as in handbooks for 20 % at 25 °C; the vapour pressure lies on a line of constant water activity.
+  inputs:
+    temperature: 25 degC
+    salt_fraction: 0.2
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 1145.0
+        unit: kg/m**3
+        rel_tol: 0.002
+      solubility_per_water:
+        value: 0.36
+        unit: '1'
+        rel_tol: 0.005
+      boiling_point_rise:
+        value: 2.91220027
+        unit: delta_degC
+        rel_tol: 0.001
+      salt_concentration:
+        value: 229.0
+        unit: kg/m**3
+        rel_tol: 0.002
+- id: D-1206-V2
+  title: Saturated brine boils
+  kind: cross_check
+  source: Saturated brine is known to boil at 108.7 °C under atmospheric pressure, with 39 g of salt in 100 g of water.
+  inputs:
+    boiling_pressure: 101.325 kPa
+    salt_fraction: 0.2823
+  expect:
+    no_warnings: true
+    results:
+      brine_temperature:
+        value: 108.7
+        unit: degC
+        rel_tol: 0.002
+      saturation_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.002
+      solubility_per_water:
+        value: 0.393
+        unit: '1'
+        rel_tol: 0.003
+- id: D-1206-B1
+  title: No salt
+  kind: boundary
+  source: Water of 100 °C from IAPWS-IF97.
+  inputs:
+    temperature: 100 degC
+    salt_fraction: 0
+  expect:
+    results:
+      density:
+        value: 958.354277
+        unit: kg/m**3
+        rel_tol: 0.001
+      enthalpy:
+        value: 419.099155
+        unit: kJ/kg
+        rel_tol: 0.002
+      vapor_pressure:
+        value: 101.417978
+        unit: kPa
+        rel_tol: 0.0005
+      water_activity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      boiling_point_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: D-1206-R1
+  title: More salt than dissolves
+  kind: reject
+  source: 26.5 % is the limit at 25 °C.
+  inputs:
+    temperature: 25 degC
+    salt_fraction: 0.29
+  expect_error: out_of_scope
+- id: D-1206-R2
+  title: Boiling below 10 °C
+  kind: reject
+  source: The equations start there.
+  inputs:
+    boiling_pressure: 0.8 kPa
+    salt_fraction: 0.1
+  expect_error: out_of_scope
