@@ -1,0 +1,269 @@
+calculation: mechanical/G-7153
+cases:
+- id: G-7153-V1
+  title: Six screw tests
+  kind: hand_calculation
+  source: C_P = 7/6·5/3 = 1.944. Mean and standard deviation from the statistics library.
+  inputs:
+    tests:
+    - tested: 5.2 kN
+      predicted: 0 kN
+    - tested: 6.0 kN
+      predicted: 0 kN
+    - tested: 4.6 kN
+      predicted: 0 kN
+    - tested: 5.5 kN
+      predicted: 0 kN
+    - tested: 4.8 kN
+      predicted: 0 kN
+    - tested: 5.5 kN
+      predicted: 0 kN
+    component: screw
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 0.611795
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 2.61526
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 3.22212
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 2.01382
+        unit: kN
+        rel_tol: 1.0e-05
+      mean_tested:
+        value: 5.26667
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_deviation:
+        value: 0.139241
+        unit: '1'
+        rel_tol: 1.0e-05
+      test_scatter:
+        value: 0.0973121
+        unit: '1'
+        rel_tol: 1.0e-05
+      scatter_used:
+        value: 0.0973121
+        unit: '1'
+        rel_tol: 1.0e-05
+      professional_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sample_factor:
+        value: 1.94444
+        unit: '1'
+        rel_tol: 1.0e-05
+      target_index:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_variation:
+        value: 0.287251
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7153-V2
+  title: Member tests against a model
+  kind: hand_calculation
+  source: P_m is the mean of tested over predicted.
+  inputs:
+    tests:
+    - tested: 21.3 kN
+      predicted: 20 kN
+    - tested: 30.8 kN
+      predicted: 30 kN
+    - tested: 42.0 kN
+      predicted: 40 kN
+    - tested: 55.1 kN
+      predicted: 50 kN
+    - tested: 63.0 kN
+      predicted: 60 kN
+    component: member
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 0.927968
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 1.7242
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_tested:
+        value: 42.44
+        unit: kN
+        rel_tol: 1.0e-05
+      correlation:
+        value: 0.997576
+        unit: '1'
+        rel_tol: 1.0e-05
+      test_scatter:
+        value: 0.0262609
+        unit: '1'
+        rel_tol: 1.0e-05
+      scatter_used:
+        value: 0.065
+        unit: '1'
+        rel_tol: 1.0e-05
+      professional_factor:
+        value: 1.05873
+        unit: '1'
+        rel_tol: 1.0e-05
+      sample_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      target_index:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_variation:
+        value: 0.258341
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7153-V3
+  title: Bolted connection in Canada
+  kind: hand_calculation
+  source: β_o = 4.0 and C_φ = 1.42.
+  inputs:
+    tests:
+    - tested: 30 kN
+      predicted: 0 kN
+    - tested: 31 kN
+      predicted: 0 kN
+    - tested: 33 kN
+      predicted: 0 kN
+    - tested: 34.5 kN
+      predicted: 0 kN
+    component: bolt
+    country: canada
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 0.546863
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 17.568
+        unit: kN
+        rel_tol: 1.0e-05
+      mean_tested:
+        value: 32.125
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_deviation:
+        value: 0.07393
+        unit: '1'
+        rel_tol: 1.0e-05
+      test_scatter:
+        value: 0.0627413
+        unit: '1'
+        rel_tol: 1.0e-05
+      scatter_used:
+        value: 0.065
+        unit: '1'
+        rel_tol: 1.0e-05
+      professional_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sample_factor:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      target_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_variation:
+        value: 0.262381
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7153-V4
+  title: Three tests with little scatter
+  kind: boundary
+  source: 'The least number: C_P = 5.7, and V_P is not below 0.065.'
+  inputs:
+    tests:
+    - tested: 5.0 kN
+      predicted: 0 kN
+    - tested: 5.1 kN
+      predicted: 0 kN
+    - tested: 5.2 kN
+      predicted: 0 kN
+    component: screw
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 0.591364
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 2.70561
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 3.01596
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 1.88497
+        unit: kN
+        rel_tol: 1.0e-05
+      mean_tested:
+        value: 5.1
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_deviation:
+        value: 0.0196078
+        unit: '1'
+        rel_tol: 1.0e-05
+      test_scatter:
+        value: 0.0196078
+        unit: '1'
+        rel_tol: 1.0e-05
+      scatter_used:
+        value: 0.065
+        unit: '1'
+        rel_tol: 1.0e-05
+      professional_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sample_factor:
+        value: 5.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      target_index:
+        value: 3.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_variation:
+        value: 0.296955
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7153-V5
+  title: Predictions for some tests only
+  kind: reject
+  source: Either all tests have a prediction or none.
+  inputs:
+    tests:
+    - tested: 5 kN
+      predicted: 4.8 kN
+    - tested: 5.1 kN
+      predicted: 0 kN
+    - tested: 5.2 kN
+      predicted: 5 kN
+    component: screw
+  expect_error: invalid_value

@@ -549,7 +549,7 @@
     }
   },
   "counts": {
-    "available": 2057,
+    "available": 2063,
     "hosted": 230,
     "planned": 0
   },
@@ -205272,7 +205272,7 @@
           "latex": "\\Delta_B = \\Delta - \\Delta_S - \\frac{n V_e}{K}"
         },
         {
-          "text": "G_S = Σd_i/(h + y_0), G_B = Σ(d_i·R_i/R_0)/(h + y_0), bolts turning about a centre y_0 above the group",
+          "text": "G_S = Σd_i/(h + y_0), G_B = Σ(d_i·R_i/R_0)/(h + y_0), y_0: centre above the group",
           "latex": "G_S = \\frac{\\Sigma d_i}{h + y_0}, \\quad G_B = \\frac{\\Sigma d_i R_i / R_0}{h + y_0}"
         },
         {
@@ -205339,7 +205339,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7145-special-bolted-moment-frame",
       "guidance": "Use this for one-storey platforms and mezzanines with hollow section columns and C-beams, joined by eight snug-tight bolts. It gives the moment that beam and column must carry elastically in an earthquake. The storey drift comes from the building code.",
-      "updated": "2026-12-23T01:42:19+00:00",
+      "updated": "2026-12-23T01:56:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -206714,6 +206714,1751 @@
         }
       ],
       "featured_case": "G-7150-V1"
+    },
+    {
+      "id": "mechanical/G-7151",
+      "name": "Cold-formed steel round tube in compression and bending (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial and bending strength of a closed cylindrical cold-formed tube from its diameter, wall, yield stress and effective length, with local buckling of the wall, and the linear interaction of both.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thickness",
+          "description": "Design wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length for buckling, K·L.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "KL",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{KL}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compression, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "moment",
+          "description": "Greatest moment with second-order effects, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_strength",
+          "description": "Available axial strength.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "bending_strength",
+          "description": "Available bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "utilisation",
+          "description": "Sum of axial and bending part.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "axial_nominal",
+          "description": "Nominal axial strength.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "bending_nominal",
+          "description": "Nominal bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_parameter",
+          "description": "Slenderness of the wall.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "area",
+          "description": "Area of the full section.",
+          "unit": "mm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus.",
+          "unit": "cm^3",
+          "symbol": "S_f",
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the member.",
+          "unit": "1",
+          "symbol": "KL/r",
+          "symbol_latex": "KL/r"
+        },
+        {
+          "name": "elastic_stress",
+          "description": "Elastic buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_cre",
+          "symbol_latex": "F_{\\mathrm{cre}}"
+        },
+        {
+          "name": "column_stress",
+          "description": "Global column stress.",
+          "unit": "MPa",
+          "symbol": "F_n",
+          "symbol_latex": "F_n"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area.",
+          "unit": "mm^2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress at the nominal strength.",
+          "unit": "MPa",
+          "symbol": "F_nb",
+          "symbol_latex": "F_{\\mathrm{nb}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "κ = (D/t)·F_y/E ≤ 0.441, E = 203000 MPa",
+          "latex": "\\kappa = \\frac{D}{t} \\frac{F_y}{E} \\le 0.441, \\quad E = 203000\\ \\text{MPa}"
+        },
+        {
+          "text": "F_cre = π²·E/(KL/r)², λ_c = √(F_y/F_cre)",
+          "latex": "F_{cre} = \\frac{\\pi^2 E}{(K L / r)^2}, \\quad \\lambda_c = \\sqrt{\\frac{F_y}{F_{cre}}}"
+        },
+        {
+          "text": "F_n = 0.658^(λ_c²)·F_y (λ_c ≤ 1.5), 0.877·F_y/λ_c² above",
+          "latex": "F_n = 0.658^{\\lambda_c^2} F_y\\ (\\lambda_c \\le 1.5),\\ \\frac{0.877 F_y}{\\lambda_c^2}\\ \\text{above}"
+        },
+        {
+          "text": "A_o = (0.037/κ + 0.667)·A ≤ A, R = F_y/(2·F_cre) ≤ 1",
+          "latex": "A_o = \\left( \\frac{0.037}{\\kappa} + 0.667 \\right) A \\le A, \\quad R = \\frac{F_y}{2 F_{cre}} \\le 1"
+        },
+        {
+          "text": "A_e = A_o + R·(A − A_o), P_n = A_e·F_n",
+          "latex": "A_e = A_o + R (A - A_o), \\quad P_n = A_e F_n"
+        },
+        {
+          "text": "M_n = S_f·F_nb, F_nb = 1.25·F_y (κ ≤ 0.0714)",
+          "latex": "M_n = S_f F_{nb}, \\quad F_{nb} = 1.25 F_y\\ (\\kappa \\le 0.0714)"
+        },
+        {
+          "text": "F_nb = (0.970 + 0.020/κ)·F_y (κ ≤ 0.318), 0.328·F_y/κ above",
+          "latex": "F_{nb} = \\left( 0.970 + \\frac{0.020}{\\kappa} \\right) F_y\\ (\\kappa \\le 0.318),\\ \\frac{0.328 F_y}{\\kappa}\\ \\text{above}"
+        },
+        {
+          "text": "P_a: φ = 0.85 (LRFD), 0.80 (LSD), Ω = 1.80 (ASD)",
+          "latex": "P_a = 0.85 P_n\\ \\text{(LRFD)},\\ 0.80 P_n\\ \\text{(LSD)},\\ \\frac{P_n}{1.80}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "M_a: φ = 0.95 (LRFD), 0.90 (LSD), Ω = 1.67 (ASD)",
+          "latex": "M_a = 0.95 M_n\\ \\text{(LRFD)},\\ 0.90 M_n\\ \\text{(LSD)},\\ \\frac{M_n}{1.67}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "η = P/P_a + M/M_a",
+          "latex": "\\eta = \\frac{P}{P_a} + \\frac{M}{M_a}"
+        }
+      ],
+      "assumptions": [
+        "The tube is round, of constant wall, without holes or dents.",
+        "The moment is the greatest one of a second-order analysis, or amplified."
+      ],
+      "limitations": [
+        "Wall slenderness up to κ = 0.441. Shear, torsion and joints need their own checks.",
+        "Residual stresses and initial imperfections are those of tubes made by cold forming and welding."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "E2, E2.1, E3.1.1.1, F2.3, H1.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7118",
+        "mechanical/G-7119",
+        "mechanical/G-7128"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7151.yaml"
+      },
+      "name_zh": "冷弯薄壁圆管：轴压与受弯承载力、局部屈曲（AISI S100）",
+      "keywords": [
+        "cold-formed round tube strength",
+        "closed cylindrical tubular member AISI S100",
+        "round HSS thin wall local buckling D/t",
+        "CHS column bending cold-formed",
+        "冷弯 圆管 轴压 受弯 承载力",
+        "薄壁圆管 径厚比 局部屈曲 AISI S100",
+        "美标 冷成型 圆钢管 稳定"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7151-cold-formed-round-tube",
+      "guidance": "Use this for round tubes that are cold-formed from sheet, with a thin wall. For open C- and Z-sections use mechanical/G-7118 and mechanical/G-7119. Thicker walls give the strength of a tube without local buckling.",
+      "updated": "2026-12-23T01:56:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7151-V1"
+    },
+    {
+      "id": "mechanical/G-7152",
+      "name": "Fatigue of cold-formed steel members and connections: design stress range (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design stress range of cold-formed steel for a number of load cycles and a detail category, with the threshold for endless life, the check of a given stress range and the life in cycles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "detail",
+          "description": "category_i: as-rolled surface, sheared edges, bends. category_ii: continuous longitudinal weld. category_iii: welded attachment up to 50.8 mm long, transverse fillet weld, bolt, screw or spot weld. category_iv: longitudinal attachment over 50.8 mm, intermittent weld. fastener_shear: sheet at fasteners in shear. threaded_tension: bolt or rod in tension on the net area.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "category_i",
+            "category_ii",
+            "category_iii",
+            "category_iv",
+            "fastener_shear",
+            "threaded_tension"
+          ]
+        },
+        {
+          "name": "cycles",
+          "description": "Number of stress cycles in the design life.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range under service live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_stress_range",
+          "description": "Design stress range.",
+          "unit": "MPa",
+          "symbol": "F_SR",
+          "symbol_latex": "F_{\\mathrm{SR}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Stress range over design stress range.",
+          "unit": "1",
+          "symbol": "f_r/F_SR",
+          "symbol_latex": "f_{\\mathrm{r/F_SR}}"
+        },
+        {
+          "name": "life",
+          "description": "Cycles that the given stress range allows.",
+          "unit": "1",
+          "symbol": "N_f",
+          "symbol_latex": "N_f"
+        },
+        {
+          "name": "threshold",
+          "description": "Threshold stress range.",
+          "unit": "MPa",
+          "symbol": "F_TH",
+          "symbol_latex": "F_{TH}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "curve_stress_range",
+          "description": "Stress range of the sloping curve.",
+          "unit": "MPa",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "threshold_cycles",
+          "description": "Cycles where the curve meets the threshold.",
+          "unit": "1",
+          "symbol": "N_TH",
+          "symbol_latex": "N_{\\mathrm{TH}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_SR = max(F_c, F_TH), F_c = (327·C_f/N)^0.333 (MPa)",
+          "latex": "F_{SR} = \\max(F_c, F_{TH}), \\quad F_c = \\left( \\frac{327 C_f}{N} \\right)^{0.333}\\ \\text{(MPa)}"
+        },
+        {
+          "text": "Category I: C_f = 3.2·10^10, F_TH = 172 MPa",
+          "latex": "\\text{Category I: } C_f = 3.2 \\cdot 10^{10}, \\quad F_{TH} = 172\\ \\text{MPa}"
+        },
+        {
+          "text": "Category II: C_f = 1.0·10^10, F_TH = 103 MPa",
+          "latex": "\\text{Category II: } C_f = 1.0 \\cdot 10^{10}, \\quad F_{TH} = 103\\ \\text{MPa}"
+        },
+        {
+          "text": "Category III: C_f = 3.2·10^9, F_TH = 110 MPa",
+          "latex": "\\text{Category III: } C_f = 3.2 \\cdot 10^{9}, \\quad F_{TH} = 110\\ \\text{MPa}"
+        },
+        {
+          "text": "Category IV: C_f = 1.0·10^9, F_TH = 62 MPa",
+          "latex": "\\text{Category IV: } C_f = 1.0 \\cdot 10^{9}, \\quad F_{TH} = 62\\ \\text{MPa}"
+        },
+        {
+          "text": "Sheet at fasteners in shear: C_f = 22·10^8, F_TH = 48 MPa",
+          "latex": "\\text{Fasteners in shear: } C_f = 22 \\cdot 10^{8}, \\quad F_{TH} = 48\\ \\text{MPa}"
+        },
+        {
+          "text": "Threads in tension: C_f = 3.9·10^8, F_TH = 48 MPa",
+          "latex": "\\text{Threads in tension: } C_f = 3.9 \\cdot 10^{8}, \\quad F_{TH} = 48\\ \\text{MPa}"
+        },
+        {
+          "text": "N_f = 327·C_f/f_r^(1/0.333) for f_r > F_TH",
+          "latex": "N_f = \\frac{327 C_f}{f_r^{1/0.333}} \\quad (f_r > F_{TH})"
+        }
+      ],
+      "assumptions": [
+        "Stresses are elastic nominal stresses, without a stress concentration factor. Prying is included for bolts.",
+        "N counts every stress cycle: cycles per day · 365 · years."
+      ],
+      "limitations": [
+        "Corrosion protection or a mild atmosphere, and temperatures up to 149 °C.",
+        "Not for earthquakes, nor for wind on ordinary buildings, where the specification asks for no fatigue check.",
+        "All cycles have the same range. Mixed ranges need a damage sum."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "M1, table M1-1, M2, M3, M4",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7122",
+        "mechanical/G-7123",
+        "mechanical/G-7120"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7152.yaml"
+      },
+      "name_zh": "冷弯薄壁型钢构件与连接的疲劳：设计应力幅与寿命（AISI S100）",
+      "keywords": [
+        "cold-formed steel fatigue design stress range",
+        "AISI S100 chapter M fatigue",
+        "stress category light gauge weld fatigue",
+        "screw connection sheet fatigue cycles",
+        "冷弯薄壁型钢 疲劳 设计应力幅",
+        "薄板 焊缝 螺钉 疲劳 循环次数 AISI S100",
+        "冷弯型钢 疲劳类别 应力幅 寿命"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7152-cold-formed-fatigue",
+      "guidance": "Use this for sheet steel members and their welds, screws and bolts under repeated load, such as crane, machine or vehicle loads. For hot-rolled members and plates use the fatigue calculations of the welding and steel groups.",
+      "updated": "2026-12-23T01:56:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7152-V1"
+    },
+    {
+      "id": "mechanical/G-7153",
+      "name": "Resistance factor and safety factor of cold-formed steel parts from tests (AISI S100 K2.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance factor φ and safety factor Ω from three or more strength tests of a cold-formed steel part or connection, with the scatter of the tests, a correction for few tests and the target reliability, alone or against a model.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tests",
+          "description": "Strength tests, each with the strength that a design model predicts for the measured sizes, or 0 without a model.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "tested",
+              "description": "Tested strength.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "R_t",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "R_{t}"
+            },
+            {
+              "name": "predicted",
+              "description": "Strength predicted by the model, 0 in every row if there is no model.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "R_n",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "R_n"
+            }
+          ],
+          "min_rows": 3,
+          "max_rows": 200
+        },
+        {
+          "name": "component",
+          "description": "Kind of part, for the scatter of material and sizes.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "member",
+            "member_combined_forces",
+            "member_other_limit_state",
+            "weld",
+            "bolt",
+            "screw",
+            "power_actuated",
+            "other_connector",
+            "to_concrete",
+            "to_wood"
+          ]
+        },
+        {
+          "name": "country",
+          "description": "usa: factors for the United States and Mexico, with φ and Ω. canada: factors for limit states design.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "usa",
+            "canada"
+          ],
+          "default": {
+            "value": "usa",
+            "reason": "LRFD and ASD."
+          }
+        },
+        {
+          "name": "reliability_index",
+          "description": "Target reliability index. Left out: that of the specification for the part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor for ASD.",
+          "unit": "1",
+          "symbol": "Ω",
+          "symbol_latex": "\\Omega"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of like tests.",
+          "unit": "kN",
+          "symbol": "φ·R_n",
+          "symbol_latex": "\\mathrm{\\varphi·R}_{n}"
+        },
+        {
+          "name": "allowable_strength",
+          "description": "Allowable strength of like tests.",
+          "unit": "kN",
+          "symbol": "R_n/Ω",
+          "symbol_latex": "R_n/\\Omega"
+        },
+        {
+          "name": "mean_tested",
+          "description": "Mean of the tests.",
+          "unit": "kN",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "correlation",
+          "description": "Correlation of tests and model.",
+          "unit": "1",
+          "symbol": "C_c",
+          "symbol_latex": "C_{c}"
+        },
+        {
+          "name": "largest_deviation",
+          "description": "Greatest deviation from the mean.",
+          "unit": "1",
+          "symbol": "δ_max",
+          "symbol_latex": "\\delta_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "test_scatter",
+          "description": "Coefficient of variation of the tests.",
+          "unit": "1",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "scatter_used",
+          "description": "The same, not below 0.065.",
+          "unit": "1",
+          "symbol": "V_P",
+          "symbol_latex": "V_{P}"
+        },
+        {
+          "name": "professional_factor",
+          "description": "Mean of tested over predicted.",
+          "unit": "1",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "sample_factor",
+          "description": "Correction for the number of tests.",
+          "unit": "1",
+          "symbol": "C_P",
+          "symbol_latex": "C_{P}"
+        },
+        {
+          "name": "target_index",
+          "description": "Target reliability index used.",
+          "unit": "1",
+          "symbol": "β_o",
+          "symbol_latex": "\\beta_{o}"
+        },
+        {
+          "name": "total_variation",
+          "description": "Variation of strength and load together.",
+          "unit": "1",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ = C_φ·M_m·F_m·P_m·e^(−β_o·V), Ω = 1.6/φ",
+          "latex": "\\varphi = C_\\varphi M_m F_m P_m e^{-\\beta_o V}, \\quad \\Omega = \\frac{1.6}{\\varphi}"
+        },
+        {
+          "text": "V = √(V_M² + V_F² + C_P·V_P² + 0.21²)",
+          "latex": "V = \\sqrt{V_M^2 + V_F^2 + C_P V_P^2 + 0.21^2}"
+        },
+        {
+          "text": "C_φ = 1.52 (LRFD), 1.42 (LSD)",
+          "latex": "C_\\varphi = 1.52\\ \\text{(LRFD)},\\ 1.42\\ \\text{(LSD)}"
+        },
+        {
+          "text": "β_o = 2.5 members, 3.5 connections (LRFD), 3.0 and 4.0 (LSD)",
+          "latex": "\\begin{aligned} &\\beta_o = 2.5\\ \\text{(members)},\\ 3.5\\ \\text{(connections), LRFD} \\\\ &\\beta_o = 3.0\\ \\text{(members)},\\ 4.0\\ \\text{(connections), LSD} \\end{aligned}"
+        },
+        {
+          "text": "C_P = (1 + 1/n)·m/(m − 2), m = n − 1, 5.7 for n = 3",
+          "latex": "C_P = \\left( 1 + \\frac{1}{n} \\right) \\frac{m}{m - 2}, \\quad m = n - 1, \\quad C_P = 5.7\\ \\text{for}\\ n = 3"
+        },
+        {
+          "text": "V_P = s/mean ≥ 0.065, of R_t or of R_t/R_n",
+          "latex": "V_P = \\frac{s}{\\bar{x}} \\ge 0.065, \\quad x = R_t\\ \\text{or}\\ \\frac{R_t}{R_n}"
+        },
+        {
+          "text": "P_m = 1 without a model, else the mean of R_t/R_n",
+          "latex": "P_m = 1\\ \\text{without a model, else}\\ \\frac{1}{n} \\sum \\frac{R_{t,i}}{R_{n,i}}"
+        }
+      ],
+      "assumptions": [
+        "The tests fail in the same way. The predictions use the measured sizes and strengths.",
+        "The strengths are already reduced where the steel of the tests was stronger than specified.",
+        "M_m, V_M, F_m and V_F are those of the specification for the part."
+      ],
+      "limitations": [
+        "Not for beams under uplift with the panel on the tension flange, which have their own factors.",
+        "The model is confirmed only inside the range of sizes that was tested.",
+        "Steels outside the list of AISI S100 A3.1 and very small connectors need their own material factor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "K2.1.1, table K2.1.1-1, K2.1.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7120",
+        "mechanical/G-7123",
+        "mechanical/G-7127"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7153.yaml"
+      },
+      "name_zh": "由试验确定冷弯型钢构件与连接的抗力系数和安全系数（AISI S100 K2.1）",
+      "keywords": [
+        "resistance factor from tests cold-formed steel",
+        "safety factor from test results AISI S100 K2.1.1",
+        "design by testing screws connectors",
+        "correction factor CP small sample",
+        "target reliability index calibration",
+        "试验 确定 抗力系数 冷弯型钢 AISI S100",
+        "试验结果 安全系数 可靠指标 变异系数",
+        "连接件 试验 设计值 美标"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7153-resistance-factor-from-tests",
+      "guidance": "Use this when no formula covers a part, or to check a design formula against tests. Enter at least three tests of the same kind. For tests against a formula, enter the strength that the formula gives for the measured sizes and steel.",
+      "updated": "2026-12-23T01:56:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7153-V1"
+    },
+    {
+      "id": "mechanical/G-7154",
+      "name": "Cold-formed steel beam: bending strength above first yield, inelastic reserve (AISI S100 DSM)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending strength of a stocky cold-formed beam between the yield moment and the plastic moment, from its elastic local, distortional and lateral-torsional buckling moments, by the Direct Strength Method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic modulus at the fibre that yields first.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_f",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_f",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "Z_{f}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "local_buckling_moment",
+          "description": "Elastic local buckling moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_crl",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_buckling_moment",
+          "description": "Elastic distortional buckling moment, for flanges with edge stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_crd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{crd}}"
+        },
+        {
+          "name": "lateral_buckling_moment",
+          "description": "Elastic lateral-torsional buckling moment. Left out: fully braced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_cre",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{cre}}"
+        },
+        {
+          "name": "moment",
+          "description": "Moment, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_strength",
+          "description": "Available bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "reserve",
+          "description": "Nominal strength over yield moment.",
+          "unit": "1",
+          "symbol": "M_n/M_y",
+          "symbol_latex": "M_{\\mathrm{n/M_y}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Moment over strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_moment",
+          "description": "Moment at first yield.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "overall_moment",
+          "description": "Strength for lateral-torsional buckling.",
+          "unit": "kN*m",
+          "symbol": "M_ne",
+          "symbol_latex": "M_{\\mathrm{ne}}"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Local slenderness.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "local_strain_ratio",
+          "description": "Strain over yield strain, local.",
+          "unit": "1",
+          "symbol": "C_yl",
+          "symbol_latex": "C_{\\mathrm{yl}}"
+        },
+        {
+          "name": "local_moment",
+          "description": "Strength for local buckling.",
+          "unit": "kN*m",
+          "symbol": "M_nl",
+          "symbol_latex": "M_{\\mathrm{nl}}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "Distortional slenderness.",
+          "unit": "1",
+          "symbol": "λ_d",
+          "symbol_latex": "λ_{d}"
+        },
+        {
+          "name": "distortional_strain_ratio",
+          "description": "Strain over yield strain, distortional.",
+          "unit": "1",
+          "symbol": "C_yd",
+          "symbol_latex": "C_{\\mathrm{yd}}"
+        },
+        {
+          "name": "distortional_moment",
+          "description": "Strength for distortional buckling.",
+          "unit": "kN*m",
+          "symbol": "M_nd",
+          "symbol_latex": "M_{\\mathrm{nd}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_y = S_f·F_y, M_p = Z_f·F_y",
+          "latex": "M_y = S_f F_y, \\quad M_p = Z_f F_y"
+        },
+        {
+          "text": "M_ne = M_p − (M_p − M_y)·(√(M_y/M_cre) − 0.23)/0.37 ≤ M_p, M_cre > 2.78·M_y",
+          "latex": "\\begin{aligned} &M_{ne} = M_p - (M_p - M_y) \\frac{\\sqrt{M_y / M_{cre}} - 0.23}{0.37} \\le M_p \\\\ &M_{cre} > 2.78 M_y \\end{aligned}"
+        },
+        {
+          "text": "M_nl = M_y + (1 − 1/C_yl²)·(M_p − M_y), C_yl = √(0.776/λ_l) ≤ 3",
+          "latex": "M_{nl} = M_y + \\left( 1 - \\frac{1}{C_{yl}^2} \\right) (M_p - M_y), \\quad C_{yl} = \\sqrt{\\frac{0.776}{\\lambda_l}} \\le 3"
+        },
+        {
+          "text": "M_nd = M_y + (1 − 1/C_yd²)·(M_p − M_y), C_yd = √(0.673/λ_d) ≤ 3",
+          "latex": "M_{nd} = M_y + \\left( 1 - \\frac{1}{C_{yd}^2} \\right) (M_p - M_y), \\quad C_{yd} = \\sqrt{\\frac{0.673}{\\lambda_d}} \\le 3"
+        },
+        {
+          "text": "λ_l = √(M_y/M_crl) ≤ 0.776, λ_d = √(M_y/M_crd) ≤ 0.673",
+          "latex": "\\lambda_l = \\sqrt{\\frac{M_y}{M_{crl}}} \\le 0.776, \\quad \\lambda_d = \\sqrt{\\frac{M_y}{M_{crd}}} \\le 0.673"
+        },
+        {
+          "text": "M_n = min(M_ne, M_nl, M_nd), M_a = 0.90·M_n (LRFD, LSD), M_n/1.67 (ASD)",
+          "latex": "\\begin{aligned} &M_n = \\min(M_{ne}, M_{nl}, M_{nd}) \\\\ &M_a = 0.90 M_n\\ \\text{(LRFD, LSD)},\\ \\frac{M_n}{1.67}\\ \\text{(ASD)} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "Where the tension side yields first, the moment at which the compression side yields is taken as M_y. That is safe.",
+        "The buckling moments are elastic ones of the full section, for example from a finite strip analysis."
+      ],
+      "limitations": [
+        "Members without holes. Shear and web crippling with bending need their own checks.",
+        "The higher yield stress from cold work is not to be used together with the reserve without a separate check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "F2.4.2, F3, F3.2.3, F4.3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7106",
+        "mechanical/G-7119",
+        "mechanical/G-7124"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7154.yaml"
+      },
+      "name_zh": "冷弯型钢梁的非弹性储备：屈服弯矩以上的受弯承载力（AISI S100 直接强度法）",
+      "keywords": [
+        "inelastic reserve strength cold-formed steel beam",
+        "Direct Strength Method inelastic bending",
+        "plastic moment light gauge steel section",
+        "strength above yield moment AISI S100 F2.4.2 F3.2.3",
+        "冷弯型钢 受弯 非弹性储备 直接强度法",
+        "冷弯型钢 塑性弯矩 屈服后 承载力 AISI S100",
+        "薄壁梁 塑性储备 抗弯 美标"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7154-cold-formed-inelastic-reserve",
+      "guidance": "Use this for stocky sections whose elastic buckling moments lie well above the yield moment. mechanical/G-7106 stops at the yield moment. The distortional buckling moment of C- and Z-sections can come from mechanical/G-7124.",
+      "updated": "2026-12-23T01:56:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7154-V1"
+    },
+    {
+      "id": "mechanical/G-7155",
+      "name": "Cold-formed steel column with holes by the Direct Strength Method (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial strength of a cold-formed column with web holes, such as a punched stud, from its elastic buckling loads with the holes and the net area: global, local and distortional buckling with yielding at the hole.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area at the hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_net",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{net}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "global_buckling_load",
+          "description": "Elastic global buckling load, with the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_cre",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{cre}}"
+        },
+        {
+          "name": "local_buckling_load",
+          "description": "Elastic local buckling load, with the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_crl",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_buckling_load",
+          "description": "Elastic distortional buckling load, with the holes, for flanges with edge stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_crd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{crd}}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Compression, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_strength",
+          "description": "Available axial strength.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal axial strength.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "utilisation",
+          "description": "Force over strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "squash_load",
+          "description": "Yield load of the gross section.",
+          "unit": "kN",
+          "symbol": "P_y",
+          "symbol_latex": "P_{y}"
+        },
+        {
+          "name": "net_squash_load",
+          "description": "Yield load of the net section.",
+          "unit": "kN",
+          "symbol": "P_ynet",
+          "symbol_latex": "P_{\\mathrm{ynet}}"
+        },
+        {
+          "name": "global_slenderness",
+          "description": "Global slenderness.",
+          "unit": "1",
+          "symbol": "λ_c",
+          "symbol_latex": "\\lambda_c"
+        },
+        {
+          "name": "global_strength",
+          "description": "Strength for global buckling.",
+          "unit": "kN",
+          "symbol": "P_ne",
+          "symbol_latex": "P_{\\mathrm{ne}}"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Local slenderness.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "local_strength",
+          "description": "Strength for local buckling.",
+          "unit": "kN",
+          "symbol": "P_nl",
+          "symbol_latex": "P_{\\mathrm{nl}}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "Distortional slenderness.",
+          "unit": "1",
+          "symbol": "λ_d",
+          "symbol_latex": "λ_{d}"
+        },
+        {
+          "name": "first_limit",
+          "description": "Slenderness up to which the net section yields.",
+          "unit": "1",
+          "symbol": "λ_d1",
+          "symbol_latex": "λ_{\\mathrm{d1}}"
+        },
+        {
+          "name": "second_limit",
+          "description": "Slenderness from which the usual curve holds.",
+          "unit": "1",
+          "symbol": "λ_d2",
+          "symbol_latex": "λ_{\\mathrm{d2}}"
+        },
+        {
+          "name": "distortional_strength",
+          "description": "Strength for distortional buckling.",
+          "unit": "kN",
+          "symbol": "P_nd",
+          "symbol_latex": "P_{\\mathrm{nd}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_y = A_g·F_y, P_ynet = A_net·F_y, λ_c = √(P_y/P_cre)",
+          "latex": "P_y = A_g F_y, \\quad P_{ynet} = A_{net} F_y, \\quad \\lambda_c = \\sqrt{\\frac{P_y}{P_{cre}}}"
+        },
+        {
+          "text": "P_ne = 0.658^(λ_c²)·P_y (λ_c ≤ 1.5), 0.877·P_y/λ_c² above",
+          "latex": "P_{ne} = 0.658^{\\lambda_c^2} P_y\\ (\\lambda_c \\le 1.5),\\ \\frac{0.877 P_y}{\\lambda_c^2}\\ \\text{above}"
+        },
+        {
+          "text": "P_nl = [1 − 0.15·(P_crl/P_ne)^0.4]·(P_crl/P_ne)^0.4·P_ne ≤ P_ynet",
+          "latex": "P_{nl} = \\left[ 1 - 0.15 \\left( \\frac{P_{crl}}{P_{ne}} \\right)^{0.4} \\right] \\left( \\frac{P_{crl}}{P_{ne}} \\right)^{0.4} P_{ne} \\le P_{ynet}"
+        },
+        {
+          "text": "λ_l = √(P_ne/P_crl), P_nl = min(P_ne, P_ynet) for λ_l ≤ 0.776",
+          "latex": "\\lambda_l = \\sqrt{\\frac{P_{ne}}{P_{crl}}}, \\quad P_{nl} = \\min(P_{ne}, P_{ynet})\\ \\text{for}\\ \\lambda_l \\le 0.776"
+        },
+        {
+          "text": "f(λ) = [1 − 0.25/λ^1.2]/λ^1.2·P_y, λ_d = √(P_y/P_crd)",
+          "latex": "f(\\lambda) = \\left( 1 - \\frac{0.25}{\\lambda^{1.2}} \\right) \\frac{P_y}{\\lambda^{1.2}}, \\quad \\lambda_d = \\sqrt{\\frac{P_y}{P_{crd}}}"
+        },
+        {
+          "text": "λ_d1 = 0.561·P_ynet/P_y, λ_d2 = 0.561·[14·(P_y/P_ynet)^0.4 − 13]",
+          "latex": "\\lambda_{d1} = 0.561 \\frac{P_{ynet}}{P_y}, \\quad \\lambda_{d2} = 0.561 \\left[ 14 \\left( \\frac{P_y}{P_{ynet}} \\right)^{0.4} - 13 \\right]"
+        },
+        {
+          "text": "P_nd = P_ynet (λ_d ≤ λ_d1), f(λ_d) (λ_d > λ_d2)",
+          "latex": "P_{nd} = P_{ynet}\\ (\\lambda_d \\le \\lambda_{d1}),\\ f(\\lambda_d)\\ (\\lambda_d > \\lambda_{d2})"
+        },
+        {
+          "text": "P_nd = P_ynet − (P_ynet − f(λ_d2))·(λ_d − λ_d1)/(λ_d2 − λ_d1) between",
+          "latex": "P_{nd} = P_{ynet} - \\frac{P_{ynet} - f(\\lambda_{d2})}{\\lambda_{d2} - \\lambda_{d1}} (\\lambda_d - \\lambda_{d1})\\ \\text{between}"
+        },
+        {
+          "text": "P_n = min(P_nl, P_nd)",
+          "latex": "P_n = \\min(P_{nl}, P_{nd})"
+        },
+        {
+          "text": "P_a = 0.85·P_n (LRFD), 0.80·P_n (LSD), P_n/1.80 (ASD)",
+          "latex": "P_a = 0.85 P_n\\ \\text{(LRFD)},\\ 0.80 P_n\\ \\text{(LSD)},\\ \\frac{P_n}{1.80}\\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The buckling loads are elastic ones that count the holes, for example from a finite element or finite strip model.",
+        "Without holes the net area equals the gross area, and the usual curves follow."
+      ],
+      "limitations": [
+        "Concentric compression. Bending needs mechanical/G-7156 and an interaction check.",
+        "The size and the spacing of the holes must lie within the limits of the specification."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "E2, E3.2.1, E3.2.2, E4.1, E4.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7105",
+        "mechanical/G-7118",
+        "mechanical/G-7156"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7155.yaml"
+      },
+      "name_zh": "开孔冷弯薄壁型钢柱：轴压承载力（AISI S100 直接强度法）",
+      "keywords": [
+        "cold-formed column with holes",
+        "punched stud axial strength Direct Strength Method",
+        "web hole net section AISI S100 E3.2.2 E4.2",
+        "perforated cold-formed steel column distortional buckling",
+        "冷弯型钢 开孔 柱 直接强度法",
+        "腹板开孔 立柱 轴压 承载力 AISI S100",
+        "冲孔 龙骨 立柱 净截面 畸变屈曲"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7155-cold-formed-column-holes",
+      "guidance": "Use this for studs and columns with punched web holes. Take the elastic buckling loads from a model that has the holes. For a column without holes use mechanical/G-7105 or mechanical/G-7118.",
+      "updated": "2026-12-23T01:56:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7155-V1"
+    },
+    {
+      "id": "mechanical/G-7156",
+      "name": "Cold-formed steel beam with holes by the Direct Strength Method (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending strength of a cold-formed beam with web holes, such as a punched joist, from its elastic buckling moments with the holes and the net section modulus: lateral-torsional, local and distortional buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "section_modulus",
+          "description": "Gross modulus at the fibre that yields first.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_f",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "net_modulus",
+          "description": "Net modulus at the hole, at the fibre that yields first.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_fnet",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{\\mathrm{fnet}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "local_buckling_moment",
+          "description": "Elastic local buckling moment, with the holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_crl",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_buckling_moment",
+          "description": "Elastic distortional buckling moment, with the holes, for flanges with edge stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_crd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{crd}}"
+        },
+        {
+          "name": "lateral_buckling_moment",
+          "description": "Elastic lateral-torsional buckling moment, with the holes. Left out: fully braced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_cre",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{cre}}"
+        },
+        {
+          "name": "moment",
+          "description": "Moment, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_strength",
+          "description": "Available bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal bending strength.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "utilisation",
+          "description": "Moment over strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_moment",
+          "description": "Yield moment of the gross section.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "net_yield_moment",
+          "description": "Yield moment of the net section.",
+          "unit": "kN*m",
+          "symbol": "M_ynet",
+          "symbol_latex": "M_{\\mathrm{ynet}}"
+        },
+        {
+          "name": "global_strength",
+          "description": "Strength for lateral-torsional buckling.",
+          "unit": "kN*m",
+          "symbol": "M_ne",
+          "symbol_latex": "M_{\\mathrm{ne}}"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Local slenderness.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        },
+        {
+          "name": "local_strength",
+          "description": "Strength for local buckling.",
+          "unit": "kN*m",
+          "symbol": "M_nl",
+          "symbol_latex": "M_{\\mathrm{nl}}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "Distortional slenderness.",
+          "unit": "1",
+          "symbol": "λ_d",
+          "symbol_latex": "λ_{d}"
+        },
+        {
+          "name": "first_limit",
+          "description": "Slenderness up to which the net section yields.",
+          "unit": "1",
+          "symbol": "λ_d1",
+          "symbol_latex": "λ_{\\mathrm{d1}}"
+        },
+        {
+          "name": "second_limit",
+          "description": "Slenderness from which the usual curve holds.",
+          "unit": "1",
+          "symbol": "λ_d2",
+          "symbol_latex": "λ_{\\mathrm{d2}}"
+        },
+        {
+          "name": "distortional_strength",
+          "description": "Strength for distortional buckling.",
+          "unit": "kN*m",
+          "symbol": "M_nd",
+          "symbol_latex": "M_{\\mathrm{nd}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_y = S_f·F_y, M_ynet = S_fnet·F_y",
+          "latex": "M_y = S_f F_y, \\quad M_{ynet} = S_{fnet} F_y"
+        },
+        {
+          "text": "M_ne = M_y (M_cre ≥ 2.78·M_y), M_cre (M_cre ≤ 0.56·M_y)",
+          "latex": "M_{ne} = M_y\\ (M_{cre} \\ge 2.78 M_y),\\ M_{cre}\\ (M_{cre} \\le 0.56 M_y)"
+        },
+        {
+          "text": "M_ne = (10/9)·M_y·[1 − 10·M_y/(36·M_cre)] between",
+          "latex": "M_{ne} = \\frac{10}{9} M_y \\left( 1 - \\frac{10 M_y}{36 M_{cre}} \\right)\\ \\text{between}"
+        },
+        {
+          "text": "M_nl = [1 − 0.15·(M_crl/M_ne)^0.4]·(M_crl/M_ne)^0.4·M_ne ≤ M_ynet",
+          "latex": "M_{nl} = \\left[ 1 - 0.15 \\left( \\frac{M_{crl}}{M_{ne}} \\right)^{0.4} \\right] \\left( \\frac{M_{crl}}{M_{ne}} \\right)^{0.4} M_{ne} \\le M_{ynet}"
+        },
+        {
+          "text": "λ_l = √(M_ne/M_crl), M_nl = min(M_ne, M_ynet) for λ_l ≤ 0.776",
+          "latex": "\\lambda_l = \\sqrt{\\frac{M_{ne}}{M_{crl}}}, \\quad M_{nl} = \\min(M_{ne}, M_{ynet})\\ \\text{for}\\ \\lambda_l \\le 0.776"
+        },
+        {
+          "text": "f(λ) = (1 − 0.22/λ)/λ·M_y (λ > 0.673), λ_d = √(M_y/M_crd)",
+          "latex": "f(\\lambda) = \\left( 1 - \\frac{0.22}{\\lambda} \\right) \\frac{M_y}{\\lambda}\\ (\\lambda > 0.673), \\quad \\lambda_d = \\sqrt{\\frac{M_y}{M_{crd}}}"
+        },
+        {
+          "text": "λ_d1 = 0.673·(M_ynet/M_y)³, λ_d2 = 0.673·[1.7·(M_y/M_ynet)^2.7 − 0.7]",
+          "latex": "\\begin{aligned} &\\lambda_{d1} = 0.673 \\left( \\frac{M_{ynet}}{M_y} \\right)^3 \\\\ &\\lambda_{d2} = 0.673 \\left[ 1.7 \\left( \\frac{M_y}{M_{ynet}} \\right)^{2.7} - 0.7 \\right] \\end{aligned}"
+        },
+        {
+          "text": "M_nd = M_ynet (λ_d ≤ λ_d1), f(λ_d) (λ_d > λ_d2)",
+          "latex": "M_{nd} = M_{ynet}\\ (\\lambda_d \\le \\lambda_{d1}),\\ f(\\lambda_d)\\ (\\lambda_d > \\lambda_{d2})"
+        },
+        {
+          "text": "M_nd = M_ynet − (M_ynet − f(λ_d2))·(λ_d − λ_d1)/(λ_d2 − λ_d1) ≤ f(λ_d) between",
+          "latex": "\\begin{aligned} &M_{nd} = M_{ynet} - \\frac{M_{ynet} - f(\\lambda_{d2})}{\\lambda_{d2} - \\lambda_{d1}} (\\lambda_d - \\lambda_{d1}) \\\\ &M_{nd} \\le f(\\lambda_d)\\ \\text{between} \\end{aligned}"
+        },
+        {
+          "text": "M_n = min(M_nl, M_nd), M_a = 0.90·M_n (LRFD, LSD), M_n/1.67 (ASD)",
+          "latex": "\\begin{aligned} &M_n = \\min(M_{nl}, M_{nd}) \\\\ &M_a = 0.90 M_n\\ \\text{(LRFD, LSD)},\\ \\frac{M_n}{1.67}\\ \\text{(ASD)} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The buckling moments are elastic ones that count the holes, for example from a finite element or finite strip model.",
+        "Without holes the net modulus equals the gross modulus, and the usual curves follow."
+      ],
+      "limitations": [
+        "Shear and web crippling near a hole need their own checks.",
+        "The size and the spacing of the holes must lie within the limits of the specification."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "F2.1, F3.2.1, F3.2.2, F4.1, F4.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7106",
+        "mechanical/G-7119",
+        "mechanical/G-7155"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7156.yaml"
+      },
+      "name_zh": "开孔冷弯薄壁型钢梁：受弯承载力（AISI S100 直接强度法）",
+      "keywords": [
+        "cold-formed beam with holes",
+        "punched joist bending strength Direct Strength Method",
+        "web hole net section modulus AISI S100 F3.2.2 F4.2",
+        "perforated cold-formed steel joist distortional buckling",
+        "冷弯型钢 开孔 梁 直接强度法",
+        "腹板开孔 檩条 搁栅 受弯 承载力 AISI S100",
+        "冲孔 冷弯梁 净截面模量 畸变屈曲"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7156-cold-formed-beam-holes",
+      "guidance": "Use this for joists and purlins with punched web holes. Take the elastic buckling moments from a model that has the holes. For a beam without holes use mechanical/G-7106 or mechanical/G-7119.",
+      "updated": "2026-12-23T01:56:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7156-V1"
     },
     {
       "id": "mechanical/G-7201",
@@ -515020,7 +516765,7 @@
       "group": "tank-geometry",
       "slug": "t-1003-volume-at-level",
       "guidance": "Use this to turn a gauged level into a volume, or to make a first strapping table for a new tank. Work through a few levels and you see how much one millimetre is worth. The full shell bulges, so a large tank holds a little more than its plain cylinder. For trade the tank must still be calibrated by measurement.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -515478,7 +517223,7 @@
       "group": "tank-shells",
       "slug": "t-1005-shell-plate-layout",
       "guidance": "Use this for a first list of plates and weld metres when you plan or price a tank. Try the plate sizes that your mill can deliver and compare the offcut. If the closing plate is short, order all plates of a course a little shorter and equal instead.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -516440,7 +518185,7 @@
       "group": "tank-roofs",
       "slug": "t-1202-roof-load-combinations",
       "guidance": "Use this before you design the roof, so that every later check uses the same loads. It takes the larger of live load and snow and combines it with the vacuum. The two totals T and U go into the roof plate and rafter checks. The net uplift tells you whether gas and wind can lift the roof.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -521364,7 +523109,7 @@
       "group": "tank-foundations",
       "slug": "t-3101-ringwall-foundation",
       "guidance": "Use this for a first size of the concrete ring under the shell. If the wall presses harder on the ground than the fill next to it, the edge of the tank sinks more than the middle. The width for equal pressure avoids this. The fill pushes the ring outwards like water in a barrel, and the hoop bars hold it.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -521681,7 +523426,7 @@
       "group": "tank-foundations",
       "slug": "t-3102-foundation-ground-pressure",
       "guidance": "Use this when you have the soil report and a first size of the ringwall. Check the full tank with wind for the largest pressure and the empty tank for the smallest. Run it again with the water test, since water is often heavier than the product. A large tank presses mostly through its fill, which no wider wall can change.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -521902,7 +523647,7 @@
       "group": "tank-foundations",
       "slug": "t-3103-foundation-tolerances",
       "guidance": "Use this when the surveyor has measured the top of a new foundation. Do it before the first plates are laid, because an uneven ring makes the shell oval and a floating roof can then jam. Type the heights in order around the tank. For a sloping foundation add the height from the drawing at each point.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -522584,7 +524329,7 @@
       "group": "tank-foundations",
       "slug": "t-3107-foundation-uplift",
       "guidance": "Use this for a tank that is held down with anchors. The anchors only pass the uplift on, so something heavy has to hang on them. That is the ringwall, its footing and the soil on top. Check it with ground water if the site can flood, because concrete and soil then weigh much less.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -528770,7 +530515,7 @@
       "group": "tank-wind",
       "slug": "t-5007-girder-walkway",
       "guidance": "Use this after the size of the wind girder is known. A wide thin ring sags under its own weight and under people, so it needs brackets below. On an open tank people often walk on this ring to reach the gauge or the ladder. Then it needs enough free width, also beside pipes and ladders.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -537966,7 +539711,7 @@
       "group": "silos",
       "slug": "t-9301-janssen-silo-pressure",
       "guidance": "Use this for round steel silos with grain, plastic pellets or powder. The material hangs partly on the wall by friction, so the side pressure stops growing with depth. While the silo empties, the wall gets more side pressure than while it fills. The friction also pushes the wall down, so check it against buckling.",
-      "updated": "2026-12-23T01:46:57+00:00",
+      "updated": "2026-12-23T01:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",

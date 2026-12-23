@@ -1,0 +1,139 @@
+calculation: mechanical/G-7152
+cases:
+- id: G-7152-V1
+  title: Screw connection, 200 000 cycles
+  kind: hand_calculation
+  source: (327·3.2·10⁹/2·10⁵)^0.333 = 173 MPa. The form in ksi, (3.2·10⁹/2·10⁵)^0.333, gives 25.1 ksi = 173 MPa.
+  inputs:
+    detail: category_iii
+    cycles: 200000
+    stress_range: 120 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_stress_range:
+        value: 172.71
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.694808
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 596912.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      curve_stress_range:
+        value: 172.71
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold_cycles:
+        value: 775156.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7152-V2
+  title: Continuous longitudinal weld, 10 million cycles
+  kind: hand_calculation
+  source: The curve falls below the threshold of 103 MPa.
+  inputs:
+    detail: category_ii
+    cycles: 10000000
+    stress_range: 80 MPa
+  expect:
+    warnings:
+    - no_limit
+    results:
+      design_stress_range:
+        value: 103.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.776699
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 103.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      curve_stress_range:
+        value: 68.6032
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold_cycles:
+        value: 2951150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7152-V3
+  title: Sheet at bolts in shear
+  kind: hand_calculation
+  source: C_f = 22·10⁸.
+  inputs:
+    detail: fastener_shear
+    cycles: 1000000
+    stress_range: 100 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      design_stress_range:
+        value: 89.2013
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.12106
+        unit: '1'
+        rel_tol: 1.0e-05
+      life:
+        value: 709520.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 48.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      curve_stress_range:
+        value: 89.2013
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold_cycles:
+        value: 6429810.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7152-V4
+  title: 20 000 cycles, the least number to be checked
+  kind: boundary
+  source: Intermittent weld, C_f = 1.0·10⁹.
+  inputs:
+    detail: category_iv
+    cycles: 20000
+  expect:
+    no_warnings: true
+    results:
+      design_stress_range:
+        value: 252.407
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 62.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      curve_stress_range:
+        value: 252.407
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold_cycles:
+        value: 1355160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7152-V5
+  title: No cycles
+  kind: reject
+  source: The number of cycles must be at least 1.
+  inputs:
+    detail: category_i
+    cycles: 0
+  expect_error: out_of_scope

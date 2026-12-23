@@ -9648,4 +9648,115 @@ STEEL = {
             r"\eta = \frac{\Sigma}{\Sigma_{lim}}",
         ],
     },
+    "mechanical/G-7151": {
+        "group": "steel-cold-formed",
+        "slug": "g-7151-cold-formed-round-tube",
+        "featured_case": "G-7151-V1",
+        "guidance": (
+            "Use this for round tubes that are cold-formed from sheet, with a thin wall. For open C- and Z-sections use mechanical/G-7118 and mechanical/G-7119. Thicker walls give the strength of a tube without local buckling."
+        ),
+        "formulas_latex": [
+            r"\kappa = \frac{D}{t} \frac{F_y}{E} \le 0.441, \quad E = 203000\ \text{MPa}",
+            r"F_{cre} = \frac{\pi^2 E}{(K L / r)^2}, \quad \lambda_c = \sqrt{\frac{F_y}{F_{cre}}}",
+            r"F_n = 0.658^{\lambda_c^2} F_y\ (\lambda_c \le 1.5),\ \frac{0.877 F_y}{\lambda_c^2}\ \text{above}",
+            r"A_o = \left( \frac{0.037}{\kappa} + 0.667 \right) A \le A, \quad R = \frac{F_y}{2 F_{cre}} \le 1",
+            r"A_e = A_o + R (A - A_o), \quad P_n = A_e F_n",
+            r"M_n = S_f F_{nb}, \quad F_{nb} = 1.25 F_y\ (\kappa \le 0.0714)",
+            r"F_{nb} = \left( 0.970 + \frac{0.020}{\kappa} \right) F_y\ (\kappa \le 0.318),\ \frac{0.328 F_y}{\kappa}\ \text{above}",
+            r"P_a = 0.85 P_n\ \text{(LRFD)},\ 0.80 P_n\ \text{(LSD)},\ \frac{P_n}{1.80}\ \text{(ASD)}",
+            r"M_a = 0.95 M_n\ \text{(LRFD)},\ 0.90 M_n\ \text{(LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)}",
+            r"\eta = \frac{P}{P_a} + \frac{M}{M_a}",
+        ],
+    },
+    "mechanical/G-7152": {
+        "group": "steel-cold-formed",
+        "slug": "g-7152-cold-formed-fatigue",
+        "featured_case": "G-7152-V1",
+        "guidance": (
+            "Use this for sheet steel members and their welds, screws and bolts under repeated load, such as crane, machine or vehicle loads. For hot-rolled members and plates use the fatigue calculations of the welding and steel groups."
+        ),
+        "formulas_latex": [
+            r"F_{SR} = \max(F_c, F_{TH}), \quad F_c = \left( \frac{327 C_f}{N} \right)^{0.333}\ \text{(MPa)}",
+            r"\text{Category I: } C_f = 3.2 \cdot 10^{10}, \quad F_{TH} = 172\ \text{MPa}",
+            r"\text{Category II: } C_f = 1.0 \cdot 10^{10}, \quad F_{TH} = 103\ \text{MPa}",
+            r"\text{Category III: } C_f = 3.2 \cdot 10^{9}, \quad F_{TH} = 110\ \text{MPa}",
+            r"\text{Category IV: } C_f = 1.0 \cdot 10^{9}, \quad F_{TH} = 62\ \text{MPa}",
+            r"\text{Fasteners in shear: } C_f = 22 \cdot 10^{8}, \quad F_{TH} = 48\ \text{MPa}",
+            r"\text{Threads in tension: } C_f = 3.9 \cdot 10^{8}, \quad F_{TH} = 48\ \text{MPa}",
+            r"N_f = \frac{327 C_f}{f_r^{1/0.333}} \quad (f_r > F_{TH})",
+        ],
+    },
+    "mechanical/G-7153": {
+        "group": "steel-cold-formed",
+        "slug": "g-7153-resistance-factor-from-tests",
+        "featured_case": "G-7153-V1",
+        "guidance": (
+            "Use this when no formula covers a part, or to check a design formula against tests. Enter at least three tests of the same kind. For tests against a formula, enter the strength that the formula gives for the measured sizes and steel."
+        ),
+        "formulas_latex": [
+            r"\varphi = C_\varphi M_m F_m P_m e^{-\beta_o V}, \quad \Omega = \frac{1.6}{\varphi}",
+            r"V = \sqrt{V_M^2 + V_F^2 + C_P V_P^2 + 0.21^2}",
+            r"C_\varphi = 1.52\ \text{(LRFD)},\ 1.42\ \text{(LSD)}",
+            r"\begin{aligned} &\beta_o = 2.5\ \text{(members)},\ 3.5\ \text{(connections), LRFD} \\ &\beta_o = 3.0\ \text{(members)},\ 4.0\ \text{(connections), LSD} \end{aligned}",
+            r"C_P = \left( 1 + \frac{1}{n} \right) \frac{m}{m - 2}, \quad m = n - 1, \quad C_P = 5.7\ \text{for}\ n = 3",
+            r"V_P = \frac{s}{\bar{x}} \ge 0.065, \quad x = R_t\ \text{or}\ \frac{R_t}{R_n}",
+            r"P_m = 1\ \text{without a model, else}\ \frac{1}{n} \sum \frac{R_{t,i}}{R_{n,i}}",
+        ],
+    },
+    "mechanical/G-7154": {
+        "group": "steel-cold-formed",
+        "slug": "g-7154-cold-formed-inelastic-reserve",
+        "featured_case": "G-7154-V1",
+        "guidance": (
+            "Use this for stocky sections whose elastic buckling moments lie well above the yield moment. mechanical/G-7106 stops at the yield moment. The distortional buckling moment of C- and Z-sections can come from mechanical/G-7124."
+        ),
+        "formulas_latex": [
+            r"M_y = S_f F_y, \quad M_p = Z_f F_y",
+            r"\begin{aligned} &M_{ne} = M_p - (M_p - M_y) \frac{\sqrt{M_y / M_{cre}} - 0.23}{0.37} \le M_p \\ &M_{cre} > 2.78 M_y \end{aligned}",
+            r"M_{nl} = M_y + \left( 1 - \frac{1}{C_{yl}^2} \right) (M_p - M_y), \quad C_{yl} = \sqrt{\frac{0.776}{\lambda_l}} \le 3",
+            r"M_{nd} = M_y + \left( 1 - \frac{1}{C_{yd}^2} \right) (M_p - M_y), \quad C_{yd} = \sqrt{\frac{0.673}{\lambda_d}} \le 3",
+            r"\lambda_l = \sqrt{\frac{M_y}{M_{crl}}} \le 0.776, \quad \lambda_d = \sqrt{\frac{M_y}{M_{crd}}} \le 0.673",
+            r"\begin{aligned} &M_n = \min(M_{ne}, M_{nl}, M_{nd}) \\ &M_a = 0.90 M_n\ \text{(LRFD, LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7155": {
+        "group": "steel-cold-formed",
+        "slug": "g-7155-cold-formed-column-holes",
+        "featured_case": "G-7155-V1",
+        "guidance": (
+            "Use this for studs and columns with punched web holes. Take the elastic buckling loads from a model that has the holes. For a column without holes use mechanical/G-7105 or mechanical/G-7118."
+        ),
+        "formulas_latex": [
+            r"P_y = A_g F_y, \quad P_{ynet} = A_{net} F_y, \quad \lambda_c = \sqrt{\frac{P_y}{P_{cre}}}",
+            r"P_{ne} = 0.658^{\lambda_c^2} P_y\ (\lambda_c \le 1.5),\ \frac{0.877 P_y}{\lambda_c^2}\ \text{above}",
+            r"P_{nl} = \left[ 1 - 0.15 \left( \frac{P_{crl}}{P_{ne}} \right)^{0.4} \right] \left( \frac{P_{crl}}{P_{ne}} \right)^{0.4} P_{ne} \le P_{ynet}",
+            r"\lambda_l = \sqrt{\frac{P_{ne}}{P_{crl}}}, \quad P_{nl} = \min(P_{ne}, P_{ynet})\ \text{for}\ \lambda_l \le 0.776",
+            r"f(\lambda) = \left( 1 - \frac{0.25}{\lambda^{1.2}} \right) \frac{P_y}{\lambda^{1.2}}, \quad \lambda_d = \sqrt{\frac{P_y}{P_{crd}}}",
+            r"\lambda_{d1} = 0.561 \frac{P_{ynet}}{P_y}, \quad \lambda_{d2} = 0.561 \left[ 14 \left( \frac{P_y}{P_{ynet}} \right)^{0.4} - 13 \right]",
+            r"P_{nd} = P_{ynet}\ (\lambda_d \le \lambda_{d1}),\ f(\lambda_d)\ (\lambda_d > \lambda_{d2})",
+            r"P_{nd} = P_{ynet} - \frac{P_{ynet} - f(\lambda_{d2})}{\lambda_{d2} - \lambda_{d1}} (\lambda_d - \lambda_{d1})\ \text{between}",
+            r"P_n = \min(P_{nl}, P_{nd})",
+            r"P_a = 0.85 P_n\ \text{(LRFD)},\ 0.80 P_n\ \text{(LSD)},\ \frac{P_n}{1.80}\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7156": {
+        "group": "steel-cold-formed",
+        "slug": "g-7156-cold-formed-beam-holes",
+        "featured_case": "G-7156-V1",
+        "guidance": (
+            "Use this for joists and purlins with punched web holes. Take the elastic buckling moments from a model that has the holes. For a beam without holes use mechanical/G-7106 or mechanical/G-7119."
+        ),
+        "formulas_latex": [
+            r"M_y = S_f F_y, \quad M_{ynet} = S_{fnet} F_y",
+            r"M_{ne} = M_y\ (M_{cre} \ge 2.78 M_y),\ M_{cre}\ (M_{cre} \le 0.56 M_y)",
+            r"M_{ne} = \frac{10}{9} M_y \left( 1 - \frac{10 M_y}{36 M_{cre}} \right)\ \text{between}",
+            r"M_{nl} = \left[ 1 - 0.15 \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} \right] \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} M_{ne} \le M_{ynet}",
+            r"\lambda_l = \sqrt{\frac{M_{ne}}{M_{crl}}}, \quad M_{nl} = \min(M_{ne}, M_{ynet})\ \text{for}\ \lambda_l \le 0.776",
+            r"f(\lambda) = \left( 1 - \frac{0.22}{\lambda} \right) \frac{M_y}{\lambda}\ (\lambda > 0.673), \quad \lambda_d = \sqrt{\frac{M_y}{M_{crd}}}",
+            r"\begin{aligned} &\lambda_{d1} = 0.673 \left( \frac{M_{ynet}}{M_y} \right)^3 \\ &\lambda_{d2} = 0.673 \left[ 1.7 \left( \frac{M_y}{M_{ynet}} \right)^{2.7} - 0.7 \right] \end{aligned}",
+            r"M_{nd} = M_{ynet}\ (\lambda_d \le \lambda_{d1}),\ f(\lambda_d)\ (\lambda_d > \lambda_{d2})",
+            r"\begin{aligned} &M_{nd} = M_{ynet} - \frac{M_{ynet} - f(\lambda_{d2})}{\lambda_{d2} - \lambda_{d1}} (\lambda_d - \lambda_{d1}) \\ &M_{nd} \le f(\lambda_d)\ \text{between} \end{aligned}",
+            r"\begin{aligned} &M_n = \min(M_{nl}, M_{nd}) \\ &M_a = 0.90 M_n\ \text{(LRFD, LSD)},\ \frac{M_n}{1.67}\ \text{(ASD)} \end{aligned}",
+        ],
+    },
 }

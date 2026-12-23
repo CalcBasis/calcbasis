@@ -1,0 +1,280 @@
+calculation: mechanical/G-7151
+cases:
+- id: G-7151-V1
+  title: Thin tube of 219 x 2 mm as a column
+  kind: hand_calculation
+  source: 'Area and inertia from the mean diameter: A = π·d_m·t, I = π·d_m·t·(d_m² + t²)/8.'
+  inputs:
+    design_basis: LRFD
+    diameter: 219.1 mm
+    thickness: 2.0 mm
+    yield_strength: 350 MPa
+    effective_length: 4 m
+    axial_force: 100 kN
+    moment: 5 kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 297.934
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 26.2454
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.526155
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_nominal:
+        value: 350.511
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 27.6267
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wall_parameter:
+        value: 0.188879
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 1364.08
+        unit: mm^2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 73.3658
+        unit: cm^3
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 52.1107
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 737.806
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 286.971
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 1221.41
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 376.561
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7151-V2
+  title: Long slender tube
+  kind: hand_calculation
+  source: 'λ_c above 1.5: F_n = 0.877·F_cre.'
+  inputs:
+    design_basis: ASD
+    diameter: 88.9 mm
+    thickness: 2.0 mm
+    yield_strength: 320 MPa
+    effective_length: 6 m
+    axial_force: 5 kN
+    moment: 0.5 kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 13.983
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 2.77876
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.537514
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_nominal:
+        value: 25.1694
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 4.64053
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wall_parameter:
+        value: 0.070069
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 546.009
+        unit: mm^2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 11.6013
+        unit: cm^3
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 195.237
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 52.5621
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 46.097
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 546.009
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7151-V3
+  title: Wide tube near the limit
+  kind: hand_calculation
+  source: 'κ = 0.408: the last branch for bending.'
+  inputs:
+    design_basis: LSD
+    diameter: 508 mm
+    thickness: 2.0 mm
+    yield_strength: 326 MPa
+    effective_length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 620.852
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 94.5134
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_nominal:
+        value: 776.065
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 105.015
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wall_parameter:
+        value: 0.407901
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 3179.29
+        unit: mm^2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 400.603
+        unit: cm^3
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 16.7692
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 7124.77
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 319.816
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 2426.6
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 262.142
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7151-V4
+  title: Wall parameter just at 0.441
+  kind: boundary
+  source: D/t = 0.441·203000/406 = 220.5.
+  inputs:
+    design_basis: LRFD
+    diameter: 441 mm
+    thickness: 2.0 mm
+    yield_strength: 406 MPa
+    effective_length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 701.181
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 86.4507
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_nominal:
+        value: 824.918
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_nominal:
+        value: 91.0008
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wall_parameter:
+        value: 0.441
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 2758.32
+        unit: mm^2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 301.359
+        unit: cm^3
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 19.3285
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 5362.92
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 393.337
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 2097.23
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 301.968
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7151-V5
+  title: Wall too thin
+  kind: reject
+  source: D/t = 400 is above 256.
+  inputs:
+    design_basis: LRFD
+    diameter: 800 mm
+    thickness: 2 mm
+    yield_strength: 350 MPa
+    effective_length: 3 m
+  expect_error: out_of_scope
+- id: G-7151-V6
+  title: Wall thicker than the radius
+  kind: reject
+  source: No tube is left.
+  inputs:
+    design_basis: LRFD
+    diameter: 50 mm
+    thickness: 26 mm
+    yield_strength: 350 MPa
+    effective_length: 3 m
+  expect_error: invalid_value

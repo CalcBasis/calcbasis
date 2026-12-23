@@ -1,0 +1,271 @@
+calculation: mechanical/G-7155
+cases:
+- id: G-7155-V1
+  title: Punched stud, straight part of the distortional curve
+  kind: hand_calculation
+  source: λ_d = 0.725 lies between 0.468 and 1.148.
+  inputs:
+    design_basis: LRFD
+    gross_area: 400 mm^2
+    net_area: 334 mm^2
+    yield_strength: 345 MPa
+    global_buckling_load: 600 kN
+    local_buckling_load: 300 kN
+    distortional_buckling_load: 262.5 kN
+    axial_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 90.5366
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 106.514
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.662716
+        unit: '1'
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 138.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_squash_load:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.479583
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 125.335
+        unit: kN
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.646361
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.725062
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.468435
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 1.14844
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 106.514
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7155-V2
+  title: 'Slender web: local buckling with global buckling governs'
+  kind: hand_calculation
+  source: P_crl/P_ne = 0.23.
+  inputs:
+    design_basis: ASD
+    gross_area: 400 mm^2
+    net_area: 334 mm^2
+    yield_strength: 345 MPa
+    global_buckling_load: 200 kN
+    local_buckling_load: 24 kN
+    distortional_buckling_load: 260 kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 29.3463
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 52.8233
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 138.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_squash_load:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.830662
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 103.384
+        unit: kN
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 2.0755
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 52.8233
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.728539
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.468435
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 1.14844
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 106.396
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7155-V3
+  title: Long column, thin flange
+  kind: hand_calculation
+  source: λ_c above 1.5 and λ_d above λ_d2.
+  inputs:
+    design_basis: LSD
+    gross_area: 400 mm^2
+    net_area: 380 mm^2
+    yield_strength: 345 MPa
+    global_buckling_load: 50 kN
+    local_buckling_load: 300 kN
+    distortional_buckling_load: 70 kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 35.08
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 43.85
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 138.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_squash_load:
+        value: 131.1
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 1.66132
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 43.85
+        unit: kN
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.382317
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 43.85
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.40408
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.53295
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 0.723807
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 76.5569
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7155-V4
+  title: 'Very stocky column: the net section yields'
+  kind: boundary
+  source: λ_d is below λ_d1 and P_ne is above P_ynet.
+  inputs:
+    design_basis: LRFD
+    gross_area: 400 mm^2
+    net_area: 334 mm^2
+    yield_strength: 345 MPa
+    global_buckling_load: 6000 kN
+    local_buckling_load: 3000 kN
+    distortional_buckling_load: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      axial_strength:
+        value: 97.9455
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 138.0
+        unit: kN
+        rel_tol: 1.0e-05
+      net_squash_load:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.151658
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 136.678
+        unit: kN
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.213446
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.391578
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.468435
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 1.14844
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 115.23
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7155-V5
+  title: Net area above the gross area
+  kind: reject
+  source: The hole cannot add steel.
+  inputs:
+    design_basis: LRFD
+    gross_area: 400 mm^2
+    net_area: 420 mm^2
+    yield_strength: 345 MPa
+    global_buckling_load: 600 kN
+    local_buckling_load: 300 kN
+  expect_error: invalid_value
