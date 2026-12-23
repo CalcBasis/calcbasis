@@ -3135,6 +3135,210 @@ _PLANNED = (
         keywords=("packing factor table", "Pall ring packing factor", "Raschig ring packing factor", "Berl saddle packing factor", "Intalox saddle packing factor", "Tri-Packs", "random packing data", "填料因子表", "鲍尔环填料因子", "拉西环填料因子", "矩鞍环填料因子", "弧鞍填料因子", "散堆填料数据",),
         related=("mechanical/S-4102", "mechanical/S-4103", "mechanical/S-4106",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1103",
+        name="Strength of quenched and tempered steels by bar diameter (IS 5517)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tensile strength, proof strength, elongation and Izod impact energy of 33 hardened and tempered steels for a bar diameter, and the mildest heat treatment that reaches a needed strength."
+        ),
+        methods=("IS 5517:1993, table of 33 quenched and tempered steels",),
+        keywords=("quenched and tempered steel", "heat treatable steel properties", "42CrMo4", "40Cr", "C45", "yield strength of shaft steel", "limiting ruling section", "tensile strength by diameter", "调质钢", "调质钢力学性能", "钢材屈服强度", "尺寸对强度的影响", "极限截面",),
+        related=("mechanical/M-1116", "mechanical/M-1102", "mechanical/M-2001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1104",
+        name="Strength of cast iron and cast steel grades (IS 210, 1865, 14329, 1030)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tensile strength, proof strength, elongation, hardness and impact energy of 44 grades of grey, ductile and malleable iron and cast steel, with the effect of the wall thickness and typical elastic and fatigue data of grey iron."
+        ),
+        methods=("IS 210, IS 1865, IS 14329 and IS 1030, tables of cast irons and cast steel",),
+        keywords=("cast iron properties", "grey cast iron strength", "gray iron", "ductile iron", "nodular iron", "malleable iron", "cast steel strength", "wall thickness of casting", "elastic modulus of cast iron", "灰铸铁", "球墨铸铁", "可锻铸铁", "铸钢", "铸铁力学性能", "铸件壁厚",),
+        related=("mechanical/M-1105", "mechanical/M-1103", "mechanical/M-1113",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1105",
+        name="Strength of cast aluminium alloys and leaded tin bronzes (IS 617, IS 318)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest tensile strength and elongation of 21 cast aluminium alloys by temper and six leaded tin bronzes, from sand and chill moulds."
+        ),
+        methods=("IS 617:1994 and IS 318:1981, tables of cast aluminium and bronze",),
+        keywords=("cast aluminium properties", "aluminum casting alloy strength", "sand casting", "gravity die casting", "temper T6", "leaded tin bronze", "bearing bronze strength", "copper alloy castings", "铸造铝合金", "铸铝强度", "锡青铜", "铅锡青铜", "铜合金力学性能", "砂型铸造", "金属型铸造",),
+        related=("mechanical/M-1117", "mechanical/M-1104", "mechanical/M-3316",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1116",
+        name="Case hardening steels: core strength and heat treatment (IS 4432)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tensile strength, yield strength and ductility of the core of 17 carburising steels by diameter, with the temperatures for carburising, hardening and tempering."
+        ),
+        methods=("IS 4432:1988, tables of 17 case hardening steels",),
+        keywords=("case hardening steel", "carburizing steel", "carburising temperature", "core strength", "gear steel properties", "16MnCr5", "20MnCr5", "20CrMnTi", "渗碳钢", "渗碳钢心部强度", "渗碳温度", "渗碳淬火", "齿轮钢",),
+        related=("mechanical/M-1103", "mechanical/M-1102", "mechanical/M-4207",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1117",
+        name="Strength of wrought aluminium bars and sections by temper and size (IS 733)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof strength, tensile strength and elongation of 16 extruded aluminium alloys by condition and thickness, with safety factors for a given stress."
+        ),
+        methods=("IS 733:1983, table of 16 wrought alloys",),
+        keywords=("aluminium alloy strength", "aluminum bar properties", "extruded aluminium section", "6061 T6", "6082", "6063", "7075", "2014", "aluminium temper", "铝合金力学性能", "铝型材强度", "铝棒", "铝合金屈服强度", "变形铝合金",),
+        related=("mechanical/M-1105", "mechanical/M-1103", "mechanical/M-1113",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3112",
+        name="Reference rating life of a rolling bearing with clearance and misalignment",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rating life L_10r of a ball or roller bearing from the load of every ball or roller slice, after the method of ISO/TS 16281: clearance, misalignment, combined load and roller profile are included, which L_10 = (C/P)^p leaves out."
+        ),
+        methods=("Method of ISO/TS 16281 with the load of every ball or roller slice",),
+        keywords=("reference rating life", "L10r", "ISO 16281", "bearing life with misalignment", "bearing life with clearance", "load distribution", "slice method", "lamina", "轴承参考额定寿命", "轴承倾斜", "内外圈倾斜",),
+        related=("mechanical/M-3115", "mechanical/M-3101", "mechanical/M-3113", "mechanical/M-3117",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3115",
+        name="Stiffness matrix of a rolling bearing with five degrees of freedom",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds the position of the inner ring of a ball or roller bearing under radial and axial loads and moments, and the 5 × 5 stiffness matrix at that position for shaft and rotor models, with clearance, load zone and contact angles that change under load."
+        ),
+        methods=("Equilibrium of the inner ring with Hertz contacts, solved for five degrees of freedom",),
+        keywords=("bearing stiffness matrix", "five degrees of freedom", "angular contact bearing stiffness", "cylindrical roller bearing stiffness", "rotor dynamics", "tilting stiffness", "bearing displacement", "轴承刚度矩阵", "五自由度",),
+        related=("mechanical/M-3112", "mechanical/M-3113", "mechanical/M-3117", "mechanical/M-2010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3310",
+        name="Tilting-pad and multi-lobe journal bearing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shaft position, smallest film, pad load, friction, oil flow, and stiffness and damping of a journal bearing with tilting pads or with fixed lobes, with preload, from a numerical solution of the Reynolds equation."
+        ),
+        methods=("Numerical solution of the Reynolds equation",),
+        keywords=("tilting pad journal bearing", "multi-lobe bearing", "three-lobe bearing", "elliptical bearing", "lemon bore bearing", "offset halves bearing", "preload", "dynamic coefficients", "partial arc bearing", "DIN 31657", "可倾瓦轴承", "多油楔轴承", "三油楔轴承", "椭圆轴承", "预负荷系数",),
+        related=("mechanical/M-3301", "mechanical/M-3309", "mechanical/M-2108", "mechanical/M-3308",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3311",
+        name="Thrust bearing with fixed sector pads",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Film thickness or load, pressure, stiffness, friction, oil flow and temperature rise of a thrust bearing with sector-shaped pads that have a taper and a flat land or a tilted flat face."
+        ),
+        methods=("Numerical solution of the Reynolds equation on sector pads",),
+        keywords=("tapered land thrust bearing", "fixed pad thrust bearing", "sector pad", "hydrodynamic thrust bearing", "thrust collar bearing", "ISO 12131", "DIN 31653", "Reynolds equation", "推力滑动轴承", "固定瓦推力轴承", "扇形瓦", "斜面平台瓦",),
+        related=("mechanical/M-3313", "mechanical/M-3312", "mechanical/M-3401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3312",
+        name="Thrust bearing with tilting sector pads",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tilt, film thickness or load, pressure, stiffness, friction, oil flow and temperature rise of a thrust bearing with flat sector pads that tilt freely on point pivots."
+        ),
+        methods=("Numerical solution of the Reynolds equation on sector pads that tilt freely",),
+        keywords=("tilting pad thrust bearing", "Michell bearing", "Kingsbury bearing", "pivoted pad", "sector pad", "hydrodynamic thrust bearing", "ISO 12130", "DIN 31654", "Reynolds equation", "可倾瓦推力轴承", "米切尔轴承", "扇形瓦", "支点位置",),
+        related=("mechanical/M-3311", "mechanical/M-3313", "mechanical/M-3404",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3402",
+        name="Hydrostatic journal bearing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shaft position, recess pressures, oil flow, power, and stiffness and damping of a journal bearing with recesses that are fed through capillaries or orifices, at rest or turning, from a numerical solution of the Reynolds equation."
+        ),
+        methods=("Numerical solution of the Reynolds equation with recesses, capillaries and orifices",),
+        keywords=("hydrostatic journal bearing", "hybrid journal bearing", "externally pressurized bearing", "multi-recess bearing", "capillary", "orifice", "pressure ratio", "machine tool spindle bearing", "ISO 12167", "ISO 12168", "静压径向轴承", "动静压轴承", "油腔", "节流器", "液体静压主轴",),
+        related=("mechanical/M-3401", "mechanical/M-3403", "mechanical/M-3309", "mechanical/M-3310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4401",
+        name="Gear scuffing, flash temperature method",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flash temperature along the path of contact of a spur or helical gear pair, contact temperature of the teeth, and the probability of scuffing."
+        ),
+        methods=("Flash temperature method, as in ISO/TS 6336-20 and AGMA 925",),
+        keywords=("scuffing", "scoring", "flash temperature", "contact temperature", "Blok", "AGMA 925", "ISO/TS 6336-20", "tip relief", "load sharing factor", "scuffing probability", "齿轮胶合", "闪温法", "接触温度", "胶合概率",),
+        related=("mechanical/M-1419", "mechanical/M-4404", "mechanical/M-4208", "mechanical/M-4407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6315",
+        name="Conveyor chain and sprocket dimensions (ISO 1977, M20 to M900 and MC28 to MC224)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tensile strength, link and attachment dimensions of solid and hollow pin conveyor chains, with preferred pitches, test length and the complete sprocket: pitch, tip and root circles, tooth width, pressure angle and run-out."
+        ),
+        methods=("ISO 1977:2000 (as IS 15530:2004), tables of conveyor chains",),
+        keywords=("conveyor chain dimensions", "ISO 1977", "M112 conveyor chain", "hollow pin chain", "conveyor chain sprocket", "K attachment chain", "flanged roller chain", "conveyor chain breaking load", "输送链尺寸", "输送链链轮", "空心销轴输送链", "GB/T 8350", "输送链 K 型附件",),
+        related=("mechanical/M-6313", "mechanical/M-6301", "mechanical/M-6302",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6409",
+        name="Minimum breaking force and mass of steel wire ropes (IS 2266)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum breaking force, aggregate force of the wires and mass per metre of 23 rope constructions with fibre or steel core in the grades 1570, 1770 and 1960; also selects the smallest rope for a pull and a safety factor."
+        ),
+        methods=("IS 2266:2002, tables of 23 rope constructions",),
+        keywords=("wire rope breaking force", "wire rope breaking load table", "6x36 wire rope strength", "6x19 rope", "non-rotating rope 18x7", "wire rope weight per metre", "steel core rope IWRC", "wire rope selection", "钢丝绳破断力", "钢丝绳重量", "钢丝绳规格表", "钢芯钢丝绳", "纤维芯钢丝绳",),
+        related=("mechanical/M-6401", "mechanical/M-6402", "mechanical/M-6403", "mechanical/M-6410",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6410",
+        name="Lifting hook with shank: capacity, dimensions and proof load (IS 15560)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest point hook with shank for a load and steel grade L, M, S or T from 0.063 to 160 t, with its limiting dimensions, proof load, breaking test load and stress in the shank."
+        ),
+        methods=("IS 15560:2005 with amendment 1, table of point hooks with shank",),
+        keywords=("crane hook selection", "lifting hook capacity", "shank hook dimensions", "point hook", "hook proof load", "crane hook throat opening", "grade T hook", "吊钩选型", "起重吊钩尺寸", "直柄吊钩", "吊钩试验载荷", "吊钩开口度",),
+        related=("mechanical/M-6409", "mechanical/M-6411", "mechanical/M-6401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6411",
+        name="Lifting eyebolt with collar: capacity and dimensions (IS 4190)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Selects or checks forged collar eyebolts M8 to M100 for a straight lift with one eyebolt or an inclined lift with a pair, with forces, proof and breaking force and dimensions."
+        ),
+        methods=("IS 4190:1984, tables of collar eyebolts",),
+        keywords=("eyebolt capacity", "lifting eye bolt", "eye bolt working load limit", "collar eyebolt dimensions", "eyebolt angular load", "sling angle eyebolt", "吊环螺钉", "吊环螺钉承载", "吊环尺寸", "吊环螺栓选型", "斜拉吊环",),
+        related=("mechanical/M-6410", "mechanical/M-6409",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-8206",
+        name="Rotary shaft lip seal size, shaft and housing dimensions (ISO 16589-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Housing bore, width and tolerances of the standard lip seal for a shaft of 6 to 480 mm, with the lead-in chamfers, bore depth, corner radius and interference in the housing."
+        ),
+        methods=("ISO 16589-1:2001 (as IS 15545-1:2004), tables of rotary shaft lip seals",),
+        keywords=("rotary shaft seal dimensions", "oil seal size", "lip seal housing bore", "radial shaft seal", "ISO 6194", "DIN 3760", "PTFE lip seal", "shaft seal lead-in chamfer", "油封尺寸", "旋转轴唇形密封圈", "油封安装孔", "骨架油封", "GB/T 13871",),
+        related=("mechanical/M-8207", "mechanical/M-8201", "mechanical/M-1002",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
