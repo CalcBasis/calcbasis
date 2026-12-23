@@ -1,0 +1,164 @@
+calculation: mechanical/A-9405
+cases:
+- id: A-9405-V1
+  title: Storey of 3.6 m
+  kind: hand_calculation
+  source: '23·10⁻⁶·80·3600 = 6.624 mm; with 5 mm 11.624 mm: 15 mm rules.'
+  inputs:
+    length:
+      value: 3600.0
+      unit: mm
+    temperature_change:
+      value: 80.0
+      unit: delta_degC
+    tolerance:
+      value: 2.0
+      unit: mm
+    shortening:
+      value: 3.0
+      unit: mm
+    gap:
+      value: 20.0
+      unit: mm
+    sleeve_length:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      thermal_movement:
+        value: 6.624
+        unit: mm
+        rel_tol: 1.0e-06
+      movement:
+        value: 11.624
+        unit: mm
+        rel_tol: 1.0e-06
+      required_gap:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      gap_left:
+        value: 8.376
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9405-V2
+  title: Long mullion
+  kind: hand_calculation
+  source: 23·10⁻⁶·80·7200 = 13.248 mm; 18.248 mm in all.
+  inputs:
+    length:
+      value: 7200.0
+      unit: mm
+    temperature_change:
+      value: 80.0
+      unit: delta_degC
+    tolerance:
+      value: 2.0
+      unit: mm
+    shortening:
+      value: 3.0
+      unit: mm
+    gap:
+      value: 15.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      required_gap:
+        value: 18.248
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.21653333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9405-V3
+  title: Steel mullion, open section
+  kind: hand_calculation
+  source: 12·10⁻⁶·60·6000 = 4.32 mm.
+  inputs:
+    length:
+      value: 6000.0
+      unit: mm
+    temperature_change:
+      value: 60.0
+      unit: delta_degC
+    tolerance:
+      value: 2.0
+      unit: mm
+    shortening:
+      value: 3.0
+      unit: mm
+    section: open
+    expansion:
+      value: 1.2e-05
+      unit: 1/K
+  expect:
+    no_warnings: true
+    results:
+      thermal_movement:
+        value: 4.32
+        unit: mm
+        rel_tol: 1.0e-06
+      required_gap:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9405-B1
+  title: Gap and sleeve at their limits
+  kind: boundary
+  source: 15 mm and 250 mm.
+  inputs:
+    length:
+      value: 3600.0
+      unit: mm
+    temperature_change:
+      value: 80.0
+      unit: delta_degC
+    tolerance:
+      value: 2.0
+      unit: mm
+    shortening:
+      value: 3.0
+      unit: mm
+    gap:
+      value: 15.0
+      unit: mm
+    sleeve_length:
+      value: 250.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9405-R1
+  title: Sleeve in an open section
+  kind: reject
+  source: The rule is for closed mullions.
+  inputs:
+    length:
+      value: 3600.0
+      unit: mm
+    temperature_change:
+      value: 80.0
+      unit: delta_degC
+    tolerance:
+      value: 2.0
+      unit: mm
+    shortening:
+      value: 3.0
+      unit: mm
+    section: open
+    sleeve_length:
+      value: 250.0
+      unit: mm
+  expect_error: invalid_value

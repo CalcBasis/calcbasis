@@ -1,0 +1,119 @@
+calculation: mechanical/A-9503
+cases:
+- id: A-9503-V1
+  title: Panels of 400 and 1200 mm
+  kind: hand_calculation
+  source: 400/400 = 1 mm.
+  inputs:
+    part: panel
+    span:
+      value: 400.0
+      unit: mm
+    deflection:
+      value: 0.42
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9503-V2
+  title: Waler of 800 mm, sum for fair-faced concrete
+  kind: published
+  source: 'JGJ 386-2016, worked example in the commentary of 4.3.2: 1.20 mm of 800/500 = 1.6 mm. The sum 0.42 +
+    0.9 + 1.2 = 2.52 mm is above 2 mm.'
+  inputs:
+    part: waler
+    span:
+      value: 800.0
+      unit: mm
+    deflection:
+      value: 1.2
+      unit: mm
+    finish: fair_faced
+    parts:
+    - amount:
+        value: 0.42
+        unit: mm
+    - amount:
+        value: 0.9
+        unit: mm
+    - amount:
+        value: 1.2
+        unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      limit:
+        value: 1.6
+        unit: mm
+        rel_tol: 1.0e-06
+      total:
+        value: 2.52
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.26
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9503-V3
+  title: Prop of 2.8 m, plain concrete
+  kind: hand_calculation
+  source: 2.8 mm and 3 mm.
+  inputs:
+    part: prop
+    span:
+      value: 2800.0
+      unit: mm
+    finish: plain
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 2.8
+        unit: mm
+        rel_tol: 1.0e-06
+      total_limit:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9503-B1
+  title: Panel of 600 mm
+  kind: boundary
+  source: 600/400 is exactly 1.5 mm.
+  inputs:
+    part: panel
+    span:
+      value: 600.0
+      unit: mm
+    deflection:
+      value: 1.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9503-R1
+  title: Unknown part
+  kind: reject
+  source: tie has no limit.
+  inputs:
+    part: tie
+    span:
+      value: 800.0
+      unit: mm
+  expect_error: invalid_value

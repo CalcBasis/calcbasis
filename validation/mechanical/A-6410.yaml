@@ -1,0 +1,164 @@
+calculation: mechanical/A-6410
+cases:
+- id: A-6410-V1
+  title: Butt weld without run-off plates
+  kind: hand_calculation
+  source: 200 − 2·12 = 176 mm; 50·176·8 = 70.4 kN.
+  inputs:
+    weld: butt
+    length:
+      value: 200.0
+      unit: mm
+    weld_stress:
+      value: 50.0
+      unit: MPa
+    thickness:
+      value: 8.0
+      unit: mm
+    weld_width:
+      value: 12.0
+      unit: mm
+    force:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 176.0
+        unit: mm
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 70.4
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.852272727
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6410-V2
+  title: Two side fillet welds
+  kind: hand_calculation
+  source: 200 − 2·2·6 = 176; weld 30·4.2·176 = 22.18; parent 28·6.6·176 = 32.52 kN.
+  inputs:
+    weld: fillet
+    length:
+      value: 200.0
+      unit: mm
+    weld_stress:
+      value: 30.0
+      unit: MPa
+    leg:
+      value: 6.0
+      unit: mm
+    welds:
+      value: 2
+      unit: '1'
+    parent_stress:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 176.0
+        unit: mm
+        rel_tol: 1.0e-06
+      throat:
+        value: 4.2
+        unit: mm
+        rel_tol: 1.0e-06
+      weld_load:
+        value: 22.176
+        unit: kN
+        rel_tol: 1.0e-06
+      parent_load:
+        value: 32.5248
+        unit: kN
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 22.176
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6410-V3
+  title: Parent metal governs
+  kind: hand_calculation
+  source: 60·0.7 = 42 against 35·1.1 = 38.5 per mm of leg.
+  inputs:
+    weld: fillet
+    length:
+      value: 112.0
+      unit: mm
+    weld_stress:
+      value: 60.0
+      unit: MPa
+    leg:
+      value: 6.0
+      unit: mm
+    parent_stress:
+      value: 35.0
+      unit: MPa
+    force:
+      value: 25.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      permissible_load:
+        value: 23.1
+        unit: kN
+        rel_tol: 1.0e-06
+      weld_load:
+        value: 25.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6410-B1
+  title: Butt weld with run-off plates
+  kind: boundary
+  source: The whole length counts.
+  inputs:
+    weld: butt
+    length:
+      value: 200.0
+      unit: mm
+    weld_stress:
+      value: 50.0
+      unit: MPa
+    thickness:
+      value: 8.0
+      unit: mm
+    run_off_plates: 'yes'
+    force:
+      value: 80.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6410-R1
+  title: Fillet weld shorter than its ends
+  kind: reject
+  source: 10 − 12 mm.
+  inputs:
+    weld: fillet
+    length:
+      value: 10.0
+      unit: mm
+    weld_stress:
+      value: 30.0
+      unit: MPa
+    leg:
+      value: 6.0
+      unit: mm
+    parent_stress:
+      value: 28.0
+      unit: MPa
+  expect_error: invalid_value

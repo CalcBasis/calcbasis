@@ -682,6 +682,18 @@ import SocketFooting from './SocketFooting.astro';
 import StarterBars from './StarterBars.astro';
 import EmbeddedPlate from './EmbeddedPlate.astro';
 import SlabBars from './SlabBars.astro';
+import AluBimetal from './AluBimetal.astro';
+import AluExtrusion from './AluExtrusion.astro';
+import AluCells from './AluCells.astro';
+import AluPlatePressure from './AluPlatePressure.astro';
+import AluDome from './AluDome.astro';
+import AluTrussTypes from './AluTrussTypes.astro';
+import AluSleeve from './AluSleeve.astro';
+import AluThermalBreak from './AluThermalBreak.astro';
+import AluFormPanel from './AluFormPanel.astro';
+import AluFormCorner from './AluFormCorner.astro';
+import AluWaler from './AluWaler.astro';
+import AluFormStability from './AluFormStability.astro';
 import type { FigureName } from '../../lib/figures';
 interface Props { figure: FigureName; labels: Record<string, string>; cone?: boolean }
 const { figure, labels, cone } = Astro.props;
@@ -691,7 +703,7 @@ const all = { 'bolted-joint': BoltedJoint, 'thread-profile': ThreadProfile, 'fil
   'eccentric-joint': EccentricJoint, 'gasket-flange': GasketFlange, 'pipe-bend': PipeBend, 'pipe-blank': PipeBlank, 'moody-chart': MoodyChart,
   'pipe-anchors': PipeAnchors, 'surge-line': SurgeLine, 'guided-cantilever': GuidedCantilever, 'expansion-loop': ExpansionLoop, 'flex-layout': FlexLayout,
   'pipe-span': PipeSpan, 'insulated-pipe': InsulatedPipe, 'pump-suction': PumpSuction, 'nozzle': Nozzle, 'relief-valve': ReliefValve,
-  'i-section': ISection, 'box-section': BoxSection, 'column-buckling': ColumnBuckling, 'beam-ltb': BeamLtb, 'alu-haz': AluHaz, 'alu-plates': AluPlates, 'alu-plate-stress': AluPlateStress, 'alu-channel': AluChannel, 'alu-load-height': AluLoadHeight, 'alu-weld-section': AluWeldSection, 'alu-ribs': AluRibs, 'alu-truss-lengths': AluTrussLengths, 'alu-panel': AluPanel, 'alu-clip': AluClip, 'alu-curve': AluCurve, 'alu-web-load': AluWebLoad, 'alu-sn': AluSn, 'alu-hot-strength': AluHotStrength, 'alu-fire-heating': AluFireHeating, 'alu-fire-section': AluFireSection, 'alu-sheet-screw': AluSheetScrew, 'alu-stagger': AluStagger, 'alu-built-up': AluBuiltUp, 'alu-shear-lag': AluShearLag, 'alu-girder': AluGirder, 'alu-rib-plate': AluRibPlate, 'alu-pin': AluPin, 'alu-shell': AluShell, 'alu-mullion': AluMullion, 'alu-transom': AluTransom, 'alu-spans': AluSpans, 'alu-railing': AluRailing, 'alu-roof-move': AluRoofMove, 'alu-folded-flange': AluFoldedFlange,
+  'i-section': ISection, 'box-section': BoxSection, 'column-buckling': ColumnBuckling, 'beam-ltb': BeamLtb, 'alu-haz': AluHaz, 'alu-plates': AluPlates, 'alu-plate-stress': AluPlateStress, 'alu-channel': AluChannel, 'alu-load-height': AluLoadHeight, 'alu-weld-section': AluWeldSection, 'alu-ribs': AluRibs, 'alu-truss-lengths': AluTrussLengths, 'alu-panel': AluPanel, 'alu-clip': AluClip, 'alu-curve': AluCurve, 'alu-web-load': AluWebLoad, 'alu-sn': AluSn, 'alu-hot-strength': AluHotStrength, 'alu-fire-heating': AluFireHeating, 'alu-fire-section': AluFireSection, 'alu-sheet-screw': AluSheetScrew, 'alu-stagger': AluStagger, 'alu-built-up': AluBuiltUp, 'alu-shear-lag': AluShearLag, 'alu-girder': AluGirder, 'alu-rib-plate': AluRibPlate, 'alu-pin': AluPin, 'alu-bimetal': AluBimetal, 'alu-extrusion': AluExtrusion, 'alu-cells': AluCells, 'alu-plate-pressure': AluPlatePressure, 'alu-dome': AluDome, 'alu-truss-types': AluTrussTypes, 'alu-sleeve': AluSleeve, 'alu-thermal-break': AluThermalBreak, 'alu-form-panel': AluFormPanel, 'alu-form-corner': AluFormCorner, 'alu-waler': AluWaler, 'alu-form-stability': AluFormStability, 'alu-shell': AluShell, 'alu-mullion': AluMullion, 'alu-transom': AluTransom, 'alu-spans': AluSpans, 'alu-railing': AluRailing, 'alu-roof-move': AluRoofMove, 'alu-folded-flange': AluFoldedFlange,
   'footing-pressure': FootingPressure, 'footing-depth': FootingDepth, 'rock-footing': RockFooting, 'weak-layer': WeakLayer, 'plain-footing': PlainFooting, 'wall-footing': WallFooting, 'footing-punch': FootingPunch, 'footing-shear': FootingShear, 'footing-moment': FootingMoment, 'footing-bars': FootingBars, 'footing-details': FootingDetails,
   'footing-weight': FootingWeight, 'column-loads': ColumnLoads, 'round-base': RoundBase, 'ring-base': RingBase, 'octagon-base': OctagonBase, 'effective-area': EffectiveArea, 'lift-off': LiftOff, 'footing-forces': FootingForces, 'slope-edge': SlopeEdge, 'uplift-cone': UpliftCone, 'floating-basement': FloatingBasement, 'top-bars': TopBars,
   'soil-column': SoilColumn, 'point-load': PointLoad, 'stress-below': StressBelow, 'load-spread': LoadSpread, 'settlement-layers': SettlementLayers, 'neighbour-footings': NeighbourFootings, 'settlement-dish': SettlementDish, 'strain-influence': StrainInfluence, 'clay-layer': ClayLayer,

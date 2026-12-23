@@ -1,0 +1,301 @@
+calculation: mechanical/A-6104
+cases:
+- id: A-6104-V1
+  title: Lap joint with aluminium rivets
+  kind: hand_calculation
+  source: Shear 0.6·200·86.590/1.25 = 8.3127 kN; bearing 2.5·0.76923·260·10·6/1.25 = 24 kN; 50/8.3127 = 6.01 gives
+    7 rivets.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    material: aluminium
+    diameter:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 10.5
+      unit: mm
+    rivet_strength:
+      value: 200.0
+      unit: MPa
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    grip_length:
+      value: 12.0
+      unit: mm
+    plate_strength:
+      value: 260.0
+      unit: MPa
+    end_distance:
+      value: 31.5
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+    rivets:
+      value: 7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 8.31265416
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      rivets_needed:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.859275149
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6104-V2
+  title: Countersunk steel rivets
+  kind: hand_calculation
+  source: 'Shear ×0.7 with 400 MPa: 11.638 kN; bearing on 6 − 2.5/2 = 4.75 mm: 2.5·1·260·47.5/1.25 = 24.7 kN.'
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    material: steel
+    diameter:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 10.5
+      unit: mm
+    rivet_strength:
+      value: 400.0
+      unit: MPa
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    grip_length:
+      value: 12.0
+      unit: mm
+    plate_strength:
+      value: 260.0
+      unit: MPa
+    end_distance:
+      value: 31.5
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+    head: countersunk
+    countersink_depth:
+      value: 2.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 11.6377158
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 24.7
+        unit: kN
+        rel_tol: 1.0e-06
+      rivets_needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6104-V3
+  title: Close spacing and long grip
+  kind: hand_calculation
+  source: α_b = 21/31.5 − 0.25 = 0.41667; k_1 = 1.4·21/10.5 − 1.7 = 1.1; bearing 5.72 kN rules; grip 5·d is above
+    4.5·d.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    material: aluminium
+    diameter:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 10.5
+      unit: mm
+    rivet_strength:
+      value: 200.0
+      unit: MPa
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    grip_length:
+      value: 50.0
+      unit: mm
+    plate_strength:
+      value: 260.0
+      unit: MPa
+    end_distance:
+      value: 31.5
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+    pitch:
+      value: 21.0
+      unit: mm
+    row_spacing:
+      value: 21.0
+      unit: mm
+    joint: other
+    shear_planes:
+      value: 2
+      unit: '1'
+  expect:
+    warnings:
+    - grip_too_long
+    results:
+      resistance:
+        value: 5.72
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 16.6253083
+        unit: kN
+        rel_tol: 1.0e-06
+      rivets_needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grip_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6104-V4
+  title: The same grip closed by a press
+  kind: hand_calculation
+  source: 6.5·10 = 65 mm.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    material: aluminium
+    diameter:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 10.5
+      unit: mm
+    rivet_strength:
+      value: 200.0
+      unit: MPa
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    grip_length:
+      value: 50.0
+      unit: mm
+    plate_strength:
+      value: 260.0
+      unit: MPa
+    end_distance:
+      value: 31.5
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+    riveting: press
+  expect:
+    no_warnings: true
+    results:
+      grip_limit:
+        value: 65.0
+        unit: mm
+        rel_tol: 1.0e-06
+      rivets_needed:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6104-B1
+  title: Force of exactly three rivets
+  kind: boundary
+  source: 3·F_Rd.
+  inputs:
+    force:
+      value: 24.9379624842
+      unit: kN
+    material: aluminium
+    diameter:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 10.5
+      unit: mm
+    rivet_strength:
+      value: 200.0
+      unit: MPa
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    grip_length:
+      value: 12.0
+      unit: mm
+    plate_strength:
+      value: 260.0
+      unit: MPa
+    end_distance:
+      value: 31.5
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+    rivets:
+      value: 3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      rivets_needed:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6104-R1
+  title: Countersunk aluminium rivet
+  kind: reject
+  source: The rule covers steel only.
+  inputs:
+    force:
+      value: 5.0
+      unit: kN
+    material: aluminium
+    diameter:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 10.5
+      unit: mm
+    rivet_strength:
+      value: 200.0
+      unit: MPa
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    grip_length:
+      value: 12.0
+      unit: mm
+    plate_strength:
+      value: 260.0
+      unit: MPa
+    end_distance:
+      value: 31.5
+      unit: mm
+    edge_distance:
+      value: 20.0
+      unit: mm
+    head: countersunk
+  expect_error: out_of_scope

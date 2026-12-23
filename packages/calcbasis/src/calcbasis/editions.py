@@ -85,6 +85,13 @@ EDITIONS: tuple[Edition, ...] = (
         "https://www.aisc.org/standards",
         "2026-12-23",
     ),
+    Edition(
+        "Specifications for Aluminum Structures, 1967",
+        r"Specifications for Aluminum Structures ?(?:\([^)]*\))?, first edition, 1967\b",
+        "Aluminum Design Manual, Part I: Specification for Aluminum Structures, 2026",
+        "https://webstore.ansi.org/standards/aa/aaadm2020",
+        "2026-12-23",
+    ),
     Edition("AISI S100-16", r"AISI S100-16\b", "ANSI/SDI AISI S100-24", "https://sdi.org/2025/03/05/", "2026-12-23"),
     Edition(
         "AISI S310-20",

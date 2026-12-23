@@ -1,0 +1,150 @@
+calculation: mechanical/A-4301
+cases:
+- id: A-4301-V1
+  title: Tie with bending
+  kind: hand_calculation
+  source: 40/139 + 80/154.
+  inputs:
+    load: tension
+    axial_stress:
+      value: 40.0
+      unit: MPa
+    axial_permissible:
+      value: 139.0
+      unit: MPa
+    bending_stress:
+      value: 80.0
+      unit: MPa
+    bending_permissible:
+      value: 154.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.807250304
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_bending:
+        value: 109.683453
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-4301-V2
+  title: Strut with bending
+  kind: hand_calculation
+  source: p_e = π²·68900/50² = 272.0; growth 1/(1 − 27.2/272) = 1.111.
+  inputs:
+    load: compression
+    axial_stress:
+      value: 27.2006297294
+      unit: MPa
+    axial_permissible:
+      value: 100.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    bending_permissible:
+      value: 120.0
+      unit: MPa
+    slenderness:
+      value: 50.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      euler_stress:
+        value: 272.006297
+        unit: MPa
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.827561853
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4301-V3
+  title: Overloaded strut
+  kind: hand_calculation
+  source: 0.6 + growth·0.5.
+  inputs:
+    load: compression
+    axial_stress:
+      value: 60.0
+      unit: MPa
+    axial_permissible:
+      value: 100.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    bending_permissible:
+      value: 120.0
+      unit: MPa
+    slenderness:
+      value: 50.0
+      unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.24150523
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4301-B1
+  title: No bending
+  kind: boundary
+  source: U = f_a/p_a.
+  inputs:
+    load: compression
+    axial_stress:
+      value: 50.0
+      unit: MPa
+    axial_permissible:
+      value: 100.0
+      unit: MPa
+    bending_stress:
+      value: 0.0
+      unit: MPa
+    bending_permissible:
+      value: 120.0
+      unit: MPa
+    slenderness:
+      value: 50.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-4301-R1
+  title: Axial stress above the Euler stress
+  kind: reject
+  source: 'λ = 200: p_e = 17 N/mm².'
+  inputs:
+    load: compression
+    axial_stress:
+      value: 20.0
+      unit: MPa
+    axial_permissible:
+      value: 100.0
+      unit: MPa
+    bending_stress:
+      value: 10.0
+      unit: MPa
+    bending_permissible:
+      value: 120.0
+      unit: MPa
+    slenderness:
+      value: 200.0
+      unit: '1'
+  expect_error: out_of_scope

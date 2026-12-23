@@ -1,0 +1,190 @@
+calculation: mechanical/A-6412
+cases:
+- id: A-6412-V1
+  title: Full-strength T-joint in tension
+  kind: cross_check
+  source: n = 10·165/1.25 = 1320 N/mm; the throat that brings the directional method to 1, found by bisection.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 190.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      throat:
+        value: 6.14066415
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_used:
+        value: 1320.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      plate_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6412-V2
+  title: Full shear along the weld
+  kind: hand_calculation
+  source: v = 1320/√3; a = √3·v/(2·152) = 1320/304 = 4.342 mm, leg 6.141 mm.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 190.0
+      unit: MPa
+    direction: along
+  expect:
+    no_warnings: true
+    results:
+      throat:
+        value: 4.34210526
+        unit: mm
+        rel_tol: 1.0e-06
+      leg:
+        value: 6.14066415
+        unit: mm
+        rel_tol: 1.0e-06
+      leg_fusion_face:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6412-V3
+  title: Given forces, strong weld metal
+  kind: cross_check
+  source: 400 N/mm across and 300 N/mm along.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 190.0
+      unit: MPa
+    tension:
+      value: 400.0
+      unit: N/mm
+    shear:
+      value: 300.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      throat:
+        value: 2.52669268
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_utilization:
+        value: 0.496775646
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6412-V4
+  title: Weld on one side, too much force for the plate
+  kind: hand_calculation
+  source: a = √2·1400/152; plate 1400/1320.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 190.0
+      unit: MPa
+    tension:
+      value: 1400.0
+      unit: N/mm
+    sides: one
+  expect:
+    warnings:
+    - one_sided
+    - limit_exceeded
+    results:
+      throat:
+        value: 13.0256512
+        unit: mm
+        rel_tol: 1.0e-06
+      plate_utilization:
+        value: 1.06060606
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6412-V5
+  title: Soft plate rules the leg in shear
+  kind: hand_calculation
+  source: 'f_w = 400 MPa: the throat needs 660/320 = 2.0625 mm, the fusion face 5 mm.'
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 400.0
+      unit: MPa
+    direction: along
+  expect:
+    no_warnings: true
+    results:
+      leg:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      throat_weld_metal:
+        value: 2.0625
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6412-B1
+  title: Both limits meet
+  kind: boundary
+  source: With f_w = √2·√2·165/1 = 330 MPa in tension the leg is 10 mm from the throat and 5 mm from the fusion
+    face; with 660 MPa both give 5 mm.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 660.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      leg:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      leg_fusion_face:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6412-R1
+  title: No weld strength
+  kind: reject
+  source: 0 MPa.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    haz_strength:
+      value: 165.0
+      unit: MPa
+    weld_strength:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope

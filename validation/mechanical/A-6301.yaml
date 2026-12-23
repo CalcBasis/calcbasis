@@ -1,0 +1,276 @@
+calculation: mechanical/A-6301
+cases:
+- id: A-6301-V1
+  title: Single shear
+  kind: hand_calculation
+  source: 80·113.1 = 9.05 kN; 200·12·8 = 19.2 kN.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: single
+    hole: close
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 24.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+    force:
+      value: 30.0
+      unit: kN
+    count:
+      value: 4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shear_load:
+        value: 9.04778684
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 19.2
+        unit: kN
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 9.04778684
+        unit: kN
+        rel_tol: 1.0e-06
+      fasteners:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.828931995
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6301-V2
+  title: Double shear with play, short edge
+  kind: hand_calculation
+  source: Shear 0.9·2·9.05; bearing 1.1·0.875·19.2.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: double
+    hole: clearance
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 21.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_load:
+        value: 16.2860163
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 18.48
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6301-V3
+  title: Long grip and packing
+  kind: hand_calculation
+  source: 'g − 4·d = 3 mm: 1.02; packing 12 mm: 1.08.'
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: single
+    hole: close
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 24.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+    grip:
+      value: 51.0
+      unit: mm
+    packing:
+      value: 12.0
+      unit: mm
+    force:
+      value: 24.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      grip_factor:
+        value: 1.02
+        unit: '1'
+        rel_tol: 1.0e-06
+      packing_factor:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      fasteners:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6301-V4
+  title: Countersunk bolt in tension
+  kind: hand_calculation
+  source: c/2 = 2 mm not in bearing; tension 2/3·60·80.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: single
+    hole: close
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 24.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+    countersink_depth:
+      value: 4.0
+      unit: mm
+    tension_force:
+      value: 4.0
+      unit: kN
+    root_area:
+      value: 80.0
+      unit: mm**2
+    tension_permissible:
+      value: 60.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      bearing_load:
+        value: 14.4
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_load:
+        value: 3.2
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6301-V5
+  title: Sheared edge
+  kind: hand_calculation
+  source: 30/(24 + 3) is above 1; at 24 mm 24/27.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: single
+    hole: close
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 24.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+    edge: sheared
+  expect:
+    no_warnings: true
+    results:
+      edge_factor:
+        value: 0.888888889
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6301-B1
+  title: Smallest edge distance
+  kind: boundary
+  source: 'e = 1.5·d: 0.75.'
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: single
+    hole: close
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 18.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      edge_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_load:
+        value: 14.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6301-R1
+  title: Too close to the edge
+  kind: reject
+  source: 15 mm is below 18 mm.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: mm
+    planes: single
+    hole: close
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    edge_distance:
+      value: 15.0
+      unit: mm
+    shear_permissible:
+      value: 80.0
+      unit: MPa
+    bearing_permissible:
+      value: 200.0
+      unit: MPa
+  expect_error: out_of_scope

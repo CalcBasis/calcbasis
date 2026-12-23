@@ -1,0 +1,275 @@
+calculation: mechanical/A-9412
+cases:
+- id: A-9412-V1
+  title: Two screws with an offset load
+  kind: hand_calculation
+  source: '1 kN at 30 mm: 0.5 kN each, and 30/40 = 0.75 kN from the torque at right angles: √(0.25 + 0.5625).'
+  inputs:
+    joint: transom
+    fasteners:
+    - x:
+        value: 0.0
+        unit: mm
+      y:
+        value: -20.0
+        unit: mm
+    - x:
+        value: 0.0
+        unit: mm
+      y:
+        value: 20.0
+        unit: mm
+    load_x:
+      value: 30.0
+      unit: mm
+    load_y:
+      value: 0.0
+      unit: mm
+    diameter:
+      value: 5.0
+      unit: mm
+    fastener_shear_strength:
+      value: 200.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    force_y:
+      value: -1.0
+      unit: kN
+    bracket_thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      fastener_force:
+        value: 0.901387819
+        unit: kN
+        rel_tol: 1.0e-06
+      torque:
+        value: -0.03
+        unit: kN*m
+        rel_tol: 1.0e-06
+      polar_sum:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 3.92699082
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 2.775
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.324824439
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9412-V2
+  title: Four bolts to the building
+  kind: cross_check
+  source: 'Forces as complex numbers: F/n + i·T·z/Σ|z|².'
+  inputs:
+    joint: building
+    fasteners:
+    - x:
+        value: -30.0
+        unit: mm
+      y:
+        value: -40.0
+        unit: mm
+    - x:
+        value: 30.0
+        unit: mm
+      y:
+        value: -40.0
+        unit: mm
+    - x:
+        value: -30.0
+        unit: mm
+      y:
+        value: 40.0
+        unit: mm
+    - x:
+        value: 30.0
+        unit: mm
+      y:
+        value: 40.0
+        unit: mm
+    load_x:
+      value: 80.0
+      unit: mm
+    load_y:
+      value: 15.0
+      unit: mm
+    diameter:
+      value: 12.0
+      unit: mm
+    fastener_shear_strength:
+      value: 200.0
+      unit: MPa
+    thickness:
+      value: 6.0
+      unit: mm
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    force_x:
+      value: 12.0
+      unit: kN
+    force_y:
+      value: -5.0
+      unit: kN
+    core_diameter:
+      value: 10.36
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      fastener_force:
+        value: 6.10266335
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 16.8592941
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9412-V3
+  title: One thin bolt to the building
+  kind: hand_calculation
+  source: The detail rules ask for two bolts of 10 mm.
+  inputs:
+    joint: building
+    fasteners:
+    - x:
+        value: 0.0
+        unit: mm
+      y:
+        value: 0.0
+        unit: mm
+    load_x:
+      value: 0.0
+      unit: mm
+    load_y:
+      value: 0.0
+      unit: mm
+    diameter:
+      value: 8.0
+      unit: mm
+    fastener_shear_strength:
+      value: 200.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    force_y:
+      value: -2.0
+      unit: kN
+  expect:
+    warnings:
+    - too_few_bolts
+    - small_bolts
+    results:
+      fastener_force:
+        value: 2.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9412-B1
+  title: Bearing just reached
+  kind: boundary
+  source: 2·2.775 kN on two screws, no torque.
+  inputs:
+    joint: transom
+    fasteners:
+    - x:
+        value: 0.0
+        unit: mm
+      y:
+        value: -20.0
+        unit: mm
+    - x:
+        value: 0.0
+        unit: mm
+      y:
+        value: 20.0
+        unit: mm
+    load_x:
+      value: 0.0
+      unit: mm
+    load_y:
+      value: 0.0
+      unit: mm
+    diameter:
+      value: 5.0
+      unit: mm
+    fastener_shear_strength:
+      value: 200.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    force_y:
+      value: 5.55
+      unit: kN
+    bracket_thickness:
+      value: 3.0
+      unit: mm
+    shear_planes:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9412-R1
+  title: Torque on one screw
+  kind: reject
+  source: One screw turns.
+  inputs:
+    joint: transom
+    fasteners:
+    - x:
+        value: 0.0
+        unit: mm
+      y:
+        value: 0.0
+        unit: mm
+    load_x:
+      value: 30.0
+      unit: mm
+    load_y:
+      value: 0.0
+      unit: mm
+    diameter:
+      value: 5.0
+      unit: mm
+    fastener_shear_strength:
+      value: 200.0
+      unit: MPa
+    thickness:
+      value: 3.0
+      unit: mm
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    force_y:
+      value: 1.0
+      unit: kN
+    bracket_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: invalid_value

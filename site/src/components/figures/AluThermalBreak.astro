@@ -1,0 +1,20 @@
+---
+/** Mullion with thermal break. Slots: a (distance of the centroids), e1, e2 (to the outer edges), T (shear flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A profile of two aluminium shells, a small outer one and a large inner one, joined by two plastic strips. The distance of their centroids is marked.">
+  <Defs />
+  <path fill-rule="evenodd" d="M150 30 H290 V60 H150 Z M158 38 V52 H282 V38 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <rect x="176" y="60" width="8" height="34" fill="#14232b" stroke="#14232b" stroke-width="1.8" /><rect x="256" y="60" width="8" height="34" fill="#14232b" stroke="#14232b" stroke-width="1.8" />
+  <path fill-rule="evenodd" d="M150 94 H290 V250 H150 Z M158 102 V242 H282 V102 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="220" cy="45" r="4" fill="#14232b" /><circle cx="220" cy="172" r="4" fill="#14232b" />
+  {l.T && <><line x1="196" y1="64" x2="196" y2="90" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="244" y1="90" x2="244" y2="64" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /></>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M226 45 H360 M226 172 H360 M296 30 H396 M296 250 H396" /><line x1="350" y1="47" x2="350" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="386" y1="8" x2="386" y2="28" marker-end="url(#ah)" /><line x1="386" y1="66" x2="386" y2="47" marker-end="url(#ah)" /><path d="M360 45 H396 M360 172 H396" /><line x1="386" y1="174" x2="386" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.a} x={344} y={114} anchor="end" /><Sym s={l.e1} x={396} y={42} /><Sym s={l.e2} x={396} y={216} /></g>
+  <g class="sym load"><Sym s={l.T} x={220} y={82} anchor="middle" /></g>
+</svg>

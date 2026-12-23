@@ -1,0 +1,182 @@
+calculation: mechanical/A-9502
+cases:
+- id: A-9502-V1
+  title: Example of the code
+  kind: published
+  source: 'JGJ 386-2016, worked example in the commentary of 4.3.4: 6.36 kN/m, 0.636 kN·m/m, 152.64 N/mm² for 10.6
+    kN/m² and panels of 1.2 m.'
+  inputs:
+    thickness:
+      value: 5.0
+      unit: mm
+    arm:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    pressure:
+      value: 10.6
+      unit: kPa
+    panel_span:
+      value: 1200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      edge_force:
+        value: 6.36
+        unit: N/mm
+        rel_tol: 1.0e-06
+      moment:
+        value: 636.0
+        unit: N*mm/mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 152.64
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.7632
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9502-V2
+  title: Needed thickness
+  kind: hand_calculation
+  source: 'P = 10 N/mm: M = 1000, t = √(6000/200) = 5.477 mm.'
+  inputs:
+    thickness:
+      value: 5.0
+      unit: mm
+    arm:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    edge_load:
+      value: 10.0
+      unit: N/mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      required_thickness:
+        value: 5.47722558
+        unit: mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 240.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9502-V3
+  title: Props at 1.2 m under a beam of 500 mm
+  kind: hand_calculation
+  source: 1200/1300 rules; two props.
+  inputs:
+    thickness:
+      value: 5.0
+      unit: mm
+    arm:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    edge_load:
+      value: 5.0
+      unit: N/mm
+    prop_spacing:
+      value: 1200.0
+      unit: mm
+    beam_width:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      props_under_beam:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.923076923
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9502-V4
+  title: Beam of 800 mm
+  kind: hand_calculation
+  source: The code leaves out 700 to 1000 mm.
+  inputs:
+    thickness:
+      value: 5.0
+      unit: mm
+    arm:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    edge_load:
+      value: 5.0
+      unit: N/mm
+    beam_width:
+      value: 800.0
+      unit: mm
+  expect:
+    warnings:
+    - between_rules
+    results:
+      props_under_beam:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9502-B1
+  title: Props at 1300 mm, beam of 350 mm
+  kind: boundary
+  source: Both at the limit.
+  inputs:
+    thickness:
+      value: 5.0
+      unit: mm
+    arm:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    edge_load:
+      value: 5.0
+      unit: N/mm
+    prop_spacing:
+      value: 1300.0
+      unit: mm
+    beam_width:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      props_under_beam:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9502-R1
+  title: No load
+  kind: reject
+  source: Neither edge_load nor pressure.
+  inputs:
+    thickness:
+      value: 5.0
+      unit: mm
+    arm:
+      value: 100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: missing_input
