@@ -14,7 +14,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'crane-equalizer' | 'crane-gantry-frame' | 'crane-overhang-girder' | 'crane-lattice-boom' | 'crane-boom-overlap' | 'crane-luffing-cylinder' | 'crane-a-frame' | 'crane-wall-jib' | 'crane-mast-panel' | 'crane-mast-ties' | 'crane-tie-rods' | 'crane-crawler-pressure' | 'crane-tandem-lift' | 'crane-cableway' | 'crane-friction-bolts' | 'crane-girder-moments' | 'crane-offset-rail' | 'crane-boom-sideways' | 'crane-boom-forces' | 'crane-stepped-boom' | 'crane-mast-foot' | 'crane-load-curve' | 'crane-crawler-mats' | 'crane-portal-corners' | 'crane-girder-frequency' | 'crane-gantry-corners' | 'crane-boom-section' | 'crane-pillar-jib' | 'crane-jib-two-ties' | 'crane-chord-bending' | 'crane-climbing-balance' | 'crane-gin-pole' | 'crane-ballast-range' | 'crane-slewing-ring' | 'crane-trolley-wheels' | 'crane-boom-geometry' | 'crane-mast-sway' | 'crane-jib-single-tie' | 'crane-jib-chords' | 'crane-counterweight' | 'crane-four-ties' | 'crane-guyed-derrick' | 'crane-travel-inertia' | 'crane-slewing' | 'crane-stress' | 'crane-weld-joint' | 'crane-fatigue' | 'crane-panel' | 'crane-strut' | 'crane-built-up' | 'crane-taper' | 'crane-box-stress' | 'crane-wheel-spread' | 'crane-rail-diaphragms' | 'crane-wheel-base' | 'crane-end-carriage' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'crane-equalizer' | 'crane-gantry-frame' | 'crane-overhang-girder' | 'crane-lattice-boom' | 'crane-boom-overlap' | 'crane-luffing-cylinder' | 'crane-a-frame' | 'crane-wall-jib' | 'crane-mast-panel' | 'crane-mast-ties' | 'crane-tie-rods' | 'crane-crawler-pressure' | 'crane-tandem-lift' | 'crane-cableway' | 'crane-friction-bolts' | 'crane-girder-moments' | 'crane-offset-rail' | 'crane-boom-sideways' | 'crane-boom-forces' | 'crane-stepped-boom' | 'crane-mast-foot' | 'crane-load-curve' | 'crane-crawler-mats' | 'crane-portal-corners' | 'crane-load-history' | 'crane-box-section' | 'crane-lattice-section' | 'crane-boom-luffing-plane' | 'crane-column-base' | 'crane-tipping-edges' | 'crane-tipping-load' | 'crane-walkway' | 'crane-girder-frequency' | 'crane-gantry-corners' | 'crane-boom-section' | 'crane-pillar-jib' | 'crane-jib-two-ties' | 'crane-chord-bending' | 'crane-climbing-balance' | 'crane-gin-pole' | 'crane-ballast-range' | 'crane-slewing-ring' | 'crane-trolley-wheels' | 'crane-boom-geometry' | 'crane-mast-sway' | 'crane-jib-single-tie' | 'crane-jib-chords' | 'crane-counterweight' | 'crane-four-ties' | 'crane-guyed-derrick' | 'crane-travel-inertia' | 'crane-slewing' | 'crane-stress' | 'crane-weld-joint' | 'crane-fatigue' | 'crane-panel' | 'crane-strut' | 'crane-built-up' | 'crane-taper' | 'crane-box-stress' | 'crane-wheel-spread' | 'crane-rail-diaphragms' | 'crane-wheel-base' | 'crane-end-carriage' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'footing-pressure' | 'footing-depth' | 'rock-footing' | 'weak-layer' | 'plain-footing' | 'wall-footing' | 'footing-punch' | 'footing-shear' | 'footing-moment' | 'footing-bars' | 'footing-details'
   | 'building-on-layers' | 'frame-settlement' | 'combined-footing' | 'strip-beam' | 'strip-section' | 'tie-beam' | 'socket-footing' | 'starter-bars' | 'embedded-plate' | 'slab-bars' | 'pad-shear' | 'column-dowels' | 'footing-bar-end' | 'punching-moment' | 'inclined-footing' | 'pressure-settlement' | 'tilted-footing' | 'base-depth' | 'frost-depth' | 'rebar-section' | 'slab-shear' | 'local-pressure' | 'rebar-anchorage' | 'phase-block' | 'plasticity-scale' | 'blow-count' | 'oedometer-curve' | 'soil-modulus' | 'bearing-failure' | 'seismic-footing' | 'liquefaction-layers' | 'soil-column' | 'point-load' | 'stress-below' | 'load-spread' | 'settlement-layers' | 'neighbour-footings' | 'settlement-dish' | 'strain-influence' | 'clay-layer' | 'footing-weight' | 'column-loads' | 'round-base' | 'ring-base' | 'octagon-base' | 'effective-area' | 'lift-off' | 'footing-forces' | 'slope-edge' | 'uplift-cone' | 'floating-basement' | 'top-bars'
   | 'wind-profile'
@@ -4157,6 +4157,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'β', hh: 'h_h', x: 'x', pv: 'p_vf', pn: 'p_n', pt: 'p_te' },
     caption: 'The solid presses on the wall and rubs along it on its way down.',
   },
+  'mechanical/K-8101': {
+    figure: 'crane-walkway', title: 'Walkway beam and hand rail',
+    labels: { l: 'l', sp: 's_p', hp: 'h_p', P: 'P', q: 'q', FH: 'F_H' },
+    caption: 'Left the moving load on the walkway, right the side force on the hand rail.',
+  },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
     labels: { h: 'h', Ptop: 'P_top', Pc: 'P_c' },
@@ -4312,6 +4317,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { s1: 'σ_max', s2: 'σ_min', ds: 'Δσ' },
     caption: 'The range between the largest and the smallest stress sets the life of a weld.',
   },
+  'mechanical/K-2208': {
+    figure: 'crane-load-history', title: 'Load history as blocks of stress range',
+    labels: { sm: 'Δσ_max', s: 'Δσ_i', n: 'p_i', se: 'Δσ_e' },
+    caption: 'Each block is a group of lifts. The dashed block has the same number of cycles and the same damage.',
+  },
   'mechanical/K-2301': {
     figure: 'crane-panel', title: 'Panel between stiffeners',
     labels: { a: 'a', b: 'b', t: 't', s1: 'σ_1', s2: 'ψ', tau: 'τ' },
@@ -4346,6 +4356,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-girder-frequency', title: 'Girder and load as two masses',
     labels: { S: 'S', kg: 'k_g', m1: 'm_1', kr: 'k_r', lr: 'l_r', mQ: 'm_Q' },
     caption: 'Left the crane, right the model: the girder is one spring, the ropes are the other.',
+  },
+  'mechanical/K-3002': {
+    figure: 'crane-box-section', title: 'Box girder with unequal plates',
+    labels: { Bo: 'B_o', co: 'c_o', b: 'b', Bu: 'B_u', hw: 'h_w', yc: 'y_c', xc: 'x_c', t1: 't_1', t2: 't_2', to: 't_o', tu: 't_u' },
+    caption: 'The rail stands over the thicker web. The center moves toward the heavier plates.',
   },
   'mechanical/K-3004': {
     figure: 'crane-girder-moments', title: 'Girder with trolley, own weight and a fixed load',
@@ -4417,6 +4432,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L', th: 'θ', be: 'β', T: 'T', FQ: 'F_Q' },
     caption: 'The ropes in red hold the head of the boom. The boom itself is pressed together.',
   },
+  'mechanical/K-4002': {
+    figure: 'crane-lattice-section', title: 'Lattice boom with four chords',
+    labels: { b: 'b', h: 'h', zc: 'z_c', Ac: 'A_c', a: 'α', Ad: 'A_d', Ap: 'A_p' },
+    caption: 'The chords carry bending. The diagonals in red carry shear and make the boom softer.',
+  },
+  'mechanical/K-4003': {
+    figure: 'crane-boom-luffing-plane', title: 'Boom bent by its own weight',
+    labels: { L: 'L', th: 'θ', m: 'm', N: 'N', Mh: 'M_h' },
+    caption: 'The boom sags between foot and head. The axial force then bends it further.',
+  },
   'mechanical/K-4004': {
     figure: 'crane-boom-sideways', title: 'Boom on ropes that moves sideways',
     labels: { L: 'L', N: 'N', T: 'T', S: 'S' },
@@ -4461,6 +4486,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-pillar-jib', title: 'Column and jib under load',
     labels: { a: 'a', H: 'H', P: 'P', q: 'q', M: 'M', d: 'δ', th: 'θ' },
     caption: 'The dashed red line shows the bent crane, much larger than in reality.',
+  },
+  'mechanical/K-4302': {
+    figure: 'crane-column-base', title: 'Column base with a bolt circle',
+    labels: { D: 'D', dc: 'd_c', c: 'c', t: 't', M: 'M', N: 'N', Ft: 'F_t', Fc: 'F_c' },
+    caption: 'The plate stands on nuts. One side of the bolts pulls, the other side presses.',
   },
   'mechanical/K-4305': {
     figure: 'crane-wall-jib', title: 'Jib crane on a column',
@@ -4577,6 +4607,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { l: 'l', x: 'x', f: 'f', h: 'h', P: 'P', S: 'S_max' },
     caption: 'The sag counts from the straight dashed line down to the load. The largest tension acts at the higher support.',
   },
+  'mechanical/K-7001': {
+    figure: 'crane-tipping-edges', title: 'Supports and tipping edges from above',
+    labels: { a: 'a', x: 'x_k', y: 'y_k', mk: 'm_k' },
+    caption: 'The crane falls over a line between two outer supports. The red edge is the nearest to the center.',
+  },
   'mechanical/K-7002': {
     figure: 'crane-tipping', title: 'Tower crane on its tipping lines',
     labels: { mG: 'm_G', af: 'a_f', ar: 'a_r', aP: 'a_P', mP: 'm_P', Mw: 'M_w1' },
@@ -4586,6 +4621,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-mobile', title: 'Mobile crane with its load',
     labels: { mG: 'm_G', aG: 'a_G', aP: 'a_P', b: 'b', mF: 'm_F', mP: 'm_P' },
     caption: 'The crane tips about the front supports when the load moment is larger than the moment of its own mass.',
+  },
+  'mechanical/K-7005': {
+    figure: 'crane-tipping-load', title: 'Mobile crane about its tipping edge',
+    labels: { R: 'R', xb: 'x_b', a: 'a', xG: 'x_G', mG: 'm_G', mb: 'm_b', mK: 'm_K' },
+    caption: 'The crane weight holds. Boom and load tip it about the red edge.',
   },
   'mechanical/K-7013': {
     figure: 'crane-ballast-range', title: 'Crane with ballast and its two tipping edges',
