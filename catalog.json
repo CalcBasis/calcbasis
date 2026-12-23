@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2011,
+    "available": 2015,
     "hosted": 230,
     "planned": 0
   },
@@ -192573,7 +192573,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7114-stud-joist-selection",
       "guidance": "Use this to pick a light steel stud or joist, as in a manufacturer's height or span table. Enter the available strengths of the profile, from its table or from mechanical/G-7118 and mechanical/G-7119. Without axial force it gives the greatest span and spacing. With axial force it checks the height you enter.",
-      "updated": "2026-12-23T00:53:14+00:00",
+      "updated": "2026-12-23T00:54:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -196443,7 +196443,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7124-aisi-distortional-buckling",
       "guidance": "Use this to get the distortional buckling load or moment that mechanical/G-7118 and mechanical/G-7119 ask for. Leave out the sheathing data for a free flange. With sheathing, enter its rigidity, the member spacing and the joint stiffness. Brace distance and end moments raise the result.",
-      "updated": "2026-12-23T00:53:14+00:00",
+      "updated": "2026-12-23T00:54:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -196799,7 +196799,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7125-stud-track-connection",
       "guidance": "Use this for the ends of wind-loaded studs. Choose screwed where both flanges are fixed to the track. Choose deflection track where the head must let the floor move: then enter the gap and the stud spacing. Use the strength as the end strength in mechanical/G-7114.",
-      "updated": "2026-12-23T00:53:14+00:00",
+      "updated": "2026-12-23T00:54:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -197173,7 +197173,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7126-aisi-bearing-stiffener",
       "guidance": "Use this where the web of a joist or beam cripples at a support or under a wall above. Choose the stiffener: fitted, a piece of stud or track, or a clip angle at the rim. Take the web strength without stiffener from mechanical/G-7116.",
-      "updated": "2026-12-23T00:53:14+00:00",
+      "updated": "2026-12-23T00:54:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -197190,6 +197190,1979 @@
         }
       ],
       "featured_case": "G-7126-V1"
+    },
+    {
+      "id": "mechanical/G-7127",
+      "name": "Power-actuated fastener in steel or concrete (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear and tension strength of a power-actuated fastener that holds a cold-formed sheet on steel, and the shear strength of one that holds a framing track on concrete.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "base_material",
+          "description": "What the fastener is driven into.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel",
+            "concrete"
+          ]
+        },
+        {
+          "name": "shank_diameter",
+          "description": "Nominal shank diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 2.69,
+            "hard_min_exclusive": false,
+            "hard_max": 5.23,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "sheet_thickness",
+          "description": "Thickness of the sheet under the head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "sheet_tensile",
+          "description": "Tensile strength of the sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{u1}}"
+        },
+        {
+          "name": "base_thickness",
+          "description": "Thickness of the base steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "base_yield",
+          "description": "Yield stress of the base steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{y2}}"
+        },
+        {
+          "name": "hardness",
+          "description": "Rockwell C hardness of the fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "HRC",
+          "unit": "1",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 52.0,
+            "reason": "AISI S100 names 52 as the hardness for its fixed strength of 1790 MPa.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{HRC}"
+        },
+        {
+          "name": "head",
+          "description": "Head: simple flat head with or without washer, threaded stud, tapered standoff head with a/d_s ≥ 1.6 (tapered_large) or ≥ 1.4 (tapered_small), or collapsible spring washer.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simple",
+            "threaded_stud",
+            "tapered_large",
+            "tapered_small",
+            "spring_washer"
+          ],
+          "default": {
+            "value": "simple",
+            "reason": "The common pin with a flat head."
+          }
+        },
+        {
+          "name": "point_through",
+          "description": "Whether the whole point of the fastener is through the base steel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "The usual condition in beam flanges."
+          }
+        },
+        {
+          "name": "embedded_diameter",
+          "description": "Average diameter in the base steel. The shank diameter if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_ae",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{ae}}"
+        },
+        {
+          "name": "washer_diameter",
+          "description": "Diameter of the head or washer, for pull-over.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_w"
+        },
+        {
+          "name": "pull_out_strength",
+          "description": "Nominal pull-out strength in tension from tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_not",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{not}}"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the fastener to the edge of the sheet or concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "spacing",
+          "description": "Distance between fasteners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "embedment",
+          "description": "Embedment in concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_ET",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{ET}}"
+        },
+        {
+          "name": "concrete_thickness",
+          "description": "Thickness of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "shear",
+          "description": "Required shear per fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only the strength is asked for.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "tension",
+          "description": "Required tension per fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No tension.",
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_shear",
+          "description": "Available shear strength per fastener.",
+          "unit": "kN",
+          "symbol": "P_av",
+          "symbol_latex": "P_{\\mathrm{av}}"
+        },
+        {
+          "name": "available_tension",
+          "description": "Available tension strength per fastener.",
+          "unit": "kN",
+          "symbol": "P_at",
+          "symbol_latex": "P_{\\mathrm{at}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest utilisation.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "fastener_shear",
+          "description": "Nominal shear strength of the fastener.",
+          "unit": "kN",
+          "symbol": "P_nvp",
+          "symbol_latex": "P_{\\mathrm{nvp}}"
+        },
+        {
+          "name": "bearing",
+          "description": "Nominal bearing and tilting strength.",
+          "unit": "kN",
+          "symbol": "P_nb",
+          "symbol_latex": "P_{\\mathrm{nb}}"
+        },
+        {
+          "name": "pull_out_in_shear",
+          "description": "Nominal pull-out strength in shear.",
+          "unit": "kN",
+          "symbol": "P_nos",
+          "symbol_latex": "P_{\\mathrm{nos}}"
+        },
+        {
+          "name": "edge_tearing",
+          "description": "Nominal strength of the sheet at its edge.",
+          "unit": "kN",
+          "symbol": "P_nv",
+          "symbol_latex": "P_{\\mathrm{nv}}"
+        },
+        {
+          "name": "fastener_tension",
+          "description": "Nominal tension strength of the fastener.",
+          "unit": "kN",
+          "symbol": "P_ntp",
+          "symbol_latex": "P_{\\mathrm{ntp}}"
+        },
+        {
+          "name": "pull_over",
+          "description": "Nominal pull-over strength.",
+          "unit": "kN",
+          "symbol": "P_nov",
+          "symbol_latex": "P_{\\mathrm{nov}}"
+        },
+        {
+          "name": "pull_out",
+          "description": "Nominal pull-out strength, as entered.",
+          "unit": "kN",
+          "symbol": "P_no",
+          "symbol_latex": "P_{\\mathrm{no}}"
+        },
+        {
+          "name": "concrete_pull_out",
+          "description": "Nominal shear strength in concrete.",
+          "unit": "kN",
+          "symbol": "P_nc",
+          "symbol_latex": "P_{\\mathrm{nc}}"
+        },
+        {
+          "name": "least_spacing",
+          "description": "Least spacing.",
+          "unit": "mm",
+          "symbol": "s_min",
+          "symbol_latex": "s_{min}"
+        },
+        {
+          "name": "least_edge_distance",
+          "description": "Least edge distance.",
+          "unit": "mm",
+          "symbol": "e_min",
+          "symbol_latex": "e_{min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fastener_tensile_strength",
+          "description": "Tensile strength of the fastener steel.",
+          "unit": "MPa",
+          "symbol": "F_uh",
+          "symbol_latex": "F_{\\mathrm{uh}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_uh = 455·e^(HRC/40) MPa",
+          "latex": "F_{uh} = 455 e^{HRC/40}\\ \\text{MPa}"
+        },
+        {
+          "text": "P_nvp = 0.6·π·d_ae²/4·F_uh, φ = 0.60, 0.55, Ω = 2.65",
+          "latex": "P_{nvp} = 0.6 \\frac{\\pi d_{ae}^2}{4} F_{uh}, \\quad \\phi = 0.60,\\ 0.55, \\quad \\Omega = 2.65"
+        },
+        {
+          "text": "P_nb = α_b·d_s·t_1·F_u1, α_b = 3.2 or 3.7, φ = 0.80, 0.65, Ω = 2.05",
+          "latex": "P_{nb} = \\alpha_b d_s t_1 F_{u1}, \\quad \\phi = 0.80,\\ 0.65, \\quad \\Omega = 2.05"
+        },
+        {
+          "text": "P_nos = d_ae^1.8·t_2^0.2·(F_y2·E²)^(1/3)/30, φ = 0.60, 0.50, Ω = 2.55",
+          "latex": "\\begin{aligned} &P_{nos} = \\frac{d_{ae}^{1.8} t_2^{0.2} (F_{y2} E^2)^{1/3}}{30} \\\\ &\\phi = 0.60,\\ 0.50, \\quad \\Omega = 2.55 \\end{aligned}"
+        },
+        {
+          "text": "P_nv = 1.2·t_1·(e − d_s/2)·F_u1, φ = 0.50, 0.75, Ω = 3.00",
+          "latex": "\\begin{aligned} &P_{nv} = 1.2 t_1 \\left( e - \\frac{d_s}{2} \\right) F_{u1} \\\\ &\\phi = 0.50,\\ 0.75, \\quad \\Omega = 3.00 \\end{aligned}"
+        },
+        {
+          "text": "P_ntp = π·d_ae²/4·F_uh, φ = 0.60, 0.50, Ω = 2.65",
+          "latex": "P_{ntp} = \\frac{\\pi d_{ae}^2}{4} F_{uh}, \\quad \\phi = 0.60,\\ 0.50, \\quad \\Omega = 2.65"
+        },
+        {
+          "text": "P_nov = α_w·t_1·d_w·F_u1, d_w ≤ 15.2 mm, φ = 0.50, 0.40, Ω = 3.00",
+          "latex": "\\begin{aligned} &P_{nov} = \\alpha_w t_1 d_w F_{u1}, \\quad d_w \\le 15.2\\ \\text{mm} \\\\ &\\phi = 0.50,\\ 0.40, \\quad \\Omega = 3.00 \\end{aligned}"
+        },
+        {
+          "text": "P_not from tests, φ = 0.40, 0.30, Ω = 4.00",
+          "latex": "P_{not}\\ \\text{from tests}, \\quad \\phi = 0.40,\\ 0.30, \\quad \\Omega = 4.00"
+        },
+        {
+          "text": "P_nc = 6.45 kN (track on concrete), φ = 0.50, 0.40, Ω = 3.25",
+          "latex": "P_{nc} = 6.45\\ \\text{kN (track on concrete)}, \\quad \\phi = 0.50,\\ 0.40, \\quad \\Omega = 3.25"
+        }
+      ],
+      "assumptions": [
+        "The two values of φ are for LRFD and LSD.",
+        "Pull-out in shear needs a depth of at least 0.6·t_2 in the base steel.",
+        "α_w is 1.5, 1.5, 1.5, 1.25 and 2.0, and α_b is 3.2, 3.2, 3.7, 3.7 and 3.7, in the order of the heads."
+      ],
+      "limitations": [
+        "Sheet up to 1.52 mm, base steel from 2.87 to 19.1 mm. Net section rupture is a separate check with holes of 1.1·d_s.",
+        "Diaphragms follow AISI S310.",
+        "The product approval of the fastener takes precedence."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "J5.1 to J5.4, J6.1, table J6-1, J7.2",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7120",
+        "mechanical/G-7121",
+        "mechanical/G-7125",
+        "mechanical/G-7129"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7127.yaml"
+      },
+      "name_zh": "美标冷弯型钢（AISI S100）：射钉（动力驱动紧固件）在钢和混凝土中的承载力",
+      "keywords": [
+        "power-actuated fastener strength",
+        "powder-actuated pin steel deck",
+        "PAF pull-over pull-out shear AISI S100 J5",
+        "shot pin track to concrete",
+        "nail gun fastener steel beam",
+        "射钉 承载力",
+        "射钉 压型钢板 钢梁 抗剪",
+        "龙骨 射钉 混凝土 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7127-power-actuated-fastener",
+      "guidance": "Use this for pins shot through steel deck or framing into a steel beam, and for framing track pinned to concrete. For tension also enter the washer diameter and a tested pull-out strength, since the specification gives no formula for it. Compare the result with the approval of the product.",
+      "updated": "2026-12-23T00:59:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7127-V1"
+    },
+    {
+      "id": "mechanical/G-7128",
+      "name": "Cold-formed steel member under combined forces (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Interaction checks for a cold-formed steel member: compression with bending about two axes, tension with bending, and bending with torsion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "action",
+          "description": "Compression with bending, tension with bending, or bending with torsion.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension",
+            "torsion"
+          ]
+        },
+        {
+          "name": "axial_force",
+          "description": "Required axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Available strength for this axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "moment_x",
+          "description": "Required moment about the x axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moment about this axis.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_y",
+          "description": "Required moment about the y axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moment about this axis.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "moment_strength_x",
+          "description": "Available moment strength about x. For torsion, that at F_n = F_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ax",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{ax}}"
+        },
+        {
+          "name": "moment_strength_y",
+          "description": "Available moment strength about y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ay",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{ay}}"
+        },
+        {
+          "name": "tension_moment_strength_x",
+          "description": "φ_b·S_ft·F_y or S_ft·F_y/Ω_b about x, for the tension fibre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_axt",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{axt}}"
+        },
+        {
+          "name": "tension_moment_strength_y",
+          "description": "The same about y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ayt",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{ayt}}"
+        },
+        {
+          "name": "buckling_load_x",
+          "description": "π²·E·I_x/(K_1·L)², to amplify a first-order moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ex",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ex}}"
+        },
+        {
+          "name": "buckling_load_y",
+          "description": "π²·E·I_y/(K_1·L)², to amplify a first-order moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ey",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ey}}"
+        },
+        {
+          "name": "moment_coefficient_x",
+          "description": "C_m about x: 0.6 − 0.4·M_1/M_2 with end moments only, 1.0 with loads between the supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_mx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "On the safe side, and right for loads between the supports.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{mx}"
+        },
+        {
+          "name": "moment_coefficient_y",
+          "description": "C_m about y: 0.6 − 0.4·M_1/M_2 with end moments only, 1.0 with loads between the supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_my",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "On the safe side, and right for loads between the supports.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{my}"
+        },
+        {
+          "name": "bending_stress_extreme",
+          "description": "Bending stress at the extreme fibre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_bmax",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{b,max}"
+        },
+        {
+          "name": "bending_stress_local",
+          "description": "Bending stress where the sum with the torsional warping stress is largest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "torsion_stress",
+          "description": "Torsional warping stress at the same point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "at_web_flange_corner",
+          "description": "Whether that point is the junction of web and flange of a C-section with edge-stiffened flanges.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No increase of 15 %."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Largest interaction value.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial force over its strength.",
+          "unit": "1",
+          "symbol": "U_p",
+          "symbol_latex": "U_p"
+        },
+        {
+          "name": "bending_ratio_x",
+          "description": "Moment about x over its strength, amplified.",
+          "unit": "1",
+          "symbol": "U_x",
+          "symbol_latex": "U_x"
+        },
+        {
+          "name": "bending_ratio_y",
+          "description": "Moment about y over its strength, amplified.",
+          "unit": "1",
+          "symbol": "U_y",
+          "symbol_latex": "U_y"
+        },
+        {
+          "name": "tension_side",
+          "description": "Interaction at the tension fibre.",
+          "unit": "1",
+          "symbol": "U_t",
+          "symbol_latex": "U_{t}"
+        },
+        {
+          "name": "compression_side",
+          "description": "Interaction for buckling of the compression side.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "torsion_reduction",
+          "description": "Reduction of the moment strength for torsion.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "reduced_moment_strength",
+          "description": "Available moment strength with torsion.",
+          "unit": "kN*m",
+          "symbol": "M_aR",
+          "symbol_latex": "M_{\\mathrm{aR}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "amplifier_x",
+          "description": "Amplifier of the moment about x.",
+          "unit": "1",
+          "symbol": "B_1x",
+          "symbol_latex": "B_{\\mathrm{1x}}"
+        },
+        {
+          "name": "amplifier_y",
+          "description": "Amplifier of the moment about y.",
+          "unit": "1",
+          "symbol": "B_1y",
+          "symbol_latex": "B_{\\mathrm{1y}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P/P_a + B_1x·M_x/M_ax + B_1y·M_y/M_ay ≤ 1 (compression)",
+          "latex": "\\frac{P}{P_a} + \\frac{B_{1x} M_x}{M_{ax}} + \\frac{B_{1y} M_y}{M_{ay}} \\le 1 \\quad \\text{(compression)}"
+        },
+        {
+          "text": "B_1 = C_m/(1 − α·P/P_e) ≥ 1, α = 1.0 (LRFD, LSD), 1.6 (ASD)",
+          "latex": "\\begin{aligned} &B_1 = \\frac{C_m}{1 - \\alpha P / P_e} \\ge 1 \\\\ &\\alpha = 1.0\\ \\text{(LRFD, LSD)},\\ 1.6\\ \\text{(ASD)} \\end{aligned}"
+        },
+        {
+          "text": "M_x/M_axt + M_y/M_ayt + P/P_a ≤ 1 (tension)",
+          "latex": "\\frac{M_x}{M_{axt}} + \\frac{M_y}{M_{ayt}} + \\frac{P}{P_a} \\le 1 \\quad \\text{(tension)}"
+        },
+        {
+          "text": "M_x/M_ax + M_y/M_ay − P/P_a ≤ 1 (tension)",
+          "latex": "\\frac{M_x}{M_{ax}} + \\frac{M_y}{M_{ay}} - \\frac{P}{P_a} \\le 1 \\quad \\text{(tension)}"
+        },
+        {
+          "text": "R = f_bmax/(f_b + f_t) ≤ 1, times 1.15 at the web-flange corner, still ≤ 1",
+          "latex": "R = \\frac{f_{bmax}}{f_b + f_t} \\le 1, \\quad 1.15 R \\le 1\\ \\text{at the web-flange corner}"
+        },
+        {
+          "text": "M_aR = R·M_ax ≥ M_x",
+          "latex": "M_{aR} = R M_{ax} \\ge M_x"
+        }
+      ],
+      "assumptions": [
+        "In tension, φ_b = 0.90 or Ω_b = 1.67 for the strengths of the tension fibre.",
+        "The amplifier is that for a member whose ends do not move sideways. Use 0.9·E·I in P_e if the member is part of the system that resists sway.",
+        "For torsion, the stresses are those of the full section, on the same side of the neutral axis."
+      ],
+      "limitations": [
+        "Slender angles in compression need an extra moment P·L/1000, to add to M_y.",
+        "The torsion rule holds for sections with an axis of symmetry that bend about it, without a second moment.",
+        "Sway of the frame (amplifier B_2) must already be in the forces."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "H1.1, H1.2, H4, C1.1.1.3, C1.2.1.1",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7118",
+        "mechanical/G-7119",
+        "mechanical/G-7114",
+        "mechanical/G-7115"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7128.yaml"
+      },
+      "name_zh": "美标冷弯型钢（AISI S100）：压弯、拉弯与弯扭组合验算",
+      "keywords": [
+        "cold-formed steel beam-column interaction",
+        "AISI S100 H1.2 combined compression and bending",
+        "tension and bending purlin strut",
+        "bending and torsion reduction factor H4",
+        "B1 amplifier Cm cold-formed",
+        "美标冷弯型钢 压弯构件 AISI S100",
+        "冷弯型钢 拉弯 组合验算",
+        "冷弯型钢 弯扭 折减系数"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7128-aisi-combined-forces",
+      "guidance": "Use this after the single strengths are known, from mechanical/G-7118 and mechanical/G-7119. Choose compression, tension or torsion. Enter the elastic buckling loads to amplify first-order moments, or leave them out when the moments already come from a second-order analysis. Shear with bending is in mechanical/G-7115.",
+      "updated": "2026-12-23T00:59:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7128-V1"
+    },
+    {
+      "id": "mechanical/G-7129",
+      "name": "Rupture of a cold-formed member at its connection (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tension strength of a cold-formed sheet, strap, angle or channel at a bolted, welded or screwed end: yielding, net section with shear lag, block shear and shear rupture.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "fastener",
+          "description": "Type of connection.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weld",
+            "bolt",
+            "screw"
+          ]
+        },
+        {
+          "name": "member",
+          "description": "Flat sheet, member with all its parts connected, angle by one leg, or channel by its web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flat_sheet",
+            "all_parts_connected",
+            "angle",
+            "channel"
+          ]
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area in tension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness, up to 4.76 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 4.77,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "holes_in_section",
+          "description": "Number of holes along the failure path.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "One line of fasteners. Not used with welds.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "fastener_diameter",
+          "description": "Diameter of the bolt or screw, for a flat sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "sheet_width",
+          "description": "Width of a flat sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "stagger",
+          "description": "Spacing along the force between two holes of a staggered path.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "gauge",
+          "description": "Spacing across the force between those holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "diagonals",
+          "description": "Number of sloping parts of the failure path.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "One sloping part. Used only with a stagger.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance from the shear plane to the centroid of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "connection_length",
+          "description": "Length of the connection along the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "free_width",
+          "description": "Outside width of the leg or flange that is not connected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "connected_width",
+          "description": "Outside width of the leg or web that is connected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "shear_gross_area",
+          "description": "Gross area in shear of a block, to check block shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_gv",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{gv}}"
+        },
+        {
+          "name": "shear_net_area",
+          "description": "Net area in shear of the block.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nv",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{nv}}"
+        },
+        {
+          "name": "tension_net_area",
+          "description": "Net area in tension of the block.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nt",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{nt}}"
+        },
+        {
+          "name": "coped_two_rows",
+          "description": "Whether the block is in a coped beam end with more than one vertical row.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Even tension on the block."
+          }
+        },
+        {
+          "name": "shear_rupture_area",
+          "description": "Net area for shear rupture: 2·n·t·e_net for tear-out, (h_wc − n_b·d_h)·t for a coped web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_nr",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{nr}}"
+        },
+        {
+          "name": "force",
+          "description": "Required force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only the strength is asked for.",
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available strength.",
+          "unit": "kN",
+          "symbol": "T_a",
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Force over the available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "tension_rupture",
+          "description": "Nominal strength of the net section.",
+          "unit": "kN",
+          "symbol": "P_nt",
+          "symbol_latex": "P_{\\mathrm{nt}}"
+        },
+        {
+          "name": "gross_yielding",
+          "description": "Nominal strength of the gross section.",
+          "unit": "kN",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "block_shear",
+          "description": "Nominal block shear strength.",
+          "unit": "kN",
+          "symbol": "P_nr",
+          "symbol_latex": "P_{\\mathrm{nr}}"
+        },
+        {
+          "name": "shear_rupture",
+          "description": "Nominal shear rupture strength.",
+          "unit": "kN",
+          "symbol": "P_nv",
+          "symbol_latex": "P_{\\mathrm{nv}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_lag_factor",
+          "description": "Shear lag factor.",
+          "unit": "1",
+          "symbol": "U_sl",
+          "symbol_latex": "U_{\\mathrm{sl}}"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area.",
+          "unit": "mm^2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_nt = U_sl·A_n·F_u, A_n = A_g − n_b·d_h·t + n_d·t·s_1²/(4·g + 2·d_h)",
+          "latex": "\\begin{aligned} &P_{nt} = U_{sl} A_n F_u \\\\ &A_n = A_g - n_b d_h t + n_d t \\frac{s_1^2}{4 g + 2 d_h} \\end{aligned}"
+        },
+        {
+          "text": "U_sl = 0.9 + 0.1·d·n_b/W (flat sheet), 1.0 with staggered holes",
+          "latex": "U_{sl} = 0.9 + 0.1 \\frac{d n_b}{W}\\ \\text{(flat sheet)}, \\quad 1.0\\ \\text{with staggered holes}"
+        },
+        {
+          "text": "U_sl = 1/[1.1 + 0.5·b_1/(b_2 + b_1) + 2·x/L] (bolted angle)",
+          "latex": "U_{sl} = \\frac{1}{1.1 + \\dfrac{0.5 b_1}{b_2 + b_1} + \\dfrac{2 x}{L}} \\quad \\text{(bolted angle)}"
+        },
+        {
+          "text": "U_sl = 1/[1.1 + b_1/(b_2 + 2·b_1) + x/L] (bolted channel)",
+          "latex": "U_{sl} = \\frac{1}{1.1 + \\dfrac{b_1}{b_2 + 2 b_1} + \\dfrac{x}{L}} \\quad \\text{(bolted channel)}"
+        },
+        {
+          "text": "0.4 ≤ U_sl = 1 − 1.20·x/L ≤ 0.9 (welded angle)",
+          "latex": "0.4 \\le U_{sl} = 1 - 1.20 \\frac{x}{L} \\le 0.9 \\quad \\text{(welded angle)}"
+        },
+        {
+          "text": "0.5 ≤ U_sl = 1 − 0.36·x/L ≤ 0.9 (welded channel)",
+          "latex": "0.5 \\le U_{sl} = 1 - 0.36 \\frac{x}{L} \\le 0.9 \\quad \\text{(welded channel)}"
+        },
+        {
+          "text": "P_nr = min(0.6·F_y·A_gv, 0.6·F_u·A_nv) + U_bs·F_u·A_nt",
+          "latex": "P_{nr} = \\min(0.6 F_y A_{gv},\\ 0.6 F_u A_{nv}) + U_{bs} F_u A_{nt}"
+        },
+        {
+          "text": "P_nv = 0.6·F_u·A_nr, T_n = A_g·F_y",
+          "latex": "P_{nv} = 0.6 F_u A_{nr}, \\quad T_n = A_g F_y"
+        },
+        {
+          "text": "T_a = min(φ·P_n) or min(P_n/Ω)",
+          "latex": "T_a = \\min(\\phi P_n)\\ \\text{or}\\ \\min(P_n / \\Omega)"
+        }
+      ],
+      "assumptions": [
+        "Welds: φ = 0.60, 0.75 (LSD), Ω = 2.50. Bolts: 0.65, 0.75, 2.22. Screws: 0.50, 0.75, 3.00.",
+        "Yielding: φ = 0.90, Ω = 1.67.",
+        "Screws use the factors of the bolted shape for angles and channels."
+      ],
+      "limitations": [
+        "Thicker parts than 4.76 mm follow AISC 360 or CSA S16.",
+        "For transverse welds only, enter the area of the connected parts as gross_area.",
+        "The strength of the bolts, welds and screws is a separate check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D2, J6.1 to J6.3, tables J6-1 and J6.2-1",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7123",
+        "mechanical/G-7120",
+        "mechanical/G-7122",
+        "mechanical/G-7127"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7129.yaml"
+      },
+      "name_zh": "美标冷弯型钢（AISI S100）：连接处断裂（剪力滞后、净截面、块状撕裂）",
+      "keywords": [
+        "shear lag factor cold-formed angle channel",
+        "net section rupture AISI S100 J6.2",
+        "block shear cold-formed steel",
+        "tension strap net section thin steel",
+        "bolted angle one leg Usl",
+        "冷弯型钢 剪力滞后系数 AISI S100",
+        "冷弯型钢 块状撕裂 净截面",
+        "薄壁角钢 单肢连接 受拉"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7129-aisi-connection-rupture",
+      "guidance": "Use this for the end of a thin tension member: a strap brace, an angle by one leg or a channel by its web. Enter the net areas of the block to check block shear too. Bearing of bolts is in mechanical/G-7123, screws are in mechanical/G-7120.",
+      "updated": "2026-12-23T00:59:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7129-V1"
+    },
+    {
+      "id": "mechanical/G-7130",
+      "name": "Built-up cold-formed section: spacing of screws or welds (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Greatest spacing of the connectors in a beam of two back-to-back C-sections, in a column of two parts with its modified slenderness, and under a cover plate in compression.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "member",
+          "description": "Beam of two C-sections back to back, column of two parts in contact, or a plate in compression on another part.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "back_to_back_beam",
+            "two_part_column",
+            "cover_plate"
+          ]
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the connectors along the member, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "span",
+          "description": "Span of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "row_distance",
+          "description": "Distance between the upper and the lower row of connectors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "connector_tension",
+          "description": "Available tension strength of one connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "shear_centre_distance",
+          "description": "Distance from the shear centre of one C to the middle of its web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "line_load",
+          "description": "Uniform load on the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "concentrated_load",
+          "description": "Concentrated load or reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Bearing length of that load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "overall_slenderness",
+          "description": "KL/r of the whole column about the axis of the built-up section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{o}"
+        },
+        {
+          "name": "governing_slenderness",
+          "description": "Largest KL/r of the built-up column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{g}"
+        },
+        {
+          "name": "part_radius",
+          "description": "Least radius of gyration of one part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{i}"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Available strength of the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_a",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "member_width",
+          "description": "Largest width of the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the cover plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "plate_stress",
+          "description": "Compressive stress in the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "free_width",
+          "description": "Flat width of the narrowest unstiffened part next to the connectors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_f"
+        },
+        {
+          "name": "shear_flow",
+          "description": "Shear per length between the plate and the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_v",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q_{v}"
+        },
+        {
+          "name": "connector_shear",
+          "description": "Available shear strength of the connectors at one place.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "greatest_spacing",
+          "description": "Greatest spacing of the connectors.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Spacing over the greatest spacing.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "connector_force",
+          "description": "Force on one connector at a load or in a column.",
+          "unit": "kN",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "modified_slenderness",
+          "description": "Modified slenderness of the column.",
+          "unit": "1",
+          "symbol": "λ_m",
+          "symbol_latex": "λ_{m}"
+        },
+        {
+          "name": "end_length",
+          "description": "Length at each end with connectors at most 4 diameters apart.",
+          "unit": "mm",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "span_limit",
+          "description": "Limit L/6.",
+          "unit": "mm",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "force_limit",
+          "description": "Limit from the tension in the connectors.",
+          "unit": "mm",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "design_intensity",
+          "description": "Load per length for the connectors.",
+          "unit": "kN/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "part_slenderness",
+          "description": "Slenderness of one part between connectors.",
+          "unit": "1",
+          "symbol": "λ_i",
+          "symbol_latex": "\\lambda_i"
+        },
+        {
+          "name": "shear_limit",
+          "description": "Limit from the shear between the parts.",
+          "unit": "mm",
+          "symbol": "s_a",
+          "symbol_latex": "s_{a}"
+        },
+        {
+          "name": "column_buckling_limit",
+          "description": "Limit from buckling of the plate between connectors.",
+          "unit": "mm",
+          "symbol": "s_b",
+          "symbol_latex": "s_b"
+        },
+        {
+          "name": "edge_buckling_limit",
+          "description": "Limit from the free edge.",
+          "unit": "mm",
+          "symbol": "s_c",
+          "symbol_latex": "s_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s_max = min(L/6, 2·g·T_s/(m·q)), q = max(3·w, P_s/N)",
+          "latex": "s_{max} = \\min \\left( \\frac{L}{6},\\ \\frac{2 g T_s}{m q} \\right), \\quad q = \\max \\left( 3 w,\\ \\frac{P_s}{N} \\right)"
+        },
+        {
+          "text": "T_r = P_s·m/(2·g) if N < s",
+          "latex": "T_r = \\frac{P_s m}{2 g} \\quad \\text{if}\\ N < s"
+        },
+        {
+          "text": "λ_m = √(λ_o² + (s/r_i)²), s/r_i ≤ 0.5·λ_g",
+          "latex": "\\lambda_m = \\sqrt{\\lambda_o^2 + \\left( \\frac{s}{r_i} \\right)^2}, \\quad \\frac{s}{r_i} \\le 0.5 \\lambda_g"
+        },
+        {
+          "text": "T_r = 0.025·P_a (column)",
+          "latex": "T_r = 0.025 P_a \\quad \\text{(column)}"
+        },
+        {
+          "text": "s_a = V_s/q_v, s_b = 1.5·t·√(E/(α·f_c)), α = 1.67 (ASD), 1.0 (LRFD, LSD)",
+          "latex": "\\begin{aligned} &s_a = \\frac{V_s}{q_v}, \\quad s_b = 1.5 t \\sqrt{\\frac{E}{\\alpha f_c}} \\\\ &\\alpha = 1.67\\ \\text{(ASD)},\\ 1.0\\ \\text{(LRFD, LSD)} \\end{aligned}"
+        },
+        {
+          "text": "s_c = 3·w_f, not below 1.11·t·√(E/F_y) for w_f/t < 0.50·√(E/F_y), else 1.33·t·√(E/F_y)",
+          "latex": "\\begin{aligned} &s_c = \\max(3 w_f,\\ c t \\sqrt{E / F_y}) \\\\ &c = 1.11\\ \\text{for}\\ w_f / t < 0.50 \\sqrt{E / F_y},\\ \\text{else}\\ 1.33 \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "Forces and strengths follow the same design basis. E = 203 000 MPa.",
+        "The connectors of a beam have the same spacing over its whole length.",
+        "If the bearing length is below the spacing, the connectors nearest to the load take T_r."
+      ],
+      "limitations": [
+        "The modified slenderness is needed only if the buckling shape puts shear into the connectors.",
+        "Column ends need a weld as long as the member is wide, or connectors at most 4 diameters apart over 1.5 times the width.",
+        "Sheathing that carries no load has no such limits."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "I1.1 to I1.3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7118",
+        "mechanical/G-7119",
+        "mechanical/G-7120",
+        "mechanical/G-7128"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7130.yaml"
+      },
+      "name_zh": "美标冷弯型钢（AISI S100）：双肢拼合截面的连接间距",
+      "keywords": [
+        "back-to-back C-section screw spacing",
+        "built-up cold-formed I-section connection spacing",
+        "modified slenderness ratio built-up column (KL/r)m",
+        "double stud screw spacing",
+        "cover plate fastener spacing compression",
+        "冷弯型钢 双肢拼合 螺钉间距",
+        "双C型钢 背对背 组合梁 连接间距",
+        "拼合立柱 换算长细比 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7130-aisi-built-up-section",
+      "guidance": "Use this for double joists, double studs and cover plates. It gives the greatest spacing of the screws or welds that hold the parts together. For a column it also gives the modified slenderness: enter that as the effective length over the radius in mechanical/G-7118.",
+      "updated": "2026-12-23T00:59:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7130-V1"
     },
     {
       "id": "mechanical/G-7201",

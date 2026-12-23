@@ -1,0 +1,331 @@
+calculation: mechanical/G-7127
+cases:
+- id: G-7127-V1
+  title: Sheet on a beam flange, shear
+  kind: hand_calculation
+  source: F_uh = 455·e^1.3 = 1670 MPa, bearing 3.2·4·0.91·310 = 3.61 kN.
+  inputs:
+    design_basis: LRFD
+    base_material: steel
+    shank_diameter: 4 mm
+    sheet_thickness: 0.91 mm
+    sheet_tensile: 310 MPa
+    base_thickness: 6.35 mm
+    base_yield: 248 MPa
+    spacing: 100 mm
+    edge_distance: 20 mm
+    shear: 1.5 kN
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 2.8887
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.519264
+        unit: '1'
+        rel_tol: 1.0e-05
+      fastener_shear:
+        value: 12.588
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing:
+        value: 3.61088
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out_in_shear:
+        value: 12.6947
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_tearing:
+        value: 6.09336
+        unit: kN
+        rel_tol: 1.0e-05
+      fastener_tension:
+        value: 20.9799
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      least_edge_distance:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-05
+      fastener_tensile_strength:
+        value: 1669.53
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7127-V2
+  title: Shear with uplift, ASD
+  kind: hand_calculation
+  source: Pull-over 1.5·0.91·12·310 = 5.08 kN over 3.00, tested pull-out 4 kN over 4.00.
+  inputs:
+    design_basis: ASD
+    base_material: steel
+    shank_diameter: 4 mm
+    sheet_thickness: 0.91 mm
+    sheet_tensile: 310 MPa
+    base_thickness: 6.35 mm
+    base_yield: 248 MPa
+    spacing: 100 mm
+    edge_distance: 20 mm
+    washer_diameter: 12 mm
+    pull_out_strength: 4 kN
+    shear: 0.5 kN
+    tension: 0.4 kN
+  expect:
+    warnings:
+    - combined
+    results:
+      available_shear:
+        value: 1.7614
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      fastener_shear:
+        value: 12.588
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing:
+        value: 3.61088
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out_in_shear:
+        value: 12.6947
+        unit: kN
+        rel_tol: 1.0e-05
+      edge_tearing:
+        value: 6.09336
+        unit: kN
+        rel_tol: 1.0e-05
+      fastener_tension:
+        value: 20.9799
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_over:
+        value: 5.0778
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      least_edge_distance:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-05
+      fastener_tensile_strength:
+        value: 1669.53
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7127-V3
+  title: Spring washer, washer counted to 15.2 mm
+  kind: boundary
+  source: 2.0·0.91·15.2·310 N.
+  inputs:
+    design_basis: LSD
+    base_material: steel
+    shank_diameter: 4 mm
+    sheet_thickness: 0.91 mm
+    sheet_tensile: 310 MPa
+    base_thickness: 6.35 mm
+    base_yield: 248 MPa
+    head: spring_washer
+    washer_diameter: 20 mm
+    pull_out_strength: 10 kN
+  expect:
+    warnings:
+    - edge_distance_not_checked
+    - spacing_not_checked
+    results:
+      available_shear:
+        value: 2.7138
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fastener_shear:
+        value: 12.588
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing:
+        value: 4.17508
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out_in_shear:
+        value: 12.6947
+        unit: kN
+        rel_tol: 1.0e-05
+      fastener_tension:
+        value: 20.9799
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_over:
+        value: 8.57584
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      least_edge_distance:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-05
+      fastener_tensile_strength:
+        value: 1669.53
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7127-V4
+  title: Track on concrete
+  kind: hand_calculation
+  source: 6.45 kN times 0.50.
+  inputs:
+    design_basis: LRFD
+    base_material: concrete
+    shank_diameter: 3.7 mm
+    embedment: 32 mm
+    concrete_thickness: 150 mm
+    concrete_strength: 21 MPa
+    spacing: 400 mm
+    edge_distance: 100 mm
+    shear: 2 kN
+  expect:
+    warnings:
+    - track_only
+    results:
+      available_shear:
+        value: 3.225
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.620155
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_pull_out:
+        value: 6.45
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 102.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_edge_distance:
+        value: 81.3
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7127-V5
+  title: Thick shank, bearing outside its limits
+  kind: hand_calculation
+  source: 'Shank of 5.2 mm: only the fastener and pull-out are left.'
+  inputs:
+    design_basis: LRFD
+    base_material: steel
+    shank_diameter: 5.2 mm
+    sheet_thickness: 0.91 mm
+    sheet_tensile: 310 MPa
+    base_thickness: 6.35 mm
+    base_yield: 248 MPa
+  expect:
+    warnings:
+    - bearing_not_covered
+    - edge_distance_not_checked
+    - spacing_not_checked
+    results:
+      available_shear:
+        value: 12.2144
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fastener_shear:
+        value: 21.2737
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out_in_shear:
+        value: 20.3573
+        unit: kN
+        rel_tol: 1.0e-05
+      fastener_tension:
+        value: 35.4561
+        unit: kN
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 40.6
+        unit: mm
+        rel_tol: 1.0e-05
+      least_edge_distance:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      fastener_tensile_strength:
+        value: 1669.53
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7127-V6
+  title: Too close to the edge
+  kind: reject
+  source: 10 mm is below 12.7 mm.
+  inputs:
+    design_basis: LRFD
+    base_material: steel
+    shank_diameter: 4 mm
+    sheet_thickness: 0.91 mm
+    sheet_tensile: 310 MPa
+    base_thickness: 6.35 mm
+    base_yield: 248 MPa
+    edge_distance: 10 mm
+  expect_error: out_of_scope
+- id: G-7127-V7
+  title: Tension without a pull-out test
+  kind: reject
+  source: AISI S100 gives no formula for pull-out.
+  inputs:
+    design_basis: LRFD
+    base_material: steel
+    shank_diameter: 4 mm
+    sheet_thickness: 0.91 mm
+    sheet_tensile: 310 MPa
+    base_thickness: 6.35 mm
+    base_yield: 248 MPa
+    tension: 1 kN
+    washer_diameter: 12 mm
+  expect_error: missing_input
+- id: G-7127-V8
+  title: Thin concrete
+  kind: reject
+  source: 80 mm is below 3·32 mm.
+  inputs:
+    design_basis: LRFD
+    base_material: concrete
+    shank_diameter: 3.7 mm
+    embedment: 32 mm
+    concrete_thickness: 80 mm
+    concrete_strength: 21 MPa
+  expect_error: out_of_scope

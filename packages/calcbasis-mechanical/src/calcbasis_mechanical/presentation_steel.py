@@ -9224,4 +9224,74 @@ STEEL = {
             r"P_a = \phi P_n\ \text{or}\ P_n / \Omega",
         ],
     },
+    "mechanical/G-7127": {
+        "group": "steel-cold-formed",
+        "slug": "g-7127-power-actuated-fastener",
+        "featured_case": "G-7127-V1",
+        "guidance": (
+            "Use this for pins shot through steel deck or framing into a steel beam, and for framing track pinned to concrete. For tension also enter the washer diameter and a tested pull-out strength, since the specification gives no formula for it. Compare the result with the approval of the product."
+        ),
+        "formulas_latex": [
+            r"F_{uh} = 455 e^{HRC/40}\ \text{MPa}",
+            r"P_{nvp} = 0.6 \frac{\pi d_{ae}^2}{4} F_{uh}, \quad \phi = 0.60,\ 0.55, \quad \Omega = 2.65",
+            r"P_{nb} = \alpha_b d_s t_1 F_{u1}, \quad \phi = 0.80,\ 0.65, \quad \Omega = 2.05",
+            r"\begin{aligned} &P_{nos} = \frac{d_{ae}^{1.8} t_2^{0.2} (F_{y2} E^2)^{1/3}}{30} \\ &\phi = 0.60,\ 0.50, \quad \Omega = 2.55 \end{aligned}",
+            r"\begin{aligned} &P_{nv} = 1.2 t_1 \left( e - \frac{d_s}{2} \right) F_{u1} \\ &\phi = 0.50,\ 0.75, \quad \Omega = 3.00 \end{aligned}",
+            r"P_{ntp} = \frac{\pi d_{ae}^2}{4} F_{uh}, \quad \phi = 0.60,\ 0.50, \quad \Omega = 2.65",
+            r"\begin{aligned} &P_{nov} = \alpha_w t_1 d_w F_{u1}, \quad d_w \le 15.2\ \text{mm} \\ &\phi = 0.50,\ 0.40, \quad \Omega = 3.00 \end{aligned}",
+            r"P_{not}\ \text{from tests}, \quad \phi = 0.40,\ 0.30, \quad \Omega = 4.00",
+            r"P_{nc} = 6.45\ \text{kN (track on concrete)}, \quad \phi = 0.50,\ 0.40, \quad \Omega = 3.25",
+        ],
+    },
+    "mechanical/G-7128": {
+        "group": "steel-cold-formed",
+        "slug": "g-7128-aisi-combined-forces",
+        "featured_case": "G-7128-V1",
+        "guidance": (
+            "Use this after the single strengths are known, from mechanical/G-7118 and mechanical/G-7119. Choose compression, tension or torsion. Enter the elastic buckling loads to amplify first-order moments, or leave them out when the moments already come from a second-order analysis. Shear with bending is in mechanical/G-7115."
+        ),
+        "formulas_latex": [
+            r"\frac{P}{P_a} + \frac{B_{1x} M_x}{M_{ax}} + \frac{B_{1y} M_y}{M_{ay}} \le 1 \quad \text{(compression)}",
+            r"\begin{aligned} &B_1 = \frac{C_m}{1 - \alpha P / P_e} \ge 1 \\ &\alpha = 1.0\ \text{(LRFD, LSD)},\ 1.6\ \text{(ASD)} \end{aligned}",
+            r"\frac{M_x}{M_{axt}} + \frac{M_y}{M_{ayt}} + \frac{P}{P_a} \le 1 \quad \text{(tension)}",
+            r"\frac{M_x}{M_{ax}} + \frac{M_y}{M_{ay}} - \frac{P}{P_a} \le 1 \quad \text{(tension)}",
+            r"R = \frac{f_{bmax}}{f_b + f_t} \le 1, \quad 1.15 R \le 1\ \text{at the web-flange corner}",
+            r"M_{aR} = R M_{ax} \ge M_x",
+        ],
+    },
+    "mechanical/G-7129": {
+        "group": "steel-cold-formed",
+        "slug": "g-7129-aisi-connection-rupture",
+        "featured_case": "G-7129-V1",
+        "guidance": (
+            "Use this for the end of a thin tension member: a strap brace, an angle by one leg or a channel by its web. Enter the net areas of the block to check block shear too. Bearing of bolts is in mechanical/G-7123, screws are in mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_{nt} = U_{sl} A_n F_u \\ &A_n = A_g - n_b d_h t + n_d t \frac{s_1^2}{4 g + 2 d_h} \end{aligned}",
+            r"U_{sl} = 0.9 + 0.1 \frac{d n_b}{W}\ \text{(flat sheet)}, \quad 1.0\ \text{with staggered holes}",
+            r"U_{sl} = \frac{1}{1.1 + \dfrac{0.5 b_1}{b_2 + b_1} + \dfrac{2 x}{L}} \quad \text{(bolted angle)}",
+            r"U_{sl} = \frac{1}{1.1 + \dfrac{b_1}{b_2 + 2 b_1} + \dfrac{x}{L}} \quad \text{(bolted channel)}",
+            r"0.4 \le U_{sl} = 1 - 1.20 \frac{x}{L} \le 0.9 \quad \text{(welded angle)}",
+            r"0.5 \le U_{sl} = 1 - 0.36 \frac{x}{L} \le 0.9 \quad \text{(welded channel)}",
+            r"P_{nr} = \min(0.6 F_y A_{gv},\ 0.6 F_u A_{nv}) + U_{bs} F_u A_{nt}",
+            r"P_{nv} = 0.6 F_u A_{nr}, \quad T_n = A_g F_y",
+            r"T_a = \min(\phi P_n)\ \text{or}\ \min(P_n / \Omega)",
+        ],
+    },
+    "mechanical/G-7130": {
+        "group": "steel-cold-formed",
+        "slug": "g-7130-aisi-built-up-section",
+        "featured_case": "G-7130-V1",
+        "guidance": (
+            "Use this for double joists, double studs and cover plates. It gives the greatest spacing of the screws or welds that hold the parts together. For a column it also gives the modified slenderness: enter that as the effective length over the radius in mechanical/G-7118."
+        ),
+        "formulas_latex": [
+            r"s_{max} = \min \left( \frac{L}{6},\ \frac{2 g T_s}{m q} \right), \quad q = \max \left( 3 w,\ \frac{P_s}{N} \right)",
+            r"T_r = \frac{P_s m}{2 g} \quad \text{if}\ N < s",
+            r"\lambda_m = \sqrt{\lambda_o^2 + \left( \frac{s}{r_i} \right)^2}, \quad \frac{s}{r_i} \le 0.5 \lambda_g",
+            r"T_r = 0.025 P_a \quad \text{(column)}",
+            r"\begin{aligned} &s_a = \frac{V_s}{q_v}, \quad s_b = 1.5 t \sqrt{\frac{E}{\alpha f_c}} \\ &\alpha = 1.67\ \text{(ASD)},\ 1.0\ \text{(LRFD, LSD)} \end{aligned}",
+            r"\begin{aligned} &s_c = \max(3 w_f,\ c t \sqrt{E / F_y}) \\ &c = 1.11\ \text{for}\ w_f / t < 0.50 \sqrt{E / F_y},\ \text{else}\ 1.33 \end{aligned}",
+        ],
+    },
 }
