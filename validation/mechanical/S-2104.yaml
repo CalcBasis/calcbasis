@@ -1,0 +1,207 @@
+calculation: mechanical/S-2104
+cases:
+- id: S-2104-V1
+  title: 1 m³/s of gas with a little liquid
+  kind: hand_calculation
+  source: 'Falling velocity by bisection of the force balance: 0.182631 m/s. With L = 4 D: D² = 4 Q/(4 π w), so D = 1.32019
+    m. Liquid: 0.2 m³ in half of the lower barrel.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 6 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+  expect:
+    no_warnings: true
+    results:
+      settling_velocity:
+        value: 0.182630923
+        unit: m/s
+        rel_tol: 1.0e-06
+      upper_barrel:
+        value: 1320.19446
+        unit: mm
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 5.28077785
+        unit: m
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 0.730523692
+        unit: m/s
+        rel_tol: 1.0e-06
+      lower_barrel_needed:
+        value: 310.55327
+        unit: mm
+        rel_tol: 1.0e-06
+      liquid_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      k_value:
+        value: 0.167593629
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-2104-V2
+  title: Vessel at hand
+  kind: hand_calculation
+  source: '1.2 m and 0.5 m wide, 6 m long: v = 1/(0.36 π) m/s; the lower barrel holds 0.5 x π/16 x 6 m³ = 0.589 m³, enough
+    for 5.89 min.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 6 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+    upper_diameter: 1200 mm
+    length: 6 m
+    lower_diameter: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      gas_velocity:
+        value: 0.884194128
+        unit: m/s
+        rel_tol: 1.0e-06
+      length_needed:
+        value: 5.80971139
+        unit: m
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.03275354
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_time:
+        value: 5.89048623
+        unit: min
+        rel_tol: 1.0e-06
+      lower_barrel_needed:
+        value: 291.346248
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2104-V3
+  title: Too short and too small
+  kind: hand_calculation
+  source: 4 m are not enough at 0.8 m, and the lower barrel of 0.3 m holds 0.1414 m³.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 6 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+    upper_diameter: 800 mm
+    length: 4 m
+    lower_diameter: 300 mm
+  expect:
+    warnings:
+    - droplets_escape
+    - short_time
+    results:
+      time_ratio:
+        value: 0.459001573
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquid_time:
+        value: 1.41371669
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-2104-X1
+  title: Half-full single barrel
+  kind: cross_check
+  source: 'In a half-full barrel the gas is twice as fast and the fall half as deep, so the same length results: v D/(2
+    w) with v = 8 Q/(π D²). This is the length of mechanical/S-2101 for a level of D/2.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 6 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+    upper_diameter: 1200 mm
+  expect:
+    no_warnings: true
+    results:
+      length_needed:
+        value: 5.80971139
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-2104-B1
+  title: Lower barrel as wide as the upper one
+  kind: boundary
+  source: Liquid flow chosen so that both barrels are 1 m wide and 5 m long.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 58.904862254809 m**3/h
+    droplet_diameter: 500 µm
+    retention_time: 2 min
+    upper_diameter: 1 m
+    length: 5 m
+  expect:
+    results:
+      lower_barrel:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: S-2104-V4
+  title: Much liquid
+  kind: hand_calculation
+  source: Ten times the liquid asks for a barrel √10 times as wide.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 60 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+    upper_diameter: 1 m
+    length: 5 m
+  expect:
+    warnings:
+    - much_liquid
+    - droplets_escape
+    results:
+      lower_barrel:
+        value: 1009.25301
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2104-R1
+  title: Densities swapped
+  kind: reject
+  source: The gas would be denser.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 900 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 6 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+  expect_error: out_of_scope
+- id: S-2104-R2
+  title: No liquid
+  kind: reject
+  source: The liquid flow must be above zero.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    liquid_density: 800 kg/m**3
+    liquid_flow: 0 m**3/h
+    droplet_diameter: 150 µm
+    retention_time: 2 min
+  expect_error: out_of_scope
