@@ -1,0 +1,233 @@
+calculation: mechanical/G-7720
+cases:
+- id: G-7720-V1
+  title: Slender web of a welded I-shape
+  kind: hand_calculation
+  source: General rule, web held on both edges.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    critical_stress: 150 MPa
+    part_width: 500 mm
+    part_thickness: 6 mm
+    part_count: 1
+    part_type: stiffened
+    slenderness_limit: 1.2
+    gross_area: 7800 mm^2
+    method: general
+  expect:
+    warnings:
+    - slender_part
+    results:
+      effective_area:
+        value: 6540.36
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 290.059
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.580119
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 83.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_at_critical_stress:
+        value: 43.0442
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 100.475
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7720-V2
+  title: Flange tips of an I-shape
+  kind: hand_calculation
+  source: Four half flanges, held on one edge.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    critical_stress: 300 MPa
+    part_width: 150 mm
+    part_thickness: 8 mm
+    part_count: 4
+    part_type: unstiffened
+    slenderness_limit: 0.41
+    gross_area: 9000 mm^2
+    method: general
+  expect:
+    warnings:
+    - slender_part
+    results:
+      effective_area:
+        value: 7092.69
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 90.3964
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.602643
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_at_critical_stress:
+        value: 10.5862
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 218.521
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7720-V3
+  title: Cold-formed tube, other rule
+  kind: hand_calculation
+  source: Rule for cold-formed square and rectangular tubes.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    critical_stress: 180 MPa
+    part_width: 280 mm
+    part_thickness: 5 mm
+    part_count: 2
+    part_type: stiffened
+    slenderness_limit: 1.1
+    gross_area: 5800 mm^2
+    method: cold_formed_tube
+  expect:
+    warnings:
+    - slender_part
+    results:
+      effective_area:
+        value: 5351.59
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 235.159
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.839853
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 56.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_at_critical_stress:
+        value: 36.0193
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 222.494
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7720-V4
+  title: Stocky part
+  kind: boundary
+  source: The part is below the limit. The full width counts.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    critical_stress: 100 MPa
+    part_width: 200 mm
+    part_thickness: 10 mm
+    part_count: 1
+    part_type: stiffened
+    slenderness_limit: 1.2
+    gross_area: 6000 mm^2
+    method: general
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 6000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_at_critical_stress:
+        value: 52.7181
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 1744.35
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7720-V5
+  title: Local buckling stress of the full section
+  kind: hand_calculation
+  source: The stress from an analysis replaces that of the plate.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    critical_stress: 350 MPa
+    part_width: 400 mm
+    part_thickness: 6 mm
+    part_count: 1
+    part_type: stiffened
+    slenderness_limit: 1.2
+    gross_area: 8000 mm^2
+    method: general
+    local_buckling_stress: 260 MPa
+  expect:
+    warnings:
+    - slender_part
+    results:
+      effective_area:
+        value: 7059.28
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 243.213
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.608032
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 66.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_at_critical_stress:
+        value: 28.6855
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 260.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7720-V6
+  title: Critical stress above yield
+  kind: reject
+  source: The critical stress cannot be above the yield stress.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    critical_stress: 250 MPa
+    part_width: 500 mm
+    part_thickness: 6 mm
+    part_count: 1
+    part_type: stiffened
+    slenderness_limit: 1.2
+    gross_area: 7800 mm^2
+    method: general
+  expect_error: invalid_value

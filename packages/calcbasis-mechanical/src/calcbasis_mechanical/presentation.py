@@ -2969,6 +2969,34 @@ PIPING = {
             "Use this at a support or a point load of a cold-formed C-, Z-, hat, deck or built-up section without a web stiffener. Choose the load case by the distance to the member end and to the opposite load. The result is the available strength of all webs. If a moment acts there too, check both together with mechanical/G-7111. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7206": {
+        "group": "steel-systems",
+        "slug": "g-7206-gb-tapered-column",
+        "guidance": (
+            "Use this for the column of a portal frame that gets deeper towards the rafter. Describe the rafter up to mid-span when both of its ends are rigid. The result is the effective length factor and the in-plane check. Check the column out of its plane with mechanical/G-7207. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7207": {
+        "group": "steel-systems",
+        "slug": "g-7207-gb-tapered-lateral",
+        "guidance": (
+            "Use this for a tapered rafter or column between two lateral supports. Enter the plates of the section and the moments at both ends. Without axial force the beam rule is used, with axial force the column rule. If only fly braces hold the inner flange, see mechanical/G-7719. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7518": {
+        "group": "steel-composite",
+        "slug": "g-7518-sci-web-opening",
+        "guidance": (
+            "Use this when ducts pass through the web of a composite floor beam. Enter the moment and the shear at the opening. For a row of openings also enter their spacing and the shear between them. The check that governs tells you what to change: Vierendeel bending asks for a shorter opening, the web-post for a larger spacing. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8108": {
+        "group": "steel-systems",
+        "slug": "g-8108-sci-floor-response",
+        "guidance": (
+            "Use this for a regular composite floor when the project asks for a response factor, as in the United Kingdom. Find the frequency first, for example with mechanical/G-8101. Compare R with the limit for the room. If it is above, look at the number of crossings per day. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

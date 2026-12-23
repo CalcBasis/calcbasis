@@ -4671,6 +4671,54 @@ _PLANNED = (
         keywords=("minimum hopper outlet size", "arching dimension Jenike", "critical outlet diameter bulk solid", "flow function flow factor intersection", "rat-hole diameter funnel flow silo", "料斗最小卸料口", "料仓防结拱", "粉体卸料口尺寸", "流动函数 流动因数",),
         related=("mechanical/T-9301", "mechanical/T-9302", "mechanical/T-9303",),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7206',
+        name='In-plane stability of a tapered portal frame column (GB 51022)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'In-plane stability check and effective length factor of a tapered portal frame column with a pinned base, with the rotational restraint of a tapered rafter and the effect of leaning columns, by GB 51022-2015 clause 7.1.3 and appendix A.'
+        ),
+        methods=('GB 51022-2015, 7.1.3 and appendix A',),
+        keywords=('GB 51022 7.1.3', 'tapered column effective length factor', 'portal frame column in-plane stability', 'GB 51022 appendix A', 'tapered portal frame column', '变截面柱 计算长度系数', '门式刚架柱 平面内稳定', '楔形柱 计算长度', 'GB 51022 附录A', '摇摆柱 放大系数'),
+        related=('mechanical/G-7207', 'mechanical/G-7208', 'mechanical/G-2302'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7207',
+        name='Out-of-plane stability of a tapered rafter or column (GB 51022)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lateral torsional buckling of a tapered welded I-section under a linear moment, alone or with axial force, for portal frame rafters and columns between lateral supports, by GB 51022-2015 clauses 7.1.4 and 7.1.5.'
+        ),
+        methods=('GB 51022-2015, 7.1.4 and 7.1.5',),
+        keywords=('GB 51022 7.1.4', 'GB 51022 7.1.5', 'tapered beam lateral torsional buckling', 'tapered column out-of-plane stability', 'portal frame rafter stability', '变截面梁 整体稳定', '楔形梁 整体稳定系数', '门式刚架 平面外稳定', '变截面柱 平面外稳定', '楔形变截面 临界弯矩'),
+        related=('mechanical/G-7206', 'mechanical/G-7208', 'mechanical/G-3205', 'mechanical/G-2302'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7518',
+        name='Large web opening in a composite steel beam (SCI P355)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks of a composite beam at a large unstiffened circular or rectangular web opening by SCI P355: bending, shear, Vierendeel bending of the Tees with local composite action, and shear, bending and buckling of the web-post between openings.'
+        ),
+        methods=('SCI P355, section 3 and appendix A',),
+        keywords=('SCI P355 web openings', 'composite beam with web opening', 'cellular beam web post buckling', 'Vierendeel bending Tee', 'castellated beam opening check', 'rectangular opening in steel beam web', 'service opening beam web', '开孔组合梁', '腹板开洞 空腹弯矩', '蜂窝梁 孔间腹板屈曲', '组合梁 腹板开孔 SCI P355'),
+        related=('mechanical/G-7501', 'mechanical/G-7510', 'mechanical/G-5407'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8108',
+        name='Floor response factor from walking (SCI P354 simplified method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Response factor R of a steel framed floor under one walking person by the simplified method of SCI P354: modal mass, weighted rms acceleration for low and high frequency floors, and the number of crossings from the vibration dose value.'
+        ),
+        methods=('SCI P354, chapter 7 (simplified assessment)',),
+        keywords=('SCI P354 response factor', 'floor vibration response factor', 'BS 6472 multiplying factor', 'walking vibration steel floor UK', 'modal mass composite floor', 'vibration dose value floor', 'VDV crossings', '楼盖振动 响应系数', '英国法 楼板振动 SCI P354', '人行振动 模态质量'),
+        related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

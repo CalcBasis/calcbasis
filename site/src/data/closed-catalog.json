@@ -49286,6 +49286,1313 @@
       ]
     },
     {
+      "id": "mechanical/G-7206",
+      "name": "In-plane stability of a tapered portal frame column (GB 51022)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "In-plane stability check and effective length factor of a tapered portal frame column with a pinned base, with the rotational restraint of a tapered rafter and the effect of leaning columns, by GB 51022-2015 clause 7.1.3 and appendix A.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_height",
+          "description": "Height of the tapered column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "inertia_large",
+          "description": "Moment of inertia about the strong axis at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_1",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_1"
+        },
+        {
+          "name": "inertia_small",
+          "description": "Moment of inertia about the strong axis at the small end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_0",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{0}"
+        },
+        {
+          "name": "area_large",
+          "description": "Area of the section at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "area_small",
+          "description": "Area of the section at the small end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_0",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{0}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area of the large end. Leave out when no plate buckles locally.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{e1}}"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Effective section modulus of the large end for the largest compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_e1",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{e1}}"
+        },
+        {
+          "name": "rafter",
+          "description": "given: enter K_z. one_taper: the rafter tapers once from the column to its far end. two_tapers: it gets shallower and then deeper again.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "given",
+            "one_taper",
+            "two_tapers"
+          ]
+        },
+        {
+          "name": "restraint_stiffness",
+          "description": "Rotational restraint of the rafter on the column head, for rafter = given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_z",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "K_{z}"
+        },
+        {
+          "name": "rafter_length_1",
+          "description": "Slope length of the first part of the rafter, from the column. Stop at mid-span when both ends join columns rigidly.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "rafter_inertia_near",
+          "description": "Moment of inertia of the first part at the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_11",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{11}"
+        },
+        {
+          "name": "rafter_inertia_far",
+          "description": "Moment of inertia of the first part at its other end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_10",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{10}}"
+        },
+        {
+          "name": "rafter_length_2",
+          "description": "Slope length of the second part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "rafter_inertia_2_near",
+          "description": "Moment of inertia of the second part where it meets the first.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_20",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{20}}"
+        },
+        {
+          "name": "rafter_inertia_2_far",
+          "description": "Moment of inertia of the second part at its far end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_21",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{21}"
+        },
+        {
+          "name": "leaning_load_ratio",
+          "description": "Load over height summed over the leaning columns, divided by the same sum over the frame columns.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No leaning columns.",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{L}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment, at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{1}"
+        },
+        {
+          "name": "equivalent_moment_factor",
+          "description": "Equivalent moment factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_mx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Value of the code for a column of a sway frame.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{mx}"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class of GB 50017 for buckling about the strong axis.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "default": {
+            "value": "b",
+            "reason": "Usual class of welded I-sections with flame-cut flanges."
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of GB 50017 for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Stress over design strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "stress",
+          "description": "Sum of the two terms of the check.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "effective_length_factor",
+          "description": "Effective length factor for the large end, with leaning columns.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "effective_length",
+          "description": "In-plane effective length.",
+          "unit": "mm",
+          "symbol": "H_0",
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness for the large end.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "\\lambda_1"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor of GB 50017.",
+          "unit": "1",
+          "symbol": "φ_x",
+          "symbol_latex": "\\varphi_x"
+        },
+        {
+          "name": "taper_factor",
+          "description": "Factor for the smaller end.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "euler_load",
+          "description": "Euler load in the moment term.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "elastic_critical_load",
+          "description": "Elastic sway buckling load of the column with its full section.",
+          "unit": "kN",
+          "symbol": "N_E",
+          "symbol_latex": "N_{E}"
+        },
+        {
+          "name": "axial_stress_term",
+          "description": "Term of the axial force.",
+          "unit": "MPa",
+          "symbol": "σ_N",
+          "symbol_latex": "\\sigma_{N}"
+        },
+        {
+          "name": "bending_stress_term",
+          "description": "Term of the moment.",
+          "unit": "MPa",
+          "symbol": "σ_M",
+          "symbol_latex": "\\sigma_{M}"
+        },
+        {
+          "name": "rafter_restraint",
+          "description": "Rotational restraint of the rafter.",
+          "unit": "kN*m",
+          "symbol": "K_z",
+          "symbol_latex": "K_{z}"
+        },
+        {
+          "name": "relative_stiffness",
+          "description": "Relative stiffness of rafter and column.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "normalised_slenderness",
+          "description": "Normalised slenderness.",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "λ_{n}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_1/(η_t·φ_x·A_e1) + β_mx·M_1/((1 − N_1/N_cr)·W_e1) ≤ f",
+          "latex": "\\frac{N_1}{\\eta_t \\varphi_x A_{e1}} + \\frac{\\beta_{mx} M_1}{(1 - N_1 / N_{cr}) W_{e1}} \\le f"
+        },
+        {
+          "text": "N_cr = π²·E·A_e1/λ_1²",
+          "latex": "N_{cr} = \\frac{\\pi^2 E A_{e1}}{\\lambda_1^2}"
+        },
+        {
+          "text": "η_t = A_0/A_1 + (1 − A_0/A_1)·λ_n²/1.44 for λ_n < 1.2, else 1",
+          "latex": "\\eta_t = \\frac{A_0}{A_1} + \\left( 1 - \\frac{A_0}{A_1} \\right) \\frac{\\lambda_n^2}{1.44} \\le 1"
+        },
+        {
+          "text": "λ_n = (λ_1/π)·√(f_y/E) and λ_1 = μ·H/i_x1",
+          "latex": "\\lambda_n = \\frac{\\lambda_1}{\\pi} \\sqrt{\\frac{f_y}{E}}, \\quad \\lambda_1 = \\frac{\\mu H}{i_{x1}}"
+        },
+        {
+          "text": "μ = 2·(I_1/I_0)^0.145·√(1 + 0.38/K)·√(1 + r_L/1.1)",
+          "latex": "\\mu = 2 \\left( \\frac{I_1}{I_0} \\right)^{0.145} \\sqrt{1 + \\frac{0.38}{K}} \\sqrt{1 + \\frac{r_L}{1.1}}"
+        },
+        {
+          "text": "K = K_z/(6·i_c1)·(I_1/I_0)^0.29 and i_c1 = E·I_1/H",
+          "latex": "K = \\frac{K_z}{6 i_{c1}} \\left( \\frac{I_1}{I_0} \\right)^{0.29}, \\quad i_{c1} = \\frac{E I_1}{H}"
+        },
+        {
+          "text": "one taper: K_z = 3·(E·I_11/s_1)·(I_10/I_11)^0.2",
+          "latex": "K_z = 3 \\frac{E I_{11}}{s_1} \\left( \\frac{I_{10}}{I_{11}} \\right)^{0.2} \\quad (\\text{one taper})"
+        },
+        {
+          "text": "two tapers: 1/K_z = 1/K_a + 2·p/K_b + p²/K_c + p²/K_d and p = s_2/(s_1 + s_2)",
+          "latex": "\\frac{1}{K_z} = \\frac{1}{K_a} + \\frac{2 p}{K_b} + \\frac{p^2}{K_c} + \\frac{p^2}{K_d}, \\quad p = \\frac{s_2}{s_1 + s_2}"
+        },
+        {
+          "text": "K_a = 3·i_11·R_1^0.2, K_b = 6·i_11·R_1^0.44, K_c = 3·i_11·R_1^0.712, K_d = 3·i_21·R_2^0.712",
+          "latex": "K_a = 3 i_{11} R_1^{0.2},\\ K_b = 6 i_{11} R_1^{0.44},\\ K_c = 3 i_{11} R_1^{0.712},\\ K_d = 3 i_{21} R_2^{0.712}"
+        }
+      ],
+      "assumptions": [
+        "The column has one taper, its small end is at a pinned base, and the frame can sway.",
+        "The section of the large end is used for the radius of gyration.",
+        "Where the largest moment is not at the large end, enter the moment and the modulus of the section where it acts."
+      ],
+      "limitations": [
+        "Stepped columns, crane columns and frames with a mezzanine need the other formulas of appendix A.",
+        "The out-of-plane check is mechanical/G-7207. The web in shear is mechanical/G-7208.",
+        "The published image of the formula for the normalised slenderness prints the root upside down. The usual form is used, as in clause 7.1.5.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.3 and A.0.1, A.0.3, A.0.6",
+          "url": "https://xycost.com/archives/192494",
+          "note": "In-plane stability and effective length of tapered columns. Read from the published formula images on 2026-12-23. Method cited; text not reproduced."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "appendix D",
+          "url": "https://jncc.jinan.gov.cn/attach/0/c24799cca3194d3ba1d87c72caa1c3ef.pdf",
+          "note": "Stability factor φ of the section classes. Method cited; tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7207",
+        "mechanical/G-7208",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "GB 51022 7.1.3",
+        "tapered column effective length factor",
+        "portal frame column in-plane stability",
+        "GB 51022 appendix A",
+        "tapered portal frame column",
+        "变截面柱 计算长度系数",
+        "门式刚架柱 平面内稳定",
+        "楔形柱 计算长度",
+        "GB 51022 附录A",
+        "摇摆柱 放大系数"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7206-gb-tapered-column",
+      "guidance": "Use this for the column of a portal frame that gets deeper towards the rafter. Describe the rafter up to mid-span when both of its ends are rigid. The result is the effective length factor and the in-plane check. Check the column out of its plane with mechanical/G-7207. It is part of the hosted service.",
+      "updated": "2026-12-23T15:15:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e0f6692dfb77086d",
+      "featured_case": "G-7206-V1",
+      "featured_cases": [
+        {
+          "id": "G-7206-V1",
+          "title": "Tapered column with a rafter of one taper",
+          "kind": "hand_calculation",
+          "source": "K_z = 3·E·I_11/s·(I_10/I_11)^0.2, then A.0.1 and 7.1.3 by hand.",
+          "inputs": {
+            "column_height": "6000 mm",
+            "inertia_large": "40000 cm**4",
+            "inertia_small": "8000 cm**4",
+            "area_large": "9000 mm**2",
+            "area_small": "6600 mm**2",
+            "effective_modulus": "1500 cm**3",
+            "axial_force": "150 kN",
+            "moment": "250 kN*m",
+            "yield_strength": "345 MPa",
+            "design_strength": "305 MPa",
+            "rafter": "one_taper",
+            "rafter_length_1": "12000 mm",
+            "rafter_inertia_near": "40000 cm**4",
+            "rafter_inertia_far": "10000 cm**4"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilisation": {
+                "value": 0.746709,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stress": {
+                "value": 227.746,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "effective_length_factor": {
+                "value": 3.79496,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "effective_length": {
+                "value": 22769.8,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 108.007,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_factor": {
+                "value": 0.383526,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "taper_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "euler_load": {
+                "value": 1568.59,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "elastic_critical_load": {
+                "value": 1568.59,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "axial_stress_term": {
+                "value": 43.4564,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "bending_stress_term": {
+                "value": 184.29,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "rafter_restraint": {
+                "value": 15611.9,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "relative_stiffness": {
+                "value": 0.302155,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "normalised_slenderness": {
+                "value": 1.40694,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7207",
+      "name": "Out-of-plane stability of a tapered rafter or column (GB 51022)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Lateral torsional buckling of a tapered welded I-section under a linear moment, alone or with axial force, for portal frame rafters and columns between lateral supports, by GB 51022-2015 clauses 7.1.4 and 7.1.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth_large",
+          "description": "Distance between the middle planes of the flanges at the end with the larger moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "depth_small",
+          "description": "The same distance at the other end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "compression_flange_width",
+          "description": "Width of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "compression_flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "tension_flange_width",
+          "description": "Width of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "tension_flange_thickness",
+          "description": "Thickness of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between lateral supports of the segment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "moment",
+          "description": "Moment at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{1}"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Moment at the small end over the moment at the large end. Negative when the sign changes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_M",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{M}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial compression at the large end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Beam without axial force.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_1"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area of the large end. Leave out for the full section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{e1}}"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Effective section modulus of the large end. Leave out for the full section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_e1",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{e1}}"
+        },
+        {
+          "name": "plasticity_factor",
+          "description": "Factor for partial yielding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.05,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No plastic strain. GB 50017 gives larger values for stocky sections.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_x"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class of GB 50017 for buckling about the weak axis.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "default": {
+            "value": "b",
+            "reason": "Usual class of welded I-sections with flame-cut flanges."
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of GB 50017 for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Result of the check. At most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment_capacity",
+          "description": "Moment that the segment can carry without axial force.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "lateral_stability_factor",
+          "description": "Stability factor for lateral torsional buckling.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "axial_part",
+          "description": "Part of the axial force.",
+          "unit": "1",
+          "symbol": "U_N",
+          "symbol_latex": "U_N"
+        },
+        {
+          "name": "bending_part",
+          "description": "Part of the moment, before the exponent.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "axial_stability_factor",
+          "description": "Stability factor for buckling about the weak axis.",
+          "unit": "1",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "taper_factor",
+          "description": "Factor for the smaller end under axial force.",
+          "unit": "1",
+          "symbol": "η_ty",
+          "symbol_latex": "η_{\\mathrm{ty}}"
+        },
+        {
+          "name": "equivalent_moment_factor",
+          "description": "Factor for the shape of the moment diagram.",
+          "unit": "1",
+          "symbol": "C_1",
+          "symbol_latex": "C_1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_ratio",
+          "description": "Compressive stress at the small end over that at the large end.",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_{\\sigma}"
+        },
+        {
+          "name": "taper",
+          "description": "Taper of the segment.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "beam_slenderness",
+          "description": "Normalised slenderness for lateral torsional buckling.",
+          "unit": "1",
+          "symbol": "λ_b",
+          "symbol_latex": "\\lambda_b"
+        },
+        {
+          "name": "plateau_slenderness",
+          "description": "Slenderness up to which φ_b = 1.",
+          "unit": "1",
+          "symbol": "λ_b0",
+          "symbol_latex": "λ_{\\mathrm{b0}}"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the stability factor.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "weak_axis_slenderness",
+          "description": "Slenderness about the weak axis at the large end.",
+          "unit": "1",
+          "symbol": "λ_1y",
+          "symbol_latex": "λ_{\\mathrm{1y}}"
+        },
+        {
+          "name": "section_modulus_large",
+          "description": "Section modulus of the compression side at the large end.",
+          "unit": "cm**3",
+          "symbol": "W_x1",
+          "symbol_latex": "W_{\\mathrm{x1}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "beam: M_1/(φ_b·γ_x·W_x1) ≤ f",
+          "latex": "\\frac{M_1}{\\varphi_b \\gamma_x W_{x1}} \\le f \\quad (\\text{beam})"
+        },
+        {
+          "text": "column: N_1/(η_ty·φ_y·A_e1·f) + (M_1/(φ_b·γ_x·W_e1·f))^(1.3 − 0.3·k_σ) ≤ 1",
+          "latex": "\\frac{N_1}{\\eta_{ty} \\varphi_y A_{e1} f} + \\left( \\frac{M_1}{\\varphi_b \\gamma_x W_{e1} f} \\right)^{1.3 - 0.3 k_\\sigma} \\le 1 \\quad (\\text{column})"
+        },
+        {
+          "text": "φ_b = 1/(1 − λ_b0^(2n) + λ_b^(2n))^(1/n) ≤ 1",
+          "latex": "\\varphi_b = \\frac{1}{(1 - \\lambda_{b0}^{2n} + \\lambda_b^{2n})^{1/n}} \\le 1"
+        },
+        {
+          "text": "λ_b0 = (0.55 − 0.25·k_σ)/(1 + γ)^0.2 and λ_b = √(γ_x·W_x1·f_y/M_cr)",
+          "latex": "\\lambda_{b0} = \\frac{0.55 - 0.25 k_\\sigma}{(1 + \\gamma)^{0.2}}, \\quad \\lambda_b = \\sqrt{\\frac{\\gamma_x W_{x1} f_y}{M_{cr}}}"
+        },
+        {
+          "text": "n = 1.51/λ_b^0.1·(b_1/h_1)^(1/3)",
+          "latex": "n = \\frac{1.51}{\\lambda_b^{0.1}} \\sqrt[3]{\\frac{b_1}{h_1}}"
+        },
+        {
+          "text": "M_cr = C_1·(π²·E·I_y/L²)·(β_x + √(β_x² + (I_ω/I_y)·(1 + G·J·L²/(π²·E·I_ω))))",
+          "latex": "M_{cr} = C_1 \\frac{\\pi^2 E I_y}{L^2} \\left[ \\beta_x + \\sqrt{\\beta_x^2 + \\frac{I_\\omega}{I_y} \\left( 1 + \\frac{G J L^2}{\\pi^2 E I_\\omega} \\right)} \\right]"
+        },
+        {
+          "text": "C_1 = 0.46·k_M²·η_i^0.346 − 1.32·k_M·η_i^0.132 + 1.86·η_i^0.023 ≤ 2.75",
+          "latex": "C_1 = 0.46 k_M^2 \\eta_i^{0.346} - 1.32 k_M \\eta_i^{0.132} + 1.86 \\eta_i^{0.023} \\le 2.75"
+        },
+        {
+          "text": "β_x = 0.45·(1 + γ·η)·h_0·(I_yT − I_yB)/I_y",
+          "latex": "\\beta_x = 0.45 (1 + \\gamma \\eta) h_0 \\frac{I_{yT} - I_{yB}}{I_y}"
+        },
+        {
+          "text": "η = 0.55 + 0.04·(1 − k_σ)·η_i^(1/3) and η_i = I_yB/I_yT",
+          "latex": "\\eta = 0.55 + 0.04 (1 - k_\\sigma) \\sqrt[3]{\\eta_i}, \\quad \\eta_i = \\frac{I_{yB}}{I_{yT}}"
+        },
+        {
+          "text": "k_σ = k_M·W_x1/W_x0 and γ = (h_1 − h_0)/h_0",
+          "latex": "k_\\sigma = k_M \\frac{W_{x1}}{W_{x0}}, \\quad \\gamma = \\frac{h_1 - h_0}{h_0}"
+        },
+        {
+          "text": "η_ty = A_0/A_1 + (1 − A_0/A_1)·λ_n²/1.69 for λ_n < 1.3, else 1",
+          "latex": "\\eta_{ty} = \\frac{A_0}{A_1} + \\left( 1 - \\frac{A_0}{A_1} \\right) \\frac{\\lambda_n^2}{1.69} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Welded I-section with constant flanges and web thickness. Only the depth changes, in a straight line.",
+        "The moment varies in a straight line between the lateral supports. No load acts between them.",
+        "Section values come from the plates, without the welds."
+      ],
+      "limitations": [
+        "Entered effective values must come from the rules for post-buckling webs of the code.",
+        "A rafter whose inner flange is held by fly braces only is covered by mechanical/G-7719.",
+        "The in-plane check is mechanical/G-7206.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.4 and 7.1.5",
+          "url": "https://xycost.com/archives/192494",
+          "note": "Out-of-plane stability of tapered members. Read from the published formula images on 2026-12-23. Method cited; text not reproduced."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "appendix D",
+          "url": "https://jncc.jinan.gov.cn/attach/0/c24799cca3194d3ba1d87c72caa1c3ef.pdf",
+          "note": "Stability factor φ of the section classes. Method cited; tables not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7206",
+        "mechanical/G-7208",
+        "mechanical/G-3205",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "GB 51022 7.1.4",
+        "GB 51022 7.1.5",
+        "tapered beam lateral torsional buckling",
+        "tapered column out-of-plane stability",
+        "portal frame rafter stability",
+        "变截面梁 整体稳定",
+        "楔形梁 整体稳定系数",
+        "门式刚架 平面外稳定",
+        "变截面柱 平面外稳定",
+        "楔形变截面 临界弯矩"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7207-gb-tapered-lateral",
+      "guidance": "Use this for a tapered rafter or column between two lateral supports. Enter the plates of the section and the moments at both ends. Without axial force the beam rule is used, with axial force the column rule. If only fly braces hold the inner flange, see mechanical/G-7719. It is part of the hosted service.",
+      "updated": "2026-12-23T15:15:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c9fd42537bb7e347",
+      "featured_case": "G-7207-V1",
+      "featured_cases": [
+        {
+          "id": "G-7207-V1",
+          "title": "Tapered rafter segment between fly braces",
+          "kind": "hand_calculation",
+          "source": "Section values from the plates, then 7.1.4 by hand.",
+          "inputs": {
+            "depth_large": "600 mm",
+            "depth_small": "400 mm",
+            "compression_flange_width": "200 mm",
+            "compression_flange_thickness": "10 mm",
+            "tension_flange_width": "200 mm",
+            "tension_flange_thickness": "10 mm",
+            "web_thickness": "6 mm",
+            "unbraced_length": "3000 mm",
+            "moment": "220 kN*m",
+            "moment_ratio": 0.4,
+            "yield_strength": "345 MPa",
+            "design_strength": "305 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilisation": {
+                "value": 0.618223,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "moment_capacity": {
+                "value": 355.859,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "lateral_stability_factor": {
+                "value": 0.769053,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_moment": {
+                "value": 1122.06,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "axial_part": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "bending_part": {
+                "value": 0.618223,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "axial_stability_factor": {
+                "value": 0.645233,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "taper_factor": {
+                "value": 0.922114,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "equivalent_moment_factor": {
+                "value": 1.4056,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stress_ratio": {
+                "value": 0.655819,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "taper": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_slenderness": {
+                "value": 0.682988,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plateau_slenderness": {
+                "value": 0.355975,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "exponent": {
+                "value": 1.08767,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "weak_axis_slenderness": {
+                "value": 71.3123,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "section_modulus_large": {
+                "value": 1517.12,
+                "unit": "cm**3",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-7303",
       "name": "Purlin restrained by sheeting: free flange method (EN 1993-1-3 10.1)",
       "version": "1.0.0",
@@ -53396,6 +54703,1076 @@
       ]
     },
     {
+      "id": "mechanical/G-7518",
+      "name": "Large web opening in a composite steel beam (SCI P355)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks of a composite beam at a large unstiffened circular or rectangular web opening by SCI P355: bending, shear, Vierendeel bending of the Tees with local composite action, and shear, bending and buckling of the web-post between openings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_shape",
+          "description": "circular or rectangular.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "rectangular"
+          ]
+        },
+        {
+          "name": "opening_depth",
+          "description": "Depth of the opening, or its diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{o}"
+        },
+        {
+          "name": "opening_length",
+          "description": "Clear length of a rectangular opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{o}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance of the centre of the opening above the mid-depth of the beam. Negative below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_o",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Opening at mid-depth.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{o}"
+        },
+        {
+          "name": "opening_spacing",
+          "description": "Distance between the centres of two openings. Leave out for one opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{t}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{t}"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_b"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "root_radius",
+          "description": "Root radius of a rolled section. 0 for a welded one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Welded section.",
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "fabrication",
+          "description": "rolled: cut from a rolled section, buckling curve b. plates: welded from plates, curve c.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rolled",
+            "plates"
+          ],
+          "default": {
+            "value": "plates",
+            "reason": "Lower of the two curves."
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 460.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "slab_depth",
+          "description": "Total depth of the slab.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "concrete_depth",
+          "description": "Depth of concrete above the decking.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the slab at the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{eff}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Cylinder strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ck",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{ck}"
+        },
+        {
+          "name": "mesh_ratio",
+          "description": "Reinforcement of the slab over its concrete area above the decking.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.02,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only the least shear strength is used.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_{l}"
+        },
+        {
+          "name": "stud_resistance",
+          "description": "Design resistance of one shear connector with the decking factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "studs_to_opening",
+          "description": "Shear connectors from the nearer support to the centre of the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_sc",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{\\mathrm{sc}}"
+        },
+        {
+          "name": "studs_over_opening",
+          "description": "Shear connectors over the opening. Decimals are allowed. 0 is safe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No local composite action.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{o}"
+        },
+        {
+          "name": "studs_between_openings",
+          "description": "Shear connectors between the centres of the two openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Slab takes no part between the openings.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{s}"
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at the centre of the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear at the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "web_post_shear",
+          "description": "Design shear half-way between the openings. Leave out to use the shear at the opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_m",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{m}"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor for steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1993-1-1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "gamma_c",
+          "description": "Partial factor for concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "EN 1992-1-1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Largest of the checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "bending_utilisation",
+          "description": "Moment over resistance at the opening.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "shear_utilisation",
+          "description": "Shear over resistance at the opening.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_V"
+        },
+        {
+          "name": "vierendeel_utilisation",
+          "description": "Vierendeel moment over resistance.",
+          "unit": "1",
+          "symbol": "U_vier",
+          "symbol_latex": "U_{\\mathrm{vier}}"
+        },
+        {
+          "name": "web_post_buckling_utilisation",
+          "description": "Compression in the web-post over its buckling resistance.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "web_post_shear_utilisation",
+          "description": "Longitudinal shear in the web-post over its resistance.",
+          "unit": "1",
+          "symbol": "U_h",
+          "symbol_latex": "U_{h}"
+        },
+        {
+          "name": "web_post_bending_utilisation",
+          "description": "Moment in the web-post over its elastic resistance.",
+          "unit": "1",
+          "symbol": "U_wp",
+          "symbol_latex": "U_{\\mathrm{wp}}"
+        },
+        {
+          "name": "bending_resistance",
+          "description": "Plastic bending resistance at the opening.",
+          "unit": "kN*m",
+          "symbol": "M_o,Rd",
+          "symbol_latex": "M_{o,\\mathrm{Rd}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance of Tees and slab.",
+          "unit": "kN",
+          "symbol": "V_Rd",
+          "symbol_latex": "V_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "vierendeel_resistance",
+          "description": "Sum of the Vierendeel resistances.",
+          "unit": "kN*m",
+          "symbol": "M_v,Rd",
+          "symbol_latex": "M_{v,\\mathrm{Rd}}"
+        },
+        {
+          "name": "web_post_buckling_resistance",
+          "description": "Buckling resistance of the web-post.",
+          "unit": "kN",
+          "symbol": "N_wp,Rd",
+          "symbol_latex": "N_{\\mathrm{wp},\\mathrm{Rd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bottom_tee_force",
+          "description": "Tension in the bottom Tee.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_b"
+        },
+        {
+          "name": "slab_force_resistance",
+          "description": "Compression that the slab can take.",
+          "unit": "kN",
+          "symbol": "N_c,Rd",
+          "symbol_latex": "N_{c,\\mathrm{Rd}}"
+        },
+        {
+          "name": "slab_shear_resistance",
+          "description": "Shear resistance of the slab.",
+          "unit": "kN",
+          "symbol": "V_c,Rd",
+          "symbol_latex": "V_{c,\\mathrm{Rd}}"
+        },
+        {
+          "name": "tee_shear_resistance",
+          "description": "Shear resistance of the two Tees.",
+          "unit": "kN",
+          "symbol": "V_pl",
+          "symbol_latex": "V_{\\mathrm{pl}}"
+        },
+        {
+          "name": "top_tee_moment",
+          "description": "Bending resistance of the top Tee.",
+          "unit": "kN*m",
+          "symbol": "M_t",
+          "symbol_latex": "M_{t}"
+        },
+        {
+          "name": "bottom_tee_moment",
+          "description": "Bending resistance of the bottom Tee.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "composite_moment",
+          "description": "Resistance from local composite action.",
+          "unit": "kN*m",
+          "symbol": "M_vc",
+          "symbol_latex": "M_{\\mathrm{vc}}"
+        },
+        {
+          "name": "bottom_tee_shear",
+          "description": "Shear given to the bottom Tee.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "web_post_force",
+          "description": "Compression in the web-post.",
+          "unit": "kN",
+          "symbol": "N_wp",
+          "symbol_latex": "N_{\\mathrm{wp}}"
+        },
+        {
+          "name": "web_post_slenderness",
+          "description": "Slenderness of the web-post.",
+          "unit": "1",
+          "symbol": "λ_wp",
+          "symbol_latex": "λ_{\\mathrm{wp}}"
+        },
+        {
+          "name": "tee_centroid_distance",
+          "description": "Distance between the centroids of the Tees.",
+          "unit": "mm",
+          "symbol": "h_eff",
+          "symbol_latex": "h_{eff}"
+        },
+        {
+          "name": "web_class_top",
+          "description": "Class of the web of the top Tee.",
+          "unit": "1",
+          "symbol": "k_t",
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "web_class_bottom",
+          "description": "Class of the web of the bottom Tee.",
+          "unit": "1",
+          "symbol": "k_b",
+          "symbol_latex": "k_{b}"
+        },
+        {
+          "name": "web_post_longitudinal_shear",
+          "description": "Longitudinal shear in the web-post.",
+          "unit": "kN",
+          "symbol": "V_wp",
+          "symbol_latex": "V_{\\mathrm{wp}}"
+        },
+        {
+          "name": "web_post_moment",
+          "description": "Moment at mid-height of the web-post.",
+          "unit": "kN*m",
+          "symbol": "M_wp",
+          "symbol_latex": "M_{\\mathrm{wp}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_o,Rd = N_b,Rd·h_eff + N_c,Rd·(z_t + h_s − h_c/2) for N_c,Rd < N_b,Rd",
+          "latex": "M_{o,Rd} = N_{b,Rd} h_{eff} + N_{c,Rd} \\left( z_t + h_s - \\frac{h_c}{2} \\right)"
+        },
+        {
+          "text": "N_c,Rd = min(0.85·f_cd·b_eff·h_c; n_sc·P_Rd)",
+          "latex": "N_{c,Rd} = \\min(0.85 f_{cd} b_{eff} h_c;\\ n_{sc} P_{Rd})"
+        },
+        {
+          "text": "V_Rd = (A_v,t + A_v,b)·f_y/(√3·γ_M0) + V_c,Rd",
+          "latex": "V_{Rd} = \\frac{(A_{v,t} + A_{v,b}) f_y}{\\sqrt{3} \\gamma_{M0}} + V_{c,Rd}"
+        },
+        {
+          "text": "2·M_b + 2·M_t + M_vc ≥ V_Ed·l_e and l_e = 0.45·h_o for a circle",
+          "latex": "2 M_b + 2 M_t + M_{vc} \\ge V_{Ed} l_e, \\quad l_e = 0.45 h_o\\ (\\text{circle})"
+        },
+        {
+          "text": "M_b = M_pl·(1 − (N_b/N_pl)²) in class 2, M_el·(1 − N_b/N_pl) in class 4",
+          "latex": "M_b = M_{pl} \\left[ 1 - \\left( \\frac{N_b}{N_{pl}} \\right)^2 \\right],\\ \\text{class 4: } M_{el} \\left( 1 - \\frac{N_b}{N_{pl}} \\right)"
+        },
+        {
+          "text": "M_vc = n_o·P_Rd·(z_t + h_s − h_c/2)·k_o and k_o = 1 − l_o/(25·h_t) for l_o > 5·h_t",
+          "latex": "M_{vc} = n_o P_{Rd} \\left( z_t + h_s - \\frac{h_c}{2} \\right) k_o, \\quad k_o = 1 - \\frac{l_o}{25 h_t}"
+        },
+        {
+          "text": "t_w,eff = t_w·(1 − (2·V_Ed/V_Rd − 1)²) for V_Ed > V_Rd/2",
+          "latex": "t_{w,eff} = t_w \\left[ 1 - \\left( \\frac{2 V_{Ed}}{V_{Rd}} - 1 \\right)^2 \\right]"
+        },
+        {
+          "text": "V_wp = max(V·s/(h_eff + z_t + h_s − h_c/2); (V·s − ΔN_c·(z_t + h_s − h_c/2))/h_eff)",
+          "latex": "V_{wp} = \\max \\left( \\frac{V s}{h_{eff} + z_t + h_s - h_c/2};\\ \\frac{V s - \\Delta N_c (z_t + h_s - h_c/2)}{h_{eff}} \\right)"
+        },
+        {
+          "text": "M_wp = (V − 2·V_b)·s/2 + V_wp·e_o − ΔN_c·(z_t + h_s − h_c/2)/2",
+          "latex": "M_{wp} = (V - 2 V_b) \\frac{s}{2} + V_{wp} e_o - \\frac{\\Delta N_c}{2} \\left( z_t + h_s - \\frac{h_c}{2} \\right)"
+        },
+        {
+          "text": "close: N_wp = V_wp + 2·|M_wp|/h_o ≤ χ·s_o·t_w·f_y/γ_M1",
+          "latex": "N_{wp} = V_{wp} + \\frac{2 |M_{wp}|}{h_o} \\le \\chi \\frac{s_o t_w f_y}{\\gamma_{M1}} \\quad (\\text{close})"
+        },
+        {
+          "text": "wide or single: N_wp = largest Tee shear ≤ χ·h_o·t_w·f_y/(2·γ_M1)",
+          "latex": "N_{wp} = \\max(V_t;\\ V_b) \\le \\chi \\frac{h_o t_w f_y}{2 \\gamma_{M1}} \\quad (\\text{wide})"
+        },
+        {
+          "text": "circle: λ_wp = 1.75·√(s_o² + h_o²)/(t_w·λ_1) close, 2.5·h_o/(t_w·λ_1) wide",
+          "latex": "\\lambda_{wp} = \\frac{1.75 \\sqrt{s_o^2 + h_o^2}}{t_w \\lambda_1}\\ \\text{or}\\ \\frac{2.5 h_o}{t_w \\lambda_1} \\quad (\\text{circle})"
+        },
+        {
+          "text": "rectangle: λ_wp = 2.5·√(s_o² + h_o²)/(t_w·λ_1) close, 3.5·h_o/(t_w·λ_1) wide",
+          "latex": "\\lambda_{wp} = \\frac{2.5 \\sqrt{s_o^2 + h_o^2}}{t_w \\lambda_1}\\ \\text{or}\\ \\frac{3.5 h_o}{t_w \\lambda_1} \\quad (\\text{rectangle})"
+        }
+      ],
+      "assumptions": [
+        "Decking ribs run across the beam. The flanges are class 1 or 2; the shear connectors hold the top one.",
+        "The shear is shared between the Tees so that the web-post moment is as small as the bottom Tee allows.",
+        "The web of a Tee above the depth of class 2 counts only with that depth. In class 4 the elastic resistance with the depth of class 3 is used."
+      ],
+      "limitations": [
+        "Unstiffened openings only. Stiffened and elongated openings, notches and point loads over an opening are not covered.",
+        "The publication also limits the size and the place of openings. Keep the opening depth below about 0.7 or 0.8 of the beam depth.",
+        "The added deflection from the openings and the construction stage without slab need their own checks.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SCI P355, Design of Composite Beams with Large Web Openings",
+          "license_status": "method_cited",
+          "publisher": "The Steel Construction Institute",
+          "section": "Section 3 and appendix A",
+          "url": "https://www.steelconstruction.info/images/e/e7/SCI_P355.pdf",
+          "note": "Equations (4) to (45) and table 3.2. Read on 2026-12-23. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7501",
+        "mechanical/G-7510",
+        "mechanical/G-5407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "SCI P355 web openings",
+        "composite beam with web opening",
+        "cellular beam web post buckling",
+        "Vierendeel bending Tee",
+        "castellated beam opening check",
+        "rectangular opening in steel beam web",
+        "service opening beam web",
+        "开孔组合梁",
+        "腹板开洞 空腹弯矩",
+        "蜂窝梁 孔间腹板屈曲",
+        "组合梁 腹板开孔 SCI P355"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7518-sci-web-opening",
+      "guidance": "Use this when ducts pass through the web of a composite floor beam. Enter the moment and the shear at the opening. For a row of openings also enter their spacing and the shear between them. The check that governs tells you what to change: Vierendeel bending asks for a shorter opening, the web-post for a larger spacing. It is part of the hosted service.",
+      "updated": "2026-12-23T15:15:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "353456b742b0478b",
+      "featured_case": "G-7518-V1",
+      "featured_cases": [
+        {
+          "id": "G-7518-V1",
+          "title": "SCI P355 example, circular openings 3 and 4",
+          "kind": "published",
+          "source": "Appendix A, section 6: N_b = 559 kN, V_Rd = 372 kN, M_o,Rd = 606 kN·m, V_wp = 90 kN, N_wp,Rd = 302 kN, Vierendeel resistance 54.2 kN·m. The example rounds between the steps.",
+          "inputs": {
+            "opening_shape": "circular",
+            "opening_depth": "300 mm",
+            "beam_depth": "457 mm",
+            "top_flange_width": "190 mm",
+            "top_flange_thickness": "14.5 mm",
+            "bottom_flange_width": "190 mm",
+            "bottom_flange_thickness": "14.5 mm",
+            "web_thickness": "9 mm",
+            "root_radius": "10.2 mm",
+            "yield_strength": "355 MPa",
+            "slab_depth": "130 mm",
+            "concrete_depth": "70 mm",
+            "effective_width": "2363 mm",
+            "concrete_strength": "30 MPa",
+            "mesh_ratio": 0.0036,
+            "stud_resistance": "57.2 kN",
+            "studs_to_opening": 12,
+            "moment": "299 kN*m",
+            "shear": "119 kN",
+            "opening_spacing": "450 mm",
+            "studs_between_openings": 3,
+            "web_post_shear": "107 kN"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "utilisation": {
+                "value": 0.494752,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_utilisation": {
+                "value": 0.494752,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_utilisation": {
+                "value": 0.385014,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vierendeel_utilisation": {
+                "value": 0.29637,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_buckling_utilisation": {
+                "value": 0.298689,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_shear_utilisation": {
+                "value": 0.325171,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_bending_utilisation": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "bending_resistance": {
+                "value": 604.343,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "shear_resistance": {
+                "value": 370.059,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "vierendeel_resistance": {
+                "value": 54.206,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "web_post_buckling_resistance": {
+                "value": 301.227,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "bottom_tee_force": {
+                "value": 558.712,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "slab_force_resistance": {
+                "value": 686.4,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "slab_shear_resistance": {
+                "value": 28.2673,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "tee_shear_resistance": {
+                "value": 341.792,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "top_tee_moment": {
+                "value": 15.1091,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bottom_tee_moment": {
+                "value": 11.9938,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "composite_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "bottom_tee_shear": {
+                "value": 42.3193,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_post_force": {
+                "value": 89.9731,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_post_slenderness": {
+                "value": 0.853663,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "tee_centroid_distance": {
+                "value": 423.32,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_class_top": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_class_bottom": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_longitudinal_shear": {
+                "value": 89.9731,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_post_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        },
+        {
+          "id": "G-7518-V3",
+          "title": "Slender Tees of a welded beam",
+          "kind": "hand_calculation",
+          "source": "Webs of class 4: elastic resistance with the depth of class 3.",
+          "inputs": {
+            "opening_shape": "rectangular",
+            "opening_depth": "300 mm",
+            "beam_depth": "600 mm",
+            "top_flange_width": "200 mm",
+            "top_flange_thickness": "12 mm",
+            "bottom_flange_width": "200 mm",
+            "bottom_flange_thickness": "12 mm",
+            "web_thickness": "6 mm",
+            "root_radius": "0 mm",
+            "yield_strength": "355 MPa",
+            "slab_depth": "130 mm",
+            "concrete_depth": "70 mm",
+            "effective_width": "2363 mm",
+            "concrete_strength": "30 MPa",
+            "mesh_ratio": 0.0036,
+            "stud_resistance": "57.2 kN",
+            "studs_to_opening": 12,
+            "moment": "200 kN*m",
+            "shear": "30 kN",
+            "opening_length": "700 mm"
+          },
+          "expect": {
+            "warnings": [
+              "opening_not_adequate"
+            ],
+            "results": {
+              "utilisation": {
+                "value": 1.49382,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_utilisation": {
+                "value": 0.280799,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_utilisation": {
+                "value": 0.108817,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vierendeel_utilisation": {
+                "value": 1.49382,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_post_buckling_utilisation": {
+                "value": 0.439011,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bending_resistance": {
+                "value": 712.253,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "shear_resistance": {
+                "value": 376.65,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "vierendeel_resistance": {
+                "value": 14.0579,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "web_post_buckling_resistance": {
+                "value": 49.4659,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "bottom_tee_force": {
+                "value": 298.614,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "slab_force_resistance": {
+                "value": 686.4,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "slab_shear_resistance": {
+                "value": 22.4798,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "tee_shear_resistance": {
+                "value": 354.17,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "top_tee_moment": {
+                "value": 4.12958,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bottom_tee_moment": {
+                "value": 2.89937,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "composite_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "bottom_tee_shear": {
+                "value": 8.28393,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_post_force": {
+                "value": 21.7161,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_post_slenderness": {
+                "value": 2.29062,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "tee_centroid_distance": {
+                "value": 549.524,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_class_top": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "web_class_bottom": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-7603",
       "name": "Concrete-filled HSS beam-column: axial force and bending, plastic interaction curve (AISC 360 I5)",
       "version": "1.0.0",
@@ -55768,6 +58145,725 @@
               "displacement_rms": {
                 "value": 0.0795775,
                 "unit": "um",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-8108",
+      "name": "Floor response factor from walking (SCI P354 simplified method)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Response factor R of a steel framed floor under one walking person by the simplified method of SCI P354: modal mass, weighted rms acceleration for low and high frequency floors, and the number of crossings from the vibration dose value.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "floor_type",
+          "description": "downstand: shallow decking on beams below the slab. slim_floor: deep decking on the bottom flange.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "downstand",
+            "slim_floor"
+          ],
+          "default": {
+            "value": "downstand",
+            "reason": "Usual composite floor."
+          }
+        },
+        {
+          "name": "fundamental_frequency",
+          "description": "Fundamental frequency of the floor. Leave out to find it from the deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_0",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection of slab, secondary and primary beams under the floor mass, for the governing mode shape.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "floor_mass",
+          "description": "Mass of the floor with permanent loads and at most 10 % of the imposed load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "beam_inertia",
+          "description": "Second moment of area of the composite secondary beam, or of the slim floor beam, in steel units.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_b",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_b"
+        },
+        {
+          "name": "slab_inertia",
+          "description": "Dynamic second moment of area of the slab per width, in steel units.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "mm**4/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4/mm"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "beam_spacing",
+          "description": "Spacing of these beams.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "beam_span",
+          "description": "Span of these beams.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{y}"
+        },
+        {
+          "name": "bay_width",
+          "description": "Bay width across these beams: the span of the primary beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{x}"
+        },
+        {
+          "name": "bays_along_beam",
+          "description": "Number of bays along the secondary beams, 4 at most.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "bays_across",
+          "description": "Number of bays along the primary beams, 4 at most.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{x}"
+        },
+        {
+          "name": "damping_ratio",
+          "description": "Critical damping ratio: 0.011 for a bare floor, 0.03 for a furnished floor in use, 0.045 with partitions that cross the main beams.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ζ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.03,
+            "reason": "Furnished floor in normal use.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\zeta"
+        },
+        {
+          "name": "mode_factor_excitation",
+          "description": "Mode shape factor where the person walks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Worst place.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{e}"
+        },
+        {
+          "name": "mode_factor_response",
+          "description": "Mode shape factor where the vibration is felt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Worst place.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{r}"
+        },
+        {
+          "name": "walking_path",
+          "description": "Length of the walking path. Leave out for full build-up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "pace_frequency",
+          "description": "Pace frequency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_p",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 1.7,
+            "hard_min_exclusive": false,
+            "hard_max": 2.4,
+            "unit": "Hz"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Average walking.",
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_{p}"
+        },
+        {
+          "name": "weighting_curve",
+          "description": "Frequency weighting for vibration along the spine. wb: offices, homes, wards and workshops. wg: operating theatres and precision laboratories. none: 1.0.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wb",
+            "wg",
+            "none"
+          ],
+          "default": {
+            "value": "wb",
+            "reason": "Offices and homes."
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 205000.0,
+            "reason": "Value of the worked example.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "walker_weight",
+          "description": "Weight of the walking person.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "default": {
+            "value": 746.0,
+            "reason": "76 kg.",
+            "unit": "N"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "multiplying_factor",
+          "description": "Largest response factor allowed. SCI P354 suggests 8 for offices and 4 for shopping malls and dealing floors.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 8.0,
+            "reason": "Office.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\max}"
+        },
+        {
+          "name": "vibration_dose_limit",
+          "description": "Vibration dose value allowed in the exposure period, in m/s^1.75.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "VDV",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "Buildings over a 16 hour day, low probability of adverse comment.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{VDV}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "response_factor",
+          "description": "Response factor.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "response_ratio",
+          "description": "Response factor over the limit.",
+          "unit": "1",
+          "symbol": "R/R_max",
+          "symbol_latex": "\\mathrm{R/R}_{\\max}"
+        },
+        {
+          "name": "rms_acceleration",
+          "description": "Weighted rms acceleration.",
+          "unit": "m/s**2",
+          "symbol": "a_w",
+          "symbol_latex": "a_{w}"
+        },
+        {
+          "name": "crossings_allowed",
+          "description": "Number of crossings of the path in the exposure period that keeps the dose limit.",
+          "unit": "1",
+          "symbol": "n_a",
+          "symbol_latex": "n_{a}"
+        },
+        {
+          "name": "modal_mass",
+          "description": "Modal mass.",
+          "unit": "kg",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length of the floor along the secondary beams.",
+          "unit": "m",
+          "symbol": "L_eff",
+          "symbol_latex": "L_{\\mathrm{eff}}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the floor.",
+          "unit": "m",
+          "symbol": "S",
+          "symbol_latex": "S"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "frequency_used",
+          "description": "Fundamental frequency used.",
+          "unit": "Hz",
+          "symbol": "f_0",
+          "symbol_latex": "f_{0}"
+        },
+        {
+          "name": "weighting_factor",
+          "description": "Frequency weighting.",
+          "unit": "1",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "build_up_factor",
+          "description": "Build-up of the resonance along the path.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "frequency_factor",
+          "description": "Factor for the floor frequency.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "walking_speed",
+          "description": "Walking speed.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_0 = 18/√δ when the frequency is not entered",
+          "latex": "f_0 = \\frac{18}{\\sqrt{\\delta}}"
+        },
+        {
+          "text": "M = m·L_eff·S",
+          "latex": "M = m L_{eff} S"
+        },
+        {
+          "text": "downstand: L_eff = 1.09·1.10^(n_y − 1)·(E·I_b/(m·b·f_0²))^(1/4) ≤ n_y·L_y",
+          "latex": "L_{eff} = 1.09 \\cdot 1.10^{n_y - 1} \\left( \\frac{E I_b}{m b f_0^2} \\right)^{1/4} \\le n_y L_y \\quad (\\text{downstand})"
+        },
+        {
+          "text": "downstand: S = η·1.15^(n_x − 1)·(E·I_s/(m·f_0²))^(1/4) ≤ n_x·L_x",
+          "latex": "S = \\eta\\, 1.15^{n_x - 1} \\left( \\frac{E I_s}{m f_0^2} \\right)^{1/4} \\le n_x L_x \\quad (\\text{downstand})"
+        },
+        {
+          "text": "slim floor: L_eff = 1.09·(E·I_b/(m·b·f_0²))^(1/4) and S = 2.25·(E·I_s/(m·f_0²))^(1/4)",
+          "latex": "L_{eff} = 1.09 \\left( \\frac{E I_b}{m b f_0^2} \\right)^{1/4},\\ S = 2.25 \\left( \\frac{E I_s}{m f_0^2} \\right)^{1/4} \\quad (\\text{slim floor})"
+        },
+        {
+          "text": "f_0 ≤ 10 Hz: a_w = μ_e·μ_r·0.1·Q/(2·√2·M·ζ)·W·ρ",
+          "latex": "a_w = \\mu_e \\mu_r \\frac{0.1 Q}{2 \\sqrt{2} M \\zeta} W \\rho \\quad (f_0 \\le 10\\ \\text{Hz})"
+        },
+        {
+          "text": "f_0 > 10 Hz: a_w = 2π·μ_e·μ_r·185/(M·f_0^0.3)·(Q/700)·W/√2",
+          "latex": "a_w = 2 \\pi \\mu_e \\mu_r \\frac{185}{M f_0^{0.3}} \\frac{Q}{700} \\frac{W}{\\sqrt{2}} \\quad (f_0 > 10\\ \\text{Hz})"
+        },
+        {
+          "text": "ρ = 1 − exp(−2π·ζ·L_p·f_p/v) and v = 1.67·f_p² − 4.83·f_p + 4.50",
+          "latex": "\\rho = 1 - e^{-2 \\pi \\zeta L_p f_p / v}, \\quad v = 1.67 f_p^2 - 4.83 f_p + 4.50"
+        },
+        {
+          "text": "R = a_w/0.005",
+          "latex": "R = \\frac{a_w}{0.005}"
+        },
+        {
+          "text": "n_a = (v/L_p)·(VDV/(0.68·a_w))^4",
+          "latex": "n_a = \\frac{v}{L_p} \\left( \\frac{VDV}{0.68 a_w} \\right)^4"
+        }
+      ],
+      "assumptions": [
+        "Regular bays of about the same span. One person walks.",
+        "The base value 0.005 m/s² is for vibration along the spine."
+      ],
+      "limitations": [
+        "Irregular floors, or floors that miss the limit by little, need the finite element method of the publication.",
+        "Dancing and sport are covered by mechanical/G-8106.",
+        "No part of the floor may have a frequency below 3 Hz.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SCI P354, Design of Floors for Vibration: A New Approach, revised edition, February 2009",
+          "license_status": "method_cited",
+          "publisher": "The Steel Construction Institute",
+          "section": "5.2.2, 6.5, 6.6 and chapter 7, worked example D.1",
+          "url": "https://www.steelconstruction.info/images/5/5a/SCI_P354.pdf",
+          "note": "Simplified assessment, equations (4), (16), (21), (22), (37), (38), (41) and (44) to (51). Read on 2026-12-23. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-8101",
+        "mechanical/G-8102",
+        "mechanical/G-8106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "SCI P354 response factor",
+        "floor vibration response factor",
+        "BS 6472 multiplying factor",
+        "walking vibration steel floor UK",
+        "modal mass composite floor",
+        "vibration dose value floor",
+        "VDV crossings",
+        "楼盖振动 响应系数",
+        "英国法 楼板振动 SCI P354",
+        "人行振动 模态质量"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8108-sci-floor-response",
+      "guidance": "Use this for a regular composite floor when the project asks for a response factor, as in the United Kingdom. Find the frequency first, for example with mechanical/G-8101. Compare R with the limit for the room. If it is above, look at the number of crossings per day. It is part of the hosted service.",
+      "updated": "2026-12-23T15:15:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0c46b0e93427b8b4",
+      "featured_case": "G-8108-V1",
+      "featured_cases": [
+        {
+          "id": "G-8108-V1",
+          "title": "SCI P354 worked example D.1",
+          "kind": "published",
+          "source": "Example D.1: M = 10227 kg, a = 47.39·10⁻³ m/s², R = 9.48 and 2405 crossings. The example rounds v to 1.52 m/s and W to 0.86.",
+          "inputs": {
+            "floor_mass": "456.68 kg/m**2",
+            "beam_inertia": "34941 cm**4",
+            "slab_inertia": "33540 mm**4/mm",
+            "beam_spacing": "2.48 m",
+            "beam_span": "6 m",
+            "bay_width": "7.45 m",
+            "bays_along_beam": 4,
+            "bays_across": 2,
+            "elastic_modulus": "205000 MPa",
+            "fundamental_frequency": "9.30 Hz",
+            "damping_ratio": 0.0468,
+            "weighting_curve": "wg",
+            "walking_path": "15 m"
+          },
+          "expect": {
+            "warnings": [
+              "response_above_limit"
+            ],
+            "results": {
+              "response_factor": {
+                "value": 9.46021,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "response_ratio": {
+                "value": 1.18253,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rms_acceleration": {
+                "value": 0.047301,
+                "unit": "m/s**2",
+                "rel_tol": 1e-05
+              },
+              "crossings_allowed": {
+                "value": 2423.67,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "modal_mass": {
+                "value": 10218.2,
+                "unit": "kg",
+                "rel_tol": 1e-05
+              },
+              "effective_length": {
+                "value": 7.54431,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "effective_width": {
+                "value": 2.96579,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "frequency_used": {
+                "value": 9.3,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "weighting_factor": {
+                "value": 0.860215,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "build_up_factor": {
+                "value": 0.996984,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "frequency_factor": {
+                "value": 0.71,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "walking_speed": {
+                "value": 1.52,
+                "unit": "m/s",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-8108-V2",
+          "title": "Same floor with office values",
+          "kind": "hand_calculation",
+          "source": "Damping 3 %, curve W_b, frequency from a deflection of 3.75 mm.",
+          "inputs": {
+            "floor_mass": "456.68 kg/m**2",
+            "beam_inertia": "34941 cm**4",
+            "slab_inertia": "33540 mm**4/mm",
+            "beam_spacing": "2.48 m",
+            "beam_span": "6 m",
+            "bay_width": "7.45 m",
+            "bays_along_beam": 4,
+            "bays_across": 2,
+            "elastic_modulus": "205000 MPa",
+            "deflection": "3.75 mm"
+          },
+          "expect": {
+            "warnings": [
+              "response_above_limit"
+            ],
+            "results": {
+              "response_factor": {
+                "value": 17.199,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "response_ratio": {
+                "value": 2.14988,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "rms_acceleration": {
+                "value": 0.0859952,
+                "unit": "m/s**2",
+                "rel_tol": 1e-05
+              },
+              "modal_mass": {
+                "value": 10223.5,
+                "unit": "kg",
+                "rel_tol": 1e-05
+              },
+              "effective_length": {
+                "value": 7.54627,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "effective_width": {
+                "value": 2.96657,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "frequency_used": {
+                "value": 9.29516,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "weighting_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "build_up_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "frequency_factor": {
+                "value": 0.71,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "walking_speed": {
+                "value": 1.52,
+                "unit": "m/s",
                 "rel_tol": 1e-05
               }
             }
@@ -162543,7 +165639,7 @@
       "group": "tank-shells",
       "slug": "t-2011-elastic-shell-analysis",
       "guidance": "Use this for shells where L/H is above 1000/6 and the variable-design-point method stops, or to check the stresses of a shell you already have. Give a first set of thicknesses, look at the use of each course, and run again with the suggested thicknesses until no course is above 100 %. It is part of the hosted service.",
-      "updated": "2026-12-23T08:03:32+00:00",
+      "updated": "2026-12-23T08:06:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -165902,7 +168998,7 @@
       "group": "tank-roofs",
       "slug": "t-4105-supported-roof-framing",
       "guidance": "Use this at the start, to compare numbers of column rings before you pick any section. More rings give shorter and lighter rafters but more columns. Enter guessed masses of rafters and girders, choose sections from the needed moduli, and then check each member in its own calculation. It is part of the hosted service.",
-      "updated": "2026-12-23T08:03:32+00:00",
+      "updated": "2026-12-23T08:06:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -169633,7 +172729,7 @@
       "group": "silos",
       "slug": "t-9304-hopper-outlet-size",
       "guidance": "Use this when you have shear test results of the powder. Read the flow factor for your hopper slope and wall friction from the figures of IS 9178 Part 3, then enter the measured strength for at least two consolidating stresses. For a solid that rests in the silo over a weekend, use the strength after that time. It is part of the hosted service.",
-      "updated": "2026-12-23T08:03:32+00:00",
+      "updated": "2026-12-23T08:06:22+00:00",
       "changes": [
         {
           "version": "1.0.0",

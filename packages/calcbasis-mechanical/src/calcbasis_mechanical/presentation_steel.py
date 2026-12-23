@@ -12577,4 +12577,124 @@ STEEL = {
             r"l_k = \frac{\beta l_p}{\cos\alpha} \text{ when not entered}",
         ],
     },
+    "mechanical/G-7405": {
+        "group": "steel-stainless",
+        "slug": "g-7405-aisc-stainless-column",
+        "featured_case": "G-7405-V1",
+        "guidance": (
+            "Take the four coefficients from Table E3.1 of AISC 370 for your type of member. A section with slender parts also needs the effective area from G-7720."
+        ),
+        "formulas_latex": [
+            r"F_e = \frac{\pi^2 E}{(L_c/r)^2}",
+            r"\frac{F_y}{F_e} \le \left(\frac{\beta_0}{\pi}\right)^2: \ F_{cr} = F_y",
+            r"\frac{F_y}{F_e} \le 3.20: \ F_{cr} = 1.2 \beta_1^{(F_y/F_e)^{\alpha}} F_y",
+            r"\frac{F_y}{F_e} > 3.20: \ F_{cr} = \beta_2 F_e",
+            r"P_n = F_{cr} A_g, \text{ or } F_{cr} A_e \text{ with slender parts}",
+            r"\phi P_n = 0.90 P_n, \quad P_n/\Omega = P_n/1.67",
+        ],
+    },
+    "mechanical/G-7720": {
+        "group": "steel-stainless",
+        "slug": "g-7720-aisc-stainless-width",
+        "featured_case": "G-7720-V1",
+        "guidance": (
+            "First find the critical stress of the member on its gross area with G-7405. Then come here for each slender part, and put the effective area back into G-7405."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{b}{t}, \quad \lambda_r = c_r \sqrt{\frac{E}{F_y}}, \quad \lambda_{lim} = \lambda_r \sqrt{\frac{F_y}{F_{cr}}}",
+            r"F_{el} = \frac{k \pi^2 E}{12 (1 - \nu^2) \lambda^2}, \quad k = 4 \text{ (stiffened)}, \ 0.425 \text{ (unstiffened)}",
+            r"\lambda \le \lambda_{lim}: \ b_e = b",
+            r"\text{general: } b_e = 0.772 b \left(1 - 0.10 \sqrt{\frac{F_{el}}{F_{cr}}}\right) \sqrt{\frac{F_{el}}{F_{cr}}}",
+            r"\text{cold-formed tube: } b_e = b \left(1 - 0.22 \sqrt{\frac{F_{el}}{F_{cr}}}\right) \sqrt{\frac{F_{el}}{F_{cr}}}",
+            r"A_e = A_g - n (b - b_e) t",
+        ],
+    },
+    "mechanical/G-7721": {
+        "group": "steel-stainless",
+        "slug": "g-7721-aisc-stainless-beam",
+        "featured_case": "G-7721-V1",
+        "guidance": (
+            "Take the three coefficients from Table F2.1 of AISC 370 for austenitic or duplex steel. If the unbraced length sets the strength, a brace at midspan helps most."
+        ),
+        "formulas_latex": [
+            r"r_{ts}^2 = \frac{\sqrt{I_y C_w}}{S_x}",
+            r"X = \frac{J c}{S_x h_o}, \quad c = 1 \text{ (I-shape)}, \ \frac{h_o}{2} \sqrt{\frac{I_y}{C_w}} \text{ (channel)}",
+            r"L_p = \beta_{p,LT} r_{ts} \sqrt{\frac{E}{F_y}}",
+            r"L_y = 1.95 \beta_{y,LT} r_{ts} \frac{\beta_{LT} E}{F_y} \sqrt{X + \sqrt{X^2 + 6.76 \left(\frac{F_y}{\beta_{LT} E}\right)^2}}",
+            r"L_r = 1.95 r_{ts} \frac{\beta_{LT} E}{0.3 F_y} \sqrt{X + \sqrt{X^2 + 6.76 \left(\frac{0.3 F_y}{\beta_{LT} E}\right)^2}}",
+            r"L_b \le L_p: \ M_n = M_p = F_y Z_x",
+            r"L_b \le L_y: \ M_n = C_b \left(M_p - (M_p - M_y) \frac{L_b - L_p}{L_y - L_p}\right) \le M_p",
+            r"L_b \le L_r: \ M_n = C_b \left(M_y - 0.7 M_y m^{0.6 - 0.4 m}\right) \le M_p, \quad m = \frac{L_b - L_y}{L_r - L_y}",
+            r"L_b > L_r: \ M_n = \beta_{LT} F_{cr} S_x \le M_p",
+            r"F_{cr} = \frac{C_b \pi^2 E}{(L_b/r_{ts})^2} \sqrt{1 + 0.078 X \left(\frac{L_b}{r_{ts}}\right)^2}",
+            r"\phi M_n = 0.90 M_n, \quad M_n/\Omega = M_n/1.67",
+        ],
+    },
+    "mechanical/G-7722": {
+        "group": "steel-stainless",
+        "slug": "g-7722-aisc-stainless-shear",
+        "featured_case": "G-7722-V1",
+        "guidance": (
+            "Try the web without stiffeners first. Stiffeners closer than the web depth raise the strength of a slender web most."
+        ),
+        "formulas_latex": [
+            r"k_v = 5.34 \text{ without stiffeners or } a/h > 3, \quad 5 + \frac{5}{(a/h)^2} \text{ with them}",
+            r"\lambda_v = 0.59 \sqrt{\frac{k_v E}{F_y}}",
+            r"\frac{h}{t_w} \le \lambda_v: \ C_{v1} = 1.2",
+            r"\frac{h}{t_w} > \lambda_v: \ C_{v1} = \frac{1.55 \sqrt{k_v E/F_y}}{0.7 \sqrt{k_v E/F_y} + h/t_w}",
+            r"V_n = 0.6 F_y d t_w C_{v1}",
+            r"\phi V_n = 0.90 V_n, \quad V_n/\Omega = V_n/1.67",
+        ],
+    },
+    "mechanical/G-8105": {
+        "group": "steel-systems",
+        "slug": "g-8105-sensitive-floor-walking",
+        "featured_case": "G-8105-V1",
+        "guidance": (
+            "Use this for laboratories, operating rooms and floors with microscopes. A heavier floor lowers the response to footfall impulses more than a stiffer one does."
+        ),
+        "formulas_latex": [
+            r"W \text{ in lbf}, \quad a, A \text{ as a part of } g, \quad V \text{ in } 10^{-6} \text{ in/s}",
+            r"f_n \le f_L: \ a_p = \frac{21.5}{\beta W} e^{-\gamma f_n}",
+            r"A_{NB} = \frac{7.2}{\beta W} e^{-\gamma f_n}, \quad V_{1/3} = \frac{175 \cdot 10^6}{\beta W \sqrt{f_n}} e^{-\gamma f_n}",
+            r"f_n > f_U: \ a_p = \frac{308}{W} \frac{f_{step}^{1.43}}{f_n^{0.3}}",
+            r"A_{NB} = \frac{7.93}{\beta W} \frac{f_{step}^{2.43}}{f_n^{1.3}} \left(1 - e^{-2 \pi \beta f_n/f_{step}}\right)",
+            r"V_{1/3} = \frac{252 \cdot 10^6}{\beta W} \frac{f_{step}^{2.43}}{f_n^{1.8}} \left(1 - e^{-2 \pi \beta f_n/f_{step}}\right)",
+            r"f_L < f_n \le f_U: \text{ linear between resonance at } f_L \text{ and impulse at } f_U",
+            r"\text{at the equipment: value at mid-bay} \cdot \phi_e \phi_w",
+        ],
+    },
+    "mechanical/G-8007": {
+        "group": "steel-beams",
+        "slug": "g-8007-brick-lintel-limits",
+        "featured_case": "G-8007-V1",
+        "guidance": (
+            "Use service loads with the weight of the brick and the lintel. If the deflection is too large, a deeper vertical leg helps most."
+        ),
+        "formulas_latex": [
+            r"\Delta = \frac{5 w L^4}{384 E I}",
+            r"\Delta_{lim} = \min\left(\frac{L}{600}, 7.62 \text{ mm}\right)",
+            r"I_{req} = I \frac{\Delta}{\Delta_{lim}}, \quad w_{lim} = w \frac{\Delta_{lim}}{\Delta}",
+            r"\delta_{lim} = \frac{25.4}{16} = 1.59 \text{ mm}",
+            r"R = \frac{w L}{2}, \quad F = \frac{R}{f_m b} \ge 76.2 \text{ mm}",
+        ],
+    },
+    "mechanical/G-9108": {
+        "group": "steel-systems",
+        "slug": "g-9108-steel-weight-estimate",
+        "featured_case": "G-9108-V1",
+        "guidance": (
+            "Use this to compare grids before sizing members. Change the spans and beam depths and watch which part of the weight moves."
+        ),
+        "formulas_latex": [
+            r"k = \frac{W}{A h} = \frac{1 - \omega}{2} + \frac{\omega}{6}",
+            r"M_1 = \frac{q s L_1^2}{8}, \quad M_2 = \frac{q L_1 L_2^2}{8}",
+            r"\text{strength: } A = \frac{M}{f k h}",
+            r"\text{deflection: } I = \frac{5 p L^3 n_d}{384 E}, \quad A = \frac{2 I}{k h^2}",
+            r"p = q_s s \text{ (secondary)}, \quad q_s L_1 \text{ (primary)}",
+            r"g_1 = \frac{\rho A_1}{s}, \quad g_2 = \frac{\rho A_2}{L_1}",
+            r"g_c = \frac{\rho H q (n + 1)}{2 \chi f}",
+            r"g = (g_1 + g_2 + g_c + g_b)(1 + c), \quad G = g A",
+        ],
+    },
 }

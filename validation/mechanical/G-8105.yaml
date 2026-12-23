@@ -1,0 +1,216 @@
+calculation: mechanical/G-8105
+cases:
+- id: G-8105-V1
+  title: Laboratory floor at 5.5 Hz, slow walking
+  kind: hand_calculation
+  source: Resonance range.
+  inputs:
+    natural_frequency: 5.5 Hz
+    effective_weight: 1112 kN
+    damping_ratio: 0.05
+    walking_speed: slow
+    mode_shape_equipment: 1.0
+    mode_shape_walker: 1.0
+    velocity_limit: 0.2 mm/s
+  expect:
+    no_warnings: true
+    results:
+      third_octave_velocity:
+        value: 0.0874863
+        unit: mm/s
+        rel_tol: 1.0e-05
+      velocity_use:
+        value: 0.437432
+        unit: '1'
+        rel_tol: 1.0e-05
+      peak_acceleration:
+        value: 0.00973215
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      peak_acceleration_ratio:
+        value: 0.0992403
+        unit: '%'
+        rel_tol: 1.0e-05
+      narrowband_acceleration_ratio:
+        value: 0.033234
+        unit: '%'
+        rel_tol: 1.0e-05
+      impulse_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      step_frequency:
+        value: 1.6
+        unit: Hz
+        rel_tol: 1.0e-05
+- id: G-8105-V2
+  title: Stiff floor at 12 Hz, fast walking
+  kind: hand_calculation
+  source: Footfall impulses.
+  inputs:
+    natural_frequency: 12 Hz
+    effective_weight: 900 kN
+    damping_ratio: 0.03
+    walking_speed: fast
+    mode_shape_equipment: 1.0
+    mode_shape_walker: 1.0
+    velocity_limit: 0.1 mm/s
+  expect:
+    no_warnings: true
+    results:
+      third_octave_velocity:
+        value: 0.0481602
+        unit: mm/s
+        rel_tol: 1.0e-05
+      velocity_use:
+        value: 0.481602
+        unit: '1'
+        rel_tol: 1.0e-05
+      peak_acceleration:
+        value: 0.0204661
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      peak_acceleration_ratio:
+        value: 0.208696
+        unit: '%'
+        rel_tol: 1.0e-05
+      narrowband_acceleration_ratio:
+        value: 0.0206689
+        unit: '%'
+        rel_tol: 1.0e-05
+      impulse_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      step_frequency:
+        value: 2.1
+        unit: Hz
+        rel_tol: 1.0e-05
+- id: G-8105-V3
+  title: Between the two ranges
+  kind: hand_calculation
+  source: Interpolated between 7 and 9 Hz.
+  inputs:
+    natural_frequency: 8 Hz
+    effective_weight: 1000 kN
+    damping_ratio: 0.04
+    walking_speed: moderate
+    mode_shape_equipment: 1.0
+    mode_shape_walker: 1.0
+  expect:
+    warnings:
+    - intermediate_range
+    results:
+      third_octave_velocity:
+        value: 0.0712037
+        unit: mm/s
+        rel_tol: 1.0e-05
+      peak_acceleration:
+        value: 0.0146193
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      peak_acceleration_ratio:
+        value: 0.149076
+        unit: '%'
+        rel_tol: 1.0e-05
+      narrowband_acceleration_ratio:
+        value: 0.0292946
+        unit: '%'
+        rel_tol: 1.0e-05
+      impulse_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      step_frequency:
+        value: 1.85
+        unit: Hz
+        rel_tol: 1.0e-05
+- id: G-8105-V4
+  title: Very slow walking in a small room
+  kind: hand_calculation
+  source: Only impulses count. Equipment and path are off the middle of the bay.
+  inputs:
+    natural_frequency: 5 Hz
+    effective_weight: 1000 kN
+    damping_ratio: 0.04
+    walking_speed: very_slow
+    mode_shape_equipment: 0.6
+    mode_shape_walker: 0.8
+  expect:
+    no_warnings: true
+    results:
+      third_octave_velocity:
+        value: 0.0205629
+        unit: mm/s
+        rel_tol: 1.0e-05
+      peak_acceleration:
+        value: 0.00547507
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      peak_acceleration_ratio:
+        value: 0.0558301
+        unit: '%'
+        rel_tol: 1.0e-05
+      narrowband_acceleration_ratio:
+        value: 0.00569649
+        unit: '%'
+        rel_tol: 1.0e-05
+      impulse_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      step_frequency:
+        value: 1.25
+        unit: Hz
+        rel_tol: 1.0e-05
+- id: G-8105-V5
+  title: At the upper limit of the slow range
+  kind: boundary
+  source: At 8 Hz the interpolation ends at the impulse response.
+  inputs:
+    natural_frequency: 8 Hz
+    effective_weight: 1000 kN
+    damping_ratio: 0.04
+    walking_speed: slow
+    mode_shape_equipment: 1.0
+    mode_shape_walker: 1.0
+  expect:
+    warnings:
+    - intermediate_range
+    results:
+      third_octave_velocity:
+        value: 0.037788
+        unit: mm/s
+        rel_tol: 1.0e-05
+      peak_acceleration:
+        value: 0.0141001
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      peak_acceleration_ratio:
+        value: 0.143781
+        unit: '%'
+        rel_tol: 1.0e-05
+      narrowband_acceleration_ratio:
+        value: 0.0132415
+        unit: '%'
+        rel_tol: 1.0e-05
+      impulse_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      step_frequency:
+        value: 1.6
+        unit: Hz
+        rel_tol: 1.0e-05
+- id: G-8105-V6
+  title: Very soft floor
+  kind: reject
+  source: Below 3 Hz the first harmonic can cause resonance.
+  inputs:
+    natural_frequency: 2.5 Hz
+    effective_weight: 1000 kN
+    damping_ratio: 0.04
+    walking_speed: slow
+    mode_shape_equipment: 1.0
+    mode_shape_walker: 1.0
+  expect_error: out_of_scope
