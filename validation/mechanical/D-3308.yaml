@@ -1,0 +1,114 @@
+calculation: mechanical/D-3308
+cases:
+- id: D-3308-V1
+  title: Washed to 100 mg/kg
+  kind: cross_check
+  source: Wash by wash.
+  inputs:
+    solid_mass: 1000 kg
+    liquor_retention: 0.3
+    liquor_impurity: 0.05
+    wash_ratio: 0.6
+    wanted_impurity: 100
+  expect:
+    no_warnings: true
+    results:
+      washes:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_impurity:
+        value: 61.7283951
+        unit: '1'
+        rel_tol: 1.0e-06
+      wash_total:
+        value: 3000.0
+        unit: kg
+        rel_tol: 1.0e-06
+      start_impurity:
+        value: 15000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 0.995884774
+        unit: '1'
+        rel_tol: 1.0e-06
+      steady_wash_impurity:
+        value: 0.680998946
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3308-V2
+  title: Wash liquid with some impurity
+  kind: cross_check
+  source: Three washes with 0.1 % in the wash, wash by wash; 1.8 kg/kg dissolve 1 % each.
+  inputs:
+    solid_mass: 1000 kg
+    liquor_retention: 0.3
+    liquor_impurity: 0.05
+    wash_ratio: 0.6
+    wash_count: 3
+    wash_impurity: 0.001
+    product_solubility: 0.01
+  expect:
+    no_warnings: true
+    results:
+      liquor_impurity_end:
+        value: 0.00281481481
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_impurity:
+        value: 844.444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      dissolved_loss:
+        value: 0.018
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3308-B1
+  title: Clean enough already
+  kind: boundary
+  source: 'The start is below the goal: no wash.'
+  inputs:
+    solid_mass: 1000 kg
+    liquor_retention: 0.3
+    liquor_impurity: 0.05
+    wash_ratio: 0.6
+    wanted_impurity: 20000
+  expect:
+    results:
+      washes:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      final_impurity:
+        value: 15000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wash_total:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+- id: D-3308-R1
+  title: Wash liquid too dirty
+  kind: reject
+  source: 0.1 % in 0.3 kg/kg leaves 300 mg/kg.
+  inputs:
+    solid_mass: 1000 kg
+    liquor_retention: 0.3
+    liquor_impurity: 0.05
+    wash_ratio: 0.6
+    wanted_impurity: 100
+    wash_impurity: 0.001
+  expect_error: invalid_value
+- id: D-3308-R2
+  title: Wash dirtier than the liquor
+  kind: reject
+  source: It adds impurity.
+  inputs:
+    solid_mass: 1000 kg
+    liquor_retention: 0.3
+    liquor_impurity: 0.05
+    wash_ratio: 0.6
+    wash_count: 1
+    wash_impurity: 0.1
+  expect_error: invalid_value

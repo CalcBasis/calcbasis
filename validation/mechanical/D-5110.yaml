@@ -1,0 +1,120 @@
+calculation: mechanical/D-5110
+cases:
+- id: D-5110-V1
+  title: Stripped raffinate
+  kind: hand_calculation
+  source: 190 x 0.02 + 5 = 8.8 kg/h; 8000 h; 8000 x 400/3600 kW.
+  inputs:
+    raffinate_flow: 10 m**3/h
+    solvent_solubility: 19 kg/m**3
+    entrainment: 0.5 kg/m**3
+    stripped_share: 0.98
+    solvent_price: 1.5 1/kg
+    extract_solvent_flow: 8000 kg/h
+    solvent_latent_heat: 400 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      solvent_loss:
+        value: 8.8
+        unit: kg/h
+        rel_tol: 1.0e-06
+      dissolved_loss:
+        value: 3.8
+        unit: kg/h
+        rel_tol: 1.0e-06
+      entrained_loss:
+        value: 5.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      loss_without_recovery:
+        value: 195.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 70.4
+        unit: tonne
+        rel_tol: 1.0e-06
+      yearly_cost:
+        value: 105600.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.0011
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_duty:
+        value: 888.888889
+        unit: kW
+        rel_tol: 1.0e-06
+      loss_per_raffinate:
+        value: 880.0
+        unit: g/m**3
+        rel_tol: 1.0e-06
+- id: D-5110-V2
+  title: Coalescer and reflux
+  kind: hand_calculation
+  source: 5 x 0.1 = 0.5 kg/h of drops; 8000 x (1.5 x 400 + 2 x 50)/3600 kW.
+  inputs:
+    raffinate_flow: 10 m**3/h
+    solvent_solubility: 19 kg/m**3
+    entrainment: 0.5 kg/m**3
+    stripped_share: 0.98
+    solvent_price: 1.5 1/kg
+    extract_solvent_flow: 8000 kg/h
+    solvent_latent_heat: 400 kJ/kg
+    separated_share: 0.9
+    reflux_ratio: 0.5
+    temperature_rise: 50 delta_degC
+    hours_per_year: 5000 hour
+  expect:
+    no_warnings: true
+    results:
+      solvent_loss:
+        value: 4.3
+        unit: kg/h
+        rel_tol: 1.0e-06
+      recovery_duty:
+        value: 1555.55556
+        unit: kW
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 21.5
+        unit: tonne
+        rel_tol: 1.0e-06
+- id: D-5110-B1
+  title: Everything recovered
+  kind: boundary
+  source: No loss.
+  inputs:
+    raffinate_flow: 10 m**3/h
+    solvent_solubility: 19 kg/m**3
+    entrainment: 0.5 kg/m**3
+    stripped_share: 1
+    solvent_price: 1.5 1/kg
+    extract_solvent_flow: 8000 kg/h
+    solvent_latent_heat: 400 kJ/kg
+    separated_share: 1
+  expect:
+    results:
+      solvent_loss:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      yearly_cost:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-5110-R1
+  title: Recovered share above 1
+  kind: reject
+  source: Outside the limits.
+  inputs:
+    raffinate_flow: 10 m**3/h
+    solvent_solubility: 19 kg/m**3
+    entrainment: 0.5 kg/m**3
+    stripped_share: 1.2
+    solvent_price: 1.5 1/kg
+    extract_solvent_flow: 8000 kg/h
+    solvent_latent_heat: 400 kJ/kg
+  expect_error: out_of_scope

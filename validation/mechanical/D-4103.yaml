@@ -1,0 +1,132 @@
+calculation: mechanical/D-4103
+cases:
+- id: D-4103-V1
+  title: 60 % returned
+  kind: cross_check
+  source: PsychroLib enthalpies; the humidity of the exhaust by bisection.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    dryer_inlet_temperature: 90 degC
+    exhaust_temperature: 55 degC
+    return_share: 0.6
+  expect:
+    no_warnings: true
+    results:
+      exhaust_humidity:
+        value: 0.0440946959
+        unit: '1'
+        rel_tol: 1.0e-05
+      inlet_humidity:
+        value: 0.0293615124
+        unit: '1'
+        rel_tol: 1.0e-05
+      fresh_air:
+        value: 2714.95974
+        unit: kg/h
+        rel_tol: 1.0e-05
+      dryer_air:
+        value: 6787.39935
+        unit: kg/h
+        rel_tol: 1.0e-05
+      heat_duty:
+        value: 96.8986667
+        unit: kW
+        rel_tol: 1.0e-05
+      saving:
+        value: 0.307751292
+        unit: '1'
+        rel_tol: 0.0001
+      exhaust_relative_humidity:
+        value: 0.425652034
+        unit: '1'
+        rel_tol: 1.0e-05
+      exhaust_dew_point:
+        value: 38.212666
+        unit: degC
+        rel_tol: 0.0001
+      dryer_air_volume:
+        value: 7312.26145
+        unit: m**3/h
+        rel_tol: 1.0e-05
+- id: D-4103-V2
+  title: Warm material
+  kind: cross_check
+  source: 'Same route: 110 to 70 °C, 75 % returned, water entering at 40 °C.'
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    dryer_inlet_temperature: 110 degC
+    exhaust_temperature: 70 degC
+    return_share: 0.75
+    material_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      exhaust_humidity:
+        value: 0.0800654528
+        unit: '1'
+        rel_tol: 1.0e-05
+      heat_duty:
+        value: 87.8870833
+        unit: kW
+        rel_tol: 1.0e-05
+      heat_per_water:
+        value: 3163.935
+        unit: kJ/kg
+        rel_tol: 1.0e-05
+- id: D-4103-B1
+  title: Fresh air only
+  kind: boundary
+  source: Nothing is saved.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    dryer_inlet_temperature: 90 degC
+    exhaust_temperature: 55 degC
+    return_share: 0
+  expect:
+    results:
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      inlet_humidity:
+        value: 0.00726173721
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_duty:
+        value: 139.976667
+        unit: kW
+        rel_tol: 1.0e-05
+      dryer_air:
+        value: 7061.06107
+        unit: kg/h
+        rel_tol: 1.0e-05
+- id: D-4103-R1
+  title: Too much returned
+  kind: reject
+  source: The exhaust would be oversaturated.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    dryer_inlet_temperature: 90 degC
+    exhaust_temperature: 55 degC
+    return_share: 0.95
+  expect_error: out_of_scope
+- id: D-4103-R2
+  title: Exhaust hotter than the inlet
+  kind: reject
+  source: The two are swapped.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    dryer_inlet_temperature: 90 degC
+    exhaust_temperature: 95 degC
+    return_share: 0.5
+  expect_error: out_of_scope

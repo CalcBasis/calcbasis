@@ -1,0 +1,117 @@
+calculation: mechanical/D-3009
+cases:
+- id: D-3009-V1
+  title: Cooled to the eutectic
+  kind: hand_calculation
+  source: '100 kg of the other component leave with 66.67 kg: 833.3 kg crystallize.'
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.9
+    eutectic_fraction: 0.4
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 833.333333
+        unit: kg
+        rel_tol: 1.0e-06
+      crystal_yield:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      greatest_yield:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquor_mass:
+        value: 166.666667
+        unit: kg
+        rel_tol: 1.0e-06
+      product_purity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3009-V2
+  title: Stopped early, with liquor on the crystals
+  kind: hand_calculation
+  source: At 80 % the liquor is 500 kg; 500 kg of crystals keep 50 kg of it with 40 kg of the component.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.9
+    eutectic_fraction: 0.4
+    liquor_fraction: 0.8
+    liquor_retention: 0.1
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 500.0
+        unit: kg
+        rel_tol: 1.0e-06
+      product_mass:
+        value: 550.0
+        unit: kg
+        rel_tol: 1.0e-06
+      product_purity:
+        value: 0.981818182
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_yield:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquor_mass:
+        value: 450.0
+        unit: kg
+        rel_tol: 1.0e-06
+      solid_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3009-B1
+  title: Eutectic without the component
+  kind: boundary
+  source: All of it can crystallize.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.9
+    eutectic_fraction: 0
+  expect:
+    results:
+      greatest_yield:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crystal_mass:
+        value: 900.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-3009-R1
+  title: Feed beyond the eutectic
+  kind: reject
+  source: The other component crystallizes.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.3
+    eutectic_fraction: 0.4
+  expect_error: out_of_scope
+- id: D-3009-R2
+  title: Liquor below the eutectic
+  kind: reject
+  source: Not possible.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.9
+    eutectic_fraction: 0.4
+    liquor_fraction: 0.3
+  expect_error: invalid_value
+- id: D-3009-R3
+  title: Too much liquor kept
+  kind: reject
+  source: 833 kg of crystals cannot keep 833 kg of 167 kg.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.9
+    eutectic_fraction: 0.4
+    liquor_retention: 1
+  expect_error: out_of_scope

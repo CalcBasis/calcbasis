@@ -1,0 +1,136 @@
+calculation: mechanical/D-4603
+cases:
+- id: D-4603-V1
+  title: Ethanol in nitrogen
+  kind: cross_check
+  source: Worked in kilomoles instead of kilograms.
+  inputs:
+    solvent_evaporation: 50 kg/h
+    solvent_molar_mass: 46.07 g/mol
+    dryer_outlet_temperature: 50 degC
+    dryer_vapor_pressure: 29.5 kPa
+    dryer_saturation: 0.4
+    condenser_temperature: 5 degC
+    condenser_vapor_pressure: 2.2 kPa
+    latent_heat: 920 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      gas_flow:
+        value: 277.368603
+        unit: kg/h
+        rel_tol: 1.0e-06
+      loading_in:
+        value: 0.216765453
+        unit: '1'
+        rel_tol: 1.0e-06
+      loading_out:
+        value: 0.0364999164
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_per_pass:
+        value: 0.83161562
+        unit: '1'
+        rel_tol: 1.0e-06
+      latent_duty:
+        value: 12.7777778
+        unit: kW
+        rel_tol: 1.0e-06
+      condenser_duty:
+        value: 17.5108933
+        unit: kW
+        rel_tol: 1.0e-06
+      volume_share_out:
+        value: 0.0217123119
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4603-V2
+  title: With a purge
+  kind: cross_check
+  source: 20 kg/h of nitrogen leave saturated.
+  inputs:
+    solvent_evaporation: 50 kg/h
+    solvent_molar_mass: 46.07 g/mol
+    dryer_outlet_temperature: 50 degC
+    dryer_vapor_pressure: 29.5 kPa
+    dryer_saturation: 0.4
+    condenser_temperature: 5 degC
+    condenser_vapor_pressure: 2.2 kPa
+    latent_heat: 920 kJ/kg
+    purge_flow: 20 kg/h
+  expect:
+    no_warnings: true
+    results:
+      purge_loss:
+        value: 0.729998329
+        unit: kg/h
+        rel_tol: 1.0e-06
+      recovered_solvent:
+        value: 49.2700017
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-4603-B1
+  title: Very cold condenser
+  kind: boundary
+  source: Nothing is left in the gas.
+  inputs:
+    solvent_evaporation: 50 kg/h
+    solvent_molar_mass: 46.07 g/mol
+    dryer_outlet_temperature: 50 degC
+    dryer_vapor_pressure: 29.5 kPa
+    dryer_saturation: 0.4
+    condenser_temperature: 5 degC
+    condenser_vapor_pressure: 1e-9 kPa
+    latent_heat: 920 kJ/kg
+  expect:
+    results:
+      recovery_per_pass:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      gas_flow:
+        value: 230.664063
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-4603-R1
+  title: Condenser too warm
+  kind: reject
+  source: It leaves more solvent than the dryer gives.
+  inputs:
+    solvent_evaporation: 50 kg/h
+    solvent_molar_mass: 46.07 g/mol
+    dryer_outlet_temperature: 50 degC
+    dryer_vapor_pressure: 29.5 kPa
+    dryer_saturation: 0.4
+    condenser_temperature: 5 degC
+    condenser_vapor_pressure: 15 kPa
+    latent_heat: 920 kJ/kg
+  expect_error: out_of_scope
+- id: D-4603-R2
+  title: Condenser hotter than the dryer
+  kind: reject
+  source: Exchanged temperatures.
+  inputs:
+    solvent_evaporation: 50 kg/h
+    solvent_molar_mass: 46.07 g/mol
+    dryer_outlet_temperature: 50 degC
+    dryer_vapor_pressure: 29.5 kPa
+    dryer_saturation: 0.4
+    condenser_temperature: 60 degC
+    condenser_vapor_pressure: 2.2 kPa
+    latent_heat: 920 kJ/kg
+  expect_error: invalid_value
+- id: D-4603-R3
+  title: Boiling solvent
+  kind: reject
+  source: The vapour pressure is above the pressure of the loop.
+  inputs:
+    solvent_evaporation: 50 kg/h
+    solvent_molar_mass: 46.07 g/mol
+    dryer_outlet_temperature: 50 degC
+    dryer_vapor_pressure: 29.5 kPa
+    dryer_saturation: 0.4
+    condenser_temperature: 5 degC
+    condenser_vapor_pressure: 110 kPa
+    latent_heat: 920 kJ/kg
+  expect_error: out_of_scope

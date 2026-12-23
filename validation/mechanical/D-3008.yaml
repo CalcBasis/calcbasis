@@ -1,0 +1,130 @@
+calculation: mechanical/D-3008
+cases:
+- id: D-3008-V1
+  title: Crystallized twice
+  kind: cross_check
+  source: The liquor on the crystals is followed step by step.
+  inputs:
+    solid_mass: 100 kg
+    impurity_share: 0.05
+    solvent_ratio: 2
+    hot_solubility: 0.8
+    cold_solubility: 0.1
+    liquor_retention: 0.1
+    steps: 2
+  expect:
+    no_warnings: true
+    results:
+      purity:
+        value: 0.99987778
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield:
+        value: 0.643875
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_mass:
+        value: 61.1756019
+        unit: kg
+        rel_tol: 1.0e-06
+      solvent_total:
+        value: 351.875
+        unit: kg
+        rel_tol: 1.0e-06
+      impurity_left:
+        value: 122.219506
+        unit: '1'
+        rel_tol: 1.0e-06
+      impurity_removed:
+        value: 0.99850463
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3008-V2
+  title: Crystallized once
+  kind: hand_calculation
+  source: '200 kg of solvent keep 20 kg: 75 kg of crystals carry 7.5 kg of solvent with 0.75 kg of product and 5 x 7.5/200
+    = 0.1875 kg of impurity.'
+  inputs:
+    solid_mass: 100 kg
+    impurity_share: 0.05
+    solvent_ratio: 2
+    hot_solubility: 0.8
+    cold_solubility: 0.1
+    liquor_retention: 0.1
+  expect:
+    no_warnings: true
+    results:
+      product_mass:
+        value: 75.9375
+        unit: kg
+        rel_tol: 1.0e-06
+      yield:
+        value: 0.797368421
+        unit: '1'
+        rel_tol: 1.0e-06
+      purity:
+        value: 0.997530864
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3008-B1
+  title: Perfect separation from the liquor
+  kind: boundary
+  source: Without liquor on the crystals the product is pure.
+  inputs:
+    solid_mass: 100 kg
+    impurity_share: 0.05
+    solvent_ratio: 2
+    hot_solubility: 0.8
+    cold_solubility: 0.1
+    liquor_retention: 0
+  expect:
+    results:
+      purity:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_mass:
+        value: 75.0
+        unit: kg
+        rel_tol: 1.0e-06
+      impurity_removed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3008-R1
+  title: Too little solvent
+  kind: reject
+  source: 0.5 kg/kg dissolves only 40 of 95 kg.
+  inputs:
+    solid_mass: 100 kg
+    impurity_share: 0.05
+    solvent_ratio: 0.5
+    hot_solubility: 0.8
+    cold_solubility: 0.1
+    liquor_retention: 0.1
+  expect_error: out_of_scope
+- id: D-3008-R2
+  title: Impurity crystallizes too
+  kind: reject
+  source: 200 kg of solvent hold 2 kg of it.
+  inputs:
+    solid_mass: 100 kg
+    impurity_share: 0.05
+    solvent_ratio: 2
+    hot_solubility: 0.8
+    cold_solubility: 0.1
+    liquor_retention: 0.1
+    impurity_solubility: 0.01
+  expect_error: out_of_scope
+- id: D-3008-R3
+  title: Solubility rises on cooling
+  kind: reject
+  source: Exchanged values.
+  inputs:
+    solid_mass: 100 kg
+    impurity_share: 0.05
+    solvent_ratio: 2
+    hot_solubility: 0.8
+    cold_solubility: 0.9
+    liquor_retention: 0.1
+  expect_error: invalid_value

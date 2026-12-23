@@ -1,0 +1,93 @@
+calculation: mechanical/D-2308
+cases:
+- id: D-2308-V1
+  title: 150 mm leg
+  kind: hand_calculation
+  source: 'The friction length is the height itself: repeated substitution.'
+  inputs:
+    absolute_pressure: 5 kPa
+    flow: 100 m**3/h
+    diameter: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      leg_height:
+        value: 10.7830746
+        unit: m
+        rel_tol: 1.0e-06
+      static_height:
+        value: 9.82241642
+        unit: m
+        rel_tol: 1.0e-06
+      speed:
+        value: 1.57190067
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow_head:
+        value: 0.460658145
+        unit: m
+        rel_tol: 1.0e-06
+      seal_volume:
+        value: 0.173576426
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: D-2308-V2
+  title: Velocity chosen
+  kind: hand_calculation
+  source: d = sqrt(4 Q/(pi u)) for 1.2 m/s.
+  inputs:
+    absolute_pressure: 5 kPa
+    flow: 100 m**3/h
+    velocity: 1.2 m/s
+  expect:
+    no_warnings: true
+    results:
+      pipe_diameter:
+        value: 171.677423
+        unit: mm
+        rel_tol: 1.0e-06
+      speed:
+        value: 1.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      leg_height:
+        value: 10.5681328
+        unit: m
+        rel_tol: 1.0e-06
+- id: D-2308-B1
+  title: Full vacuum, hardly any flow
+  kind: boundary
+  source: 'The column of a water barometer: 101325/(1000 x 9.80665) = 10.332 m.'
+  inputs:
+    absolute_pressure: 1e-9 kPa
+    flow: 1e-6 m**3/h
+    diameter: 100 mm
+    margin: 0 m
+  expect:
+    results:
+      leg_height:
+        value: 10.3322745
+        unit: m
+        rel_tol: 1.0e-06
+      static_height:
+        value: 10.3322745
+        unit: m
+        rel_tol: 1.0e-06
+- id: D-2308-R1
+  title: Overpressure
+  kind: reject
+  source: No vacuum.
+  inputs:
+    absolute_pressure: 120 kPa
+    flow: 100 m**3/h
+    diameter: 150 mm
+  expect_error: out_of_scope
+- id: D-2308-R2
+  title: Pipe far too narrow
+  kind: reject
+  source: Friction takes most of the height.
+  inputs:
+    absolute_pressure: 5 kPa
+    flow: 100 m**3/h
+    diameter: 40 mm
+  expect_error: out_of_scope

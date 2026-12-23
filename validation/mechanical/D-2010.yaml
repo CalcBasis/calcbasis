@@ -1,0 +1,111 @@
+calculation: mechanical/D-2010
+cases:
+- id: D-2010-V1
+  title: Syrup from 10 to 50 %
+  kind: hand_calculation
+  source: 100 kg of solids take 62.5 L; with 100 kg of water the batch has 162.5 L.
+  inputs:
+    start_mass: 1000 kg
+    start_solids: 0.1
+    end_solids: 0.5
+    solids_density: 1600 kg/m**3
+    water_density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      end_mass:
+        value: 200.0
+        unit: kg
+        rel_tol: 1.0e-06
+      end_volume:
+        value: 0.1625
+        unit: m**3
+        rel_tol: 1.0e-06
+      start_volume:
+        value: 0.9625
+        unit: m**3
+        rel_tol: 1.0e-06
+      end_density:
+        value: 1230.76923
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      start_density:
+        value: 1038.96104
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      water_to_remove:
+        value: 800.0
+        unit: kg
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 0.168831169
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2010-V2
+  title: Reading during the run
+  kind: hand_calculation
+  source: '100 kg of solids with 150 kg of water: 250 kg in 212.5 L, 50 kg above the end point.'
+  inputs:
+    start_mass: 1000 kg
+    start_solids: 0.1
+    end_solids: 0.5
+    solids_density: 1600 kg/m**3
+    water_density: 1000 kg/m**3
+    measured_density: 1176.47058824 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      solids_now:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_left:
+        value: 50.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-2010-B1
+  title: Reading at the end point
+  kind: boundary
+  source: No water left to remove beyond rounding; a little more would give the warning.
+  inputs:
+    start_mass: 1000 kg
+    start_solids: 0.1
+    end_solids: 0.5
+    solids_density: 1600 kg/m**3
+    water_density: 1000 kg/m**3
+    measured_density: 1290.32258065 kg/m**3
+  expect:
+    warnings:
+    - past_the_end
+    results:
+      solids_now:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_left:
+        value: -33.3333333
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-2010-R1
+  title: Lighter than water
+  kind: reject
+  source: No solids content fits.
+  inputs:
+    start_mass: 1000 kg
+    start_solids: 0.1
+    end_solids: 0.5
+    solids_density: 1600 kg/m**3
+    water_density: 1000 kg/m**3
+    measured_density: 990 kg/m**3
+  expect_error: out_of_scope
+- id: D-2010-R2
+  title: Weaker at the end
+  kind: reject
+  source: Nothing to evaporate.
+  inputs:
+    start_mass: 1000 kg
+    start_solids: 0.1
+    end_solids: 0.05
+    solids_density: 1600 kg/m**3
+    water_density: 1000 kg/m**3
+  expect_error: invalid_value

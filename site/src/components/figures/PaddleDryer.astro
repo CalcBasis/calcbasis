@@ -1,0 +1,17 @@
+---
+/** A horizontal vessel with a bed and paddles, seen from the end and the side. Slots: di (diameter), hb (bed), yf (share filled), L (length), tW (wall), tv (product), p (vacuum). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="A round vessel partly filled: the bed covers part of the heated wall; vapour is drawn off at the top.">
+  <Defs />
+  <circle cx="120" cy="130" r="84" fill="#f3d9cf" stroke="#14232b" stroke-width="1.5" /><circle cx="120" cy="130" r="74" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M49 150 A74 74 0 0 0 191 150 Z" fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M120 130 L49 150 M120 130 L191 150" stroke-dasharray="4 3" /></g><circle cx="120" cy="130" r="5" fill="#14232b" />
+  <rect x="246" y="46" width="180" height="168" fill="#f3d9cf" stroke="#14232b" stroke-width="1.5" /><rect x="256" y="56" width="160" height="148" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="257" y="150" width="158" height="53" fill="#e9dfc4" /><line x1="230" y1="130" x2="440" y2="130" stroke="#14232b" stroke-width="5" />{[280, 320, 360, 396].map((x, i) => <path d={i % 2 ? `M${x} 130 V68 M${x - 9} 68 H${x + 9}` : `M${x} 130 V192 M${x - 9} 192 H${x + 9}`} stroke="#b93a0a" stroke-width="3" />)}
+  <g stroke="#2f6f8f" stroke-width="1.5"><line x1="340" y1="54" x2="340" y2="14" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1"><line x1="256" y1="218" x2="256" y2="250" /><line x1="416" y1="218" x2="416" y2="250" /><line x1="258" y1="244" x2="414" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="46" y1="134" x2="46" y2="250" /><line x1="194" y1="134" x2="194" y2="250" /><line x1="48" y1="244" x2="192" y2="244" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="162" y1="152" x2="162" y2="189" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1"><line x1="204" y1="66" x2="184" y2="82" /><line x1="228" y1="66" x2="249" y2="76" /></g>
+  <g class="sym"><Sym s={l.yf} x={120} y={186} anchor="middle" /><Sym s={l.hb} x={156} y={178} anchor="end" /><Sym s={l.di} x={120} y={238} anchor="middle" /><Sym s={l.L} x={336} y={238} anchor="middle" /><Sym s={l.p} x={350} y={28} /><Sym s={l.tW} x={206} y={62} /><Sym s={l.tv} x={300} y={178} anchor="middle" /></g>
+</svg>

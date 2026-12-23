@@ -1,0 +1,114 @@
+calculation: mechanical/D-2206
+cases:
+- id: D-2206-V1
+  title: Seawater concentrated twice
+  kind: hand_calculation
+  source: 2000 kg/h of feed bring 70 kg/h of salt into 1000 kg/h of brine.
+  inputs:
+    distillate_flow: 1000 kg/h
+    feed_salinity: 0.035
+    brine_salinity: 0.07
+  expect:
+    no_warnings: true
+    results:
+      feed_flow:
+        value: 2000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      blowdown_flow:
+        value: 1000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      concentration_factor_result:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery_result:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      salt_flow:
+        value: 70.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-2206-V2
+  title: Recovery with a check of gypsum
+  kind: hand_calculation
+  source: Calcium 400.78 mg/L are 10 mmol/L, sulfate 2882 mg/L are 30.
+  inputs:
+    distillate_flow: 1000 kg/h
+    feed_salinity: 0.035
+    recovery: 0.6
+    feed_calcium: 400.78 mg/L
+    feed_sulfate: 2881.8 mg/L
+    solubility_product: 2700 mmol**2/L**2
+  expect:
+    no_warnings: true
+    results:
+      concentration_factor_result:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      feed_flow:
+        value: 1666.66667
+        unit: kg/h
+        rel_tol: 1.0e-06
+      brine_salinity_result:
+        value: 0.0875
+        unit: '1'
+        rel_tol: 1.0e-06
+      scale_saturation:
+        value: 0.694444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      greatest_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2206-B1
+  title: At the solubility limit
+  kind: boundary
+  source: Factor 3.01 is just above the greatest one.
+  inputs:
+    distillate_flow: 1000 kg/h
+    feed_salinity: 0.035
+    concentration_factor: 3.01
+    feed_calcium: 400.78 mg/L
+    feed_sulfate: 2881.8 mg/L
+    solubility_product: 2700 mmol**2/L**2
+  expect:
+    warnings:
+    - scaling
+    results:
+      scale_saturation:
+        value: 1.00667778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2206-R1
+  title: Brine weaker than the feed
+  kind: reject
+  source: No water would be taken out.
+  inputs:
+    distillate_flow: 1000 kg/h
+    feed_salinity: 0.035
+    brine_salinity: 0.03
+  expect_error: invalid_value
+- id: D-2206-R2
+  title: Solid salt
+  kind: reject
+  source: 30 times 0.035 is above 1.
+  inputs:
+    distillate_flow: 1000 kg/h
+    feed_salinity: 0.035
+    concentration_factor: 30
+  expect_error: out_of_scope
+- id: D-2206-R3
+  title: Calcium alone
+  kind: reject
+  source: The product needs all three.
+  inputs:
+    distillate_flow: 1000 kg/h
+    feed_salinity: 0.035
+    recovery: 0.5
+    feed_calcium: 400 mg/L
+  expect_error: missing_input

@@ -1,0 +1,126 @@
+calculation: mechanical/D-3010
+cases:
+- id: D-3010-V1
+  title: Limit of 5 % in the liquor
+  kind: hand_calculation
+  source: 40 kg/h of water carry the 2 kg/h of impurity; 0.36 x 40 = 14.4 kg/h of salt stay with them; crystals 985.6; on
+    them 29.568 kg/h of water.
+  inputs: &id001
+    salt_feed: 1000 kg/h
+    impurity_in_feed: 0.002
+    impurity_limit: 0.05
+    solubility: 0.36
+    liquor_retention: 0.03
+  expect:
+    no_warnings: true
+    results:
+      crystals:
+        value: 985.6
+        unit: kg/h
+        rel_tol: 1.0e-06
+      purge_water:
+        value: 10.432
+        unit: kg/h
+        rel_tol: 1.0e-06
+      salt_lost:
+        value: 3.75552
+        unit: kg/h
+        rel_tol: 1.0e-06
+      purge_solution:
+        value: 14.70912
+        unit: kg/h
+        rel_tol: 1.0e-06
+      product_impurity:
+        value: 0.00148177418
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3010-X1
+  title: Build-up over time
+  kind: cross_check
+  source: A liquor of 1000 kg of water is followed step by step until its impurity stays the same.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      impurity_in_liquor:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      crystals:
+        value: 985.6
+        unit: kg/h
+        rel_tol: 1.0e-05
+      salt_recovery:
+        value: 0.99624448
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3010-V2
+  title: Crystals washed clean
+  kind: hand_calculation
+  source: All impurity leaves with 40 kg/h of water.
+  inputs:
+    salt_feed: 1000 kg/h
+    impurity_in_feed: 0.002
+    impurity_limit: 0.05
+    solubility: 0.36
+    feed_water: 2.5
+  expect:
+    no_warnings: true
+    results:
+      purge_water:
+        value: 40.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      salt_lost:
+        value: 14.4
+        unit: kg/h
+        rel_tol: 1.0e-06
+      product_impurity:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      enrichment:
+        value: 62.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3010-B1
+  title: No purge needed
+  kind: boundary
+  source: With 0.05 % in the feed the liquor on the crystals is enough.
+  inputs:
+    salt_feed: 1000 kg/h
+    impurity_in_feed: 0.0005
+    impurity_limit: 0.05
+    solubility: 0.36
+    liquor_retention: 0.03
+  expect:
+    warnings:
+    - no_purge
+    results:
+      purge_water:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      impurity_in_liquor:
+        value: 0.0168466667
+        unit: '1'
+        rel_tol: 1.0e-05
+      crystals:
+        value: 989.315394
+        unit: kg/h
+        rel_tol: 1.0e-06
+      salt_recovery:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3010-R1
+  title: All salt purged
+  kind: reject
+  source: 0.2/0.05 x 0.36 is more than the salt.
+  inputs:
+    salt_feed: 1000 kg/h
+    impurity_in_feed: 0.2
+    impurity_limit: 0.05
+    solubility: 0.36
+    liquor_retention: 0.03
+  expect_error: out_of_scope

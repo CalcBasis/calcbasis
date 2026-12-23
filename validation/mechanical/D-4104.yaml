@@ -1,0 +1,115 @@
+calculation: mechanical/D-4104
+cases:
+- id: D-4104-V1
+  title: Three stages at 80 °C
+  kind: cross_check
+  source: Stage by stage with PsychroLib enthalpies, the humidity by bisection.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    stage_inlet_temperature: 80 degC
+    stage_outlet_temperature: 50 degC
+    stages: 3
+  expect:
+    no_warnings: true
+    results:
+      exhaust_humidity:
+        value: 0.0446322002
+        unit: '1'
+        rel_tol: 1.0e-05
+      heat_per_water:
+        value: 3328.71259
+        unit: kJ/kg
+        rel_tol: 1.0e-05
+      saving:
+        value: 0.336983804
+        unit: '1'
+        rel_tol: 0.0001
+      air_flow:
+        value: 2675.91012
+        unit: kg/h
+        rel_tol: 1.0e-05
+      air_flow_single_stage:
+        value: 8207.49773
+        unit: kg/h
+        rel_tol: 1.0e-05
+      exhaust_relative_humidity:
+        value: 0.549354319
+        unit: '1'
+        rel_tol: 0.0001
+      first_heater_duty:
+        value: 45.4684774
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-4104-V2
+  title: One stage with the same air
+  kind: cross_check
+  source: The inlet temperature is found by bisection so that one stage takes up the water of two.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    stage_inlet_temperature: 80 degC
+    stage_outlet_temperature: 50 degC
+    stages: 2
+  expect:
+    no_warnings: true
+    results:
+      equal_single_temperature:
+        value: 110.666858
+        unit: degC
+        rel_tol: 1.0e-05
+      exhaust_humidity:
+        value: 0.0319005329
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-4104-B1
+  title: One stage
+  kind: boundary
+  source: No saving.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    stage_inlet_temperature: 80 degC
+    stage_outlet_temperature: 50 degC
+    stages: 1
+  expect:
+    results:
+      saving:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      equal_single_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+      exhaust_humidity:
+        value: 0.0194457187
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-4104-R1
+  title: Saturated before the last stage
+  kind: reject
+  source: 50 °C holds 0.087 kg/kg.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    stage_inlet_temperature: 80 degC
+    stage_outlet_temperature: 50 degC
+    stages: 9
+  expect_error: out_of_scope
+- id: D-4104-R2
+  title: Air not cooled in the stage
+  kind: reject
+  source: Outlet hotter than inlet.
+  inputs:
+    evaporation: 100 kg/h
+    fresh_temperature: 20 degC
+    fresh_relative_humidity: 0.5
+    stage_inlet_temperature: 80 degC
+    stage_outlet_temperature: 85 degC
+    stages: 2
+  expect_error: out_of_scope
