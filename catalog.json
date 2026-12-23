@@ -639,8 +639,8 @@
     }
   },
   "counts": {
-    "available": 2451,
-    "hosted": 415,
+    "available": 2454,
+    "hosted": 421,
     "planned": 0
   },
   "engine_changes": [
@@ -221358,7 +221358,7 @@
           "description": "Shear stress in the panel, (M_b1 + M_b2)/V_p.",
           "unit": "MPa",
           "symbol": "τ_p",
-          "symbol_latex": "\\tau_{p}"
+          "symbol_latex": "\\tau_p"
         },
         {
           "name": "panel_strength",
@@ -221473,7 +221473,7 @@
       "group": "steel-joints",
       "slug": "g-6004-gb-panel-zone-shear",
       "guidance": "Use this for a rigid beam-to-column joint. The beam moments enter the column as a pair of flange forces, and the piece of column web between them, the panel zone, carries those forces in shear. A stocky panel can take more than the ordinary shear strength because the column flanges help. A slender panel can take less because it may buckle. A column that is heavily loaded in compression has less to spare for shear.",
-      "updated": "2026-12-19T04:39:21+00:00",
+      "updated": "2026-12-20T09:16:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -313617,7 +313617,7 @@
           "description": "Expected rotation of one heat.",
           "unit": "deg",
           "symbol": "φ_p",
-          "symbol_latex": "\\varphi_{p}"
+          "symbol_latex": "\\varphi_p"
         },
         {
           "name": "rotation_mrad",
@@ -366345,7 +366345,7 @@
           "description": "Angle of leg B to the horizontal.",
           "unit": "deg",
           "symbol": "θ_b",
-          "symbol_latex": "\\theta_{b}"
+          "symbol_latex": "\\theta_b"
         },
         {
           "name": "included_angle",
@@ -366459,7 +366459,7 @@
       "group": "steel-systems",
       "slug": "g-9306-sling-angle-forces",
       "guidance": "Use this when a beam, truss or module is lifted on two inclined slings. Flatter slings pull harder: at 30 degrees to the horizontal each leg carries the whole weight. The inclined legs also squeeze the lifted member between the lifting points, and a slender member can buckle under that force. Give the distances from the centre of gravity to each lifting point and the hook height or a leg angle.",
-      "updated": "2026-12-18T17:16:53+00:00",
+      "updated": "2026-12-20T09:16:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -441542,6 +441542,49 @@
       "featured_case": "M-1111-V1"
     },
     {
+      "id": "mechanical/M-1112",
+      "name": "Friction coefficients of material pairs, dry and greasy",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Static and sliding friction coefficients of 48 material pairs, dry or with one of 23 lubricants, with the lowest and highest test value, and the friction forces that follow from a normal force.",
+      "methods": [
+        "Test values of Marks' Handbook as reprinted in NASA RP-1228"
+      ],
+      "related": [
+        "mechanical/M-1415",
+        "mechanical/M-1416",
+        "mechanical/M-3301"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "常用材料副的摩擦系数（干摩擦与有油）",
+      "keywords": [
+        "coefficient of friction table",
+        "static friction coefficient steel on steel",
+        "sliding friction coefficient",
+        "friction coefficient cast iron bronze",
+        "PTFE friction coefficient",
+        "greasy friction coefficient",
+        "摩擦系数表",
+        "钢对钢摩擦系数",
+        "静摩擦系数",
+        "动摩擦系数",
+        "材料副摩擦系数"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1112-friction-coefficients",
+      "guidance": "Use this to look up a friction coefficient for two materials. Take the lowest static value where friction has to hold a part, and the highest sliding value where a drive has to overcome it. The values are laboratory values, so test the real pair where safety depends on it. It is part of the hosted service.",
+      "updated": "2026-12-23T20:11:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-1113",
       "name": "Strength theories: equivalent stress and safety factor",
       "version": "1.0.0",
@@ -448419,6 +448462,228 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/M-1317",
+      "name": "Corrosion fatigue strength of steel in water",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reduction of the fatigue limit of carbon and low-alloy steel in fresh water and salt water by its tensile strength, with and without a protected surface, and the loss by plating or cold straightening.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "environment",
+          "description": "What wets the surface while the load changes.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "freshwater",
+            "saltwater",
+            "air"
+          ],
+          "default": {
+            "value": "freshwater",
+            "reason": "shaft outdoors in rain or river water"
+          }
+        },
+        {
+          "name": "protected",
+          "description": "The surface is zinc or cadmium plated, rolled or nitrided against corrosion.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "bare steel"
+          }
+        },
+        {
+          "name": "process",
+          "description": "Process that leaves tensile stress in the surface.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "cold_straightened",
+            "nickel_or_chromium_plated"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "no such process"
+          }
+        },
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue limit of the part in dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_D",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lowest_factor",
+          "description": "Fatigue strength over its value in air, safe side.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "highest_factor",
+          "description": "The same at the good end of the test results.",
+          "unit": "1",
+          "symbol": "k_h",
+          "symbol_latex": "k_{h}"
+        },
+        {
+          "name": "reduced_strength",
+          "description": "Fatigue strength for the design, at 2·10^7 cycles.",
+          "unit": "MPa",
+          "symbol": "σ_D,k",
+          "symbol_latex": "\\sigma_{D,k}"
+        },
+        {
+          "name": "highest_strength",
+          "description": "Fatigue strength at the good end.",
+          "unit": "MPa",
+          "symbol": "σ_D,h",
+          "symbol_latex": "\\sigma_{D,h}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "corrosion_factor",
+          "description": "Factor for the water, safe side.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "process_factor",
+          "description": "Factor for the process, safe side.",
+          "unit": "1",
+          "symbol": "k_p",
+          "symbol_latex": "k_p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k_c = 0.80, 0.40, 0.20 in fresh water and 0.50, 0.30, 0.15 in salt water at R_m = 275, 550, 1240 MPa, linear between",
+          "latex": "k_c = 0.80,\\ 0.40,\\ 0.20 \\text{ (fresh water)}, \\quad 0.50,\\ 0.30,\\ 0.15 \\text{ (salt water)}"
+        },
+        {
+          "text": "k_c = 0.6 to 0.9 with a protected surface, but not below the value of the bare steel",
+          "latex": "R_m = 275,\\ 550,\\ 1240 \\text{ MPa, linear between}"
+        },
+        {
+          "text": "k_p = 0.5 to 0.8 after cold straightening, 0.4 to 1 with nickel or chromium plating",
+          "latex": "k_p = 0.5 \\ldots 0.8 \\text{ (cold straightened)}, \\quad 0.4 \\ldots 1 \\text{ (Ni or Cr plated)}"
+        },
+        {
+          "text": "k = k_c·k_p, σ_D,k = k·σ_D",
+          "latex": "k = k_c \\, k_p, \\quad \\sigma_{D,k} = k \\, \\sigma_D"
+        }
+      ],
+      "assumptions": [
+        "The straight line between the three strengths and the product of the two factors are assumptions of this calculation.",
+        "Below 275 MPa the value for 275 MPa is kept."
+      ],
+      "limitations": [
+        "The values are rough averages of small specimens. Water, oxygen, temperature and frequency change them much.",
+        "Fretting at a press fit is not included. mechanical/M-1301 has notch factors for hubs and press fits.",
+        "Stainless chromium steels keep about 60 to 80 % of their strength in a salt spray at 10^7 cycles. They are not covered here.",
+        "Shot peening or rolling before plating, or peening during straightening, brings back much of the loss."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H.: Design of Power-Transmitting Shafts (NASA Reference Publication 1123)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1984",
+          "section": "Residual stress factor and corrosion fatigue factor, pages 14 and 15",
+          "url": "https://ntrs.nasa.gov/api/citations/19840018973/downloads/19840018973.pdf",
+          "note": "Read on 2026-12-23. Rotating or plane bending at 1450 cycles per minute and 2·10^7 cycles; it takes the values from P. G. Forrest, Fatigue of Metals."
+        }
+      ],
+      "related": [
+        "mechanical/M-1301",
+        "mechanical/M-1303",
+        "mechanical/M-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1317.yaml"
+      },
+      "name_zh": "钢在水中的腐蚀疲劳强度折减",
+      "keywords": [
+        "corrosion fatigue factor",
+        "corrosion fatigue strength reduction",
+        "fatigue limit in seawater",
+        "fatigue strength in fresh water",
+        "chromium plating fatigue reduction",
+        "cold straightening fatigue",
+        "腐蚀疲劳",
+        "腐蚀疲劳折减系数",
+        "海水中的疲劳极限",
+        "镀铬对疲劳强度的影响",
+        "冷校直 疲劳",
+        "steel shaft fatigue in salt water",
+        "海水里疲劳强度打几折"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1317-corrosion-fatigue-factor",
+      "guidance": "Use this when a shaft or another steel part is wet while its load changes, for example on a ship, a pump or a farm machine. A stronger steel hardly helps in water, so the usual rules for dry air are far too optimistic. Take the lower value for the design and protect the surface.",
+      "updated": "2026-12-23T20:09:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1317-H1"
     },
     {
       "id": "mechanical/M-1319",
@@ -456480,7 +456745,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{D}"
+          "symbol_latex": "\\sigma_D"
         }
       ],
       "outputs": [
@@ -456638,6 +456903,410 @@
       "featured_case": "M-2010-V2"
     },
     {
+      "id": "mechanical/M-2011",
+      "name": "Shaft diameter by the old ASME shafting code of 1927",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter of a solid or hollow shaft under torque, bending and axial force by the withdrawn ASME code B17c-1927, with its shock and fatigue factors, allowable stresses and keyway allowance. For reference only.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Torque in the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Resultant bending moment in the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Shock and fatigue factor for bending. Rotating shaft: 1.5 for a steady load, 1.5 to 2 for minor shocks, 2 to 3 for heavy shocks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "gradually applied or steady load on a rotating shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "torsion_factor",
+          "description": "Shock and fatigue factor for torsion. Rotating shaft: 1 for a steady load, 1 to 1.5 for minor shocks, 1.5 to 3 for heavy shocks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "gradually applied or steady load on a rotating shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "keyway",
+          "description": "The section has a keyway, which lowers the allowable stress to 75 %.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "most sections with a hub have a keyway"
+          }
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force, as a positive number.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no such load",
+            "unit": "N"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "compressed_length",
+          "description": "Length between supports, when the axial force is compressive. Left out: no buckling effect.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "ends",
+          "description": "Ends of the compressed length.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "hinged",
+            "fixed"
+          ],
+          "default": {
+            "value": "hinged",
+            "reason": "self-aligning bearings, safe side"
+          }
+        },
+        {
+          "name": "bore_ratio",
+          "description": "Inside over outside diameter of a hollow shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "solid shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of an existing shaft, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{0}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_diameter",
+          "description": "Smallest outside diameter by the old code.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "allowable_shear",
+          "description": "Allowable shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_p"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Highest shear stress in the existing shaft.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "utilisation",
+          "description": "Stress over allowable stress in the existing shaft.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "basic_shear",
+          "description": "Allowable shear stress without a keyway.",
+          "unit": "MPa",
+          "symbol": "τ_p0",
+          "symbol_latex": "\\tau_{p0}"
+        },
+        {
+          "name": "allowable_normal",
+          "description": "Allowable normal stress of the code.",
+          "unit": "MPa",
+          "symbol": "σ_p",
+          "symbol_latex": "\\sigma_p"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter that belongs to the outside diameter.",
+          "unit": "mm",
+          "symbol": "D_i",
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "factored_torque",
+          "description": "Torque with its factor.",
+          "unit": "N*m",
+          "symbol": "T_K",
+          "symbol_latex": "T_{K}"
+        },
+        {
+          "name": "factored_moment",
+          "description": "Bending moment with its factor.",
+          "unit": "N*m",
+          "symbol": "M_K",
+          "symbol_latex": "M_{K}"
+        },
+        {
+          "name": "column_factor",
+          "description": "Column factor for the compressed shaft.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "τ_p = min(0.30·R_e, 0.18·R_m), times 0.75 with a keyway; σ_p = 2·τ_p",
+          "latex": "\\tau_p = \\min(0.30 \\, R_e,\\ 0.18 \\, R_m) \\cdot (0.75 \\text{ with a keyway})"
+        },
+        {
+          "text": "D³ = 16/[π·τ_p·(1 − B⁴)]·√{(K_s·T)² + [K_m·M + α·F·D·(1 + B²)/8]²}",
+          "latex": "D^3 = \\frac{16}{\\pi \\tau_p (1 - B^4)} \\sqrt{(K_s T)^2 + \\left[ K_m M + \\frac{\\alpha F D (1 + B^2)}{8} \\right]^2}"
+        },
+        {
+          "text": "k = D·√(1 + B²)/4",
+          "latex": "\\alpha = \\frac{1}{1 - 0.0044 \\, L/k} \\text{ for } \\frac{L}{k} \\le 115, \\quad \\alpha = \\frac{R_e (L/k)^2}{C \\pi^2 E} \\text{ above}"
+        },
+        {
+          "text": "α = 1/(1 − 0.0044·L/k) for L/k ≤ 115, α = R_e·(L/k)²/(C·π²·E) above, C = 1 (hinged) or 2.25 (fixed)",
+          "latex": "k = \\frac{D \\sqrt{1 + B^2}}{4}, \\quad C = 1 \\text{ (hinged)}, \\ 2.25 \\text{ (fixed)}"
+        }
+      ],
+      "assumptions": [
+        "Highest shear stress theory, as in the code: the shaft fails by its largest shear stress.",
+        "The bending moment turns with respect to the shaft; the factors of the rotating shaft apply."
+      ],
+      "limitations": [
+        "The code was withdrawn in 1954. It does not check bending fatigue with notch, size and surface. Use the result for reference only.",
+        "The factors for a stationary shaft are not in the source that was read.",
+        "At a shoulder or groove that is sharper than a normal keyway, the code gives no allowance."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stress Analysis Manual (AFFDL-TR-69-42), chapter 10, Transmission Shafting Analysis",
+          "license_status": "public_domain",
+          "publisher": "Air Force Flight Dynamics Laboratory, 1969 (G. E. Maddux and others)",
+          "section": "Sections 10.3 to 10.6, table 10-4 and equation 10-31",
+          "url": "https://engineeringlibrary.org/reference/shaft-analysis-air-force-stress-manual",
+          "note": "Read on 2026-12-23. It repeats the design stresses, the shock and fatigue factors and the diameter formula of the ASME Code for Design of Transmission Shafting, B17c-1927."
+        },
+        {
+          "title": "Loewenthal, S. H.: Proposed Design Procedure for Transmission Shafting Under Fatigue Loading (NASA TM-78927)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1978",
+          "section": "Introduction",
+          "url": "https://ntrs.nasa.gov/api/citations/19780018501/downloads/19780018501.pdf",
+          "note": "It calls the code obsolete and officially withdrawn in 1954, because it did not take bending fatigue as the main way in which shafts fail."
+        }
+      ],
+      "related": [
+        "mechanical/M-2005",
+        "mechanical/M-2007",
+        "mechanical/M-2009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2011.yaml"
+      },
+      "name_zh": "按 1927 年旧 ASME 轴规范求轴径（仅供参考）",
+      "keywords": [
+        "ASME shaft code",
+        "old ASME code shafting",
+        "B17c 1927",
+        "shock and fatigue factors Km Kt",
+        "combined shock and fatigue factor",
+        "transmission shafting diameter",
+        "旧 ASME 轴规范",
+        "冲击疲劳系数",
+        "1927 轴径公式",
+        "传动轴直径 ASME",
+        "old ASME code shaft with shock factors",
+        "旧 ASME 轴规范的轴径"
+      ],
+      "group": "shafts",
+      "slug": "m-2011-old-asme-shaft-code",
+      "guidance": "Use this only to follow an old drawing or an old textbook example, or to check a machine that was designed with the ASME code of 1927. The code was withdrawn in 1954. For a new shaft, use a fatigue calculation with notch, size and surface.",
+      "updated": "2026-12-23T20:09:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2011-P1"
+    },
+    {
       "id": "mechanical/M-2012",
       "name": "Shaft fatigue safety by DIN 743",
       "tier": "cloud",
@@ -456714,6 +457383,49 @@
       "slug": "m-2013-din-743-yield",
       "guidance": "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with mechanical/M-2012. It is part of the hosted service.",
       "updated": "2026-12-23T18:35:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-2017",
+      "name": "Shaft steels: strength, fatigue limit and allowable stress",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Typical tensile, yield and fatigue strength of 26 SAE carbon and alloy steels for shafts, from 1018 to 4340, and the allowable bending stress for a wanted life, fatigue factor and safety.",
+      "methods": [
+        "NASA RP-1123 table of shaft steels and S-N line"
+      ],
+      "related": [
+        "mechanical/M-1103",
+        "mechanical/M-2007",
+        "mechanical/M-2009"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "轴常用钢材的强度与许用应力",
+      "keywords": [
+        "shaft material properties",
+        "shaft steel strength",
+        "SAE 1045 properties",
+        "4140 fatigue limit",
+        "4340 yield strength",
+        "allowable stress shaft steel",
+        "轴的常用材料",
+        "轴的许用应力",
+        "1045 钢 强度",
+        "4140 疲劳极限",
+        "轴用钢材性能"
+      ],
+      "group": "shafts",
+      "slug": "m-2017-shaft-steels",
+      "guidance": "Use this to choose a steel for a shaft and to get a first allowable stress. Find the fatigue factor with the shaft fatigue calculations, because surface, size and notches often take away more than half of the strength of a polished specimen. Use the values of the material certificate for the final check. It is part of the hosted service.",
+      "updated": "2026-12-23T20:11:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -457507,6 +458219,374 @@
         }
       ],
       "featured_case": "M-2101-X1"
+    },
+    {
+      "id": "mechanical/M-2102",
+      "name": "Allowable shaft deflection at gears and bearings",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Usual limits for the slope of a shaft at gears and bearings, for the change of the centre distance of gears and for the twist, and how far calculated values use them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Shaft diameter, for the twist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shaft_length",
+          "description": "Length over which the shaft twists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "gear_quality",
+          "description": "Quality of the gears on the shaft.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "commercial",
+            "precision",
+            "high_precision",
+            "ultra_precision"
+          ],
+          "default": {
+            "value": "commercial",
+            "reason": "ordinary industrial gears"
+          }
+        },
+        {
+          "name": "bearing_type",
+          "description": "Bearing of the shaft.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cylindrical_roller",
+            "tapered_roller",
+            "deep_groove_ball",
+            "spherical",
+            "plain"
+          ],
+          "default": {
+            "value": "cylindrical_roller",
+            "reason": "smallest limit of the rolling bearings"
+          }
+        },
+        {
+          "name": "bearing_clearance",
+          "description": "Diametral clearance of a plain bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "bearing_width",
+          "description": "Width of a plain bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Centre distance of the gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "module",
+          "description": "Module of spur or straight bevel gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "gear_slope",
+          "description": "Calculated misalignment of the shafts at the gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_g",
+          "unit": "mrad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mrad"
+          },
+          "symbol_latex": "\\theta_g"
+        },
+        {
+          "name": "bearing_slope",
+          "description": "Calculated slope of the shaft in the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_b",
+          "unit": "mrad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mrad"
+          },
+          "symbol_latex": "\\theta_b"
+        },
+        {
+          "name": "centre_change",
+          "description": "Calculated change of the centre distance under load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δa",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta a"
+        },
+        {
+          "name": "twist",
+          "description": "Calculated twist over the length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_gear_slope",
+          "description": "Largest misalignment at the gears.",
+          "unit": "mrad",
+          "symbol": "θ_g,p",
+          "symbol_latex": "\\theta_{g,p}"
+        },
+        {
+          "name": "allowable_bearing_slope",
+          "description": "Largest slope in the bearing.",
+          "unit": "mrad",
+          "symbol": "θ_b,p",
+          "symbol_latex": "\\theta_{b,p}"
+        },
+        {
+          "name": "allowable_twist",
+          "description": "Largest twist over the length.",
+          "unit": "deg",
+          "symbol": "φ_p",
+          "symbol_latex": "\\varphi_p"
+        },
+        {
+          "name": "allowable_centre_change",
+          "description": "Largest change of the centre distance.",
+          "unit": "mm",
+          "symbol": "Δa_p",
+          "symbol_latex": "\\Delta a_p"
+        },
+        {
+          "name": "highest_utilisation",
+          "description": "Highest of the given values over its limit.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gear_utilisation",
+          "description": "Misalignment at the gears over its limit.",
+          "unit": "1",
+          "symbol": "u_g",
+          "symbol_latex": "u_{g}"
+        },
+        {
+          "name": "bearing_utilisation",
+          "description": "Slope in the bearing over its limit.",
+          "unit": "1",
+          "symbol": "u_b",
+          "symbol_latex": "u_{b}"
+        },
+        {
+          "name": "centre_utilisation",
+          "description": "Change of the centre distance over its limit.",
+          "unit": "1",
+          "symbol": "u_a",
+          "symbol_latex": "u_{a}"
+        },
+        {
+          "name": "twist_utilisation",
+          "description": "Twist over its limit.",
+          "unit": "1",
+          "symbol": "u_φ",
+          "symbol_latex": "u_{\\varphi}"
+        },
+        {
+          "name": "highest_bearing_slope",
+          "description": "Upper end of the range for this bearing.",
+          "unit": "mrad",
+          "symbol": "θ_b,h",
+          "symbol_latex": "\\theta_{b,h}"
+        },
+        {
+          "name": "centre_by_distance",
+          "description": "2 % of the centre distance.",
+          "unit": "mm",
+          "symbol": "Δa_1",
+          "symbol_latex": "\\Delta a_1"
+        },
+        {
+          "name": "centre_by_depth",
+          "description": "A quarter of the working depth.",
+          "unit": "mm",
+          "symbol": "Δa_2",
+          "symbol_latex": "\\Delta a_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "θ_g,p = 5, 3, 1.5 or 1 mrad for commercial, precision, high precision and ultra precision gears",
+          "latex": "\\Delta a_p = \\min\\left( 0.02 \\, a,\\ \\frac{h_w}{4} \\right), \\quad h_w = 2 m"
+        },
+        {
+          "text": "θ_b,p = 1 mrad (cylindrical and tapered roller), 3.5 to 4.7 (deep-groove ball), 8.7 (spherical), s/B (plain bearing)",
+          "latex": "\\theta_{b,p} = \\frac{s}{B} \\text{ (plain bearing)}"
+        },
+        {
+          "text": "Δa_p = min(0.02·a, h_w/4), with the working depth h_w = 2·m",
+          "latex": "\\varphi_p = 1^\\circ \\cdot \\frac{L}{\\max(20 d,\\ 3.05 \\text{ m})}"
+        },
+        {
+          "text": "φ_p = 1°·L/max(20·d, 3.05 m)",
+          "latex": "u = \\max\\left( \\frac{\\theta_g}{\\theta_{g,p}},\\ \\frac{\\theta_b}{\\theta_{b,p}},\\ \\frac{\\Delta a}{\\Delta a_p},\\ \\frac{\\varphi}{\\varphi_p} \\right)"
+        },
+        {
+          "text": "u = calculated value over limit",
+          "latex": ""
+        }
+      ],
+      "assumptions": [
+        "Full-depth gear teeth, so the working depth is twice the module.",
+        "The stricter of the two usual rules for the twist holds: 1° in 20 diameters or 1° in 3.05 m (10 ft)."
+      ],
+      "limitations": [
+        "These are rules of thumb for a first design. The effect of the deflection on the gears and bearings decides, and the limits of the bearing maker come first.",
+        "Some makers of bevel gears of 152 to 381 mm diameter ask for no more than 0.076 mm of deflection at pinion or gear.",
+        "It does not calculate the deflection. mechanical/M-2101 and mechanical/M-2103 do."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H.: Design of Power-Transmitting Shafts (NASA Reference Publication 1123)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1984",
+          "section": "Rigidity, pages 19 and 20, tables VIII and IX",
+          "url": "https://ntrs.nasa.gov/api/citations/19840018973/downloads/19840018973.pdf",
+          "note": "Read on 2026-12-23. Its tables come from older books and from the general experience of bearing makers."
+        }
+      ],
+      "related": [
+        "mechanical/M-2101",
+        "mechanical/M-2103",
+        "mechanical/M-2115"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-2102.yaml"
+      },
+      "name_zh": "齿轮和轴承处轴的许用挠度与转角",
+      "keywords": [
+        "allowable shaft deflection",
+        "permissible shaft slope",
+        "shaft misalignment limit bearing",
+        "shaft stiffness limits",
+        "gear misalignment limit",
+        "allowable angle of twist",
+        "轴的许用挠度",
+        "许用转角",
+        "轴承处许用倾角",
+        "许用扭转角",
+        "轴的刚度校核",
+        "how much a shaft may tilt in its bearing",
+        "轴承处倾角允许多大"
+      ],
+      "group": "shafts",
+      "slug": "m-2102-shaft-deflection-limits",
+      "guidance": "Use this after the deflection of a shaft is known, to see if gears and bearings can live with it. Give the slope at the gears, the slope in the bearings, the change of the centre distance and the twist, as far as you have them. The limits are rules of thumb. The catalogue of the bearing maker comes first.",
+      "updated": "2026-12-23T20:09:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 9999,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/9999"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2102-H1"
     },
     {
       "id": "mechanical/M-2103",
@@ -499336,6 +500416,51 @@
       ]
     },
     {
+      "id": "mechanical/M-4218",
+      "name": "Tooth flank fracture of case-hardened gears: exposure below the flank",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Highest material exposure inside the tooth below a rolling flank contact, from contact pressure, relative radius, hardness curve and residual stress, with its depth and the contact pressure that is allowed.",
+      "methods": [
+        "Material exposure below the flank, after open papers on ISO/TS 6336-4"
+      ],
+      "related": [
+        "mechanical/M-4212",
+        "mechanical/M-4213",
+        "mechanical/M-1401",
+        "mechanical/M-1310"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "渗碳齿轮的齿面断裂（次表面疲劳）",
+      "keywords": [
+        "tooth flank fracture",
+        "tooth flank breakage",
+        "subsurface fatigue gear",
+        "ISO/TS 6336-4",
+        "case hardening depth check",
+        "material exposure",
+        "Flankenbruch",
+        "Zahnflankenbruch",
+        "齿面断裂",
+        "齿面次表面疲劳",
+        "渗碳层深度校核",
+        "深层疲劳"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4218-tooth-flank-fracture",
+      "guidance": "Use this for case-hardened gears with large teeth or a thin case, where a crack can start inside the tooth and not at the surface. Take the contact pressure from the rating against pitting, with all load factors. Then check the pitch point and both ends of single tooth contact, and look at the depth of the highest exposure. It is part of the hosted service.",
+      "updated": "2026-12-23T20:11:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4301",
       "name": "AGMA contact stress of spur and helical gears",
       "version": "1.0.0",
@@ -503767,6 +504892,52 @@
       "featured_case": "M-4405-P1"
     },
     {
+      "id": "mechanical/M-4406",
+      "name": "Slow-speed wear of lubricated gears: flank loss and service life (Winter and Plewe)",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Flank wear of slow spur and helical gears from the oil film thickness, the contact stress, the size and the sliding of the teeth, with the wear after the running time and the life until the allowed wear.",
+      "methods": [
+        "Winter and Plewe wear coefficient from the oil film thickness"
+      ],
+      "related": [
+        "mechanical/M-4404",
+        "mechanical/M-4405",
+        "mechanical/M-4212",
+        "mechanical/M-4218"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿轮低速磨损与寿命（Winter 与 Plewe）",
+      "keywords": [
+        "slow speed gear wear",
+        "low speed wear of gears",
+        "gear abrasive wear life",
+        "Plewe wear coefficient",
+        "Verschleiß Zahnrad",
+        "Langsamlaufverschleiß",
+        "wear of ring gear",
+        "低速磨损",
+        "齿轮磨损寿命",
+        "齿面磨损量",
+        "开式齿轮磨损",
+        "齿面磨掉",
+        "慢速大齿轮磨损"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4406-slow-speed-gear-wear",
+      "guidance": "Use this for gears that run slower than about 0.5 m/s, such as final stages, ring gears and winches, where the oil film is too thin to keep the teeth apart. Give the torque of one mesh and the oil viscosity at the working temperature. Then compare the life with the planned service, and use a thicker oil or a harder pair when it is too short. It is part of the hosted service.",
+      "updated": "2026-12-23T20:11:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4407",
       "name": "Gear mesh efficiency",
       "version": "1.0.0",
@@ -505923,6 +507094,49 @@
         }
       ],
       "featured_case": "M-4501-V1"
+    },
+    {
+      "id": "mechanical/M-4502",
+      "name": "Face-milled spiral and Zerol bevel gear geometry",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Blank dimensions of a spiral or Zerol bevel gear set with parallel tooth depth, the blade point radii of the face-mill cutters, and the basic machine settings of a conjugate pair.",
+      "methods": [
+        "Face-milled geometry after Stadtfeld, Gear Technology 2015"
+      ],
+      "related": [
+        "mechanical/M-4501",
+        "mechanical/M-4504",
+        "mechanical/M-4505"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "弧齿与零度锥齿轮几何尺寸（端面铣齿）",
+      "keywords": [
+        "spiral bevel gear geometry",
+        "Zerol bevel gear",
+        "face milled bevel gear",
+        "bevel gear blank dimensions",
+        "cutter radius spiral bevel",
+        "machine settings bevel gear",
+        "Spiralkegelrad Geometrie",
+        "弧齿锥齿轮几何",
+        "零度锥齿轮",
+        "螺旋锥齿轮尺寸",
+        "铣刀盘半径"
+      ],
+      "group": "bevel-worm-gears",
+      "slug": "m-4502-spiral-bevel-geometry",
+      "guidance": "Use this to lay out a spiral or Zerol bevel gear set that is face-milled with parallel tooth depth, and to see which cutter and machine settings belong to it. Start with the numbers of teeth, the gear diameter and a cutter radius a little smaller than the mean cone distance. For a pinion with few teeth, try a positive profile shift against undercut. The maker of the gears adds the crowning. It is part of the hosted service.",
+      "updated": "2026-12-23T20:11:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/M-4504",
@@ -509030,6 +510244,48 @@
         }
       ],
       "featured_case": "M-4608-V3"
+    },
+    {
+      "id": "mechanical/M-4609",
+      "name": "Double-enveloping (globoid) worm gear geometry",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Main dimensions of a double-enveloping worm gear from centre distance and numbers of teeth: diameters, pitch, lead angle, base circle, tooth depth, worm length and the arc of the worm.",
+      "methods": [
+        "Double-enveloping worm gear dimensions after open sources"
+      ],
+      "related": [
+        "mechanical/M-4601",
+        "mechanical/M-4602",
+        "mechanical/M-4603"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "环面蜗杆传动几何尺寸",
+      "keywords": [
+        "double enveloping worm gear",
+        "globoid worm",
+        "hourglass worm",
+        "cone drive geometry",
+        "Globoidschnecke",
+        "base circle worm gear",
+        "环面蜗杆",
+        "包络环面蜗杆",
+        "直廓环面蜗杆",
+        "球面蜗杆尺寸"
+      ],
+      "group": "bevel-worm-gears",
+      "slug": "m-4609-globoid-worm-geometry",
+      "guidance": "Use this for the first layout of a double-enveloping worm gear, where worm and gear wrap around each other and more teeth share the load than in a common worm gear. Start with the centre distance and the ratio, and keep the worm diameter in its usual range. Then check the start angle of meshing and give the dimensions to the maker of the gears. It is part of the hosted service.",
+      "updated": "2026-12-23T20:11:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/M-4610",
@@ -542337,7 +543593,7 @@
           "description": "Shear stress in the pin.",
           "unit": "MPa",
           "symbol": "τ_p",
-          "symbol_latex": "\\tau_{p}"
+          "symbol_latex": "\\tau_p"
         },
         {
           "name": "shaft_pressure",

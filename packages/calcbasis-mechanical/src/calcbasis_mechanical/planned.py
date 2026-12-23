@@ -5007,6 +5007,78 @@ _PLANNED = (
         keywords=("FKM local stress", "notch stress fatigue", "finite element fatigue check", "pseudo-stress life curve", "stress gradient support factor", "load spectrum damage", "FKM örtliche Spannungen", "局部应力法", "有限元疲劳校核", "缺口应力疲劳", "FKM 局部应力", "应力梯度支撑系数",),
         related=("mechanical/M-1312", "mechanical/M-1314", "mechanical/M-1316", "mechanical/M-1310",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1112",
+        name="Friction coefficients of material pairs, dry and greasy",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Static and sliding friction coefficients of 48 material pairs, dry or with one of 23 lubricants, with the lowest and highest test value, and the friction forces that follow from a normal force."
+        ),
+        methods=("Test values of Marks' Handbook as reprinted in NASA RP-1228",),
+        keywords=("coefficient of friction table", "static friction coefficient steel on steel", "sliding friction coefficient", "friction coefficient cast iron bronze", "PTFE friction coefficient", "greasy friction coefficient", "摩擦系数表", "钢对钢摩擦系数", "静摩擦系数", "动摩擦系数", "材料副摩擦系数",),
+        related=("mechanical/M-1415", "mechanical/M-1416", "mechanical/M-3301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2017",
+        name="Shaft steels: strength, fatigue limit and allowable stress",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile, yield and fatigue strength of 26 SAE carbon and alloy steels for shafts, from 1018 to 4340, and the allowable bending stress for a wanted life, fatigue factor and safety."
+        ),
+        methods=("NASA RP-1123 table of shaft steels and S-N line",),
+        keywords=("shaft material properties", "shaft steel strength", "SAE 1045 properties", "4140 fatigue limit", "4340 yield strength", "allowable stress shaft steel", "轴的常用材料", "轴的许用应力", "1045 钢 强度", "4140 疲劳极限", "轴用钢材性能",),
+        related=("mechanical/M-1103", "mechanical/M-2007", "mechanical/M-2009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4218",
+        name="Tooth flank fracture of case-hardened gears: exposure below the flank",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest material exposure inside the tooth below a rolling flank contact, from contact pressure, relative radius, hardness curve and residual stress, with its depth and the contact pressure that is allowed."
+        ),
+        methods=("Material exposure below the flank, after open papers on ISO/TS 6336-4",),
+        keywords=("tooth flank fracture", "tooth flank breakage", "subsurface fatigue gear", "ISO/TS 6336-4", "case hardening depth check", "material exposure", "Flankenbruch", "Zahnflankenbruch", "齿面断裂", "齿面次表面疲劳", "渗碳层深度校核", "深层疲劳",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-1401", "mechanical/M-1310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4406",
+        name="Slow-speed wear of lubricated gears: flank loss and service life (Winter and Plewe)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flank wear of slow spur and helical gears from the oil film thickness, the contact stress, the size and the sliding of the teeth, with the wear after the running time and the life until the allowed wear."
+        ),
+        methods=("Winter and Plewe wear coefficient from the oil film thickness",),
+        keywords=("slow speed gear wear", "low speed wear of gears", "gear abrasive wear life", "Plewe wear coefficient", "Verschleiß Zahnrad", "Langsamlaufverschleiß", "wear of ring gear", "低速磨损", "齿轮磨损寿命", "齿面磨损量", "开式齿轮磨损", "齿面磨掉", "慢速大齿轮磨损",),
+        related=("mechanical/M-4404", "mechanical/M-4405", "mechanical/M-4212", "mechanical/M-4218",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4502",
+        name="Face-milled spiral and Zerol bevel gear geometry",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Blank dimensions of a spiral or Zerol bevel gear set with parallel tooth depth, the blade point radii of the face-mill cutters, and the basic machine settings of a conjugate pair."
+        ),
+        methods=("Face-milled geometry after Stadtfeld, Gear Technology 2015",),
+        keywords=("spiral bevel gear geometry", "Zerol bevel gear", "face milled bevel gear", "bevel gear blank dimensions", "cutter radius spiral bevel", "machine settings bevel gear", "Spiralkegelrad Geometrie", "弧齿锥齿轮几何", "零度锥齿轮", "螺旋锥齿轮尺寸", "铣刀盘半径",),
+        related=("mechanical/M-4501", "mechanical/M-4504", "mechanical/M-4505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4609",
+        name="Double-enveloping (globoid) worm gear geometry",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Main dimensions of a double-enveloping worm gear from centre distance and numbers of teeth: diameters, pitch, lead angle, base circle, tooth depth, worm length and the arc of the worm."
+        ),
+        methods=("Double-enveloping worm gear dimensions after open sources",),
+        keywords=("double enveloping worm gear", "globoid worm", "hourglass worm", "cone drive geometry", "Globoidschnecke", "base circle worm gear", "环面蜗杆", "包络环面蜗杆", "直廓环面蜗杆", "球面蜗杆尺寸",),
+        related=("mechanical/M-4601", "mechanical/M-4602", "mechanical/M-4603",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

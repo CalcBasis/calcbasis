@@ -541,6 +541,69 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1112": {
+        "group": "machine-fatigue",
+        "slug": "m-1112-friction-coefficients",
+        "guidance": (
+            "Use this to look up a friction coefficient for two materials. Take the lowest static value "
+            "where friction has to hold a part, and the highest sliding value where a drive has to overcome "
+            "it. The values are laboratory values, so test the real pair where safety depends on it. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-2017": {
+        "group": "shafts",
+        "slug": "m-2017-shaft-steels",
+        "guidance": (
+            "Use this to choose a steel for a shaft and to get a first allowable stress. Find the fatigue "
+            "factor with the shaft fatigue calculations, because surface, size and notches often take away "
+            "more than half of the strength of a polished specimen. Use the values of the material "
+            "certificate for the final check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4218": {
+        "group": "cylindrical-gears",
+        "slug": "m-4218-tooth-flank-fracture",
+        "guidance": (
+            "Use this for case-hardened gears with large teeth or a thin case, where a crack can start "
+            "inside the tooth and not at the surface. Take the contact pressure from the rating against "
+            "pitting, with all load factors. Then check the pitch point and both ends of single tooth "
+            "contact, and look at the depth of the highest exposure. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4406": {
+        "group": "cylindrical-gears",
+        "slug": "m-4406-slow-speed-gear-wear",
+        "guidance": (
+            "Use this for gears that run slower than about 0.5 m/s, such as final stages, ring gears and "
+            "winches, where the oil film is too thin to keep the teeth apart. Give the torque of one mesh "
+            "and the oil viscosity at the working temperature. Then compare the life with the planned "
+            "service, and use a thicker oil or a harder pair when it is too short. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-4502": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4502-spiral-bevel-geometry",
+        "guidance": (
+            "Use this to lay out a spiral or Zerol bevel gear set that is face-milled with parallel tooth "
+            "depth, and to see which cutter and machine settings belong to it. Start with the numbers of "
+            "teeth, the gear diameter and a cutter radius a little smaller than the mean cone distance. For "
+            "a pinion with few teeth, try a positive profile shift against undercut. The maker of the gears "
+            "adds the crowning. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4609": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4609-globoid-worm-geometry",
+        "guidance": (
+            "Use this for the first layout of a double-enveloping worm gear, where worm and gear wrap around "
+            "each other and more teeth share the load than in a common worm gear. Start with the centre "
+            "distance and the ratio, and keep the worm diameter in its usual range. Then check the start "
+            "angle of meshing and give the dimensions to the maker of the gears. It is part of the hosted "
+            "service."
+        ),
+    },
     "mechanical/M-1313": {
         "group": "machine-fatigue",
         "slug": "m-1313-fkm-local-stress",
