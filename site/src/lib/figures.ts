@@ -203,7 +203,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   'mechanical/A-3208': {
     figure: 'alu-ribs', title: 'Lip on a flange',
     labels: { b: 'b', c: 'b_L', t: 't' },
-    caption: 'The lip holds the free edge of the flange if it is large enough.',
+    caption: 'The lip on the left holds the free edge of the flange if it is large enough. A rib as on the right is not covered here.',
   },
   'mechanical/A-3401': {
     figure: 'built-up-beam', title: 'Shear in the web',
