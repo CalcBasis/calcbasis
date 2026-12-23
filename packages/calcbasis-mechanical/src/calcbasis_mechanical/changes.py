@@ -6,27 +6,6 @@ kinds. The history is published in catalog.json and CHANGELOG.md.
 """
 
 CATALOG_CHANGES = {
-    "mechanical/M-1314": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/M-4312": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/M-4402": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/M-4409": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/M-4612": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/M-4801": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
-    "mechanical/M-4802": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
-    ],
     "mechanical/A-1001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 533},
     ],
@@ -415,6 +394,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-3402": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/M-4312": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-4401": [
@@ -7430,6 +7412,9 @@ CATALOG_CHANGES = {
     "mechanical/M-1312": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/M-1314": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/M-1315": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 488},
     ],
@@ -7916,6 +7901,9 @@ CATALOG_CHANGES = {
     "mechanical/M-4309": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
     ],
+    "mechanical/M-4402": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/M-4404": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
@@ -7927,6 +7915,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4408": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 539},
+    ],
+    "mechanical/M-4409": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-4411": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
@@ -7964,6 +7955,9 @@ CATALOG_CHANGES = {
     "mechanical/M-4610": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
+    "mechanical/M-4612": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/M-4701": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 474},
     ],
@@ -7996,6 +7990,12 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-4712": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 505},
+    ],
+    "mechanical/M-4801": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/M-4802": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
     "mechanical/M-4804": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},

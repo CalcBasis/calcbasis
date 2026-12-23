@@ -630,7 +630,7 @@
   },
   "counts": {
     "available": 2435,
-    "hosted": 405,
+    "hosted": 412,
     "planned": 0
   },
   "engine_changes": [
@@ -443398,7 +443398,54 @@
       "group": "machine-fatigue",
       "slug": "m-1312-fkm-nominal-stress",
       "guidance": "Use this for a first fatigue check of a machine part with one kind of load. For shafts with combined loads take mechanical/M-2012, for the gain by shot peening or hardening mechanical/M-1316. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-1314",
+      "name": "Fatigue life from the local strain, FKM nonlinear",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Number of passes of a load sequence until the first crack at a notch, from the elastic stress there: local yielding by the extended Neuber rule, loops with material memory and the damage parameter P_RAM of the FKM nonlinear guideline.",
+      "methods": [
+        "FKM nonlinear guideline as coded in pyLife"
+      ],
+      "related": [
+        "mechanical/M-1312",
+        "mechanical/M-1307",
+        "mechanical/M-1303",
+        "mechanical/M-1310"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "缺口局部应变疲劳寿命（FKM 非线性法，P_RAM）",
+      "keywords": [
+        "FKM nonlinear",
+        "local strain fatigue",
+        "strain-life approach",
+        "low cycle fatigue notch",
+        "P_RAM damage parameter",
+        "Neuber rule fatigue life",
+        "crack initiation life",
+        "elastic-plastic fatigue",
+        "FKM 非线性",
+        "局部应变法",
+        "低周疲劳",
+        "缺口应变疲劳",
+        "裂纹萌生寿命",
+        "Neuber 公式"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1314-fkm-nonlinear",
+      "guidance": "Use this for a notch that yields a little under the highest loads, when a stress-based check is too strict or not allowed. Take the elastic stresses from a finite element model. The surface, the size and the wanted safety are counted. Test parts where a crack would hurt people. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -443739,7 +443786,7 @@
       "group": "machine-fatigue",
       "slug": "m-1316-surface-strengthening-factor",
       "guidance": "Use this for the factor K_V of a shaft check by mechanical/M-2012 or C_S in mechanical/M-1312. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -452001,7 +452048,7 @@
       "group": "shafts",
       "slug": "m-2012-din-743-fatigue",
       "guidance": "Use this for the fatigue check of a shaft section with a shoulder, groove, keyway, press fit, spline or cross hole. Check yielding with mechanical/M-2013 as well. For the ASME and Goodman way take mechanical/M-2007. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -452043,7 +452090,7 @@
       "group": "shafts",
       "slug": "m-2013-din-743-yield",
       "guidance": "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -452362,7 +452409,7 @@
       "group": "shafts",
       "slug": "m-2020-crankshaft-fatigue",
       "guidance": "Use this for the crankshaft of a marine or stationary diesel engine when the moments of the crankthrow are known. For other shafts take mechanical/M-2012. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -477185,7 +477232,7 @@
       "group": "rolling-bearings",
       "slug": "m-3211-bearing-fit-selection",
       "guidance": "Use this to choose the tolerance of a bearing seat. For the ring stress and lost clearance of a known interference take mechanical/M-3212, for the clearance groups mechanical/M-3008. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -493963,7 +494010,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4206-gear-stress-numbers",
       "guidance": "Use this for the material values that mechanical/M-4212 (contact) and mechanical/M-4213 (tooth root) ask for. It is part of the hosted service.",
-      "updated": "2026-12-23T16:58:17+00:00",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -497746,6 +497793,53 @@
       "featured_case": "M-4309-V1"
     },
     {
+      "id": "mechanical/M-4312",
+      "name": "High-speed gear unit rating",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Allowable power of a high-speed helical gear set for pitting and bending after API 613 (and API 677), ANSI/AGMA 6011 or API 617, with the service factor.",
+      "methods": [
+        "API 613, AGMA 6011 and API 617 ratings as given in open papers"
+      ],
+      "related": [
+        "mechanical/M-4301",
+        "mechanical/M-4302",
+        "mechanical/M-4304",
+        "mechanical/M-4712"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "高速齿轮装置的额定功率（API 613、AGMA 6011）",
+      "keywords": [
+        "high-speed gear",
+        "API 613",
+        "API 677",
+        "API 617",
+        "AGMA 6011",
+        "special purpose gear unit",
+        "service factor",
+        "K factor",
+        "tooth pitting index",
+        "turbo gearbox",
+        "gear power rating",
+        "高速齿轮箱",
+        "齿轮箱额定功率",
+        "压缩机齿轮"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4312-high-speed-gear-rating",
+      "guidance": "Use this to compare the rating of a turbo or compressor gear set after API 613, AGMA 6011 and API 617. Find the geometry factors with mechanical/M-4303 and mechanical/M-4304, and check scuffing with mechanical/M-4401. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4401",
       "name": "Gear scuffing, flash temperature method",
       "tier": "cloud",
@@ -497782,6 +497876,54 @@
       "slug": "m-4401-scuffing-flash-temperature",
       "guidance": "Use this to check fast or highly loaded gears for scuffing. For tooth root and flank strength take mechanical/M-4212 and mechanical/M-4213, for the flash temperature of a single contact mechanical/M-1419. It is part of the hosted service.",
       "updated": "2026-12-23T16:58:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4402",
+      "name": "Gear scuffing, integral temperature method",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Mean contact temperature of a spur or helical gear pair over the path of contact, the scuffing temperature of the oil from an FZG or Ryder gear test, and the safety against scuffing.",
+      "methods": [
+        "Integral temperature method after Winter and Michaelis, as in DIN 3990-4"
+      ],
+      "related": [
+        "mechanical/M-4401",
+        "mechanical/M-4405",
+        "mechanical/M-4404",
+        "mechanical/M-4209"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿轮胶合承载能力（积分温度法）",
+      "keywords": [
+        "scuffing",
+        "scoring",
+        "integral temperature",
+        "mean flash temperature",
+        "FZG test",
+        "load stage",
+        "Ryder test",
+        "EP oil",
+        "DIN 3990-4",
+        "ISO/TS 6336-21",
+        "welding factor",
+        "积分温度法",
+        "齿轮胶合",
+        "胶合安全系数",
+        "FZG 载荷级"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4402-scuffing-integral-temperature",
+      "guidance": "Use this to check gears for scuffing with the FZG load stage of the oil. The flash temperature method in mechanical/M-4401 looks at the hottest point of the contact instead of the mean; check both if the gears are fast or highly loaded. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -499702,6 +499844,53 @@
         }
       ],
       "featured_case": "M-4408-P1"
+    },
+    {
+      "id": "mechanical/M-4409",
+      "name": "Gearbox oil temperature and thermal power",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Steady oil temperature of a gearbox from its losses and the housing, by the published housing model of ISO/TR 14179-2 with free and forced convection, radiation and fins, and the power it can transmit at the permissible oil temperature.",
+      "methods": [
+        "ISO/TR 14179 heat balance of a gear unit as quoted in open sources"
+      ],
+      "related": [
+        "mechanical/M-4408",
+        "mechanical/M-4407",
+        "mechanical/M-3203",
+        "mechanical/M-4712"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿轮箱油温与热功率",
+      "keywords": [
+        "thermal rating",
+        "thermal power",
+        "gearbox temperature",
+        "oil sump temperature",
+        "oil temperature gearbox",
+        "heat dissipation housing",
+        "ISO/TR 14179",
+        "gearbox cooling",
+        "cooling fins housing",
+        "热功率",
+        "油温",
+        "齿轮箱温升",
+        "箱体散热",
+        "减速器散热"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4409-gearbox-thermal-rating",
+      "guidance": "Use this to see how hot the oil of a gearbox gets and how much power it can carry without a cooler. Find the losses with mechanical/M-4407 and mechanical/M-4408 first. Still air gives the safe value; a fan or fins raise the thermal power. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/M-4411",
@@ -504325,6 +504514,52 @@
       ]
     },
     {
+      "id": "mechanical/M-4612",
+      "name": "Plastic worm wheel strength",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Shear stress in the teeth of a plastic wheel at the tip of the worm, contact pressure of the point contact, forces and efficiency of a cylindrical worm with a helical plastic wheel.",
+      "methods": [
+        "VDI 2736-3 formulas as quoted in an open paper"
+      ],
+      "related": [
+        "mechanical/M-4611",
+        "mechanical/M-4610",
+        "mechanical/M-4602",
+        "mechanical/M-4801"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "塑料蜗轮的齿剪切、接触压力与效率",
+      "keywords": [
+        "plastic worm wheel",
+        "polymer worm gear",
+        "crossed helical gear",
+        "VDI 2736",
+        "steel worm",
+        "tooth shear",
+        "point contact",
+        "actuator gear",
+        "self-locking",
+        "塑料蜗轮",
+        "塑料交错轴斜齿轮",
+        "蜗轮剪切",
+        "蜗杆效率"
+      ],
+      "group": "bevel-worm-gears",
+      "slug": "m-4612-plastic-worm-wheel",
+      "guidance": "Use this for a small actuator or appliance drive with a steel worm and a plastic wheel. For the point contact of crossed gears with any helix angles take mechanical/M-4611, for metal worm gears mechanical/M-4602. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4701",
       "name": "Planetary gear ratio and speeds",
       "version": "1.0.0",
@@ -507954,6 +508189,98 @@
         }
       ],
       "featured_case": "M-4712-V1"
+    },
+    {
+      "id": "mechanical/M-4801",
+      "name": "Plastic gear tooth temperature",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Root and flank temperature of plastic spur and helical gears from the friction heat, the speed and the housing, and the torque at the permissible temperature.",
+      "methods": [
+        "VDI 2736-2 temperature formulas as quoted in open papers"
+      ],
+      "related": [
+        "mechanical/M-4802",
+        "mechanical/M-4407",
+        "mechanical/M-1419"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "塑料齿轮的齿根与齿面温度",
+      "keywords": [
+        "plastic gear",
+        "polymer gear",
+        "tooth temperature",
+        "flank temperature",
+        "root temperature",
+        "Hachmann Strickle",
+        "VDI 2736",
+        "POM",
+        "PA66",
+        "塑料齿轮",
+        "齿面温度",
+        "齿根温度"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4801-plastic-gear-temperature",
+      "guidance": "Use this first when you size plastic gears: the strength values for mechanical/M-4802 depend on this temperature. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4802",
+      "name": "Plastic gear strength, wear and deflection",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Root stress, contact pressure, flank wear and tip deflection of spur and helical gears of plastic, running against plastic or steel, with the safety factors.",
+      "methods": [
+        "VDI 2736-2 strength and wear formulas as quoted in open papers"
+      ],
+      "related": [
+        "mechanical/M-4801",
+        "mechanical/M-4212",
+        "mechanical/M-4213",
+        "mechanical/M-4407"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "塑料齿轮的强度、磨损与齿顶变形",
+      "keywords": [
+        "plastic gear",
+        "polymer gear",
+        "VDI 2736",
+        "tooth root stress",
+        "flank pressure",
+        "gear wear",
+        "tooth deflection",
+        "tooth deformation",
+        "POM gear",
+        "PA66 gear",
+        "nylon gear",
+        "塑料齿轮",
+        "塑料齿轮强度",
+        "塑料齿轮磨损",
+        "尼龙齿轮"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4802-plastic-gear-strength",
+      "guidance": "Use this after mechanical/M-4801 with material values for the temperature found there. For steel gears take mechanical/M-4212 and mechanical/M-4213. It is part of the hosted service.",
+      "updated": "2026-12-23T18:25:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/M-4804",
