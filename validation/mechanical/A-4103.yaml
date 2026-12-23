@@ -1,0 +1,250 @@
+calculation: mechanical/A-4103
+cases:
+- id: A-4103-V1
+  title: I-section, exponents of 0.8
+  kind: hand_calculation
+  source: n_y = 40/160 = 0.25, n_z = 0.4.
+  inputs:
+    section: open
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction_y:
+        value: 0.629876978
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_z:
+        value: 0.480449774
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4103-V2
+  title: I-section with shape factors above 1.25
+  kind: hand_calculation
+  source: 'α cut to 1.25: ξ_0 = 1.56 at most, times 0.8; η_0 = 2·0.5 = 1.'
+  inputs:
+    section: open
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    exponents: refined
+    shape_factor_y:
+      value: 1.4
+      unit: '1'
+    shape_factor_z:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction_y:
+        value: 0.477267504
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4103-V3
+  title: Solid bar, refined
+  kind: hand_calculation
+  source: 'y: 0.25^1.6 + 0.3^1.248; z: 0.4^1 + 0.2^0.8.'
+  inputs:
+    section: solid
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    exponents: refined
+  expect:
+    warnings:
+    - both_axes
+    results:
+      interaction_y:
+        value: 0.33137893
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_z:
+        value: 0.675945932
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4103-V4
+  title: Tube, both moments
+  kind: hand_calculation
+  source: 0.4^0.8 + (0.3^1.7 + 0.2^1.7)^0.6.
+  inputs:
+    section: hollow
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 0.5
+      unit: '1'
+  expect:
+    results:
+      interaction_y:
+        value: 0.854262289
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4103-V5
+  title: Tube with a stout wall, refined
+  kind: hand_calculation
+  source: 'χ = 0.8 both ways: exponent 1.04; n = 0.25.'
+  inputs:
+    section: hollow
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 0.8
+      unit: '1'
+    exponents: refined
+  expect:
+    no_warnings: true
+    results:
+      interaction_y:
+        value: 0.529376854
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4103-B1
+  title: Buckling load without moment
+  kind: boundary
+  source: 100 kN = 0.5·200.
+  inputs:
+    section: open
+    force:
+      value: 100.0
+      unit: kN
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4103-R1
+  title: Reduction factor above 1
+  kind: reject
+  source: χ_z = 1.2.
+  inputs:
+    section: open
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_y:
+      value: 0.8
+      unit: '1'
+    reduction_z:
+      value: 1.2
+      unit: '1'
+  expect_error: out_of_scope

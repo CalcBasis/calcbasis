@@ -1,0 +1,226 @@
+calculation: mechanical/A-3104
+cases:
+- id: A-3104-V1
+  title: Weld at mid-span
+  kind: hand_calculation
+  source: ω_0 = 0.6·232/227.3 = 0.6125; χ_LT for λ·√ω_0 from the root of the Ayrton-Perry equation.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    section_class: class_3_4
+    elastic_modulus:
+      value: 200000.0
+      unit: mm**3
+    critical_moment:
+      value: 60.0
+      unit: kN*m
+    length:
+      value: 4000.0
+      unit: mm
+    haz_ultimate_factor:
+      value: 0.6
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 0.61248
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 24.9486269
+        unit: kN*m
+        rel_tol: 1.0e-06
+      local_resistance:
+        value: 27.84
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plain_resistance:
+        value: 35.2408603
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3104-V2
+  title: Weld 0.5 m from a support
+  kind: hand_calculation
+  source: sin(π/8) = 0.3827; the moment at the weld is 8 kN·m.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    weld_moment:
+      value: 8.0
+      unit: kN*m
+    section_class: class_3_4
+    elastic_modulus:
+      value: 200000.0
+      unit: mm**3
+    critical_moment:
+      value: 60.0
+      unit: kN*m
+    length:
+      value: 4000.0
+      unit: mm
+    weld_distance:
+      value: 500.0
+      unit: mm
+    haz_ultimate_factor:
+      value: 0.6
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      weld_place_factor:
+        value: 0.654437646
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 26.6577205
+        unit: kN*m
+        rel_tol: 1.0e-06
+      local_utilization:
+        value: 0.287356322
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3104-V3
+  title: Long soft zone
+  kind: hand_calculation
+  source: '150 mm long in a flange of 100 mm: ω_0 = ρ_o = 0.5 over the whole length.'
+  inputs:
+    moment:
+      value: 15.0
+      unit: kN*m
+    weld_moment:
+      value: 8.0
+      unit: kN*m
+    section_class: class_3_4
+    elastic_modulus:
+      value: 200000.0
+      unit: mm**3
+    critical_moment:
+      value: 60.0
+      unit: kN*m
+    length:
+      value: 4000.0
+      unit: mm
+    weld_distance:
+      value: 500.0
+      unit: mm
+    haz_ultimate_factor:
+      value: 0.6
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+    zone_length:
+      value: 150.0
+      unit: mm
+    least_width:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_place_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 21.0448733
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3104-B1
+  title: No loss of strength
+  kind: boundary
+  source: 'ρ_u = 1: ω_0 is capped at 1 and the weld changes nothing.'
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    section_class: class_3_4
+    elastic_modulus:
+      value: 200000.0
+      unit: mm**3
+    critical_moment:
+      value: 60.0
+      unit: kN*m
+    length:
+      value: 4000.0
+      unit: mm
+    haz_ultimate_factor:
+      value: 1.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 35.2408603
+        unit: kN*m
+        rel_tol: 1.0e-06
+      plain_resistance:
+        value: 35.2408603
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3104-R1
+  title: Weld beyond the middle
+  kind: reject
+  source: 3 m from one end is 1 m from the other.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    section_class: class_3_4
+    elastic_modulus:
+      value: 200000.0
+      unit: mm**3
+    critical_moment:
+      value: 60.0
+      unit: kN*m
+    length:
+      value: 4000.0
+      unit: mm
+    weld_distance:
+      value: 3000.0
+      unit: mm
+    haz_ultimate_factor:
+      value: 0.6
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect_error: invalid_value

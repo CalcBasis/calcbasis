@@ -1,0 +1,16 @@
+---
+/** Rated power of a chain over the speed. Slots: a, b, o, n. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 256" role="img" aria-label="A chart with two lines that form a tent. The left line rises with the speed and the right line falls. The allowed region below them is coloured.">
+  <Defs />
+  <path d="M60.0 206 L60.0 200.3 L318.4 68.7 L387.4 123.6 V206 Z" fill="#dfe8ec" stroke="none" />
+  <path d="M60.0 200.3 L318.4 68.7" stroke="#14232b" stroke-width="2.2" fill="none" /><path d="M318.4 68.7 L387.4 123.6" stroke="#b93a0a" stroke-width="2.4" fill="none" />
+  <path d="M318.4 68.7 L351.3 52.0 M318.4 68.7 L299.4 53.6" stroke="#14232b" stroke-width="1.2" stroke-dasharray="4 4" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="60.0" y1="206.0" x2="410.0" y2="206.0" marker-end="url(#ah)" /><line x1="60.0" y1="206.0" x2="60.0" y2="30.0" marker-end="url(#ah)" /><line x1="318.4" y1="68.7" x2="318.4" y2="214.0" stroke-dasharray="2 4" /></g>
+  <g class="note"><text x="150" y="186">allowed</text><text x="70" y="40">power</text></g>
+  <g class="sym halo"><Sym s={l.a} x="173.18921828418434" y="125.5398964420952" anchor="end" /><Sym s={l.o} x="318.41959047158326" y="232" anchor="middle" /><Sym s={l.n} x="404" y="228" anchor="end" /></g><g class="sym load halo"><Sym s={l.b} x="374.6713561207956" y="103.11198000484025" /></g>
+</svg>

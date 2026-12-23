@@ -1,0 +1,85 @@
+calculation: mechanical/A-7004
+cases:
+- id: A-7004-V1
+  title: Cover plate end
+  kind: published
+  source: 'EN 1999-1-3:2007+A1:2011, table J.13 detail 13.5: 20-4.3.'
+  inputs:
+    detail: 13.5_cover_plate
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      slope_1:
+        value: 4.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit:
+        value: 16.1616541
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7004-V2
+  title: Beam end on a plate
+  kind: published
+  source: 'EN 1999-1-3:2007+A1:2011, table J.14, 32-4.3: 25.9 and 16.1 MPa.'
+  inputs:
+    detail: 13.3_tee_full_penetration
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 32.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      limit:
+        value: 25.9
+        unit: MPa
+        rel_tol: 0.005
+      cut_off:
+        value: 16.1
+        unit: MPa
+        rel_tol: 0.005
+- id: A-7004-V3
+  title: Flange splice in fresh water, 7xxx
+  kind: hand_calculation
+  source: 'One step down from 36: 32.'
+  inputs:
+    detail: 11.3_flange_splice_both_sides
+    alloy_series: 7xxx
+    environment: fresh_water
+  expect:
+    no_warnings: true
+    results:
+      category:
+        value: 32.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      knee_cycles:
+        value: 5000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7004-B1
+  title: Double fillet weld at the lowest category that is lowered
+  kind: boundary
+  source: '25 goes down two steps in sea water: 20.'
+  inputs:
+    detail: 13.4_tee_double_fillet_root
+    environment: sea_water
+  expect:
+    warnings:
+    - throat_stress
+    results:
+      category:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7004-R1
+  title: Unknown detail
+  kind: reject
+  source: Not in the table.
+  inputs:
+    detail: '12.1'
+  expect_error: invalid_value

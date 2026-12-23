@@ -1,0 +1,187 @@
+calculation: mechanical/A-4102
+cases:
+- id: A-4102-V1
+  title: Shear at 80 % of the resistance
+  kind: hand_calculation
+  source: 'ρ = 0.36: web of 6·0.64 mm.'
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    shear:
+      value: 80.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section_class: class_1_2
+    depth:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_loss:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_resistance:
+        value: 611.636364
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 50.2509091
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.678752044
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4102-V2
+  title: Class 3 with a shape factor
+  kind: hand_calculation
+  source: Exponent 1.15² = 1.3225.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    shear:
+      value: 80.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section_class: class_3
+    depth:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    shape_factor:
+      value: 1.15
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      moment_resistance:
+        value: 47.8945455
+        unit: kN*m
+        rel_tol: 1.0e-06
+      axial_exponent:
+        value: 1.3225
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.662830571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4102-B1
+  title: Shear at half the resistance
+  kind: boundary
+  source: No loss up to there.
+  inputs:
+    force:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    shear:
+      value: 50.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section_class: class_1_2
+    depth:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_resistance:
+        value: 54.2272727
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.553227158
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4102-R1
+  title: Too much shear
+  kind: reject
+  source: 120 of 100 kN.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    moment:
+      value: 30.0
+      unit: kN*m
+    shear:
+      value: 120.0
+      unit: kN
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section_class: class_1_2
+    depth:
+      value: 200.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope

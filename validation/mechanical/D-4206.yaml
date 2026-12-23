@@ -1,0 +1,88 @@
+calculation: mechanical/D-4206
+cases:
+- id: D-4206-P1
+  title: Shell of 8.07 ft
+  kind: published
+  source: 'NPTEL course 103103027, example 2.2: 24 flights of D/8 and 3.7 rpm. The source divides 30 ft/min by the diameter
+    without π, so its rim moves at 30 x 3.14 ft/min = 28.7 m/min. It gives 12.18 in for the height, 8.07 ft / 8 are 12.105
+    in.'
+  inputs:
+    diameter: 2.459736 m
+    shell_velocity: 28.72672322 m/min
+  expect:
+    no_warnings: true
+    results:
+      flights:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_height:
+        value: 309.372
+        unit: mm
+        rel_tol: 0.007
+      speed:
+        value: 3.7
+        unit: rpm
+        rel_tol: 0.006
+- id: D-4206-V1
+  title: Shell of 2 m
+  kind: hand_calculation
+  source: 3 x 6.5617 = 19.7, so 20 flights of 250 mm, 314.159 mm apart; 18/(2·π) = 2.86479 rpm.
+  inputs:
+    diameter: 2 m
+  expect:
+    no_warnings: true
+    results:
+      flights:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_height:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      flight_spacing:
+        value: 314.15927
+        unit: mm
+        rel_tol: 1.0e-07
+      speed:
+        value: 2.864789
+        unit: rpm
+        rel_tol: 1.0e-07
+- id: D-4206-B1
+  title: Unusual proportions
+  kind: boundary
+  source: Many low flights in a fast shell.
+  inputs:
+    diameter: 2 m
+    shell_velocity: 40 m/min
+    flights_per_foot: 5
+    height_divisor: 16
+  expect:
+    warnings:
+    - flight_count
+    - flight_height
+    - shell_velocity
+    results:
+      flights:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flight_height:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: D-4206-R1
+  title: No diameter
+  kind: reject
+  source: It is needed.
+  inputs: {}
+  expect_error: missing_input
+- id: D-4206-R2
+  title: Shell stands still
+  kind: reject
+  source: The material would not move.
+  inputs:
+    diameter: 2 m
+    shell_velocity: 0 m/min
+  expect_error: out_of_scope

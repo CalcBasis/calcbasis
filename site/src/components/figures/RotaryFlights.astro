@@ -1,0 +1,17 @@
+---
+/** Section through a rotary dryer with lifting flights. Slots: D (diameter), h (height of a flight), s (distance), n (number), N (speed), u (velocity of the rim), y (filling), ml (material), Dr (ring), P (power). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Flights around the inside of the shell lift the material and let it rain through the gas.">
+  <Defs />
+
+  <circle cx="230" cy="140" r="92" fill="#eef4f7" /><path d="M145 176 A92 92 0 0 0 260 227 Q210 206 145 176 Z" fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1" />
+  <g fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1"><circle cx="196" cy="84" r="3" /><circle cx="219" cy="115" r="3" /><circle cx="242" cy="146" r="3" /><circle cx="265" cy="177" r="3" /><circle cx="204" cy="104" r="3" /><circle cx="227" cy="135" r="3" /><circle cx="250" cy="166" r="3" /><circle cx="273" cy="93" r="3" /><circle cx="212" cy="124" r="3" /><circle cx="235" cy="155" r="3" /><circle cx="258" cy="186" r="3" /><circle cx="197" cy="113" r="3" /><circle cx="220" cy="144" r="3" /><circle cx="243" cy="175" r="3" /><circle cx="266" cy="102" r="3" /><circle cx="205" cy="133" r="3" /><circle cx="228" cy="164" r="3" /><circle cx="251" cy="91" r="3" /></g>
+  {l.Dr && <circle cx="230" cy="140" r="106" fill="none" stroke="#14232b" stroke-width="2" />}<circle cx="230" cy="140" r="92" fill="none" stroke="#14232b" stroke-width="2" /><g fill="none" stroke="#14232b" stroke-width="2"><path d="M322.0 140.0 L302.0 140.0 L299.5 148.4" /><path d="M315.0 175.2 L296.5 167.6 L291.0 174.3" /><path d="M295.1 205.1 L280.9 190.9 L273.2 195.1" /><path d="M265.2 225.0 L257.6 206.5 L248.9 207.4" /><path d="M230.0 232.0 L230.0 212.0 L221.6 209.5" /><path d="M194.8 225.0 L202.4 206.5 L195.7 201.0" /><path d="M164.9 205.1 L179.1 190.9 L174.9 183.2" /><path d="M145.0 175.2 L163.5 167.6 L162.6 158.9" /><path d="M138.0 140.0 L158.0 140.0 L160.5 131.6" /><path d="M145.0 104.8 L163.5 112.4 L169.0 105.7" /><path d="M164.9 74.9 L179.1 89.1 L186.8 84.9" /><path d="M194.8 55.0 L202.4 73.5 L211.1 72.6" /><path d="M230.0 48.0 L230.0 68.0 L238.4 70.5" /><path d="M265.2 55.0 L257.6 73.5 L264.3 79.0" /><path d="M295.1 74.9 L280.9 89.1 L285.1 96.8" /><path d="M315.0 104.8 L296.5 112.4 L297.4 121.1" /></g>
+  {l.Dr && <g fill="#fff" stroke="#14232b" stroke-width="1.5"><circle cx="164" cy="245" r="14" /><circle cx="296" cy="245" r="14" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M126 86 A118 118 0 0 1 176 34" marker-end="url(#ah)" />{l.D && <line x1="138" y1="140" x2="322" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.h && <><line x1="301" y1="140" x2="301" y2="152" /><line x1="324" y1="144" x2="358" y2="172" /></>}{l.s && <line x1="318" y1="108" x2="356" y2="96" />}{l.ml && <line x1="190" y1="208" x2="98" y2="226" />}{l.Dr && <line x1="330" y1="108" x2="356" y2="96" />}</g>
+  <g class="sym"><Sym s={l.D} x={230} y={132} anchor="middle" /><Sym s={l.h} x={364} y={180} /><Sym s={l.s} x={362} y={98} /><Sym s={l.n} x={362} y={60} /><Sym s={l.N} x={126} y={58} anchor="end" /><Sym s={l.u} x={112} y={84} anchor="end" /><Sym s={l.ml} x={92} y={232} anchor="end" /><Sym s={l.Dr} x={362} y={98} /><Sym s={l.P} x={362} y={130} /><Sym s={l.mt} x={362} y={162} /></g>
+</svg>

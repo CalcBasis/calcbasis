@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from math import pi, sqrt
 
-from ._gb50429 import INTERNAL, OUTSTAND, POISSON, YOUNG, choice, positive
+from ._gb50429 import EPS, INTERNAL, OUTSTAND, POISSON, YOUNG, choice, positive
 
 HELD = ("supported", "middle_stiffened")  # both edges held: k_0 = 4
 FREE = ("outstand", "edge_stiffened")  # one edge held: k_0 = 0.425
@@ -54,6 +54,28 @@ def limit(plate, hardening, welded, proof, stiffener, factor):
 
 def critical(factor, ratio):
     return factor * pi**2 * YOUNG / (12.0 * (1.0 - POISSON**2) * ratio**2)
+
+
+def effective_share(plate, hardening, welded, proof, stiffener, factor, ratio, other_section=False):
+    """Share of the thickness that counts (5.2.3), with the critical stress, the relative slenderness and the limit."""
+    most = limit(plate, hardening, welded, proof, stiffener, factor)
+    stress = critical(stiffener * factor, ratio)
+    relative = sqrt(proof / stress)
+    one, two = (FREE_FACTORS if plate in FREE else HELD_FACTORS)[hardening][welded == "yes"]
+    share = 1.0
+    if ratio > most * (1.0 + EPS):
+        share = min(1.0, one / relative - 0.22 * two / relative**2)
+        if plate in FREE and other_section:
+            share = min(share, 1.0 / relative**2)
+    return share, stress, relative, most
+
+
+def rib_factor(kind: str, rib: float, ratio: float) -> float:
+    """η of 5.2.6 for rib = c/t and ratio = b/t. A rib that is not higher than the plate is thick gives no gain."""
+    gain = max(0.0, rib - 1.0) ** 2
+    if kind == "lip":
+        return 1.0 + 0.1 * gain
+    return 1.0 + (2.5 if kind == "one_rib" else 4.5) * gain / ratio
 
 
 def stress_factor(plate: str, held_edge_peak: bool, psi: float) -> float | None:

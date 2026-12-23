@@ -1,0 +1,288 @@
+calculation: mechanical/K-2401
+cases:
+- id: K-2401-V1
+  title: Truss diagonal, slenderness 100
+  kind: hand_calculation
+  source: λ = 3000/30 = 100; table 24 of IS 807 gives ω = 1.90. 200 kN/30 cm² = 66.7 MPa.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.9
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 66.6666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 126.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_compression:
+        value: 139.130435
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.0416667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2401-V2
+  title: The same with a bending moment
+  kind: hand_calculation
+  source: 2 kNm on 100 cm³ is 20 MPa. 126.7 + 0.9·20 = 144.7 MPa.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.9
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 2.0
+      unit: kN*m
+    section_modulus:
+      value: 100.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 144.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_utilization:
+        value: 90.4166667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2401-V3
+  title: Chord over two panels with different forces
+  kind: hand_calculation
+  source: 0.75 + 0.25·120/200 = 0.9.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.9
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    second_force:
+      value: 120.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2401-V4
+  title: Post with rigid cross members at both ends
+  kind: published
+  source: 'IS 807:2006, clause 17.2 c): 0.7·l.'
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.9
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    ends: both_ends_rigid
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 2.1
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2401-B1
+  title: Slenderness exactly 150
+  kind: boundary
+  source: The limit of table 28 for main members.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 4.5
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.0
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_limit:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2401-V5
+  title: Too slender main member
+  kind: hand_calculation
+  source: λ = 180.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 5.4
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 5.47
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_slender
+    - overstressed
+    results:
+      slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2401-R1
+  title: Moment without section modulus
+  kind: reject
+  source: The bending stress is not known.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.9
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 2.0
+      unit: kN*m
+  expect_error: missing_input
+- id: K-2401-R2
+  title: Second force larger than the first
+  kind: reject
+  source: The larger force must come first.
+  inputs:
+    axial_force:
+      value: 200.0
+      unit: kN
+    area:
+      value: 30.0
+      unit: cm**2
+    length:
+      value: 3.0
+      unit: m
+    radius_of_gyration:
+      value: 30.0
+      unit: mm
+    omega:
+      value: 1.9
+      unit: '1'
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    second_force:
+      value: 250.0
+      unit: kN
+  expect_error: invalid_value

@@ -1,0 +1,115 @@
+calculation: mechanical/A-8101
+cases:
+- id: A-8101-V1
+  title: Section factor 100, eight minutes
+  kind: cross_check
+  source: Own program with the ISO 834 curve and 5 s steps.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 100.0
+      unit: 1/m
+    duration:
+      value: 8.0
+      unit: min
+  expect:
+    no_warnings: true
+    results:
+      metal_temperature:
+        value: 409.919679
+        unit: degC
+        rel_tol: 1.0e-05
+      time_to_critical:
+        value: 3.79456862
+        unit: min
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 645.455108
+        unit: degC
+        rel_tol: 1.0e-06
+- id: A-8101-V2
+  title: Clean surface in a hydrocarbon fire
+  kind: cross_check
+  source: Own program, α_c = 50, ε_m = 0.3.
+  inputs:
+    curve: hydrocarbon
+    section_factor:
+      value: 60.0
+      unit: 1/m
+    duration:
+      value: 5.0
+      unit: min
+    emissivity:
+      value: 0.3
+      unit: '1'
+    critical_temperature:
+      value: 250.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      metal_temperature:
+        value: 391.415203
+        unit: degC
+        rel_tol: 1.0e-05
+      time_to_critical:
+        value: 3.25421724
+        unit: min
+        rel_tol: 1.0e-05
+- id: A-8101-V3
+  title: Same heating with very small steps
+  kind: cross_check
+  source: Own program with 0.05 s steps. The 5 s steps differ by less than 1 %.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 100.0
+      unit: 1/m
+    duration:
+      value: 8.0
+      unit: min
+  expect:
+    no_warnings: true
+    results:
+      metal_temperature:
+        value: 410.781471
+        unit: degC
+        rel_tol: 0.01
+      time_to_critical:
+        value: 3.76207819
+        unit: min
+        rel_tol: 0.01
+- id: A-8101-B1
+  title: Very stocky member
+  kind: boundary
+  source: 'EN 1999-1-2:2007, 4.2.3.1(2): the section factor counts as at least 10 per metre.'
+  inputs:
+    curve: standard
+    section_factor:
+      value: 4.0
+      unit: 1/m
+    duration:
+      value: 10.0
+      unit: min
+  expect:
+    warnings:
+    - section_factor_floor
+    - not_reached
+    results:
+      metal_temperature:
+        value: 94.2026442
+        unit: degC
+        rel_tol: 1.0e-05
+- id: A-8101-R1
+  title: Thin member for an hour
+  kind: reject
+  source: The metal passes 500 °C, where the data end.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 200.0
+      unit: 1/m
+    duration:
+      value: 60.0
+      unit: min
+  expect_error: out_of_scope

@@ -1,0 +1,99 @@
+calculation: mechanical/A-3601
+cases:
+- id: A-3601-V1
+  title: Round tube
+  kind: hand_calculation
+  source: W_T,pl = 2·π·50²·5 mm³ about; T = W·250/(√3·1.1).
+  inputs:
+    torsion: uniform
+    torque:
+      value: 8.0
+      unit: kN*m
+    plastic_torsion_modulus:
+      value: 78539.8163397
+      unit: mm**3
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 10.3056782
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3601-V2
+  title: I-section with warping
+  kind: hand_calculation
+  source: σ = 150 MPa, τ = 40 MPa.
+  inputs:
+    torsion: warping
+    bending_stress:
+      value: 100.0
+      unit: MPa
+    warping_stress:
+      value: 50.0
+      unit: MPa
+    torsion_shear:
+      value: 20.0
+      unit: MPa
+    warping_shear:
+      value: 5.0
+      unit: MPa
+    force_shear:
+      value: 15.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_criterion:
+        value: 0.528528
+        unit: '1'
+        rel_tol: 1.0e-06
+      direct_ratio:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3601-B1
+  title: Shear alone at the limit
+  kind: boundary
+  source: τ = f_o/(√3·γ_M1).
+  inputs:
+    torsion: warping
+    torsion_shear:
+      value: 131.21597027
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3601-R1
+  title: Torque missing
+  kind: reject
+  source: Uniform torsion needs it.
+  inputs:
+    torsion: uniform
+    plastic_torsion_modulus:
+      value: 10000.0
+      unit: mm**3
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: missing_input

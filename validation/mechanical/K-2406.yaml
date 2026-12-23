@@ -1,0 +1,258 @@
+calculation: mechanical/K-2406
+cases:
+- id: K-2406-V1
+  title: Two chords with lacing on both sides
+  kind: cross_check
+  source: Buckling force with the soft lacing after Engesser, 1/N = 1/N_e + 1/S, turned back into a slenderness.
+  inputs:
+    buckling_length:
+      value: 10.0
+      unit: m
+    chord_area:
+      value: 20.0
+      unit: cm**2
+    chord_distance:
+      value: 400.0
+      unit: mm
+    chord_radius_parallel:
+      value: 20.0
+      unit: mm
+    chord_least_radius:
+      value: 20.0
+      unit: mm
+    panel_length:
+      value: 400.0
+      unit: mm
+    diagonal_area:
+      value: 5.0
+      unit: cm**2
+    allowable_compression:
+      value: 140.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      radius_of_gyration:
+        value: 200.997512
+        unit: mm
+        rel_tol: 1.0e-06
+      whole_slenderness:
+        value: 49.7518595
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 50.8616688
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+      diagonal_length:
+        value: 565.685425
+        unit: mm
+        rel_tol: 1.0e-06
+      diagonal_force:
+        value: 4.94974747
+        unit: kN
+        rel_tol: 1.0e-06
+      diagonal_stress:
+        value: 9.89949494
+        unit: MPa
+        rel_tol: 1.0e-06
+      chord_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2406-V2
+  title: The same chords with battens
+  kind: hand_calculation
+  source: λ_1 = 600/20 = 30. e/(20·i_1) = 1, so the shear force stays 7 kN. T = 7·600/(2·400).
+  inputs:
+    buckling_length:
+      value: 10.0
+      unit: m
+    chord_area:
+      value: 20.0
+      unit: cm**2
+    chord_distance:
+      value: 400.0
+      unit: mm
+    chord_radius_parallel:
+      value: 20.0
+      unit: mm
+    chord_least_radius:
+      value: 20.0
+      unit: mm
+    panel_length:
+      value: 600.0
+      unit: mm
+    diagonal_area:
+      value: 5.0
+      unit: cm**2
+    allowable_compression:
+      value: 140.0
+      unit: MPa
+    connection: battens
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 58.0968805
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+      batten_shear:
+        value: 5.25
+        unit: kN
+        rel_tol: 1.0e-06
+      batten_moment:
+        value: 1.05
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-2406-V3
+  title: Battens on chords far apart
+  kind: hand_calculation
+  source: e/(20·i_1) = 1.5. The first form of IS 807 gives 1 + 5·(30 − 20)/100 = 1.5 too.
+  inputs:
+    buckling_length:
+      value: 10.0
+      unit: m
+    chord_area:
+      value: 20.0
+      unit: cm**2
+    chord_distance:
+      value: 600.0
+      unit: mm
+    chord_radius_parallel:
+      value: 20.0
+      unit: mm
+    chord_least_radius:
+      value: 20.0
+      unit: mm
+    panel_length:
+      value: 400.0
+      unit: mm
+    diagonal_area:
+      value: 5.0
+      unit: cm**2
+    allowable_compression:
+      value: 140.0
+      unit: MPa
+    connection: battens
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 10.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-2406-V4
+  title: Chord more slender than the member
+  kind: hand_calculation
+  source: Single chord 60, whole member short.
+  inputs:
+    buckling_length:
+      value: 4.0
+      unit: m
+    chord_area:
+      value: 20.0
+      unit: cm**2
+    chord_distance:
+      value: 400.0
+      unit: mm
+    chord_radius_parallel:
+      value: 20.0
+      unit: mm
+    chord_least_radius:
+      value: 20.0
+      unit: mm
+    panel_length:
+      value: 1200.0
+      unit: mm
+    diagonal_area:
+      value: 5.0
+      unit: cm**2
+    allowable_compression:
+      value: 140.0
+      unit: MPa
+  expect:
+    warnings:
+    - chord_governs
+    results:
+      chord_slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2406-B1
+  title: Chord distance exactly 20 radii
+  kind: boundary
+  source: No increase of the shear force at e = 20·i_1; one plane of battens.
+  inputs:
+    buckling_length:
+      value: 10.0
+      unit: m
+    chord_area:
+      value: 20.0
+      unit: cm**2
+    chord_distance:
+      value: 400.0
+      unit: mm
+    chord_radius_parallel:
+      value: 20.0
+      unit: mm
+    chord_least_radius:
+      value: 20.0
+      unit: mm
+    panel_length:
+      value: 400.0
+      unit: mm
+    diagonal_area:
+      value: 5.0
+      unit: cm**2
+    allowable_compression:
+      value: 140.0
+      unit: MPa
+    connection: battens
+    planes: 1
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+      batten_shear:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-2406-R1
+  title: Lacing without area
+  kind: reject
+  source: The stretch of the diagonals is not known.
+  inputs:
+    buckling_length:
+      value: 10.0
+      unit: m
+    chord_area:
+      value: 20.0
+      unit: cm**2
+    chord_distance:
+      value: 400.0
+      unit: mm
+    chord_radius_parallel:
+      value: 20.0
+      unit: mm
+    chord_least_radius:
+      value: 20.0
+      unit: mm
+    panel_length:
+      value: 400.0
+      unit: mm
+    allowable_compression:
+      value: 140.0
+      unit: MPa
+  expect_error: missing_input

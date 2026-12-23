@@ -1,0 +1,334 @@
+calculation: mechanical/K-1201
+cases:
+- id: K-1201-V1
+  title: Bridge crane, 2 m/s, half of the wheels driven
+  kind: hand_calculation
+  source: '0.01·√120 = 0.10954 times 588.4 kN is above 0.15·300 = 45 kN. Table 8: 5.6 s at 2 m/s.'
+  inputs:
+    speed:
+      value: 2.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      force_factor:
+        value: 0.109544512
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_force:
+        value: 64.455881
+        unit: kN
+        rel_tol: 1.0e-06
+      drive_cap:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_time:
+        value: 5.6
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.357142857
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 21.4285714
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_force:
+        value: 42.0
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_utilization:
+        value: 51.0204082
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-1201-V2
+  title: Slow trolley, all wheels driven
+  kind: hand_calculation
+  source: '30 m/min: β = 0.01·√30. The time is typed in.'
+  inputs:
+    speed:
+      value: 0.5
+      unit: m/s
+    moving_mass:
+      value: 20.0
+      unit: t
+    driven_load:
+      value: 196.133
+      unit: kN
+    acceleration_time:
+      value: 4.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      force_factor:
+        value: 0.0547722558
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 10.7426468
+        unit: kN
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.125
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      drive_force:
+        value: 2.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1201-V3
+  title: Table 8, low speed long travel, 1 m/s
+  kind: published
+  source: 'IS 807:2006, table 8: 6.6 s and 0.15 m/s². The table rounds the acceleration.'
+  inputs:
+    speed:
+      value: 1.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 588.0
+      unit: kN
+    condition: low_speed_long_travel
+  expect:
+    no_warnings: true
+    results:
+      acceleration_time:
+        value: 6.6
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.15
+        unit: m/s**2
+        rel_tol: 0.02
+- id: K-1201-V4
+  title: Table 8, normal, 4 m/s
+  kind: published
+  source: 'IS 807:2006, table 8: 8 s and 0.5 m/s². The table rounds the acceleration.'
+  inputs:
+    speed:
+      value: 4.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 588.0
+      unit: kN
+    condition: normal
+  expect:
+    no_warnings: true
+    results:
+      acceleration_time:
+        value: 8.0
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.5
+        unit: m/s**2
+        rel_tol: 0.02
+- id: K-1201-V5
+  title: Table 8, high acceleration, 2 m/s
+  kind: published
+  source: 'IS 807:2006, table 8: 4.2 s and 0.47 m/s². The table rounds the acceleration.'
+  inputs:
+    speed:
+      value: 2.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 588.0
+      unit: kN
+    condition: high_acceleration
+  expect:
+    no_warnings: true
+    results:
+      acceleration_time:
+        value: 4.2
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.47
+        unit: m/s**2
+        rel_tol: 0.02
+- id: K-1201-V6
+  title: Table 8, normal, 0.4 m/s
+  kind: published
+  source: 'IS 807:2006, table 8: 2.5 s and 0.16 m/s². The table rounds the acceleration.'
+  inputs:
+    speed:
+      value: 0.4
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 588.0
+      unit: kN
+    condition: normal
+  expect:
+    no_warnings: true
+    results:
+      acceleration_time:
+        value: 2.5
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.16
+        unit: m/s**2
+        rel_tol: 0.02
+- id: K-1201-V7
+  title: Table 8, low speed long travel, 0.16 m/s
+  kind: published
+  source: 'IS 807:2006, table 8: 2.5 s and 0.064 m/s². The table rounds the acceleration.'
+  inputs:
+    speed:
+      value: 0.16
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 588.0
+      unit: kN
+    condition: low_speed_long_travel
+  expect:
+    no_warnings: true
+    results:
+      acceleration_time:
+        value: 2.5
+        unit: s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.064
+        unit: m/s**2
+        rel_tol: 0.02
+- id: K-1201-V8
+  title: Speed between two rows of table 8
+  kind: hand_calculation
+  source: Halfway between 1.5 m/s (5.0 s) and 2 m/s (5.6 s).
+  inputs:
+    speed:
+      value: 1.75
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      acceleration_time:
+        value: 5.3
+        unit: s
+        rel_tol: 1.0e-06
+- id: K-1201-B1
+  title: Force of the drive equal to the grip
+  kind: boundary
+  source: m·v/t = 42 kN = 0.14·300.
+  inputs:
+    speed:
+      value: 2.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 300.0
+      unit: kN
+    acceleration_time:
+      value: 2.85714285714
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      grip_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-1201-V9
+  title: 'Start in 2 s: the wheels slip'
+  kind: hand_calculation
+  source: 60 kN needed, 42 kN of grip.
+  inputs:
+    speed:
+      value: 2.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 300.0
+      unit: kN
+    acceleration_time:
+      value: 2.0
+      unit: s
+  expect:
+    warnings:
+    - wheels_slip
+    results:
+      drive_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      grip_utilization:
+        value: 142.857143
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-1201-R1
+  title: Speed outside the column of table 8
+  kind: reject
+  source: The column for low speed ends at 2 m/s.
+  inputs:
+    speed:
+      value: 3.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 300.0
+      unit: kN
+    condition: low_speed_long_travel
+  expect_error: out_of_scope
+- id: K-1201-R2
+  title: Driven wheels carry more than the crane weighs
+  kind: reject
+  source: 700 kN on the wheels, 588 kN of weight.
+  inputs:
+    speed:
+      value: 2.0
+      unit: m/s
+    moving_mass:
+      value: 60.0
+      unit: t
+    driven_load:
+      value: 700.0
+      unit: kN
+  expect_error: invalid_value

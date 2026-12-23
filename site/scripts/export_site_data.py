@@ -17,7 +17,8 @@ import sys
 from pathlib import Path
 
 import calcbasis_mechanical  # noqa: F401  (registers the pack)
-from calcbasis import api, validation
+from calcbasis import api, editions, validation
+from calcbasis.model import Source
 from calcbasis.registry import default_registry
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -87,6 +88,19 @@ def note_runs() -> dict:
     return out
 
 
+def edition_notices(closed: list[dict]) -> dict[str, dict]:
+    """Calculations that follow an old edition of a standard, with the notice their page and the lists show."""
+    fields = Source.__dataclass_fields__
+    sources = {c.id: c.sources for c in default_registry.latest()}
+    for calc in closed:
+        sources[calc["id"]] = [Source(**{k: v for k, v in s.items() if k in fields}) for s in calc.get("sources", [])]
+    notices = {calc_id: editions.source_notice(cited) for calc_id, cited in sorted(sources.items())}
+    for entry in default_registry.planned():  # hosted, without an exported description: only the titles are known
+        if entry.id not in notices and entry.methods:
+            notices[entry.id] = editions.notice(entry.methods)
+    return {calc_id: notice for calc_id, notice in notices.items() if notice}
+
+
 def main() -> int:
     catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
     cases = validation.load_cases(ROOT / "validation")
@@ -96,7 +110,8 @@ def main() -> int:
 
     # Closed calculations get a read-only page when their public description has been exported.
     closed_file = SITE / "src" / "data" / "closed-catalog.json"
-    closed_pages = {c["id"] for c in json.loads(closed_file.read_text(encoding="utf-8"))["calculations"]}
+    closed = json.loads(closed_file.read_text(encoding="utf-8"))["calculations"]
+    closed_pages = {c["id"] for c in closed}
 
     out: dict[str, dict] = {}
     redirects: list[tuple[str, str]] = []
@@ -132,6 +147,7 @@ def main() -> int:
         json.dumps(
             {
                 "calculations": out,
+                "editions": edition_notices(closed),
                 "errata": errata(),
                 "notes": note_runs(),
                 "keywords": keywords,

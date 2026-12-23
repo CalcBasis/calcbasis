@@ -1,0 +1,162 @@
+calculation: mechanical/A-7009
+cases:
+- id: A-7009-V1
+  title: Pulsating tension in the base metal
+  kind: hand_calculation
+  source: 'R = 0: 1.2; 1.2·50 = 60.'
+  inputs:
+    region: base_metal
+    minimum_stress:
+      value: 0.0
+      unit: MPa
+    maximum_stress:
+      value: 40.0
+      unit: MPa
+    category:
+      value: 50.0
+      unit: MPa
+  expect:
+    warnings:
+    - residual_stress
+    results:
+      stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_category:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_range:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7009-V2
+  title: Joint with a residual stress of 10 MPa
+  kind: hand_calculation
+  source: 'R = (20 − 60)/(20 + 60) = −0.5: 0.9 + 0.2 = 1.1.'
+  inputs:
+    region: simple_joint
+    minimum_stress:
+      value: -30.0
+      unit: MPa
+    maximum_stress:
+      value: 30.0
+      unit: MPa
+    category:
+      value: 40.0
+      unit: MPa
+    residual_stress:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - residual_stress
+    results:
+      stress_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_category:
+        value: 44.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7009-V3
+  title: Near a weld in a complex part
+  kind: published
+  source: 'EN 1999-1-3:2007+A1:2011, G.3.4: no bonus.'
+  inputs:
+    region: complex
+    minimum_stress:
+      value: -30.0
+      unit: MPa
+    maximum_stress:
+      value: 30.0
+      unit: MPa
+    category:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_category:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7009-B1
+  title: Full reversal
+  kind: boundary
+  source: 'R = −1: 1.6, the largest bonus.'
+  inputs:
+    region: base_metal
+    minimum_stress:
+      value: -30.0
+      unit: MPa
+    maximum_stress:
+      value: 30.0
+      unit: MPa
+    category:
+      value: 50.0
+      unit: MPa
+  expect:
+    warnings:
+    - residual_stress
+    results:
+      factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      raised_category:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-7009-B2
+  title: Stress ratio of 0.5
+  kind: boundary
+  source: No bonus from here on.
+  inputs:
+    region: base_metal
+    minimum_stress:
+      value: 20.0
+      unit: MPa
+    maximum_stress:
+      value: 40.0
+      unit: MPa
+    category:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-7009-R1
+  title: Whole cycle in compression
+  kind: reject
+  source: No factor in the code.
+  inputs:
+    region: base_metal
+    minimum_stress:
+      value: -60.0
+      unit: MPa
+    maximum_stress:
+      value: -20.0
+      unit: MPa
+    category:
+      value: 50.0
+      unit: MPa
+  expect_error: out_of_scope

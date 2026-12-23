@@ -1,0 +1,389 @@
+calculation: mechanical/A-1401
+cases:
+- id: A-1401-V1
+  title: Flat bar
+  kind: cross_check
+  source: Series of Saint-Venant for a rectangle 100 × 5 mm.
+  inputs:
+    parts:
+    - part_width:
+        value: 100.0
+        unit: mm
+      part_thickness:
+        value: 5.0
+        unit: mm
+      free_ends:
+        value: 2
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 4035.36482
+        unit: mm**4
+        rel_tol: 0.001
+      joint_part:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+- id: A-1401-V2
+  title: Tee with a round fillet
+  kind: hand_calculation
+  source: 'Case 3, δ = 4: (0.20 + 4.44)⁴·81.'
+  inputs:
+    parts:
+    - part_width:
+        value: 80.0
+        unit: mm
+      part_thickness:
+        value: 3.0
+        unit: mm
+      free_ends:
+        value: 2
+        unit: '1'
+    - part_width:
+        value: 60.0
+        unit: mm
+      part_thickness:
+        value: 3.0
+        unit: mm
+      free_ends:
+        value: 1
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 3
+        unit: '1'
+      size_ratio:
+        value: 4.0
+        unit: '1'
+      joint_thickness:
+        value: 3.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      flat_part:
+        value: 1260.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      end_part:
+        value: 25.515
+        unit: mm**4
+        rel_tol: 1.0e-06
+      joint_part:
+        value: 37545.4178
+        unit: mm**4
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 38779.9028
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-1401-V3
+  title: Channel with two round corners
+  kind: hand_calculation
+  source: 'Case 1, δ = 1, equal plates: inscribed circle D = 2·(5 − √18)·t = 1.515·t.'
+  inputs:
+    parts:
+    - part_width:
+        value: 98.0
+        unit: mm
+      part_thickness:
+        value: 4.0
+        unit: mm
+      free_ends:
+        value: 0
+        unit: '1'
+    - part_width:
+        value: 48.0
+        unit: mm
+      part_thickness:
+        value: 4.0
+        unit: mm
+      free_ends:
+        value: 1
+        unit: '1'
+    - part_width:
+        value: 48.0
+        unit: mm
+      part_thickness:
+        value: 4.0
+        unit: mm
+      free_ends:
+        value: 1
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 1
+        unit: '1'
+      size_ratio:
+        value: 1.0
+        unit: '1'
+      joint_thickness:
+        value: 4.0
+        unit: mm
+      second_thickness:
+        value: 4.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+    - joint_case:
+        value: 1
+        unit: '1'
+      size_ratio:
+        value: 1.0
+        unit: '1'
+      joint_thickness:
+        value: 4.0
+        unit: mm
+      second_thickness:
+        value: 4.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      joint_part:
+        value: 393.505385
+        unit: mm**4
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 4478.41205
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-1401-V4
+  title: Tee of two thicknesses with fillets on both sides
+  kind: cross_check
+  source: D is the circle that touches the outer face of the flange and both fillets, found from the geometry with
+    the web thickness t_1 and radius r.
+  inputs:
+    parts:
+    - part_width:
+        value: 100.0
+        unit: mm
+      part_thickness:
+        value: 4.0
+        unit: mm
+      free_ends:
+        value: 2
+        unit: '1'
+    - part_width:
+        value: 60.0
+        unit: mm
+      part_thickness:
+        value: 3.0
+        unit: mm
+      free_ends:
+        value: 1
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 2
+        unit: '1'
+      size_ratio:
+        value: 1.5
+        unit: '1'
+      joint_thickness:
+        value: 4.0
+        unit: mm
+      second_thickness:
+        value: 3.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      joint_part:
+        value: 717.865245
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-1401-V5
+  title: Round corner, bulb and straight fillet
+  kind: hand_calculation
+  source: Cases 6 at 90°, 15 and 5 at 60°.
+  inputs:
+    parts:
+    - part_width:
+        value: 60.0
+        unit: mm
+      part_thickness:
+        value: 3.0
+        unit: mm
+      free_ends:
+        value: 0
+        unit: '1'
+    - part_width:
+        value: 40.0
+        unit: mm
+      part_thickness:
+        value: 3.0
+        unit: mm
+      free_ends:
+        value: 1
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 6
+        unit: '1'
+      size_ratio:
+        value: 3.0
+        unit: '1'
+      joint_thickness:
+        value: 3.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 90.0
+        unit: '1'
+    - joint_case:
+        value: 15
+        unit: '1'
+      size_ratio:
+        value: 4.0
+        unit: '1'
+      joint_thickness:
+        value: 3.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+    - joint_case:
+        value: 5
+        unit: '1'
+      size_ratio:
+        value: 2.0
+        unit: '1'
+      joint_thickness:
+        value: 3.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 60.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      joint_part:
+        value: 3197.12509
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-1401-B1
+  title: Smallest fillet of case 4
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, figure J.1: δ from 1.'
+  inputs:
+    parts:
+    - part_width:
+        value: 50.0
+        unit: mm
+      part_thickness:
+        value: 2.0
+        unit: mm
+      free_ends:
+        value: 0
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 4
+        unit: '1'
+      size_ratio:
+        value: 1.0
+        unit: '1'
+      joint_thickness:
+        value: 2.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      joint_part:
+        value: 76.7656346
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-1401-R1
+  title: Fillet outside the range
+  kind: reject
+  source: Case 3 starts at δ = 2.
+  inputs:
+    parts:
+    - part_width:
+        value: 50.0
+        unit: mm
+      part_thickness:
+        value: 2.0
+        unit: mm
+      free_ends:
+        value: 0
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 3
+        unit: '1'
+      size_ratio:
+        value: 1.0
+        unit: '1'
+      joint_thickness:
+        value: 2.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+  expect_error: out_of_scope
+- id: A-1401-R2
+  title: Angle missing
+  kind: reject
+  source: Case 5 needs an angle from 45°.
+  inputs:
+    parts:
+    - part_width:
+        value: 50.0
+        unit: mm
+      part_thickness:
+        value: 2.0
+        unit: mm
+      free_ends:
+        value: 0
+        unit: '1'
+    joints:
+    - joint_case:
+        value: 5
+        unit: '1'
+      size_ratio:
+        value: 2.0
+        unit: '1'
+      joint_thickness:
+        value: 2.0
+        unit: mm
+      second_thickness:
+        value: 0.0
+        unit: mm
+      joint_angle:
+        value: 0.0
+        unit: '1'
+  expect_error: out_of_scope

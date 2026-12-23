@@ -1,0 +1,212 @@
+calculation: mechanical/K-4305
+cases:
+- id: K-4305-V1
+  title: 1 t at 4 m, brackets 1 m apart
+  kind: hand_calculation
+  source: M = (1·4 + 0.2·2)·g = 4.4·g. V = 1.2·g.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    bracket_spacing:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 1.0
+      unit: t
+    jib_mass:
+      value: 0.2
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 43.14926
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bracket_force:
+        value: 43.14926
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 11.76798
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_resultant:
+        value: 44.7252053
+        unit: kN
+        rel_tol: 1.0e-06
+      top_side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-4305-V2
+  title: With hoist, factor and column
+  kind: hand_calculation
+  source: M = (1.25 + 0.1)·4·g + 0.3·g. The column is 6 m high, the lower bracket sits at 3.5 m, 0.3 m off the centre
+    line.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    bracket_spacing:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 1.0
+      unit: t
+    jib_mass:
+      value: 0.2
+      unit: t
+    dynamic_factor:
+      value: 1.25
+      unit: '1'
+    hoist_mass:
+      value: 0.1
+      unit: t
+    jib_centre:
+      value: 1.5
+      unit: m
+    column_height:
+      value: 6.0
+      unit: m
+    lower_bracket:
+      value: 3.5
+      unit: m
+    column_offset:
+      value: 0.3
+      unit: m
+    side_force:
+      value: 2.0
+      unit: kN
+    side_height:
+      value: 0.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 55.897905
+        unit: kN*m
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 15.2003075
+        unit: kN
+        rel_tol: 1.0e-06
+      column_reaction:
+        value: 10.0763329
+        unit: kN
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 35.2671651
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_side_force:
+        value: 1.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4305-V3
+  title: Brackets low on the column
+  kind: hand_calculation
+  source: 'The part above the upper bracket is longest: 4.4·g/6·(6 − 1 − 1).'
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    bracket_spacing:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 1.0
+      unit: t
+    jib_mass:
+      value: 0.2
+      unit: t
+    column_height:
+      value: 6.0
+      unit: m
+    lower_bracket:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: 28.7661733
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-4305-B1
+  title: Upper bracket at the top of the column
+  kind: boundary
+  source: Nothing is left above it.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    bracket_spacing:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 1.0
+      unit: t
+    jib_mass:
+      value: 0.2
+      unit: t
+    column_height:
+      value: 6.0
+      unit: m
+    lower_bracket:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      column_moment:
+        value: 35.9577167
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-4305-R1
+  title: Upper bracket above the column
+  kind: reject
+  source: 5.5 + 1 m on a column of 6 m.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    bracket_spacing:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 1.0
+      unit: t
+    jib_mass:
+      value: 0.2
+      unit: t
+    column_height:
+      value: 6.0
+      unit: m
+    lower_bracket:
+      value: 5.5
+      unit: m
+  expect_error: invalid_value
+- id: K-4305-R2
+  title: Column without bracket height
+  kind: reject
+  source: The place of the jib is missing.
+  inputs:
+    reach:
+      value: 4.0
+      unit: m
+    bracket_spacing:
+      value: 1.0
+      unit: m
+    load_mass:
+      value: 1.0
+      unit: t
+    jib_mass:
+      value: 0.2
+      unit: t
+    column_height:
+      value: 6.0
+      unit: m
+  expect_error: missing_input

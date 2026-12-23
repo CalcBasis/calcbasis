@@ -1,0 +1,18 @@
+---
+/** Pin through one middle and two outer plates. Slots: F, d (pin), t1 (middle), t2 (outer), e (gap). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="Section through a pin that joins a middle plate to two outer plates with small gaps between them. The middle plate is pulled down, the outer plates up.">
+  <Defs />
+  <rect x="130" y="40" width="36" height="140" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="294" y="40" width="36" height="140" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="180" y="110" width="100" height="82" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="112" y="124" width="236" height="42" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="148" y1="36" x2="148" y2="8" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="312" y1="36" x2="312" y2="8" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="230" y1="198" x2="230" y2="240" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M352 124 H396 M352 166 H396 M180 106 V66 M280 106 V66 M166 184 V214 M180 184 V214 M130 184 V214" /><line x1="388" y1="126" x2="388" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="182" y1="74" x2="278" y2="74" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="132" y1="206" x2="164" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="200" y1="206" x2="181" y2="206" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.d} x={396} y={150} /><Sym s={l.t1} x={230} y={66} anchor="middle" /><Sym s={l.t2} x={148} y={226} anchor="middle" /><Sym s={l.e} x={190} y={226} /></g>
+  <g class="sym load"><Sym s={l.F} x={242} y={236} /></g>
+  <g class="note"><text x="230" y="150" text-anchor="middle">pin</text></g>
+</svg>

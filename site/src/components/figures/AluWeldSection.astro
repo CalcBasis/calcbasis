@@ -1,0 +1,22 @@
+---
+/** Welded I-section with softened zones in the web. Slots: h (depth), yc (gross centroid), yi (level of a zone), hi and bi (size of a zone). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A welded I-section. The web is hatched beside the welds at both flanges, where the metal is softened. The depth of the section, the height of the centroid and the level and size of one zone are marked.">
+  <Defs />
+  <path d="M140 30 H300 V50 H232 V230 H300 V250 H140 V230 H208 V50 H140 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="209" y="51" width="22" height="50" fill="url(#hatch)" /><rect x="209" y="179" width="22" height="50" fill="url(#hatch)" />
+  <path d="M208 101 H232 M208 179 H232" stroke="#14232b" stroke-width="1" />
+  <g fill="#f6dfd5" stroke="#14232b" stroke-width="1.2"><path d="M208 50 V62 L196 50 Z M232 50 V62 L244 50 Z M208 230 V218 L196 230 Z M232 230 V218 L244 230 Z" /></g>
+  <line x1="120" y1="140" x2="330" y2="140" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M136 30 H60 M136 250 H60 M116 140 H96" /><line x1="68" y1="32" x2="68" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="104" y1="142" x2="104" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M236 204 H372 M304 250 H372" /><line x1="364" y1="206" x2="364" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M236 179 H286 M250 230 H286" /><line x1="278" y1="181" x2="278" y2="229" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M208 175 V156 M232 175 V156" /><line x1="186" y1="164" x2="207" y2="164" marker-end="url(#ah)" /><line x1="254" y1="164" x2="233" y2="164" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.h} x={58} y={144} anchor="end" /><Sym s={l.yc} x={96} y={200} anchor="end" /><Sym s={l.yi} x={374} y={232} /><Sym s={l.hi} x={286} y={198} /><Sym s={l.bi} x={260} y={168} /></g>
+</svg>

@@ -101,7 +101,8 @@ class _GitDates:
         if root is None:
             return
         top = self._git(root, "rev-parse", "--show-toplevel")
-        history = self._git(root, "log", "-z", "--format=%x01%cI", "--name-only")
+        # -c also lists files that a merge commit itself added or changed.
+        history = self._git(root, "log", "-c", "-z", "--format=%x01%cI", "--name-only")
         status = self._git(root, "status", "--porcelain", "-z", "--no-renames", "--untracked-files=all")
         if top is None or history is None or status is None:
             return

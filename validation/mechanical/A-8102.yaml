@@ -1,0 +1,136 @@
+calculation: mechanical/A-8102
+cases:
+- id: A-8102-V1
+  title: 40 mm of board for one hour
+  kind: cross_check
+  source: Own program with 30 s steps.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 120.0
+      unit: 1/m
+    duration:
+      value: 60.0
+      unit: min
+    protection_thickness:
+      value: 40.0
+      unit: mm
+    protection_conductivity:
+      value: 0.12
+      unit: W/(m*K)
+    protection_specific_heat:
+      value: 1000.0
+      unit: J/(kg*K)
+    protection_density:
+      value: 300.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      metal_temperature:
+        value: 267.626778
+        unit: degC
+        rel_tol: 1.0e-05
+      time_to_critical:
+        value: 38.7268398
+        unit: min
+        rel_tol: 1.0e-05
+      heat_ratio:
+        value: 0.58530875
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8102-V2
+  title: Same heating with very small steps
+  kind: cross_check
+  source: Own program with 0.5 s steps; within 2 %.
+  inputs:
+    curve: standard
+    section_factor:
+      value: 120.0
+      unit: 1/m
+    duration:
+      value: 60.0
+      unit: min
+    protection_thickness:
+      value: 40.0
+      unit: mm
+    protection_conductivity:
+      value: 0.12
+      unit: W/(m*K)
+    protection_specific_heat:
+      value: 1000.0
+      unit: J/(kg*K)
+    protection_density:
+      value: 300.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      metal_temperature:
+        value: 267.798315
+        unit: degC
+        rel_tol: 0.02
+- id: A-8102-B1
+  title: Protection without weight
+  kind: boundary
+  source: 'φ = 0: only conduction through the layer.'
+  inputs:
+    curve: standard
+    section_factor:
+      value: 80.0
+      unit: 1/m
+    duration:
+      value: 30.0
+      unit: min
+    protection_thickness:
+      value: 60.0
+      unit: mm
+    protection_conductivity:
+      value: 0.1
+      unit: W/(m*K)
+    protection_specific_heat:
+      value: 0.0
+      unit: J/(kg*K)
+    protection_density:
+      value: 0.0
+      unit: kg/m**3
+  expect:
+    warnings:
+    - not_reached
+    results:
+      metal_temperature:
+        value: 81.6527759
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-8102-R1
+  title: Time step too long
+  kind: reject
+  source: 'EN 1999-1-2:2007, 4.2.3.2(2): at most 30 s.'
+  inputs:
+    curve: standard
+    section_factor:
+      value: 120.0
+      unit: 1/m
+    duration:
+      value: 60.0
+      unit: min
+    protection_thickness:
+      value: 40.0
+      unit: mm
+    protection_conductivity:
+      value: 0.12
+      unit: W/(m*K)
+    protection_specific_heat:
+      value: 1000.0
+      unit: J/(kg*K)
+    protection_density:
+      value: 300.0
+      unit: kg/m**3
+    time_step:
+      value: 60.0
+      unit: s
+  expect_error: out_of_scope

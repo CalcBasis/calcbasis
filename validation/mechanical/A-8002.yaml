@@ -1,0 +1,63 @@
+calculation: mechanical/A-8002
+cases:
+- id: A-8002-V1
+  title: At 200 °C
+  kind: published
+  source: 'EN 1999-1-2:2007, table 2: 60 200 MPa.'
+  inputs:
+    temperature:
+      value: 200.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      hot_modulus:
+        value: 60200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8002-V2
+  title: At 325 °C
+  kind: hand_calculation
+  source: (47 600 + 37 800)/2 = 42 700.
+  inputs:
+    temperature:
+      value: 325.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      hot_modulus:
+        value: 42700.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 0.61
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8002-B1
+  title: No stiffness left
+  kind: boundary
+  source: 'EN 1999-1-2:2007, table 2: zero at 550 °C.'
+  inputs:
+    temperature:
+      value: 550.0
+      unit: degC
+  expect:
+    results:
+      hot_modulus:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-8002-R1
+  title: Below room temperature
+  kind: reject
+  source: The table starts at 20 °C.
+  inputs:
+    temperature:
+      value: 0.0
+      unit: degC
+  expect_error: out_of_scope

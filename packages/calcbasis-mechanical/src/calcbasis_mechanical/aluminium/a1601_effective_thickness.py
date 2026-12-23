@@ -2,24 +2,18 @@
 
 from __future__ import annotations
 
-from math import sqrt
-
 from calcbasis import Calculation, Output, register
 
-from ._gb50429 import EPS, GB_NOTE, HARDENING, PROOF, choice, gb50429
+from ._gb50429 import GB_NOTE, HARDENING, PROOF, choice, gb50429
 from ._plates import (
     BUCKLING,
-    FREE,
-    FREE_FACTORS,
-    HELD_FACTORS,
     PLATE,
     STIFFENER,
     THICKNESS,
     WELDED,
     WIDTH,
     base_factor,
-    critical,
-    limit,
+    effective_share,
 )
 
 CALC_ID = "mechanical/A-1601"
@@ -29,16 +23,16 @@ def _formula(v, ctx):
     plate, hardening = v["plate"], v["hardening"]
     factor = v["buckling_factor"] or base_factor(plate)
     ratio = v["width"] / v["thickness"]
-    most = limit(plate, hardening, v["welded"], v["proof_strength"], v["stiffener_factor"], factor)
-    stress = critical(v["stiffener_factor"] * factor, ratio)
-    relative = sqrt(v["proof_strength"] / stress)
-    table = FREE_FACTORS if plate in FREE else HELD_FACTORS
-    one, two = table[hardening][v["welded"] == "yes"]
-    share = 1.0
-    if ratio > most * (1.0 + EPS):
-        share = min(1.0, one / relative - 0.22 * two / relative**2)
-        if plate in FREE and v["section_symmetry"] == "other":
-            share = min(share, 1.0 / relative**2)
+    share, stress, relative, most = effective_share(
+        plate,
+        hardening,
+        v["welded"],
+        v["proof_strength"],
+        v["stiffener_factor"],
+        factor,
+        ratio,
+        v["section_symmetry"] == "other",
+    )
     if share < 1.0:
         ctx.warn("local_buckling", f"The plate buckles locally: {100.0 * share:.0f} % of its thickness counts.")
     return {

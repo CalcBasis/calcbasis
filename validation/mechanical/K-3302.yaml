@@ -1,0 +1,281 @@
+calculation: mechanical/K-3302
+cases:
+- id: K-3302-V1
+  title: Two equal girders
+  kind: hand_calculation
+  source: Each wheel carries 150 kN. M = 150·1 = 150 kNm; 100 MPa.
+  inputs:
+    wheel_base:
+      value: 4.0
+      unit: m
+    first_position:
+      value: 1.0
+      unit: m
+    second_position:
+      value: 3.0
+      unit: m
+    first_reaction:
+      value: 150.0
+      unit: kN
+    second_reaction:
+      value: 150.0
+      unit: kN
+    vertical_modulus:
+      value: 1500.0
+      unit: cm**3
+    web_area:
+      value: 40.0
+      unit: cm**2
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      near_wheel:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      far_wheel:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      vertical_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 71.875
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3302-V2
+  title: Unequal girders with horizontal forces
+  kind: cross_check
+  source: Largest moment from a scan along the carriage in steps of 0.1 mm.
+  inputs:
+    wheel_base:
+      value: 4.0
+      unit: m
+    first_position:
+      value: 0.8
+      unit: m
+    second_position:
+      value: 2.6
+      unit: m
+    first_reaction:
+      value: 180.0
+      unit: kN
+    second_reaction:
+      value: 90.0
+      unit: kN
+    vertical_modulus:
+      value: 1500.0
+      unit: cm**3
+    web_area:
+      value: 40.0
+      unit: cm**2
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    first_horizontal:
+      value: 12.0
+      unit: kN
+    second_horizontal:
+      value: 9.0
+      unit: kN
+    horizontal_modulus:
+      value: 600.0
+      unit: cm**3
+  expect:
+    no_warnings: true
+    results:
+      near_wheel:
+        value: 175.5
+        unit: kN
+        rel_tol: 1.0e-06
+      far_wheel:
+        value: 94.5
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_moment:
+        value: 140.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      horizontal_moment:
+        value: 11.55
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 112.85
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3302-V3
+  title: One girder in the middle, skew moment counts
+  kind: hand_calculation
+  source: M = 300·4/4 = 300 kNm; 30 kNm from skewing.
+  inputs:
+    wheel_base:
+      value: 4.0
+      unit: m
+    first_position:
+      value: 2.0
+      unit: m
+    second_position:
+      value: 2.0
+      unit: m
+    first_reaction:
+      value: 300.0
+      unit: kN
+    second_reaction:
+      value: 0.0
+      unit: kN
+    vertical_modulus:
+      value: 3000.0
+      unit: cm**3
+    web_area:
+      value: 40.0
+      unit: cm**2
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    skew_moment:
+      value: 30.0
+      unit: kN*m
+    horizontal_modulus:
+      value: 600.0
+      unit: cm**3
+  expect:
+    warnings:
+    - overstressed
+    results:
+      vertical_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      horizontal_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3302-B1
+  title: Girders right above the wheels
+  kind: boundary
+  source: No moment, only shear.
+  inputs:
+    wheel_base:
+      value: 4.0
+      unit: m
+    first_position:
+      value: 1.0e-09
+      unit: m
+    second_position:
+      value: 4.0
+      unit: m
+    first_reaction:
+      value: 150.0
+      unit: kN
+    second_reaction:
+      value: 150.0
+      unit: kN
+    vertical_modulus:
+      value: 1500.0
+      unit: cm**3
+    web_area:
+      value: 16.237976321
+      unit: cm**2
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      near_wheel:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3302-R1
+  title: Girder outside the wheels
+  kind: reject
+  source: 5 m on a wheel base of 4 m.
+  inputs:
+    wheel_base:
+      value: 4.0
+      unit: m
+    first_position:
+      value: 1.0
+      unit: m
+    second_position:
+      value: 5.0
+      unit: m
+    first_reaction:
+      value: 150.0
+      unit: kN
+    second_reaction:
+      value: 150.0
+      unit: kN
+    vertical_modulus:
+      value: 1500.0
+      unit: cm**3
+    web_area:
+      value: 40.0
+      unit: cm**2
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect_error: invalid_value
+- id: K-3302-R2
+  title: Horizontal force without section modulus
+  kind: reject
+  source: The side stress is not known.
+  inputs:
+    wheel_base:
+      value: 4.0
+      unit: m
+    first_position:
+      value: 1.0
+      unit: m
+    second_position:
+      value: 3.0
+      unit: m
+    first_reaction:
+      value: 150.0
+      unit: kN
+    second_reaction:
+      value: 150.0
+      unit: kN
+    vertical_modulus:
+      value: 1500.0
+      unit: cm**3
+    web_area:
+      value: 40.0
+      unit: cm**2
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    first_horizontal:
+      value: 10.0
+      unit: kN
+  expect_error: missing_input
