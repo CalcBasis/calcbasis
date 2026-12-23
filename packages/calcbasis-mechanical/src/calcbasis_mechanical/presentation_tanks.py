@@ -129,6 +129,36 @@ TANK_GROUPS = {
 }
 
 TANKS = {
+    "mechanical/T-2011": {
+        "group": "tank-shells",
+        "slug": "t-2011-elastic-shell-analysis",
+        "guidance": (
+            "Use this for shells where L/H is above 1000/6 and the variable-design-point method stops, or to "
+            "check the stresses of a shell you already have. Give a first set of thicknesses, look at the "
+            "use of each course, and run again with the suggested thicknesses until no course is above 100 "
+            "%. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-4105": {
+        "group": "tank-roofs",
+        "slug": "t-4105-supported-roof-framing",
+        "guidance": (
+            "Use this at the start, to compare numbers of column rings before you pick any section. More "
+            "rings give shorter and lighter rafters but more columns. Enter guessed masses of rafters and "
+            "girders, choose sections from the needed moduli, and then check each member in its own "
+            "calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-9304": {
+        "group": "silos",
+        "slug": "t-9304-hopper-outlet-size",
+        "guidance": (
+            "Use this when you have shear test results of the powder. Read the flow factor for your hopper "
+            "slope and wall friction from the figures of IS 9178 Part 3, then enter the measured strength "
+            "for at least two consolidating stresses. For a solid that rests in the silo over a weekend, use "
+            "the strength after that time. It is part of the hosted service."
+        ),
+    },
     "mechanical/T-1102": {
         "group": "tank-shells",
         "slug": "t-1102-minimum-metal-temperature",

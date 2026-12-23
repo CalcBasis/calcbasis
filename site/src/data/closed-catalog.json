@@ -190504,6 +190504,2161 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/T-2011",
+      "name": "API 650 shell stress by elastic analysis",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Hoop stress in every course of a large storage tank shell by elastic shell analysis, with a yielding bottom plate, for tanks outside the variable-design-point method (API 650, 5.6.5).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Design liquid level above the tank bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "test_level",
+          "description": "Water level in the test. Left out, it is the design liquid level.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{t}"
+        },
+        {
+          "name": "courses",
+          "description": "Shell courses from the bottom up, one row for each course.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "height",
+              "description": "Height of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_{i}"
+            },
+            {
+              "name": "thickness",
+              "description": "Nominal thickness of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "t_{i}"
+            },
+            {
+              "name": "design_stress",
+              "description": "Allowable stress for the product.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "S_d",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "S_{d}"
+            },
+            {
+              "name": "test_stress",
+              "description": "Allowable stress for the water test.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "S_t",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "S_t"
+            },
+            {
+              "name": "corrosion_allowance",
+              "description": "Corrosion allowance.",
+              "kind": "quantity",
+              "required": false,
+              "symbol": "CA",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no corrosion allowance",
+                "unit": "mm"
+              },
+              "symbol_latex": "CA"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 12
+        },
+        {
+          "name": "bottom_plate_thickness",
+          "description": "Nominal thickness of the bottom plate under the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "bottom_yield_strength",
+          "description": "Yield strength of the bottom plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        },
+        {
+          "name": "bottom_corrosion_allowance",
+          "description": "Corrosion allowance of the bottom plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CA_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no corrosion allowance",
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{CA}_{b}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "usual value for steel; it hardly changes the stresses",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Largest stress over allowable stress of all courses.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "governing_course",
+          "description": "Number of that course, 1 = bottom.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "utilization_1",
+          "description": "Stress over allowable stress in course 1.",
+          "unit": "percent",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "utilization_2",
+          "description": "Stress over allowable stress in course 2.",
+          "unit": "percent",
+          "symbol": "η_2",
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "utilization_3",
+          "description": "Stress over allowable stress in course 3.",
+          "unit": "percent",
+          "symbol": "η_3",
+          "symbol_latex": "\\eta_3"
+        },
+        {
+          "name": "utilization_4",
+          "description": "Stress over allowable stress in course 4.",
+          "unit": "percent",
+          "symbol": "η_4",
+          "symbol_latex": "\\eta_4"
+        },
+        {
+          "name": "utilization_5",
+          "description": "Stress over allowable stress in course 5.",
+          "unit": "percent",
+          "symbol": "η_5",
+          "symbol_latex": "\\eta_5"
+        },
+        {
+          "name": "utilization_6",
+          "description": "Stress over allowable stress in course 6.",
+          "unit": "percent",
+          "symbol": "η_6",
+          "symbol_latex": "\\eta_6"
+        },
+        {
+          "name": "utilization_7",
+          "description": "Stress over allowable stress in course 7.",
+          "unit": "percent",
+          "symbol": "η_7",
+          "symbol_latex": "\\eta_7"
+        },
+        {
+          "name": "utilization_8",
+          "description": "Stress over allowable stress in course 8.",
+          "unit": "percent",
+          "symbol": "η_8",
+          "symbol_latex": "\\eta_8"
+        },
+        {
+          "name": "utilization_9",
+          "description": "Stress over allowable stress in course 9.",
+          "unit": "percent",
+          "symbol": "η_9",
+          "symbol_latex": "\\eta_9"
+        },
+        {
+          "name": "utilization_10",
+          "description": "Stress over allowable stress in course 10.",
+          "unit": "percent",
+          "symbol": "η_10",
+          "symbol_latex": "\\eta_{10}"
+        },
+        {
+          "name": "utilization_11",
+          "description": "Stress over allowable stress in course 11.",
+          "unit": "percent",
+          "symbol": "η_11",
+          "symbol_latex": "\\eta_{11}"
+        },
+        {
+          "name": "utilization_12",
+          "description": "Stress over allowable stress in course 12.",
+          "unit": "percent",
+          "symbol": "η_12",
+          "symbol_latex": "\\eta_{12}"
+        },
+        {
+          "name": "next_thickness_1",
+          "description": "Thickness of course 1 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n1",
+          "symbol_latex": "t_{n1}"
+        },
+        {
+          "name": "next_thickness_2",
+          "description": "Thickness of course 2 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n2",
+          "symbol_latex": "t_{n2}"
+        },
+        {
+          "name": "next_thickness_3",
+          "description": "Thickness of course 3 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n3",
+          "symbol_latex": "t_{n3}"
+        },
+        {
+          "name": "next_thickness_4",
+          "description": "Thickness of course 4 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n4",
+          "symbol_latex": "t_{n4}"
+        },
+        {
+          "name": "next_thickness_5",
+          "description": "Thickness of course 5 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n5",
+          "symbol_latex": "t_{n5}"
+        },
+        {
+          "name": "next_thickness_6",
+          "description": "Thickness of course 6 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n6",
+          "symbol_latex": "t_{n6}"
+        },
+        {
+          "name": "next_thickness_7",
+          "description": "Thickness of course 7 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n7",
+          "symbol_latex": "t_{n7}"
+        },
+        {
+          "name": "next_thickness_8",
+          "description": "Thickness of course 8 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n8",
+          "symbol_latex": "t_{n8}"
+        },
+        {
+          "name": "next_thickness_9",
+          "description": "Thickness of course 9 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n9",
+          "symbol_latex": "t_{n9}"
+        },
+        {
+          "name": "next_thickness_10",
+          "description": "Thickness of course 10 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n10",
+          "symbol_latex": "t_{n10}"
+        },
+        {
+          "name": "next_thickness_11",
+          "description": "Thickness of course 11 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n11",
+          "symbol_latex": "t_{n11}"
+        },
+        {
+          "name": "next_thickness_12",
+          "description": "Thickness of course 12 to try next, from its stress now.",
+          "unit": "mm",
+          "symbol": "t_n12",
+          "symbol_latex": "t_{n12}"
+        },
+        {
+          "name": "shell_mass",
+          "description": "Mass of the shell.",
+          "unit": "t",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "bottom_moment",
+          "description": "Moment between shell and bottom, product.",
+          "unit": "kN*m/m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "bottom_rotation",
+          "description": "Outward turn of the shell at the bottom, product.",
+          "unit": "deg",
+          "symbol": "θ_b",
+          "symbol_latex": "\\theta_b"
+        },
+        {
+          "name": "length_ratio",
+          "description": "L/H. Up to 1000/6 the variable-design-point method applies.",
+          "unit": "mm/m",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_hoop_stress_1",
+          "description": "Largest hoop stress in course 1, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d1",
+          "symbol_latex": "\\sigma_{d1}"
+        },
+        {
+          "name": "design_hoop_stress_2",
+          "description": "Largest hoop stress in course 2, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d2",
+          "symbol_latex": "\\sigma_{d2}"
+        },
+        {
+          "name": "design_hoop_stress_3",
+          "description": "Largest hoop stress in course 3, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d3",
+          "symbol_latex": "\\sigma_{d3}"
+        },
+        {
+          "name": "design_hoop_stress_4",
+          "description": "Largest hoop stress in course 4, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d4",
+          "symbol_latex": "\\sigma_{d4}"
+        },
+        {
+          "name": "design_hoop_stress_5",
+          "description": "Largest hoop stress in course 5, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d5",
+          "symbol_latex": "\\sigma_{d5}"
+        },
+        {
+          "name": "design_hoop_stress_6",
+          "description": "Largest hoop stress in course 6, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d6",
+          "symbol_latex": "\\sigma_{d6}"
+        },
+        {
+          "name": "design_hoop_stress_7",
+          "description": "Largest hoop stress in course 7, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d7",
+          "symbol_latex": "\\sigma_{d7}"
+        },
+        {
+          "name": "design_hoop_stress_8",
+          "description": "Largest hoop stress in course 8, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d8",
+          "symbol_latex": "\\sigma_{d8}"
+        },
+        {
+          "name": "design_hoop_stress_9",
+          "description": "Largest hoop stress in course 9, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d9",
+          "symbol_latex": "\\sigma_{d9}"
+        },
+        {
+          "name": "design_hoop_stress_10",
+          "description": "Largest hoop stress in course 10, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d10",
+          "symbol_latex": "\\sigma_{d10}"
+        },
+        {
+          "name": "design_hoop_stress_11",
+          "description": "Largest hoop stress in course 11, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d11",
+          "symbol_latex": "\\sigma_{d11}"
+        },
+        {
+          "name": "design_hoop_stress_12",
+          "description": "Largest hoop stress in course 12, product, corroded.",
+          "unit": "MPa",
+          "symbol": "σ_d12",
+          "symbol_latex": "\\sigma_{d12}"
+        },
+        {
+          "name": "test_hoop_stress_1",
+          "description": "Largest hoop stress in course 1, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t1",
+          "symbol_latex": "\\sigma_{t1}"
+        },
+        {
+          "name": "test_hoop_stress_2",
+          "description": "Largest hoop stress in course 2, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t2",
+          "symbol_latex": "\\sigma_{t2}"
+        },
+        {
+          "name": "test_hoop_stress_3",
+          "description": "Largest hoop stress in course 3, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t3",
+          "symbol_latex": "\\sigma_{t3}"
+        },
+        {
+          "name": "test_hoop_stress_4",
+          "description": "Largest hoop stress in course 4, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t4",
+          "symbol_latex": "\\sigma_{t4}"
+        },
+        {
+          "name": "test_hoop_stress_5",
+          "description": "Largest hoop stress in course 5, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t5",
+          "symbol_latex": "\\sigma_{t5}"
+        },
+        {
+          "name": "test_hoop_stress_6",
+          "description": "Largest hoop stress in course 6, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t6",
+          "symbol_latex": "\\sigma_{t6}"
+        },
+        {
+          "name": "test_hoop_stress_7",
+          "description": "Largest hoop stress in course 7, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t7",
+          "symbol_latex": "\\sigma_{t7}"
+        },
+        {
+          "name": "test_hoop_stress_8",
+          "description": "Largest hoop stress in course 8, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t8",
+          "symbol_latex": "\\sigma_{t8}"
+        },
+        {
+          "name": "test_hoop_stress_9",
+          "description": "Largest hoop stress in course 9, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t9",
+          "symbol_latex": "\\sigma_{t9}"
+        },
+        {
+          "name": "test_hoop_stress_10",
+          "description": "Largest hoop stress in course 10, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t10",
+          "symbol_latex": "\\sigma_{t10}"
+        },
+        {
+          "name": "test_hoop_stress_11",
+          "description": "Largest hoop stress in course 11, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t11",
+          "symbol_latex": "\\sigma_{t11}"
+        },
+        {
+          "name": "test_hoop_stress_12",
+          "description": "Largest hoop stress in course 12, water test, new.",
+          "unit": "MPa",
+          "symbol": "σ_t12",
+          "symbol_latex": "\\sigma_{t12}"
+        },
+        {
+          "name": "place_1",
+          "description": "Height above the bottom of the largest stress in course 1, product.",
+          "unit": "m",
+          "symbol": "z_1",
+          "symbol_latex": "z_1"
+        },
+        {
+          "name": "place_2",
+          "description": "Height above the bottom of the largest stress in course 2, product.",
+          "unit": "m",
+          "symbol": "z_2",
+          "symbol_latex": "z_2"
+        },
+        {
+          "name": "place_3",
+          "description": "Height above the bottom of the largest stress in course 3, product.",
+          "unit": "m",
+          "symbol": "z_3",
+          "symbol_latex": "z_3"
+        },
+        {
+          "name": "place_4",
+          "description": "Height above the bottom of the largest stress in course 4, product.",
+          "unit": "m",
+          "symbol": "z_4",
+          "symbol_latex": "z_4"
+        },
+        {
+          "name": "place_5",
+          "description": "Height above the bottom of the largest stress in course 5, product.",
+          "unit": "m",
+          "symbol": "z_5",
+          "symbol_latex": "z_5"
+        },
+        {
+          "name": "place_6",
+          "description": "Height above the bottom of the largest stress in course 6, product.",
+          "unit": "m",
+          "symbol": "z_6",
+          "symbol_latex": "z_6"
+        },
+        {
+          "name": "place_7",
+          "description": "Height above the bottom of the largest stress in course 7, product.",
+          "unit": "m",
+          "symbol": "z_7",
+          "symbol_latex": "z_7"
+        },
+        {
+          "name": "place_8",
+          "description": "Height above the bottom of the largest stress in course 8, product.",
+          "unit": "m",
+          "symbol": "z_8",
+          "symbol_latex": "z_{8}"
+        },
+        {
+          "name": "place_9",
+          "description": "Height above the bottom of the largest stress in course 9, product.",
+          "unit": "m",
+          "symbol": "z_9",
+          "symbol_latex": "z_{9}"
+        },
+        {
+          "name": "place_10",
+          "description": "Height above the bottom of the largest stress in course 10, product.",
+          "unit": "m",
+          "symbol": "z_10",
+          "symbol_latex": "z_{10}"
+        },
+        {
+          "name": "place_11",
+          "description": "Height above the bottom of the largest stress in course 11, product.",
+          "unit": "m",
+          "symbol": "z_11",
+          "symbol_latex": "z_{11}"
+        },
+        {
+          "name": "place_12",
+          "description": "Height above the bottom of the largest stress in course 12, product.",
+          "unit": "m",
+          "symbol": "z_12",
+          "symbol_latex": "z_{12}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_i·w'''' + E·t_i/R²·w = ρ·g·G·(H − z), D_i = E·t_i³/(12·(1 − ν²)), R = D/2, ν = 0.3",
+          "latex": "D_i \\frac{d^4 w}{dz^4} + \\frac{E t_i}{R^2} w = \\rho g G (H - z), \\quad D_i = \\frac{E t_i^3}{12 (1 - \\nu^2)}, \\quad R = \\frac{D}{2}, \\quad \\nu = 0.3"
+        },
+        {
+          "text": "Bottom: w = 0 and D_1·w'' = M_b, the smaller of F_yb·t_b²/4 and the moment of a clamped shell",
+          "latex": "z = 0: \\; w = 0, \\; D_1 \\frac{d^2 w}{dz^2} = M_b = \\min \\left( \\frac{F_{yb} t_b^2}{4}, \\; M_{clamped} \\right)"
+        },
+        {
+          "text": "w, w', D_i·w'' and D_i·w''' are equal on both sides of each joint; both last ones are 0 at the top",
+          "latex": "w, \\; \\frac{dw}{dz}, \\; D_i \\frac{d^2 w}{dz^2}, \\; D_i \\frac{d^3 w}{dz^3} \\text{ continuous; the last two are 0 at the top}"
+        },
+        {
+          "text": "σ_i = E·max(w)/R in course i, η_i = max(σ_di/S_d; σ_ti/S_t)",
+          "latex": "\\sigma_i = \\frac{E \\max (w)}{R}, \\quad \\eta_i = \\max \\left( \\frac{\\sigma_{di}}{S_d}, \\; \\frac{\\sigma_{ti}}{S_t} \\right)"
+        },
+        {
+          "text": "t_ni = max((t_i − CA)·σ_di/S_d + CA; t_i·σ_ti/S_t), λ = L/H = √(500·D·(t_1 − CA))/H",
+          "latex": "t_{ni} = \\max \\left( (t_i - CA) \\frac{\\sigma_{di}}{S_d} + CA, \\; t_i \\frac{\\sigma_{ti}}{S_t} \\right), \\quad \\lambda = \\frac{L}{H} = \\frac{\\sqrt{500 D (t_1 - CA)}}{H}"
+        }
+      ],
+      "assumptions": [
+        "Product: corroded plates and specific gravity G. Water test: new plates and G = 1.",
+        "The middle planes of all courses lie on one radius. The weight of shell and roof is left out.",
+        "The shell cannot slide outwards on the bottom, as API 650 asks (zero radial growth)."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "API 650 gives the boundary conditions but no formulas. The shell equations and their solution are our own.",
+        "Bending stresses along the shell height are not checked; API 650 limits only the hoop stress here.",
+        "Smallest thicknesses of 5.6.1.1, wind, vacuum and earthquake need their own checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "5.6.5",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "When an elastic analysis is needed, its boundary conditions and the stress limit. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2002",
+        "mechanical/T-2001",
+        "mechanical/T-2207",
+        "mechanical/T-3001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 650 5.6.5 elastic analysis",
+        "tank shell elastic analysis",
+        "stepped shell hoop stress",
+        "tank above 60 m L/H greater than 1000/6",
+        "shell bottom junction plastic moment",
+        "罐壁弹性分析",
+        "大型储罐罐壁应力",
+        "阶梯壁厚罐壁应力",
+        "罐壁环向应力"
+      ],
+      "group": "tank-shells",
+      "slug": "t-2011-elastic-shell-analysis",
+      "guidance": "Use this for shells where L/H is above 1000/6 and the variable-design-point method stops, or to check the stresses of a shell you already have. Give a first set of thicknesses, look at the use of each course, and run again with the suggested thicknesses until no course is above 100 %. It is part of the hosted service.",
+      "updated": "2026-12-23T08:03:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ce6b96dc83d217cc",
+      "featured_case": "T-2011-V1",
+      "featured_cases": [
+        {
+          "id": "T-2011-V1",
+          "title": "One course, bottom plate of 12 mm that yields",
+          "kind": "hand_calculation",
+          "source": "Closed solution of a long shell: w = w_0·(1 − z/H) + e^(−βz)·(−w_0·cos βz − M_b/(2β²D_1)·sin βz), M_b = 355·12²/4.",
+          "inputs": {
+            "diameter": {
+              "value": 80.0,
+              "unit": "m"
+            },
+            "liquid_level": {
+              "value": 19.2,
+              "unit": "m"
+            },
+            "specific_gravity": 1.0,
+            "courses": [
+              {
+                "height": {
+                  "value": 20.0,
+                  "unit": "m"
+                },
+                "thickness": {
+                  "value": 34.0,
+                  "unit": "mm"
+                },
+                "design_stress": {
+                  "value": 220.0,
+                  "unit": "MPa"
+                },
+                "test_stress": {
+                  "value": 220.0,
+                  "unit": "MPa"
+                }
+              }
+            ],
+            "bottom_plate_thickness": {
+              "value": 12.0,
+              "unit": "mm"
+            },
+            "bottom_yield_strength": {
+              "value": 355.0,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_hoop_stress_1": {
+                "value": 209.662718,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "place_1": {
+                "value": 2.00806949,
+                "unit": "m",
+                "rel_tol": 0.0001
+              },
+              "bottom_moment": {
+                "value": 12.78,
+                "unit": "kN*m/m",
+                "rel_tol": 1e-06
+              },
+              "bottom_rotation": {
+                "value": 2.20422591,
+                "unit": "deg",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 95.3012355,
+                "unit": "percent",
+                "rel_tol": 1e-05
+              },
+              "length_ratio": {
+                "value": 60.7390822,
+                "unit": "mm/m",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-4105",
+      "name": "API 650 framing layout of a supported cone roof",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Numbers of rafters, bending moments of rafters and girders, needed section moduli, and loads and lengths of all columns for a whole supported cone roof from the rings of columns (API 650, 5.10.4).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_height",
+          "description": "Height of the shell, where the roof begins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "roof_slope",
+          "description": "Rise of the roof over its run.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "soft_max": 0.16666666666666666,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0625,
+            "reason": "1:16, the smallest slope of API 650, 5.10.4.1",
+            "unit": "1"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "rings",
+          "description": "Rings of columns around the centre column, from the inside out. Leave the table empty for a centre column alone.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "radius",
+              "description": "Distance of the columns from the tank centre.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "R_k",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "R_{k}"
+            },
+            {
+              "name": "columns",
+              "description": "Number of columns in the ring.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "N_k",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 100.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "N_{k}"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 5
+        },
+        {
+          "name": "roof_thickness",
+          "description": "Nominal thickness of the roof plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CA",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no corrosion allowance given",
+            "unit": "mm"
+          },
+          "symbol_latex": "CA"
+        },
+        {
+          "name": "added_pressure",
+          "description": "All roof load on top of the plates: live load or snow, vacuum, insulation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_a",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "only the plates",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{a}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of plates, rafters and girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "rafter_mass",
+          "description": "Mass of a rafter for each metre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_r",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "weight neglected",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_{r}"
+        },
+        {
+          "name": "girder_mass",
+          "description": "Mass of a girder for each metre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_g",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "weight neglected",
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "columns",
+          "description": "Number of columns with the centre column.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "largest_spacing",
+          "description": "Largest allowed distance of the rafters.",
+          "unit": "mm",
+          "symbol": "b_max",
+          "symbol_latex": "b_{max}"
+        },
+        {
+          "name": "centre_column_load",
+          "description": "Load on the top of the centre column.",
+          "unit": "kN",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "centre_column_length",
+          "description": "Height of the roof above the bottom at the centre.",
+          "unit": "m",
+          "symbol": "L_0",
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "rafters_1",
+          "description": "Number of rafters in bay 1, from the centre.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "rafters_2",
+          "description": "Number of rafters in bay 2, from the centre.",
+          "unit": "1",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "rafters_3",
+          "description": "Number of rafters in bay 3, from the centre.",
+          "unit": "1",
+          "symbol": "n_3",
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "rafters_4",
+          "description": "Number of rafters in bay 4, from the centre.",
+          "unit": "1",
+          "symbol": "n_4",
+          "symbol_latex": "n_{4}"
+        },
+        {
+          "name": "rafters_5",
+          "description": "Number of rafters in bay 5, from the centre.",
+          "unit": "1",
+          "symbol": "n_5",
+          "symbol_latex": "n_{5}"
+        },
+        {
+          "name": "rafters_6",
+          "description": "Number of rafters in bay 6, from the centre.",
+          "unit": "1",
+          "symbol": "n_6",
+          "symbol_latex": "n_{6}"
+        },
+        {
+          "name": "rafter_moment_1",
+          "description": "Moment of a rafter in bay 1.",
+          "unit": "kN*m",
+          "symbol": "M_r1",
+          "symbol_latex": "M_{r1}"
+        },
+        {
+          "name": "rafter_moment_2",
+          "description": "Moment of a rafter in bay 2.",
+          "unit": "kN*m",
+          "symbol": "M_r2",
+          "symbol_latex": "M_{r2}"
+        },
+        {
+          "name": "rafter_moment_3",
+          "description": "Moment of a rafter in bay 3.",
+          "unit": "kN*m",
+          "symbol": "M_r3",
+          "symbol_latex": "M_{r3}"
+        },
+        {
+          "name": "rafter_moment_4",
+          "description": "Moment of a rafter in bay 4.",
+          "unit": "kN*m",
+          "symbol": "M_r4",
+          "symbol_latex": "M_{r4}"
+        },
+        {
+          "name": "rafter_moment_5",
+          "description": "Moment of a rafter in bay 5.",
+          "unit": "kN*m",
+          "symbol": "M_r5",
+          "symbol_latex": "M_{r5}"
+        },
+        {
+          "name": "rafter_moment_6",
+          "description": "Moment of a rafter in bay 6.",
+          "unit": "kN*m",
+          "symbol": "M_r6",
+          "symbol_latex": "M_{r6}"
+        },
+        {
+          "name": "rafter_modulus_1",
+          "description": "Plastic modulus a rafter in bay 1 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_r1",
+          "symbol_latex": "Z_{r1}"
+        },
+        {
+          "name": "rafter_modulus_2",
+          "description": "Plastic modulus a rafter in bay 2 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_r2",
+          "symbol_latex": "Z_{r2}"
+        },
+        {
+          "name": "rafter_modulus_3",
+          "description": "Plastic modulus a rafter in bay 3 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_r3",
+          "symbol_latex": "Z_{r3}"
+        },
+        {
+          "name": "rafter_modulus_4",
+          "description": "Plastic modulus a rafter in bay 4 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_r4",
+          "symbol_latex": "Z_{r4}"
+        },
+        {
+          "name": "rafter_modulus_5",
+          "description": "Plastic modulus a rafter in bay 5 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_r5",
+          "symbol_latex": "Z_{r5}"
+        },
+        {
+          "name": "rafter_modulus_6",
+          "description": "Plastic modulus a rafter in bay 6 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_r6",
+          "symbol_latex": "Z_{r6}"
+        },
+        {
+          "name": "girder_moment_1",
+          "description": "Moment of a girder in ring 1.",
+          "unit": "kN*m",
+          "symbol": "M_g1",
+          "symbol_latex": "M_{g1}"
+        },
+        {
+          "name": "girder_moment_2",
+          "description": "Moment of a girder in ring 2.",
+          "unit": "kN*m",
+          "symbol": "M_g2",
+          "symbol_latex": "M_{g2}"
+        },
+        {
+          "name": "girder_moment_3",
+          "description": "Moment of a girder in ring 3.",
+          "unit": "kN*m",
+          "symbol": "M_g3",
+          "symbol_latex": "M_{g3}"
+        },
+        {
+          "name": "girder_moment_4",
+          "description": "Moment of a girder in ring 4.",
+          "unit": "kN*m",
+          "symbol": "M_g4",
+          "symbol_latex": "M_{g4}"
+        },
+        {
+          "name": "girder_moment_5",
+          "description": "Moment of a girder in ring 5.",
+          "unit": "kN*m",
+          "symbol": "M_g5",
+          "symbol_latex": "M_{g5}"
+        },
+        {
+          "name": "girder_modulus_1",
+          "description": "Plastic modulus a girder in ring 1 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_g1",
+          "symbol_latex": "Z_{g1}"
+        },
+        {
+          "name": "girder_modulus_2",
+          "description": "Plastic modulus a girder in ring 2 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_g2",
+          "symbol_latex": "Z_{g2}"
+        },
+        {
+          "name": "girder_modulus_3",
+          "description": "Plastic modulus a girder in ring 3 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_g3",
+          "symbol_latex": "Z_{g3}"
+        },
+        {
+          "name": "girder_modulus_4",
+          "description": "Plastic modulus a girder in ring 4 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_g4",
+          "symbol_latex": "Z_{g4}"
+        },
+        {
+          "name": "girder_modulus_5",
+          "description": "Plastic modulus a girder in ring 5 needs.",
+          "unit": "cm**3",
+          "symbol": "Z_g5",
+          "symbol_latex": "Z_{g5}"
+        },
+        {
+          "name": "column_load_1",
+          "description": "Load on the top of a column in ring 1.",
+          "unit": "kN",
+          "symbol": "P_1",
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "column_load_2",
+          "description": "Load on the top of a column in ring 2.",
+          "unit": "kN",
+          "symbol": "P_2",
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "column_load_3",
+          "description": "Load on the top of a column in ring 3.",
+          "unit": "kN",
+          "symbol": "P_3",
+          "symbol_latex": "P_{3}"
+        },
+        {
+          "name": "column_load_4",
+          "description": "Load on the top of a column in ring 4.",
+          "unit": "kN",
+          "symbol": "P_4",
+          "symbol_latex": "P_{4}"
+        },
+        {
+          "name": "column_load_5",
+          "description": "Load on the top of a column in ring 5.",
+          "unit": "kN",
+          "symbol": "P_5",
+          "symbol_latex": "P_{5}"
+        },
+        {
+          "name": "smallest_gyration",
+          "description": "Least radius of gyration of the longest column.",
+          "unit": "mm",
+          "symbol": "r_min",
+          "symbol_latex": "r_{\\min}"
+        },
+        {
+          "name": "shell_line_load",
+          "description": "Load of the outer rafters on the shell.",
+          "unit": "kN/m",
+          "symbol": "q_s",
+          "symbol_latex": "q_{s}"
+        },
+        {
+          "name": "plate_mass",
+          "description": "Mass of the roof plates.",
+          "unit": "t",
+          "symbol": "m_p",
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "framing_mass",
+          "description": "Mass of rafters and girders.",
+          "unit": "t",
+          "symbol": "m_f",
+          "symbol_latex": "m_{f}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "column_length_1",
+          "description": "Height of the roof at ring 1.",
+          "unit": "m",
+          "symbol": "L_1",
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "column_length_2",
+          "description": "Height of the roof at ring 2.",
+          "unit": "m",
+          "symbol": "L_2",
+          "symbol_latex": "L_{2}"
+        },
+        {
+          "name": "column_length_3",
+          "description": "Height of the roof at ring 3.",
+          "unit": "m",
+          "symbol": "L_3",
+          "symbol_latex": "L_{3}"
+        },
+        {
+          "name": "column_length_4",
+          "description": "Height of the roof at ring 4.",
+          "unit": "m",
+          "symbol": "L_4",
+          "symbol_latex": "L_{4}"
+        },
+        {
+          "name": "column_length_5",
+          "description": "Height of the roof at ring 5.",
+          "unit": "m",
+          "symbol": "L_5",
+          "symbol_latex": "L_{5}"
+        },
+        {
+          "name": "roof_pressure",
+          "description": "Whole roof load with the plates.",
+          "unit": "kPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "rafter_length_1",
+          "description": "Length of the rafters in bay 1.",
+          "unit": "m",
+          "symbol": "l_r1",
+          "symbol_latex": "l_{r1}"
+        },
+        {
+          "name": "rafter_length_2",
+          "description": "Length of the rafters in bay 2.",
+          "unit": "m",
+          "symbol": "l_r2",
+          "symbol_latex": "l_{r2}"
+        },
+        {
+          "name": "rafter_length_3",
+          "description": "Length of the rafters in bay 3.",
+          "unit": "m",
+          "symbol": "l_r3",
+          "symbol_latex": "l_{r3}"
+        },
+        {
+          "name": "rafter_length_4",
+          "description": "Length of the rafters in bay 4.",
+          "unit": "m",
+          "symbol": "l_r4",
+          "symbol_latex": "l_{r4}"
+        },
+        {
+          "name": "rafter_length_5",
+          "description": "Length of the rafters in bay 5.",
+          "unit": "m",
+          "symbol": "l_r5",
+          "symbol_latex": "l_{r5}"
+        },
+        {
+          "name": "rafter_length_6",
+          "description": "Length of the rafters in bay 6.",
+          "unit": "m",
+          "symbol": "l_r6",
+          "symbol_latex": "l_{r6}"
+        },
+        {
+          "name": "girder_span_1",
+          "description": "Span of the girders in ring 1.",
+          "unit": "m",
+          "symbol": "l_g1",
+          "symbol_latex": "l_{g1}"
+        },
+        {
+          "name": "girder_span_2",
+          "description": "Span of the girders in ring 2.",
+          "unit": "m",
+          "symbol": "l_g2",
+          "symbol_latex": "l_{g2}"
+        },
+        {
+          "name": "girder_span_3",
+          "description": "Span of the girders in ring 3.",
+          "unit": "m",
+          "symbol": "l_g3",
+          "symbol_latex": "l_{g3}"
+        },
+        {
+          "name": "girder_span_4",
+          "description": "Span of the girders in ring 4.",
+          "unit": "m",
+          "symbol": "l_g4",
+          "symbol_latex": "l_{g4}"
+        },
+        {
+          "name": "girder_span_5",
+          "description": "Span of the girders in ring 5.",
+          "unit": "m",
+          "symbol": "l_g5",
+          "symbol_latex": "l_{g5}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p = 7850·g·t_h + p_a, b_max = min((t_h − CA)·√(1.5·F_y/p); 2100 mm)",
+          "latex": "p = 7850 \\, g \\, t_h + p_a, \\quad b_{max} = \\min \\left( (t_h - CA) \\sqrt{\\frac{1.5 F_y}{p}}, \\; 2100 \\text{ mm} \\right)"
+        },
+        {
+          "text": "n_k = 2·π·R_k/b_max, rounded up to a multiple of the columns in its outer ring (last bay: in the last ring)",
+          "latex": "n_k = \\frac{2 \\pi R_k}{b_{max}} \\text{ rounded up to a multiple of } N_k"
+        },
+        {
+          "text": "Rafter: q(x) = 2·π·p·(R_(k−1) + x)/n_k + m_r·g, simple beam with end forces R_i, R_o and moment M_rk",
+          "latex": "q(x) = \\frac{2 \\pi p (R_{k-1} + x)}{n_k} + m_r g"
+        },
+        {
+          "text": "Girder: l_gk = 2·R_k·sin(π/N_k), P_k = Σ(j·R) + m_g·g·l_gk, M_gk = l_gk/8·[Σ(j·R·(1 + 1/j²)) + m_g·g·l_gk], j = n/N_k",
+          "latex": "\\begin{gathered} l_{gk} = 2 R_k \\sin \\frac{\\pi}{N_k}, \\quad P_k = \\sum j R + m_g g l_{gk} \\\\ M_{gk} = \\frac{l_{gk}}{8} \\left[ \\sum j R \\left( 1 + \\frac{1}{j^2} \\right) + m_g g l_{gk} \\right], \\quad j = \\frac{n}{N_k} \\end{gathered}"
+        },
+        {
+          "text": "P_0 = n_1·R_i1, Z = 1.67·M/F_y",
+          "latex": "P_0 = n_1 R_{i1}, \\quad Z = \\frac{1.67 M}{F_y}"
+        },
+        {
+          "text": "L_k = H_s + s·(D/2 − R_k), r_min = L_0/180, q_s = n·R_o/(π·D)",
+          "latex": "L_k = H_s + s \\left( \\frac{D}{2} - R_k \\right), \\quad r_{min} = \\frac{L_0}{180}, \\quad q_s = \\frac{n R_o}{\\pi D}"
+        }
+      ],
+      "assumptions": [
+        "Bay 1 lies between the centre column and the first ring, the last bay between the last ring and the shell.",
+        "Rafters and girders are simple beams. The small slope is ignored for the loads.",
+        "j is the number of rafters of one side on a girder, rounded up. The factor 1 + 1/j² covers any position of them.",
+        "The moduli hold for compact sections held against tipping: rafters by the plates, girders by braces."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "A first layout. Check the chosen rafter, girder and column with mechanical/T-4102, T-4103 and T-4104.",
+        "The centre column needs a second check with uneven snow (5.10.4.10).",
+        "API 650 gives the rules for spacing and slenderness, but no formulas for the forces; the statics are our own.",
+        "The weight of the columns is not in their loads."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "5.10.2.2, 5.10.3 and 5.10.4",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Largest rafter spacing, smallest slope, slenderness of the columns, strength by AISC 360. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-4101",
+        "mechanical/T-4102",
+        "mechanical/T-4103",
+        "mechanical/T-4104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "supported cone roof framing layout",
+        "tank roof rafters girders columns",
+        "API 650 5.10.4",
+        "roof column load tank",
+        "number of columns tank roof",
+        "支承式锥顶布置",
+        "储罐罐顶骨架",
+        "罐顶立柱载荷",
+        "椽子檩梁立柱整体计算"
+      ],
+      "group": "tank-roofs",
+      "slug": "t-4105-supported-roof-framing",
+      "guidance": "Use this at the start, to compare numbers of column rings before you pick any section. More rings give shorter and lighter rafters but more columns. Enter guessed masses of rafters and girders, choose sections from the needed moduli, and then check each member in its own calculation. It is part of the hosted service.",
+      "updated": "2026-12-23T08:03:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0e287d7e28c6d8c8",
+      "featured_case": "T-4105-V1",
+      "featured_cases": [
+        {
+          "id": "T-4105-V1",
+          "title": "Centre column alone",
+          "kind": "hand_calculation",
+          "source": "p = 7850·g·0.005 + 1.2. A triangular load on each rafter: R_i = W/3, M = W·L·2/(9·√3) with W = π·p·L²/n.",
+          "inputs": {
+            "diameter": {
+              "value": 15.0,
+              "unit": "m"
+            },
+            "shell_height": {
+              "value": 10.0,
+              "unit": "m"
+            },
+            "rings": [],
+            "roof_thickness": {
+              "value": 5.0,
+              "unit": "mm"
+            },
+            "added_pressure": {
+              "value": 1.2,
+              "unit": "kPa"
+            },
+            "yield_strength": {
+              "value": 250.0,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "rafters_1": {
+                "value": 23.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "largest_spacing": {
+                "value": 2100.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "roof_pressure": {
+                "value": 1.58491101,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "centre_column_load": {
+                "value": 93.3589649,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "rafter_moment_1": {
+                "value": 11.7175703,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "rafter_modulus_1": {
+                "value": 78.2733698,
+                "unit": "cm**3",
+                "rel_tol": 1e-06
+              },
+              "shell_line_load": {
+                "value": 3.96227753,
+                "unit": "kN/m",
+                "rel_tol": 1e-06
+              },
+              "centre_column_length": {
+                "value": 10.46875,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "smallest_gyration": {
+                "value": 58.1597222,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "columns": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-9304",
+      "name": "Smallest silo hopper outlet against arching and piping",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Smallest circular, square or slot outlet of a silo hopper so that a cohesive bulk solid does not form an arch or a stable pipe, from the measured flow function and the flow factor (Jenike's method in IS 9178-3).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow_pattern",
+          "description": "Mass flow, where all the solid moves, or funnel flow with a channel in the middle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "mass",
+            "funnel"
+          ],
+          "default": {
+            "value": "mass",
+            "reason": "the hopper is steep and smooth enough for mass flow"
+          }
+        },
+        {
+          "name": "outlet",
+          "description": "Shape of the outlet. A slot is at least three times as long as wide.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "square",
+            "slot"
+          ]
+        },
+        {
+          "name": "hopper_angle",
+          "description": "Slope of the hopper wall from the vertical.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "flow_factor",
+          "description": "Flow factor of the hopper: consolidating stress over stress in a stable arch, from Figures C-9 and C-13 to C-15 of IS 9178-3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ff",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "soft_min": 1.1,
+            "soft_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ff"
+        },
+        {
+          "name": "unit_weight",
+          "description": "Unit weight of the solid at the outlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "strength_table",
+          "description": "Flow function from shear tests, one row for each consolidation, rising.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "consolidating_stress",
+              "description": "Major consolidating stress.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "σ_1",
+              "unit": "kPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kPa"
+              },
+              "symbol_latex": "\\sigma_1"
+            },
+            {
+              "name": "strength",
+              "description": "Unconfined yield strength.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "f_c",
+              "unit": "kPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kPa"
+              },
+              "symbol_latex": "f_c"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 12
+        },
+        {
+          "name": "strength_margin",
+          "description": "Factor on the strength. IS 9178-3 uses 1.5 where a vibrator restarts the flow after a rest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the table already holds the strength after the longest rest",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "internal_friction",
+          "description": "Angle of internal friction of the solid. Needed for funnel flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 70.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "lump_size",
+          "description": "Size of the largest lumps.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no lumps",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{l}"
+        },
+        {
+          "name": "given_size",
+          "description": "Diameter or width of the planned outlet, for a check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outlet_size",
+          "description": "Smallest diameter, side or slot width of the outlet.",
+          "unit": "m",
+          "symbol": "b_min",
+          "symbol_latex": "b_{min}"
+        },
+        {
+          "name": "slot_length",
+          "description": "Smallest length of the slot.",
+          "unit": "m",
+          "symbol": "l_min",
+          "symbol_latex": "l_{min}"
+        },
+        {
+          "name": "utilization",
+          "description": "Needed over planned outlet size.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "arching_width",
+          "description": "Size against an arch.",
+          "unit": "m",
+          "symbol": "b_a",
+          "symbol_latex": "b_{a}"
+        },
+        {
+          "name": "piping_size",
+          "description": "Diameter, side or slot length against a stable pipe.",
+          "unit": "m",
+          "symbol": "D_p",
+          "symbol_latex": "D_{p}"
+        },
+        {
+          "name": "lump_width",
+          "description": "Size for the lumps.",
+          "unit": "m",
+          "symbol": "b_l",
+          "symbol_latex": "b_{l}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_stress",
+          "description": "Consolidating stress at the outlet.",
+          "unit": "kPa",
+          "symbol": "σ_1c",
+          "symbol_latex": "\\sigma_{1c}"
+        },
+        {
+          "name": "arch_stress",
+          "description": "Stress in the arch at the outlet.",
+          "unit": "kPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "flow_factor_used",
+          "description": "Flow factor that was used.",
+          "unit": "1",
+          "symbol": "ff_u",
+          "symbol_latex": "\\mathrm{ff}_{u}"
+        },
+        {
+          "name": "arching_function",
+          "description": "Function H of Figure C-12.",
+          "unit": "1",
+          "symbol": "H_θ",
+          "symbol_latex": "H_{\\theta}"
+        },
+        {
+          "name": "piping_function",
+          "description": "Function G of Figure C-11.",
+          "unit": "1",
+          "symbol": "G_φ",
+          "symbol_latex": "G_{\\varphi}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_1c/ff = k·f_c(σ_1c), straight lines between the rows; σ_a = σ_1c/ff",
+          "latex": "\\frac{\\sigma_{1c}}{ff} = k \\, f_c (\\sigma_{1c}), \\quad \\sigma_a = \\frac{\\sigma_{1c}}{ff}"
+        },
+        {
+          "text": "b_a = H(θ)·σ_a/γ",
+          "latex": "b_a = \\frac{H(\\theta) \\, \\sigma_a}{\\gamma}"
+        },
+        {
+          "text": "D_p = G(φ)·σ_a/γ, for funnel flow",
+          "latex": "D_p = \\frac{G(\\varphi) \\, \\sigma_a}{\\gamma}"
+        },
+        {
+          "text": "b_min = max(b_a, D_p, 6·d_l) for circular and square outlets, max(b_a, 6·d_l) for slots",
+          "latex": "b_{min} = \\max (b_a, \\, D_p, \\, 6 d_l) \\; \\text{or} \\; \\max (b_a, \\, 6 d_l) \\text{ for slots}"
+        },
+        {
+          "text": "l_min = max(3·b_min, D_p) for slots",
+          "latex": "l_{min} = \\max (3 b_{min}, \\, D_p)"
+        }
+      ],
+      "assumptions": [
+        "Above the critical stress the arch carries more than the strength of the solid, so it breaks and the solid flows.",
+        "IS 9178 writes the method with forces on the shear cell. Here they are divided by the area of the cell.",
+        "The functions H and G were read from the scanned figures, within about 1 %."
+      ],
+      "limitations": [
+        "The flow factor and the largest hopper slope for mass flow depend on the wall friction. Read them from the figures; they are not checked here.",
+        "The strength must be measured at the moisture, temperature and rest time of the real silo.",
+        "The discharge rate can ask for a larger outlet. A full slot needs a length of at least six times its width.",
+        "Fine, aerated powders can flood through an outlet that passes this check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 9178 (Part III):1980, Criteria for design of steel bins for storage of bulk materials: Bins designed for mass flow and funnel flow",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 1980,
+          "section": "7.5, 7.8, 10.3 to 10.5, Figures C-11 and C-12",
+          "url": "https://law.resource.org/pub/in/bis/S03/is.9178.3.1980.pdf",
+          "note": "Outlet size from the flow function and the flow factor, after A. W. Jenike."
+        }
+      ],
+      "related": [
+        "mechanical/T-9301",
+        "mechanical/T-9302",
+        "mechanical/T-9303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "published": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "minimum hopper outlet size",
+        "arching dimension Jenike",
+        "critical outlet diameter bulk solid",
+        "flow function flow factor intersection",
+        "rat-hole diameter funnel flow silo",
+        "料斗最小卸料口",
+        "料仓防结拱",
+        "粉体卸料口尺寸",
+        "流动函数 流动因数"
+      ],
+      "group": "silos",
+      "slug": "t-9304-hopper-outlet-size",
+      "guidance": "Use this when you have shear test results of the powder. Read the flow factor for your hopper slope and wall friction from the figures of IS 9178 Part 3, then enter the measured strength for at least two consolidating stresses. For a solid that rests in the silo over a weekend, use the strength after that time. It is part of the hosted service.",
+      "updated": "2026-12-23T08:03:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "14e3a179fabf15db",
+      "featured_case": "T-9304-P1",
+      "featured_cases": [
+        {
+          "id": "T-9304-P1",
+          "title": "Function H for a circular outlet at 30°",
+          "kind": "published",
+          "source": "IS 9178 (Part III):1980, Figure C-12, read from the curve.",
+          "inputs": {
+            "outlet": "circular",
+            "hopper_angle": {
+              "value": 30.0,
+              "unit": "deg"
+            },
+            "flow_factor": 1.6,
+            "unit_weight": {
+              "value": 8.0,
+              "unit": "kN/m**3"
+            },
+            "strength_table": [
+              {
+                "consolidating_stress": {
+                  "value": 1.0,
+                  "unit": "kPa"
+                },
+                "strength": {
+                  "value": 1.0,
+                  "unit": "kPa"
+                }
+              },
+              {
+                "consolidating_stress": {
+                  "value": 5.0,
+                  "unit": "kPa"
+                },
+                "strength": {
+                  "value": 2.0,
+                  "unit": "kPa"
+                }
+              },
+              {
+                "consolidating_stress": {
+                  "value": 10.0,
+                  "unit": "kPa"
+                },
+                "strength": {
+                  "value": 3.0,
+                  "unit": "kPa"
+                }
+              }
+            ]
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "arching_function": {
+                "value": 2.44,
+                "unit": "1",
+                "rel_tol": 0.01
+              }
+            }
+          }
+        },
+        {
+          "id": "T-9304-V1",
+          "title": "Circular outlet of a mass flow hopper",
+          "kind": "hand_calculation",
+          "source": "f_c = 0.75 + 0.25·σ_1 up to 5 kPa. σ/1.6 = 0.75 + 0.25·σ gives σ = 2 kPa; b = 2.31·1.25/8.",
+          "inputs": {
+            "outlet": "circular",
+            "hopper_angle": {
+              "value": 20.0,
+              "unit": "deg"
+            },
+            "flow_factor": 1.6,
+            "unit_weight": {
+              "value": 8.0,
+              "unit": "kN/m**3"
+            },
+            "strength_table": [
+              {
+                "consolidating_stress": {
+                  "value": 1.0,
+                  "unit": "kPa"
+                },
+                "strength": {
+                  "value": 1.0,
+                  "unit": "kPa"
+                }
+              },
+              {
+                "consolidating_stress": {
+                  "value": 5.0,
+                  "unit": "kPa"
+                },
+                "strength": {
+                  "value": 2.0,
+                  "unit": "kPa"
+                }
+              },
+              {
+                "consolidating_stress": {
+                  "value": 10.0,
+                  "unit": "kPa"
+                },
+                "strength": {
+                  "value": 3.0,
+                  "unit": "kPa"
+                }
+              }
+            ],
+            "given_size": {
+              "value": 0.4,
+              "unit": "m"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "critical_stress": {
+                "value": 2.0,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "arch_stress": {
+                "value": 1.25,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "arching_width": {
+                "value": 0.3609375,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "outlet_size": {
+                "value": 0.3609375,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 90.234375,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

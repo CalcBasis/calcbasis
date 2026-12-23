@@ -4383,6 +4383,42 @@ _PLANNED = (
         keywords=("API 650 Appendix P nozzle loads", "allowable piping loads tank nozzle", "tank shell nozzle limit load nomogram", "stiffness coefficients KR KL KC tank nozzle", "external loads on tank shell openings", "储罐接管许用外载荷", "罐壁接管管道载荷", "储罐管口刚度系数", "API 650 附录 P",),
         related=("mechanical/T-2207", "mechanical/T-2201", "mechanical/V-4301",),
     ),
+    PlannedCalculation(
+        id="mechanical/T-2011",
+        name="API 650 shell stress by elastic analysis",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Hoop stress in every course of a large storage tank shell by elastic shell analysis, with a yielding bottom plate, for tanks outside the variable-design-point method (API 650, 5.6.5)."
+        ),
+        methods=("API 650 5.6.5 elastic analysis",),
+        keywords=("API 650 5.6.5 elastic analysis", "tank shell elastic analysis", "stepped shell hoop stress", "tank above 60 m L/H greater than 1000/6", "shell bottom junction plastic moment", "罐壁弹性分析", "大型储罐罐壁应力", "阶梯壁厚罐壁应力", "罐壁环向应力",),
+        related=("mechanical/T-2002", "mechanical/T-2001", "mechanical/T-2207", "mechanical/T-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-4105",
+        name="API 650 framing layout of a supported cone roof",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Numbers of rafters, bending moments of rafters and girders, needed section moduli, and loads and lengths of all columns for a whole supported cone roof from the rings of columns (API 650, 5.10.4)."
+        ),
+        methods=("API 650 5.10.4 supported cone roof",),
+        keywords=("supported cone roof framing layout", "tank roof rafters girders columns", "API 650 5.10.4", "roof column load tank", "number of columns tank roof", "支承式锥顶布置", "储罐罐顶骨架", "罐顶立柱载荷", "椽子檩梁立柱整体计算",),
+        related=("mechanical/T-4101", "mechanical/T-4102", "mechanical/T-4103", "mechanical/T-4104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-9304",
+        name="Smallest silo hopper outlet against arching and piping",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest circular, square or slot outlet of a silo hopper so that a cohesive bulk solid does not form an arch or a stable pipe, from the measured flow function and the flow factor (Jenike's method in IS 9178-3)."
+        ),
+        methods=("IS 9178 Part 3 outlet size after Jenike",),
+        keywords=("minimum hopper outlet size", "arching dimension Jenike", "critical outlet diameter bulk solid", "flow function flow factor intersection", "rat-hole diameter funnel flow silo", "料斗最小卸料口", "料仓防结拱", "粉体卸料口尺寸", "流动函数 流动因数",),
+        related=("mechanical/T-9301", "mechanical/T-9302", "mechanical/T-9303",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
