@@ -9294,4 +9294,42 @@ STEEL = {
             r"\begin{aligned} &s_c = \max(3 w_f,\ c t \sqrt{E / F_y}) \\ &c = 1.11\ \text{for}\ w_f / t < 0.50 \sqrt{E / F_y},\ \text{else}\ 1.33 \end{aligned}",
         ],
     },
+    "mechanical/G-7131": {
+        "group": "steel-cold-formed",
+        "slug": "g-7131-steel-deck-diaphragm-strength",
+        "featured_case": "G-7131-V1",
+        "guidance": (
+            "Use this for a roof or wall of bare steel deck that carries wind or seismic shear. List the place of every end fastener across one panel, then the side lap connections along its length. Take the fastener strengths from mechanical/G-7121, mechanical/G-7120 or the product report. Stiffness is in mechanical/G-7132."
+        ),
+        "formulas_latex": [
+            r"S_{ni} = [2 A (\lambda - 1) + \beta] \frac{P_{nf}}{L}",
+            r"\lambda = 1 - \frac{D_d L_v}{369 \sqrt{t}} \ge 0.7 \quad (L_v\ \text{in m}, \ D_d\ \text{and}\ t\ \text{in mm})",
+            r"\beta = n_s \frac{P_{ns}}{P_{nf}} + 2 n_p \frac{\sum x_p^2}{w^2} + 4 \frac{\sum x_e^2}{w^2}",
+            r"S_{nc} = \frac{N \beta P_{nf}}{\sqrt{L^2 N^2 + \beta^2}}",
+            r"S_{ne} = \frac{1}{L} \left[ \left( \frac{2 \sum |x_e|}{w} + \frac{n_p \sum |x_p|}{w} \right) P_{nf} + n_e P_{nfs} \right]",
+            r"S_{np} = \min \left( \frac{n_d}{w_t} \right) P_{nf}",
+            r"\begin{aligned} &S_{no} = \frac{4.20}{L_v^2} \left( \frac{I_{xg}^3 t^3 d}{s} \right)^{0.25} \\ &\text{in kN/m},\ L_v\ \text{in m, others in mm} \end{aligned}",
+            r"S_{nl} = P_{nw} \frac{d - b_f / 2}{D_d d}",
+            r"\begin{aligned} P_{nw} = 4.36 t^2 F_y \sin \theta &\left( 1 - 0.04 \sqrt{R/t} \right) \\ &\left( 1 + 0.25 \sqrt{N_{ext}/t} \right) \left( 1 - 0.025 \sqrt{h/t} \right) \end{aligned}",
+            r"S_a = \min(\phi S)\ \text{or}\ \min(S / \Omega)",
+        ],
+    },
+    "mechanical/G-7132": {
+        "group": "steel-cold-formed",
+        "slug": "g-7132-steel-deck-diaphragm-stiffness",
+        "featured_case": "G-7132-V1",
+        "guidance": (
+            "Use this for the stiffness G' of a bare steel deck roof, to find its deflection or to tell a flexible diaphragm from a rigid one. Use the same panel and fastener pattern as in mechanical/G-7131. Add the span, depth and load of the diaphragm to get the deflection at midspan."
+        ),
+        "formulas_latex": [
+            r"G' = \frac{E t K}{c_1 + c_2 + C}",
+            r"c_1 = 2 (1 + \mu) \frac{s}{d}, \quad c_2 = \gamma_c \frac{D}{L}",
+            r"C = \frac{E t}{w} \cdot \frac{2 L S_f}{2 \dfrac{\sum |x_e|}{w} + n_p \dfrac{\sum |x_p|}{w} + 2 n_s \dfrac{S_f}{S_s}}",
+            r"D = \frac{\sum U_i D_i}{\sum U_i}, \quad D_i = \frac{\gamma_i f}{i d t^{1.5}}",
+            r"S_f = \frac{28.8 c}{1000 \sqrt{t}}, \quad c = 1.15\ \text{(weld)},\ 1.3\ \text{(screw)},\ 1.5\ \text{(wood)}",
+            r"\begin{aligned} &S_s = \frac{28.8 c}{1000 \sqrt{t}} \\ &c = 1.25\ \text{(weld)},\ 3.0\ \text{(screw)},\ 30\ \text{(button punch)} \end{aligned}",
+            r"K = 1\ \text{(lap down)},\ S_f / S_s\ \text{(lap up)},\ 0.5\ \text{(wood)}",
+            r"\delta_v = \frac{q L_d^2}{8 B G'}, \quad \delta_b = \frac{5 q L_d^4}{384 E A_c B^2 / 2}",
+        ],
+    },
 }

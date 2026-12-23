@@ -1288,6 +1288,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7131": "g-7131-steel-deck-diaphragm-strength",
+        "mechanical/G-7132": "g-7132-steel-deck-diaphragm-stiffness",
         "mechanical/G-7127": "g-7127-power-actuated-fastener",
         "mechanical/G-7128": "g-7128-aisi-combined-forces",
         "mechanical/G-7129": "g-7129-aisi-connection-rupture",

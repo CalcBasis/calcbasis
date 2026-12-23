@@ -335,6 +335,8 @@ from . import (  # noqa: F401
     g7128_aisi_combined_forces,
     g7129_aisi_connection_rupture,
     g7130_aisi_built_up_section,
+    g7131_steel_deck_diaphragm_strength,
+    g7132_steel_deck_diaphragm_stiffness,
     g7201_gb_cold_formed_effective_width,
     g7202_gb_cold_formed_beam,
     g7203_gb_cold_formed_beam_column,
