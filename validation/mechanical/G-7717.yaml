@@ -1,0 +1,385 @@
+calculation: mechanical/G-7717
+cases:
+- id: G-7717-V1
+  title: Girders 8 to 11 of a leaf for a lock 110 ft wide
+  kind: published
+  source: 'EM 1110-2-2105, pages B-13 to B-16: shear 270 kips, axial force 847 kips, moment 24,757 kip·in (24,745
+    here), slenderness 34.11, factor 1.05, use 0.44 + 0.56 = 1.00, or 1.006 without the rounding. The slope of 1
+    on 3 is not printed there; it gives the printed forces. The distance to the skin plate is the eccentricity 31.2
+    in plus the centroid distance 20.31 in.'
+  inputs:
+    line_load: 8.71 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.3333333333333333
+    work_line_depth: 51.51 in
+    eccentricity: 31.2 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 21.81 in
+    radius_weak: 4.43 in
+    web_area: 24.0625 in^2
+    brace_spacing: 128 in
+    weak_length_factor: 0.65
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect:
+    warnings:
+    - girder_too_weak
+    results:
+      use:
+        value: 1.00574
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.641358
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 3769.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 2932.82
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 1201.06
+        unit: kN
+        rel_tol: 1.0e-05
+      miter_force:
+        value: 3798.1
+        unit: kN
+        rel_tol: 1.0e-05
+      first_order_moment:
+        value: 2795.85
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.1128
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 8500.11
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 4636.44
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.04899
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7717-V2
+  title: Shallow leaf with little thrust off the axis
+  kind: hand_calculation
+  source: Work line close to the neutral axis.
+  inputs:
+    line_load: 4 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.3333333333333333
+    work_line_depth: 30 in
+    eccentricity: 10 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 21.81 in
+    radius_weak: 4.43 in
+    web_area: 24.0625 in^2
+    brace_spacing: 128 in
+    weak_length_factor: 0.65
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.582726
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.294539
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 1699.22
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 2238.35
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 551.579
+        unit: kN
+        rel_tol: 1.0e-05
+      miter_force:
+        value: 1744.25
+        unit: kN
+        rel_tol: 1.0e-05
+      first_order_moment:
+        value: 2191.23
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.1128
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 8500.11
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 4636.44
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.02151
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7717-V3
+  title: Steep leaf with a small axial share
+  kind: hand_calculation
+  source: Axial share below 0.2, so the other line of the check holds.
+  inputs:
+    line_load: 3 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.9
+    work_line_depth: 51.51 in
+    eccentricity: 31.2 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 21.81 in
+    radius_weak: 4.43 in
+    web_area: 24.0625 in^2
+    brace_spacing: 128 in
+    weak_length_factor: 0.65
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.373866
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.220904
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 516.932
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 1592.43
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 413.685
+        unit: kN
+        rel_tol: 1.0e-05
+      miter_force:
+        value: 618.395
+        unit: kN
+        rel_tol: 1.0e-05
+      first_order_moment:
+        value: 1582.23
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.1128
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 8500.11
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 4636.44
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.00645
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7717-V4
+  title: Overloaded girder with a thin web
+  kind: boundary
+  source: Section and web are both too weak.
+  inputs:
+    line_load: 14 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.3333333333333333
+    work_line_depth: 51.51 in
+    eccentricity: 31.2 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 21.81 in
+    radius_weak: 4.43 in
+    web_area: 12 in^2
+    brace_spacing: 128 in
+    weak_length_factor: 0.65
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect:
+    warnings:
+    - girder_too_weak
+    - shear_too_large
+    results:
+      use:
+        value: 1.64429
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 2.06714
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 6058.9
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 4858.64
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 1930.53
+        unit: kN
+        rel_tol: 1.0e-05
+      miter_force:
+        value: 6104.87
+        unit: kN
+        rel_tol: 1.0e-05
+      first_order_moment:
+        value: 4493.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.1128
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 8500.11
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 4636.44
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.08116
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7717-V5
+  title: Slender for the weak axis
+  kind: hand_calculation
+  source: Slenderness beyond 1.5 on the scale of yielding.
+  inputs:
+    line_load: 1.5 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.3333333333333333
+    work_line_depth: 51.51 in
+    eccentricity: 31.2 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 21.81 in
+    radius_weak: 3 in
+    web_area: 24.0625 in^2
+    brace_spacing: 700 in
+    weak_length_factor: 1
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.653959
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.110452
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 649.168
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 485.394
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 206.842
+        unit: kN
+        rel_tol: 1.0e-05
+      miter_force:
+        value: 654.093
+        unit: kN
+        rel_tol: 1.0e-05
+      first_order_moment:
+        value: 481.489
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 233.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 1157.37
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 4636.44
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.00811
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7717-V6
+  title: Neutral axis outside the leaf
+  kind: reject
+  source: Eccentricity above the distance to the skin plate.
+  inputs:
+    line_load: 8.71 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.3333333333333333
+    work_line_depth: 51.51 in
+    eccentricity: 60 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 21.81 in
+    radius_weak: 4.43 in
+    web_area: 24.0625 in^2
+    brace_spacing: 128 in
+    weak_length_factor: 0.65
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect_error: invalid_value
+- id: G-7717-V7
+  title: Axial force above the Euler load
+  kind: reject
+  source: Girder far too shallow.
+  inputs:
+    line_load: 8.71 kip/ft
+    leaf_length: 62 ft
+    miter_slope: 0.3333333333333333
+    work_line_depth: 51.51 in
+    eccentricity: 31.2 in
+    area: 73.77 in^2
+    plastic_modulus: 1407.27 in^3
+    radius_strong: 3 in
+    radius_weak: 4.43 in
+    web_area: 24.0625 in^2
+    brace_spacing: 128 in
+    weak_length_factor: 0.65
+    yield_strength: 36 ksi
+    reliability_factor: 0.9
+    elastic_modulus: 29000 ksi
+  expect_error: out_of_scope
