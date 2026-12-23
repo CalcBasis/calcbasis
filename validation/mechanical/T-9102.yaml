@@ -1,0 +1,303 @@
+calculation: mechanical/T-9102
+cases:
+- id: T-9102-P1
+  title: 'Example F.1.1: allowable tension'
+  kind: published
+  source: 'API Standard 620, 10th edition (2002), Appendix F, F.1.1: 13,870 lbf/in² of tension, simple limit 3920
+    lbf/in².'
+  inputs:
+    thickness:
+      value: 19.05
+      unit: mm
+    corrosion_allowance:
+      value: 1.5875
+      unit: mm
+    meridional_radius:
+      value: 1.524
+      unit: m
+    latitudinal_radius:
+      value: 8.001
+      unit: m
+    meridional_force:
+      value: -409.358977389
+      unit: N/mm
+    latitudinal_force:
+      value: 1203.99699232
+      unit: N/mm
+    allowable_tension:
+      value: 110.316116691
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_tension_here:
+        value: 95.6302837
+        unit: MPa
+        rel_tol: 0.002
+      simple_limit:
+        value: 27.0274486
+        unit: MPa
+        rel_tol: 0.003
+      meridional_stress:
+        value: -23.4421748
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-9102-P2
+  title: 'Example F.1.3: allowable compression'
+  kind: published
+  source: 'API Standard 620, 10th edition (2002), Appendix F, F.1.3: 11,500 lbf/in² next to 6000 lbf/in² of tension.'
+  inputs:
+    thickness:
+      value: 15.875
+      unit: mm
+    corrosion_allowance:
+      value: 1.5875
+      unit: mm
+    meridional_radius:
+      value: 1.905
+      unit: m
+    latitudinal_radius:
+      value: 7.62
+      unit: m
+    meridional_force:
+      value: 591.053068957
+      unit: N/mm
+    latitudinal_force:
+      value: -492.544224131
+      unit: N/mm
+    allowable_tension:
+      value: 113.763495337
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 79.2897089
+        unit: MPa
+        rel_tol: 0.003
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9102-P3
+  title: 'Example F.1.4: buckling counts'
+  kind: published
+  source: 'API Standard 620, 10th edition (2002), Appendix F, F.1.4: 7500 lbf/in².'
+  inputs:
+    thickness:
+      value: 9.525
+      unit: mm
+    corrosion_allowance:
+      value: 1.5875
+      unit: mm
+    meridional_radius:
+      value: 1.905
+      unit: m
+    latitudinal_radius:
+      value: 7.62
+      unit: m
+    meridional_force:
+      value: 437.817088116
+      unit: N/mm
+    latitudinal_force:
+      value: -273.635680073
+      unit: N/mm
+    allowable_tension:
+      value: 113.763495337
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_compression:
+        value: 51.7106797
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9102-V1
+  title: Cylinder under axial load
+  kind: hand_calculation
+  source: '10 mm on 9 m: 1.8 million/900 = 2000 psi = 13.79 MPa; 100 N/mm give 10 MPa.'
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    latitudinal_radius:
+      value: 9.0
+      unit: m
+    meridional_force:
+      value: -100.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      simple_limit:
+        value: 13.7895146
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_compression:
+        value: 13.7895146
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.5188689
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-9102-V2
+  title: Compression in both directions
+  kind: hand_calculation
+  source: 8 MPa along the meridian (R_2 = 9 m), 5 MPa around (R_1 = 6 m).
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    meridional_radius:
+      value: 6.0
+      unit: m
+    latitudinal_radius:
+      value: 9.0
+      unit: m
+    meridional_force:
+      value: -80.0
+      unit: N/mm
+    latitudinal_force:
+      value: -50.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 87.0226426
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_compression:
+        value: 9.78951459
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-9102-X1
+  title: 'Equal compression: the rule of 5.5.4.3'
+  kind: cross_check
+  source: 1,000,000·t/R psi for equal stresses gives the same limit.
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    meridional_radius:
+      value: 9.0
+      unit: m
+    latitudinal_radius:
+      value: 9.0
+      unit: m
+    meridional_force:
+      value: -76.5318059542
+      unit: N/mm
+    latitudinal_force:
+      value: -76.5318059542
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 99.9
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-9102-B1
+  title: 'Thick wall: 15,000 psi'
+  kind: boundary
+  source: t/R = 0.02 lies above 0.0175.
+  inputs:
+    thickness:
+      value: 20.0
+      unit: mm
+    latitudinal_radius:
+      value: 1.0
+      unit: m
+    meridional_force:
+      value: -2000.0
+      unit: N/mm
+  expect:
+    no_warnings: true
+    results:
+      simple_limit:
+        value: 103.421359
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-9102-B2
+  title: Middle range of the curve
+  kind: boundary
+  source: 't/R = 0.01: 10,150 + 2774 psi, slightly overloaded.'
+  inputs:
+    thickness:
+      value: 10.0
+      unit: mm
+    latitudinal_radius:
+      value: 1.0
+      unit: m
+    meridional_force:
+      value: -900.0
+      unit: N/mm
+  expect:
+    warnings:
+    - overstressed
+    results:
+      simple_limit:
+        value: 89.1078433
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.00121
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-9102-R1
+  title: No compression
+  kind: reject
+  source: Both forces pull.
+  inputs:
+    thickness:
+      value: 19.05
+      unit: mm
+    corrosion_allowance:
+      value: 1.5875
+      unit: mm
+    meridional_radius:
+      value: 1.524
+      unit: m
+    latitudinal_radius:
+      value: 8.001
+      unit: m
+    meridional_force:
+      value: 100.0
+      unit: N/mm
+    latitudinal_force:
+      value: 1203.99699232
+      unit: N/mm
+    allowable_tension:
+      value: 110.316116691
+      unit: MPa
+  expect_error: invalid_value
+- id: T-9102-R2
+  title: Tension without its allowable stress
+  kind: reject
+  source: S_ts is missing.
+  inputs:
+    thickness:
+      value: 19.05
+      unit: mm
+    corrosion_allowance:
+      value: 1.5875
+      unit: mm
+    meridional_radius:
+      value: 1.524
+      unit: m
+    latitudinal_radius:
+      value: 8.001
+      unit: m
+    meridional_force:
+      value: -409.358977389
+      unit: N/mm
+    latitudinal_force:
+      value: 1203.99699232
+      unit: N/mm
+  expect_error: missing_input

@@ -1,0 +1,15 @@
+---
+/** Column inside a tank. Slots: L, Pr, P, Ab. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Section through a tank with a cone roof on a column in the middle. The dashed line shows the buckled column.">
+  <Defs />
+  <path d="M50 74 V232 H330 V74" fill="none" stroke="#14232b" stroke-width="3" /><path d="M50 74 L190 44 L330 74" fill="none" stroke="#14232b" stroke-width="2.5" /><path d="M54 80 L186 52 M194 52 L326 80" fill="none" stroke="#2f6f8f" stroke-width="3" />
+  <rect x="185" y="54" width="10" height="168" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" /><rect x="162" y="222" width="56" height="8" fill="#e9b9a5" stroke="#14232b" stroke-width="1.5" /><path d="M190 54 C226 104 226 172 190 222" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" />
+  <path d="M30 234 H410" stroke="#3a4a52" stroke-width="1" /><g stroke="#b93a0a" stroke-width="2.5"><line x1="190" y1="8" x2="190" y2="40" marker-end="url(#af)" /><line x1="190" y1="272" x2="190" y2="240" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M200 54 H290 M222 222 H290" /><line x1="282" y1="56" x2="282" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M140 204 L166 222" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.L} x={290} y={144} /><Sym s={l.Ab} x={114} y={204} /></g><g class="sym load"><Sym s={l.Pr} x={200} y={24} /><Sym s={l.P} x={200} y={264} /></g>
+</svg>

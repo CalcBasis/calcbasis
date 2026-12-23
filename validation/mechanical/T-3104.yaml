@@ -1,0 +1,230 @@
+calculation: mechanical/T-3104
+cases:
+- id: T-3104-V1
+  title: 30 m tank with thin plates
+  kind: hand_calculation
+  source: 12.6/0.46 + 1.9/0.30 = 33.7 h; π·30/10 = 9.4, so 10 points 9.42 m apart; 13·0.942 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 15.0
+      unit: m
+    test_level:
+      value: 14.5
+      unit: m
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+    top_course_height:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      filling_time:
+        value: 33.7246377
+        unit: hour
+        rel_tol: 1.0e-06
+      test_time:
+        value: 57.7246377
+        unit: hour
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 325.15484
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      final_flow:
+        value: 212.057504
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      water_volume:
+        value: 10249.446
+        unit: m**3
+        rel_tol: 1.0e-06
+      settlement_points:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_spacing:
+        value: 9.42477796
+        unit: m
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 12.2522113
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_lines:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-3104-V2
+  title: Large tank with a thick bottom course
+  kind: hand_calculation
+  source: Thirds of 6 m at 0.46, 0.30 and 0.23 m/h; the pump gives 0.40 m/h.
+  inputs:
+    diameter:
+      value: 60.0
+      unit: m
+    shell_height:
+      value: 18.0
+      unit: m
+    test_level:
+      value: 18.0
+      unit: m
+    bottom_thickness:
+      value: 25.0
+      unit: mm
+    top_course_height:
+      value: 2.4
+      unit: m
+    pump_flow:
+      value: 1130.97335529
+      unit: m**3/hour
+    holding_time:
+      value: 48.0
+      unit: hour
+  expect:
+    no_warnings: true
+    results:
+      filling_time:
+        value: 61.0869565
+        unit: hour
+        rel_tol: 1.0e-06
+      test_time:
+        value: 109.086957
+        unit: hour
+        rel_tol: 1.0e-06
+      settlement_points:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_lines:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_flow:
+        value: 650.309679
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+- id: T-3104-V3
+  title: Settlement too uneven
+  kind: hand_calculation
+  source: 15 mm between two points, 12.25 mm allowed.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 15.0
+      unit: m
+    test_level:
+      value: 14.5
+      unit: m
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+    top_course_height:
+      value: 2.4
+      unit: m
+    measured_difference:
+      value: 15.0
+      unit: mm
+    measured_settlement:
+      value: 30.0
+      unit: mm
+  expect:
+    warnings:
+    - stop_filling
+    results:
+      utilization:
+        value: 122.426879
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-3104-B1
+  title: Exactly 50 mm of even settlement
+  kind: boundary
+  source: More than 50 mm has to be reported.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 15.0
+      unit: m
+    test_level:
+      value: 14.5
+      unit: m
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+    top_course_height:
+      value: 2.4
+      unit: m
+    measured_settlement:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-3104-B2
+  title: 'Small tank: never fewer than 8 points'
+  kind: boundary
+  source: π·10/10 = 3.1.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    shell_height:
+      value: 15.0
+      unit: m
+    test_level:
+      value: 14.5
+      unit: m
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+    top_course_height:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      settlement_points:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_lines:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      point_spacing:
+        value: 3.92699082
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-3104-R1
+  title: Water above the shell
+  kind: reject
+  source: 15.5 m in a shell of 15 m.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 15.0
+      unit: m
+    test_level:
+      value: 15.5
+      unit: m
+    bottom_thickness:
+      value: 14.0
+      unit: mm
+    top_course_height:
+      value: 2.4
+      unit: m
+  expect_error: invalid_value

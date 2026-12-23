@@ -1,0 +1,15 @@
+---
+/** Holding time over temperature for stress relief. Slots: T, tau. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Diagram of the holding time for each 25 mm of thickness over the furnace temperature. The time falls from 20 hours at 480 degrees to 1 hour at 600 degrees.">
+  <Defs />
+  <path d="M70 30 V230 H416" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#d5dde0" stroke-width="1"><line x1="70" y1="185" x2="410" y2="185" /><line x1="70" y1="140" x2="410" y2="140" /><line x1="70" y1="95" x2="410" y2="95" /><line x1="70" y1="50" x2="410" y2="50" /></g>
+  <polyline points="70.0,50 127.0,140 184.0,194 241.0,212 298.0,221 393.0,221" fill="none" stroke="#b93a0a" stroke-width="2.5" /><g fill="#b93a0a"><circle cx="70.0" cy="50" r="4" /><circle cx="127.0" cy="140" r="4" /><circle cx="184.0" cy="194" r="4" /><circle cx="241.0" cy="212" r="4" /><circle cx="298.0" cy="221" r="4" /></g>
+  <g class="note"><text x="59.0" y="248">480</text><text x="116.0" y="248">510</text><text x="173.0" y="248">540</text><text x="230.0" y="248">570</text><text x="287.0" y="248">600</text><text x="382.0" y="248">650</text><text x="53" y="189">5</text><text x="46" y="144">10</text><text x="46" y="99">15</text><text x="46" y="54">20</text><text x="250" y="272">°C</text><text x="30" y="20">hours</text></g>
+  <g class="sym"><Sym s={l.T} x={232} y={272} /><Sym s={l.tau} x={72} y={22} /></g>
+</svg>

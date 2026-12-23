@@ -1,0 +1,170 @@
+calculation: mechanical/T-6104
+cases:
+- id: T-6104-P1
+  title: Water tank of 40 ft radius
+  kind: published
+  source: 'Housner (1957), Bulletin of the Seismological Society of America 47, numerical example on pages 33 and
+    34: 280,000 lb impulsive force at 0.1 g.'
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    liquid_level:
+      value: 7.62
+      unit: m
+    specific_gravity: 0.99955
+    impulsive_acceleration: 0.1
+  expect:
+    no_warnings: true
+    results:
+      base_shear:
+        value: 1245.50205
+        unit: kN
+        rel_tol: 0.01
+- id: T-6104-P2
+  title: Shares of the liquid
+  kind: published
+  source: 'Housner (1957), Bulletin of the Seismological Society of America 47, numerical example on pages 33 and
+    34: 0.36 of the liquid moves with the tank and 0.50 sloshes.'
+  inputs:
+    diameter:
+      value: 24.384
+      unit: m
+    liquid_level:
+      value: 7.62
+      unit: m
+    specific_gravity: 1.0
+    impulsive_acceleration: 0.1
+  expect:
+    no_warnings: true
+    results:
+      impulsive_mass:
+        value: 1281.02396
+        unit: t
+        rel_tol: 0.01
+      convective_mass:
+        value: 1779.19994
+        unit: t
+        rel_tol: 0.015
+- id: T-6104-X1
+  title: Against API 650, Appendix E
+  kind: cross_check
+  source: 'Same tank with the formulas of API 650, Appendix E: impulsive share tanh(0.866·D/H)/(0.866·D/H), period
+    1.8·K_s·√D, heights X_c and X_cs.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 0.85
+    impulsive_acceleration: 0.3
+    convective_acceleration: 0.1
+  expect:
+    no_warnings: true
+    results:
+      sloshing_period:
+        value: 6.0068914
+        unit: s
+        rel_tol: 0.01
+      impulsive_mass:
+        value: 3243.67112
+        unit: t
+        rel_tol: 0.001
+      impulsive_height:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      convective_height:
+        value: 6.88686857
+        unit: m
+        rel_tol: 0.001
+      convective_total_height:
+        value: 10.6139261
+        unit: m
+        rel_tol: 0.015
+- id: T-6104-V1
+  title: Pressures integrated over the wall
+  kind: hand_calculation
+  source: Housner's pressures on the wall and the bottom moment under equation 42, integrated numerically.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+    impulsive_acceleration: 0.3
+    convective_acceleration: 0.1
+    combination: srss
+  expect:
+    no_warnings: true
+    results:
+      impulsive_mass:
+        value: 3815.9845
+        unit: t
+        rel_tol: 1.0e-05
+      impulsive_height:
+        value: 4.49999999
+        unit: m
+        rel_tol: 1.0e-05
+      convective_mass:
+        value: 3680.7285
+        unit: t
+        rel_tol: 1.0e-05
+      convective_height:
+        value: 6.88855427
+        unit: m
+        rel_tol: 1.0e-05
+      convective_total_height:
+        value: 10.7417358
+        unit: m
+        rel_tol: 0.0002
+      base_shear:
+        value: 11792.6098
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_moment:
+        value: 56307.1467
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: T-6104-B1
+  title: Height of 1.5 radii
+  kind: boundary
+  source: The last ratio the equations cover.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 1.0
+    impulsive_acceleration: 0.2
+  expect:
+    no_warnings: true
+    results:
+      impulsive_mass:
+        value: 3343.62468
+        unit: t
+        rel_tol: 1.0e-05
+      impulsive_height:
+        value: 5.625
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-6104-R1
+  title: Slender tank
+  kind: reject
+  source: 16 m of liquid with 10 m radius.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: m
+    liquid_level:
+      value: 16.0
+      unit: m
+    specific_gravity: 1.0
+    impulsive_acceleration: 0.2
+  expect_error: out_of_scope

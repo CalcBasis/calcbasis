@@ -9,8 +9,8 @@ TANK_GROUPS = {
         "name": "Tank capacity, volume and mass",
         "name_zh": "储罐容积与重量",
         "description": (
-            "Diameter and height for a capacity, working volume, volume of roofs and bottoms, mass of steel "
-            "and liquid, and pressure on the ground."
+            "Diameter and height for a capacity, working volume, alarm and fill levels, volume of roofs and "
+            "bottoms, mass of steel and liquid, and pressure on the ground."
         ),
     },
     "tank-shells": {
@@ -18,21 +18,25 @@ TANK_GROUPS = {
         "name_zh": "罐壁",
         "description": (
             "Allowable stresses also for hot tanks, course thickness by the 1-foot method, for small tanks "
-            "and with gas pressure, smallest plates, highest liquid level, stress in the water test, and "
-            "movement of the loaded wall."
+            "and with gas pressure, stainless steel, smallest plates, highest liquid level, stress in the "
+            "water test, movement of the loaded wall, openings, and allowable compression by API 620."
         ),
     },
     "tank-bottoms": {
         "name": "Tank bottoms",
         "name_zh": "罐底",
-        "description": ("Bottom plates, their slope and the width of the annular plate under the shell."),
+        "description": (
+            "Bottom plates, their slope, the width of the annular plate under the shell, and filling and "
+            "settlement in the water test."
+        ),
     },
     "tank-roofs": {
         "name": "Tank roofs",
         "name_zh": "罐顶",
         "description": (
-            "Plate thickness of self-supporting cone, dome and umbrella roofs, the compression ring at the "
-            "edge, frangible joints, and the internal pressure that roof and weight allow."
+            "Plate thickness of self-supporting cone, dome and umbrella roofs, rafters, girders and columns "
+            "of supported roofs, the compression ring at the edge, frangible joints, and the internal "
+            "pressure that roof and weight allow."
         ),
     },
     "tank-floating-roofs": {
@@ -66,7 +70,7 @@ TANK_GROUPS = {
         "description": (
             "Design accelerations, sloshing period, moving and sloshing liquid, base shear and overturning "
             "moment, hoop stress, uplift, shell buckling, anchors, wave height, sliding and pipe movements by "
-            "Appendix E of API 650."
+            "Appendix E of API 650, and the model of Housner."
         ),
     },
     "tank-inspection": {
@@ -96,6 +100,21 @@ TANKS = {
             r"C_{net} = A (h_n - h_{min}), \quad h_n = H - h_o",
             r"D = \sqrt{\frac{4 C}{\pi H}} \text{ for a given } H, \quad D = \left( \frac{4 C}{\pi x} \right)^{1/3} \text{ for a given } x = \frac{H}{D}",
             r"m = G \rho_w A H, \quad \rho_w = 1000 \text{ kg/m}^3",
+        ],
+    },
+    "mechanical/T-1002": {
+        "group": "tank-geometry",
+        "slug": "t-1002-fill-levels",
+        "featured_case": "T-1002-P1",
+        "guidance": (
+            "Use this to set the level alarms of a tank that is filled from a pipeline or a ship. Start from "
+            "the level at which the product would run over or touch the roof. Then ask how long your people "
+            "really need to stop the flow, at night and in bad weather. A faster pump needs lower alarms."
+        ),
+        "formulas_latex": [
+            r"v = \frac{f Q}{\frac{\pi}{4} D^2}, \quad h_i = v T_i",
+            r"H_{hh} = H_o - h_1, \quad H_h = H_{hh} - h_2, \quad H_n = H_h - h_3 \quad (\text{one alarm: } H_n = H_{hh} - h_3)",
+            r"V_w = \frac{\pi}{4} D^2 (H_n - H_l), \quad V_f = \frac{\pi}{4} D^2 (H_o - H_n)",
         ],
     },
     "mechanical/T-1004": {
@@ -253,6 +272,24 @@ TANKS = {
             r"t_{req} = \max(t_d, t_t, t_{min}), \quad t_c = t_{req} \text{ with } S_d \text{ for } S_T",
         ],
     },
+    "mechanical/T-2008": {
+        "group": "tank-shells",
+        "slug": "t-2008-stainless-shell",
+        "featured_case": "T-2008-V1",
+        "guidance": (
+            "Use this for tanks of austenitic stainless steel, such as 304L or 316L. Enter the strength of "
+            "the steel at the design temperature, since it drops quickly when the tank gets warm. The water "
+            "test is done cold, so it has its own stress. Run it once for each course, with the height of its "
+            "lower edge."
+        ),
+        "formulas_latex": [
+            r"S_d = \min(0.3 \, T, \; 0.9 \, Y), \quad S_t = 0.9 \, Y_{40}",
+            r"t_d = \frac{4.9 D (H - 0.3) G}{S_d E} + CA, \quad H = H_L - h_c, \quad D, H \text{ in m}, \; t \text{ in mm}, \; S \text{ in MPa}",
+            r"t_t = \frac{4.9 D (H_w - 0.3)}{S_t E}, \quad H_w = H_t - h_c",
+            r"t_{req} = \max(t_d, t_t, t_{min}), \quad \eta = \frac{t_{req}}{t_n}",
+            r"\sigma_d = \frac{4.9 D (H - 0.3) G}{t_n - CA}, \quad \sigma_t = \frac{4.9 D (H_w - 0.3)}{t_n}",
+        ],
+    },
     "mechanical/T-2009": {
         "group": "tank-shells",
         "slug": "t-2009-hydrotest-shell",
@@ -341,6 +378,40 @@ TANKS = {
             r"\eta = \max \left( \frac{A_{min}}{A}, \frac{B_{min}}{B}, \frac{C_{min}}{C}, \frac{E_{min}}{E} \right)",
         ],
     },
+    "mechanical/T-2204": {
+        "group": "tank-shells",
+        "slug": "t-2204-opening-heat-treatment",
+        "featured_case": "T-2204-V1",
+        "guidance": (
+            "Use this when you order the shell plates with nozzles. A nozzle in a thick plate is welded into "
+            "its plate in the shop, and the whole piece goes into the furnace before it is built into the "
+            "tank. This is hard to add later, so check it before the plates are cut. The furnace may run "
+            "cooler if it holds the heat longer."
+        ),
+        "formulas_latex": [
+            r"\text{Flush-type: always. Groups I to IIIA: } NPS \ge 12, \; t > 25 \text{ mm. Groups IV to VI: } NPS > 2, \; t > 13 \text{ mm}",
+            r"\tau = \tau_{25} \, \frac{t}{25 \text{ mm}}",
+            r"\tau_{25} = \begin{cases} 1 \text{ h} & 600 \text{ to } 650 \; {}^\circ\text{C} \\ 2 \text{ h} & 570 \; {}^\circ\text{C} \\ 4 \text{ h} & 540 \; {}^\circ\text{C} \\ 10 \text{ h} & 510 \; {}^\circ\text{C} \\ 20 \text{ h} & 480 \; {}^\circ\text{C} \end{cases}",
+        ],
+    },
+    "mechanical/T-2207": {
+        "group": "tank-shells",
+        "slug": "t-2207-opening-movement",
+        "featured_case": "T-2207-P1",
+        "guidance": (
+            "Use this when a stiff pipe is connected close to the bottom of a large tank. When the tank "
+            "fills, the wall bulges and the nozzle moves out and tips down. Give both values and the three "
+            "stiffnesses to the pipe stress program as the end of the pipe. Connect the pipe after the water "
+            "test, so that the ground has settled."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{1.285}{\sqrt{R t}}, \quad R = \frac{D}{2}, \quad w_0 = \frac{9.8 \cdot 10^{-6} \, G H R^2}{E t} \quad (\text{N, mm})",
+            r"W = W_p + W_T, \quad W_p = w_0 \left[ 1 - e^{-\beta L} \cos(\beta L) - \frac{L}{H} \right], \quad W_T = \alpha R \, \Delta T",
+            r"\theta = w_0 \left\{ \frac{1}{H} - \beta e^{-\beta L} \left[ \cos(\beta L) + \sin(\beta L) \right] \right\}",
+            r"K_R = c_R E d, \quad K_L = c_L E d^3, \quad K_C = c_C E d^3",
+            r"W_R = \frac{F_R}{K_R} - L \tan \frac{M_L}{K_L} + W, \quad \theta_L = \frac{M_L}{K_L} - \arctan \frac{F_R}{L K_R} + \theta, \quad \theta_C = \frac{M_C}{K_C}",
+        ],
+    },
     "mechanical/T-3001": {
         "group": "tank-bottoms",
         "slug": "t-3001-bottom-annular-plate",
@@ -356,6 +427,23 @@ TANKS = {
             r"D_b = D + t_s + 2 a, \quad h = \frac{s D}{2}",
             r"L_f = \frac{215 \, t_b}{\sqrt{H G}}, \quad t_b \text{ in mm}, \; H \text{ in m}",
             r"L_i = \max(600 \text{ mm}, L_f), \quad L = L_i + t_s + a",
+        ],
+    },
+    "mechanical/T-3104": {
+        "group": "tank-bottoms",
+        "slug": "t-3104-water-test-filling",
+        "featured_case": "T-3104-V1",
+        "guidance": (
+            "Use this to plan the water test of a new tank. The water is the first real load on the ground, "
+            "so it goes in slowly and people measure the shell at fixed points. If one side sinks faster than "
+            "its neighbour, stop the pump and ask the foundation engineer. A tank can take a lot of even "
+            "settlement, but little that differs over a short distance."
+        ),
+        "formulas_latex": [
+            r"t_1 < 22 \text{ mm: } 0.46 \text{ m/h below the top course, } 0.30 \text{ m/h in it}; \quad t_1 \ge 22 \text{ mm: } 0.46, \; 0.30, \; 0.23 \text{ m/h in the lower, middle and upper third}",
+            r"T_f = \sum \frac{\Delta h_i}{\min(v_i, Q / A)}, \quad T = T_f + T_h, \quad A = \frac{\pi}{4} D^2, \quad V = A H_t",
+            r"n = \max \left( 8, \left\lceil \frac{\pi D}{10 \text{ m}} \right\rceil \right), \quad s_n = \frac{\pi D}{n}, \quad n_d = \max \left( 4, \left\lceil \frac{\pi D}{20 \text{ m}} \right\rceil \right)",
+            r"\Delta s_a = 13 \text{ mm} \cdot \frac{s_n}{10 \text{ m}}, \quad \eta = \max \left( \frac{\Delta s}{\Delta s_a}, \frac{s}{50 \text{ mm}} \right)",
         ],
     },
     "mechanical/T-4001": {
@@ -485,6 +573,58 @@ TANKS = {
             r"b_{max} = \min(b_s, 2100 \text{ mm}), \quad \eta = \frac{b}{b_{max}}",
             r"t_{req} = \max \left( b \sqrt{\frac{p}{1.5 F_y}}, \; 5 \text{ mm} \right) + CA",
             r"n = \left\lceil \frac{\pi D}{b_{max}} \right\rceil",
+        ],
+    },
+    "mechanical/T-4102": {
+        "group": "tank-roofs",
+        "slug": "t-4102-roof-rafter",
+        "featured_case": "T-4102-V1",
+        "guidance": (
+            "Use this for the rafters of a large tank with columns inside. The load grows towards the shell, "
+            "because the rafters spread like the spokes of a wheel. Take the size of the beam from the steel "
+            "tables. The roof plates hold the top flange only against live load, so the dead load is checked "
+            "with the real distance of the braces."
+        ),
+        "formulas_latex": [
+            r"q(x) = q_1 + k x, \quad k = \frac{2 \pi (p_d + p_a)}{n}, \quad q_1 = k r_1 + m_b g, \quad L = r_2 - r_1",
+            r"R_1 = \frac{q_1 L}{2} + \frac{k L^2}{6}, \quad R_2 = \frac{q_1 L}{2} + \frac{k L^2}{3}, \quad b = \frac{2 \pi r_2}{n}",
+            r"M = R_1 x - \frac{q_1 x^2}{2} - \frac{k x^3}{6}, \quad x = \frac{2 R_1}{q_1 + \sqrt{q_1^2 + 2 k R_1}}, \quad M_d \text{ with } p_a = 0",
+            r"M_p = F_y Z_x, \quad L_p = 1.76 \, r_y \sqrt{\frac{E}{F_y}}, \quad M_a = \frac{M_n}{1.67}, \quad M_n = \begin{cases} M_p & L_b \le L_p \\ \text{linear to } 0.7 F_y S_x & L_b \le L_r \\ F_{cr} S_x & L_b > L_r \end{cases}",
+            r"\eta = \max \left( \frac{M}{M_a}, \frac{M_d}{M_{a,d}} \right)",
+        ],
+    },
+    "mechanical/T-4103": {
+        "group": "tank-roofs",
+        "slug": "t-4103-roof-girder",
+        "featured_case": "T-4103-V1",
+        "guidance": (
+            "Use this for the beams that run from column to column and carry the ends of the rafters. Take "
+            "the end reactions from the rafter calculation. Rafters from both sides rest on the same girder. "
+            "The column load that comes out goes into the column check, together with the weight of the "
+            "column itself."
+        ),
+        "formulas_latex": [
+            r"l = 2 R_g \sin \frac{\pi}{N}, \quad k_o = \left\lceil \frac{n_o}{N} \right\rceil, \quad k_i = \left\lceil \frac{n_i}{N} \right\rceil",
+            r"W = k_o R_o + k_i R_i + m_b g l, \quad P = W",
+            r"M = \frac{l}{8} \left[ k_o R_o \left( 1 + \frac{1}{k_o^2} \right) + k_i R_i \left( 1 + \frac{1}{k_i^2} \right) + m_b g l \right]",
+            r"M_p = F_y Z_x, \quad L_p = 1.76 \, r_y \sqrt{\frac{E}{F_y}}, \quad M_a = \frac{M_n}{1.67}, \quad M_n = \begin{cases} M_p & L_b \le L_p \\ \text{linear to } 0.7 F_y S_x & L_b \le L_r \\ F_{cr} S_x & L_b > L_r \end{cases}",
+            r"\eta = \frac{M}{M_a}",
+        ],
+    },
+    "mechanical/T-4104": {
+        "group": "tank-roofs",
+        "slug": "t-4104-roof-column",
+        "featured_case": "T-4104-V1",
+        "guidance": (
+            "Use this for the columns that stand inside a tank and hold up the roof. They are long and "
+            "slender, so buckling decides and a wider pipe helps more than a thicker one. The foot rests on "
+            "the bottom plate and must be free to slide. Make its base large enough for soft ground."
+        ),
+        "formulas_latex": [
+            r"P = P_r + 7850 \, A L g",
+            r"\lambda = \frac{K L}{r_c}, \quad \frac{L}{r_c} \le 180, \quad r_{min} = \frac{L}{180}",
+            r"F_e = \frac{\pi^2 E}{\lambda^2}, \quad F_{cr} = \begin{cases} 0.658^{F_y / F_e} F_y & F_y / F_e \le 2.25 \\ 0.877 F_e & F_y / F_e > 2.25 \end{cases}",
+            r"P_a = \frac{F_{cr} A}{1.67}, \quad \eta = \frac{P}{P_a}, \quad A_b = \frac{P}{q_a}",
         ],
     },
     "mechanical/T-4201": {
@@ -967,6 +1107,24 @@ TANKS = {
             r"y_u = \frac{12.1 F_y L^2}{t_b}, \quad F_y \text{ in MPa}, \; L \text{ in m}, \; t_b, y_u \text{ in mm}",
         ],
     },
+    "mechanical/T-6104": {
+        "group": "tank-seismic",
+        "slug": "t-6104-housner-model",
+        "featured_case": "T-6104-V1",
+        "guidance": (
+            "Use this to understand how the liquid pushes in an earthquake, or for a stiff concrete tank that "
+            "no tank code covers. Part of the liquid moves with the walls, the rest sloshes slowly on top. "
+            "The two need two different accelerations. For steel oil tanks take the rules of API 650 instead."
+        ),
+        "formulas_latex": [
+            r"a = \sqrt{3} \, \frac{R}{h}, \quad b = \sqrt{\frac{27}{8}} \, \frac{h}{R}, \quad R = \frac{D}{2}, \quad m = 1000 \, G \pi R^2 h",
+            r"M_0 = m \, \frac{\tanh a}{a}, \quad M_1 = m \, \frac{1}{4} \left( \frac{11}{12} \right)^2 \sqrt{\frac{27}{8}} \, \frac{R}{h} \tanh b",
+            r"T_1 = \frac{2 \pi}{\omega}, \quad \omega^2 = \frac{g}{R} \sqrt{\frac{27}{8}} \tanh b",
+            r"h_0 = \frac{3}{8} h, \quad h_1 = h \left[ 1 - \frac{\cosh b - 1}{b \sinh b} \right]",
+            r"h_{0,t} = \frac{3}{8} h \left[ 1 + \frac{4}{3} \left( \frac{a}{\tanh a} - 1 \right) \right], \quad h_{1,t} = h \left[ 1 - \frac{\cosh b - 347/176}{b \sinh b} \right]",
+            r"V = M_0 g a_0 + M_1 g a_1 \quad \text{or} \quad V = \sqrt{(M_0 g a_0)^2 + (M_1 g a_1)^2}",
+        ],
+    },
     "mechanical/T-7001": {
         "group": "tank-inspection",
         "slug": "t-7001-in-service-shell-thickness",
@@ -1140,6 +1298,24 @@ TANKS = {
             r"\eta = \max \frac{e}{e_{max}}",
         ],
     },
+    "mechanical/T-9102": {
+        "group": "tank-shells",
+        "slug": "t-9102-api620-compression",
+        "featured_case": "T-9102-V2",
+        "guidance": (
+            "Use this for tanks with some gas pressure and curved walls, where one part of the wall is pushed "
+            "together. This happens at the knuckle of the roof or in a shell under its own weight. A thin "
+            "wall buckles long before the steel yields. Get the two forces per length from the membrane "
+            "forces of the wall first."
+        ),
+        "formulas_latex": [
+            r"s_i = \frac{T_i}{t - c}, \quad \rho = \frac{t - c}{R}, \quad R = R_2 \text{ along the meridian}, \; R_1 \text{ around the tank}",
+            r"S_{cs} = \begin{cases} 1\,800\,000 \, \rho \text{ psi} & \rho < 0.00667 \\ 10\,150 + 277\,400 \, \rho \text{ psi} & \rho \le 0.0175 \\ 15\,000 \text{ psi} & \rho > 0.0175 \end{cases}",
+            r"\frac{s_l + 0.8 s_s}{S_{cs}} \le 1, \quad \frac{1.8 s_s}{S_{cs}} \le 1 \quad (\text{compression in both directions})",
+            r"M = \frac{s_c}{15\,000 \text{ psi}}, \quad N = \frac{s_t}{S_{ts}}, \quad N^2 + M N + M^2 = 1 \quad (\text{tension and compression})",
+            r"S_{ca} = \min(S_{cs}, \; M(N) \cdot 15\,000 \text{ psi}), \quad S_{ta} = \min(N(M), E) \, S_{ts}",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
@@ -1165,6 +1341,7 @@ TANK_SYMBOLS = {
     "H/D": r"H / D",
     "H_13": r"H_{13}",
     "H_TS": r"H_{TS}",
+    "H_hh": r"H_{hh}",
     "H_in": r"H_{in}",
     "H_max": r"H_{max}",
     "H_min": r"H_{min}",
@@ -1177,6 +1354,7 @@ TANK_SYMBOLS = {
     "M_DL": r"M_{DL}",
     "M_DLR": r"M_{DLR}",
     "M_Pi": r"M_{Pi}",
+    "M_a,d": r"M_{a,d}",
     "M_rw": r"M_{rw}",
     "NPS_min": r"NPS_{min}",
     "N_min": r"N_{min}",
@@ -1186,15 +1364,21 @@ TANK_SYMBOLS = {
     "P_all": r"P_{all}",
     "P_fe": r"P_{fe}",
     "P_max": r"P_{max}",
+    "Q_end": r"Q_{end}",
+    "Q_max": r"Q_{max}",
     "RT_bc": r"RT_{bc}",
     "RT_ip": r"RT_{ip}",
     "RT_req": r"RT_{req}",
     "R_wi": r"R_{wi}",
     "S_D1": r"S_{D1}",
     "S_DS": r"S_{DS}",
+    "S_ca": r"S_{ca}",
+    "S_cs": r"S_{cs}",
     "S_du": r"S_{du}",
     "S_dy": r"S_{dy}",
+    "S_ta": r"S_{ta}",
     "S_ti": r"S_{ti}",
+    "S_ts": r"S_{ts}",
     "S_tu": r"S_{tu}",
     "S_ty": r"S_{ty}",
     "T_req": r"T_{req}",
@@ -1206,18 +1390,24 @@ TANK_SYMBOLS = {
     "W_rs": r"W_{rs}",
     "X_cs": r"X_{cs}",
     "X_is": r"X_{is}",
+    "Y_40": r"Y_{40}",
     "Z_61": r"Z_{61}",
     "Z_req": r"Z_{req}",
     "b_max": r"b_{max}",
+    "h_0,t": r"h_{0,t}",
+    "h_1,t": r"h_{1,t}",
     "h_min": r"h_{min}",
     "h_rec": r"h_{rec}",
     "h_req": r"h_{req}",
     "n_min": r"n_{min}",
+    "r_min": r"r_{min}",
     "r_r/D": r"r_r / D",
+    "r_ts": r"r_{ts}",
     "s_min": r"s_{min}",
     "t_1min": r"t_{1min}",
     "t_bmin": r"t_{bmin}",
     "t_cz": r"t_{cz}",
+    "t_lim": r"t_{lim}",
     "t_max": r"t_{max}",
     "t_min": r"t_{min}",
     "t_req": r"t_{req}",
@@ -1228,15 +1418,21 @@ TANK_SYMBOLS = {
     "w_int": r"w_{int}",
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
+    "ΔT": r"\Delta T",
     "Δh": r"\Delta h",
     "Δp_F": r"\Delta p_F",
     "Δp_V": r"\Delta p_V",
+    "Δs": r"\Delta s",
+    "Δs_a": r"\Delta s_a",
     "Δt": r"\Delta t",
+    "α": r"\alpha",
     "δ_s": r"\delta_s",
     "η": r"\eta",
     "η_1": r"\eta_1",
     "η_2": r"\eta_2",
     "θ": r"\theta",
+    "θ_C": r"\theta_C",
+    "θ_L": r"\theta_L",
     "λ": r"\lambda",
     "μ": r"\mu",
     "μ_req": r"\mu_{req}",
@@ -1255,5 +1451,7 @@ TANK_SYMBOLS = {
     "σ_s": r"\sigma_s",
     "σ_t": r"\sigma_t",
     "σ_v": r"\sigma_v",
+    "τ": r"\tau",
+    "τ_25": r"\tau_{25}",
     "ψ": r"\psi",
 }

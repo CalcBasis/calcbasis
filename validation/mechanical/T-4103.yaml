@@ -1,0 +1,324 @@
+calculation: mechanical/T-4103
+cases:
+- id: T-4103-V1
+  title: Ring of 8 girders at 7 m
+  kind: hand_calculation
+  source: 6 rafters outside and 3 inside for each girder of 5.357 m.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    ring_radius:
+      value: 7.0
+      unit: m
+    girders: 8
+    outer_rafters: 48
+    outer_reaction:
+      value: 8.0
+      unit: kN
+    inner_rafters: 24
+    inner_reaction:
+      value: 9.0
+      unit: kN
+    unbraced_length:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span:
+        value: 5.35756805
+        unit: m
+        rel_tol: 1.0e-06
+      girder_load:
+        value: 77.2171793
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 77.2171793
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 54.6140527
+        unit: kN*m
+        rel_tol: 1.0e-06
+      allowable_moment:
+        value: 94.011976
+        unit: kN*m
+        rel_tol: 0.001
+      utilization:
+        value: 58.0926548
+        unit: percent
+        rel_tol: 0.001
+- id: T-4103-V2
+  title: No braces and no inner rafters
+  kind: hand_calculation
+  source: L_b is the full span.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    ring_radius:
+      value: 7.0
+      unit: m
+    girders: 8
+    outer_rafters: 48
+    outer_reaction:
+      value: 8.0
+      unit: kN
+    inner_rafters: 0
+    inner_reaction:
+      value: 0.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 34.5231725
+        unit: kN*m
+        rel_tol: 1.0e-06
+      allowable_moment:
+        value: 58.2507328
+        unit: kN*m
+        rel_tol: 0.001
+- id: T-4103-X1
+  title: One rafter in the middle
+  kind: cross_check
+  source: P·l/4 + m·g·l²/8 for a single load.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    ring_radius:
+      value: 7.0
+      unit: m
+    girders: 8
+    outer_rafters: 8
+    outer_reaction:
+      value: 20.0
+      unit: kN
+    inner_rafters: 0
+    inner_reaction:
+      value: 0.0
+      unit: kN
+    unbraced_length:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 28.2726764
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: T-4103-B1
+  title: Girder overloaded
+  kind: boundary
+  source: Six times the reaction.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    ring_radius:
+      value: 7.0
+      unit: m
+    girders: 8
+    outer_rafters: 48
+    outer_reaction:
+      value: 48.0
+      unit: kN
+    inner_rafters: 24
+    inner_reaction:
+      value: 9.0
+      unit: kN
+    unbraced_length:
+      value: 1.5
+      unit: m
+  expect:
+    warnings:
+    - girder_overloaded
+    results:
+      girder_load:
+        value: 317.217179
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4103-B2
+  title: '49 rafters: one girder gets 7'
+  kind: boundary
+  source: 49/8 is rounded up.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    ring_radius:
+      value: 7.0
+      unit: m
+    girders: 8
+    outer_rafters: 49
+    outer_reaction:
+      value: 8.0
+      unit: kN
+    inner_rafters: 24
+    inner_reaction:
+      value: 9.0
+      unit: kN
+    unbraced_length:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      girder_load:
+        value: 85.2171793
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4103-R1
+  title: Inner rafters without a load
+  kind: reject
+  source: 24 rafters, but no reaction.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    ring_radius:
+      value: 7.0
+      unit: m
+    girders: 8
+    outer_rafters: 48
+    outer_reaction:
+      value: 8.0
+      unit: kN
+    inner_rafters: 24
+    inner_reaction:
+      value: 0.0
+      unit: kN
+    unbraced_length:
+      value: 1.5
+      unit: m
+  expect_error: invalid_value

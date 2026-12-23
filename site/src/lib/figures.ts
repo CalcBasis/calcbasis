@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
@@ -2280,6 +2280,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', H: 'H', hn: 'h_n', ho: 'h_o', hmin: 'h_min' },
     caption: 'The working volume lies between the lowest level and the normal fill level. The height above it is kept free as a guard against overfilling.',
   },
+  'mechanical/T-1002': {
+    figure: 'tank-alarms', title: 'Levels above each other',
+    labels: { D: 'D', Ho: 'H_o', Hhh: 'H_hh', Hh: 'H_h', Hn: 'H_n', Hl: 'H_l', Q: 'Q' },
+    caption: 'Each step gives the time for one action before the tank runs over.',
+  },
   'mechanical/T-1004': {
     figure: 'tank-shapes', title: 'Cone, dome and single slope',
     labels: { D: 'D', h: 'h', th: 'θ', R: 'R', V: 'V' },
@@ -2325,6 +2330,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', HL: 'H', t1: 't_req' },
     caption: 'Plate thickness is drawn much too large. The bottom course carries the whole height of liquid at the design temperature.',
   },
+  'mechanical/T-2008': {
+    figure: 'tank-courses', title: 'One course of a stainless shell',
+    labels: { D: 'D', HL: 'H_L', z: 'h_c', t: 't_n' },
+    caption: 'Plate thickness is drawn much too large. The liquid above the lower edge of the red course decides its thickness.',
+  },
   'mechanical/T-2009': {
     figure: 'tank-courses', title: 'Shell filled with test water',
     labels: { D: 'D', HL: 'H_t', W: 'W_i', t: 't_i' },
@@ -2350,10 +2360,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { A: 'A', B: 'B', C: 'C', E: 'E' },
     caption: 'View of a course with a reinforced opening and a second one. Heavy lines are the welds of the shell.',
   },
+  'mechanical/T-2204': {
+    figure: 'tank-holding-time', title: 'Furnace temperature and time',
+    labels: { T: 'θ', tau: 'τ_25' },
+    caption: 'Hours for each 25 mm of plate. A cooler furnace needs much more time.',
+  },
+  'mechanical/T-2207': {
+    figure: 'tank-nozzle-move', title: 'Nozzle on a full tank',
+    labels: { L: 'L', H: 'H', W: 'W', th: 'θ', F: 'F_R', M: 'M_L' },
+    caption: 'The dashed line is the wall of the full tank, with the bulge drawn much too large. The bottom holds the wall back.',
+  },
   'mechanical/T-3001': {
     figure: 'tank-bottom-edge', title: 'Edge of the tank bottom',
     labels: { L: 'L', Li: 'L_i', a: 'a', ts: 't_s', tb: 't_b', H: 'H' },
     caption: 'The ring of thicker plate reaches from the outside edge to under the thin bottom plates. Plate thickness is drawn much too large.',
+  },
+  'mechanical/T-3104': {
+    figure: 'tank-water-test', title: 'Filling the tank with water',
+    labels: { D: 'D', Ht: 'H_t', Hs: 'H_s', hn: 'h_n', Q: 'Q', sn: 's_n', ds: 'Δ s' },
+    caption: 'Left the tank with the test water, right the points around the shell where the settlement is measured.',
   },
   'mechanical/T-4001': {
     figure: 'tank-roof', title: 'Cone roof under load',
@@ -2389,6 +2414,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tank-rafters', title: 'Roof plate on its rafters',
     labels: { b: 'b', D: 'D', th: 't_h', p: 'p' },
     caption: 'Rafters run from the shell to a ring of girders. The plate spans between them.',
+  },
+  'mechanical/T-4102': {
+    figure: 'tank-rafter-load', title: 'One rafter and its load',
+    labels: { r1: 'r_1', r2: 'r_2', b: 'b', R1: 'R_1', R2: 'R_2', M: 'M' },
+    caption: 'Left the strip of roof that one rafter carries. Right the load on it, which grows towards the shell, and the bending moment.',
+  },
+  'mechanical/T-4103': {
+    figure: 'tank-girder-ring', title: 'Ring of girders on columns',
+    labels: { Rg: 'R_g', l: 'l', Ro: 'R_o', P: 'P', M: 'M' },
+    caption: 'Left the girders from above, right one girder with the rafters that rest on it.',
+  },
+  'mechanical/T-4104': {
+    figure: 'tank-roof-column', title: 'Column under the roof',
+    labels: { L: 'L', Pr: 'P_r', P: 'P', Ab: 'A_b' },
+    caption: 'The dashed line shows how the column buckles. The base spreads the load on the ground.',
   },
   'mechanical/T-4201': {
     figure: 'tank-floating-roof', title: 'Pontoon roof',
@@ -2525,6 +2565,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { L: 'L', ta: 't_b', y: 'u_1' },
     caption: 'A tank without anchors lifts on one side, and the pipes there have to follow. The uplift is drawn much too large.',
   },
+  'mechanical/T-6104': {
+    figure: 'tank-seismic', title: 'Two masses for the liquid',
+    labels: { D: 'D', H: 'h', Wi: 'M_0', Wc: 'M_1', Xi: 'h_0', Xc: 'h_1', V: 'V', M: 'M_w' },
+    caption: 'One part of the liquid moves as if fixed to the wall, the other as if held by springs.',
+  },
   'mechanical/T-7001': {
     figure: 'tank-courses', title: 'Course of an old tank',
     labels: { D: 'D', H: 'H', t: 't_1' },
@@ -2574,6 +2619,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tank-shape-errors', title: 'Errors of shape',
     labels: { D: 'D', H: 'H_s', p: 'e_p', r: 'e_r', v: 'e_v', h: 'e_h' },
     caption: 'Lean of the shell, error of the radius, peaking at a vertical weld and banding at a horizontal weld. All drawn much too large.',
+  },
+  'mechanical/T-9102': {
+    figure: 'tank-wall-panel', title: 'Piece of a curved wall',
+    labels: { T1: 'T_1', T2: 'T_2', R1: 'R_1', R2: 'R_2', t: 't' },
+    caption: 'Forces per length along the meridian and around the tank, drawn as tension. Compression has the minus sign.',
   },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
