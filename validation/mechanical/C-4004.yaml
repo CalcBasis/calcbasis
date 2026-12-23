@@ -1,0 +1,160 @@
+calculation: mechanical/C-4004
+cases:
+- id: C-4004-V1
+  title: C25/30 with 250 kPa
+  kind: hand_calculation
+  source: f_ctd = 0.8·0.7·2.565/1.5 = 0.958 MPa; Table 3.1 prints 1.8 MPa for the 5 % value.
+  inputs:
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    ground_pressure:
+      value: 250.0
+      unit: kPa
+    overhang:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_height:
+        value: 416.469003
+        unit: mm
+        rel_tol: 1.0e-06
+      height_per_overhang:
+        value: 1.04117251
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_tension:
+        value: 0.96
+        unit: MPa
+        rel_tol: 0.005
+      utilization:
+        value: 83.2938006
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_overhang:
+        value: 480.227817
+        unit: mm
+        rel_tol: 1.0e-06
+      simple_height:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4004-V2
+  title: Footing that is too low
+  kind: hand_calculation
+  source: C20/25 with 600 kPa.
+  inputs:
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    ground_pressure:
+      value: 600.0
+      unit: kPa
+    overhang:
+      value: 500.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+  expect:
+    warnings:
+    - too_low
+    results:
+      required_height:
+        value: 868.763677
+        unit: mm
+        rel_tol: 1.0e-06
+      spread_angle:
+        value: 60.0782601
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-4004-V3
+  title: National values
+  kind: hand_calculation
+  source: α_ct = 1.0 and γ_c = 1.2.
+  inputs:
+    concrete_strength:
+      value: 16.0
+      unit: MPa
+    ground_pressure:
+      value: 300.0
+      unit: kPa
+    overhang:
+      value: 300.0
+      unit: mm
+    tension_factor:
+      value: 1.0
+      unit: '1'
+    concrete_partial_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    results:
+      required_height:
+        value: 317.637107
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4004-B1
+  title: Pressure at which the simple rule is exact
+  kind: boundary
+  source: 'From n = 2: σ_gd = f_ctd·1.7²/3.'
+  inputs:
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    ground_pressure:
+      value: 1041.69868003
+      unit: kPa
+    overhang:
+      value: 400.0
+      unit: mm
+  expect:
+    results:
+      required_height:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height_per_overhang:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4004-B2
+  title: C60/75
+  kind: boundary
+  source: f_ctm = 2.12·ln 7.8 above C50.
+  inputs:
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+    ground_pressure:
+      value: 300.0
+      unit: kPa
+    overhang:
+      value: 400.0
+      unit: mm
+  expect:
+    results:
+      design_tension:
+        value: 1.62577046
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4004-R1
+  title: Concrete below C12
+  kind: reject
+  source: Outside the standard.
+  inputs:
+    concrete_strength:
+      value: 8.0
+      unit: MPa
+    ground_pressure:
+      value: 300.0
+      unit: kPa
+    overhang:
+      value: 400.0
+      unit: mm
+  expect_error: out_of_scope

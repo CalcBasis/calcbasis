@@ -1,0 +1,219 @@
+calculation: mechanical/C-1202
+cases:
+- id: C-1202-V1
+  title: Automatic hammer in sand
+  kind: hand_calculation
+  source: '15·80/60 = 20 and 0.95 for 8 m of rods: 19; √(101.325/60).'
+  inputs:
+    blow_count:
+      value: 15.0
+      unit: '1'
+    hammer_energy:
+      value: 80.0
+      unit: percent
+    overburden:
+      value: 60.0
+      unit: kPa
+    rod_length:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      energy_count:
+        value: 19.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      overburden_factor:
+        value: 1.29951914
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 24.6908637
+        unit: '1'
+        rel_tol: 1.0e-06
+      rod_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_factor:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1202-V2
+  title: Logarithmic rule
+  kind: hand_calculation
+  source: 'FHWA GEC 12, equation 5-3: 0.77·lg(40/2) at 2 ksf.'
+  inputs:
+    blow_count:
+      value: 24.0
+      unit: '1'
+    hammer_energy:
+      value: 60.0
+      unit: percent
+    overburden:
+      value: 95.76051796
+      unit: kPa
+    method: logarithm
+  expect:
+    no_warnings: true
+    results:
+      overburden_factor:
+        value: 1.0017931
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 24.0430343
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1202-V3
+  title: Wide borehole, short rods, another sampler, clay
+  kind: hand_calculation
+  source: 10·45/60·1.15·1.2·0.75 = 7.7625; (p_a/80)^1.
+  inputs:
+    blow_count:
+      value: 10.0
+      unit: '1'
+    hammer_energy:
+      value: 45.0
+      unit: percent
+    overburden:
+      value: 80.0
+      unit: kPa
+    rod_length:
+      value: 3.5
+      unit: m
+    sampler_factor:
+      value: 1.2
+      unit: '1'
+    exponent:
+      value: 1.0
+      unit: '1'
+    borehole: 200_mm
+  expect:
+    results:
+      energy_count:
+        value: 7.7625
+        unit: '1'
+        rel_tol: 1.0e-06
+      overburden_factor:
+        value: 1.2665625
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 9.83169141
+        unit: '1'
+        rel_tol: 1.0e-06
+      borehole_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1202-B1
+  title: One atmosphere
+  kind: boundary
+  source: Factor 1 for any exponent.
+  inputs:
+    blow_count:
+      value: 20.0
+      unit: '1'
+    hammer_energy:
+      value: 60.0
+      unit: percent
+    overburden:
+      value: 101.325
+      unit: kPa
+  expect:
+    results:
+      overburden_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1202-B2
+  title: Close to the ground
+  kind: boundary
+  source: √(101.325/10) is above 2.
+  inputs:
+    blow_count:
+      value: 10.0
+      unit: '1'
+    hammer_energy:
+      value: 60.0
+      unit: percent
+    overburden:
+      value: 10.0
+      unit: kPa
+  expect:
+    results:
+      overburden_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      unlimited_factor:
+        value: 3.18315881
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1202-B3
+  title: Rods of 4, 6 and 10 m start the next row
+  kind: boundary
+  source: 4 m gives 0.85.
+  inputs:
+    blow_count:
+      value: 10.0
+      unit: '1'
+    hammer_energy:
+      value: 60.0
+      unit: percent
+    overburden:
+      value: 101.325
+      unit: kPa
+    rod_length:
+      value: 4.0
+      unit: m
+  expect:
+    results:
+      rod_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1202-R1
+  title: No soil above
+  kind: reject
+  source: Zero stress.
+  inputs:
+    blow_count:
+      value: 10.0
+      unit: '1'
+    hammer_energy:
+      value: 60.0
+      unit: percent
+    overburden:
+      value: 0.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-1202-R2
+  title: Too much energy
+  kind: reject
+  source: 120 % is not possible.
+  inputs:
+    blow_count:
+      value: 10.0
+      unit: '1'
+    hammer_energy:
+      value: 120.0
+      unit: percent
+    overburden:
+      value: 50.0
+      unit: kPa
+  expect_error: out_of_scope

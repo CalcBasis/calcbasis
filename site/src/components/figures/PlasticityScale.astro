@@ -1,0 +1,16 @@
+---
+/** Water content axis with the states of a clay. Slots: w, wp, wl, ip. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 258" role="img" aria-label="A scale of the water content from hard to fluid, with the plastic and the liquid limit.">
+  <Defs />
+  <rect x="30" y="90" width="80" height="60" fill="#b99f68" stroke="#14232b" stroke-width="1.5" /><text x="70.0" y="125" text-anchor="middle" font-size="13" fill="#3a4a52">hard</text><rect x="110" y="90" width="50" height="60" fill="#cdb67f" stroke="#14232b" stroke-width="1.5" /><text x="135.0" y="125" text-anchor="middle" font-size="13" fill="#3a4a52">stiff</text><rect x="160" y="90" width="100" height="60" fill="#dccb9d" stroke="#14232b" stroke-width="1.5" /><text x="210.0" y="125" text-anchor="middle" font-size="13" fill="#3a4a52">plastic</text><rect x="260" y="90" width="50" height="60" fill="#d5dcd6" stroke="#14232b" stroke-width="1.5" /><text x="285.0" y="125" text-anchor="middle" font-size="13" fill="#3a4a52">soft</text><rect x="310" y="90" width="100" height="60" fill="#cfe3ee" stroke="#14232b" stroke-width="1.5" /><text x="360.0" y="125" text-anchor="middle" font-size="13" fill="#3a4a52">fluid</text>
+  <path d="M110 70 V176 M310 70 V176" stroke="#14232b" stroke-width="2" /><path d="M20 190 H424" stroke="#14232b" stroke-width="1.5" marker-end="url(#ah)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="112" y1="60" x2="308" y2="60" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <path d="M215 222 V156" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <text x="424" y="212" text-anchor="end" font-size="13" fill="#3a4a52">more water</text>
+  <g class="sym"><Sym s={l.ip} x={200} y={48} /><Sym s={l.wp} x={98} y={210} /><Sym s={l.wl} x={298} y={210} /></g><g class="sym load"><Sym s={l.w} x={208} y={244} /></g>
+</svg>

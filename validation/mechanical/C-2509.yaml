@@ -1,0 +1,144 @@
+calculation: mechanical/C-2509
+cases:
+- id: C-2509-V1
+  title: Footing above the water table
+  kind: hand_calculation
+  source: 800·tan 30°/1.25 + 0.3·200 kN.
+  inputs:
+    base: above_water
+    shear:
+      value: 300.0
+      unit: kN
+    vertical_load:
+      value: 800.0
+      unit: kN
+    interface_angle:
+      value: 30.0
+      unit: deg
+    passive_resistance:
+      value: 200.0
+      unit: kN
+  expect:
+    warnings:
+    - contact_needed
+    results:
+      resistance:
+        value: 429.504172
+        unit: kN
+        rel_tol: 1.0e-06
+      base_resistance:
+        value: 369.504172
+        unit: kN
+        rel_tol: 1.0e-06
+      passive_part:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.8479827
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2509-V2
+  title: Footing on clay below the water table
+  kind: hand_calculation
+  source: 6·70/1.4 = 300 kN.
+  inputs:
+    base: below_water
+    shear:
+      value: 250.0
+      unit: kN
+    area:
+      value: 6.0
+      unit: m**2
+    undrained_strength:
+      value: 70.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      missing_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-2509-V3
+  title: Footing that slides, national factor
+  kind: hand_calculation
+  source: 500·tan 25°/1.0 is below 260 kN.
+  inputs:
+    base: above_water
+    shear:
+      value: 260.0
+      unit: kN
+    vertical_load:
+      value: 500.0
+      unit: kN
+    interface_angle:
+      value: 25.0
+      unit: deg
+    friction_partial_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - sliding
+    results:
+      missing_resistance:
+        value: 26.8461709
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2509-B1
+  title: Shear force equal to the resistance
+  kind: boundary
+  source: 100 %, no warning.
+  inputs:
+    base: below_water
+    shear:
+      value: 300.0
+      unit: kN
+    area:
+      value: 6.0
+      unit: m**2
+    undrained_strength:
+      value: 70.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2509-R1
+  title: Base above water without the friction angle
+  kind: reject
+  source: Expression 5.1 needs it.
+  inputs:
+    base: above_water
+    shear:
+      value: 300.0
+      unit: kN
+    vertical_load:
+      value: 800.0
+      unit: kN
+  expect_error: missing_input
+- id: C-2509-R2
+  title: Base below water without the strength
+  kind: reject
+  source: 5.4.1.1(4) needs it.
+  inputs:
+    base: below_water
+    shear:
+      value: 300.0
+      unit: kN
+    area:
+      value: 6.0
+      unit: m**2
+  expect_error: missing_input

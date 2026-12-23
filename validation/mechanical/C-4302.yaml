@@ -1,0 +1,289 @@
+calculation: mechanical/C-4302
+cases:
+- id: C-4302-V1
+  title: Column inside a slab, moment along one side
+  kind: cross_check
+  source: W_1 as the integral of the distance along the perimeter.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    moment_1:
+      value: 80.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 1.20879743
+        unit: '1'
+        rel_tol: 1.0e-06
+      perimeter_modulus:
+        value: 1582654.82
+        unit: mm**2
+        rel_tol: 1.0e-06
+      basic_perimeter:
+        value: 3913.27412
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.633333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 0.926690075
+        unit: MPa
+        rel_tol: 1.0e-06
+      rough_beta:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4302-V2
+  title: The same column, moment along the other side
+  kind: cross_check
+  source: Sides swapped.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    moment_2:
+      value: 80.0
+      unit: kN*m
+  expect:
+    results:
+      beta:
+        value: 1.18237737
+        unit: '1'
+        rel_tol: 1.0e-06
+      perimeter_modulus:
+        value: 1501991.12
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4302-V3
+  title: Two moments
+  kind: hand_calculation
+  source: e = 100 and 50 mm; sides of the perimeter 1200 and 1100 mm.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    moment_1:
+      value: 60.0
+      unit: kN*m
+    moment_2:
+      value: 30.0
+      unit: kN*m
+  expect:
+    results:
+      beta:
+        value: 1.18000517
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4302-V4
+  title: Round column of 400 mm
+  kind: cross_check
+  source: 1 + 0.6·e·u_1/W_1 with W_1 of the circle by integration.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    moment_1:
+      value: 60.0
+      unit: kN*m
+    column_shape: circle
+  expect:
+    results:
+      beta:
+        value: 1.15707963
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_perimeter:
+        value: 3769.91118
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4302-V5
+  title: Edge column with a moment along the edge
+  kind: cross_check
+  source: W_1 as the integral of the distance from the middle line.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 400.0
+      unit: kN
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    moment_2:
+      value: 40.0
+      unit: kN*m
+    place: edge
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 1.25787058
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_perimeter:
+        value: 1956.63706
+        unit: mm
+        rel_tol: 1.0e-06
+      basic_perimeter:
+        value: 2256.63706
+        unit: mm
+        rel_tol: 1.0e-06
+      perimeter_modulus:
+        value: 971327.412
+        unit: mm**2
+        rel_tol: 1.0e-06
+      rough_beta:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4302-V6
+  title: Corner column
+  kind: hand_calculation
+  source: u_1 = 600 + 200·π, u_r = 300 + 200·π.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 250.0
+      unit: kN
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    place: corner
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 1.32316494
+        unit: '1'
+        rel_tol: 1.0e-06
+      rough_beta:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4302-B1
+  title: Centred load
+  kind: boundary
+  source: No moment, no factor.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4302-B2
+  title: Large corner column
+  kind: boundary
+  source: 1.5·d = 300 mm caps the reduced perimeter at c = 600 mm.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 250.0
+      unit: kN
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 700.0
+      unit: mm
+    place: corner
+  expect:
+    results:
+      reduced_perimeter:
+        value: 1228.31853
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4302-R1
+  title: Round column at the edge
+  kind: reject
+  source: No rule in EN 1992.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_shape: circle
+    place: edge
+  expect_error: out_of_scope
+- id: C-4302-R2
+  title: Rectangle with one side
+  kind: reject
+  source: Both sides are needed.
+  inputs:
+    effective_depth:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 600.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+  expect_error: missing_input

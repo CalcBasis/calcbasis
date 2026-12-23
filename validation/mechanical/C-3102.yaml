@@ -1,0 +1,274 @@
+calculation: mechanical/C-3102
+cases:
+- id: C-3102-V1
+  title: Example 8-2 of the FHWA manual, end of construction
+  kind: published
+  source: 'FHWA NHI-06-089, Example 8-2: 0.130 in. The manual rounds the factors.'
+  inputs:
+    pressure:
+      value: 95.76051796
+      unit: kPa
+    overburden:
+      value: 16.5186893481
+      unit: kPa
+    width:
+      value: 1.8288
+      unit: m
+    length:
+      value: 7.3152
+      unit: m
+    soil_unit_weight:
+      value: 19.439573651
+      unit: kN/m**3
+    modulus_source: spt_or_cpt
+    layers:
+    - thickness:
+        value: 0.9144
+        unit: m
+      modulus:
+        value: 9.576051796
+        unit: MPa
+    - thickness:
+        value: 1.524
+        unit: m
+      modulus:
+        value: 28.728155388
+        unit: MPa
+    - thickness:
+        value: 7.62
+        unit: m
+      modulus:
+        value: 78.1405826554
+        unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 3.302
+        unit: mm
+        rel_tol: 0.01
+      peak_factor:
+        value: 0.64
+        unit: '1'
+        rel_tol: 0.002
+      embedment_factor:
+        value: 0.896
+        unit: '1'
+        rel_tol: 0.001
+      modulus_factor:
+        value: 1.42
+        unit: '1'
+        rel_tol: 0.003
+      peak_depth:
+        value: 1.2192
+        unit: m
+        rel_tol: 1.0e-06
+      influence_depth:
+        value: 4.8768
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3102-V2
+  title: The same footing after one year
+  kind: published
+  source: 'FHWA NHI-06-089, Example 8-2: 0.156 in.'
+  inputs:
+    pressure:
+      value: 95.76051796
+      unit: kPa
+    overburden:
+      value: 16.5186893481
+      unit: kPa
+    width:
+      value: 1.8288
+      unit: m
+    length:
+      value: 7.3152
+      unit: m
+    soil_unit_weight:
+      value: 19.439573651
+      unit: kN/m**3
+    modulus_source: spt_or_cpt
+    time:
+      value: 1.0
+      unit: year
+    layers:
+    - thickness:
+        value: 0.9144
+        unit: m
+      modulus:
+        value: 9.576051796
+        unit: MPa
+    - thickness:
+        value: 1.524
+        unit: m
+      modulus:
+        value: 28.728155388
+        unit: MPa
+    - thickness:
+        value: 7.62
+        unit: m
+      modulus:
+        value: 78.1405826554
+        unit: MPa
+  expect:
+    results:
+      settlement:
+        value: 3.9624
+        unit: mm
+        rel_tol: 0.01
+      time_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      settlement_at_start:
+        value: 3.302
+        unit: mm
+        rel_tol: 0.01
+- id: C-3102-V3
+  title: Strip footing, peak inside a layer
+  kind: cross_check
+  source: Diagram of the plane strain case integrated over the depth.
+  inputs:
+    pressure:
+      value: 200.0
+      unit: kPa
+    overburden:
+      value: 50.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 45.0
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    modulus_source: other
+    time:
+      value: 10.0
+      unit: year
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      modulus:
+        value: 20.0
+        unit: MPa
+    - thickness:
+        value: 10.0
+        unit: m
+      modulus:
+        value: 40.0
+        unit: MPa
+  expect:
+    results:
+      settlement:
+        value: 27.7948736
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_factor:
+        value: 0.620096115
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_depth:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3102-B1
+  title: 'Deep base: smallest embedment factor'
+  kind: boundary
+  source: 1 − 0.5·90/60 = 0.25 is raised to 0.5.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    overburden:
+      value: 90.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    modulus_source: other
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 20.0
+        unit: MPa
+  expect:
+    results:
+      embedment_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      influence_depth:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3102-R1
+  title: Lighter than the soil that was dug out
+  kind: reject
+  source: 100 against 120 kPa.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    overburden:
+      value: 120.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    modulus_source: other
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      modulus:
+        value: 20.0
+        unit: MPa
+  expect_error: out_of_scope
+- id: C-3102-R2
+  title: Layers end too early
+  kind: reject
+  source: 3 m of layers for a diagram of 4 m.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    modulus_source: other
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      modulus:
+        value: 20.0
+        unit: MPa
+  expect_error: invalid_value

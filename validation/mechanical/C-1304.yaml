@@ -1,0 +1,147 @@
+calculation: mechanical/C-1304
+cases:
+- id: C-1304-V1
+  title: Triangle factors from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.2: l/b = 1.0, z/b = 1.0 gives 0.0666 and 0.1086.'
+  inputs:
+    low_pressure:
+      value: 0.0
+      unit: kPa
+    high_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      factor_1:
+        value: 0.0666
+        unit: '1'
+        rel_tol: 0.002
+      factor_2:
+        value: 0.1086
+        unit: '1'
+        rel_tol: 0.002
+- id: C-1304-V2
+  title: Triangle that grows along the long side, from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.2: l/b = 0.4, z/b = 0.6 gives 0.0448 and 0.1165.'
+  inputs:
+    low_pressure:
+      value: 0.0
+      unit: kPa
+    high_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 5.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+  expect:
+    results:
+      factor_1:
+        value: 0.0448
+        unit: '1'
+        rel_tol: 0.002
+      factor_2:
+        value: 0.1165
+        unit: '1'
+        rel_tol: 0.002
+- id: C-1304-V3
+  title: Trapezoidal load
+  kind: cross_check
+  source: Point loads with the growing pressure summed over the area.
+  inputs:
+    low_pressure:
+      value: 40.0
+      unit: kPa
+    high_pressure:
+      value: 160.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      low_corner_stress:
+        value: 17.4227787
+        unit: kPa
+        rel_tol: 1.0e-06
+      high_corner_stress:
+        value: 27.2999358
+        unit: kPa
+        rel_tol: 1.0e-06
+      centre_stress:
+        value: 61.8962038
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1304-B1
+  title: Even load
+  kind: boundary
+  source: Both corners alike.
+  inputs:
+    low_pressure:
+      value: 100.0
+      unit: kPa
+    high_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      low_corner_stress:
+        value: 22.3613573
+        unit: kPa
+        rel_tol: 1.0e-06
+      high_corner_stress:
+        value: 22.3613573
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1304-R1
+  title: Pressures the wrong way round
+  kind: reject
+  source: 100 above 50.
+  inputs:
+    low_pressure:
+      value: 100.0
+      unit: kPa
+    high_pressure:
+      value: 50.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value

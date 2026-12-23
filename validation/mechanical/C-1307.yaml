@@ -1,0 +1,155 @@
+calculation: mechanical/C-1307
+cases:
+- id: C-1307-V1
+  title: Corner of a rectangle, from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.1-2: l/b = 2.0, z/b = 2.0 gives 0.1958; Table K.0.1-1 gives 0.120.'
+  inputs:
+    shape: rectangle_corner
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+  expect:
+    results:
+      mean_factor:
+        value: 0.1958
+        unit: '1'
+        rel_tol: 0.0005
+      point_factor:
+        value: 0.12
+        unit: '1'
+        rel_tol: 0.004
+- id: C-1307-V2
+  title: Circle, from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.3: z/r = 2.0 gives 0.285 and 0.658.'
+  inputs:
+    shape: circle_centre
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+  expect:
+    results:
+      mean_factor:
+        value: 0.658
+        unit: '1'
+        rel_tol: 0.001
+      point_factor:
+        value: 0.285
+        unit: '1'
+        rel_tol: 0.003
+- id: C-1307-V3
+  title: Triangle, from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.2: l/b = 1.0, z/b = 2.0 gives 0.0513 at the zero corner. The exact integral
+    is 0.0516.'
+  inputs:
+    shape: triangle_low_corner
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      mean_factor:
+        value: 0.0513
+        unit: '1'
+        rel_tol: 0.007
+- id: C-1307-V4
+  title: Triangle, loaded corner, from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.2: l/b = 1.0, z/b = 2.0 gives 0.1232.'
+  inputs:
+    shape: triangle_high_corner
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      mean_factor:
+        value: 0.1232
+        unit: '1'
+        rel_tol: 0.002
+- id: C-1307-V5
+  title: Centre of a rectangle
+  kind: cross_check
+  source: Stress factors from strips, integrated over 6 m.
+  inputs:
+    shape: rectangle_centre
+    width:
+      value: 3.0
+      unit: m
+    depth:
+      value: 6.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+  expect:
+    results:
+      stress_area:
+        value: 2.950774
+        unit: m
+        rel_tol: 1.0e-05
+      mean_factor:
+        value: 0.491795666
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_factor:
+        value: 0.1390383
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1307-B1
+  title: Very small depth
+  kind: boundary
+  source: Close to the base the mean factor of a corner is 0.25.
+  inputs:
+    shape: rectangle_corner
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 0.002
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      mean_factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: C-1307-R1
+  title: Rectangle without its length
+  kind: reject
+  source: The second side is missing.
+  inputs:
+    shape: rectangle_corner
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect_error: missing_input
