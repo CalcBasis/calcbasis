@@ -1,0 +1,173 @@
+calculation: mechanical/G-7166
+cases:
+- id: G-7166-V1
+  title: Liner panel with wide flats
+  kind: hand_calculation
+  source: 'w/t = 400: τ_cr = 979 800/400² = 6.12 MPa, S_w = 0.95·0.5·6.12.'
+  inputs:
+    design_basis: LRFD
+    flat_width: 200 mm
+    thickness: 0.5 mm
+    yield_strength: 345 MPa
+    diaphragm_strength: 8 kN/m
+    shear: 2 kN/m
+  expect:
+    warnings:
+    - flat_governs
+    results:
+      available_strength:
+        value: 2.90863
+        unit: kN/m
+        rel_tol: 1.0e-05
+      flat_strength:
+        value: 2.90863
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_flat_strength:
+        value: 3.06171
+        unit: kN/m
+        rel_tol: 1.0e-05
+      diaphragm_ratio:
+        value: 2.75044
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.68761
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_stress_shear:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 6.12343
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7166-V2
+  title: Roof deck as bottom panel
+  kind: hand_calculation
+  source: The diaphragm strength governs.
+  inputs:
+    design_basis: ASD
+    flat_width: 90.5 mm
+    thickness: 0.9 mm
+    yield_strength: 230 MPa
+    diaphragm_strength: 12 kN/m
+    shear: 9 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 12.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      flat_strength:
+        value: 53.0116
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_flat_strength:
+        value: 84.8185
+        unit: kN/m
+        rel_tol: 1.0e-05
+      diaphragm_ratio:
+        value: 0.226366
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_stress_shear:
+        value: 138.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 96.8952
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7166-V3
+  title: Narrow flat that yields
+  kind: hand_calculation
+  source: 'λ below 0.815: S_nw = 0.6·F_y·t.'
+  inputs:
+    design_basis: LSD
+    flat_width: 45 mm
+    thickness: 1.2 mm
+    yield_strength: 230 MPa
+    diaphragm_strength: 60 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 60.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      flat_strength:
+        value: 132.48
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_flat_strength:
+        value: 165.6
+        unit: kN/m
+        rel_tol: 1.0e-05
+      diaphragm_ratio:
+        value: 0.452899
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_stress_shear:
+        value: 138.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 696.71
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7166-V4
+  title: Flat at w/t = 500
+  kind: boundary
+  source: Largest width allowed.
+  inputs:
+    design_basis: LRFD
+    flat_width: 250 mm
+    thickness: 0.5 mm
+    yield_strength: 345 MPa
+    diaphragm_strength: 2 kN/m
+  expect:
+    warnings:
+    - flat_governs
+    results:
+      available_strength:
+        value: 1.86152
+        unit: kN/m
+        rel_tol: 1.0e-05
+      flat_strength:
+        value: 1.86152
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_flat_strength:
+        value: 1.9595
+        unit: kN/m
+        rel_tol: 1.0e-05
+      diaphragm_ratio:
+        value: 1.07439
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_stress_shear:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 3.91899
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7166-V5
+  title: Flat too wide
+  kind: reject
+  source: w/t = 600.
+  inputs:
+    design_basis: LRFD
+    flat_width: 300 mm
+    thickness: 0.5 mm
+    yield_strength: 345 MPa
+    diaphragm_strength: 2 kN/m
+  expect_error: out_of_scope

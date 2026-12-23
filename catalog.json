@@ -549,7 +549,7 @@
     }
   },
   "counts": {
-    "available": 2069,
+    "available": 2074,
     "hosted": 230,
     "planned": 0
   },
@@ -200226,7 +200226,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7132-steel-deck-diaphragm-stiffness",
       "guidance": "Use this for the stiffness G' of a bare steel deck roof, to find its deflection or to tell a flexible diaphragm from a rigid one. Use the same panel and fastener pattern as in mechanical/G-7131. Add the span, depth and load of the diaphragm to get the deflection at midspan.",
-      "updated": "2026-12-23T02:12:05+00:00",
+      "updated": "2026-12-23T02:25:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207219,7 +207219,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7152-cold-formed-fatigue",
       "guidance": "Use this for sheet steel members and their welds, screws and bolts under repeated load, such as crane, machine or vehicle loads. For hot-rolled members and plates use the fatigue calculations of the welding and steel groups.",
-      "updated": "2026-12-23T02:16:52+00:00",
+      "updated": "2026-12-23T02:17:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -207561,7 +207561,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7153-resistance-factor-from-tests",
       "guidance": "Use this when no formula covers a part, or to check a design formula against tests. Enter at least three tests of the same kind. For tests against a formula, enter the strength that the formula gives for the measured sizes and steel.",
-      "updated": "2026-12-23T02:16:52+00:00",
+      "updated": "2026-12-23T02:17:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -210406,7 +210406,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7162-deck-fastener-wood",
       "guidance": "Use this for metal roof and wall panels on wood purlins or framing. Put the nominal strength into mechanical/G-7131 and the flexibility into mechanical/G-7132. For steel supports use mechanical/G-7120.",
-      "updated": "2026-12-23T02:16:52+00:00",
+      "updated": "2026-12-23T02:17:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -210423,6 +210423,1735 @@
         }
       ],
       "featured_case": "G-7162-V1"
+    },
+    {
+      "id": "mechanical/G-7163",
+      "name": "Perforated acoustic steel deck: diaphragm shear stiffness G' (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear stiffness G' of a diaphragm of fluted steel deck with bands of holes in the webs or flats, from a wider equivalent profile, compared with the same deck without holes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panel_length",
+          "description": "Total length of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spans",
+          "description": "Number of equal spans that one panel covers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_sp",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{\\mathrm{sp}}"
+        },
+        {
+          "name": "cover_width",
+          "description": "Cover width of one panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.35,
+            "hard_min_exclusive": false,
+            "hard_max": 1.91,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the profile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 12.0,
+            "hard_min_exclusive": false,
+            "hard_max": 191.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{d}"
+        },
+        {
+          "name": "pitch",
+          "description": "Distance between flutes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 305.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bottom_flat",
+          "description": "Whole width of the bottom flat, between the points of intercept.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "top_flat",
+          "description": "Width of the top flat, between the points of intercept.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "web_flat",
+          "description": "Sloping width of one web, between the points of intercept.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "end_fasteners",
+          "description": "Fasteners that hold one panel at its end, one row each, from side lap to side lap. List a place twice if two fasteners share one flute.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from one side of the panel, 0 to the cover width.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 60
+        },
+        {
+          "name": "interior_fasteners",
+          "description": "The same at each interior support. The end pattern if left out.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from one side of the panel, 0 to the cover width.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 60
+        },
+        {
+          "name": "sidelap_connections",
+          "description": "Number of side lap connections along the panel length, without those into supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "support_connection",
+          "description": "Support fastener: arc spot weld, screw no. 12 or 14 into steel, wood screw or nail, or tested.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weld",
+            "screw",
+            "wood_screw_or_nail",
+            "tested"
+          ]
+        },
+        {
+          "name": "sidelap_connection",
+          "description": "Side lap connection: arc spot weld, screw, button punch or tested.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weld",
+            "screw",
+            "button_punch",
+            "tested"
+          ]
+        },
+        {
+          "name": "support_flexibility",
+          "description": "Tested flexibility of a support fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_ft",
+          "unit": "mm/kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/kN"
+          },
+          "symbol_latex": "S_{\\mathrm{ft}}"
+        },
+        {
+          "name": "sidelap_flexibility",
+          "description": "Tested flexibility of a side lap connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_st",
+          "unit": "mm/kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/kN"
+          },
+          "symbol_latex": "S_{\\mathrm{st}}"
+        },
+        {
+          "name": "lap",
+          "description": "Lap down: the support fastener at the side lap goes through both sheets in the valley. Lap up: it does not.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "down",
+            "up"
+          ],
+          "default": {
+            "value": "down",
+            "reason": "The usual roof and floor deck."
+          }
+        },
+        {
+          "name": "open_ratio",
+          "description": "Area of the holes over the area of the band. For round holes in a 60° pattern it is 0.9069·(hole/spacing)².",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.58,
+            "unit": "1"
+          },
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "web_band",
+          "description": "Width of the band with holes in each web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes in this part of the profile.",
+            "unit": "mm"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "top_band",
+          "description": "Width of the band with holes in the top flat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes in this part of the profile.",
+            "unit": "mm"
+          },
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "bottom_band",
+          "description": "Width of the band with holes in the whole bottom flat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes in this part of the profile.",
+            "unit": "mm"
+          },
+          "symbol_latex": "E_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness of the diaphragm.",
+          "unit": "kN/mm",
+          "symbol": "G'",
+          "symbol_latex": "\\mathrm{G'}"
+        },
+        {
+          "name": "solid_stiffness",
+          "description": "Shear stiffness of the same deck without holes.",
+          "unit": "kN/mm",
+          "symbol": "G'_0",
+          "symbol_latex": "\\mathrm{G'}_{0}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Stiffness with holes over stiffness without.",
+          "unit": "1",
+          "symbol": "r_G",
+          "symbol_latex": "r_{G}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "band_stiffness",
+          "description": "Stiffness of a band with holes over solid sheet.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "developed_width",
+          "description": "Equivalent developed width of one flute.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "warping_length",
+          "description": "Warping value D.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shear_part",
+          "description": "Part from shear in the sheet.",
+          "unit": "1",
+          "symbol": "c_1",
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "warping_part",
+          "description": "Part from warping at the panel ends.",
+          "unit": "1",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        },
+        {
+          "name": "slip_part",
+          "description": "Part from slip at the connections.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k = 0.9 + p_o² − 1.875·p_o (0.2 ≤ p_o ≤ 0.58), 1 − 2.175·p_o (p_o < 0.2)",
+          "latex": "k = 0.9 + p_o^2 - 1.875 p_o\\ (0.2 \\le p_o \\le 0.58), \\quad k = 1 - 2.175 p_o\\ (p_o < 0.2)"
+        },
+        {
+          "text": "s = b_f + 2·w_w + f + (E_p + 2·W_p + F_p)·(1/k − 1)",
+          "latex": "s = b_f + 2 w_w + f + (E_p + 2 W_p + F_p) \\left( \\frac{1}{k} - 1 \\right)"
+        },
+        {
+          "text": "Warping: each flat b becomes b·K^(1/3), K = 1 + A³·(1/k − 1)",
+          "latex": "b \\to b K^{1/3}, \\quad K = 1 + A^3 \\left( \\frac{1}{k} - 1 \\right)"
+        },
+        {
+          "text": "A = width of the band with holes over the width of the flat",
+          "latex": "A = \\frac{\\text{width of the band with holes}}{\\text{width of the flat}}"
+        },
+        {
+          "text": "G' = E·t·K_l/(2.6·s/d + γ_c·D/L + C)",
+          "latex": "G' = \\frac{E t K_l}{2.6 \\frac{s}{d} + \\gamma_c \\frac{D}{L} + C}"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa. γ_c, C, D and the lap factor K_l are those of mechanical/G-7132.",
+        "The wider flats count only in the frame deflections of one flute, not in its spring constants.",
+        "One hole pattern for all bands."
+      ],
+      "limitations": [
+        "The formulas for the fasteners hold outside the bands with holes. In a band, choose tested flexibilities.",
+        "Without concrete, not cellular. The strength needs mechanical/G-7131."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D5.1.1, D5.1.2, D5.2, appendix 1.4 and 1.6 with commentary",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7132",
+        "mechanical/G-7131",
+        "mechanical/G-7164"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7163.yaml"
+      },
+      "name_zh": "穿孔（吸声）压型钢板横隔板剪切刚度 G'（AISI S310）",
+      "keywords": [
+        "acoustic deck diaphragm stiffness",
+        "perforated steel deck shear stiffness G prime",
+        "perforated web roof deck diaphragm",
+        "AISI S310 D5.1.2 perforated elements",
+        "穿孔 压型钢板 横隔板 剪切刚度",
+        "吸声 屋面板 穿孔 蒙皮刚度",
+        "穿孔率 开孔率 压型板 刚度折减 AISI S310"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7163-perforated-deck-stiffness",
+      "guidance": "Use this for acoustic roof deck with holes in the webs or flats. For deck without holes use mechanical/G-7132, and for deck with a bottom plate mechanical/G-7164. The strength comes from mechanical/G-7131.",
+      "updated": "2026-12-23T02:25:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7163-V1"
+    },
+    {
+      "id": "mechanical/G-7164",
+      "name": "Cellular steel deck diaphragm: shear stiffness G' (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear stiffness G' of a diaphragm of cellular deck, a fluted sheet on a flat bottom plate, with or without holes in the plate, from shear shared by both sheets and slip at the fasteners.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panel_length",
+          "description": "Total length of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spans",
+          "description": "Number of equal spans that one panel covers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_sp",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{\\mathrm{sp}}"
+        },
+        {
+          "name": "cover_width",
+          "description": "Cover width of one panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.35,
+            "hard_min_exclusive": false,
+            "hard_max": 1.91,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the profile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 12.0,
+            "hard_min_exclusive": false,
+            "hard_max": 191.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{d}"
+        },
+        {
+          "name": "pitch",
+          "description": "Distance between flutes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 305.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bottom_flat",
+          "description": "Whole width of the bottom flat, between the points of intercept.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "top_flat",
+          "description": "Width of the top flat, between the points of intercept.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "web_flat",
+          "description": "Sloping width of one web, between the points of intercept.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{w}"
+        },
+        {
+          "name": "end_fasteners",
+          "description": "Fasteners that hold one panel at its end, one row each, from side lap to side lap. List a place twice if two fasteners share one flute.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from one side of the panel, 0 to the cover width.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 60
+        },
+        {
+          "name": "interior_fasteners",
+          "description": "The same at each interior support. The end pattern if left out.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from one side of the panel, 0 to the cover width.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 60
+        },
+        {
+          "name": "sidelap_connections",
+          "description": "Number of side lap connections along the panel length, without those into supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Base steel thickness of the bottom plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.86,
+            "hard_min_exclusive": false,
+            "hard_max": 1.63,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "fastener_to_web",
+          "description": "Distance from a row of fasteners between deck and plate to the nearest web. Half of the bottom flat if left out: one row at the centre of each valley.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "plate_band",
+          "description": "Total width of the bands with holes in the plate between two rows of fasteners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_dp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Plate without holes.",
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{\\mathrm{dp}}"
+        },
+        {
+          "name": "plate_open_ratio",
+          "description": "Area of the holes over the area of the band in the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.58,
+            "unit": "1"
+          },
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "support_connection",
+          "description": "Support fastener: arc spot weld, screw no. 12 or 14 into steel, or tested.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weld",
+            "screw",
+            "tested"
+          ]
+        },
+        {
+          "name": "sidelap_connection",
+          "description": "Side lap connection: arc spot weld, screw, button punch or tested.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "weld",
+            "screw",
+            "button_punch",
+            "tested"
+          ]
+        },
+        {
+          "name": "support_flexibility",
+          "description": "Tested flexibility of a support fastener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_ft",
+          "unit": "mm/kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/kN"
+          },
+          "symbol_latex": "S_{\\mathrm{ft}}"
+        },
+        {
+          "name": "sidelap_flexibility",
+          "description": "Tested flexibility of a side lap connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_st",
+          "unit": "mm/kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm/kN"
+          },
+          "symbol_latex": "S_{\\mathrm{st}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness of the diaphragm.",
+          "unit": "kN/mm",
+          "symbol": "G'",
+          "symbol_latex": "\\mathrm{G'}"
+        },
+        {
+          "name": "flexibility",
+          "description": "Shear flexibility, 1/G'.",
+          "unit": "mm/kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "top_deck_share",
+          "description": "Part of the shear in the fluted sheet.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_part",
+          "description": "Part from shear in both sheets.",
+          "unit": "1",
+          "symbol": "A_a",
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "slip_part",
+          "description": "Part from slip at the connections.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "row_spacing",
+          "description": "Distance between the rows over one flute.",
+          "unit": "mm",
+          "symbol": "w_d",
+          "symbol_latex": "w_{d}"
+        },
+        {
+          "name": "developed_width",
+          "description": "Developed width between these rows.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "plate_width",
+          "description": "Equivalent width of the plate.",
+          "unit": "mm",
+          "symbol": "d_b",
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "support_flexibility_used",
+          "description": "Flexibility of a support fastener.",
+          "unit": "mm/kN",
+          "symbol": "S_f",
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "sidelap_flexibility_used",
+          "description": "Flexibility of a side lap connection.",
+          "unit": "mm/kN",
+          "symbol": "S_s",
+          "symbol_latex": "S_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G' = E·t/(A_a + C)",
+          "latex": "G' = \\frac{E t}{A_a + C}"
+        },
+        {
+          "text": "A_a = 2.6·(s/d)·ρ, ρ = 1/(1 + s·t_b/(d_b·t))",
+          "latex": "A_a = 2.6 \\frac{s}{d} \\rho, \\quad \\rho = \\frac{1}{1 + \\frac{s t_b}{d_b t}}"
+        },
+        {
+          "text": "s = 2·e + 2·w_w + f, w_d = d − (b_f − 2·e)",
+          "latex": "s = 2 e + 2 w_w + f, \\quad w_d = d - (b_f - 2 e)"
+        },
+        {
+          "text": "d_b = w_d + w_dp·(1/k − 1)",
+          "latex": "d_b = w_d + w_{dp} \\left( \\frac{1}{k} - 1 \\right)"
+        },
+        {
+          "text": "k = 0.9 + p_o² − 1.875·p_o (0.2 ≤ p_o ≤ 0.58), 1 − 2.175·p_o (p_o < 0.2)",
+          "latex": "k = 0.9 + p_o^2 - 1.875 p_o\\ (0.2 \\le p_o \\le 0.58), \\quad k = 1 - 2.175 p_o\\ (p_o < 0.2)"
+        },
+        {
+          "text": "C = E·t/w·2·L·S_f/(2·Σ|x_e|/w + n_p·Σ|x_p|/w + 2·n_s·S_f/S_s)",
+          "latex": "C = \\frac{E t}{w} \\cdot \\frac{2 L S_f}{2 \\sum \\frac{|x_e|}{w} + n_p \\sum \\frac{|x_p|}{w} + 2 n_s \\frac{S_f}{S_s}}"
+        },
+        {
+          "text": "S_f from t + t_b, S_s from the thinner sheet",
+          "latex": "S_f \\text{ from } t + t_b, \\quad S_s \\text{ from the thinner sheet}"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa. The closed cells keep the panel ends from warping.",
+        "The support fasteners go through the fluted sheet and the plate.",
+        "The side lap fastener holds the thinner of the two sheets."
+      ],
+      "limitations": [
+        "Fluted sheet without holes. No insulation under the deck and no concrete.",
+        "For fasteners in a band with holes, choose tested flexibilities.",
+        "The strength needs mechanical/G-7131 with the total thickness at the support fasteners."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D1.5, D5.1.1, D5.2, D5.3 and appendix 1.6 with commentary",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7132",
+        "mechanical/G-7131",
+        "mechanical/G-7163"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7164.yaml"
+      },
+      "name_zh": "带底板的闭口（蜂窝）压型钢板横隔板剪切刚度 G'（AISI S310）",
+      "keywords": [
+        "cellular deck diaphragm stiffness",
+        "cellular acoustic deck shear stiffness G prime",
+        "steel deck with bottom plate diaphragm",
+        "AISI S310 D5.3 cellular deck",
+        "闭口 蜂窝 压型钢板 底板 横隔板 刚度",
+        "带底板 压型钢板 剪切刚度",
+        "吸声 底板 穿孔 钢承板 蒙皮刚度 AISI S310"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7164-cellular-deck-stiffness",
+      "guidance": "Use this for cellular floor deck, a fluted sheet on a flat bottom plate. For open deck use mechanical/G-7132, and for perforated open deck mechanical/G-7163.",
+      "updated": "2026-12-23T02:25:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7164-V1"
+    },
+    {
+      "id": "mechanical/G-7165",
+      "name": "Metal panel over insulation on steel supports: screw strength for diaphragm shear (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reduced shear strength of screws that hold a metal roof or wall panel to steel purlins through insulation, and the diaphragm shear when only the side lap screws are left.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "screw_strength",
+          "description": "Nominal shear strength of a support screw without insulation, from mechanical/G-7120.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_nf",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{nf}}"
+        },
+        {
+          "name": "gap",
+          "description": "Gap between panel and support, the thickness of the compressed insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 82.6,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "load_type",
+          "description": "Wind, or earthquake and all other loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wind",
+            "other"
+          ]
+        },
+        {
+          "name": "lap",
+          "description": "Lap down: the support screw at the side lap goes through both sheets in the valley. Lap up: the side lap is above the support and its screws do not reach it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "down",
+            "up"
+          ]
+        },
+        {
+          "name": "sidelap_connections",
+          "description": "Number of side lap screws along the panel length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "stitch_strength",
+          "description": "Nominal shear strength of one side lap screw.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ns",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ns}}"
+        },
+        {
+          "name": "panel_length",
+          "description": "Total length of the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interior_strength",
+          "description": "Nominal strength of a screw inside the panel width.",
+          "unit": "kN",
+          "symbol": "P_i",
+          "symbol_latex": "P_{i}"
+        },
+        {
+          "name": "sidelap_strength",
+          "description": "Nominal strength of a support screw through a lap down side lap.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "sidelap_only_strength",
+          "description": "Nominal diaphragm shear from the side lap screws.",
+          "unit": "kN/m",
+          "symbol": "S_nf",
+          "symbol_latex": "S_{\\mathrm{nf}}"
+        },
+        {
+          "name": "interior_factor",
+          "description": "Reduction factor inside the panel width.",
+          "unit": "1",
+          "symbol": "R_i",
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "sidelap_factor",
+          "description": "Reduction factor at the side lap.",
+          "unit": "1",
+          "symbol": "R_e",
+          "symbol_latex": "R_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_i = R_i·P_nf, P_e = R_e·P_nf",
+          "latex": "P_i = R_i P_{nf}, \\quad P_e = R_e P_{nf}"
+        },
+        {
+          "text": "g ≤ 9.53 mm: R_i = R_e = 0.95 (wind), 0.80 (other)",
+          "latex": "g \\le 9.53\\ \\text{mm}: \\quad R_i = R_e = 0.95\\ \\text{(wind)},\\ 0.80\\ \\text{(other)}"
+        },
+        {
+          "text": "g > 9.53 mm: R_i = 0, R_e = 1",
+          "latex": "g > 9.53\\ \\text{mm}: \\quad R_i = 0,\\ R_e = 1"
+        },
+        {
+          "text": "Lap up and g > 9.53 mm: S_nf = n_s·P_ns/L",
+          "latex": "\\text{Lap up and } g > 9.53\\ \\text{mm}: \\quad S_{nf} = \\frac{n_s P_{ns}}{L}"
+        }
+      ],
+      "assumptions": [
+        "Screws of 4.17 to 6.35 mm through the bottom flat into steel at least 1.09 mm thick.",
+        "Panel 12 to 102 mm deep, 0.356 to 1.91 mm thick, with flutes at most 305 mm apart.",
+        "Glass fibre up to 152 mm, or foam boards up to 82.6 mm thick."
+      ],
+      "limitations": [
+        "Not for wood supports or for screws through the top flat.",
+        "Buckling of the panel, the edge lines and the safety or resistance factors need mechanical/G-7131."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D1.3 and D1.3.1",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7131",
+        "mechanical/G-7120",
+        "mechanical/G-7167"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7165.yaml"
+      },
+      "name_zh": "保温层上的金属屋面板：螺钉抗剪折减与横隔板剪力（AISI S310）",
+      "keywords": [
+        "metal roof panel over insulation diaphragm",
+        "screw through fiberglass insulation shear reduction",
+        "metal building roof diaphragm insulation gap",
+        "AISI S310 D1.3 insulation",
+        "屋面板 保温棉 自攻螺钉 抗剪 折减",
+        "压型钢板 隔热层 横隔板 蒙皮 强度",
+        "轻钢屋面 保温层 间隙 AISI S310"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7165-deck-over-insulation",
+      "guidance": "Use this for metal building roofs and walls with insulation between panel and purlin. Put the reduced screw strengths into mechanical/G-7131. For wood supports use mechanical/G-7167.",
+      "updated": "2026-12-23T02:25:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7165-V1"
+    },
+    {
+      "id": "mechanical/G-7166",
+      "name": "Double-skinned roof or wall panel: diaphragm shear with the flats of the bottom panel (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available diaphragm shear of a double-skinned roof or wall whose bottom panel is fixed to the supports, limited by shear yielding or buckling of the flat between the webs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "diaphragm_strength",
+          "description": "Available shear strength per length of the bottom panel alone, from mechanical/G-7131. Its λ may be taken as 1 here.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "S_{a}"
+        },
+        {
+          "name": "flat_width",
+          "description": "Flat width of the bottom panel between webs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness of the bottom panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the bottom panel for design.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 165.0,
+            "hard_min_exclusive": false,
+            "hard_max": 552.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "shear",
+          "description": "Shear per length, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available diaphragm shear strength, the smaller value.",
+          "unit": "kN/m",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "flat_strength",
+          "description": "Available shear strength of the flat.",
+          "unit": "kN/m",
+          "symbol": "S_w",
+          "symbol_latex": "S_w"
+        },
+        {
+          "name": "nominal_flat_strength",
+          "description": "Nominal shear strength of the flat.",
+          "unit": "kN/m",
+          "symbol": "S_nw",
+          "symbol_latex": "S_{\\mathrm{nw}}"
+        },
+        {
+          "name": "diaphragm_ratio",
+          "description": "Diaphragm strength over the strength of the flat.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "utilisation",
+          "description": "Shear over the available strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_stress_shear",
+          "description": "Shear yield stress.",
+          "unit": "MPa",
+          "symbol": "τ_y",
+          "symbol_latex": "\\tau_y"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Shear buckling stress of the flat.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = min(S_a, S_w)",
+          "latex": "S = \\min(S_a, S_w)"
+        },
+        {
+          "text": "S_w = 0.95·S_nw (LRFD), 0.80·S_nw (LSD), S_nw/1.60 (ASD)",
+          "latex": "S_w = 0.95 S_{nw}\\ \\text{(LRFD)},\\ 0.80 S_{nw}\\ \\text{(LSD)},\\ \\frac{S_{nw}}{1.60}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "S_nw = t·τ_y (λ ≤ 0.815), 0.815·t·√(τ_cr·τ_y) (λ ≤ 1.227), t·τ_cr (λ > 1.227)",
+          "latex": "\\begin{aligned} S_{nw} &= t \\tau_y & (\\lambda \\le 0.815) \\\\ S_{nw} &= 0.815 t \\sqrt{\\tau_{cr} \\tau_y} & (\\lambda \\le 1.227) \\\\ S_{nw} &= t \\tau_{cr} & (\\lambda > 1.227) \\end{aligned}"
+        },
+        {
+          "text": "τ_y = 0.6·F_y, τ_cr = 5.34·π²·E/(12·(1 − μ²)·(w/t)²), λ = √(τ_y/τ_cr)",
+          "latex": "\\tau_y = 0.6 F_y, \\quad \\tau_{cr} = \\frac{5.34 \\pi^2 E}{12 (1 - \\mu^2) (w/t)^2}, \\quad \\lambda = \\sqrt{\\frac{\\tau_y}{\\tau_{cr}}}"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa, μ = 0.3. The flat is long, without cross stiffeners.",
+        "The bottom panel is fixed to the supports, and sub-purlins on it carry the top panel. The top panel adds nothing."
+      ],
+      "limitations": [
+        "Flat without holes.",
+        "The strength of the top panel counts only with an end closure and with tests."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D1.7",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        },
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "G2.1, G2.3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7131",
+        "mechanical/G-7115",
+        "mechanical/G-7165"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7166.yaml"
+      },
+      "name_zh": "双层压型钢板屋面或墙面：底板平板段剪切（AISI S310）",
+      "keywords": [
+        "double skin roof diaphragm shear",
+        "liner panel diaphragm sub-purlin",
+        "bottom panel flat shear buckling",
+        "AISI S310 D1.7 double-skinned panels",
+        "双层压型钢板 屋面 内板 抗剪",
+        "双层墙板 衬板 横隔板 蒙皮 剪切屈曲",
+        "夹层屋面 底板 剪力 AISI S310"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7166-double-skin-panel-shear",
+      "guidance": "Use this for a liner panel on the supports with sub-purlins and a second panel above. First get the diaphragm strength of the liner panel from mechanical/G-7131.",
+      "updated": "2026-12-23T02:25:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7166-V1"
+    },
+    {
+      "id": "mechanical/G-7167",
+      "name": "Metal roof side lap fastener through the top flat into wood: shear strength (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of a wood screw or nail that goes through the raised side lap of a metal panel into a wood support, with or without insulation, from the two sheets and the depth in the wood.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "fastener",
+          "description": "Wood screw or nail.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "screw",
+            "nail"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "penetration",
+          "description": "Depth in the wood, of the threaded part for a screw.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "full_penetration",
+          "description": "Depth for full strength of a nail, from table D1.1.4.2-2 for the wood group.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "strength_factor",
+          "description": "Strength per mm of sheet at full depth, from table D1.1.4.3-1 for the fastener size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness of the thinner sheet at the side lap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.35,
+            "hard_min_exclusive": false,
+            "hard_max": 1.91,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stitch_strength",
+          "description": "Nominal strength of the screw between the two sheets alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ns",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ns}}"
+        },
+        {
+          "name": "fastener_strength",
+          "description": "Shear strength of the fastener itself, from its maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_ss",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ss}}"
+        },
+        {
+          "name": "shear",
+          "description": "Shear force on the fastener, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available shear strength.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal shear strength.",
+          "unit": "kN",
+          "symbol": "P_nf",
+          "symbol_latex": "P_{\\mathrm{nf}}"
+        },
+        {
+          "name": "sidelap_ratio",
+          "description": "Strength between the sheets over the nominal strength.",
+          "unit": "1",
+          "symbol": "α_s",
+          "symbol_latex": "\\alpha_{s}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Force over strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "held_strength",
+          "description": "Strength of the fastener held by the wood.",
+          "unit": "kN",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "penetration_factor",
+          "description": "Part of the full strength in the wood.",
+          "unit": "1",
+          "symbol": "k_h",
+          "symbol_latex": "k_{h}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_nf = min(max(P_h, P_ns), P_ss) (screw), min(P_h, P_ss) (nail)",
+          "latex": "P_{nf} = \\min(\\max(P_h, P_{ns}), P_{ss})\\ \\text{(screw)},\\ \\min(P_h, P_{ss})\\ \\text{(nail)}"
+        },
+        {
+          "text": "P_h = k_h·p_t·t, k_h = h/h_f ≤ 1",
+          "latex": "P_h = k_h p_t t, \\quad k_h = \\frac{h}{h_f} \\le 1"
+        },
+        {
+          "text": "Screw: h_f = 7·d, h ≥ 4·d. Nail: h ≥ h_f/3",
+          "latex": "\\text{Screw: } h_f = 7 d,\\ h \\ge 4 d. \\quad \\text{Nail: } h \\ge \\frac{h_f}{3}"
+        },
+        {
+          "text": "P_a = 0.55·P_nf (LRFD), 0.50·P_nf (LSD), P_nf/3.00 (ASD)",
+          "latex": "P_a = 0.55 P_{nf}\\ \\text{(LRFD)},\\ 0.50 P_{nf}\\ \\text{(LSD)},\\ \\frac{P_{nf}}{3.00}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "α_s = P_ns/P_nf",
+          "latex": "\\alpha_s = \\frac{P_{ns}}{P_{nf}}"
+        }
+      ],
+      "assumptions": [
+        "The fastener is at a side lap inside the diaphragm, through both sheets.",
+        "α_s goes into the connection factor β of the diaphragm."
+      ],
+      "limitations": [
+        "Fasteners through the top flat inside the panel width count for nothing, and so do those at an edge panel unless a detail carries the shear to the support.",
+        "Factors for diaphragms, not for single connections. Uplift needs its own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D1.1.4.1, D1.1.4.3, D1.3.2.2 and table D1.1.4.3-1",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7162",
+        "mechanical/G-7131",
+        "mechanical/G-7165"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7167.yaml"
+      },
+      "name_zh": "金属屋面搭接边螺钉或钉子穿波峰固定到木支座：抗剪承载力（AISI S310）",
+      "keywords": [
+        "metal roof screw through rib into wood purlin",
+        "side lap fastener top flat wood support",
+        "post-frame building roof diaphragm lap screw",
+        "AISI S310 D1.1.4.3 top flat",
+        "金属屋面 波峰 螺钉 木檩条 抗剪",
+        "压型钢板 波峰 搭接 钉 木支座",
+        "搭接边 螺钉 穿波峰 木梁 AISI S310"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7167-top-flat-wood-fastener",
+      "guidance": "Use this for lap screws and nails through the ribs of metal roofing into wood purlins. For fasteners through the bottom flat use mechanical/G-7162.",
+      "updated": "2026-12-23T02:25:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7167-V1"
     },
     {
       "id": "mechanical/G-7201",

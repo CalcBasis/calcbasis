@@ -9854,4 +9854,79 @@ STEEL = {
             r"S_f = \frac{1.5 \cdot 28.8}{1000 \sqrt{t}} \quad (t\ \text{in mm},\ S_f\ \text{in mm/kN})",
         ],
     },
+    "mechanical/G-7163": {
+        "group": "steel-cold-formed",
+        "slug": "g-7163-perforated-deck-stiffness",
+        "featured_case": "G-7163-V1",
+        "guidance": (
+            "Use this for acoustic roof deck with holes in the webs or flats. For deck without holes use mechanical/G-7132, and for deck with a bottom plate mechanical/G-7164. The strength comes from mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"k = 0.9 + p_o^2 - 1.875 p_o\ (0.2 \le p_o \le 0.58), \quad k = 1 - 2.175 p_o\ (p_o < 0.2)",
+            r"s = b_f + 2 w_w + f + (E_p + 2 W_p + F_p) \left( \frac{1}{k} - 1 \right)",
+            r"b \to b K^{1/3}, \quad K = 1 + A^3 \left( \frac{1}{k} - 1 \right)",
+            r"A = \frac{\text{width of the band with holes}}{\text{width of the flat}}",
+            r"G' = \frac{E t K_l}{2.6 \frac{s}{d} + \gamma_c \frac{D}{L} + C}",
+        ],
+    },
+    "mechanical/G-7164": {
+        "group": "steel-cold-formed",
+        "slug": "g-7164-cellular-deck-stiffness",
+        "featured_case": "G-7164-V1",
+        "guidance": (
+            "Use this for cellular floor deck, a fluted sheet on a flat bottom plate. For open deck use mechanical/G-7132, and for perforated open deck mechanical/G-7163."
+        ),
+        "formulas_latex": [
+            r"G' = \frac{E t}{A_a + C}",
+            r"A_a = 2.6 \frac{s}{d} \rho, \quad \rho = \frac{1}{1 + \frac{s t_b}{d_b t}}",
+            r"s = 2 e + 2 w_w + f, \quad w_d = d - (b_f - 2 e)",
+            r"d_b = w_d + w_{dp} \left( \frac{1}{k} - 1 \right)",
+            r"k = 0.9 + p_o^2 - 1.875 p_o\ (0.2 \le p_o \le 0.58), \quad k = 1 - 2.175 p_o\ (p_o < 0.2)",
+            r"C = \frac{E t}{w} \cdot \frac{2 L S_f}{2 \sum \frac{|x_e|}{w} + n_p \sum \frac{|x_p|}{w} + 2 n_s \frac{S_f}{S_s}}",
+            r"S_f \text{ from } t + t_b, \quad S_s \text{ from the thinner sheet}",
+        ],
+    },
+    "mechanical/G-7165": {
+        "group": "steel-cold-formed",
+        "slug": "g-7165-deck-over-insulation",
+        "featured_case": "G-7165-V1",
+        "guidance": (
+            "Use this for metal building roofs and walls with insulation between panel and purlin. Put the reduced screw strengths into mechanical/G-7131. For wood supports use mechanical/G-7167."
+        ),
+        "formulas_latex": [
+            r"P_i = R_i P_{nf}, \quad P_e = R_e P_{nf}",
+            r"g \le 9.53\ \text{mm}: \quad R_i = R_e = 0.95\ \text{(wind)},\ 0.80\ \text{(other)}",
+            r"g > 9.53\ \text{mm}: \quad R_i = 0,\ R_e = 1",
+            r"\text{Lap up and } g > 9.53\ \text{mm}: \quad S_{nf} = \frac{n_s P_{ns}}{L}",
+        ],
+    },
+    "mechanical/G-7166": {
+        "group": "steel-cold-formed",
+        "slug": "g-7166-double-skin-panel-shear",
+        "featured_case": "G-7166-V1",
+        "guidance": (
+            "Use this for a liner panel on the supports with sub-purlins and a second panel above. First get the diaphragm strength of the liner panel from mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"S = \min(S_a, S_w)",
+            r"S_w = 0.95 S_{nw}\ \text{(LRFD)},\ 0.80 S_{nw}\ \text{(LSD)},\ \frac{S_{nw}}{1.60}\ \text{(ASD)}",
+            r"\begin{aligned} S_{nw} &= t \tau_y & (\lambda \le 0.815) \\ S_{nw} &= 0.815 t \sqrt{\tau_{cr} \tau_y} & (\lambda \le 1.227) \\ S_{nw} &= t \tau_{cr} & (\lambda > 1.227) \end{aligned}",
+            r"\tau_y = 0.6 F_y, \quad \tau_{cr} = \frac{5.34 \pi^2 E}{12 (1 - \mu^2) (w/t)^2}, \quad \lambda = \sqrt{\frac{\tau_y}{\tau_{cr}}}",
+        ],
+    },
+    "mechanical/G-7167": {
+        "group": "steel-cold-formed",
+        "slug": "g-7167-top-flat-wood-fastener",
+        "featured_case": "G-7167-V1",
+        "guidance": (
+            "Use this for lap screws and nails through the ribs of metal roofing into wood purlins. For fasteners through the bottom flat use mechanical/G-7162."
+        ),
+        "formulas_latex": [
+            r"P_{nf} = \min(\max(P_h, P_{ns}), P_{ss})\ \text{(screw)},\ \min(P_h, P_{ss})\ \text{(nail)}",
+            r"P_h = k_h p_t t, \quad k_h = \frac{h}{h_f} \le 1",
+            r"\text{Screw: } h_f = 7 d,\ h \ge 4 d. \quad \text{Nail: } h \ge \frac{h_f}{3}",
+            r"P_a = 0.55 P_{nf}\ \text{(LRFD)},\ 0.50 P_{nf}\ \text{(LSD)},\ \frac{P_{nf}}{3.00}\ \text{(ASD)}",
+            r"\alpha_s = \frac{P_{ns}}{P_{nf}}",
+        ],
+    },
 }
