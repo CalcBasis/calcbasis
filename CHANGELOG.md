@@ -647,9 +647,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-9108` 1.0.0 · added · First release.
 - `mechanical/M-1001` 1.0.0 · added · First release.
 - `mechanical/M-1002` 1.0.0 · added · First release.
-- `mechanical/M-1004` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
-- `mechanical/M-1005` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
-- `mechanical/M-1006` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-1004` 1.0.0 · added · First release.
+- `mechanical/M-1005` 1.0.0 · added · First release.
+- `mechanical/M-1006` 1.0.0 · added · First release.
 - `mechanical/M-1007` 1.0.0 · added · First release.
 - `mechanical/M-1008` 1.0.0 · added · First release.
 - `mechanical/M-1009` 1.0.0 · added · First release.
@@ -690,7 +690,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-2102` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-2108` 1.0.0 · added · First release.
 - `mechanical/M-2201` 1.0.0 · added · First release.
-- `mechanical/M-2202` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-2202` 1.0.0 · added · First release.
 - `mechanical/M-2203` 1.0.0 · added · First release.
 - `mechanical/M-2206` 1.0.0 · added · First release. ([#539](https://github.com/CalcBasis/calcbasis/pull/539))
 - `mechanical/M-2207` 1.0.0 · added · First release.
@@ -774,7 +774,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-4312` 1.0.0 · added · First release.
 - `mechanical/M-4401` 1.0.0 · added · First release.
 - `mechanical/M-4402` 1.0.0 · added · First release.
-- `mechanical/M-4403` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-4403` 1.0.0 · added · First release.
 - `mechanical/M-4405` 1.0.0 · added · First release. ([#539](https://github.com/CalcBasis/calcbasis/pull/539))
 - `mechanical/M-4406` 1.0.0 · added · First release.
 - `mechanical/M-4408` 1.0.0 · added · First release. ([#539](https://github.com/CalcBasis/calcbasis/pull/539))
@@ -794,12 +794,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-5006` 1.0.0 · added · First release.
 - `mechanical/M-5007` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-5008` 1.0.0 · added · First release.
-- `mechanical/M-5010` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-5010` 1.0.0 · added · First release.
 - `mechanical/M-5106` 1.0.0 · added · First release.
 - `mechanical/M-5111` 1.0.0 · added · First release.
 - `mechanical/M-5117` 1.0.0 · added · First release.
 - `mechanical/M-5205` 1.0.0 · added · First release.
-- `mechanical/M-5304` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-5304` 1.0.0 · added · First release.
 - `mechanical/M-5402` 1.0.0 · added · First release.
 - `mechanical/M-6008` 1.0.0 · added · First release.
 - `mechanical/M-6101` 1.0.0 · added · First release.
@@ -835,7 +835,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-8203` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-8205` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/M-8206` 1.0.0 · added · First release.
-- `mechanical/M-8213` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- `mechanical/M-8213` 1.0.0 · added · First release.
 - `mechanical/M-8304` 1.0.0 · added · First release. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
 - `mechanical/S-2104` 1.0.0 · added · First release.
 - `mechanical/S-2105` 1.0.0 · added · First release.
