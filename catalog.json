@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2190,
+    "available": 2193,
     "hosted": 294,
     "planned": 0
   },
@@ -265789,6 +265789,1178 @@
         }
       ],
       "featured_case": "G-7674-V1"
+    },
+    {
+      "id": "mechanical/G-7675",
+      "name": "Bridge expansion joint: number of restrainer cables or bars",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal displacement of two bridge frames or spans at an expansion joint in an earthquake and the restrainers that keep the span on its seat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stiffness_1",
+          "description": "Longitudinal stiffness of the first frame, uncracked by ductility.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_1",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "stiffness_2",
+          "description": "Longitudinal stiffness of the second frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_2",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "weight_1",
+          "description": "Weight of the first frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "weight_2",
+          "description": "Weight of the second frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "ductility",
+          "description": "Displacement ductility of the frames.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 8.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "long_period_acceleration",
+          "description": "Spectral acceleration at 1 s with site factor, F_v·S_1, as a fraction of gravity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "short_period_acceleration",
+          "description": "Plateau of the spectrum, F_a·S_s, as a fraction of gravity. Left out: no plateau.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "seat_width",
+          "description": "Available seat width: the seat less the joint gap and the concrete cover on both faces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_as",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\mathrm{as}}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the restrainers from the anchor to the fixed point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_r"
+        },
+        {
+          "name": "slack",
+          "description": "Slack for thermal movement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_rs",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{\\mathrm{rs}}"
+        },
+        {
+          "name": "area",
+          "description": "Area of one restrainer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "default": {
+            "value": 143.0,
+            "reason": "Cable of 19 mm (3/4 in).",
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "yield_stress",
+          "description": "Yield stress of the restrainers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 1214.0,
+            "reason": "Cable of 19 mm, 176 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the restrainers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 69000.0,
+            "reason": "Cable before its first stretching. Use 200,000 MPa for bars.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "skew",
+          "description": "Skew angle of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Joint at right angles.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "restrainers",
+          "description": "Number of restrainers, rounded up. 0 where none is needed.",
+          "unit": "1",
+          "symbol": "N_r",
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "restrainer_stiffness",
+          "description": "Stiffness of all restrainers together.",
+          "unit": "kN/mm",
+          "symbol": "K_r",
+          "symbol_latex": "K_{r}"
+        },
+        {
+          "name": "unrestrained_displacement",
+          "description": "Relative displacement without restrainers.",
+          "unit": "mm",
+          "symbol": "D_eq0",
+          "symbol_latex": "D_{\\mathrm{eq0}}"
+        },
+        {
+          "name": "permitted_displacement",
+          "description": "Two thirds of the available seat width.",
+          "unit": "mm",
+          "symbol": "D_lim",
+          "symbol_latex": "D_{lim}"
+        },
+        {
+          "name": "restrainer_displacement",
+          "description": "Displacement at which the restrainers yield.",
+          "unit": "mm",
+          "symbol": "D_r",
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "yield_elongation",
+          "description": "Elongation at yield.",
+          "unit": "mm",
+          "symbol": "D_y",
+          "symbol_latex": "D_{y}"
+        },
+        {
+          "name": "restrainers_exact",
+          "description": "Number of restrainers before rounding.",
+          "unit": "1",
+          "symbol": "N_0",
+          "symbol_latex": "N_0"
+        },
+        {
+          "name": "period_ratio",
+          "description": "Shorter over longer period of the frames.",
+          "unit": "1",
+          "symbol": "ρ_T",
+          "symbol_latex": "\\rho_{T}"
+        },
+        {
+          "name": "single_step_stiffness",
+          "description": "Stiffness by the single step method, where it is valid.",
+          "unit": "kN/mm",
+          "symbol": "K_s",
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "single_step_restrainers",
+          "description": "Number by the single step method, before rounding.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "period_1",
+          "description": "Effective period of the first frame.",
+          "unit": "s",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "period_2",
+          "description": "Effective period of the second frame.",
+          "unit": "s",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "displacement_1",
+          "description": "Displacement of the first frame.",
+          "unit": "mm",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "displacement_2",
+          "description": "Displacement of the second frame.",
+          "unit": "mm",
+          "symbol": "D_2",
+          "symbol_latex": "D_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_damping",
+          "description": "Effective damping ratio.",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "spectrum_factor",
+          "description": "Damping factor of the spectrum.",
+          "unit": "1",
+          "symbol": "c_d",
+          "symbol_latex": "c_{d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_y = f_y·L_r/E; D_r = D_y + D_rs",
+          "latex": "D_y = \\frac{f_y L_r}{E}, \\quad D_r = D_y + D_{rs}"
+        },
+        {
+          "text": "ξ = 0.05 + (1 − 0.95/√μ − 0.05·√μ)/π; c_d = 1.5/(40·ξ + 1) + 0.5",
+          "latex": "\\xi = 0.05 + \\frac{1 - 0.95/\\sqrt{\\mu} - 0.05 \\sqrt{\\mu}}{\\pi}, \\quad c_d = \\frac{1.5}{40 \\xi + 1} + 0.5"
+        },
+        {
+          "text": "T_i = 2·π·√(W_i·μ/(g·K_i)); D_i = (T_i/(2·π))²·g·c_d·S_a(T_i)",
+          "latex": "T_i = 2 \\pi \\sqrt{\\frac{W_i \\mu}{g K_i}}, \\quad D_i = \\left( \\frac{T_i}{2 \\pi} \\right)^2 g c_d S_a(T_i)"
+        },
+        {
+          "text": "S_a = min(S_D1/T; S_DS)",
+          "latex": "S_a = \\min\\left( \\frac{S_{D1}}{T}; \\; S_{DS} \\right)"
+        },
+        {
+          "text": "ρ = 8·ξ²·(1 + β)·β^1.5/((1 − β²)² + 4·ξ²·β·(1 + β)²), β = T_2/T_1",
+          "latex": "\\rho = \\frac{8 \\xi^2 (1 + \\beta) \\beta^{1.5}}{(1 - \\beta^2)^2 + 4 \\xi^2 \\beta (1 + \\beta)^2}, \\quad \\beta = \\frac{T_2}{T_1}"
+        },
+        {
+          "text": "D_eq0 = √(D_1² − 2·ρ·D_1·D_2 + D_2²)",
+          "latex": "D_{eq0} = \\sqrt{D_1^2 - 2 \\rho D_1 D_2 + D_2^2}"
+        },
+        {
+          "text": "K_r: joint displacement of the two masses joined by K_r equals D_r",
+          "latex": "D_{eq}(K_r) = D_r \\quad \\text{(two masses joined by } K_r \\text{)}"
+        },
+        {
+          "text": "N_r = K_r·D_r/(f_y·A_r·cos α)",
+          "latex": "N_r = \\frac{K_r D_r}{f_y A_r \\cos\\alpha}"
+        },
+        {
+          "text": "K_s = K_m·(0.5 + (0.5 − η²)/η), η = D_r/D_eq0",
+          "latex": "K_s = K_m \\left( 0.5 + \\frac{0.5 - \\eta^2}{\\eta} \\right), \\quad \\eta = \\frac{D_r}{D_{eq0}}"
+        },
+        {
+          "text": "K_m = K_1·K_2/(μ·(K_1 + K_2))",
+          "latex": "K_m = \\frac{K_1 K_2}{\\mu (K_1 + K_2)}"
+        }
+      ],
+      "assumptions": [
+        "Each frame is one mass on one spring, softened by its ductility.",
+        "The bearings at the joint have failed and carry no horizontal force.",
+        "The restrainers stay elastic and work as a linear spring in both directions."
+      ],
+      "limitations": [
+        "The slack is counted in the permitted displacement but not in the stiffness, as in the manual.",
+        "The manual prints a plus sign in the general rule for D_eq0 and a minus sign in Examples 8.1 and 8.3, because the frames move in opposite directions across the joint. The minus sign is used here.",
+        "Anchorages must be designed for 125 % of the breaking strength of the restrainers.",
+        "Pounding, travelling waves, abutments and piers between simple spans are not covered.",
+        "The manual dates from 2006 and serves the retrofit of existing highway bridges. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.4.2.1(a), (b), (f) and (g)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/833",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 8-3 to 8-18 with Examples 8.1 to 8.3. The iteration of the manual is solved to its end."
+        }
+      ],
+      "related": [
+        "mechanical/G-7668",
+        "mechanical/G-7677",
+        "mechanical/G-7639"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7675.yaml"
+      },
+      "name_zh": "桥梁伸缩缝防落梁限位拉索：相邻联相对位移与根数",
+      "keywords": [
+        "bridge joint restrainer cables number",
+        "seismic retrofit hinge restrainer design",
+        "relative displacement expansion joint two frames CQC",
+        "unseating prevention restrainer stiffness",
+        "桥梁 防落梁 拉索 限位",
+        "伸缩缝 相邻联 相对位移 地震",
+        "纵向限位装置 钢绞线 根数"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7675-bridge-joint-restrainers",
+      "guidance": "Take the seat width after the joint gap and cover on both faces. For simple spans, each span is one frame.",
+      "updated": "2026-12-23T05:55:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7675-V1"
+    },
+    {
+      "id": "mechanical/G-7676",
+      "name": "Steel jacket on a circular concrete bridge column",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of a grouted steel shell for a lap splice or for confinement, with the concrete strain, plastic hinge length and shear strength that it gives.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "jacket_diameter",
+          "description": "Diameter of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "jacket_yield",
+          "description": "Yield stress of the jacket steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ys",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{ys}}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Strength of the concrete without confinement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the longitudinal bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "reinforcement_ratio",
+          "description": "Area of the longitudinal bars over the area of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.08,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Elastic modulus of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Distance between the outer bars over twice the distance from the fixed end to the point of zero moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "end_condition",
+          "description": "Column fixed at one end and pinned at the other, or fixed at both ends.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed_pinned",
+            "fixed_fixed"
+          ]
+        },
+        {
+          "name": "lap_splice",
+          "description": "Whether the bars are lapped in the plastic hinge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "bar_grade",
+          "description": "Grade of the longitudinal bars: 275 MPa (40 ksi) or 414 MPa (60 ksi).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_40",
+            "grade_60"
+          ]
+        },
+        {
+          "name": "gap",
+          "description": "Gap between the jacket and the footing or cap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 50.0,
+            "reason": "Typical value of the manual.",
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{g}"
+        },
+        {
+          "name": "ultimate_strain",
+          "description": "Ultimate strain of the jacket steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_su",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "Value of the manual for A36 steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{\\mathrm{su}}"
+        },
+        {
+          "name": "steel_modulus",
+          "description": "Elastic modulus of the jacket steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "strain_demand",
+          "description": "Concrete strain demand from a push-over analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_d"
+        },
+        {
+          "name": "axial_load_ratio",
+          "description": "Axial load over the concrete strength times the area, for the range of the simplified rule.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{P}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_thickness",
+          "description": "Least thickness by the simplified rule.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "thickness_use",
+          "description": "Least thickness over the chosen one. At most 1.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "ultimate_concrete_strain",
+          "description": "Ultimate strain of the confined concrete.",
+          "unit": "1",
+          "symbol": "ε_cu",
+          "symbol_latex": "ε_{\\mathrm{cu}}"
+        },
+        {
+          "name": "strain_use",
+          "description": "Strain demand over the ultimate strain.",
+          "unit": "1",
+          "symbol": "η_ε",
+          "symbol_latex": "η_{ε}"
+        },
+        {
+          "name": "confined_strength",
+          "description": "Strength of the confined concrete.",
+          "unit": "MPa",
+          "symbol": "f_cc",
+          "symbol_latex": "f_{\\mathrm{cc}}"
+        },
+        {
+          "name": "plastic_hinge_length",
+          "description": "Length of the plastic hinge.",
+          "unit": "mm",
+          "symbol": "l_p",
+          "symbol_latex": "l_p"
+        },
+        {
+          "name": "jacket_shear",
+          "description": "Nominal shear strength added by the jacket.",
+          "unit": "kN",
+          "symbol": "V_sj",
+          "symbol_latex": "V_{\\mathrm{sj}}"
+        },
+        {
+          "name": "crack_angle",
+          "description": "Angle of the shear crack from the vertical.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "confining_pressure",
+          "description": "Confining pressure with the jacket at yield.",
+          "unit": "MPa",
+          "symbol": "f_l",
+          "symbol_latex": "f_l"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_min = 2.07 MPa·D/400 MPa with a lap splice; 0.833 times as much without",
+          "latex": "t_{min} = \\frac{2.07 D}{400} \\text{ (lap splice)}, \\quad 0.833 \\cdot \\frac{2.07 D}{400} \\text{ (no splice)}"
+        },
+        {
+          "text": "f_l = 2·t·f_ys/D",
+          "latex": "f_l = \\frac{2 t f_{ys}}{D}"
+        },
+        {
+          "text": "f_cc = f_c·(−1.254 + 2.254·√(1 + 7.94·f_l/f_c) − 2·f_l/f_c)",
+          "latex": "f_{cc} = f_c \\left( -1.254 + 2.254 \\sqrt{1 + \\frac{7.94 f_l}{f_c}} - \\frac{2 f_l}{f_c} \\right)"
+        },
+        {
+          "text": "ε_cu = 0.004 + 5.6·t·f_ys·ε_su/(D·f_cc)",
+          "latex": "\\varepsilon_{cu} = 0.004 + \\frac{5.6 t f_{ys} \\varepsilon_{su}}{D f_{cc}}"
+        },
+        {
+          "text": "l_p = s_g + 2·χ·d_b; χ = 6 (grade 40) or 9 (grade 60)",
+          "latex": "l_p = s_g + 2 \\chi d_b"
+        },
+        {
+          "text": "ρ_v = 4·t/D; n = E_s/E_c",
+          "latex": "\\rho_v = \\frac{4 t}{D}, \\quad n = \\frac{E_s}{E_c}"
+        },
+        {
+          "text": "θ = atan(((ρ_v·n + c·ρ_v/ρ_l)/(1 + ρ_v·n))^0.25) ≥ α (in radians)",
+          "latex": "\\theta = \\arctan\\left( \\frac{\\rho_v n + c \\rho_v / \\rho_l}{1 + \\rho_v n} \\right)^{1/4} \\ge \\alpha"
+        },
+        {
+          "text": "c = 1.26 (fixed and pinned) or 0.46 (fixed at both ends)",
+          "latex": "c = 1.26 \\text{ or } 0.46"
+        },
+        {
+          "text": "V_sj = π/2·t·f_ys·D/tan θ",
+          "latex": "V_{sj} = \\frac{\\pi}{2} \\cdot \\frac{t f_{ys} D}{\\tan\\theta}"
+        }
+      ],
+      "assumptions": [
+        "The gap between the jacket and the column is grouted, and the jacket acts only as a hoop.",
+        "The longitudinal bars run through the zone of the shear crack."
+      ],
+      "limitations": [
+        "Round columns only. A rectangular column needs an elliptical jacket with its own radii.",
+        "The strain demand must come from a moment-curvature and push-over analysis.",
+        "Shear strength of the concrete and of the old hoops, footing, cap and joints are not covered. The jacket can raise the moment that they must resist.",
+        "Handling can govern: the example of the manual takes 10 mm although 6 mm would do.",
+        "The manual dates from 2006 and serves the retrofit of existing highway bridges. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "9.2.1.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/833",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 9-3 to 9-11 and Example 9.2."
+        }
+      ],
+      "related": [
+        "mechanical/G-7675",
+        "mechanical/G-7671"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7676.yaml"
+      },
+      "name_zh": "圆形桥墩外包钢套管抗震加固：厚度、约束混凝土与抗剪",
+      "keywords": [
+        "steel jacket column retrofit thickness",
+        "seismic retrofit concrete bridge pier steel shell",
+        "confined concrete strain steel jacket",
+        "jacket shear strength enhancement",
+        "钢套管 外包钢 桥墩 抗震加固",
+        "圆形桥墩 钢护筒 厚度 约束混凝土",
+        "外包钢板 加固 抗剪"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7676-column-steel-jacket",
+      "guidance": "Start with the simplified thickness. Enter the strain demand of a push-over analysis to check a thinner jacket.",
+      "updated": "2026-12-23T05:55:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7676-V1"
+    },
+    {
+      "id": "mechanical/G-7677",
+      "name": "Ductile end diaphragm of a steel girder bridge: response factor and drift",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force reduction, design force and drift of an end diaphragm that yields before the piers and bearings, with the bracing of its beam.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "elastic_force",
+          "description": "Elastic transverse force at this support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_e",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "diaphragm_stiffness",
+          "description": "Transverse stiffness of the ductile diaphragms at this support, with the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_d",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K_d"
+        },
+        {
+          "name": "substructure_stiffness",
+          "description": "Transverse stiffness of the substructure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_s",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "ductility",
+          "description": "Ductility of the diaphragm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "Largest value of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "girder_height",
+          "description": "Height of the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_g"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width of the diaphragm beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness of the diaphragm beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the diaphragm beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "response_factor",
+          "description": "Response modification factor.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "design_force",
+          "description": "Force at which the diaphragm yields.",
+          "unit": "kN",
+          "symbol": "F_d",
+          "symbol_latex": "F_{d}"
+        },
+        {
+          "name": "diaphragm_drift",
+          "description": "Largest drift of the diaphragm.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "drift_limit",
+          "description": "Drift limit, 2 % of the girder height.",
+          "unit": "mm",
+          "symbol": "Δ_lim",
+          "symbol_latex": "\\Delta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "drift_use",
+          "description": "Drift over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "total_displacement",
+          "description": "Displacement of the deck.",
+          "unit": "mm",
+          "symbol": "Δ_t",
+          "symbol_latex": "\\Delta_{t}"
+        },
+        {
+          "name": "brace_force",
+          "description": "Force for the lateral supports of the beam and their connections.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "greatest_unbraced_length",
+          "description": "Greatest unsupported length of the beam.",
+          "unit": "mm",
+          "symbol": "L_b",
+          "symbol_latex": "L_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stiffness_ratio",
+          "description": "Diaphragm over substructure stiffness.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k = K_d/K_s",
+          "latex": "k = \\frac{K_d}{K_s}"
+        },
+        {
+          "text": "R = (μ + k)/(1 + k), μ ≤ 4",
+          "latex": "R = \\frac{\\mu + k}{1 + k}, \\quad \\mu \\le 4"
+        },
+        {
+          "text": "F_d = F_e/R",
+          "latex": "F_d = \\frac{F_e}{R}"
+        },
+        {
+          "text": "Δ = μ·F_d/K_d ≤ 0.02·h_g",
+          "latex": "\\Delta = \\frac{\\mu F_d}{K_d} \\le 0.02 h_g"
+        },
+        {
+          "text": "Δ_t = Δ + F_d/K_s",
+          "latex": "\\Delta_t = \\Delta + \\frac{F_d}{K_s}"
+        },
+        {
+          "text": "F_b = 0.06·b_f·t_f·f_y",
+          "latex": "F_b = 0.06 b_f t_f f_y"
+        },
+        {
+          "text": "L_b = 200·b_f/√f_y (f_y in MPa)",
+          "latex": "L_b = \\frac{200 b_f}{\\sqrt{f_y}}"
+        }
+      ],
+      "assumptions": [
+        "The deck moves as far as it would in the elastic case.",
+        "The deck is stiff and carries the force to the end diaphragms. The substructure stays elastic."
+      ],
+      "limitations": [
+        "Forces from the mass of the pier cap are not lowered by the diaphragm and must be added for the substructure.",
+        "Bearings, connections and the girder webs must be designed for the overstrength of the diaphragm.",
+        "The link, shear panel or triangular plates themselves are not designed here.",
+        "The manual dates from 2006 and serves the retrofit of existing highway bridges. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.1.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/833",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equation 8-1, the drift limit and the bracing rules. The drift follows from the two springs in series that Equation 8-1 stands for."
+        }
+      ],
+      "related": [
+        "mechanical/G-7675",
+        "mechanical/G-7671",
+        "mechanical/G-7668"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7677.yaml"
+      },
+      "name_zh": "钢梁桥延性端横隔：反应修正系数与位移",
+      "keywords": [
+        "ductile end diaphragm response modification factor",
+        "seismic retrofit steel girder bridge diaphragm",
+        "eccentrically braced end diaphragm TADAS shear panel",
+        "end diaphragm drift limit 2 percent girder height",
+        "延性端横隔 钢梁桥 抗震",
+        "端横撑 耗能 折减系数",
+        "钢板梁桥 端横联 减震 位移"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7677-ductile-end-diaphragm",
+      "guidance": "Include the girders in the stiffness of the diaphragm. Add the flange data to size the lateral bracing.",
+      "updated": "2026-12-23T05:55:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7677-V1"
     },
     {
       "id": "mechanical/G-8001",

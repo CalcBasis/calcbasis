@@ -62,6 +62,10 @@ _VOLUMES = {
         41377,
         "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
     ),
+    "seismic_retrofit": (
+        833,
+        "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
+    ),
     "temporary_works": (68121, "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)"),
     "curved_tub": (
         42896,

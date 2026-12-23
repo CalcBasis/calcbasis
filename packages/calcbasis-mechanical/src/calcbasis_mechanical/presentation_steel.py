@@ -11655,4 +11655,60 @@ STEEL = {
             r"SF = \frac{G B}{2 M} \ge 1.2",
         ],
     },
+    "mechanical/G-7675": {
+        "group": "steel-systems",
+        "slug": "g-7675-bridge-joint-restrainers",
+        "featured_case": "G-7675-V1",
+        "guidance": (
+            "Take the seat width after the joint gap and cover on both faces. For simple spans, each span is one frame."
+        ),
+        "formulas_latex": [
+            r"D_y = \frac{f_y L_r}{E}, \quad D_r = D_y + D_{rs}",
+            r"\xi = 0.05 + \frac{1 - 0.95/\sqrt{\mu} - 0.05 \sqrt{\mu}}{\pi}, \quad c_d = \frac{1.5}{40 \xi + 1} + 0.5",
+            r"T_i = 2 \pi \sqrt{\frac{W_i \mu}{g K_i}}, \quad D_i = \left( \frac{T_i}{2 \pi} \right)^2 g c_d S_a(T_i)",
+            r"S_a = \min\left( \frac{S_{D1}}{T}; \; S_{DS} \right)",
+            r"\rho = \frac{8 \xi^2 (1 + \beta) \beta^{1.5}}{(1 - \beta^2)^2 + 4 \xi^2 \beta (1 + \beta)^2}, \quad \beta = \frac{T_2}{T_1}",
+            r"D_{eq0} = \sqrt{D_1^2 - 2 \rho D_1 D_2 + D_2^2}",
+            r"D_{eq}(K_r) = D_r \quad \text{(two masses joined by } K_r \text{)}",
+            r"N_r = \frac{K_r D_r}{f_y A_r \cos\alpha}",
+            r"K_s = K_m \left( 0.5 + \frac{0.5 - \eta^2}{\eta} \right), \quad \eta = \frac{D_r}{D_{eq0}}",
+            r"K_m = \frac{K_1 K_2}{\mu (K_1 + K_2)}",
+        ],
+    },
+    "mechanical/G-7676": {
+        "group": "steel-systems",
+        "slug": "g-7676-column-steel-jacket",
+        "featured_case": "G-7676-V1",
+        "guidance": (
+            "Start with the simplified thickness. Enter the strain demand of a push-over analysis to check a thinner jacket."
+        ),
+        "formulas_latex": [
+            r"t_{min} = \frac{2.07 D}{400} \text{ (lap splice)}, \quad 0.833 \cdot \frac{2.07 D}{400} \text{ (no splice)}",
+            r"f_l = \frac{2 t f_{ys}}{D}",
+            r"f_{cc} = f_c \left( -1.254 + 2.254 \sqrt{1 + \frac{7.94 f_l}{f_c}} - \frac{2 f_l}{f_c} \right)",
+            r"\varepsilon_{cu} = 0.004 + \frac{5.6 t f_{ys} \varepsilon_{su}}{D f_{cc}}",
+            r"l_p = s_g + 2 \chi d_b",
+            r"\rho_v = \frac{4 t}{D}, \quad n = \frac{E_s}{E_c}",
+            r"\theta = \arctan\left( \frac{\rho_v n + c \rho_v / \rho_l}{1 + \rho_v n} \right)^{1/4} \ge \alpha",
+            r"c = 1.26 \text{ or } 0.46",
+            r"V_{sj} = \frac{\pi}{2} \cdot \frac{t f_{ys} D}{\tan\theta}",
+        ],
+    },
+    "mechanical/G-7677": {
+        "group": "steel-systems",
+        "slug": "g-7677-ductile-end-diaphragm",
+        "featured_case": "G-7677-V1",
+        "guidance": (
+            "Include the girders in the stiffness of the diaphragm. Add the flange data to size the lateral bracing."
+        ),
+        "formulas_latex": [
+            r"k = \frac{K_d}{K_s}",
+            r"R = \frac{\mu + k}{1 + k}, \quad \mu \le 4",
+            r"F_d = \frac{F_e}{R}",
+            r"\Delta = \frac{\mu F_d}{K_d} \le 0.02 h_g",
+            r"\Delta_t = \Delta + \frac{F_d}{K_s}",
+            r"F_b = 0.06 b_f t_f f_y",
+            r"L_b = \frac{200 b_f}{\sqrt{f_y}}",
+        ],
+    },
 }
