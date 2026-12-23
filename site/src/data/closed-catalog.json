@@ -104680,7 +104680,7 @@
       "group": "fits-tolerances",
       "slug": "m-1005-inch-fits",
       "guidance": "Use this to write the limits of an inch fit on a drawing or to check finished parts. Take RC for parts that turn or slide, LC, LT or LN to locate parts that stand still, and FN to hold a hub by shrinking or pressing. It is part of the hosted service.",
-      "updated": "2026-12-23T22:28:43+00:00",
+      "updated": "2026-12-23T22:33:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -116594,7 +116594,7 @@
           "description": "Stress concentration in bending, pin fillet.",
           "unit": "1",
           "symbol": "α_B",
-          "symbol_latex": "\\alpha_{B}"
+          "symbol_latex": "\\alpha_B"
         },
         {
           "name": "pin_torsion_factor",
@@ -135248,6 +135248,1311 @@
               "least_seat_width": {
                 "value": 16.5,
                 "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-3304",
+      "name": "Journal bearing with full oil film: load, friction, oil flow and temperature (ISO 7902)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Film temperature, eccentricity, smallest film, friction power and oil flow of a plain journal bearing with an arc of 360°, 180°, 150°, 120° or 90°, cooled by air or by the oil, with the tables of ISO 7902-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Steady load on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "diameter",
+          "description": "Bore of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "width",
+          "description": "Width of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shaft; bearing and load stand still.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "relative_clearance",
+          "description": "Clearance over diameter at 20 °C, in thousandths: (D − D_J)/D·1000.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1",
+            "reason": "clearance is given in thousandths of the diameter; usual values are 0.5 to 3"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "arc",
+          "description": "Arc of the bearing around the load, in degrees. The load points to its middle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "360",
+            "180",
+            "150",
+            "120",
+            "90"
+          ],
+          "default": {
+            "value": "360",
+            "reason": "full bearing"
+          }
+        },
+        {
+          "name": "viscosity_40",
+          "description": "Kinematic viscosity of the oil at 40 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_40",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/s",
+            "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
+          },
+          "symbol_latex": "\\nu_{40}"
+        },
+        {
+          "name": "viscosity_100",
+          "description": "Kinematic viscosity of the oil at 100 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_100",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/s",
+            "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
+          },
+          "symbol_latex": "\\nu_{100}"
+        },
+        {
+          "name": "density",
+          "description": "Density of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 900.0,
+            "reason": "mineral oil",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat of the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 1000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5000.0,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 2000.0,
+            "reason": "mineral oil",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "cooling",
+          "description": "air: the heat leaves through the housing. oil: fresh oil flows through and takes the heat along.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "air",
+            "oil"
+          ]
+        },
+        {
+          "name": "cooling_area",
+          "description": "Surface of the housing that gives heat to the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "heat_transfer",
+          "description": "Heat transfer coefficient from housing to air: about 15 to 20 in still air, 7 + 12·√w in wind of w m/s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_A",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "air moved a little by the machine",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "k_{A}"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_amb",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{amb}}"
+        },
+        {
+          "name": "oil_temperature",
+          "description": "Temperature of the oil that enters.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_en",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 120.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{en}}"
+        },
+        {
+          "name": "oil_feed",
+          "description": "Oil pushed in by pressure. hole_opposite: one hole opposite the load; hole_side: one hole 90° from the load; two_side_holes: two of them; given: feed_flow, for grooves and pockets; none: only the flow that the shaft draws.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "hole_opposite",
+            "hole_side",
+            "two_side_holes",
+            "given"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "flow drawn by the shaft only"
+          }
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of a feed hole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{L}"
+        },
+        {
+          "name": "feed_pressure",
+          "description": "Pressure of the oil at the feed; usually 0.05 to 0.2 MPa.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_en",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{\\mathrm{en}}"
+        },
+        {
+          "name": "feed_flow",
+          "description": "Flow by feed pressure, with oil_feed given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_f",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "oil_filling",
+          "description": "whole_gap: friction acts all round, the gap is full of oil; loaded_part: only where the film carries.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "whole_gap",
+            "loaded_part"
+          ],
+          "default": {
+            "value": "whole_gap",
+            "reason": "gives the larger friction"
+          }
+        },
+        {
+          "name": "expansion_bearing",
+          "description": "Thermal expansion of the bearing, in millionths per kelvin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 11.0,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_B"
+        },
+        {
+          "name": "expansion_shaft",
+          "description": "Thermal expansion of the shaft, in millionths per kelvin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_J",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 11.0,
+            "reason": "steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_J"
+        },
+        {
+          "name": "allowed_pressure",
+          "description": "Largest allowed mean pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_lim",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{\\mathrm{lim}}"
+        },
+        {
+          "name": "allowed_temperature",
+          "description": "Highest allowed temperature of bearing or leaving oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_lim",
+          "unit": "degC",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{\\mathrm{lim}}"
+        },
+        {
+          "name": "allowed_film_thickness",
+          "description": "Smallest allowed film, for example from mechanical/M-3305.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_lim",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "h_{\\mathrm{lim}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "film_temperature",
+          "description": "Mean temperature of the oil film.",
+          "unit": "degC",
+          "symbol": "T_eff",
+          "symbol_latex": "T_{\\mathrm{eff}}"
+        },
+        {
+          "name": "bearing_temperature",
+          "description": "Temperature of the bearing (cooling by air).",
+          "unit": "degC",
+          "symbol": "T_B",
+          "symbol_latex": "T_{B}"
+        },
+        {
+          "name": "outlet_temperature",
+          "description": "Temperature of the oil that leaves (cooling by oil).",
+          "unit": "degC",
+          "symbol": "T_ex",
+          "symbol_latex": "T_{\\mathrm{ex}}"
+        },
+        {
+          "name": "viscosity_effective",
+          "description": "Dynamic viscosity in the film.",
+          "unit": "mPa*s",
+          "symbol": "η_eff",
+          "symbol_latex": "\\eta_{eff}"
+        },
+        {
+          "name": "effective_clearance",
+          "description": "Clearance over diameter when warm, in thousandths.",
+          "unit": "1",
+          "symbol": "ψ_eff",
+          "symbol_latex": "\\psi_{eff}"
+        },
+        {
+          "name": "mean_pressure",
+          "description": "Load over the projected area.",
+          "unit": "MPa",
+          "symbol": "p_m",
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "sommerfeld_number",
+          "description": "Sommerfeld number.",
+          "unit": "1",
+          "symbol": "So",
+          "symbol_latex": "\\mathrm{So}"
+        },
+        {
+          "name": "eccentricity_ratio",
+          "description": "Offset of the shaft over the radial clearance.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "attitude_angle",
+          "description": "Angle between load and thinnest film.",
+          "unit": "deg",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "film_thickness",
+          "description": "Smallest thickness of the oil film.",
+          "unit": "um",
+          "symbol": "h_min",
+          "symbol_latex": "h_{min}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction force over load.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "power_loss",
+          "description": "Friction power.",
+          "unit": "W",
+          "symbol": "P_f",
+          "symbol_latex": "P_{f}"
+        },
+        {
+          "name": "side_flow",
+          "description": "Oil that the film pushes out at both ends.",
+          "unit": "L/min",
+          "symbol": "Q_3",
+          "symbol_latex": "Q_{3}"
+        },
+        {
+          "name": "feed_flow_result",
+          "description": "Oil that the feed pressure pushes through.",
+          "unit": "L/min",
+          "symbol": "Q_p",
+          "symbol_latex": "Q_{p}"
+        },
+        {
+          "name": "total_flow",
+          "description": "Both flows together.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "reynolds",
+          "description": "Reynolds number of the gap.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        },
+        {
+          "name": "reynolds_limit",
+          "description": "Highest Reynolds number for laminar flow.",
+          "unit": "1",
+          "symbol": "Re_lim",
+          "symbol_latex": "\\mathrm{Re}_{\\mathrm{lim}}"
+        },
+        {
+          "name": "pressure_utilization",
+          "description": "Mean over allowed pressure.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_{p}"
+        },
+        {
+          "name": "temperature_utilization",
+          "description": "Reached over allowed temperature, both in °C.",
+          "unit": "1",
+          "symbol": "u_T",
+          "symbol_latex": "u_{T}"
+        },
+        {
+          "name": "film_utilization",
+          "description": "Allowed over smallest film thickness.",
+          "unit": "1",
+          "symbol": "u_h",
+          "symbol_latex": "u_{h}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "surface_speed",
+          "description": "Surface speed of the shaft.",
+          "unit": "m/s",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "load_table_least",
+          "description": "Sommerfeld number of this bearing at ε = 0.2.",
+          "unit": "1",
+          "symbol": "So_a",
+          "symbol_latex": "\\mathrm{So}_{a}"
+        },
+        {
+          "name": "load_table_most",
+          "description": "Sommerfeld number of this bearing at ε = 0.975.",
+          "unit": "1",
+          "symbol": "So_b",
+          "symbol_latex": "\\mathrm{So}_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "So = F·ψ_eff²/(D·B·η_eff·ω)",
+          "latex": "So = \\frac{F \\psi_{eff}^2}{D B \\eta_{eff} \\omega}"
+        },
+        {
+          "text": "ψ_eff = ψ + (α_B − α_J)·(T_eff − 20 °C)",
+          "latex": "\\psi_{eff} = \\psi + (\\alpha_B - \\alpha_J)(T_{eff} - 20\\,^{\\circ}\\mathrm{C})"
+        },
+        {
+          "text": "h_min = 0.5·D·ψ_eff·(1 − ε); for β > arc/2: 0.5·D·ψ_eff·(1 − ε·cos(β − arc/2))",
+          "latex": "h_{min} = \\frac{D \\psi_{eff}}{2}(1 - \\varepsilon); \\quad \\beta > \\frac{\\Omega}{2}: \\; h_{min} = \\frac{D \\psi_{eff}}{2}\\left(1 - \\varepsilon \\cos\\left(\\beta - \\frac{\\Omega}{2}\\right)\\right)"
+        },
+        {
+          "text": "P_f = f·F·U, f = ψ_eff·(value of the table)",
+          "latex": "P_f = f F U, \\quad f = \\psi_{eff} \\left(\\frac{f'}{\\psi}\\right)_{table}"
+        },
+        {
+          "text": "Q_3 = D³·ψ_eff·ω·Q_3*",
+          "latex": "Q_3 = D^3 \\psi_{eff} \\omega Q_3^{*}"
+        },
+        {
+          "text": "Q_p = D³·ψ_eff³·p_en/η_eff·Q_p*; hole opposite the load: Q_p* = π/48·(1 + ε)³/(ln(B/d_L)·q_L)",
+          "latex": "Q_p = \\frac{D^3 \\psi_{eff}^3 p_{en}}{\\eta_{eff}} Q_p^{*}, \\quad Q_p^{*} = \\frac{\\pi}{48} \\frac{(1 + \\varepsilon)^3}{\\ln(B/d_L) \\, q_L}"
+        },
+        {
+          "text": "q_L = 1.204 + 0.368·x − 1.046·x² + 1.942·x³, x = d_L/B",
+          "latex": "q_L = 1.204 + 0.368 x - 1.046 x^2 + 1.942 x^3, \\quad x = \\frac{d_L}{B}"
+        },
+        {
+          "text": "air: P_f = k_A·A·(T_B − T_amb), T_eff = T_B",
+          "latex": "\\text{air: } P_f = k_A A (T_B - T_{amb}), \\quad T_{eff} = T_B"
+        },
+        {
+          "text": "oil: P_f = ρ·c·Q·(T_ex − T_en), T_eff = (T_en + T_ex)/2",
+          "latex": "\\text{oil: } P_f = \\rho c Q (T_{ex} - T_{en}), \\quad T_{eff} = \\frac{T_{en} + T_{ex}}{2}"
+        },
+        {
+          "text": "Re = ρ·U·(D·ψ_eff/2)/η_eff ≤ 41.3·√(1/ψ_eff)",
+          "latex": "Re = \\frac{\\rho U D \\psi_{eff}}{2 \\eta_{eff}} \\le \\frac{41.3}{\\sqrt{\\psi_{eff}}}"
+        }
+      ],
+      "assumptions": [
+        "Steady load, laminar film with one viscosity, shaft parallel to a round bearing.",
+        "With cooling by oil the film has the mean of inlet and outlet temperature, and no heat goes through the housing.",
+        "The tables are interpolated with a cubic that never overshoots, on logarithms of load and friction. Against our own solution of the film the load is then right within about 3 % (full bearing) or 8 % (90° arc at ε near 0.3)."
+      ],
+      "limitations": [
+        "Only 0.2 ≤ ε ≤ 0.975 and 0.25 ≤ B/D ≤ 1.5, the range of the tables.",
+        "Grooves and pockets lower the load capacity of the loaded side; put them into the unloaded side.",
+        "A new edition of ISO 7902-1 came out in 2026. Its text could not be read, so compare with it before use.",
+        "Starting, stopping and whirl are not checked; see mechanical/M-3307 and mechanical/M-3309."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 7902-2:2020, Hydrodynamic plain journal bearings under steady-state conditions — Circular cylindrical bearings — Part 2: Functions used in the calculation procedure",
+          "license_status": "method_cited",
+          "publisher": "ISO; official preview at standards.iteh.ai",
+          "section": "Tables 1 to 30",
+          "url": "https://standards.iteh.ai/catalog/standards/sist/e4b4ccab-3df0-4cc9-9b6e-fdeb83e492e7/iso-7902-2-2020",
+          "note": "Read on 2026-12-23. All 240 rows were compared with our own solution of the Reynolds equation."
+        },
+        {
+          "title": "ISO 7902-1:2020, Hydrodynamic plain journal bearings under steady-state conditions — Circular cylindrical bearings — Part 1: Calculation procedure",
+          "license_status": "method_cited",
+          "publisher": "ISO; official previews of the 1998 and 2020 editions at standards.iteh.ai",
+          "section": "Formula (3) and Figure 2 of 2020; formulas (2) to (9) of 1998",
+          "url": "https://standards.iteh.ai/catalog/standards/iso/a807d28b-304d-4398-b86f-893bae058cf0/iso-7902-1-2020",
+          "note": "Read on 2026-12-23. The previews stop before the heat balance and the examples."
+        },
+        {
+          "title": "MITCalc, Plain bearings: theory and user guide",
+          "license_status": "method_cited",
+          "publisher": "MITCalc",
+          "section": "Heat balance, oil flow by feed pressure, example 4",
+          "url": "https://www.mitcalc.com/doc/bearingsplain/help/en/PlainBearingsR.htm",
+          "note": "Read on 2026-12-23. The flow through a feed hole follows from the gap between two parallel plates."
+        }
+      ],
+      "related": [
+        "mechanical/M-3305",
+        "mechanical/M-3306",
+        "mechanical/M-3301",
+        "mechanical/M-3308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 22,
+        "by_kind": {
+          "boundary": 5,
+          "cross_check": 3,
+          "hand_calculation": 7,
+          "published": 1,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "ISO 7902",
+        "DIN 31652",
+        "journal bearing calculation",
+        "Sommerfeld number table",
+        "partial arc bearing",
+        "hydrodynamic plain bearing heat balance",
+        "minimum film thickness journal bearing",
+        "oil flow journal bearing",
+        "滑动轴承计算",
+        "动压径向滑动轴承",
+        "液体动压滑动轴承",
+        "索氏数",
+        "部分瓦轴承",
+        "最小油膜厚度",
+        "GB/T 21466"
+      ],
+      "group": "plain-bearings",
+      "slug": "m-3304-iso-7902-journal-bearing",
+      "guidance": "Use this to size a pressure-lubricated or self-cooled journal bearing in steady running: turbines, motors, gearboxes, rolls. It finds the temperature at which friction heat and cooling agree. For ε below 0.2 or widths outside 0.25 to 1.5 diameters take mechanical/M-3306. It is part of the hosted service.",
+      "updated": "2026-12-23T23:04:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3909b6b9a0b16efa",
+      "featured_case": "M-3304-P1",
+      "featured_cases": [
+        {
+          "id": "M-3304-P1",
+          "title": "Bearing cooled by air only",
+          "kind": "published",
+          "source": "MITCalc, plain bearings, example 4: bearing temperature 137.5 °C with aluminium bearing and ISO VG 100 (VI 95).",
+          "inputs": {
+            "load": "36 kN",
+            "diameter": "120 mm",
+            "width": "60 mm",
+            "speed": "2000 rpm",
+            "relative_clearance": 1.0,
+            "viscosity_40": "100 mm**2/s",
+            "viscosity_100": "11.1 mm**2/s",
+            "expansion_bearing": 23,
+            "cooling": "air",
+            "cooling_area": "0.3 m**2",
+            "air_temperature": "40 degC",
+            "allowed_temperature": "70 degC"
+          },
+          "expect": {
+            "warnings": [
+              "too_hot"
+            ],
+            "results": {
+              "bearing_temperature": {
+                "value": 137.5,
+                "unit": "degC",
+                "rel_tol": 0.005
+              }
+            }
+          }
+        },
+        {
+          "id": "M-3304-H1",
+          "title": "Full bearing at a line of the table",
+          "kind": "hand_calculation",
+          "source": "B/D = 0.5, ε = 0.9: So = 5.1579, f'/ψ = 1.5768, Q3* = 0.1054; the housing is chosen so that the film has 40 °C.",
+          "inputs": {
+            "load": "106.514429717 kN",
+            "diameter": "100 mm",
+            "width": "50 mm",
+            "speed": "1500 rpm",
+            "relative_clearance": 1.5,
+            "arc": "360",
+            "viscosity_40": "68 mm**2/s",
+            "viscosity_100": "6.8 mm**2/s",
+            "density": "870 kg/m**3",
+            "cooling": "air",
+            "cooling_area": "4.94659332188 m**2",
+            "air_temperature": "20 degC",
+            "heat_transfer": "20 W/(m**2*K)"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "film_temperature": {
+                "value": 40.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "viscosity_effective": {
+                "value": 59.16,
+                "unit": "mPa*s",
+                "rel_tol": 1e-05
+              },
+              "effective_clearance": {
+                "value": 1.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mean_pressure": {
+                "value": 21.3028859,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "sommerfeld_number": {
+                "value": 5.1579,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "eccentricity_ratio": {
+                "value": 0.9,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "attitude_angle": {
+                "value": 23.5037,
+                "unit": "deg",
+                "rel_tol": 2e-06
+              },
+              "friction_coefficient": {
+                "value": 0.0023652,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "power_loss": {
+                "value": 1978.63733,
+                "unit": "W",
+                "rel_tol": 1e-05
+              },
+              "side_flow": {
+                "value": 1.4900574,
+                "unit": "L/min",
+                "rel_tol": 1e-05
+              },
+              "surface_speed": {
+                "value": 7.85398163,
+                "unit": "m/s",
+                "rel_tol": 1e-05
+              },
+              "reynolds": {
+                "value": 8.66247974,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reynolds_limit": {
+                "value": 1066.36141,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "film_thickness": {
+                "value": 7.5,
+                "unit": "um",
+                "rel_tol": 1e-05
+              },
+              "bearing_temperature": {
+                "value": 40.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-3305",
+      "name": "Smallest allowed oil film of a journal bearing (ISO 7902-3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Limit of the oil film thickness of a plain journal bearing from the empirical table for shaft diameter and speed, and from roughness, tilt, bending and waviness of the surfaces.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_J",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "mm",
+            "reason": "the table ends at 2500 mm"
+          },
+          "symbol_latex": "D_{J}"
+        },
+        {
+          "name": "surface_speed",
+          "description": "Surface speed of the shaft, for the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "roughness_bearing",
+          "description": "Mean roughness depth Rz of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Rz_B",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}_{B}"
+        },
+        {
+          "name": "roughness_shaft",
+          "description": "Mean roughness depth Rz of the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Rz_J",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}_{J}"
+        },
+        {
+          "name": "width",
+          "description": "Width of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "misalignment",
+          "description": "Angle between shaft and bearing, in mrad (µm per mm).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "shaft parallel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "deflection",
+          "description": "Bending of the shaft over the width of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "stiff shaft",
+            "unit": "um"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "waviness",
+          "description": "Height of the waves around the loaded surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_wav",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "round surfaces",
+            "unit": "um"
+          },
+          "symbol_latex": "h_{\\mathrm{wav}}"
+        },
+        {
+          "name": "wave_count",
+          "description": "Number of waves around the circumference.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 10,
+            "unit": "1",
+            "reason": "the chart covers 2 to 10 waves"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "eccentricity_ratio",
+          "description": "Eccentricity ratio of the bearing, for example from mechanical/M-3304.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "width_factor",
+          "description": "Factor E of the chart, if you read it yourself.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "wave_factor",
+          "description": "Factor G of the chart, if you read it yourself.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "film_thickness",
+          "description": "Smallest film of the bearing, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_min",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "h_{min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "film_limit",
+          "description": "Smallest allowed film: the larger of table and formula.",
+          "unit": "um",
+          "symbol": "h_lim",
+          "symbol_latex": "h_{\\mathrm{lim}}"
+        },
+        {
+          "name": "empirical_limit",
+          "description": "Limit from the table.",
+          "unit": "um",
+          "symbol": "h_T",
+          "symbol_latex": "h_{T}"
+        },
+        {
+          "name": "calculated_limit",
+          "description": "Limit from the shape of the surfaces.",
+          "unit": "um",
+          "symbol": "h_F",
+          "symbol_latex": "h_{F}"
+        },
+        {
+          "name": "effective_waviness",
+          "description": "Part of the waviness that counts.",
+          "unit": "um",
+          "symbol": "h_we",
+          "symbol_latex": "h_{\\mathrm{we}}"
+        },
+        {
+          "name": "film_utilization",
+          "description": "Allowed over existing film.",
+          "unit": "1",
+          "symbol": "u_h",
+          "symbol_latex": "u_{h}"
+        },
+        {
+          "name": "allowed_effective_waviness",
+          "description": "Effective waviness that the film still allows; negative: none.",
+          "unit": "um",
+          "symbol": "h_we,lim",
+          "symbol_latex": "h_{\\mathrm{we},\\mathrm{lim}}"
+        },
+        {
+          "name": "allowed_waviness",
+          "description": "Height of waves that the film still allows.",
+          "unit": "um",
+          "symbol": "h_wav,lim",
+          "symbol_latex": "h_{\\mathrm{wav},\\mathrm{lim}}"
+        },
+        {
+          "name": "geometric_share",
+          "description": "Roughness, tilt and bending together.",
+          "unit": "um",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "roughness_share",
+          "description": "Both roughness depths together.",
+          "unit": "um",
+          "symbol": "Rz",
+          "symbol_latex": "\\mathrm{Rz}"
+        },
+        {
+          "name": "tilt_share",
+          "description": "Share of the tilt.",
+          "unit": "um",
+          "symbol": "h_γ",
+          "symbol_latex": "h_{\\gamma}"
+        },
+        {
+          "name": "width_factor_result",
+          "description": "Factor E for the width.",
+          "unit": "1",
+          "symbol": "E_r",
+          "symbol_latex": "E_{r}"
+        },
+        {
+          "name": "wave_factor_result",
+          "description": "Factor G for the waves.",
+          "unit": "1",
+          "symbol": "G_r",
+          "symbol_latex": "G_{r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_F = m + h_we, m = Rz_B + Rz_J + B·γ/2 + y/2",
+          "latex": "h_F = m + h_{we}, \\quad m = Rz_B + Rz_J + \\frac{B \\gamma}{2} + \\frac{y}{2}"
+        },
+        {
+          "text": "h_we = E/G·h_wav",
+          "latex": "h_{we} = \\frac{E}{G} h_{wav}"
+        },
+        {
+          "text": "h_lim = max(h_T, h_F)",
+          "latex": "h_{lim} = \\max(h_T, h_F)"
+        },
+        {
+          "text": "h_we,lim = h_min − m, h_wav,lim = G/E·h_we,lim",
+          "latex": "h_{we,lim} = h_{min} - m, \\quad h_{wav,lim} = \\frac{G}{E} h_{we,lim}"
+        }
+      ],
+      "assumptions": [
+        "The table takes a roughness of the shaft up to 4 µm, small errors of shape, careful fitting and filtered oil.",
+        "E and G were traced from the chart, about ±5 %. The example of the standard reads E = 0.86 where its curve shows 0.91."
+      ],
+      "limitations": [
+        "The limits are experience values. Those of the bearing maker come first.",
+        "Follows the 1998 edition; ISO 7902-3 was renewed in 2020 and 2026. Compare with the new edition before use.",
+        "During running-in under low load a thinner film can be allowed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 7902-3:1998, Hydrodynamic plain journal bearings under steady-state conditions — Circular cylindrical bearings — Part 3: Permissible operational parameters",
+          "license_status": "method_cited",
+          "publisher": "ISO; official preview at standards.iteh.ai",
+          "section": "3.2 to 3.6, Figure 2, Table 1",
+          "url": "https://standards.iteh.ai/catalog/standards/sist/c30af96b-d61c-4a32-9b80-47ada9417845/iso-7902-3-1998",
+          "note": "Read on 2026-12-23. The curves of Figure 2 were traced from the page image. The formula and its example are the same in the preview of the 2020 edition; the table was read in the 1998 edition only."
+        }
+      ],
+      "related": [
+        "mechanical/M-3304",
+        "mechanical/M-3306",
+        "mechanical/M-3307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 18,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "published": 7,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "minimum permissible film thickness",
+        "h_lim plain bearing",
+        "ISO 7902-3",
+        "DIN 31652-3",
+        "transition to mixed friction film thickness",
+        "bearing waviness",
+        "allowable oil film thickness",
+        "许用最小油膜厚度",
+        "滑动轴承油膜厚度限值",
+        "最小油膜厚度许用值",
+        "轴承表面波纹度"
+      ],
+      "group": "plain-bearings",
+      "slug": "m-3305-smallest-allowed-oil-film",
+      "guidance": "Use this after the bearing calculation to see whether the film is thick enough. The table is quick; the formula shows how much roughness, tilt, bending and waviness each take. The larger value counts. It is part of the hosted service.",
+      "updated": "2026-12-23T23:04:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ed7cfe42b0544c3c",
+      "featured_case": "M-3305-P1",
+      "featured_cases": [
+        {
+          "id": "M-3305-P1",
+          "title": "Example of the standard",
+          "kind": "published",
+          "source": "ISO 7902-3:1998, 3.5: effective waviness 2.32 µm, limit 8.32 µm, allowed effective waviness 2.5 µm, allowed waviness 5.38 µm.",
+          "inputs": {
+            "shaft_diameter": "120 mm",
+            "roughness_bearing": "4 um",
+            "roughness_shaft": "2 um",
+            "waviness": "5 um",
+            "width_factor": 0.86,
+            "wave_factor": 1.85,
+            "film_thickness": "8.5 um"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "effective_waviness": {
+                "value": 2.32,
+                "unit": "um",
+                "rel_tol": 0.003
+              },
+              "film_limit": {
+                "value": 8.32,
+                "unit": "um",
+                "rel_tol": 0.001
+              },
+              "allowed_effective_waviness": {
+                "value": 2.5,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "allowed_waviness": {
+                "value": 5.38,
+                "unit": "um",
+                "rel_tol": 0.001
+              },
+              "geometric_share": {
+                "value": 6.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-3305-H1",
+          "title": "Same example with the chart read by the program",
+          "kind": "hand_calculation",
+          "source": "E = 0.905 at B/D = 0.5, G = 1.82 for 6 waves at ε = 0.9: 0.905/1.82·5 = 2.486 µm.",
+          "inputs": {
+            "shaft_diameter": "120 mm",
+            "width": "60 mm",
+            "roughness_bearing": "4 um",
+            "roughness_shaft": "2 um",
+            "waviness": "5 um",
+            "wave_count": 6,
+            "eccentricity_ratio": 0.9,
+            "film_thickness": "8.5 um"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "effective_waviness": {
+                "value": 2.48626374,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "film_limit": {
+                "value": 8.48626374,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "allowed_waviness": {
+                "value": 5.02762431,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "film_utilization": {
+                "value": 0.998383969,
+                "unit": "1",
                 "rel_tol": 1e-06
               }
             }
@@ -156214,7 +157519,7 @@
             "unit": "mm**2/s",
             "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
           },
-          "symbol_latex": "\\nu_{\\mathrm{100}}"
+          "symbol_latex": "\\nu_{100}"
         },
         {
           "name": "oil_type",
@@ -156684,7 +157989,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4403-gear-micropitting",
       "guidance": "Use this when hardened gears run with thin oil films, as in wind turbines and mills, and a grey, frosted flank is a risk. Read the failure load stage of the micropitting test from the data sheet of the oil. Compare designs and oils with the safety factor; do not take it as proof. It is part of the hosted service.",
-      "updated": "2026-12-23T22:28:43+00:00",
+      "updated": "2026-12-23T22:33:24+00:00",
       "changes": [
         {
           "version": "1.0.0",

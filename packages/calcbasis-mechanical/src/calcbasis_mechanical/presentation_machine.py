@@ -603,6 +603,25 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-3304": {
+        "group": "plain-bearings",
+        "slug": "m-3304-iso-7902-journal-bearing",
+        "guidance": (
+            "Use this to size a pressure-lubricated or self-cooled journal bearing in steady running: "
+            "turbines, motors, gearboxes, rolls. It finds the temperature at which friction heat and cooling "
+            "agree. For ε below 0.2 or widths outside 0.25 to 1.5 diameters take mechanical/M-3306. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-3305": {
+        "group": "plain-bearings",
+        "slug": "m-3305-smallest-allowed-oil-film",
+        "guidance": (
+            "Use this after the bearing calculation to see whether the film is thick enough. The table is "
+            "quick; the formula shows how much roughness, tilt, bending and waviness each take. The larger "
+            "value counts. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1004": {
         "group": "fits-tolerances",
         "slug": "m-1004-choose-preferred-fit",

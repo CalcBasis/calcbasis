@@ -5283,6 +5283,30 @@ _PLANNED = (
         keywords=("micropitting", "grey staining", "gray staining", "frosting of gear teeth", "ISO/TS 6336-22", "ISO/TR 15144-1", "specific lubricant film thickness", "FVA 54 micropitting test", "failure load stage SKS", "lambda ratio gear teeth", "齿轮微点蚀", "灰斑", "微点蚀安全系数", "比膜厚",),
         related=("mechanical/M-4401", "mechanical/M-4402", "mechanical/M-4404", "mechanical/M-4405",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-3304",
+        name="Journal bearing with full oil film: load, friction, oil flow and temperature (ISO 7902)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Film temperature, eccentricity, smallest film, friction power and oil flow of a plain journal bearing with an arc of 360°, 180°, 150°, 120° or 90°, cooled by air or by the oil, with the tables of ISO 7902-2."
+        ),
+        methods=("ISO 7902-1 procedure with the ISO 7902-2 tables",),
+        keywords=("ISO 7902", "DIN 31652", "journal bearing calculation", "Sommerfeld number table", "partial arc bearing", "hydrodynamic plain bearing heat balance", "minimum film thickness journal bearing", "oil flow journal bearing", "滑动轴承计算", "动压径向滑动轴承", "液体动压滑动轴承", "索氏数", "部分瓦轴承", "最小油膜厚度", "GB/T 21466",),
+        related=("mechanical/M-3305", "mechanical/M-3306", "mechanical/M-3301", "mechanical/M-3308",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3305",
+        name="Smallest allowed oil film of a journal bearing (ISO 7902-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limit of the oil film thickness of a plain journal bearing from the empirical table for shaft diameter and speed, and from roughness, tilt, bending and waviness of the surfaces."
+        ),
+        methods=("ISO 7902-3 table and roughness, tilt and bending of the surfaces",),
+        keywords=("minimum permissible film thickness", "h_lim plain bearing", "ISO 7902-3", "DIN 31652-3", "transition to mixed friction film thickness", "bearing waviness", "allowable oil film thickness", "许用最小油膜厚度", "滑动轴承油膜厚度限值", "最小油膜厚度许用值", "轴承表面波纹度",),
+        related=("mechanical/M-3304", "mechanical/M-3306", "mechanical/M-3307",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

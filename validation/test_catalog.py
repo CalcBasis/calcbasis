@@ -2376,6 +2376,8 @@ def test_published_slugs_never_change():
         "mechanical/L-9203": "l-9203-asce-flood-loads",
         "mechanical/L-9204": "l-9204-asce-breaking-wave",
         "mechanical/L-9205": "l-9205-en-water-current-force",
+        "mechanical/M-3304": "m-3304-iso-7902-journal-bearing",
+        "mechanical/M-3305": "m-3305-smallest-allowed-oil-film",
         "mechanical/M-1004": "m-1004-choose-preferred-fit",
         "mechanical/M-1005": "m-1005-inch-fits",
         "mechanical/M-1006": "m-1006-preferred-metric-fits",
