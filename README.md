@@ -219,18 +219,18 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 60 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 70 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
-| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 7 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 14 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 11 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 11 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 9 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 8 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 16 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 14 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 13 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 11 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -244,6 +244,9 @@ Trolley wheel loads, boom reach and clearance, sway of a tower crane mast, jibs 
 counterweights, ties with four rods and guyed derricks, from statics.
 Natural frequency of crane girders, corner loads of gantry cranes, sections of telescopic booms, pillar jib cranes, jibs on
 two ties, chords under trolley wheels, climbing, gin poles and shear legs, ballast and slewing ring loads, from statics.
+Friction grip bolts (IS 807 annex A), largest girder moments, box girders with an offset rail, sideways buckling of booms on
+ropes, stresses and stepped column buckling of telescopic booms, tower crane foot loads and load curves, crawler mats and
+corner loads of portal slewing cranes, from statics.
 
 </details>
 

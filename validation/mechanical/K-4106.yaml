@@ -1,0 +1,253 @@
+calculation: mechanical/K-4106
+cases:
+- id: K-4106-V1
+  title: One section
+  kind: hand_calculation
+  source: 'Clamped at the foot and free at the head: μ = 2, N_cr = π²·10⁶/(4·20²).'
+  inputs:
+    sections:
+    - length:
+        value: 20.0
+        unit: m
+      inertia:
+        value: 500000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      step_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 6168.50275
+        unit: kN
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 500000.0
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: K-4106-V2
+  title: Two equal lengths, inertia 4 to 1
+  kind: hand_calculation
+  source: 'Known equation of a column with one step: tan(k_1·l_1)·tan(k_2·l_2) = k_2/k_1 = 2, solved for N.'
+  inputs:
+    sections:
+    - length:
+        value: 10.0
+        unit: m
+      inertia:
+        value: 400000.0
+        unit: cm**4
+    - length:
+        value: 10.0
+        unit: m
+      inertia:
+        value: 100000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    axial_force:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      total_length:
+        value: 20.0
+        unit: m
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 3030.52217
+        unit: kN
+        rel_tol: 1.0e-08
+      length_factor:
+        value: 2.55214966
+        unit: '1'
+        rel_tol: 1.0e-08
+      safety:
+        value: 3.03052217
+        unit: '1'
+        rel_tol: 1.0e-08
+      amplification:
+        value: 1.49248416
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: K-4106-V3
+  title: Four sections
+  kind: cross_check
+  source: Finite element column with 120 elements in the script of this page.
+  inputs:
+    sections:
+    - length:
+        value: 9.0
+        unit: m
+      inertia:
+        value: 600000.0
+        unit: cm**4
+    - length:
+        value: 7.0
+        unit: m
+      inertia:
+        value: 400000.0
+        unit: cm**4
+    - length:
+        value: 7.0
+        unit: m
+      inertia:
+        value: 250000.0
+        unit: cm**4
+    - length:
+        value: 7.0
+        unit: m
+      inertia:
+        value: 150000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 2319.99503
+        unit: kN
+        rel_tol: 1.0e-05
+      total_length:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-4106-V4
+  title: Four sections, a quarter of the force in the hoist rope
+  kind: cross_check
+  source: The same finite element column with a side spring for κ = 0.25. The even column gives the step factor.
+  inputs:
+    sections:
+    - length:
+        value: 9.0
+        unit: m
+      inertia:
+        value: 600000.0
+        unit: cm**4
+    - length:
+        value: 7.0
+        unit: m
+      inertia:
+        value: 400000.0
+        unit: cm**4
+    - length:
+        value: 7.0
+        unit: m
+      inertia:
+        value: 250000.0
+        unit: cm**4
+    - length:
+        value: 7.0
+        unit: m
+      inertia:
+        value: 150000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    rope_share:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 2822.9011
+        unit: kN
+        rel_tol: 1.0e-05
+      step_factor:
+        value: 1.2083172
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-4106-B1
+  title: Force that points to the foot
+  kind: boundary
+  source: 'κ = 1 and one section: μ = 1.'
+  inputs:
+    sections:
+    - length:
+        value: 12.0
+        unit: m
+      inertia:
+        value: 100000.0
+        unit: cm**4
+    - length:
+        value: 8.0
+        unit: m
+      inertia:
+        value: 100000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    rope_share:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-4106-V5
+  title: Too much force
+  kind: hand_calculation
+  source: N_cr = 6168.5 kN from V1 is below 7000 kN.
+  inputs:
+    sections:
+    - length:
+        value: 20.0
+        unit: m
+      inertia:
+        value: 500000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+    axial_force:
+      value: 7000.0
+      unit: kN
+  expect:
+    warnings:
+    - boom_buckles
+    results:
+      safety:
+        value: 0.881214679
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-4106-R1
+  title: Section without length
+  kind: reject
+  source: Every section has a length.
+  inputs:
+    sections:
+    - length:
+        value: 10.0
+        unit: m
+      inertia:
+        value: 400000.0
+        unit: cm**4
+    - length:
+        value: 0.0
+        unit: m
+      inertia:
+        value: 100000.0
+        unit: cm**4
+    elastic_modulus:
+      value: 200.0
+      unit: GPa
+  expect_error: out_of_scope
