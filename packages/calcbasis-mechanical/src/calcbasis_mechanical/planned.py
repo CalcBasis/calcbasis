@@ -4671,6 +4671,90 @@ _PLANNED = (
         keywords=("minimum hopper outlet size", "arching dimension Jenike", "critical outlet diameter bulk solid", "flow function flow factor intersection", "rat-hole diameter funnel flow silo", "料斗最小卸料口", "料仓防结拱", "粉体卸料口尺寸", "流动函数 流动因数",),
         related=("mechanical/T-9301", "mechanical/T-9302", "mechanical/T-9303",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1312",
+        name="Fatigue strength of a notched part by the FKM nominal stress method",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Endurance limit of a steel, cast iron or aluminium part in axial load, bending or torsion from its tensile strength, with size, roughness, stress gradient, temperature and mean stress, and the life at a given stress."
+        ),
+        methods=("Nominal stress method of the FKM guideline, after McKelvey, Lee and Barkey 2012",),
+        keywords=("FKM guideline", "nominal stress fatigue", "endurance limit estimate", "fatigue notch factor", "stress gradient", "mean stress sensitivity", "S-N curve component", "FKM-Richtlinie", "名义应力法", "疲劳极限估算", "FKM 疲劳", "零件疲劳寿命",),
+        related=("mechanical/M-1316", "mechanical/M-2012", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1316",
+        name="Fatigue strength gain by surface hardening, rolling and shot peening",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Factor by which nitriding, case hardening, carbonitriding, rolling, shot peening or induction hardening raises the fatigue limit of a smooth or notched part, by diameter (DIN 743 and FKM)."
+        ),
+        methods=("DIN 743 and FKM ranges of the surface treatment factor",),
+        keywords=("shot peening fatigue factor", "surface treatment factor", "nitriding fatigue strength", "K_V DIN 743", "deep rolling", "surface strengthening factor", "case hardening fatigue", "表面强化系数", "喷丸强化", "滚压强化", "渗氮疲劳强度", "感应淬火疲劳",),
+        related=("mechanical/M-2012", "mechanical/M-1312", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2012",
+        name="Shaft fatigue safety by DIN 743",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Safety factor of a steel shaft or axle against fatigue fracture under tension, bending and torsion, with notch, size, roughness, hardening and mean stress, for 37 steels or given strengths."
+        ),
+        methods=("DIN 743 as taught at Hochschule Anhalt",),
+        keywords=("DIN 743", "shaft fatigue safety", "shaft strength verification", "fatigue notch factor shaft", "keyway fatigue", "press fit fatigue", "Tragfähigkeitsnachweis Welle", "Dauerbruch", "轴疲劳强度校核", "轴安全系数", "DIN 743 疲劳", "键槽疲劳",),
+        related=("mechanical/M-2013", "mechanical/M-1316", "mechanical/M-2007", "mechanical/M-1312",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2013",
+        name="Shaft yield safety by DIN 743",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Safety factor of a steel shaft against permanent deformation under the largest axial force, bending moment and torque, and of a hardened layer against cracks."
+        ),
+        methods=("DIN 743 as taught at Hochschule Anhalt",),
+        keywords=("DIN 743", "shaft yield safety", "static shaft strength", "permanent deformation shaft", "overload shaft check", "bleibende Verformung Welle", "Bauteilfließgrenze", "轴静强度校核", "轴屈服安全系数", "DIN 743 屈服",),
+        related=("mechanical/M-2012", "mechanical/M-2010", "mechanical/M-2006",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2020",
+        name="Crankshaft fatigue strength by IACS UR M53",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stress concentration factors, equivalent alternating stress, fatigue strength and acceptability factor of a crankthrow at the pin fillet, the journal fillet and the oil bore."
+        ),
+        methods=("IACS UR M53 Rev.3, sections 2 to 7",),
+        keywords=("crankshaft strength", "IACS M53", "crankshaft fatigue", "crankpin fillet stress", "crankshaft stress concentration factor", "acceptability factor crankshaft", "marine diesel crankshaft", "曲轴强度", "曲轴疲劳", "曲柄销圆角应力", "船用柴油机曲轴", "曲轴应力集中系数",),
+        related=("mechanical/M-2012", "mechanical/M-1312", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3211",
+        name="Rolling bearing fits for shaft and housing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Recommended tolerance class of the shaft or housing bore for a radial bearing by load and size, its limit deviations, the least and greatest interference, and the clearance that the fit costs."
+        ),
+        methods=("NSK catalogue E9010c with ISO 286 tolerances",),
+        keywords=("bearing fit selection", "shaft tolerance for bearing", "housing tolerance for bearing", "k6 m6 H7 bearing", "bearing interference range", "bearing seat tolerance", "Lagerpassung", "轴承配合选择", "轴承与轴配合", "轴承座孔公差带", "轴承过盈量", "k6 m6 轴承",),
+        related=("mechanical/M-3212", "mechanical/M-3008", "mechanical/M-3009", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4206",
+        name="Allowable stress numbers of gear materials by ISO 6336-5",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact and tooth root stress numbers σ_Hlim, σ_Flim and σ_FE of fourteen gear materials from the surface hardness, for the material qualities ML, MQ and ME."
+        ),
+        methods=("ISO 6336-5:2016 table 1",),
+        keywords=("sigma Hlim", "sigma Flim", "ISO 6336-5", "gear material strength", "allowable stress number gear", "gear endurance limit", "MQ ME ML quality", "齿轮材料疲劳极限", "接触疲劳极限", "弯曲疲劳极限", "齿轮许用应力",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4201",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

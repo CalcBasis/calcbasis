@@ -589,8 +589,8 @@
     }
   },
   "counts": {
-    "available": 2259,
-    "hosted": 387,
+    "available": 2267,
+    "hosted": 394,
     "planned": 0
   },
   "engine_changes": [
@@ -387234,6 +387234,328 @@
       ]
     },
     {
+      "id": "mechanical/M-1109",
+      "name": "Size factors of strength",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Loss of tensile strength, yield strength and fatigue strength with the diameter of the part: factors K_1, K_2 and K_3 of DIN 743 for steel shafts, or the size factor of the FKM guideline for 15 kinds of steel, cast iron and aluminium.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the part where the stress is checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "heat_treatment_diameter",
+          "description": "Effective diameter at heat treatment, d_eff. Left out: the diameter. For a flat bar of thickness s, tables give up to 2·s.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{eff}"
+        },
+        {
+          "name": "rule",
+          "description": "din_743: shaft standard; fkm: guideline for machine parts of steel, cast iron and aluminium.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "din_743",
+            "fkm"
+          ],
+          "default": {
+            "value": "din_743",
+            "reason": "shafts of steel"
+          }
+        },
+        {
+          "name": "steel_type",
+          "description": "Kind of steel for DIN 743; case_hardening_crnimo is a case-hardening steel with Cr, Ni and Mo.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "structural",
+            "quenched_tempered",
+            "nitriding",
+            "case_hardening",
+            "case_hardening_crnimo"
+          ],
+          "default": {
+            "value": "quenched_tempered",
+            "reason": "usual steel for shafts"
+          }
+        },
+        {
+          "name": "fkm_material",
+          "description": "Kind of material for the FKM guideline.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "plain_carbon_steel",
+            "fine_grained_steel",
+            "quenched_tempered_steel",
+            "normalized_steel",
+            "case_hardened_steel",
+            "nitriding_steel",
+            "forged_tempered_steel",
+            "forged_normalized_steel",
+            "cast_steel",
+            "cast_tempered_steel",
+            "ductile_iron",
+            "malleable_iron",
+            "grey_iron",
+            "wrought_aluminium",
+            "cast_aluminium"
+          ],
+          "default": {
+            "value": "quenched_tempered_steel",
+            "reason": "usual steel for machine parts"
+          }
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the thin test bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_mN",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{mN}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the thin test bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eN",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eN}"
+        },
+        {
+          "name": "notch_factor",
+          "description": "Fatigue notch factor from tests, for K_3 of DIN 743.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "test_diameter",
+          "description": "Diameter of the bar in those tests.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_BK",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{BK}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_factor",
+          "description": "Tensile and fatigue strength at size over that of the test bar.",
+          "unit": "1",
+          "symbol": "K_1B",
+          "symbol_latex": "K_{1B}"
+        },
+        {
+          "name": "yield_factor",
+          "description": "Yield strength at size over that of the test bar.",
+          "unit": "1",
+          "symbol": "K_1S",
+          "symbol_latex": "K_{1S}"
+        },
+        {
+          "name": "geometric_factor",
+          "description": "Factor K_2 for bending and torsion; 1 in tension.",
+          "unit": "1",
+          "symbol": "K_2",
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "notch_size_factor",
+          "description": "Factor K_3 at the diameter of the part.",
+          "unit": "1",
+          "symbol": "K_3",
+          "symbol_latex": "K_3"
+        },
+        {
+          "name": "notch_factor_at_size",
+          "description": "Fatigue notch factor at the diameter of the part.",
+          "unit": "1",
+          "symbol": "β_d",
+          "symbol_latex": "\\beta_d"
+        },
+        {
+          "name": "tensile_at_size",
+          "description": "Tensile strength of the part.",
+          "unit": "MPa",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "yield_at_size",
+          "description": "Yield strength of the part.",
+          "unit": "MPa",
+          "symbol": "R_e",
+          "symbol_latex": "R_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "DIN 743: K_1 = 1 − q·lg(d_eff/d_N) from d_N to d_E, constant above",
+          "latex": "\\text{DIN 743: } K_1 = 1 - q \\lg\\frac{d_{eff}}{d_N}"
+        },
+        {
+          "text": "K_2 = 1 − 0.2·lg(d/7.5)/lg 20 from 7.5 to 150 mm, 0.8 above",
+          "latex": "K_2 = 1 - 0.2 \\, \\frac{\\lg(d/7.5)}{\\lg 20} \\ge 0.8"
+        },
+        {
+          "text": "K_3 = 1 − 0.2·lg β·lg(d/7.5)/lg 20, β_d = β·K_3(d_BK)/K_3(d)",
+          "latex": "K_3 = 1 - 0.2 \\lg\\beta \\, \\frac{\\lg(d/7.5)}{\\lg 20}, \\quad \\beta_d = \\beta \\, \\frac{K_3(d_{BK})}{K_3(d)}"
+        },
+        {
+          "text": "FKM: K_1 = [1 − 0.7686·a·lg(d_eff/7.5)]/[1 − 0.7686·a·lg(d_N/7.5)] above d_N",
+          "latex": "\\text{FKM: } K_1 = \\frac{1 - 0.7686 \\, a \\lg(d_{eff}/7.5)}{1 - 0.7686 \\, a \\lg(d_N/7.5)}"
+        },
+        {
+          "text": "grey iron: K_1 = 1.207·(d_eff/7.5)^−0.1922",
+          "latex": "\\text{grey iron: } K_1 = 1.207 \\left(\\frac{d_{eff}}{7.5}\\right)^{-0.1922}"
+        },
+        {
+          "text": "cast aluminium: K_1 = 1.1·(d_eff/7.5)^−0.2, at least 0.6",
+          "latex": "\\text{cast aluminium: } K_1 = 1.1 \\left(\\frac{d_{eff}}{7.5}\\right)^{-0.2} \\ge 0.6"
+        },
+        {
+          "text": "R_m = K_1B·R_mN, R_e = K_1S·R_eN",
+          "latex": "R_m = K_{1B} R_{mN}, \\quad R_e = K_{1S} R_{eN}"
+        }
+      ],
+      "assumptions": [
+        "The strengths given belong to a bar of the reference diameter: 16 mm for steel to be hardened, 100 mm (tensile) and 32 mm (yield) for structural steel.",
+        "The fatigue strength without a notch falls like the tensile strength."
+      ],
+      "limitations": [
+        "DIN 743: solid steel shafts up to 500 mm.",
+        "Strengths measured on the part itself, for example from its hardness, must not be reduced again.",
+        "Grey iron counts from a separately cast bar of 20 mm, so its factor is above 1 in thin walls.",
+        "Wrought aluminium has no formula; take the strength for the real thickness from the material standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Übung Maschinenelemente — Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743 (S. Voigt)",
+          "license_status": "method_cited",
+          "publisher": "Hochschule Anhalt",
+          "section": "Slides 5 to 74",
+          "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+          "note": "Read on 2026-12-23 on the page images for the formulas and factors used here. DIN 743 itself was not read."
+        },
+        {
+          "title": "McKelvey, S. A.; Lee, Y.-L.; Barkey, M. E.: Stress-Based Uniaxial Fatigue Analysis Using Methods Described in FKM-Guideline",
+          "license_status": "method_cited",
+          "publisher": "Journal of Failure Analysis and Prevention 12 (2012), 445–484",
+          "section": "Equations 1 to 78 and tables 1 to 12",
+          "url": "https://doi.org/10.1007/s11668-012-9599-4",
+          "note": "Read on 2026-12-23 for the formulas and constants. The FKM guideline itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-1209",
+        "mechanical/M-1210",
+        "mechanical/M-1301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 8,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1109.yaml"
+      },
+      "name_zh": "强度的尺寸系数 K1、K2、K3（DIN 743、FKM）",
+      "keywords": [
+        "size factor",
+        "K1 deff",
+        "K2 d",
+        "technological size factor",
+        "geometric size factor",
+        "DIN 743 size factor",
+        "FKM size factor",
+        "strength of thick parts",
+        "尺寸系数",
+        "强度尺寸效应",
+        "技术尺寸系数",
+        "几何尺寸系数",
+        "大截面强度",
+        "how much weaker is a thick",
+        "轴加粗以后强度"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1109-strength-size-factors",
+      "guidance": "Use this before a strength check of a thick shaft. Data tables give the strength of a thin test bar, but a thick bar hardens less deeply and is weaker. The factors turn the table value into the strength of your part. If you measured the hardness on the part itself, leave these factors out. For parts of cast iron or aluminium choose the rule fkm.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1109-H1"
+    },
+    {
       "id": "mechanical/M-1111",
       "name": "Elastic constants: E, G, K and Poisson's ratio",
       "version": "1.0.0",
@@ -388734,6 +389056,287 @@
       "featured_case": "M-1202-V1"
     },
     {
+      "id": "mechanical/M-1203",
+      "name": "Shaft with a cross hole: stress concentration",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress concentration factors of a cross hole, oil hole or pin hole through a solid shaft in tension, bending and torsion, on the net and on the full section, with the peak stresses from the loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Diameter of the solid shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the hole through the shaft; at most 0.3 of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "axial_force",
+          "description": "Force along the shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "bending_moment",
+          "description": "Bending moment, with the mouths of the hole at the stressed fibres.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_b",
+          "unit": "N*m",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "torque",
+          "description": "Torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tension_factor",
+          "description": "Factor in tension, on the net section.",
+          "unit": "1",
+          "symbol": "K_z",
+          "symbol_latex": "K_{z}"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Factor in bending, on the net section.",
+          "unit": "1",
+          "symbol": "K_b",
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "torsion_factor",
+          "description": "Factor in torsion, shear stress on the net section.",
+          "unit": "1",
+          "symbol": "K_t",
+          "symbol_latex": "K_{t}"
+        },
+        {
+          "name": "tension_gross_factor",
+          "description": "Factor in tension on the full section.",
+          "unit": "1",
+          "symbol": "K_zg",
+          "symbol_latex": "K_{zg}"
+        },
+        {
+          "name": "bending_gross_factor",
+          "description": "Factor in bending on the full section.",
+          "unit": "1",
+          "symbol": "K_bg",
+          "symbol_latex": "K_{bg}"
+        },
+        {
+          "name": "torsion_gross_factor",
+          "description": "Factor in torsion on the full section.",
+          "unit": "1",
+          "symbol": "K_tg",
+          "symbol_latex": "K_{\\mathrm{tg}}"
+        },
+        {
+          "name": "tension_nominal",
+          "description": "Nominal stress from the force.",
+          "unit": "MPa",
+          "symbol": "σ_z",
+          "symbol_latex": "\\sigma_z"
+        },
+        {
+          "name": "bending_nominal",
+          "description": "Nominal stress from the bending moment.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "torsion_nominal",
+          "description": "Nominal shear stress from the torque.",
+          "unit": "MPa",
+          "symbol": "τ_t",
+          "symbol_latex": "\\tau_{t}"
+        },
+        {
+          "name": "tension_peak",
+          "description": "Peak stress from the force.",
+          "unit": "MPa",
+          "symbol": "σ_zmax",
+          "symbol_latex": "\\sigma_{zmax}"
+        },
+        {
+          "name": "bending_peak",
+          "description": "Peak stress from the bending moment.",
+          "unit": "MPa",
+          "symbol": "σ_bmax",
+          "symbol_latex": "\\sigma_{bmax}"
+        },
+        {
+          "name": "torsion_peak",
+          "description": "Peak shear stress from the torque.",
+          "unit": "MPa",
+          "symbol": "τ_max",
+          "symbol_latex": "\\tau_{max}"
+        },
+        {
+          "name": "yield_safety",
+          "description": "Yield strength over the equivalent peak stress.",
+          "unit": "1",
+          "symbol": "S_F",
+          "symbol_latex": "S_{F}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = d_h/d, K_z = 3 − x, K_b = 3 + 1.4·x − 2.8·√x, K_t = 2.023 − 1.125·√x",
+          "latex": "x = \\frac{d_h}{d}, \\; K_z = 3 - x, \\quad K_b = 3 + 1.4 x - 2.8 \\sqrt{x}, \\quad K_t = 2.023 - 1.125 \\sqrt{x}"
+        },
+        {
+          "text": "σ_z = F/(π·d²/4 − d_h·d)",
+          "latex": "\\sigma_z = \\frac{F}{\\pi d^2/4 - d_h d}"
+        },
+        {
+          "text": "σ_b = M_b/(π·d³/32 − d_h·d²/6)",
+          "latex": "\\sigma_b = \\frac{M_b}{\\pi d^3/32 - d_h d^2/6}"
+        },
+        {
+          "text": "τ_t = T/(π·d³/16 − d_h·d²/6)",
+          "latex": "\\tau_t = \\frac{T}{\\pi d^3/16 - d_h d^2/6}"
+        },
+        {
+          "text": "σ_zmax = K_z·σ_z, σ_bmax = K_b·σ_b, τ_max = K_t·τ_t",
+          "latex": "\\sigma_{zmax} = K_z \\sigma_z, \\quad \\sigma_{bmax} = K_b \\sigma_b, \\quad \\tau_{max} = K_t \\tau_t"
+        },
+        {
+          "text": "S_F = R_e/√[(σ_zmax + σ_bmax)² + 3·τ_max²]",
+          "latex": "S_F = \\frac{R_e}{\\sqrt{(\\sigma_{zmax} + \\sigma_{bmax})^2 + 3 \\tau_{max}^2}}"
+        }
+      ],
+      "assumptions": [
+        "Solid round shaft, elastic; the hole runs through the axis at right angles.",
+        "The peaks of all loads are added as if they met at one point, which is on the safe side."
+      ],
+      "limitations": [
+        "Holes up to 0.3 of the shaft diameter.",
+        "Hollow shafts, blind holes and slanted oil holes are not covered.",
+        "Under torsion the highest normal stress at the edge is about twice K_t·τ_t.",
+        "For a fatigue check use the hosted calculation mechanical/M-2012, which takes this factor as the fatigue notch factor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Übung Maschinenelemente — Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743 (S. Voigt)",
+          "license_status": "method_cited",
+          "publisher": "Hochschule Anhalt",
+          "section": "Slides 5 to 74",
+          "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+          "note": "Read on 2026-12-23 on the page images for the formulas and factors used here. DIN 743 itself was not read."
+        },
+        {
+          "title": "Net section of a round bar with a cross hole",
+          "license_status": "own_derivation",
+          "note": "The hole takes a strip of the width d_h out of the circle: A = π·d²/4 − d_h·d and I = π·d⁴/64 − d_h·d³/12. The bending formula is the one printed in the lecture; the torsion formula treats the polar moment in the same way."
+        }
+      ],
+      "related": [
+        "mechanical/M-1204",
+        "mechanical/M-1201",
+        "mechanical/M-1208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1203.yaml"
+      },
+      "name_zh": "轴上横孔的应力集中（拉伸、弯曲、扭转）",
+      "keywords": [
+        "transverse hole in shaft",
+        "cross hole stress concentration",
+        "radial hole Kt",
+        "oil hole in shaft",
+        "pin hole in shaft",
+        "cross pin hole",
+        "Kt shaft hole torsion",
+        "轴上横孔",
+        "径向孔应力集中",
+        "销孔应力集中",
+        "油孔应力集中",
+        "横孔 Kt",
+        "hole through my shaft raise the stress",
+        "轴上钻个销孔"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1203-shaft-cross-hole",
+      "guidance": "Use this for a shaft with a pin hole or an oil hole through its axis. The hole makes the section smaller and raises the stress at its edge up to three times. Give the loads to get the peak stress. Turn the hole away from the most bent fibre if you can. For changing loads the peak stress decides whether cracks start.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1203-H1"
+    },
+    {
       "id": "mechanical/M-1204",
       "name": "Stress concentration at a hole in a plate",
       "version": "1.0.0",
@@ -389342,6 +389945,845 @@
         }
       ],
       "featured_case": "M-1208-V1"
+    },
+    {
+      "id": "mechanical/M-1209",
+      "name": "Stress gradient and support factor at a notch",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Related stress gradient at a groove, shoulder or hole and the support factor that turns the stress concentration factor into the fatigue notch factor, by DIN 743 or by the FKM guideline.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rule",
+          "description": "din_743: shaft standard; fkm: guideline for machine parts of steel, cast iron and aluminium.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "din_743",
+            "fkm"
+          ],
+          "default": {
+            "value": "din_743",
+            "reason": "shafts of steel"
+          }
+        },
+        {
+          "name": "notch",
+          "description": "Notch: groove or shoulder in a round shaft or in a flat bar, a hole in a flat bar, or a given gradient.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "shaft_groove",
+            "shaft_shoulder",
+            "plate_groove",
+            "plate_shoulder",
+            "plate_hole",
+            "given_gradient"
+          ]
+        },
+        {
+          "name": "loading",
+          "description": "tension_bending for normal stress, torsion for shear stress.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension_bending",
+            "torsion"
+          ],
+          "default": {
+            "value": "tension_bending",
+            "reason": "most notches are bent"
+          }
+        },
+        {
+          "name": "notch_radius",
+          "description": "Radius of the notch or of the hole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "small_diameter",
+          "description": "Diameter or width at the notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "large_diameter",
+          "description": "Diameter or width beside the notch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "stress_gradient",
+          "description": "Gradient over peak stress, for given_gradient.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/mm"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the part, for DIN 743.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_e",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{e}"
+        },
+        {
+          "name": "surface",
+          "description": "hard: nitrided, case hardened or induction hardened at the notch, for DIN 743.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "soft",
+            "hard"
+          ],
+          "default": {
+            "value": "soft",
+            "reason": "no hard layer"
+          }
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the part, for the FKM guideline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "material",
+          "description": "Kind of material for the FKM guideline; DIN 743 is for steel only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "cast_steel",
+            "ductile_iron",
+            "malleable_iron",
+            "grey_iron",
+            "wrought_aluminium",
+            "cast_aluminium"
+          ],
+          "default": {
+            "value": "steel",
+            "reason": "usual shaft material"
+          }
+        },
+        {
+          "name": "stress_concentration",
+          "description": "Stress concentration factor of the notch, for the fatigue notch factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "support_factor",
+          "description": "Support factor.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "gradient",
+          "description": "Gradient over peak stress.",
+          "unit": "1/mm",
+          "symbol": "G'",
+          "symbol_latex": "\\mathrm{G'}"
+        },
+        {
+          "name": "fatigue_factor",
+          "description": "Fatigue notch factor, at least 1.",
+          "unit": "1",
+          "symbol": "K_f",
+          "symbol_latex": "K_f"
+        },
+        {
+          "name": "sensitivity",
+          "description": "Notch sensitivity (K_f − 1)/(K_t − 1).",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "depth_term",
+          "description": "Correction for shallow notches.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "groove: G' = 2·(1 + φ)/r, shoulder: G' = 2.3·(1 + φ)/r, hole: G' = 2.3/r",
+          "latex": "\\text{groove: } G' = \\frac{2 (1 + \\varphi)}{r}, \\quad \\text{shoulder: } G' = \\frac{2.3 (1 + \\varphi)}{r}, \\quad \\text{hole: } G' = \\frac{2.3}{r}"
+        },
+        {
+          "text": "torsion: groove G' = 1/r, shoulder G' = 1.15/r",
+          "latex": "\\text{torsion: groove } G' = \\frac{1}{r}, \\quad \\text{shoulder } G' = \\frac{1.15}{r}"
+        },
+        {
+          "text": "φ = 1/(4·√(t/r) + 2) for t ≤ d/4, otherwise 0; t = (D − d)/2",
+          "latex": "\\varphi = \\frac{1}{4 \\sqrt{t/r} + 2} \\; (t \\le d/4), \\quad \\text{otherwise } 0, \\quad t = \\frac{D - d}{2}"
+        },
+        {
+          "text": "DIN 743: n = 1 + √G'·10^−(0.33 + R_e/712); hard layer: n = 1 + √G'·10^−0.7",
+          "latex": "\\text{DIN 743: } n = 1 + \\sqrt{G'} \\cdot 10^{-(0.33 + R_e/712)}, \\quad \\text{hard layer: } n = 1 + \\sqrt{G'} \\cdot 10^{-0.7}"
+        },
+        {
+          "text": "FKM: n = 1 + G'^k·10^−(a_G + R/b_G); k = 1/2 up to 1/mm, 1/4 above; R = R_m or f_τ·R_m",
+          "latex": "\\text{FKM: } n = 1 + G'^{\\,k} \\cdot 10^{-(a_G + R/b_G)}, \\quad k = \\tfrac{1}{2} \\; (G' \\le 1), \\; \\tfrac{1}{4} \\; (G' > 1)"
+        },
+        {
+          "text": "FKM, G' ≤ 0.1/mm: n = 1 + G'·10^−(a_G − 0.5 + R/b_G)",
+          "latex": "\\text{FKM, } G' \\le 0.1: \\; n = 1 + G' \\cdot 10^{-(a_G - 0.5 + R/b_G)}"
+        },
+        {
+          "text": "K_f = max(K_t/n, 1), q = (K_f − 1)/(K_t − 1)",
+          "latex": "K_f = \\max(K_t/n, 1), \\quad q = \\frac{K_f - 1}{K_t - 1}"
+        }
+      ],
+      "assumptions": [
+        "The strengths belong to the real part, after the size factor (mechanical/M-1109).",
+        "G' in 1/mm; the constants hold for this unit."
+      ],
+      "limitations": [
+        "Not for keyways, press fits and splines, whose fatigue notch factors come from tests.",
+        "In bending the FKM guideline also counts the gradient of the section itself, 2/d; it is not in this result.",
+        "DIN 743 is for steel; choose fkm for cast iron and aluminium."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Übung Maschinenelemente — Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743 (S. Voigt)",
+          "license_status": "method_cited",
+          "publisher": "Hochschule Anhalt",
+          "section": "Slides 5 to 74",
+          "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+          "note": "Read on 2026-12-23 on the page images for the formulas and factors used here. DIN 743 itself was not read."
+        },
+        {
+          "title": "McKelvey, S. A.; Lee, Y.-L.; Barkey, M. E.: Stress-Based Uniaxial Fatigue Analysis Using Methods Described in FKM-Guideline",
+          "license_status": "method_cited",
+          "publisher": "Journal of Failure Analysis and Prevention 12 (2012), 445–484",
+          "section": "Equations 1 to 78 and tables 1 to 12",
+          "url": "https://doi.org/10.1007/s11668-012-9599-4",
+          "note": "Read on 2026-12-23 for the formulas and constants. The FKM guideline itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-1208",
+        "mechanical/M-1201",
+        "mechanical/M-1202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 4
+        },
+        "file": "validation/mechanical/M-1209.yaml"
+      },
+      "name_zh": "缺口的应力梯度与支撑系数（DIN 743、FKM）",
+      "keywords": [
+        "support factor",
+        "support number n",
+        "stress gradient",
+        "Siebel Stieler",
+        "Stützzahl",
+        "fatigue notch factor from Kt",
+        "relative stress gradient",
+        "DIN 743 support",
+        "应力梯度",
+        "支撑系数",
+        "支撑数",
+        "疲劳缺口系数",
+        "相对应力梯度",
+        "notch factor from Kt with the stress gradient",
+        "用应力梯度把 Kt 换成"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1209-notch-support-factor",
+      "guidance": "Use this to turn a stress concentration factor into a fatigue notch factor. At a sharp notch the stress falls quickly below the surface, so the material around the root helps to carry it. The sharper the notch and the softer the steel, the larger this help. Take the result into a fatigue check. Keyways and press fits need measured factors instead.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1209-H1"
+    },
+    {
+      "id": "mechanical/M-1210",
+      "name": "Roughness factor of the fatigue strength",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Loss of fatigue strength from the roughness Rz of the surface, for normal and shear stress, by DIN 743 for steel shafts or by the FKM guideline for steel, cast iron and aluminium. Also gives the greatest roughness for a wanted factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "roughness",
+          "description": "Mean roughness depth Rz: about 1 polished, 6 ground or fine turned, 25 turned, 200 rolled or forged skin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Rz",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "rule",
+          "description": "din_743: shaft standard; fkm: guideline for machine parts of steel, cast iron and aluminium.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "din_743",
+            "fkm"
+          ],
+          "default": {
+            "value": "din_743",
+            "reason": "shafts of steel"
+          }
+        },
+        {
+          "name": "material",
+          "description": "Kind of material for the FKM guideline; DIN 743 is for steel only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "cast_steel",
+            "ductile_iron",
+            "malleable_iron",
+            "grey_iron",
+            "wrought_aluminium",
+            "cast_aluminium"
+          ],
+          "default": {
+            "value": "steel",
+            "reason": "usual shaft material"
+          }
+        },
+        {
+          "name": "test_roughness",
+          "description": "Roughness of the bars on which a fatigue notch factor was measured, such as 20 µm for keyways.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Rz_B",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "um"
+          },
+          "symbol_latex": "\\mathrm{Rz}_{B}"
+        },
+        {
+          "name": "wanted_factor",
+          "description": "Factor for normal stress that the surface must reach.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_req",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{\\mathrm{req}}"
+        },
+        {
+          "name": "fatigue_limit",
+          "description": "Fatigue limit of the polished bar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_W",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "normal_factor",
+          "description": "Factor for tension and bending.",
+          "unit": "1",
+          "symbol": "K_Fσ",
+          "symbol_latex": "K_{F\\sigma}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Factor for torsion.",
+          "unit": "1",
+          "symbol": "K_Fτ",
+          "symbol_latex": "K_{F\\tau}"
+        },
+        {
+          "name": "corrected_normal",
+          "description": "Factor against the test bars, tension and bending.",
+          "unit": "1",
+          "symbol": "K_σB",
+          "symbol_latex": "K_{\\sigma B}"
+        },
+        {
+          "name": "corrected_shear",
+          "description": "Factor against the test bars, torsion.",
+          "unit": "1",
+          "symbol": "K_τB",
+          "symbol_latex": "K_{\\tau B}"
+        },
+        {
+          "name": "greatest_roughness",
+          "description": "Greatest Rz for the wanted factor.",
+          "unit": "um",
+          "symbol": "Rz_max",
+          "symbol_latex": "Rz_{max}"
+        },
+        {
+          "name": "reduced_limit",
+          "description": "Fatigue limit with this surface.",
+          "unit": "MPa",
+          "symbol": "σ_WR",
+          "symbol_latex": "\\sigma_{WR}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "DIN 743: K_Fσ = 1 − 0.22·lg Rz·(lg(R_m/20) − 1), K_Fτ = 0.575·K_Fσ + 0.425",
+          "latex": "\\text{DIN 743: } K_{F\\sigma} = 1 - 0.22 \\lg Rz \\left(\\lg\\frac{R_m}{20} - 1\\right), \\quad K_{F\\tau} = 0.575 K_{F\\sigma} + 0.425"
+        },
+        {
+          "text": "FKM: K_Fσ = 1 − a_R·lg Rz·lg(2·R_m/R_min), K_Fτ = 1 − f_τ·a_R·lg Rz·lg(2·R_m/R_min)",
+          "latex": "\\text{FKM: } K_{F\\sigma} = 1 - a_R \\lg Rz \\lg\\frac{2 R_m}{R_{min}}, \\quad K_{F\\tau} = 1 - f_\\tau a_R \\lg Rz \\lg\\frac{2 R_m}{R_{min}}"
+        },
+        {
+          "text": "K_σB = K_Fσ(Rz)/K_Fσ(Rz_B), K_τB = K_Fτ(Rz)/K_Fτ(Rz_B), at most 1",
+          "latex": "K_{\\sigma B} = \\frac{K_{F\\sigma}(Rz)}{K_{F\\sigma}(Rz_B)} \\le 1, \\quad K_{\\tau B} = \\frac{K_{F\\tau}(Rz)}{K_{F\\tau}(Rz_B)} \\le 1"
+        },
+        {
+          "text": "Rz_max = 10^[(1 − K_req)/(1 − K_Fσ(10 µm))], at most 1000 µm",
+          "latex": "\\lg Rz_{max} = \\frac{1 - K_{req}}{1 - K_{F\\sigma}(10 \\, \\mu\\text{m})} \\le 3"
+        },
+        {
+          "text": "σ_WR = K_Fσ·σ_W",
+          "latex": "\\sigma_{WR} = K_{F\\sigma} \\sigma_W"
+        }
+      ],
+      "assumptions": [
+        "Rz in µm and R_m in MPa; the constants hold for these units. Rz below 1 µm counts as 1 µm.",
+        "The roughness runs across the stress, as turning marks do in a bent shaft."
+      ],
+      "limitations": [
+        "Multiply with the fatigue limit of smooth parts. At a notch DIN 743 and the FKM guideline add the loss: K = K_f + 1/K_Fσ − 1.",
+        "Hardened, rolled or peened surfaces gain strength; see the hosted calculation mechanical/M-1316.",
+        "Corrosion is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Übung Maschinenelemente — Achsen und Wellen: Tragfähigkeitsnachweis nach DIN 743 (S. Voigt)",
+          "license_status": "method_cited",
+          "publisher": "Hochschule Anhalt",
+          "section": "Slides 5 to 74",
+          "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/06_1_Achsen_und_Wellen_DIN_743.pdf",
+          "note": "Read on 2026-12-23 on the page images for the formulas and factors used here. DIN 743 itself was not read."
+        },
+        {
+          "title": "McKelvey, S. A.; Lee, Y.-L.; Barkey, M. E.: Stress-Based Uniaxial Fatigue Analysis Using Methods Described in FKM-Guideline",
+          "license_status": "method_cited",
+          "publisher": "Journal of Failure Analysis and Prevention 12 (2012), 445–484",
+          "section": "Equations 1 to 78 and tables 1 to 12",
+          "url": "https://doi.org/10.1007/s11668-012-9599-4",
+          "note": "Read on 2026-12-23 for the formulas and constants. The FKM guideline itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-1301",
+        "mechanical/M-1109",
+        "mechanical/M-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 9,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-1210.yaml"
+      },
+      "name_zh": "表面粗糙度对疲劳强度的影响系数（DIN 743、FKM）",
+      "keywords": [
+        "surface finish factor",
+        "roughness factor",
+        "surface factor fatigue",
+        "K_F sigma",
+        "Rz fatigue strength",
+        "FKM roughness factor",
+        "DIN 743 roughness",
+        "machined surface fatigue",
+        "表面粗糙度系数",
+        "表面系数",
+        "粗糙度对疲劳强度的影响",
+        "表面质量系数",
+        "lose with a rough turned surface",
+        "表面粗糙会让疲劳强度"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1210-roughness-factor",
+      "guidance": "Use this to see what a rough surface costs in fatigue strength. Grooves left by turning or a rolled skin act as small notches, and strong steels suffer most. The calculation also tells you how fine the surface must be to keep a wanted share of the strength. If the loss is large, grind or roll the surface at the notch before you choose a stronger steel.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1210-H1"
+    },
+    {
+      "id": "mechanical/M-1211",
+      "name": "Two notches close to each other",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Combined fatigue notch factor of two neighbouring notches, such as a cross hole near a shoulder, and the distance from which each notch acts alone, by the rule of the FKM guideline.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "first_factor",
+          "description": "Fatigue notch factor of the first notch alone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "second_factor",
+          "description": "Fatigue notch factor of the second notch alone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "first_radius",
+          "description": "Radius of the first notch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_1"
+        },
+        {
+          "name": "second_radius",
+          "description": "Radius of the second notch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_2"
+        },
+        {
+          "name": "distance",
+          "description": "Clear distance between the notches; 0 at the same place.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "nominal_stress",
+          "description": "Nominal stress, the same for both notches.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_n",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "combined_factor",
+          "description": "Notch factor to use.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "clear_distance",
+          "description": "Distance from which each notch acts alone.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "superposed_factor",
+          "description": "Factor when the effects add up.",
+          "unit": "1",
+          "symbol": "K_s",
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "product_factor",
+          "description": "Upper bound: a tiny notch at the root of a large one.",
+          "unit": "1",
+          "symbol": "K_p",
+          "symbol_latex": "K_{p}"
+        },
+        {
+          "name": "peak_stress",
+          "description": "Factor times nominal stress.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_min = 2·max(r_1, r_2)",
+          "latex": "a_{min} = 2 \\max(r_1, r_2)"
+        },
+        {
+          "text": "a ≥ a_min: K = max(K_1, K_2)",
+          "latex": "a \\ge a_{min}: \\; K = \\max(K_1, K_2)"
+        },
+        {
+          "text": "a < a_min: K = K_s = 1 + (K_1 − 1) + (K_2 − 1)",
+          "latex": "a < a_{min}: \\; K = K_s = 1 + (K_1 - 1) + (K_2 - 1)"
+        },
+        {
+          "text": "K_p = K_1·K_2, σ_max = K·σ_n",
+          "latex": "K_p = K_1 K_2, \\quad \\sigma_{max} = K \\sigma_n"
+        }
+      ],
+      "assumptions": [
+        "Both factors belong to the same kind of load and the same nominal stress.",
+        "The rule of the guideline was written for fatigue notch factors; for stress concentration factors it is an estimate."
+      ],
+      "limitations": [
+        "Several equal notches in a row along the load relieve each other; this gain is not counted.",
+        "The rule steps at the distance a_min. Near it, or when the result decides the design, use a finite element model."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "McKelvey, S. A.; Lee, Y.-L.; Barkey, M. E.: Stress-Based Uniaxial Fatigue Analysis Using Methods Described in FKM-Guideline",
+          "license_status": "method_cited",
+          "publisher": "Journal of Failure Analysis and Prevention 12 (2012), 445–484",
+          "section": "Equations 1 to 78 and tables 1 to 12",
+          "url": "https://doi.org/10.1007/s11668-012-9599-4",
+          "note": "Read on 2026-12-23 for the formulas and constants. The FKM guideline itself was not read."
+        },
+        {
+          "title": "Small notch in the stress field of a large one",
+          "license_status": "own_derivation",
+          "note": "A very small notch at the root of a large one sees the peak stress of the large one as its nominal stress, so the factors multiply. K_1·K_2 is always at least K_1 + K_2 − 1, the difference being (K_1 − 1)·(K_2 − 1)."
+        }
+      ],
+      "related": [
+        "mechanical/M-1209",
+        "mechanical/M-1208",
+        "mechanical/M-1203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/M-1211.yaml"
+      },
+      "name_zh": "相邻缺口的叠加与最小间距",
+      "keywords": [
+        "superposition of notches",
+        "interacting notches",
+        "multiple notches",
+        "combined notch factor",
+        "notch distance",
+        "hole near shoulder",
+        "stress concentration interaction",
+        "缺口叠加",
+        "相邻缺口",
+        "缺口间距",
+        "双重应力集中",
+        "复合缺口系数",
+        "so the stress peaks do not add up",
+        "应力集中才不会叠加"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1211-neighbouring-notches",
+      "guidance": "Use this when two notches lie close together, for example an oil hole next to a shoulder. Below a distance of twice the larger radius their effects add up; farther apart only the worse one counts. The product of both factors is an upper bound for a small notch right at the root of a large one. Moving one notch away is often the cheapest way to a stronger part.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1211-H1"
     },
     {
       "id": "mechanical/M-1212",
@@ -392762,6 +394204,50 @@
       ]
     },
     {
+      "id": "mechanical/M-1312",
+      "name": "Fatigue strength of a notched part by the FKM nominal stress method",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Endurance limit of a steel, cast iron or aluminium part in axial load, bending or torsion from its tensile strength, with size, roughness, stress gradient, temperature and mean stress, and the life at a given stress.",
+      "methods": [
+        "Nominal stress method of the FKM guideline, after McKelvey, Lee and Barkey 2012"
+      ],
+      "related": [
+        "mechanical/M-1316",
+        "mechanical/M-2012",
+        "mechanical/M-1301"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "零件疲劳强度校核（FKM 名义应力法，15 种材料）",
+      "keywords": [
+        "FKM guideline",
+        "nominal stress fatigue",
+        "endurance limit estimate",
+        "fatigue notch factor",
+        "stress gradient",
+        "mean stress sensitivity",
+        "S-N curve component",
+        "FKM-Richtlinie",
+        "名义应力法",
+        "疲劳极限估算",
+        "FKM 疲劳",
+        "零件疲劳寿命"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1312-fkm-nominal-stress",
+      "guidance": "Use this for a first fatigue check of a machine part with one kind of load. For shafts with combined loads take mechanical/M-2012, for the gain by shot peening or hardening mechanical/M-1316. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-1315",
       "name": "Life distribution from test results",
       "version": "1.0.0",
@@ -393057,6 +394543,50 @@
         }
       ],
       "featured_case": "M-1315-V1"
+    },
+    {
+      "id": "mechanical/M-1316",
+      "name": "Fatigue strength gain by surface hardening, rolling and shot peening",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Factor by which nitriding, case hardening, carbonitriding, rolling, shot peening or induction hardening raises the fatigue limit of a smooth or notched part, by diameter (DIN 743 and FKM).",
+      "methods": [
+        "DIN 743 and FKM ranges of the surface treatment factor"
+      ],
+      "related": [
+        "mechanical/M-2012",
+        "mechanical/M-1312",
+        "mechanical/M-1301"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "表面强化系数（渗氮、渗碳、滚压、喷丸、感应淬火）",
+      "keywords": [
+        "shot peening fatigue factor",
+        "surface treatment factor",
+        "nitriding fatigue strength",
+        "K_V DIN 743",
+        "deep rolling",
+        "surface strengthening factor",
+        "case hardening fatigue",
+        "表面强化系数",
+        "喷丸强化",
+        "滚压强化",
+        "渗氮疲劳强度",
+        "感应淬火疲劳"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1316-surface-strengthening-factor",
+      "guidance": "Use this for the factor K_V of a shaft check by mechanical/M-2012 or C_S in mechanical/M-1312. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
     },
     {
       "id": "mechanical/M-1319",
@@ -401276,6 +402806,93 @@
       "featured_case": "M-2010-V2"
     },
     {
+      "id": "mechanical/M-2012",
+      "name": "Shaft fatigue safety by DIN 743",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Safety factor of a steel shaft or axle against fatigue fracture under tension, bending and torsion, with notch, size, roughness, hardening and mean stress, for 37 steels or given strengths.",
+      "methods": [
+        "DIN 743 as taught at Hochschule Anhalt"
+      ],
+      "related": [
+        "mechanical/M-2013",
+        "mechanical/M-1316",
+        "mechanical/M-2007",
+        "mechanical/M-1312"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "轴的疲劳安全系数（DIN 743，37 种钢）",
+      "keywords": [
+        "DIN 743",
+        "shaft fatigue safety",
+        "shaft strength verification",
+        "fatigue notch factor shaft",
+        "keyway fatigue",
+        "press fit fatigue",
+        "Tragfähigkeitsnachweis Welle",
+        "Dauerbruch",
+        "轴疲劳强度校核",
+        "轴安全系数",
+        "DIN 743 疲劳",
+        "键槽疲劳"
+      ],
+      "group": "shafts",
+      "slug": "m-2012-din-743-fatigue",
+      "guidance": "Use this for the fatigue check of a shaft section with a shoulder, groove, keyway, press fit, spline or cross hole. Check yielding with mechanical/M-2013 as well. For the ASME and Goodman way take mechanical/M-2007. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-2013",
+      "name": "Shaft yield safety by DIN 743",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Safety factor of a steel shaft against permanent deformation under the largest axial force, bending moment and torque, and of a hardened layer against cracks.",
+      "methods": [
+        "DIN 743 as taught at Hochschule Anhalt"
+      ],
+      "related": [
+        "mechanical/M-2012",
+        "mechanical/M-2010",
+        "mechanical/M-2006"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "轴的静强度与硬化层开裂校核（DIN 743）",
+      "keywords": [
+        "DIN 743",
+        "shaft yield safety",
+        "static shaft strength",
+        "permanent deformation shaft",
+        "overload shaft check",
+        "bleibende Verformung Welle",
+        "Bauteilfließgrenze",
+        "轴静强度校核",
+        "轴屈服安全系数",
+        "DIN 743 屈服"
+      ],
+      "group": "shafts",
+      "slug": "m-2013-din-743-yield",
+      "guidance": "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with mechanical/M-2012. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-2018",
       "name": "Shaft end torque and size (ISO 775)",
       "version": "1.0.0",
@@ -401540,6 +403157,50 @@
       "slug": "m-2019-centre-hole",
       "guidance": "Use this to draw the centre hole of a shaft that is turned or ground between centres. Take type B when the part is ground later or taken up again for repair, because its outer cone protects the seat. A heavy cut needs a larger hole than the mass alone asks for, so look at the mean pressure. It is part of the hosted service.",
       "updated": "2026-12-23T09:27:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-2020",
+      "name": "Crankshaft fatigue strength by IACS UR M53",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Stress concentration factors, equivalent alternating stress, fatigue strength and acceptability factor of a crankthrow at the pin fillet, the journal fillet and the oil bore.",
+      "methods": [
+        "IACS UR M53 Rev.3, sections 2 to 7"
+      ],
+      "related": [
+        "mechanical/M-2012",
+        "mechanical/M-1312",
+        "mechanical/M-1301"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "曲轴强度校核（IACS UR M53）",
+      "keywords": [
+        "crankshaft strength",
+        "IACS M53",
+        "crankshaft fatigue",
+        "crankpin fillet stress",
+        "crankshaft stress concentration factor",
+        "acceptability factor crankshaft",
+        "marine diesel crankshaft",
+        "曲轴强度",
+        "曲轴疲劳",
+        "曲柄销圆角应力",
+        "船用柴油机曲轴",
+        "曲轴应力集中系数"
+      ],
+      "group": "shafts",
+      "slug": "m-2020-crankshaft-fatigue",
+      "guidance": "Use this for the crankshaft of a marine or stationary diesel engine when the moments of the crankthrow are known. For other shafts take mechanical/M-2012. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -406255,6 +407916,491 @@
         }
       ],
       "featured_case": "M-2205-V1"
+    },
+    {
+      "id": "mechanical/M-2206",
+      "name": "Parallel key by method C of DIN 6892",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean pressure on a parallel key with the simple method C of DIN 6892, the allowable pressure of shaft, key and hub from their strengths, the torque the key carries and the length it needs, for one or two keys.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torque",
+          "description": "Nominal torque of the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_n",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "application_factor",
+          "description": "Application factor for shocks in normal running.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "smooth running, or the torque already holds the shocks",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{A}"
+        },
+        {
+          "name": "peak_torque",
+          "description": "Largest torque that occurs a few times.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_p",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_{p}"
+        },
+        {
+          "name": "shaft_diameter",
+          "description": "Shaft diameter at the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "key_width",
+          "description": "Width of the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "key_height",
+          "description": "Height of the key.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "key_length",
+          "description": "Overall length of the key, rounded ends included; not longer than the hub.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "key_ends",
+          "description": "Shape of the key ends: both_round (form A), one_round or square (form B).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "square",
+            "one_round",
+            "both_round"
+          ],
+          "default": {
+            "value": "both_round",
+            "reason": "usual key in an end-milled keyway"
+          }
+        },
+        {
+          "name": "contact_height",
+          "description": "Height of key flank that bears, the smaller of the parts in shaft and hub. Left out: 0.45 of the key height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h'",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{h'}"
+        },
+        {
+          "name": "key_count",
+          "description": "Number of keys, 1 or 2. Two keys count as 1.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one key",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "distribution_factor",
+          "description": "Load distribution factor along the key.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value of method C",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{\\lambda}"
+        },
+        {
+          "name": "shaft_strength",
+          "description": "Yield strength of the shaft at its real size.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eW",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eW}"
+        },
+        {
+          "name": "key_strength",
+          "description": "Yield strength of the key.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eP}"
+        },
+        {
+          "name": "hub_strength",
+          "description": "Yield strength of the hub; tensile strength for a brittle hub of grey iron.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_N",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{N}"
+        },
+        {
+          "name": "hub_material",
+          "description": "ductile: steel, cast steel; brittle: grey iron.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ductile",
+            "brittle"
+          ],
+          "default": {
+            "value": "ductile",
+            "reason": "hub of steel"
+          }
+        },
+        {
+          "name": "yield_safety",
+          "description": "Safety against yielding, usual 1.1 to 1.5 for a torque in one direction; 3 to 4 for a sliding key.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "upper end of the usual range, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "S_{F}"
+        },
+        {
+          "name": "fracture_safety",
+          "description": "Safety against fracture of a brittle hub, usual 1.5 to 2.0; 3 to 4 for a sliding key.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_B",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "upper end of the usual range, on the safe side",
+            "unit": "1"
+          },
+          "symbol_latex": "S_{B}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure",
+          "description": "Mean pressure on the key flank.",
+          "unit": "MPa",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over the smallest allowable one.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "torque_capacity",
+          "description": "Nominal torque the key carries.",
+          "unit": "N*m",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "required_key_length",
+          "description": "Overall key length for the torque.",
+          "unit": "mm",
+          "symbol": "l_req",
+          "symbol_latex": "l_{\\mathrm{req}}"
+        },
+        {
+          "name": "shaft_allowable",
+          "description": "Allowable pressure of the shaft.",
+          "unit": "MPa",
+          "symbol": "p_W",
+          "symbol_latex": "p_{W}"
+        },
+        {
+          "name": "key_allowable",
+          "description": "Allowable pressure of the key.",
+          "unit": "MPa",
+          "symbol": "p_P",
+          "symbol_latex": "p_{P}"
+        },
+        {
+          "name": "hub_allowable",
+          "description": "Allowable pressure of the hub.",
+          "unit": "MPa",
+          "symbol": "p_N",
+          "symbol_latex": "p_{N}"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Pressure under the peak torque.",
+          "unit": "MPa",
+          "symbol": "p_peak",
+          "symbol_latex": "p_{peak}"
+        },
+        {
+          "name": "peak_utilization",
+          "description": "Peak pressure over the smallest allowable one.",
+          "unit": "1",
+          "symbol": "u_peak",
+          "symbol_latex": "u_{peak}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_torque",
+          "description": "Torque with the application factor.",
+          "unit": "N*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length of straight flank.",
+          "unit": "mm",
+          "symbol": "l'",
+          "symbol_latex": "l'"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T = K_A·T_n, h' = 0.45·h",
+          "latex": "T = K_A T_n, \\quad h' = 0.45 h"
+        },
+        {
+          "text": "l' = l − b (both ends round), l − b/2 (one), l (square)",
+          "latex": "l' = l - b \\text{ (both ends round)}, \\; l - b/2 \\text{ (one)}, \\; l \\text{ (square)}"
+        },
+        {
+          "text": "p = 2·T·K_λ/(d·h'·l'·n·φ), φ = 1 for one key, 0.75 for two",
+          "latex": "p = \\frac{2 T K_\\lambda}{d \\, h' l' n \\varphi}, \\quad \\varphi = 1 \\; (n = 1), \\; 0.75 \\; (n = 2)"
+        },
+        {
+          "text": "ductile: p_all = R_e/S_F; brittle: p_all = R_m/S_B",
+          "latex": "\\text{ductile: } p_{all} = \\frac{R_e}{S_F}, \\quad \\text{brittle: } p_{all} = \\frac{R_m}{S_B}"
+        },
+        {
+          "text": "u = p/min(p_all), T_max = T_n/u",
+          "latex": "u = \\frac{p}{\\min p_{all}}, \\quad T_{max} = \\frac{T_n}{u}"
+        },
+        {
+          "text": "l_req = l'·u + (l − l')",
+          "latex": "l_{req} = l' u + (l - l')"
+        },
+        {
+          "text": "p_peak = 2·T_p·K_λ/(d·h'·l'·n·φ), u_peak = p_peak/min(p_all)",
+          "latex": "p_{peak} = \\frac{2 T_p K_\\lambda}{d \\, h' l' n \\varphi}, \\quad u_{peak} = \\frac{p_{peak}}{\\min p_{all}}"
+        }
+      ],
+      "assumptions": [
+        "The pressure is even along the key and over the flank; friction between shaft and hub carries nothing.",
+        "The peak torque is compared with the same allowable pressure, which is on the safe side."
+      ],
+      "limitations": [
+        "Method C is an estimate. Methods A and B of DIN 6892 also count the change of direction, the number of load peaks, the chamfers and the way the torque enters the hub.",
+        "Does not choose the key size; take b and h from DIN 6885 or another key standard.",
+        "The keyway also weakens the shaft; check its fatigue strength separately."
+      ],
+      "applicability_checks": [
+        {
+          "id": "key_narrower_than_shaft",
+          "severity": "hard",
+          "description": "The key must be narrower than the shaft (b < d)."
+        },
+        {
+          "id": "usual_key_width",
+          "severity": "soft",
+          "description": "Standard keys are between 0.2 and 0.4 of the shaft diameter wide.",
+          "hint": "Check that the width, the height and the shaft diameter are not mixed up."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Aufgaben zur Berechnung von Welle-Nabe-Verbindungen: Passfedern (Maschinenelemente)",
+          "license_status": "method_cited",
+          "publisher": "Bildungsportal Sachsen (learning platform of the universities of Saxony)",
+          "section": "Slides 3, 4 and 7",
+          "url": "https://bildungsportal.sachsen.de/opal/auth/RepositoryEntry/21750611971/CourseNode/100583932903846/WNV_Aufgaben_1.pdf",
+          "note": "Read on 2026-12-23 on the page images for the mean pressure, the bearing height 0.45·h, the share of two keys and the usual safeties. DIN 6892 itself was not read."
+        },
+        {
+          "title": "Übung Maschinenelemente — Formschlüssige Verbindungen (S. Voigt)",
+          "license_status": "method_cited",
+          "publisher": "Hochschule Anhalt",
+          "section": "Slide 23",
+          "url": "https://www.hs-anhalt.de/fileadmin/Dateien/FB6/personen/voigt_st/Lehrunterlagen/01_ME/03_Formschluessige_Verbindungen.pdf",
+          "note": "Read for a second statement of the same pressure formula, with at most two keys and the share 0.75."
+        }
+      ],
+      "related": [
+        "mechanical/M-2205",
+        "mechanical/M-2208",
+        "mechanical/M-2005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-2206.yaml"
+      },
+      "name_zh": "平键承载能力（DIN 6892 方法 C）与许用挤压应力",
+      "keywords": [
+        "DIN 6892",
+        "parallel key method C",
+        "key DIN 6885 strength",
+        "Passfeder Berechnung",
+        "allowable surface pressure key",
+        "two keys load share",
+        "key hub cast iron",
+        "平键强度 DIN 6892",
+        "平键承载能力",
+        "键连接许用挤压应力",
+        "双键",
+        "平键方法 C",
+        "cast iron hub take the pressure of the key",
+        "铸铁轮毂的平键"
+      ],
+      "group": "shafts",
+      "slug": "m-2206-parallel-key-din-6892",
+      "guidance": "Use this to check whether a parallel key is long enough for the torque. The pressure on its flank must stay below what the weakest of shaft, key and hub can take, often a cast iron hub. The result gives the torque the key can carry and the length it needs. If the key gets longer than about one and a half shaft diameters, use two keys, a spline or a press fit.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-2206-H1"
     },
     {
       "id": "mechanical/M-2208",
@@ -424122,6 +426268,51 @@
       "featured_case": "M-3209-V1"
     },
     {
+      "id": "mechanical/M-3211",
+      "name": "Rolling bearing fits for shaft and housing",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Recommended tolerance class of the shaft or housing bore for a radial bearing by load and size, its limit deviations, the least and greatest interference, and the clearance that the fit costs.",
+      "methods": [
+        "NSK catalogue E9010c with ISO 286 tolerances"
+      ],
+      "related": [
+        "mechanical/M-3212",
+        "mechanical/M-3008",
+        "mechanical/M-3009",
+        "mechanical/M-1002"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "滚动轴承配合的选择（轴与座孔公差带）",
+      "keywords": [
+        "bearing fit selection",
+        "shaft tolerance for bearing",
+        "housing tolerance for bearing",
+        "k6 m6 H7 bearing",
+        "bearing interference range",
+        "bearing seat tolerance",
+        "Lagerpassung",
+        "轴承配合选择",
+        "轴承与轴配合",
+        "轴承座孔公差带",
+        "轴承过盈量",
+        "k6 m6 轴承"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3211-bearing-fit-selection",
+      "guidance": "Use this to choose the tolerance of a bearing seat. For the ring stress and lost clearance of a known interference take mechanical/M-3212, for the clearance groups mechanical/M-3008. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-3212",
       "name": "Bearing ring stress and clearance loss from an interference fit",
       "version": "1.0.0",
@@ -440857,6 +443048,49 @@
       "featured_case": "M-4204-V1"
     },
     {
+      "id": "mechanical/M-4206",
+      "name": "Allowable stress numbers of gear materials by ISO 6336-5",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Contact and tooth root stress numbers σ_Hlim, σ_Flim and σ_FE of fourteen gear materials from the surface hardness, for the material qualities ML, MQ and ME.",
+      "methods": [
+        "ISO 6336-5:2016 table 1"
+      ],
+      "related": [
+        "mechanical/M-4212",
+        "mechanical/M-4213",
+        "mechanical/M-4201"
+      ],
+      "note": "Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.",
+      "name_zh": "齿轮材料的许用应力 σ_Hlim、σ_FE（ISO 6336-5）",
+      "keywords": [
+        "sigma Hlim",
+        "sigma Flim",
+        "ISO 6336-5",
+        "gear material strength",
+        "allowable stress number gear",
+        "gear endurance limit",
+        "MQ ME ML quality",
+        "齿轮材料疲劳极限",
+        "接触疲劳极限",
+        "弯曲疲劳极限",
+        "齿轮许用应力"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4206-gear-stress-numbers",
+      "guidance": "Use this for the material values that mechanical/M-4212 (contact) and mechanical/M-4213 (tooth root) ask for. It is part of the hosted service.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4208",
       "name": "Dynamic factor K_v of cylindrical gears (ISO 6336 method B)",
       "tier": "cloud",
@@ -441168,6 +443402,1031 @@
       ]
     },
     {
+      "id": "mechanical/M-4301",
+      "name": "AGMA contact stress of spur and helical gears",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Contact stress of a pair of external spur or helical gears from the load factors of the AGMA method, with the geometry factor for pitting, the safety of both gears and the power they can pass on, by the textbook version of the method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power",
+          "description": "Power that the pair passes on; needs pinion_speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "pinion_speed",
+          "description": "Speed of the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_P",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_{P}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Tangential force at the pitch circle, instead of the power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_t"
+        },
+        {
+          "name": "normal_module",
+          "description": "Normal module; for spur gears the module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "pinion_teeth",
+          "description": "Number of teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_P"
+        },
+        {
+          "name": "gear_teeth",
+          "description": "Number of teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_G"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle at the pitch circle; 0 for spur gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gears",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "face_width",
+          "description": "Net face width of the narrower gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "normal_pressure_angle",
+          "description": "Pressure angle in the normal section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_n",
+          "unit": "deg",
+          "range": {
+            "hard_min": 14.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "standard tooth form",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_n"
+        },
+        {
+          "name": "addendum_coefficient",
+          "description": "Addendum in normal modules.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "standard full depth teeth",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{a*}"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor, for example from mechanical/M-4305.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_v"
+        },
+        {
+          "name": "distribution_factor",
+          "description": "Load distribution factor, for example from mechanical/M-4306.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "overload_factor",
+          "description": "Overload factor for shocks from the motor and the machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform load",
+            "unit": "1"
+          },
+          "symbol_latex": "K_o"
+        },
+        {
+          "name": "size_factor",
+          "description": "Size factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "usual size of teeth",
+            "unit": "1"
+          },
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "surface_factor",
+          "description": "Surface condition factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "good surface; no other value is published",
+            "unit": "1"
+          },
+          "symbol_latex": "C_f"
+        },
+        {
+          "name": "elastic_coefficient",
+          "description": "Elastic coefficient of the pair in √MPa.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 191.0,
+            "reason": "steel on steel, table 14-8",
+            "unit": "1"
+          },
+          "symbol_latex": "C_p"
+        },
+        {
+          "name": "geometry_factor",
+          "description": "Geometry factor for pitting, if known. Left out, it is calculated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_in",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "I_{in}"
+        },
+        {
+          "name": "pinion_allowable",
+          "description": "Allowable contact stress of the pinion with life and reliability, from mechanical/M-4308.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_aP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{aP}"
+        },
+        {
+          "name": "gear_allowable",
+          "description": "Allowable contact stress of the gear, the same way.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_aG",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{aG}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contact_stress",
+          "description": "Contact stress of both gears.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "pinion_safety",
+          "description": "Safety of the pinion on the stress.",
+          "unit": "1",
+          "symbol": "S_HP",
+          "symbol_latex": "S_{\\mathrm{HP}}"
+        },
+        {
+          "name": "gear_safety",
+          "description": "Safety of the gear on the stress.",
+          "unit": "1",
+          "symbol": "S_HG",
+          "symbol_latex": "S_{\\mathrm{HG}}"
+        },
+        {
+          "name": "load_reserve",
+          "description": "Factor by which the load may grow.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "allowable_force",
+          "description": "Tangential force at the limit.",
+          "unit": "kN",
+          "symbol": "W_all",
+          "symbol_latex": "W_{all}"
+        },
+        {
+          "name": "allowable_power",
+          "description": "Power at the limit.",
+          "unit": "kW",
+          "symbol": "P_all",
+          "symbol_latex": "P_{all}"
+        },
+        {
+          "name": "geometry_factor_used",
+          "description": "Geometry factor for pitting.",
+          "unit": "1",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "force",
+          "description": "Tangential force from the power.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "pinion_diameter",
+          "description": "Pitch diameter of the pinion.",
+          "unit": "mm",
+          "symbol": "d_P",
+          "symbol_latex": "d_{P}"
+        },
+        {
+          "name": "pitch_line_velocity",
+          "description": "Pitch line speed.",
+          "unit": "m/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "load_sharing",
+          "description": "Load sharing ratio.",
+          "unit": "1",
+          "symbol": "m_N",
+          "symbol_latex": "m_{N}"
+        },
+        {
+          "name": "axial_overlap",
+          "description": "Face width over axial pitch.",
+          "unit": "1",
+          "symbol": "m_F",
+          "symbol_latex": "m_{F}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_P = m_n·z_P/cos ψ, V = π·d_P·n_P/60000, W_t = P/V",
+          "latex": "d_P = \\frac{m_n z_P}{\\cos\\psi}, \\quad V = \\frac{\\pi d_P n_P}{60000}, \\quad W_t = \\frac{P}{V}"
+        },
+        {
+          "text": "σ_c = C_p·√[W_t·K_o·K_v·K_s·K_m·C_f/(d_P·F·I)]",
+          "latex": "\\sigma_c = C_p \\sqrt{\\frac{W_t K_o K_v K_s K_m C_f}{d_P F I}}"
+        },
+        {
+          "text": "I = cos φ_t·sin φ_t/(2·m_N)·m_G/(m_G + 1), tan φ_t = tan φ_n/cos ψ, m_G = z_G/z_P",
+          "latex": "I = \\frac{\\cos\\varphi_t \\sin\\varphi_t}{2 m_N} \\cdot \\frac{m_G}{m_G + 1}, \\quad \\tan\\varphi_t = \\frac{\\tan\\varphi_n}{\\cos\\psi}, \\quad m_G = \\frac{z_G}{z_P}"
+        },
+        {
+          "text": "spur: m_N = 1; helical: m_N = π·m_n·cos φ_n/(0.95·Z)",
+          "latex": "\\text{spur: } m_N = 1; \\quad \\text{helical: } m_N = \\frac{\\pi m_n \\cos\\varphi_n}{0.95 Z}"
+        },
+        {
+          "text": "Z = √[(r_P + a)² − r_bP²] + √[(r_G + a)² − r_bG²] − (r_P + r_G)·sin φ_t",
+          "latex": "Z = \\sqrt{(r_P + a)^2 - r_{bP}^2} + \\sqrt{(r_G + a)^2 - r_{bG}^2} - (r_P + r_G) \\sin\\varphi_t"
+        },
+        {
+          "text": "m_F = F·sin ψ/(π·m_n)",
+          "latex": "m_F = \\frac{F \\sin\\psi}{\\pi m_n}"
+        },
+        {
+          "text": "S_H = σ_a/σ_c, S = min(S_HP², S_HG²), W_all = S·W_t, P_all = S·P",
+          "latex": "S_H = \\frac{\\sigma_a}{\\sigma_c}, \\quad S = \\min(S_{HP}^2, S_{HG}^2), \\quad W_{all} = S W_t, \\quad P_{all} = S P"
+        }
+      ],
+      "assumptions": [
+        "External gears without profile shift, both of the same steel or with the elastic coefficient given.",
+        "The contact stress grows with the root of the load.",
+        "Each root in the length Z counts at most (r_P + r_G)·sin φ_t, as the source asks."
+      ],
+      "limitations": [
+        "The textbook version of the method. ANSI/AGMA 2001-D04 has more rules, and that standard was not read.",
+        "Give the pinion's allowable stress for its own number of cycles; the gear turns fewer times.",
+        "Bending of the teeth is checked with mechanical/M-4302."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Budynas, R. G.; Nisbett, J. K.: Shigley's Mechanical Engineering Design, chapter 14, Spur and Helical Gears",
+          "license_status": "cite_only",
+          "publisher": "McGraw-Hill (chapter offered by the publisher as a free sample)",
+          "section": "equations 14-13 to 14-42, tables 14-8 to 14-10",
+          "url": "https://highered.mheducation.com/sites/dl/free/9814595284/1054140/Budynas_Chapter_14.pdf",
+          "note": "The textbook version of the AGMA method. The equations were read here and in the lecture notes on the same chapter. ANSI/AGMA 2001-D04 itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-4302",
+        "mechanical/M-4303",
+        "mechanical/M-4308",
+        "mechanical/M-4309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 4
+        },
+        "file": "validation/mechanical/M-4301.yaml"
+      },
+      "name_zh": "AGMA 齿面接触应力（直齿、斜齿）",
+      "keywords": [
+        "AGMA contact stress",
+        "pitting resistance",
+        "helical gear contact stress",
+        "AGMA 2001 contact",
+        "gear wear stress",
+        "contact stress number",
+        "helical gear AGMA example",
+        "AGMA 接触应力",
+        "斜齿轮接触应力 AGMA",
+        "齿面接触强度 AGMA",
+        "点蚀安全系数",
+        "齿轮齿面应力",
+        "gears pit by the AGMA",
+        "按 AGMA 斜齿轮齿面"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4301-agma-contact-stress",
+      "guidance": "Use this for the pressure between the teeth of two spur or helical gears by the AGMA method taught in textbooks. Get the dynamic and load distribution factors and the allowable stresses from the linked calculations first. A safety below 1 means that pits will form on the flanks. Wider or larger gears help, and so does a harder steel.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4301-P1"
+    },
+    {
+      "id": "mechanical/M-4302",
+      "name": "AGMA bending stress of spur and helical gears",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress in the tooth root of a pair of external spur or helical gears from the load factors of the AGMA method, the safety of both gears and the power they can pass on, by the textbook version of the method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power",
+          "description": "Power that the pair passes on; needs pinion_speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "pinion_speed",
+          "description": "Speed of the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_P",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_{P}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Tangential force at the pitch circle, instead of the power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W_t"
+        },
+        {
+          "name": "normal_module",
+          "description": "Normal module; for spur gears the module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "pinion_teeth",
+          "description": "Number of teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_P"
+        },
+        {
+          "name": "gear_teeth",
+          "description": "Number of teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_G"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle at the pitch circle; 0 for spur gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gears",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "face_width",
+          "description": "Net face width of the narrower gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor, for example from mechanical/M-4305.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_v"
+        },
+        {
+          "name": "distribution_factor",
+          "description": "Load distribution factor, for example from mechanical/M-4306.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "overload_factor",
+          "description": "Overload factor for shocks from the motor and the machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform load",
+            "unit": "1"
+          },
+          "symbol_latex": "K_o"
+        },
+        {
+          "name": "size_factor",
+          "description": "Size factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "usual size of teeth",
+            "unit": "1"
+          },
+          "symbol_latex": "K_s"
+        },
+        {
+          "name": "pinion_bending_factor",
+          "description": "Geometry factor for bending of the pinion, from the chart: J for spur gears, J' for helical gears.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "J_{P}"
+        },
+        {
+          "name": "pinion_mate_factor",
+          "description": "Helical gears: multiplier for the teeth of the mating wheel, from the second chart (0.9 to 1.05), for the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "spur gears, or a mating wheel with 75 teeth",
+            "unit": "1"
+          },
+          "symbol_latex": "c_{P}"
+        },
+        {
+          "name": "pinion_rim_factor",
+          "description": "Rim thickness factor of the pinion, mechanical/M-4307.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_BP",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "thick rim",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{BP}"
+        },
+        {
+          "name": "pinion_allowable",
+          "description": "Allowable bending stress of the pinion with life and reliability, from mechanical/M-4308.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_aP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{aP}"
+        },
+        {
+          "name": "gear_bending_factor",
+          "description": "Geometry factor for bending of the gear, from the chart: J for spur gears, J' for helical gears.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "J_{G}"
+        },
+        {
+          "name": "gear_mate_factor",
+          "description": "Helical gears: multiplier for the teeth of the mating wheel, from the second chart (0.9 to 1.05), for the gear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "spur gears, or a mating wheel with 75 teeth",
+            "unit": "1"
+          },
+          "symbol_latex": "c_{G}"
+        },
+        {
+          "name": "gear_rim_factor",
+          "description": "Rim thickness factor of the gear, mechanical/M-4307.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_BG",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "thick rim",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{BG}"
+        },
+        {
+          "name": "gear_allowable",
+          "description": "Allowable bending stress of the gear with life and reliability, from mechanical/M-4308.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_aG",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{aG}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pinion_stress",
+          "description": "Bending stress of the pinion.",
+          "unit": "MPa",
+          "symbol": "σ_P",
+          "symbol_latex": "\\sigma_P"
+        },
+        {
+          "name": "gear_stress",
+          "description": "Bending stress of the gear.",
+          "unit": "MPa",
+          "symbol": "σ_G",
+          "symbol_latex": "\\sigma_G"
+        },
+        {
+          "name": "pinion_safety",
+          "description": "Safety of the pinion.",
+          "unit": "1",
+          "symbol": "S_FP",
+          "symbol_latex": "S_{\\mathrm{FP}}"
+        },
+        {
+          "name": "gear_safety",
+          "description": "Safety of the gear.",
+          "unit": "1",
+          "symbol": "S_FG",
+          "symbol_latex": "S_{\\mathrm{FG}}"
+        },
+        {
+          "name": "allowable_force",
+          "description": "Tangential force at the first limit.",
+          "unit": "kN",
+          "symbol": "W_all",
+          "symbol_latex": "W_{all}"
+        },
+        {
+          "name": "allowable_power",
+          "description": "Power at the first limit.",
+          "unit": "kW",
+          "symbol": "P_all",
+          "symbol_latex": "P_{all}"
+        },
+        {
+          "name": "force",
+          "description": "Tangential force from the power.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "pinion_diameter",
+          "description": "Pitch diameter of the pinion.",
+          "unit": "mm",
+          "symbol": "d_P",
+          "symbol_latex": "d_{P}"
+        },
+        {
+          "name": "pitch_line_velocity",
+          "description": "Pitch line speed.",
+          "unit": "m/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pinion_geometry_used",
+          "description": "Geometry factor of the pinion with its multiplier.",
+          "unit": "1",
+          "symbol": "J_P'",
+          "symbol_latex": "J_{\\mathrm{P'}}"
+        },
+        {
+          "name": "gear_geometry_used",
+          "description": "Geometry factor of the gear with its multiplier.",
+          "unit": "1",
+          "symbol": "J_G'",
+          "symbol_latex": "J_{\\mathrm{G'}}"
+        },
+        {
+          "name": "axial_overlap",
+          "description": "Face width over axial pitch.",
+          "unit": "1",
+          "symbol": "m_F",
+          "symbol_latex": "m_{F}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m_t = m_n/cos ψ, d_P = m_t·z_P, V = π·d_P·n_P/60000, W_t = P/V",
+          "latex": "m_t = \\frac{m_n}{\\cos\\psi}, \\quad d_P = m_t z_P, \\quad V = \\frac{\\pi d_P n_P}{60000}, \\quad W_t = \\frac{P}{V}"
+        },
+        {
+          "text": "W* = W_t·K_o·K_v·K_s·K_m",
+          "latex": "W^* = W_t K_o K_v K_s K_m"
+        },
+        {
+          "text": "σ_P = W*·K_BP/(F·m_t·J_P·c_P), σ_G = W*·K_BG/(F·m_t·J_G·c_G)",
+          "latex": "\\sigma_P = \\frac{W^* K_{BP}}{F m_t J_P c_P}, \\quad \\sigma_G = \\frac{W^* K_{BG}}{F m_t J_G c_G}"
+        },
+        {
+          "text": "S_FP = σ_aP/σ_P, S_FG = σ_aG/σ_G",
+          "latex": "S_{FP} = \\frac{\\sigma_{aP}}{\\sigma_P}, \\quad S_{FG} = \\frac{\\sigma_{aG}}{\\sigma_G}"
+        },
+        {
+          "text": "W_all = min(S_FP, S_FG)·W_t, P_all = min(S_FP, S_FG)·P",
+          "latex": "W_{all} = \\min(S_{FP}, S_{FG}) W_t, \\quad P_{all} = \\min(S_{FP}, S_{FG}) P"
+        }
+      ],
+      "assumptions": [
+        "External gears; the size factor is taken the same for both.",
+        "The allowable stresses already hold the factors for life, reliability and temperature."
+      ],
+      "limitations": [
+        "The geometry factors J come from the charts of AGMA 908 or a textbook and must be given.",
+        "The textbook version of the method. ANSI/AGMA 2001-D04 has more rules, and that standard was not read.",
+        "Idler gears are bent both ways; use 70 % of the allowable stress for them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Budynas, R. G.; Nisbett, J. K.: Shigley's Mechanical Engineering Design, chapter 14, Spur and Helical Gears",
+          "license_status": "cite_only",
+          "publisher": "McGraw-Hill (chapter offered by the publisher as a free sample)",
+          "section": "equations 14-13 to 14-42, tables 14-8 to 14-10",
+          "url": "https://highered.mheducation.com/sites/dl/free/9814595284/1054140/Budynas_Chapter_14.pdf",
+          "note": "The textbook version of the AGMA method. The equations were read here and in the lecture notes on the same chapter. ANSI/AGMA 2001-D04 itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-4301",
+        "mechanical/M-4307",
+        "mechanical/M-4308",
+        "mechanical/M-4309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-4302.yaml"
+      },
+      "name_zh": "AGMA 齿根弯曲应力（直齿、斜齿）",
+      "keywords": [
+        "AGMA bending stress",
+        "helical gear bending stress",
+        "tooth root stress AGMA",
+        "AGMA 2001 bending",
+        "geometry factor J",
+        "gear tooth bending safety",
+        "bending stress number",
+        "AGMA 弯曲应力",
+        "斜齿轮弯曲应力 AGMA",
+        "齿根弯曲强度 AGMA",
+        "弯曲安全系数",
+        "齿根应力",
+        "gear break by the AGMA",
+        "按 AGMA 斜齿轮的齿会不会断"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4302-agma-bending-stress",
+      "guidance": "Use this for the stress at the foot of the teeth of two spur or helical gears by the AGMA method taught in textbooks. Read the geometry factors from the charts, and take the load factors and the allowable stresses from the linked calculations. A safety below 1 means that teeth can break off. A larger module helps most; more width or a stronger steel helps too.",
+      "updated": "2026-12-23T14:44:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 539,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/539"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4302-P1"
+    },
+    {
       "id": "mechanical/M-4303",
       "name": "Pitting geometry factor I of a gear pair",
       "version": "1.0.0",
@@ -441236,7 +444495,7 @@
             "reason": "standard tooth form",
             "unit": "deg"
           },
-          "symbol_latex": "\\varphi_{n}"
+          "symbol_latex": "\\varphi_n"
         },
         {
           "name": "helix_angle",
@@ -442958,7 +446217,7 @@
             "reason": "thick rim",
             "unit": "1"
           },
-          "symbol_latex": "K_{\\mathrm{BP}}"
+          "symbol_latex": "K_{BP}"
         },
         {
           "name": "gear_rim_factor",
@@ -442977,7 +446236,7 @@
             "reason": "thick rim",
             "unit": "1"
           },
-          "symbol_latex": "K_{\\mathrm{BG}}"
+          "symbol_latex": "K_{BG}"
         },
         {
           "name": "temperature_factor",

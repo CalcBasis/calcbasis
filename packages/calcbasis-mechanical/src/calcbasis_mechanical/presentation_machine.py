@@ -204,6 +204,46 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "I_in": r"I_{in}",
+    "K_1B": r"K_{1B}",
+    "K_1S": r"K_{1S}",
+    "K_BG": r"K_{BG}",
+    "K_BP": r"K_{BP}",
+    "K_Fσ": r"K_{F\sigma}",
+    "K_Fτ": r"K_{F\tau}",
+    "K_bg": r"K_{bg}",
+    "K_zg": r"K_{zg}",
+    "K_λ": r"K_{\lambda}",
+    "K_σB": r"K_{\sigma B}",
+    "K_τB": r"K_{\tau B}",
+    "P_all": r"P_{all}",
+    "R_eN": r"R_{eN}",
+    "R_eP": r"R_{eP}",
+    "R_eW": r"R_{eW}",
+    "R_mN": r"R_{mN}",
+    "Rz_max": r"Rz_{max}",
+    "T_max": r"T_{max}",
+    "W_all": r"W_{all}",
+    "a_min": r"a_{min}",
+    "d_BK": r"d_{BK}",
+    "d_eff": r"d_{eff}",
+    "p_peak": r"p_{peak}",
+    "u_peak": r"u_{peak}",
+    "β": r"\beta",
+    "β_d": r"\beta_d",
+    "σ_G": r"\sigma_G",
+    "σ_P": r"\sigma_P",
+    "σ_W": r"\sigma_W",
+    "σ_WR": r"\sigma_{WR}",
+    "σ_aG": r"\sigma_{aG}",
+    "σ_aP": r"\sigma_{aP}",
+    "σ_b": r"\sigma_b",
+    "σ_bmax": r"\sigma_{bmax}",
+    "σ_c": r"\sigma_c",
+    "σ_n": r"\sigma_n",
+    "σ_z": r"\sigma_z",
+    "σ_zmax": r"\sigma_{zmax}",
+    "φ_n": r"\varphi_n",
     "η_h": r"\eta_h",
     "η_q": r"\eta_q",
     "ψ_m": r"\psi_m",
@@ -434,6 +474,66 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1312": {
+        "group": "machine-fatigue",
+        "slug": "m-1312-fkm-nominal-stress",
+        "guidance": (
+            "Use this for a first fatigue check of a machine part with one kind of load. For shafts with "
+            "combined loads take mechanical/M-2012, for the gain by shot peening or hardening "
+            "mechanical/M-1316. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1316": {
+        "group": "machine-fatigue",
+        "slug": "m-1316-surface-strengthening-factor",
+        "guidance": (
+            "Use this for the factor K_V of a shaft check by mechanical/M-2012 or C_S in mechanical/M-1312. "
+            "It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2012": {
+        "group": "shafts",
+        "slug": "m-2012-din-743-fatigue",
+        "guidance": (
+            "Use this for the fatigue check of a shaft section with a shoulder, groove, keyway, press fit, "
+            "spline or cross hole. Check yielding with mechanical/M-2013 as well. For the ASME and Goodman "
+            "way take mechanical/M-2007. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2013": {
+        "group": "shafts",
+        "slug": "m-2013-din-743-yield",
+        "guidance": (
+            "Use this for the highest load of a shaft, starts and shocks included. Check fatigue with "
+            "mechanical/M-2012. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2020": {
+        "group": "shafts",
+        "slug": "m-2020-crankshaft-fatigue",
+        "guidance": (
+            "Use this for the crankshaft of a marine or stationary diesel engine when the moments of the "
+            "crankthrow are known. For other shafts take mechanical/M-2012. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-3211": {
+        "group": "rolling-bearings",
+        "slug": "m-3211-bearing-fit-selection",
+        "guidance": (
+            "Use this to choose the tolerance of a bearing seat. For the ring stress and lost clearance of a "
+            "known interference take mechanical/M-3212, for the clearance groups mechanical/M-3008. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-4206": {
+        "group": "cylindrical-gears",
+        "slug": "m-4206-gear-stress-numbers",
+        "guidance": (
+            "Use this for the material values that mechanical/M-4212 (contact) and mechanical/M-4213 (tooth "
+            "root) ask for. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1009": {
         "group": "fits-tolerances",
         "slug": "m-1009-casting-general-tolerances",
@@ -724,6 +824,26 @@ MACHINE = {
             "bars take mechanical/M-1117, for bearing linings mechanical/M-3316. It is part of the hosted "
             "service."
         ),
+    },
+    "mechanical/M-1109": {
+        "group": "machine-fatigue",
+        "slug": "m-1109-strength-size-factors",
+        "featured_case": "M-1109-H1",
+        "guidance": (
+            "Use this before a strength check of a thick shaft. Data tables give the strength of a thin test "
+            "bar, but a thick bar hardens less deeply and is weaker. The factors turn the table value into "
+            "the strength of your part. If you measured the hardness on the part itself, leave these factors "
+            "out. For parts of cast iron or aluminium choose the rule fkm."
+        ),
+        "formulas_latex": [
+            r"\text{DIN 743: } K_1 = 1 - q \lg\frac{d_{eff}}{d_N}",
+            r"K_2 = 1 - 0.2 \, \frac{\lg(d/7.5)}{\lg 20} \ge 0.8",
+            r"K_3 = 1 - 0.2 \lg\beta \, \frac{\lg(d/7.5)}{\lg 20}, \quad \beta_d = \beta \, \frac{K_3(d_{BK})}{K_3(d)}",
+            r"\text{FKM: } K_1 = \frac{1 - 0.7686 \, a \lg(d_{eff}/7.5)}{1 - 0.7686 \, a \lg(d_N/7.5)}",
+            r"\text{grey iron: } K_1 = 1.207 \left(\frac{d_{eff}}{7.5}\right)^{-0.1922}",
+            r"\text{cast aluminium: } K_1 = 1.1 \left(\frac{d_{eff}}{7.5}\right)^{-0.2} \ge 0.6",
+            r"R_m = K_{1B} R_{mN}, \quad R_e = K_{1S} R_{eN}",
+        ],
     },
     "mechanical/M-1116": {
         "group": "machine-fatigue",
@@ -1323,6 +1443,44 @@ MACHINE = {
             "mechanical/M-4213. It is part of the hosted service."
         ),
     },
+    "mechanical/M-4301": {
+        "group": "cylindrical-gears",
+        "slug": "m-4301-agma-contact-stress",
+        "featured_case": "M-4301-P1",
+        "guidance": (
+            "Use this for the pressure between the teeth of two spur or helical gears by the AGMA method "
+            "taught in textbooks. Get the dynamic and load distribution factors and the allowable stresses "
+            "from the linked calculations first. A safety below 1 means that pits will form on the flanks. "
+            "Wider or larger gears help, and so does a harder steel."
+        ),
+        "formulas_latex": [
+            r"d_P = \frac{m_n z_P}{\cos\psi}, \quad V = \frac{\pi d_P n_P}{60000}, \quad W_t = \frac{P}{V}",
+            r"\sigma_c = C_p \sqrt{\frac{W_t K_o K_v K_s K_m C_f}{d_P F I}}",
+            r"I = \frac{\cos\varphi_t \sin\varphi_t}{2 m_N} \cdot \frac{m_G}{m_G + 1}, \quad \tan\varphi_t = \frac{\tan\varphi_n}{\cos\psi}, \quad m_G = \frac{z_G}{z_P}",
+            r"\text{spur: } m_N = 1; \quad \text{helical: } m_N = \frac{\pi m_n \cos\varphi_n}{0.95 Z}",
+            r"Z = \sqrt{(r_P + a)^2 - r_{bP}^2} + \sqrt{(r_G + a)^2 - r_{bG}^2} - (r_P + r_G) \sin\varphi_t",
+            r"m_F = \frac{F \sin\psi}{\pi m_n}",
+            r"S_H = \frac{\sigma_a}{\sigma_c}, \quad S = \min(S_{HP}^2, S_{HG}^2), \quad W_{all} = S W_t, \quad P_{all} = S P",
+        ],
+    },
+    "mechanical/M-4302": {
+        "group": "cylindrical-gears",
+        "slug": "m-4302-agma-bending-stress",
+        "featured_case": "M-4302-P1",
+        "guidance": (
+            "Use this for the stress at the foot of the teeth of two spur or helical gears by the AGMA method "
+            "taught in textbooks. Read the geometry factors from the charts, and take the load factors and "
+            "the allowable stresses from the linked calculations. A safety below 1 means that teeth can break "
+            "off. A larger module helps most; more width or a stronger steel helps too."
+        ),
+        "formulas_latex": [
+            r"m_t = \frac{m_n}{\cos\psi}, \quad d_P = m_t z_P, \quad V = \frac{\pi d_P n_P}{60000}, \quad W_t = \frac{P}{V}",
+            r"W^* = W_t K_o K_v K_s K_m",
+            r"\sigma_P = \frac{W^* K_{BP}}{F m_t J_P c_P}, \quad \sigma_G = \frac{W^* K_{BG}}{F m_t J_G c_G}",
+            r"S_{FP} = \frac{\sigma_{aP}}{\sigma_P}, \quad S_{FG} = \frac{\sigma_{aG}}{\sigma_G}",
+            r"W_{all} = \min(S_{FP}, S_{FG}) W_t, \quad P_{all} = \min(S_{FP}, S_{FG}) P",
+        ],
+    },
     "mechanical/M-5002": {
         "group": "springs",
         "slug": "m-5002-oil-tempered-wire",
@@ -1726,6 +1884,25 @@ MACHINE = {
             r"\sigma_v = \sqrt{(|\sigma_{tk}| + \sigma_{bk})^2 + 3 \tau_k^2}, \quad S_F = \frac{R_e}{\sigma_v}",
         ],
     },
+    "mechanical/M-1203": {
+        "group": "machine-fatigue",
+        "slug": "m-1203-shaft-cross-hole",
+        "featured_case": "M-1203-H1",
+        "guidance": (
+            "Use this for a shaft with a pin hole or an oil hole through its axis. The hole makes the section "
+            "smaller and raises the stress at its edge up to three times. Give the loads to get the peak "
+            "stress. Turn the hole away from the most bent fibre if you can. For changing loads the peak "
+            "stress decides whether cracks start."
+        ),
+        "formulas_latex": [
+            r"x = \frac{d_h}{d}, \; K_z = 3 - x, \quad K_b = 3 + 1.4 x - 2.8 \sqrt{x}, \quad K_t = 2.023 - 1.125 \sqrt{x}",
+            r"\sigma_z = \frac{F}{\pi d^2/4 - d_h d}",
+            r"\sigma_b = \frac{M_b}{\pi d^3/32 - d_h d^2/6}",
+            r"\tau_t = \frac{T}{\pi d^3/16 - d_h d^2/6}",
+            r"\sigma_{zmax} = K_z \sigma_z, \quad \sigma_{bmax} = K_b \sigma_b, \quad \tau_{max} = K_t \tau_t",
+            r"S_F = \frac{R_e}{\sqrt{(\sigma_{zmax} + \sigma_{bmax})^2 + 3 \tau_{max}^2}}",
+        ],
+    },
     "mechanical/M-1204": {
         "group": "machine-fatigue",
         "slug": "m-1204-plate-hole",
@@ -1760,6 +1937,61 @@ MACHINE = {
             r"q = \frac{K_f - 1}{K_t - 1}",
             r"A = A(R_m) \text{ from the curve for steel}",
             r"\sigma_{e,n} = \frac{\sigma_e}{K_f}, \quad S_D = \frac{\sigma_{e,n}}{\sigma_a}",
+        ],
+    },
+    "mechanical/M-1209": {
+        "group": "machine-fatigue",
+        "slug": "m-1209-notch-support-factor",
+        "featured_case": "M-1209-H1",
+        "guidance": (
+            "Use this to turn a stress concentration factor into a fatigue notch factor. At a sharp notch the "
+            "stress falls quickly below the surface, so the material around the root helps to carry it. The "
+            "sharper the notch and the softer the steel, the larger this help. Take the result into a fatigue "
+            "check. Keyways and press fits need measured factors instead."
+        ),
+        "formulas_latex": [
+            r"\text{groove: } G' = \frac{2 (1 + \varphi)}{r}, \quad \text{shoulder: } G' = \frac{2.3 (1 + \varphi)}{r}, \quad \text{hole: } G' = \frac{2.3}{r}",
+            r"\text{torsion: groove } G' = \frac{1}{r}, \quad \text{shoulder } G' = \frac{1.15}{r}",
+            r"\varphi = \frac{1}{4 \sqrt{t/r} + 2} \; (t \le d/4), \quad \text{otherwise } 0, \quad t = \frac{D - d}{2}",
+            r"\text{DIN 743: } n = 1 + \sqrt{G'} \cdot 10^{-(0.33 + R_e/712)}, \quad \text{hard layer: } n = 1 + \sqrt{G'} \cdot 10^{-0.7}",
+            r"\text{FKM: } n = 1 + G'^{\,k} \cdot 10^{-(a_G + R/b_G)}, \quad k = \tfrac{1}{2} \; (G' \le 1), \; \tfrac{1}{4} \; (G' > 1)",
+            r"\text{FKM, } G' \le 0.1: \; n = 1 + G' \cdot 10^{-(a_G - 0.5 + R/b_G)}",
+            r"K_f = \max(K_t/n, 1), \quad q = \frac{K_f - 1}{K_t - 1}",
+        ],
+    },
+    "mechanical/M-1210": {
+        "group": "machine-fatigue",
+        "slug": "m-1210-roughness-factor",
+        "featured_case": "M-1210-H1",
+        "guidance": (
+            "Use this to see what a rough surface costs in fatigue strength. Grooves left by turning or a "
+            "rolled skin act as small notches, and strong steels suffer most. The calculation also tells you "
+            "how fine the surface must be to keep a wanted share of the strength. If the loss is large, grind "
+            "or roll the surface at the notch before you choose a stronger steel."
+        ),
+        "formulas_latex": [
+            r"\text{DIN 743: } K_{F\sigma} = 1 - 0.22 \lg Rz \left(\lg\frac{R_m}{20} - 1\right), \quad K_{F\tau} = 0.575 K_{F\sigma} + 0.425",
+            r"\text{FKM: } K_{F\sigma} = 1 - a_R \lg Rz \lg\frac{2 R_m}{R_{min}}, \quad K_{F\tau} = 1 - f_\tau a_R \lg Rz \lg\frac{2 R_m}{R_{min}}",
+            r"K_{\sigma B} = \frac{K_{F\sigma}(Rz)}{K_{F\sigma}(Rz_B)} \le 1, \quad K_{\tau B} = \frac{K_{F\tau}(Rz)}{K_{F\tau}(Rz_B)} \le 1",
+            r"\lg Rz_{max} = \frac{1 - K_{req}}{1 - K_{F\sigma}(10 \, \mu\text{m})} \le 3",
+            r"\sigma_{WR} = K_{F\sigma} \sigma_W",
+        ],
+    },
+    "mechanical/M-1211": {
+        "group": "machine-fatigue",
+        "slug": "m-1211-neighbouring-notches",
+        "featured_case": "M-1211-H1",
+        "guidance": (
+            "Use this when two notches lie close together, for example an oil hole next to a shoulder. Below "
+            "a distance of twice the larger radius their effects add up; farther apart only the worse one "
+            "counts. The product of both factors is an upper bound for a small notch right at the root of a "
+            "large one. Moving one notch away is often the cheapest way to a stronger part."
+        ),
+        "formulas_latex": [
+            r"a_{min} = 2 \max(r_1, r_2)",
+            r"a \ge a_{min}: \; K = \max(K_1, K_2)",
+            r"a < a_{min}: \; K = K_s = 1 + (K_1 - 1) + (K_2 - 1)",
+            r"K_p = K_1 K_2, \quad \sigma_{max} = K \sigma_n",
         ],
     },
     "mechanical/M-1212": {
@@ -2801,6 +3033,26 @@ MACHINE = {
             r"h_c = \frac{h}{2} \quad \text{(when not given)}",
             r"p = \frac{F_t}{h_c\, l_e\, n_k}",
             r"\tau = \frac{F_t}{b\, l_e\, n_k}",
+        ],
+    },
+    "mechanical/M-2206": {
+        "group": "shafts",
+        "slug": "m-2206-parallel-key-din-6892",
+        "featured_case": "M-2206-H1",
+        "guidance": (
+            "Use this to check whether a parallel key is long enough for the torque. The pressure on its "
+            "flank must stay below what the weakest of shaft, key and hub can take, often a cast iron hub. "
+            "The result gives the torque the key can carry and the length it needs. If the key gets longer "
+            "than about one and a half shaft diameters, use two keys, a spline or a press fit."
+        ),
+        "formulas_latex": [
+            r"T = K_A T_n, \quad h' = 0.45 h",
+            r"l' = l - b \text{ (both ends round)}, \; l - b/2 \text{ (one)}, \; l \text{ (square)}",
+            r"p = \frac{2 T K_\lambda}{d \, h' l' n \varphi}, \quad \varphi = 1 \; (n = 1), \; 0.75 \; (n = 2)",
+            r"\text{ductile: } p_{all} = \frac{R_e}{S_F}, \quad \text{brittle: } p_{all} = \frac{R_m}{S_B}",
+            r"u = \frac{p}{\min p_{all}}, \quad T_{max} = \frac{T_n}{u}",
+            r"l_{req} = l' u + (l - l')",
+            r"p_{peak} = \frac{2 T_p K_\lambda}{d \, h' l' n \varphi}, \quad u_{peak} = \frac{p_{peak}}{\min p_{all}}",
         ],
     },
     "mechanical/M-2208": {
