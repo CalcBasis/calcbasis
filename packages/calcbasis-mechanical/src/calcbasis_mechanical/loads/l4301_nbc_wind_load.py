@@ -1,4 +1,4 @@
-"""mechanical/L-4301 — wind load on a rectangular building, National Building Code of Canada 2015, 4.1.7."""
+"""mechanical/L-4301 — wind load on a rectangular building, National Building Code of Canada 2025, 4.1.7."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from math import exp, log, pi, sqrt
 
 from calcbasis import CalcError, Calculation, Output, Param, register
 
-from ._nbc_canada import CATEGORY, IMPORTANCE, LIMIT_STATE, nbc, warn_edition
+from ._nbc_canada import CATEGORY, IMPORTANCE, LIMIT_STATE, SERVICE, nbc, warn_edition
 
 CALC_ID = "mechanical/L-4301"
 AIR = 1.2929  # kg/m³
@@ -85,14 +85,14 @@ def _topography(v, gust: float):
 def _gust(v, top_exposure: float, importance: float) -> dict:
     """C_g of 4.1.7.8.(4)."""
     _need(v, "natural_frequency")
-    height, width, lowest = v["building_height"], v["width"], v["natural_frequency"]
-    along = v["along_wind_frequency"] or lowest
-    if along < lowest:
+    height, width = v["building_height"], v["width"]
+    along = v["along_wind_frequency"] or v["natural_frequency"]
+    if along < v["natural_frequency"]:
         raise CalcError("conflicting_inputs", f"{CALC_ID}: the along-wind frequency is below the lowest frequency.", hint="natural_frequency is the lowest one of the building.")  # fmt: skip
     damping = v["damping_ratio"] or DAMPING[v["structure"]]
     speed = sqrt(2.0 * importance * 1000.0 * v["reference_pressure"] / AIR * top_exposure)
-    size = pi / 3.0 / (1.0 + 8.0 * lowest * height / (3.0 * speed)) / (1.0 + 10.0 * lowest * width / speed)
-    x0 = 1220.0 * lowest / speed
+    size = pi / 3.0 / (1.0 + 8.0 * along * height / (3.0 * speed)) / (1.0 + 10.0 * along * width / speed)
+    x0 = 1220.0 * along / speed
     energy = x0**2 / (1.0 + x0**2) ** (4.0 / 3.0)
     background = background_factor(height, width)
     resonant = size * energy / damping
@@ -119,7 +119,7 @@ def _classify(v, ctx) -> None:
     if slender > 6.0 or (f is not None and f <= 0.25):
         ctx.warn(
             "wind_tunnel_required",
-            "The building is very dynamically sensitive (frequency up to 0.25 Hz or height above 6 widths): 4.1.7.1 asks for the wind tunnel procedure.",
+            "The building is very dynamically sensitive (frequency up to 0.25 Hz or, with human occupancy, height above 6 widths): 4.1.7.1 asks for the wind tunnel procedure.",
         )
     elif v["procedure"] == "static" and (height > 60.0 or slender > 4.0 or (f is not None and f < 1.0)):
         ctx.warn(
@@ -130,7 +130,7 @@ def _classify(v, ctx) -> None:
 
 def _formula(v, ctx):
     height, width, depth = v["building_height"], v["width"], v["depth"]
-    importance = 0.75 if v["limit_state"] == "serviceability" else IMPORTANCE[v["importance_category"]]
+    importance = SERVICE if v["limit_state"] == "serviceability" else IMPORTANCE[v["importance_category"]]
     dynamic = v["procedure"] == "dynamic"
     curve = (DYNAMIC if dynamic else STATIC)[v["terrain"]]
     _classify(v, ctx)
@@ -200,11 +200,11 @@ def _optional(name: str, text: str, symbol: str, unit: str = "m", **more) -> Par
 register(
     Calculation(
         id=CALC_ID,
-        name="Wind load on a building (NBC Canada 2015)",
+        name="Wind load on a building (NBC Canada 2025)",
         version="1.0.0",
-        summary="Wind pressures, base shear and overturning moment of a rectangular building in Canada by the static or the dynamic procedure of the National Building Code 2015, with exposure, gust, topographic and internal pressure factors.",
+        summary="Wind pressures, base shear and overturning moment of a rectangular building in Canada by the static or the dynamic procedure of the National Building Code 2025, with exposure, gust, topographic and internal pressure factors.",
         keywords=(
-            "NBCC 2015 wind load",
+            "NBCC 2025 wind load",
             "National Building Code of Canada wind",
             "p = Iw q Ce Ct Cg Cp",
             "static procedure wind Canada",
@@ -218,7 +218,7 @@ register(
         inputs=(
             Param(
                 "reference_pressure",
-                "1-in-50-year hourly wind pressure q of the place, from Table C-2 of the code.",
+                "1-in-500-year hourly wind pressure q of the place, from Table C-2 of the code.",
                 unit="kPa",
                 symbol="q",
                 hard_min=0.0,
@@ -333,7 +333,7 @@ register(
             "static: C_e = (h/10)^0.2 ≥ 0.9 (open), 0.7 (h/12)^0.3 ≥ 0.7 (rough), C_g = 2.0",
             "dynamic: C_e = (h/10)^0.28, 1.0 to 2.5 (open), 0.5 (h/12.7)^0.5, 0.5 to 2.5 (rough)",
             "C_g = 1 + g_p σ/μ, σ/μ = √[(K/C_eH) (B + s F_g/β)], g_p = √(2 ln νT) + 0.577/√(2 ln νT)",
-            "s = (π/3) / [(1 + 8 f_n H/(3 V_H)) (1 + 10 f_n w/V_H)], F_g = x_0²/(1 + x_0²)^(4/3), x_0 = 1220 f_n/V_H",
+            "s = (π/3) / [(1 + 8 f_nD H/(3 V_H)) (1 + 10 f_nD w/V_H)], F_g = x_0²/(1 + x_0²)^(4/3), x_0 = 1220 f_nD/V_H",
             "ν = f_nD √[s F_g/(s F_g + β B)], V_H = √(2 I_W q C_eH/ρ), T = 3600 s",
             "C_t = (1 + ΔS/C_g) (1 + ΔS), ΔS = ΔS_max (1 − |x|/(k L_h)) exp(−α z/L_h)",
             "F = w ∫ (p_w − p_l) dz, M = w ∫ (p_w − p_l) z dz",
@@ -348,7 +348,7 @@ register(
             "The combined coefficients C_p·C_g for low buildings (4.1.7.6) and for cladding are not included.",
             "The partial loading cases of 4.1.7.9 have to be formed from these pressures.",
             "Terrain that changes near the building needs an interpolation between open and rough.",
-            "The place values q are not included.",
+            "The place values q are not included; the 1-in-50-year values of older editions are lower and need other load factors.",
         ),
         sources=(
             nbc(

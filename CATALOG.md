@@ -1474,7 +1474,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-4209`](#mechanicall-4209) | Wind-induced acceleration of tall buildings (GB 50009) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-4210`](#mechanicall-4210) | Wind load on a lattice tower or guyed mast panel (GB 50135) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-4211`](#mechanicall-4211) | Wind loads of a whole building floor by floor (GB 50009) | `cloud` | hosted | — | — |
-| [`mechanical/L-4301`](#mechanicall-4301) | Wind load on a building (NBC Canada 2015) | `open` | available | 1.0.0 | 13 |
+| [`mechanical/L-4301`](#mechanicall-4301) | Wind load on a building (NBC Canada 2025) | `open` | available | 1.0.0 | 13 |
 | [`mechanical/L-4303`](#mechanicall-4303) | Design wind speed, pressure and force (IS 875 Part 3:1987) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/L-4307`](#mechanicall-4307) | Along-wind load on a building (Hong Kong wind code 2019) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/L-4310`](#mechanicall-4310) | Wind pressure compared: ASCE 7-02, EN 1991-1-4 and GB 50009 | `open` | available | 1.0.0 | 7 |
@@ -1513,7 +1513,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-5204`](#mechanicall-5204) | Snow load cases for roof members (GB 50009 7.2.2) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/L-5205`](#mechanicall-5205) | Snow load and snow drift on portal frame roofs (GB 51022) | `open` | available | 1.0.0 | 15 |
 | [`mechanical/L-5206`](#mechanicall-5206) | Snow pressure at a mountain site or from snow depth (GB 50009) | `open` | available | 1.0.0 | 5 |
-| [`mechanical/L-5207`](#mechanicall-5207) | Roof snow load and drifts (NBC Canada 2015) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/L-5207`](#mechanicall-5207) | Roof snow load and drifts (NBC Canada 2025) | `open` | available | 1.0.0 | 16 |
 | [`mechanical/L-5210`](#mechanicall-5210) | Roof snow load compared: ASCE 7-02, EN 1991-1-3 and GB 50009 | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-5301`](#mechanicall-5301) | Design ice thickness from freezing rain (ASCE 7-02) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-5302`](#mechanicall-5302) | Weight of ice on members, plates and spheres (ASCE 7-02) | `open` | available | 1.0.0 | 6 |
@@ -1616,7 +1616,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/L-8203`](#mechanicall-8203) | Seismic action on towers, spheres and horizontal vessels (GB 50191) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/L-8204`](#mechanicall-8204) | Seismic action on pipe supports (GB 50191) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/L-8206`](#mechanicall-8206) | Seismic shear and moment of electrical equipment (GB 50260) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/L-8303`](#mechanicall-8303) | Equivalent static earthquake forces (NBC Canada 2015) | `cloud` | hosted | — | — |
+| [`mechanical/L-8303`](#mechanicall-8303) | Equivalent static earthquake forces (NBC Canada 2025) | `cloud` | hosted | — | — |
 | [`mechanical/L-8304`](#mechanicall-8304) | Equivalent static earthquake forces (AS 1170.4, Australia) | `cloud` | hosted | — | — |
 | [`mechanical/L-8305`](#mechanicall-8305) | Base shear and storey forces (IS 1893 Part 1:2002) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/L-8306`](#mechanicall-8306) | Seismic storey shear (Building Standard Law, Japan) | `open` | available | 1.0.0 | 10 |
@@ -94311,19 +94311,19 @@ Related: `mechanical/L-4201`, `mechanical/L-4005`, `mechanical/L-4204`, `mechani
 
 ## mechanical/L-4301
 
-**Wind load on a building (NBC Canada 2015)**
+**Wind load on a building (NBC Canada 2025)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
-Wind pressures, base shear and overturning moment of a rectangular building in Canada by the static or the dynamic procedure of the National Building Code 2015, with exposure, gust, topographic and internal pressure factors.
+Wind pressures, base shear and overturning moment of a rectangular building in Canada by the static or the dynamic procedure of the National Building Code 2025, with exposure, gust, topographic and internal pressure factors.
 
-When to use: Use this for the main structure of a rectangular building in Canada. The reference pressure q comes from Table C-2 of the code. Take the dynamic procedure below 1 Hz, above 60 m or above four widths. The snow is in L-5207 and the earthquake in L-8303.
+When to use: Use this for the main structure of a rectangular building in Canada. The 1-in-500-year pressure q comes from Table C-2 of the code. Take the dynamic procedure below 1 Hz, above 60 m or above four widths. The snow is in L-5207 and the earthquake in L-8303.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `reference_pressure` | kPa | yes | > 0, ≤ 3 | 1-in-50-year hourly wind pressure q of the place, from Table C-2 of the code. |
+| `reference_pressure` | kPa | yes | > 0, ≤ 3 | 1-in-500-year hourly wind pressure q of the place, from Table C-2 of the code. |
 | `building_height` | m | yes | > 0, ≤ 400 | Height of the building, with a flat roof. |
 | `width` | m | yes | > 0 | Width across the wind. |
 | `depth` | m | yes | > 0 | Depth along the wind. |
@@ -94378,7 +94378,7 @@ When to use: Use this for the main structure of a rectangular building in Canada
 - `static: C_e = (h/10)^0.2 ≥ 0.9 (open), 0.7 (h/12)^0.3 ≥ 0.7 (rough), C_g = 2.0`
 - `dynamic: C_e = (h/10)^0.28, 1.0 to 2.5 (open), 0.5 (h/12.7)^0.5, 0.5 to 2.5 (rough)`
 - `C_g = 1 + g_p σ/μ, σ/μ = √[(K/C_eH) (B + s F_g/β)], g_p = √(2 ln νT) + 0.577/√(2 ln νT)`
-- `s = (π/3) / [(1 + 8 f_n H/(3 V_H)) (1 + 10 f_n w/V_H)], F_g = x_0²/(1 + x_0²)^(4/3), x_0 = 1220 f_n/V_H`
+- `s = (π/3) / [(1 + 8 f_nD H/(3 V_H)) (1 + 10 f_nD w/V_H)], F_g = x_0²/(1 + x_0²)^(4/3), x_0 = 1220 f_nD/V_H`
 - `ν = f_nD √[s F_g/(s F_g + β B)], V_H = √(2 I_W q C_eH/ρ), T = 3600 s`
 - `C_t = (1 + ΔS/C_g) (1 + ΔS), ΔS = ΔS_max (1 − |x|/(k L_h)) exp(−α z/L_h)`
 - `F = w ∫ (p_w − p_l) dz, M = w ∫ (p_w − p_l) z dz`
@@ -94395,11 +94395,11 @@ When to use: Use this for the main structure of a rectangular building in Canada
 - The combined coefficients C_p·C_g for low buildings (4.1.7.6) and for cladding are not included.
 - The partial loading cases of 4.1.7.9 have to be formed from these pressures.
 - Terrain that changes near the building needs an interpolation between open and rough.
-- The place values q are not included.
+- The place values q are not included; the 1-in-50-year values of older editions are lower and need other load factors.
 
 **Methods and sources**
 
-- National Building Code of Canada 2015, Volume 1, Division B (National Research Council of Canada). Status: method_cited. Procedures, exposure, gust, topographic and pressure coefficients. Read from the full text on Government of Canada Publications (publications.gc.ca).
+- National Building Code of Canada 2025, Volume 1, Division B (National Research Council of Canada). Status: method_cited. Procedures, exposure, gust, topographic and pressure coefficients. Read from the full text on Government of Canada Publications (publications.gc.ca).
 
 **Verification**: 13 cases (4 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/L-4301.yaml`](validation/mechanical/L-4301.yaml).
 
@@ -96688,26 +96688,28 @@ Related: `mechanical/L-5202`, `mechanical/L-5204`
 
 ## mechanical/L-5207
 
-**Roof snow load and drifts (NBC Canada 2015)**
+**Roof snow load and drifts (NBC Canada 2025)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
-Specified snow load of a roof in Canada with the factors C_b, C_w, C_s and C_a of the National Building Code 2015, the unbalanced load of gable roofs and the drift on a roof below a higher one.
+Specified snow load of a roof in Canada with the factors C_b, C_w, C_s, C_a and C_T of the National Building Code 2025, the unbalanced load of gable roofs and the drift on a roof below a higher one.
 
-When to use: Use this for the snow on a roof in Canada. S_s and S_r come from Table C-2 of the code. For a roof beside a higher one give step_height and the plan of the higher roof; add the lower roof areas for the cases II and III.
+When to use: Use this for the snow on a roof in Canada. S_s, S_r, T_ws and V_ws come from Table C-2 of the 2025 code. For a roof beside a higher one give step_height and the plan of the higher roof; add the lower roof areas for the cases II and III.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `ground_snow_load` | kPa | yes | > 0, ≤ 30 | 1-in-50-year ground snow load S_s of the place, from Table C-2 of the code. |
-| `rain_load` | kPa | yes | ≥ 0, ≤ 5 | 1-in-50-year associated rain load S_r of the place, from Table C-2 of the code. |
+| `ground_snow_load` | kPa | yes | > 0, ≤ 30 | 1-in-1000-year ground snow load S_s of the place, from Table C-2 of the code. |
+| `rain_load` | kPa | yes | ≥ 0, ≤ 5 | 1-in-1000-year associated rain load S_r of the place, from Table C-2 of the code. |
+| `winter_temperature` | degC | yes | ≥ -40, ≤ 0 | Winter average temperature T_ws of the place, from Table C-2 of the code. |
+| `winter_wind_speed` | m/s | yes | ≥ 0, ≤ 15 | Winter average wind speed V_ws of the place, from Table C-2 of the code. |
 | `roof_width` | m | yes | > 0 | One plan dimension of the roof that is designed. |
 | `roof_length` | m | yes | > 0 | The other plan dimension of that roof. |
 | `roof_angle` | deg | no | ≥ 0, ≤ 90; default 0 | Slope of the roof. |
 | `roof_shape` | — | no | one of: `flat_or_shed`, `gable` | Shape of the roof; a gable above 15 degrees gets the unbalanced load too. |
 | `surface` | — | no | one of: `normal`, `slippery` | Surface: slippery only where snow and ice can slide completely off the roof. |
-| `exposure` | — | no | one of: `sheltered`, `exposed_rural`, `exposed_north_of_treeline` | Wind exposure of the roof. The exposed cases need open terrain on all sides, no obstructions and the Low or Normal category. |
+| `exposure` | — | no | one of: `sheltered`, `exposed` | Exposed: C_w follows the climate. Sheltered: parapets or other obstructions on the roof keep C_w at 1.0 or more. |
 | `importance_category` | — | no | one of: `low`, `normal`, `high`, `post_disaster` | Importance category of the building. |
 | `limit_state` | — | no | one of: `ultimate`, `serviceability` | Limit state: ultimate or serviceability. |
 | `accumulation_factor` | — | no | ≥ 0, ≤ 20; default 1 | Accumulation factor for the uniform load, 1.0 unless another rule of the code gives a value. |
@@ -96721,7 +96723,11 @@ When to use: Use this for the snow on a roof in Canada. S_s and S_r come from Ta
 | `lower_downwind_width` | m | no | > 0 | Case III, snow of the lower roof behind the higher part: one side of that area. |
 | `lower_downwind_length` | m | no | > 0 | Case III: the other side of the area. |
 | `lower_parapet` | m | no | ≥ 0; default 0 | Height of the parapet around all edges of the lower roof, 0 if an edge has none. |
-| `source_exposure` | — | no | one of: `sheltered`, `exposed_rural`, `exposed_north_of_treeline` | Wind exposure of the source areas; the cap F ≤ 5 holds only for sheltered ones. |
+| `source_exposure` | — | no | one of: `sheltered`, `exposed` | Wind exposure of the source areas; the limit F ≤ 5 holds only where their C_w is at least 1.0. |
+| `high_step` | — | no | one of: `full`, `reduced` | Case I at a step of 5 m or more: full, or the reduction that the code permits. |
+| `mean_height` | m | no | > 0 | Mean height of the roof above grade; low roofs get C_b = 1.0. |
+| `indoor_temperature` | degC | no | ≥ -40, ≤ 60 | Average indoor operating temperature, for the thermal factor. Left out, C_T is 1.0. |
+| `roof_transmittance` | W/(m^2*K) | no | ≥ 0, ≤ 10 | Thermal transmittance of the roof, for the thermal factor. |
 | `distance` | m | no | > 0 | Distance from the step of a point where the load is wanted. |
 
 **Outputs**
@@ -96733,6 +96739,7 @@ When to use: Use this for the snow on a roof in Canada. S_s and S_r come from Ta
 | `basic_factor` | — | Basic roof snow load factor. |
 | `exposure_factor` | — | Wind exposure factor. |
 | `slope_factor` | — | Slope factor. |
+| `thermal_factor` | — | Thermal factor. |
 | `importance_factor` | — | Importance factor. |
 | `unbalanced_load` | kPa | Load on the downwind side of a gable above 15 degrees, with none upwind. |
 | `unbalanced_factor` | — | Accumulation factor of that side. |
@@ -96742,36 +96749,40 @@ When to use: Use this for the snow on a roof in Canada. S_s and S_r come from Ta
 | `governing_case` | — | Case that governs: 1, 2 or 3. |
 | `drift_line_load` | kN/m | Drift above the level load, per metre of step. |
 | `load_at_distance` | kPa | Load at the given distance from the step. |
-| `sheltered_length` | m | Length beside the step where C_w is 1.0. |
+| `sheltered_length` | m | Length beside the step where C_w is at least 1.0. |
+| `drift_wind_factor` | — | Winter wind factor of the drifts. |
 | `characteristic_length` | m | Characteristic length of the roof. |
 | `snow_density` | kN/m^3 | Specific weight of the snow. |
 
 **Formulas**
 
-- `S = I_s [S_s C_b C_w C_s C_a + S_r], S_r ≤ S_s C_b C_w C_s C_a`
-- `C_b = 0.8 (l_c ≤ 70/C_w²), else (1/C_w) [1 − (1 − 0.8 C_w) exp(−(l_c C_w² − 70)/100)]`
-- `l_c = 2 w − w²/l, γ = min(4.0, 0.43 S_s + 2.2)`
-- `C_a0 = min(β γ h / (C_b S_s), F / C_b), F = 0.35 β √(γ (l_cs − 5 h_p') / S_s) + C_b`
-- `x_d = 5 (C_b S_s / γ) (C_a0 − 1), C_a = C_a0 − (C_a0 − 1) x / x_d`
+- `S = I_s [S_s C_b C_w C_s C_a C_T + S_r], S_r ≤ S_s C_b C_w C_s C_a C_T`
+- `C_b = 0.8 (l_c ≤ 70 m), else 1 − 0.2 exp(−(l_c − 70)/100), l_c = 2 w − w²/l`
+- `C_w = 1.25 − 0.00075 (−T_ws)^0.75 V_ws³ ≥ 0.5, C_T = 1 − 0.01 T_in U_roof √S_s, 0.7 to 1.0`
+- `F_ws = 0.019 (−T_ws)^0.45 V_ws^1.6 + 0.45, γ = min(4.0, 0.43 S_s + 2.2)`
+- `C_a0 = min(β γ h / (C_b C_w S_s), F / (C_b C_w)), F = 0.43 β F_ws √(γ (l_cs − 5 h_p') / S_s) + C_b C_w`
+- `x_d = 5 (C_b C_w S_s / γ) (C_a0 − 1), C_a = C_a0 − (C_a0 − 1) x / x_d`
 - `h_p' = h_p − 0.8 S_s / γ, 0 ≤ h_p' ≤ l_cs / 5`
+- `gable, downwind side: C_a = F_ws (0.25 + α/20) up to 20°, 1.25 F_ws above`
 
 **Assumptions**
 
-- Beside the step C_b is taken with C_w = 1.0, since the code sets C_w = 1.0 there.
-- β is 1.0 for snow from the higher roof and 0.67 for snow from the lower roof; F is at most 5 for sheltered sources.
+- Beside the step and on the downwind side of a gable C_w is at least 1.0, as the code asks for drifted snow. The same value is used up to 10 h' from the step.
+- β is 1.0 for snow from the higher roof and 0.67 for snow from the lower roof; F is at most 5 where C_w of the source is at least 1.0.
 - Where the lower roof has a parapet, C_s = 1.0 in the drift; otherwise it follows the slope.
+- With the reduction for steps of 5 m and more, C_a0 stays limited by β γ h / (C_b C_w S_s) too.
 
 **Limitations**
 
-- Drifts at corners and roof projections, sliding snow, valleys and curved roofs are not included.
+- Drifts at corners and roof projections, sliding snow, valleys, curved roofs and solar panels are not included.
 - The rain load of 4.1.6.4 has to be compared separately.
-- The place values S_s and S_r are not included.
+- The place values S_s, S_r, T_ws and V_ws are not included; the 1-in-50-year values of older editions are lower and need other load factors.
 
 **Methods and sources**
 
-- National Building Code of Canada 2015, Volume 1, Division B (National Research Council of Canada). Status: method_cited. Snow load, factors, partial loading, drifts at steps, gable roofs and specific weight. Read from the full text on Government of Canada Publications (publications.gc.ca).
+- National Building Code of Canada 2025, Volume 1, Division B (National Research Council of Canada). Status: method_cited. Snow load, factors, partial loading, drifts at steps, gable roofs and specific weight. Read from the full text on Government of Canada Publications (publications.gc.ca).
 
-**Verification**: 12 cases (4 boundary, 6 hand_calculation, 2 reject), in [`validation/mechanical/L-5207.yaml`](validation/mechanical/L-5207.yaml).
+**Verification**: 16 cases (7 boundary, 7 hand_calculation, 2 reject), in [`validation/mechanical/L-5207.yaml`](validation/mechanical/L-5207.yaml).
 
 Related: `mechanical/L-5002`, `mechanical/L-5010`, `mechanical/L-5102`, `mechanical/L-5107`
 
@@ -101986,15 +101997,15 @@ Related: `mechanical/L-8003`, `mechanical/L-8004`, `mechanical/L-8201`
 
 ## mechanical/L-8303
 
-**Equivalent static earthquake forces (NBC Canada 2015)**
+**Equivalent static earthquake forces (NBC Canada 2025)**
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2015, with site factors, R_d and R_o, higher mode factor and height limits taken from the tables.
+Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2025, with the Seismic Category, R_d and R_o, higher mode factor and height limits taken from the tables.
 
-When to use: Use this for the static earthquake forces of a building in Canada. The six spectral values and the PGA of the site come from Table C-3 of the code or the hazard calculator of Natural Resources Canada. The result warns where the system is not permitted, too high or needs a dynamic analysis. It is part of the hosted service.
+When to use: Use this for the static earthquake forces of a building in Canada. The six spectral values come from the 2025 NBC Seismic Hazard Tool for the site designation of the ground. The result gives the Seismic Category and warns where the system is not permitted, too high or needs a dynamic analysis. It is part of the hosted service.
 
-Methods: NBC Canada 2015 4.1.8.11
+Methods: NBC Canada 2025 4.1.8.11
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 

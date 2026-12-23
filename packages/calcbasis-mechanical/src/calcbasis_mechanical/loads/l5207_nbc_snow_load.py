@@ -1,4 +1,4 @@
-"""mechanical/L-5207 — roof snow load and drifts at higher roofs, National Building Code of Canada 2015, 4.1.6."""
+"""mechanical/L-5207 — roof snow load and drifts at higher roofs, National Building Code of Canada 2025, 4.1.6."""
 
 from __future__ import annotations
 
@@ -6,10 +6,9 @@ from math import exp, sqrt
 
 from calcbasis import CalcError, Calculation, Output, Param, register
 
-from ._nbc_canada import CATEGORY, IMPORTANCE, LIMIT_STATE, nbc, warn_edition
+from ._nbc_canada import CATEGORY, IMPORTANCE, LIMIT_STATE, SERVICE, nbc, warn_edition
 
 CALC_ID = "mechanical/L-5207"
-EXPOSURE = {"sheltered": 1.0, "exposed_rural": 0.75, "exposed_north_of_treeline": 0.5}
 SOURCES = ("upper", "lower_upwind", "lower_downwind")  # cases I, II and III
 
 
@@ -18,10 +17,18 @@ def characteristic_length(a: float, b: float) -> float:
     return 2.0 * w - w * w / length
 
 
-def basic_factor(length: float, cw: float) -> float:
-    if length <= 70.0 / cw**2:
-        return 0.8
-    return (1.0 - (1.0 - 0.8 * cw) * exp(-(length * cw**2 - 70.0) / 100.0)) / cw
+def basic_factor(length: float) -> float:
+    return 0.8 if length <= 70.0 else 1.0 - 0.2 * exp(-(length - 70.0) / 100.0)
+
+
+def wind_exposure(temperature: float, speed: float) -> float:
+    """C_w of 4.1.6.2.(3)."""
+    return max(1.25 - 0.00075 * (-temperature) ** 0.75 * speed**3, 0.5)
+
+
+def drift_wind_factor(temperature: float, speed: float) -> float:
+    """F_ws of 4.1.6.5.(3)."""
+    return 0.019 * (-temperature) ** 0.45 * speed**1.6 + 0.45
 
 
 def slope_factor(angle: float, slippery: bool) -> float:
@@ -29,10 +36,11 @@ def slope_factor(angle: float, slippery: bool) -> float:
     return min(max((high - angle) / (high - low), 0.0), 1.0)
 
 
-def _peak(v, density: float, cb: float) -> tuple[float, int]:
-    """C_a0, the highest of the cases whose source area is given, and the number of that case."""
-    ss, best = v["ground_snow_load"], (0.0, 0)
-    source_exposed = EXPOSURE[v["source_exposure"]] < 1.0
+def _peak(v, density: float, base: float, blown: float) -> tuple[float, int]:
+    """C_a0, the highest of the cases whose source area is given, and the number of that case. base is C_b·C_w."""
+    ss, step, best = v["ground_snow_load"], v["step_height"], (0.0, 0)
+    source_factor = wind_exposure(v["winter_temperature"], v["winter_wind_speed"])
+    capped = v["source_exposure"] == "sheltered" or source_factor >= 1.0
     for number, name in enumerate(SOURCES, start=1):
         sides = v[f"{name}_width"], v[f"{name}_length"]
         if None in sides:
@@ -43,37 +51,39 @@ def _peak(v, density: float, cb: float) -> tuple[float, int]:
         length = characteristic_length(*sides)
         parapet = v["upper_parapet"] if number == 1 else v["lower_parapet"]
         shelter = min(max(parapet - 0.8 * ss / density, 0.0), length / 5.0)
-        f = 0.35 * beta * sqrt(density * (length - 5.0 * shelter) / ss) + cb
-        if not source_exposed:
+        f = 0.43 * beta * blown * sqrt(density * max(length - 5.0 * shelter, 0.0) / ss) + base
+        if capped:
             f = min(f, 5.0)
-        value = min(beta * density * v["step_height"] / (cb * ss), f / cb)
-        best = max(best, (value, number))
+        value = f / base
+        if number == 1 and v["high_step"] == "reduced" and step >= 5.0:
+            value = max(25.0 - step, 0.0) / 20.0 * (value - 1.0) + 1.0
+        best = max(best, (min(beta * density * step / (base * ss), value), number))
     if best[1] == 0:
         raise CalcError("missing_input", f"{CALC_ID}: a drift needs a source area.", hint="Give upper_width and upper_length, or the same for the lower roof.")  # fmt: skip
     return best
 
 
-def _drift(v, ctx, load, uniform: float, cb: float, cw: float, cs: float, density: float) -> dict:
+def _drift(v, ctx, load, uniform: float, base: float, cs: float, density: float, blown: float) -> dict:
     ss, step, gap = v["ground_snow_load"], v["step_height"], v["gap"]
     if gap > 5.0 or step <= 0.8 * ss / density:
         ctx.warn("no_drift", "Gap above 5 m or step of at most 0.8·S_s/γ: no drift from the higher roof.")
         return {}
-    peak, number = _peak(v, density, cb)
+    peak, number = _peak(v, density, base, blown)
     if peak <= 1.0:
         ctx.warn("no_drift", "The accumulation factor at the step is not above 1.0.")
         return {}
-    length = 5.0 * cb * ss / density * (peak - 1.0)
-    reach = 10.0 * (step - cb * cw * ss / density)
+    length = 5.0 * base * ss / density * (peak - 1.0)
+    reach = 10.0 * (step - base * ss / density)
 
     def at(x):
-        return load(1.0, cb, cs, peak - (peak - 1.0) * x / length if x < length else 1.0)
+        return load(base, cs, peak - (peak - 1.0) * x / length if x < length else 1.0)
 
     out = {
         "drift_factor": peak,
         "governing_case": number,
         "drift_length": length,
         "drift_peak_load": at(gap),
-        "drift_line_load": 0.5 * (at(gap) - load(1.0, cb, cs, 1.0)) * max(length - gap, 0.0),
+        "drift_line_load": 0.5 * (at(gap) - load(base, cs, 1.0)) * max(length - gap, 0.0),
         "sheltered_length": max(reach, length),
         "snow_density": density,
     }
@@ -87,37 +97,43 @@ def _drift(v, ctx, load, uniform: float, cb: float, cw: float, cs: float, densit
 
 def _formula(v, ctx):
     ss, rain, angle = v["ground_snow_load"], v["rain_load"], v["roof_angle"]
-    cw = EXPOSURE[v["exposure"]]
-    if cw < 1.0 and v["importance_category"] in ("high", "post_disaster"):
-        raise CalcError("conflicting_inputs", f"{CALC_ID}: C_w stays 1.0 for the High and Post-disaster categories.", hint="Use exposure = sheltered (4.1.6.2.(4)).")  # fmt: skip
-    importance = 0.9 if v["limit_state"] == "serviceability" else IMPORTANCE[v["importance_category"]]
+    climate = v["winter_temperature"], v["winter_wind_speed"]
+    free = wind_exposure(*climate)
+    covered = max(free, 1.0)
+    cw = covered if v["exposure"] == "sheltered" or v["importance_category"] in ("high", "post_disaster") else free
+    importance = SERVICE if v["limit_state"] == "serviceability" else IMPORTANCE[v["importance_category"]]
     cs = slope_factor(angle, v["surface"] == "slippery")
     length = characteristic_length(v["roof_width"], v["roof_length"])
+    density = min(4.0, 0.43 * ss + 2.2)
+    inside, loss = v["indoor_temperature"], v["roof_transmittance"]
+    ct = 1.0 if inside is None or loss is None else min(max(1.0 - 0.01 * inside * loss * sqrt(ss), 0.7), 1.0)
 
-    def load(w, b, s, a):
-        snow = ss * b * w * s * a
+    def load(base, s, a):
+        snow = ss * base * s * a * ct
         return importance * (snow + min(rain, snow))
 
-    cb = basic_factor(length, cw)
-    ca = v["accumulation_factor"]
-    uniform = load(cw, cb, cs, ca)
+    low = v["mean_height"] is not None and v["mean_height"] < 1.0 + ss / density
+    cb = 1.0 if low else basic_factor(length)
+    uniform = load(cb * cw, cs, v["accumulation_factor"])
     out = {
         "snow_load": uniform,
-        "partial_load": 0.5 * uniform,
+        "partial_load": 0.5 * load(cb * cw, cs, 1.0),
         "basic_factor": cb,
         "exposure_factor": cw,
         "slope_factor": cs,
+        "thermal_factor": ct,
         "importance_factor": importance,
         "characteristic_length": length,
     }
-    sheltered = basic_factor(length, 1.0)
+    blown = drift_wind_factor(*climate)
     if v["roof_shape"] == "gable" and angle > 15.0:
-        out["unbalanced_factor"] = min(0.25 + angle / 20.0, 1.25)
-        out["unbalanced_load"] = load(1.0, sheltered, cs, out["unbalanced_factor"])
+        out["unbalanced_factor"] = blown * min(0.25 + angle / 20.0, 1.25)
+        out["unbalanced_load"] = load(cb * covered, cs, out["unbalanced_factor"])
     if v["step_height"] is not None:
-        density = min(4.0, 0.43 * ss + 2.2)
         own = 1.0 if v["lower_parapet"] > 0.0 else cs
-        out |= _drift(v, ctx, load, uniform, sheltered, cw, own, density)
+        out |= _drift(v, ctx, load, uniform, cb * covered, own, density, blown)
+    if "unbalanced_factor" in out or "drift_factor" in out:
+        out["drift_wind_factor"] = blown
     warn_edition(ctx)
     return out
 
@@ -129,13 +145,14 @@ def _length(name: str, text: str, symbol: str) -> Param:
 register(
     Calculation(
         id=CALC_ID,
-        name="Roof snow load and drifts (NBC Canada 2015)",
+        name="Roof snow load and drifts (NBC Canada 2025)",
         version="1.0.0",
-        summary="Specified snow load of a roof in Canada with the factors C_b, C_w, C_s and C_a of the National Building Code 2015, the unbalanced load of gable roofs and the drift on a roof below a higher one.",
+        summary="Specified snow load of a roof in Canada with the factors C_b, C_w, C_s, C_a and C_T of the National Building Code 2025, the unbalanced load of gable roofs and the drift on a roof below a higher one.",
         keywords=(
-            "NBCC 2015 snow load",
+            "NBCC 2025 snow load",
             "National Building Code of Canada snow",
-            "Ss Sr Cb Cw Cs Ca",
+            "Ss Sr Cb Cw Cs Ca CT",
+            "winter wind factor Fws",
             "snow drift multi-level roof Canada",
             "accumulation factor Ca0",
             "basic roof snow load factor",
@@ -146,7 +163,7 @@ register(
         inputs=(
             Param(
                 "ground_snow_load",
-                "1-in-50-year ground snow load S_s of the place, from Table C-2 of the code.",
+                "1-in-1000-year ground snow load S_s of the place, from Table C-2 of the code.",
                 unit="kPa",
                 symbol="S_s",
                 hard_min=0.0,
@@ -155,11 +172,27 @@ register(
             ),
             Param(
                 "rain_load",
-                "1-in-50-year associated rain load S_r of the place, from Table C-2 of the code.",
+                "1-in-1000-year associated rain load S_r of the place, from Table C-2 of the code.",
                 unit="kPa",
                 symbol="S_r",
                 hard_min=0.0,
                 hard_max=5.0,
+            ),
+            Param(
+                "winter_temperature",
+                "Winter average temperature T_ws of the place, from Table C-2 of the code.",
+                unit="degC",
+                symbol="T_ws",
+                hard_min=-40.0,
+                hard_max=0.0,
+            ),
+            Param(
+                "winter_wind_speed",
+                "Winter average wind speed V_ws of the place, from Table C-2 of the code.",
+                unit="m/s",
+                symbol="V_ws",
+                hard_min=0.0,
+                hard_max=15.0,
             ),
             Param(
                 "roof_width",
@@ -205,11 +238,11 @@ register(
             ),
             Param(
                 "exposure",
-                "Wind exposure of the roof. The exposed cases need open terrain on all sides, no obstructions and the Low or Normal category.",
+                "Exposed: C_w follows the climate. Sheltered: parapets or other obstructions on the roof keep C_w at 1.0 or more.",
                 kind="choice",
-                choices=tuple(EXPOSURE),
+                choices=("sheltered", "exposed"),
                 default="sheltered",
-                default_reason="C_w = 1.0, safe side.",
+                default_reason="C_w at least 1.0, safe side.",
             ),
             CATEGORY,
             LIMIT_STATE,
@@ -266,11 +299,38 @@ register(
             ),
             Param(
                 "source_exposure",
-                "Wind exposure of the source areas; the cap F ≤ 5 holds only for sheltered ones.",
+                "Wind exposure of the source areas; the limit F ≤ 5 holds only where their C_w is at least 1.0.",
                 kind="choice",
-                choices=tuple(EXPOSURE),
-                default="sheltered",
-                default_reason="C_ws = 1.0.",
+                choices=("sheltered", "exposed"),
+                default="exposed",
+                default_reason="Safe side.",
+            ),
+            Param(
+                "high_step",
+                "Case I at a step of 5 m or more: full, or the reduction that the code permits.",
+                kind="choice",
+                choices=("full", "reduced"),
+                default="full",
+                default_reason="Safe side.",
+            ),
+            _length("mean_height", "Mean height of the roof above grade; low roofs get C_b = 1.0.", "h_m"),
+            Param(
+                "indoor_temperature",
+                "Average indoor operating temperature, for the thermal factor. Left out, C_T is 1.0.",
+                unit="degC",
+                symbol="T_in",
+                required=False,
+                hard_min=-40.0,
+                hard_max=60.0,
+            ),
+            Param(
+                "roof_transmittance",
+                "Thermal transmittance of the roof, for the thermal factor.",
+                unit="W/(m^2*K)",
+                symbol="U_roof",
+                required=False,
+                hard_min=0.0,
+                hard_max=10.0,
             ),
             _length("distance", "Distance from the step of a point where the load is wanted.", "x"),
         ),
@@ -280,6 +340,7 @@ register(
             Output("basic_factor", "Basic roof snow load factor.", "1", "C_b"),
             Output("exposure_factor", "Wind exposure factor.", "1", "C_w"),
             Output("slope_factor", "Slope factor.", "1", "C_s"),
+            Output("thermal_factor", "Thermal factor.", "1", "C_T"),
             Output("importance_factor", "Importance factor.", "1", "I_s"),
             Output(
                 "unbalanced_load",
@@ -296,27 +357,31 @@ register(
             Output("governing_case", "Case that governs: 1, 2 or 3.", "1", "n_c"),
             Output("drift_line_load", "Drift above the level load, per metre of step.", "kN/m", "Q_d"),
             Output("load_at_distance", "Load at the given distance from the step.", "kPa", "S_x"),
-            Output("sheltered_length", "Length beside the step where C_w is 1.0.", "m", "x_10"),
+            Output("sheltered_length", "Length beside the step where C_w is at least 1.0.", "m", "x_10"),
+            Output("drift_wind_factor", "Winter wind factor of the drifts.", "1", "F_ws"),
             Output("characteristic_length", "Characteristic length of the roof.", "m", "l_c", True),
             Output("snow_density", "Specific weight of the snow.", "kN/m^3", "γ", True),
         ),
         formulas=(
-            "S = I_s [S_s C_b C_w C_s C_a + S_r], S_r ≤ S_s C_b C_w C_s C_a",
-            "C_b = 0.8 (l_c ≤ 70/C_w²), else (1/C_w) [1 − (1 − 0.8 C_w) exp(−(l_c C_w² − 70)/100)]",
-            "l_c = 2 w − w²/l, γ = min(4.0, 0.43 S_s + 2.2)",
-            "C_a0 = min(β γ h / (C_b S_s), F / C_b), F = 0.35 β √(γ (l_cs − 5 h_p') / S_s) + C_b",
-            "x_d = 5 (C_b S_s / γ) (C_a0 − 1), C_a = C_a0 − (C_a0 − 1) x / x_d",
+            "S = I_s [S_s C_b C_w C_s C_a C_T + S_r], S_r ≤ S_s C_b C_w C_s C_a C_T",
+            "C_b = 0.8 (l_c ≤ 70 m), else 1 − 0.2 exp(−(l_c − 70)/100), l_c = 2 w − w²/l",
+            "C_w = 1.25 − 0.00075 (−T_ws)^0.75 V_ws³ ≥ 0.5, C_T = 1 − 0.01 T_in U_roof √S_s, 0.7 to 1.0",
+            "F_ws = 0.019 (−T_ws)^0.45 V_ws^1.6 + 0.45, γ = min(4.0, 0.43 S_s + 2.2)",
+            "C_a0 = min(β γ h / (C_b C_w S_s), F / (C_b C_w)), F = 0.43 β F_ws √(γ (l_cs − 5 h_p') / S_s) + C_b C_w",
+            "x_d = 5 (C_b C_w S_s / γ) (C_a0 − 1), C_a = C_a0 − (C_a0 − 1) x / x_d",
             "h_p' = h_p − 0.8 S_s / γ, 0 ≤ h_p' ≤ l_cs / 5",
+            "gable, downwind side: C_a = F_ws (0.25 + α/20) up to 20°, 1.25 F_ws above",
         ),
         assumptions=(
-            "Beside the step C_b is taken with C_w = 1.0, since the code sets C_w = 1.0 there.",
-            "β is 1.0 for snow from the higher roof and 0.67 for snow from the lower roof; F is at most 5 for sheltered sources.",
+            "Beside the step and on the downwind side of a gable C_w is at least 1.0, as the code asks for drifted snow. The same value is used up to 10 h' from the step.",
+            "β is 1.0 for snow from the higher roof and 0.67 for snow from the lower roof; F is at most 5 where C_w of the source is at least 1.0.",
             "Where the lower roof has a parapet, C_s = 1.0 in the drift; otherwise it follows the slope.",
+            "With the reduction for steps of 5 m and more, C_a0 stays limited by β γ h / (C_b C_w S_s) too.",
         ),
         limitations=(
-            "Drifts at corners and roof projections, sliding snow, valleys and curved roofs are not included.",
+            "Drifts at corners and roof projections, sliding snow, valleys, curved roofs and solar panels are not included.",
             "The rain load of 4.1.6.4 has to be compared separately.",
-            "The place values S_s and S_r are not included.",
+            "The place values S_s, S_r, T_ws and V_ws are not included; the 1-in-50-year values of older editions are lower and need other load factors.",
         ),
         sources=(
             nbc(

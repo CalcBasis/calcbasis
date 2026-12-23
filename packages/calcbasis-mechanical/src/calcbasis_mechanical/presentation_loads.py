@@ -96,6 +96,11 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "F_ws": r"F_{ws}",
+    "C_T": r"C_T",
+    "U_roof": r"U_{roof}",
+    "V_ws": r"V_{ws}",
+    "T_ws": r"T_{ws}",
     "C_a": r"C_a",
     "C_a0": r"C_{a0}",
     "C_au": r"C_{a,u}",
@@ -994,10 +999,10 @@ LOADS = {
         "group": "load-india",
         "slug": "l-8303-nbc-canada-static-forces",
         "guidance": (
-            "Use this for the static earthquake forces of a building in Canada. The six spectral values and "
-            "the PGA of the site come from Table C-3 of the code or the hazard calculator of Natural "
-            "Resources Canada. The result warns where the system is not permitted, too high or needs a "
-            "dynamic analysis. It is part of the hosted service."
+            "Use this for the static earthquake forces of a building in Canada. The six spectral values come "
+            "from the 2025 NBC Seismic Hazard Tool for the site designation of the ground. The result gives "
+            "the Seismic Category and warns where the system is not permitted, too high or needs a dynamic "
+            "analysis. It is part of the hosted service."
         ),
     },
     "mechanical/L-8304": {
@@ -2945,7 +2950,7 @@ LOADS = {
         "slug": "l-4301-nbc-wind-load",
         "featured_case": "L-4301-V2",
         "guidance": (
-            "Use this for the main structure of a rectangular building in Canada. The reference pressure q "
+            "Use this for the main structure of a rectangular building in Canada. The 1-in-500-year pressure q "
             "comes from Table C-2 of the code. Take the dynamic procedure below 1 Hz, above 60 m or above "
             "four widths. The snow is in L-5207 and the earthquake in L-8303."
         ),
@@ -2954,7 +2959,7 @@ LOADS = {
             r"C_e = \left(\dfrac{h}{10}\right)^{0.2} \ge 0.9, \quad 0.7 \left(\dfrac{h}{12}\right)^{0.3} \ge 0.7, \quad C_g = 2.0",
             r"C_e = \left(\dfrac{h}{10}\right)^{0.28}, \quad 0.5 \left(\dfrac{h}{12.7}\right)^{0.5}, \quad C_e \le 2.5",
             r"C_g = 1 + g_p \dfrac{\sigma}{\mu}, \quad \dfrac{\sigma}{\mu} = \sqrt{\dfrac{K}{C_{eH}} \left(B + \dfrac{s F_g}{\beta}\right)}, \quad g_p = \sqrt{2 \ln \nu T} + \dfrac{0.577}{\sqrt{2 \ln \nu T}}",
-            r"s = \dfrac{\pi / 3}{\left(1 + \frac{8 f_n H}{3 V_H}\right) \left(1 + \frac{10 f_n w}{V_H}\right)}, \quad F_g = \dfrac{x_0^2}{(1 + x_0^2)^{4/3}}, \quad x_0 = \dfrac{1220 f_n}{V_H}",
+            r"s = \dfrac{\pi / 3}{\left(1 + \frac{8 f_{nD} H}{3 V_H}\right) \left(1 + \frac{10 f_{nD} w}{V_H}\right)}, \quad F_g = \dfrac{x_0^2}{(1 + x_0^2)^{4/3}}, \quad x_0 = \dfrac{1220 f_{nD}}{V_H}",
             r"\nu = f_{nD} \sqrt{\dfrac{s F_g}{s F_g + \beta B}}, \quad V_H = \sqrt{\dfrac{2 I_W q C_{eH}}{\rho}}",
             r"C_t = \left(1 + \dfrac{\Delta S}{C_g}\right) (1 + \Delta S), \quad \Delta S = \Delta S_{max} \left(1 - \dfrac{|x|}{k L_h}\right) e^{-\alpha z / L_h}",
             r"F = w \int_0^H (p_w - p_l) \, dz, \quad M = w \int_0^H (p_w - p_l) z \, dz",
@@ -3445,17 +3450,19 @@ LOADS = {
         "slug": "l-5207-nbc-snow-load",
         "featured_case": "L-5207-V3",
         "guidance": (
-            "Use this for the snow on a roof in Canada. S_s and S_r come from Table C-2 of the code. For a "
-            "roof beside a higher one give step_height and the plan of the higher roof; add the lower roof "
-            "areas for the cases II and III."
+            "Use this for the snow on a roof in Canada. S_s, S_r, T_ws and V_ws come from Table C-2 of the 2025 "
+            "code. For a roof beside a higher one give step_height and the plan of the higher roof; add the lower "
+            "roof areas for the cases II and III."
         ),
         "formulas_latex": [
-            r"S = I_s \left[S_s C_b C_w C_s C_a + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a",
-            r"C_b = \dfrac{1}{C_w} \left[1 - (1 - 0.8 C_w) \exp\left(-\dfrac{l_c C_w^2 - 70}{100}\right)\right] \ (l_c > 70 / C_w^2), \quad \text{else } 0.8",
-            r"l_c = 2 w - \dfrac{w^2}{l}, \quad \gamma = \min(4.0,\ 0.43 S_s + 2.2)",
-            r"C_{a0} = \min\left(\beta \dfrac{\gamma h}{C_b S_s},\ \dfrac{F}{C_b}\right), \quad F = 0.35 \beta \sqrt{\dfrac{\gamma (l_{cs} - 5 h_p')}{S_s}} + C_b",
-            r"x_d = 5 \dfrac{C_b S_s}{\gamma} (C_{a0} - 1), \quad C_a = C_{a0} - (C_{a0} - 1) \dfrac{x}{x_d}",
+            r"S = I_s \left[S_s C_b C_w C_s C_a C_T + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a C_T",
+            r"C_b = 0.8 \ (l_c \le 70), \quad 1 - 0.2 \exp\left(-\dfrac{l_c - 70}{100}\right), \quad l_c = 2 w - \dfrac{w^2}{l}",
+            r"C_w = 1.25 - 0.00075 (-T_{ws})^{0.75} V_{ws}^3 \ge 0.5, \quad C_T = 1 - 0.01 T_{in} U_{roof} \sqrt{S_s}",
+            r"F_{ws} = 0.019 (-T_{ws})^{0.45} V_{ws}^{1.6} + 0.45, \quad \gamma = \min(4.0,\ 0.43 S_s + 2.2)",
+            r"C_{a0} = \min\left(\dfrac{\beta \gamma h}{C_b C_w S_s},\ \dfrac{F}{C_b C_w}\right), \quad F = 0.43 \beta F_{ws} \sqrt{\dfrac{\gamma (l_{cs} - 5 h_p')}{S_s}} + C_b C_w",
+            r"x_d = 5 \dfrac{C_b C_w S_s}{\gamma} (C_{a0} - 1), \quad C_a = C_{a0} - (C_{a0} - 1) \dfrac{x}{x_d}",
             r"h_p' = h_p - \dfrac{0.8 S_s}{\gamma}, \quad 0 \le h_p' \le \dfrac{l_{cs}}{5}",
+            r"C_a = F_{ws} \left(0.25 + \dfrac{\alpha}{20}\right) \ (\alpha \le 20^\circ), \quad 1.25 F_{ws} \ (\alpha > 20^\circ)",
         ],
     },
     "mechanical/L-5210": {

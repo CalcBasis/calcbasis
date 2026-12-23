@@ -4829,14 +4829,14 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id="mechanical/L-8303",
-        name="Equivalent static earthquake forces (NBC Canada 2015)",
+        name="Equivalent static earthquake forces (NBC Canada 2025)",
         tier="cloud",
         availability="hosted",
         summary=(
-            "Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2015, with site factors, R_d and R_o, higher mode factor and height limits taken from the tables."
+            "Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2025, with the Seismic Category, R_d and R_o, higher mode factor and height limits taken from the tables."
         ),
-        methods=("NBC Canada 2015 4.1.8.11",),
-        keywords=("NBCC 2015 seismic", "National Building Code of Canada earthquake", "equivalent static force procedure Canada", "RdRo force modification factors", "higher mode factor Mv", "site coefficient F(T)", "加拿大规范地震作用", "加拿大等效静力法", "延性系数 Rd 超强系数 Ro",),
+        methods=("NBC Canada 2025 4.1.8.11",),
+        keywords=("NBCC 2025 seismic", "National Building Code of Canada earthquake", "equivalent static force procedure Canada", "RdRo force modification factors", "higher mode factor Mv", "seismic category SC1 SC4 Canada", "加拿大规范地震作用", "加拿大等效静力法", "延性系数 Rd 超强系数 Ro",),
         related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8304", "mechanical/L-8305",),
     ),
     PlannedCalculation(
