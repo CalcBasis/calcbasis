@@ -1818,8 +1818,8 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-4104': {
     figure: 'flank-bands', title: 'Limits of the measured tooth flank',
-    labels: { d: 'd', FaT: 'F_αT', FbT: 'F_βT', b: 'b' },
-    caption: 'The measured line of the profile must stay in a band of the width F_αT, the line along the face width b in a band of the width F_βT. The reference diameter is d.',
+    labels: { d: 'd', FaT: 'F_α T', FbT: 'F_β T', b: 'b' },
+    caption: 'The measured line of the profile must stay in a band of the width F_α T, the line along the face width b in a band of the width F_β T. The reference diameter is d.',
   },
   'mechanical/M-4105': {
     figure: 'double-flank-test', title: 'Double flank test of a gear',
