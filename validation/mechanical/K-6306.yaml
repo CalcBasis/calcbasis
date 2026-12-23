@@ -1,0 +1,191 @@
+calculation: mechanical/K-6306
+cases:
+- id: K-6306-V1
+  title: Load in the middle of 200 m
+  kind: cross_check
+  source: Exact elastic catenary with a point load, solved in the script of this page. The parabola is within 0.2
+    %.
+  inputs:
+    span:
+      value: 200.0
+      unit: m
+    rope_mass:
+      value: 8.0
+      unit: kg/m
+    rope_area:
+      value: 1000.0
+      unit: mm**2
+    elastic_modulus:
+      value: 150.0
+      unit: GPa
+    empty_tension:
+      value: 200.0
+      unit: kN
+    load:
+      value: 50.0
+      unit: kN
+    breaking_force:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      horizontal_tension:
+        value: 459.545561
+        unit: kN
+        rel_tol: 0.002
+      sag:
+        value: 6.29268216
+        unit: m
+        rel_tol: 0.002
+      left_vertical:
+        value: 32.8368749
+        unit: kN
+        rel_tol: 0.002
+      empty_sag:
+        value: 1.96133
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-6306-V2
+  title: Supports at different heights, colder rope
+  kind: cross_check
+  source: Exact elastic catenary as in V1, 40 m of rise, 20 K colder.
+  inputs:
+    span:
+      value: 300.0
+      unit: m
+    rope_mass:
+      value: 10.0
+      unit: kg/m
+    rope_area:
+      value: 1500.0
+      unit: mm**2
+    elastic_modulus:
+      value: 140.0
+      unit: GPa
+    empty_tension:
+      value: 250.0
+      unit: kN
+    load:
+      value: 80.0
+      unit: kN
+    height_difference:
+      value: 40.0
+      unit: m
+    load_position:
+      value: 90.0
+      unit: m
+    temperature_rise:
+      value: -20.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      horizontal_tension:
+        value: 645.564037
+        unit: kN
+        rel_tol: 0.004
+      sag:
+        value: 9.2531867
+        unit: m
+        rel_tol: 0.004
+      right_vertical:
+        value: 124.955805
+        unit: kN
+        rel_tol: 0.01
+- id: K-6306-B1
+  title: Almost no load
+  kind: boundary
+  source: The tension stays at the empty value.
+  inputs:
+    span:
+      value: 200.0
+      unit: m
+    rope_mass:
+      value: 8.0
+      unit: kg/m
+    rope_area:
+      value: 1000.0
+      unit: mm**2
+    elastic_modulus:
+      value: 150.0
+      unit: GPa
+    empty_tension:
+      value: 200.0
+      unit: kN
+    load:
+      value: 1.0e-09
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      horizontal_tension:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sag:
+        value: 1.96133
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-6306-V3
+  title: Slack rope with a large sag
+  kind: hand_calculation
+  source: A rope that cannot stretch keeps its length, so D(P)/H² stays the same.
+  inputs:
+    span:
+      value: 200.0
+      unit: m
+    rope_mass:
+      value: 8.0
+      unit: kg/m
+    rope_area:
+      value: 1000.0
+      unit: mm**2
+    elastic_modulus:
+      value: 1000000.0
+      unit: GPa
+    empty_tension:
+      value: 10.0
+      unit: kN
+    load:
+      value: 50.0
+      unit: kN
+  expect:
+    warnings:
+    - large_sag
+    results:
+      horizontal_tension:
+        value: 64.049473
+        unit: kN
+        rel_tol: 0.0001
+- id: K-6306-R1
+  title: Load beyond the span
+  kind: reject
+  source: 250 m on a span of 200 m.
+  inputs:
+    span:
+      value: 200.0
+      unit: m
+    rope_mass:
+      value: 8.0
+      unit: kg/m
+    rope_area:
+      value: 1000.0
+      unit: mm**2
+    elastic_modulus:
+      value: 150.0
+      unit: GPa
+    empty_tension:
+      value: 200.0
+      unit: kN
+    load:
+      value: 50.0
+      unit: kN
+    load_position:
+      value: 250.0
+      unit: m
+  expect_error: invalid_value

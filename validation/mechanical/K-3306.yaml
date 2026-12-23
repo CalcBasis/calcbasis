@@ -1,0 +1,217 @@
+calculation: mechanical/K-3306
+cases:
+- id: K-3306-V1
+  title: Four wheels, two on each side, with braking force
+  kind: hand_calculation
+  source: '20 kN at 0.6 m moves 6 kN: 194 and 206 kN, two wheels each. The beam moment is 206 kN·m.'
+  inputs:
+    corner_load:
+      value: 400.0
+      unit: kN
+    left_arm:
+      value: 1.0
+      unit: m
+    right_arm:
+      value: 1.0
+      unit: m
+    left_wheels:
+      value: 2
+      unit: '1'
+    right_wheels:
+      value: 2
+      unit: '1'
+    side_load:
+      value: 20.0
+      unit: kN
+    pin_height:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_wheel_load:
+        value: 103.0
+        unit: kN
+        rel_tol: 1.0e-06
+      left_wheel_load:
+        value: 97.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_wheel_load:
+        value: 103.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_shift:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uneven:
+        value: 3.0
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 206.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equal_arm:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-3306-V2
+  title: 'Three wheels: arms two to one'
+  kind: hand_calculation
+  source: 'One wheel at 2 m, two wheels at 1 m: each wheel gets a third of 300 kN.'
+  inputs:
+    corner_load:
+      value: 300.0
+      unit: kN
+    left_arm:
+      value: 2.0
+      unit: m
+    right_arm:
+      value: 1.0
+      unit: m
+    right_wheels:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      left_load:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uneven:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      equal_arm:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      beam_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-3306-V3
+  title: Three wheels below equal arms
+  kind: hand_calculation
+  source: '200 kN on each side: the single wheel gets 200 kN, half more than the mean of 133.3 kN.'
+  inputs:
+    corner_load:
+      value: 400.0
+      unit: kN
+    left_arm:
+      value: 1.0
+      unit: m
+    right_arm:
+      value: 1.0
+      unit: m
+    right_wheels:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      largest_wheel_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      right_wheel_load:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uneven:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      equal_arm:
+        value: 1.33333333
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-3306-B1
+  title: Force that takes all load off one side
+  kind: boundary
+  source: 200 kN at 2 m on a base of 2 m moves 200 kN.
+  inputs:
+    corner_load:
+      value: 400.0
+      unit: kN
+    left_arm:
+      value: 1.0
+      unit: m
+    right_arm:
+      value: 1.0
+      unit: m
+    side_load:
+      value: 200.0
+      unit: kN
+    pin_height:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      left_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      right_load:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3306-V4
+  title: Side lifts off
+  kind: hand_calculation
+  source: 250 kN at 2 m moves 250 kN.
+  inputs:
+    corner_load:
+      value: 400.0
+      unit: kN
+    left_arm:
+      value: 1.0
+      unit: m
+    right_arm:
+      value: 1.0
+      unit: m
+    side_load:
+      value: 250.0
+      unit: kN
+    pin_height:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - wheel_lifts
+    results:
+      left_load:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_wheel_load:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-3306-R1
+  title: No arm
+  kind: reject
+  source: An arm of zero is not a beam.
+  inputs:
+    corner_load:
+      value: 400.0
+      unit: kN
+    left_arm:
+      value: 0.0
+      unit: m
+    right_arm:
+      value: 1.0
+      unit: m
+  expect_error: out_of_scope
