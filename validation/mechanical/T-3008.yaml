@@ -1,0 +1,293 @@
+calculation: mechanical/T-3008
+cases:
+- id: T-3008-V1
+  title: Asphalt tank of 40 m with butt-welded annular plates
+  kind: hand_calculation
+  source: API 650 M.4.2 in SI units, by hand.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 150.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: butt_annular_tested
+    foundation: earth
+    planned_cycles: 600.0
+  expect:
+    no_warnings: true
+    results:
+      stress_amplitude:
+        value: 292.08187
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_cycles:
+        value: 949.245653
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 63.2080851
+        unit: percent
+        rel_tol: 1.0e-06
+      steady_head:
+        value: 0.929516003
+        unit: m
+        rel_tol: 1.0e-06
+      concentration_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-3008-X1
+  title: The same tank by the formula in US units
+  kind: cross_check
+  source: API 650 M.4.2, formula in ft, in, °F and psi, converted. The standard rounds the constants, so the results
+    differ by a few percent.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 150.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: butt_annular_tested
+    foundation: earth
+  expect:
+    no_warnings: true
+    results:
+      stress_amplitude:
+        value: 287.939895
+        unit: MPa
+        rel_tol: 0.03
+      allowed_cycles:
+        value: 971.245545
+        unit: '1'
+        rel_tol: 0.07
+- id: T-3008-V2
+  title: Fillet welds on a ringwall
+  kind: hand_calculation
+  source: K = 4, B = 4, C = 0.5.
+  inputs:
+    diameter:
+      value: 24.0
+      unit: m
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    annular_thickness:
+      value: 8.0
+      unit: mm
+    level_change:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.95
+    temperature_difference:
+      value: 120.0
+      unit: delta_degC
+    yield_strength:
+      value: 230.0
+      unit: MPa
+    bottom_weld: fillet_or_lap
+    foundation: ringwall
+    restraint_factor: 0.5
+  expect:
+    no_warnings: true
+    results:
+      stress_amplitude:
+        value: 45.2243559
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_cycles:
+        value: 16580.1334
+        unit: '1'
+        rel_tol: 1.0e-06
+      check_not_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-3008-V3
+  title: Mild service needs no check
+  kind: hand_calculation
+  source: T = 200 K, K = 2, C = 0.5.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 200.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: butt_annular_tested
+    foundation: earth
+    restraint_factor: 0.5
+  expect:
+    no_warnings: true
+    results:
+      check_not_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-3008-W1
+  title: Lap-welded bottom of 40 m, cycled every day
+  kind: hand_calculation
+  source: 'K = 4 above 30 m: M.4.1 asks for annular plates.'
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 150.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: fillet_or_lap
+    foundation: earth
+    planned_cycles: 7300.0
+  expect:
+    warnings:
+    - too_many_cycles
+    - annular_plates
+    results:
+      allowed_cycles:
+        value: 174.930456
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-3008-B1
+  title: Exactly 1300 cycles, where cycles stop to matter
+  kind: boundary
+  source: Level solved for N = 1300.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 7.67631612147
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 150.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: butt_annular_tested
+    foundation: earth
+  expect:
+    no_warnings: true
+    results:
+      allowed_cycles:
+        value: 1300.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      not_controlling:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-3008-R1
+  title: Level and heat hardly change
+  kind: reject
+  source: The bracket falls below 0.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 20.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 0.2
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 2.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: butt_annular_tested
+    foundation: earth
+  expect_error: out_of_scope
+- id: T-3008-R2
+  title: Shell thinner than the annular plate
+  kind: reject
+  source: 8 mm on 10 mm.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    shell_thickness:
+      value: 8.0
+      unit: mm
+    annular_thickness:
+      value: 10.0
+      unit: mm
+    level_change:
+      value: 12.0
+      unit: m
+    specific_gravity: 1.0
+    temperature_difference:
+      value: 150.0
+      unit: delta_degC
+    yield_strength:
+      value: 220.0
+      unit: MPa
+    bottom_weld: butt_annular_tested
+    foundation: earth
+  expect_error: out_of_scope

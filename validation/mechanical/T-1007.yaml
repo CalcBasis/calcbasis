@@ -1,0 +1,220 @@
+calculation: mechanical/T-1007
+cases:
+- id: T-1007-V1
+  title: Tank of 10 000 m³
+  kind: hand_calculation
+  source: Shell thickness integrated by the trapezoidal rule, diameter by a grid search.
+  inputs:
+    volume:
+      value: 10000.0
+      unit: m**3
+    bottom_mass:
+      value: 90.0
+      unit: kg/m**2
+    roof_mass:
+      value: 60.0
+      unit: kg/m**2
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+    least_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 27.2901852
+        unit: m
+        rel_tol: 0.001
+      best_height:
+        value: 17.0961041
+        unit: m
+        rel_tol: 0.002
+      total_mass:
+        value: 189.058781
+        unit: t
+        rel_tol: 1.0e-06
+      extra_cost:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: T-1007-V2
+  title: 'Small tank: the smallest thickness governs everywhere'
+  kind: hand_calculation
+  source: 'By hand: D³ = 8·V·ρ·t_min/(π·(m_b + m_r)).'
+  inputs:
+    volume:
+      value: 500.0
+      unit: m**3
+    bottom_mass:
+      value: 90.0
+      unit: kg/m**2
+    roof_mass:
+      value: 60.0
+      unit: kg/m**2
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+    least_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 7.36681769
+        unit: m
+        rel_tol: 1.0e-06
+      best_height:
+        value: 11.7306014
+        unit: m
+        rel_tol: 1.0e-06
+      height_thin_shell:
+        value: 11.7306014
+        unit: m
+        rel_tol: 1.0e-06
+      bottom_course:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-1007-V3
+  title: 'Very large tank: the pressure governs'
+  kind: hand_calculation
+  source: 'By hand: H = √((m_b + m_r)·S/(ρ·g·G)) does not depend on the volume.'
+  inputs:
+    volume:
+      value: 100000.0
+      unit: m**3
+    bottom_mass:
+      value: 90.0
+      unit: kg/m**2
+    roof_mass:
+      value: 60.0
+      unit: kg/m**2
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+    least_thickness:
+      value: 0.001
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      best_height:
+        value: 17.0960623
+        unit: m
+        rel_tol: 1.0e-05
+      height_thick_shell:
+        value: 17.0960623
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1007-V4
+  title: Height limited to 12 m and a diameter to compare with
+  kind: hand_calculation
+  source: D = √(4·V/(π·12 m)).
+  inputs:
+    volume:
+      value: 10000.0
+      unit: m**3
+    bottom_mass:
+      value: 90.0
+      unit: kg/m**2
+    roof_mass:
+      value: 60.0
+      unit: kg/m**2
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+    least_thickness:
+      value: 6.0
+      unit: mm
+    largest_height:
+      value: 12.0
+      unit: m
+    diameter:
+      value: 40.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 32.5735008
+        unit: m
+        rel_tol: 1.0e-06
+      extra_cost:
+        value: 5.87476419
+        unit: percent
+        rel_tol: 0.0001
+      given_extra_cost:
+        value: 28.4868449
+        unit: percent
+        rel_tol: 0.0001
+      given_height:
+        value: 7.95774715
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1007-B1
+  title: Both limits just hold the volume
+  kind: boundary
+  source: 12 m and the diameter that belongs to it.
+  inputs:
+    volume:
+      value: 10000.0
+      unit: m**3
+    bottom_mass:
+      value: 90.0
+      unit: kg/m**2
+    roof_mass:
+      value: 60.0
+      unit: kg/m**2
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+    least_thickness:
+      value: 6.0
+      unit: mm
+    largest_height:
+      value: 12.0
+      unit: m
+    largest_diameter:
+      value: 32.5735007935
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      best_diameter:
+        value: 32.5735008
+        unit: m
+        rel_tol: 1.0e-06
+      best_height:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1007-R1
+  title: Limits too tight
+  kind: reject
+  source: 10 m high and 20 m wide hold 3142 m³.
+  inputs:
+    volume:
+      value: 10000.0
+      unit: m**3
+    bottom_mass:
+      value: 90.0
+      unit: kg/m**2
+    roof_mass:
+      value: 60.0
+      unit: kg/m**2
+    allowable_stress:
+      value: 150.0
+      unit: MPa
+    least_thickness:
+      value: 6.0
+      unit: mm
+    largest_height:
+      value: 10.0
+      unit: m
+    largest_diameter:
+      value: 20.0
+      unit: m
+  expect_error: invalid_value

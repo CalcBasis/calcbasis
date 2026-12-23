@@ -385,7 +385,7 @@
     "tank-geometry": {
       "name": "Tank capacity, volume and mass",
       "name_zh": "储罐容积与重量",
-      "description": "Diameter and height for a capacity, volume at a gauged level, working volume, alarm and fill levels, volume of roofs and bottoms, mass of steel and liquid, and pressure on the ground."
+      "description": "Diameter and height for a capacity, volume at a gauged level, working volume, alarm and fill levels, volume of roofs and bottoms, the cheapest diameter and height, mass of steel and liquid, and pressure on the ground."
     },
     "tank-shells": {
       "name": "Tank shells",
@@ -395,7 +395,7 @@
     "tank-bottoms": {
       "name": "Tank bottoms",
       "name_zh": "罐底",
-      "description": "Bottom plates, their slope, plate layout and weld length, the width of the annular plate under the shell, and filling and settlement in the water test."
+      "description": "Bottom plates, their slope, plate layout and weld length, the width of the annular plate under the shell, filling and settlement in the water test, and the cycle life of the corner of hot tanks."
     },
     "tank-foundations": {
       "name": "Tank foundations",
@@ -410,7 +410,7 @@
     "tank-floating-roofs": {
       "name": "Floating roofs",
       "name_zh": "浮顶",
-      "description": "Buoyancy and draft of pontoon and double-deck roofs with rain or flooded compartments, internal floating roofs, roof drains, support legs, circulation vents and the rolling ladder, by API 650, Appendices C and H."
+      "description": "Buoyancy and draft of pontoon and double-deck roofs with rain or flooded compartments, internal floating roofs, roof drains, support legs, circulation vents, automatic bleeder vents and the rolling ladder, by API 650, Appendices C and H."
     },
     "tank-wind": {
       "name": "Wind and anchorage of tanks",
@@ -432,6 +432,11 @@
       "name_zh": "在役储罐检验与修理",
       "description": "Smallest shell, bottom and annular plates of tanks in service, corroded areas and pits, safe liquid level, inspection intervals, brittle fracture, water test after repairs, hot taps and shape tolerances, by API 653."
     },
+    "tank-heat": {
+      "name": "Heat and evaporation of tanks",
+      "name_zh": "储罐传热与蒸发",
+      "description": "Heat that leaks into tanks for cold liquids, the part of the liquid that boils off each day, and the insulation for a target rate."
+    },
     "tank-yards": {
       "name": "Dikes and tank spacing",
       "name_zh": "防火堤与储罐间距",
@@ -445,7 +450,7 @@
     "silos": {
       "name": "Silos and bins",
       "name_zh": "筒仓与料仓",
-      "description": "Pressure of grain and powder on the walls and floor of a silo, for filling and emptying."
+      "description": "Pressure of grain and powder on the walls and floor of a silo, and in the hopper below it, for filling and emptying."
     },
     "steel-sections": {
       "name": "Steel materials and section properties",
@@ -559,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2170,
+    "available": 2175,
     "hosted": 294,
     "planned": 0
   },
@@ -256662,7 +256667,7 @@
           "description": "Number of gaps a modular joint needs.",
           "unit": "1",
           "symbol": "n_req",
-          "symbol_latex": "n_{\\mathrm{req}}"
+          "symbol_latex": "n_{req}"
         },
         {
           "name": "finger_overlap",
@@ -259144,7 +259149,7 @@
       "group": "steel-plates",
       "slug": "g-7655-charpy-critical-crack",
       "guidance": "Leave the stress empty to use the yield strength. Enter a Charpy energy to get the critical crack.",
-      "updated": "2026-12-23T05:18:43+00:00",
+      "updated": "2026-12-23T05:18:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -259498,7 +259503,7 @@
       "group": "steel-plates",
       "slug": "g-7656-fatigue-crack-growth",
       "guidance": "Give a final crack, or a toughness with the peak stress. Add cycles per day to get years.",
-      "updated": "2026-12-23T05:18:43+00:00",
+      "updated": "2026-12-23T05:18:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260035,7 +260040,7 @@
       "group": "steel-systems",
       "slug": "g-7657-bridge-remaining-fatigue-life",
       "guidance": "Run the minimum life first. If it is used up, change the life level and add the mean life factor for a detail without cracks.",
-      "updated": "2026-12-23T05:18:43+00:00",
+      "updated": "2026-12-23T05:18:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260420,7 +260425,7 @@
       "group": "steel-composite",
       "slug": "g-7658-pier-deck-reinforcement",
       "guidance": "Use the first three inputs for the bar area. Add the moment of a section to see if the bars may stop there.",
-      "updated": "2026-12-23T05:18:43+00:00",
+      "updated": "2026-12-23T05:18:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -260713,7 +260718,7 @@
       "group": "steel-systems",
       "slug": "g-7659-skewed-girder-twist",
       "guidance": "Enter the deflection of one stage, such as the steel weight. Repeat for the full dead load to choose the fit.",
-      "updated": "2026-12-23T05:18:43+00:00",
+      "updated": "2026-12-23T05:18:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -355263,7 +355268,7 @@
           "description": "Ratio of the means for the wanted reliability, same relative scatter.",
           "unit": "1",
           "symbol": "n_req",
-          "symbol_latex": "n_{\\mathrm{req}}"
+          "symbol_latex": "n_{req}"
         },
         {
           "name": "required_strength",
@@ -371594,7 +371599,7 @@
               "required": true,
               "symbol": "φ_i",
               "unit": "deg",
-              "symbol_latex": "\\varphi_{i}"
+              "symbol_latex": "\\varphi_i"
             },
             {
               "name": "position",
@@ -391848,7 +391853,7 @@
             "reason": "oiled steel",
             "unit": "1"
           },
-          "symbol_latex": "\\mu_{h}"
+          "symbol_latex": "\\mu_h"
         },
         {
           "name": "spring_position",
@@ -444293,7 +444298,7 @@
           "description": "Turns needed for the given holding force.",
           "unit": "1",
           "symbol": "n_req",
-          "symbol_latex": "n_{\\mathrm{req}}"
+          "symbol_latex": "n_{req}"
         },
         {
           "name": "slip_safety",
@@ -474476,7 +474481,7 @@
             "reason": "steel on plastic or metal",
             "unit": "1"
           },
-          "symbol_latex": "\\mu_{h}"
+          "symbol_latex": "\\mu_h"
         },
         {
           "name": "forming_turns",
@@ -505538,7 +505543,7 @@
           "description": "Mixture viscosity.",
           "unit": "mPa*s",
           "symbol": "μ_h",
-          "symbol_latex": "\\mu_{h}"
+          "symbol_latex": "\\mu_h"
         },
         {
           "name": "mass_flux",
@@ -521779,7 +521784,7 @@
           "description": "Number of tracers needed, rounded up.",
           "unit": "1",
           "symbol": "n_req",
-          "symbol_latex": "n_{\\mathrm{req}}"
+          "symbol_latex": "n_{req}"
         },
         {
           "name": "pipe_temperature",
@@ -537194,7 +537199,7 @@
             "hard_min_exclusive": true,
             "unit": "mPa*s"
           },
-          "symbol_latex": "\\mu_{h}"
+          "symbol_latex": "\\mu_h"
         },
         {
           "name": "light_viscosity",
@@ -558375,6 +558380,340 @@
       "featured_case": "T-1006-V1"
     },
     {
+      "id": "mechanical/T-1007",
+      "name": "Economic diameter and height of a storage tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter and height that give the cheapest upright storage tank for a volume, from the price of shell, bottom, roof and ground, with a shell that gets thicker towards the bottom.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "volume",
+          "description": "Volume of the tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "bottom_mass",
+          "description": "Price of a square metre of bottom, foundation and ground, as mass of finished shell for the same money.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_b",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "roof_mass",
+          "description": "Price of a square metre of roof, as mass of finished shell for the same money.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_r",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the shell, with its joint efficiency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "least_thickness",
+          "description": "Smallest thickness of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CA",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no corrosion allowance given",
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{CA}"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity that sizes the shell, at least 1 if the tank is tested with water.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "water test",
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "largest_height",
+          "description": "Largest height that ground or rules allow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_max",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{max}"
+        },
+        {
+          "name": "largest_diameter",
+          "description": "Largest diameter that fits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_max",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{max}"
+        },
+        {
+          "name": "diameter",
+          "description": "A diameter to compare with.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "best_diameter",
+          "description": "Cheapest diameter within the limits.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "best_height",
+          "description": "Height for this diameter.",
+          "unit": "m",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Height over diameter.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "total_mass",
+          "description": "Price of the tank, as mass of finished shell.",
+          "unit": "t",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shell_share",
+          "description": "Share of the shell in the price.",
+          "unit": "percent",
+          "symbol": "φ_s",
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "bottom_course",
+          "description": "Thickness of the shell at the bottom.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "free_diameter",
+          "description": "Cheapest diameter without limits.",
+          "unit": "m",
+          "symbol": "D_0",
+          "symbol_latex": "D_{0}"
+        },
+        {
+          "name": "extra_cost",
+          "description": "Extra price because of the limits.",
+          "unit": "percent",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "height_thin_shell",
+          "description": "Best height if the whole shell has the smallest thickness.",
+          "unit": "m",
+          "symbol": "H_a",
+          "symbol_latex": "H_{a}"
+        },
+        {
+          "name": "height_thick_shell",
+          "description": "Best height if the thickness follows the pressure all the way.",
+          "unit": "m",
+          "symbol": "H_b",
+          "symbol_latex": "H_b"
+        },
+        {
+          "name": "given_extra_cost",
+          "description": "Extra price of the diameter to compare with.",
+          "unit": "percent",
+          "symbol": "Δ_1",
+          "symbol_latex": "\\Delta_{1}"
+        },
+        {
+          "name": "given_height",
+          "description": "Height for the diameter to compare with.",
+          "unit": "m",
+          "symbol": "H_1",
+          "symbol_latex": "H_{1}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H = 4·V/(π·D²), t(z) = max(t_min, g·G·z·D/(2·S) + CA), z = depth below the top in m",
+          "latex": "H = \\frac{4V}{\\pi D^2}, \\quad t(z) = \\max \\left( t_{min}, \\; \\frac{g G z D}{2 S} + CA \\right)"
+        },
+        {
+          "text": "M = ρ·π·D·∫ t dz + (m_b + m_r)·π/4·D², ρ = 7.85 kg/m² for each mm; D_0 makes M smallest",
+          "latex": "M(D) = \\rho \\pi D \\int_0^H t \\, dz + (m_b + m_r) \\frac{\\pi}{4} D^2 \\to \\min \\text{ at } D_0"
+        },
+        {
+          "text": "D = D_0, or the nearest diameter that keeps H ≤ H_max and D ≤ D_max; Δ = M(D)/M(D_0) − 1",
+          "latex": "D = D_0 \\text{ within } H \\le H_{max}, \\; D \\le D_{max}, \\quad \\Delta = \\frac{M(D)}{M(D_0)} - 1"
+        },
+        {
+          "text": "H_a = [V/π·((m_b + m_r)/(ρ·t_min))²]^(1/3), H_b = √((m_b + m_r)·S/(ρ·g·G))",
+          "latex": "H_a = \\sqrt[3]{\\frac{V}{\\pi} \\left( \\frac{m_b + m_r}{\\rho t_{min}} \\right)^2}, \\quad H_b = \\sqrt{\\frac{(m_b + m_r) S}{\\rho g G}}"
+        }
+      ],
+      "assumptions": [
+        "The tank is full to the top of the shell and the plates change their thickness without steps.",
+        "The price of the shell grows with its mass. Bottom and roof grow with the area."
+      ],
+      "limitations": [
+        "For a first look only. The curve is flat around the best point, so plate widths, ground pressure and space often decide.",
+        "The price of the roof of a wide tank grows faster than its area. Use a higher value for wide tanks.",
+        "Wind girders, stairs, nozzles and anchors are not included. High slender tanks need more of them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Smallest cost of a cylinder with flat ends",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Plain calculus. The two limit cases are solved by hand, the general case by search."
+        }
+      ],
+      "related": [
+        "mechanical/T-1001",
+        "mechanical/T-1006",
+        "mechanical/T-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-1007.yaml"
+      },
+      "name_zh": "储罐经济直径与高度（最省造价）",
+      "keywords": [
+        "economic tank proportions",
+        "optimum height to diameter ratio tank",
+        "cheapest tank dimensions",
+        "tank cost optimization",
+        "储罐经济高径比",
+        "储罐经济直径",
+        "储罐最省钢材的尺寸",
+        "cheapest shape of a storage tank",
+        "储罐最省钱的尺寸"
+      ],
+      "group": "tank-geometry",
+      "slug": "t-1007-economic-proportions",
+      "guidance": "Use this at the start of a project, when only the volume is known. A wide tank needs much bottom and roof, a high tank needs a thick shell. Give the prices of bottom, roof and ground as kilograms of finished shell steel for the same money. The price hardly changes near the best point, so choose a diameter that suits the plates and the site.",
+      "updated": "2026-12-23T05:19:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 524,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/524"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-1007-V1"
+    },
+    {
       "id": "mechanical/T-1101",
       "name": "API 650 allowable shell stress, design and hydrostatic test",
       "version": "1.0.0",
@@ -563798,6 +564137,346 @@
         }
       ],
       "featured_case": "T-3006-V1"
+    },
+    {
+      "id": "mechanical/T-3008",
+      "name": "API 650 Appendix M cycle life of a hot tank bottom",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of filling and heating cycles that the joint between shell and bottom of a hot storage tank can take, by the simplified method of API 650, M.4.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Nominal thickness of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "annular_thickness",
+          "description": "Nominal thickness of the annular plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "level_change",
+          "description": "Difference between the full and the low level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "temperature_difference",
+          "description": "Highest design temperature minus lowest air temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the annular plate at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_y"
+        },
+        {
+          "name": "bottom_weld",
+          "description": "Corner weld: fillet welds and lap-welded plates, or butt-welded annular plates with full magnetic particle tests.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fillet_or_lap",
+            "butt_annular_tested"
+          ]
+        },
+        {
+          "name": "foundation",
+          "description": "Tank on an earth foundation, without or with a concrete ringwall.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "earth",
+            "ringwall"
+          ]
+        },
+        {
+          "name": "restraint_factor",
+          "description": "Share of the free heat expansion that is held back.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.25,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "API 650, M.4.2 where the purchaser gives no value",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "planned_cycles",
+          "description": "Cycles that are planned for the life of the tank.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowed_cycles",
+          "description": "Cycles that the corner can take.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "utilization",
+          "description": "Planned over allowed cycles.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "stress_amplitude",
+          "description": "Half of the stress range in the annular plate.",
+          "unit": "MPa",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "concentration_factor",
+          "description": "Stress concentration factor of the weld.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "foundation_factor",
+          "description": "Foundation factor.",
+          "unit": "1",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "head_term",
+          "description": "Part from the liquid.",
+          "unit": "1",
+          "symbol": "a_H",
+          "symbol_latex": "a_{H}"
+        },
+        {
+          "name": "heat_term",
+          "description": "Part from the heating.",
+          "unit": "1",
+          "symbol": "a_T",
+          "symbol_latex": "a_{T}"
+        },
+        {
+          "name": "relief_term",
+          "description": "Part from the strength of the plate.",
+          "unit": "1",
+          "symbol": "a_b",
+          "symbol_latex": "a_b"
+        },
+        {
+          "name": "not_controlling",
+          "description": "1 if N is at least 1300, so that cycles do not matter.",
+          "unit": "1",
+          "symbol": "i_1",
+          "symbol_latex": "i_{1}"
+        },
+        {
+          "name": "check_not_needed",
+          "description": "1 if T ≤ 220 K, K ≤ 2 and C ≤ 0.5, so that no check is asked for.",
+          "unit": "1",
+          "symbol": "i_2",
+          "symbol_latex": "i_{2}"
+        },
+        {
+          "name": "steady_head",
+          "description": "Hot level that also frees from the check if it stays in the tank.",
+          "unit": "m",
+          "symbol": "H_s",
+          "symbol_latex": "H_{s}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a_H = 58·H·G/√(D·t), a_T = 26.2·C·T·√t/D^1.5, a_b = 4.8·B·S_y·t_b²/(D·t)^1.5",
+          "latex": "a_H = \\frac{58 H G}{\\sqrt{D t}}, \\quad a_T = \\frac{26.2 \\, C T \\sqrt{t}}{D^{1.5}}, \\quad a_b = \\frac{4.8 \\, B S_y t_b^2}{(D t)^{1.5}}"
+        },
+        {
+          "text": "S = 0.028·D²·t_b^0.25/t·(a_H + a_T − a_b − G), which must be above 0",
+          "latex": "S = \\frac{0.028 \\, D^2 t_b^{0.25}}{t} \\left( a_H + a_T - a_b - G \\right) > 0"
+        },
+        {
+          "text": "N = (9700/(K·S))^2.44, η = N_p/N; D and H in m, t and t_b in mm, S in MPa",
+          "latex": "N = \\left( \\frac{9700}{K S} \\right)^{2.44}, \\quad \\eta = \\frac{N_p}{N}"
+        },
+        {
+          "text": "K = 4 for fillet welds and lap-welded plates, 2 for butt-welded annular plates with tested corner welds; B = 2 on earth, 4 with a ringwall",
+          "latex": "K = \\begin{cases} 4 & \\text{fillet or lap welds} \\\\ 2 & \\text{butt-welded annular plates, tested} \\end{cases} \\quad B = \\begin{cases} 2 & \\text{earth} \\\\ 4 & \\text{concrete ringwall} \\end{cases}"
+        },
+        {
+          "text": "H_s = 0.3·√(D·t) with H_s and D in ft and t in in",
+          "latex": "H_s = 0.3 \\sqrt{D t} \\quad (H_s, D \\text{ in ft}, \\; t \\text{ in in})"
+        }
+      ],
+      "assumptions": [
+        "Level and temperature change together in each cycle.",
+        "The whole corner works at one temperature. Uneven heating is not covered."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "API 650 offers this as a recommended practice, not as a rule. It contains its own safety margin.",
+        "The hot level H_s frees from the check only if T ≤ 260 K, K ≤ 4 and the tank cools down about once a year.",
+        "Corrosion of the annular plate is not included. Use the corroded thickness to see its effect."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix M, M.4.1 and M.4.2",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Formulas in SI units; the version in US units serves as a cross-check in the cases. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2007",
+        "mechanical/T-3001",
+        "mechanical/T-7010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-3008.yaml"
+      },
+      "name_zh": "高温储罐底角循环寿命（API 650 附录 M）",
+      "keywords": [
+        "API 650 M.4.2",
+        "hot tank bottom cycle life",
+        "elevated temperature tank shell to bottom junction",
+        "asphalt tank heating cycles fatigue",
+        "Karcher annular plate stress",
+        "高温储罐底角疲劳",
+        "储罐升温循环次数",
+        "罐壁与罐底连接循环寿命",
+        "heating cycles of a hot tank bottom",
+        "高温储罐能循环多少次"
+      ],
+      "group": "tank-bottoms",
+      "slug": "t-3008-hot-bottom-cycles",
+      "guidance": "Use this for tanks that are heated again and again, for example for asphalt, sulfur or heavy fuel oil. The hot shell wants to grow and the bottom holds it back, so the corner bends each time the tank is filled and heated. If too few cycles come out, use butt-welded annular plates, a thinner annular plate or keep hot liquid in the tank.",
+      "updated": "2026-12-23T05:19:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 524,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/524"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-3008-V1"
     },
     {
       "id": "mechanical/T-3101",
@@ -570102,6 +570781,363 @@
         }
       ],
       "featured_case": "T-4207-V1"
+    },
+    {
+      "id": "mechanical/T-4208",
+      "name": "Automatic bleeder vents of a floating roof",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number and area of the automatic bleeder vents that let air and vapour through a floating roof while it stands on its legs, from the filling and emptying rates.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "deck_mass",
+          "description": "Mass of the roof for each square metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_d",
+          "unit": "kg/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**2"
+          },
+          "symbol_latex": "m_{d}"
+        },
+        {
+          "name": "filling_rate",
+          "description": "Largest filling rate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_in",
+          "unit": "m**3/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/hour"
+          },
+          "symbol_latex": "Q_{in}"
+        },
+        {
+          "name": "emptying_rate",
+          "description": "Largest emptying rate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_out",
+          "unit": "m**3/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/hour"
+          },
+          "symbol_latex": "Q_{out}"
+        },
+        {
+          "name": "vent_area",
+          "description": "Free area of one open vent, at its narrowest place.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_1",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "vacuum_limit",
+          "description": "Largest vacuum below the deck that roof and seal can take.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_u",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_u"
+        },
+        {
+          "name": "pressure_limit",
+          "description": "Largest pressure below the deck. Without it, the pressure that lifts the roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_o",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{o}"
+        },
+        {
+          "name": "vents",
+          "description": "Number of vents that exist or are planned.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "discharge_coefficient",
+          "description": "Discharge coefficient of the open vent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.6,
+            "reason": "usual value for a sharp-edged opening; use the value of the maker",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "gas_density",
+          "description": "Density of the air and vapour below the roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_g",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "air with some petrol vapour, heavier than plain air",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_g"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the outside air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_a",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "air at 0 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vents_needed",
+          "description": "Vents needed.",
+          "unit": "1",
+          "symbol": "n_req",
+          "symbol_latex": "n_{req}"
+        },
+        {
+          "name": "needed_area",
+          "description": "Free area needed.",
+          "unit": "m**2",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        },
+        {
+          "name": "utilization",
+          "description": "Needed over open area.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "area_for_filling",
+          "description": "Free area needed for filling.",
+          "unit": "m**2",
+          "symbol": "A_in",
+          "symbol_latex": "A_{in}"
+        },
+        {
+          "name": "area_for_emptying",
+          "description": "Free area needed for emptying.",
+          "unit": "m**2",
+          "symbol": "A_out",
+          "symbol_latex": "A_{out}"
+        },
+        {
+          "name": "pressure",
+          "description": "Pressure below the deck while filling.",
+          "unit": "kPa",
+          "symbol": "Δp_1",
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "vacuum",
+          "description": "Vacuum below the deck while emptying.",
+          "unit": "kPa",
+          "symbol": "Δp_2",
+          "symbol_latex": "\\Delta p_2"
+        },
+        {
+          "name": "lifting_pressure",
+          "description": "Pressure that lifts the roof off its legs.",
+          "unit": "kPa",
+          "symbol": "p_l",
+          "symbol_latex": "p_{l}"
+        },
+        {
+          "name": "vacuum_force",
+          "description": "Extra load on the legs from this vacuum.",
+          "unit": "kN",
+          "symbol": "F_v",
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "gas_speed",
+          "description": "Speed in the open vents.",
+          "unit": "m/s",
+          "symbol": "w",
+          "symbol_latex": "w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p_l = m_d·g, p_o = p_l where no limit is given",
+          "latex": "p_l = m_d g, \\quad p_o = p_l \\text{ if not given}"
+        },
+        {
+          "text": "A_in = Q_in/(C_d·√(2·p_o/ρ_g)), A_out = Q_out/(C_d·√(2·p_u/ρ_a)), A_req = max(A_in, A_out)",
+          "latex": "A_{in} = \\frac{Q_{in}}{C_d \\sqrt{2 p_o / \\rho_g}}, \\quad A_{out} = \\frac{Q_{out}}{C_d \\sqrt{2 p_u / \\rho_a}}, \\quad A_{req} = \\max(A_{in}, A_{out})"
+        },
+        {
+          "text": "n_req = A_req/A_1 rounded up, η = A_req/(n·A_1)",
+          "latex": "n_{req} = \\left\\lceil \\frac{A_{req}}{A_1} \\right\\rceil, \\quad \\eta = \\frac{A_{req}}{n A_1}"
+        },
+        {
+          "text": "Δp_1 = ρ_g/2·(Q_in/(C_d·n·A_1))², Δp_2 = ρ_a/2·(Q_out/(C_d·n·A_1))²",
+          "latex": "\\Delta p_1 = \\frac{\\rho_g}{2} \\left( \\frac{Q_{in}}{C_d n A_1} \\right)^2, \\quad \\Delta p_2 = \\frac{\\rho_a}{2} \\left( \\frac{Q_{out}}{C_d n A_1} \\right)^2"
+        },
+        {
+          "text": "F_v = Δp_2·π/4·D², w = max(Q_in, Q_out)/(n·A_1)",
+          "latex": "F_v = \\Delta p_2 \\frac{\\pi}{4} D^2, \\quad w = \\frac{\\max(Q_{in}, Q_{out})}{n A_1}"
+        }
+      ],
+      "assumptions": [
+        "The roof stands on its legs and the vents are open. All gas goes through the vents, none past the seal.",
+        "The gas flows slowly enough to keep its density."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "API 650 leaves number and size to the maker and gives only the rates as the basis. The flow formula is ours.",
+        "Changes of the weather and vapour from fresh filling are not included. Add them to the rates if they matter.",
+        "The vents must open before the legs touch the bottom and close when the roof floats."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix C, C.3.9",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Bleeder vents sized from the largest filling and emptying rates. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        },
+        {
+          "title": "Flow through an opening by Bernoulli's equation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Standard fluid mechanics with a discharge coefficient."
+        }
+      ],
+      "related": [
+        "mechanical/T-4207",
+        "mechanical/T-4211",
+        "mechanical/P-916"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/T-4208.yaml"
+      },
+      "name_zh": "浮顶自动通气阀：数量与面积",
+      "keywords": [
+        "automatic bleeder vent floating roof",
+        "vacuum breaker floating roof",
+        "API 650 C.3.9 vents",
+        "floating roof landed on legs venting",
+        "自动通气阀",
+        "浮顶自动通气阀口径",
+        "浮盘落底通气",
+        "vents of a floating roof on its legs",
+        "浮顶自动通气阀要几个"
+      ],
+      "group": "tank-floating-roofs",
+      "slug": "t-4208-bleeder-vents",
+      "guidance": "Use this for a floating roof that can come to rest on its legs. Below that level the space under the roof must breathe: air comes in while the tank empties, and air and vapour leave while it fills. Vents that are too small bend the deck or lift it. Enter the free area of the open vent from the drawing of the maker.",
+      "updated": "2026-12-23T05:19:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 524,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/524"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-4208-V1"
     },
     {
       "id": "mechanical/T-4209",
@@ -582621,6 +583657,421 @@
       "featured_case": "T-9102-V2"
     },
     {
+      "id": "mechanical/T-9103",
+      "name": "Boil-off rate of a cold storage tank",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that leaks into a flat-bottom tank for cold liquids such as LNG, ammonia or nitrogen through wall, roof and bottom, the part of the liquid that boils off each day, and how much thicker the insulation must be for a target.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the cold tank.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_height",
+          "description": "Height of the insulated wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "liquid_height",
+          "description": "Height of the liquid that counts as full.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_{L}"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "latent_heat",
+          "description": "Heat of vaporization of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "kJ/kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kJ/kg"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "liquid_temperature",
+          "description": "Temperature of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_L",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_L"
+        },
+        {
+          "name": "wall_temperature",
+          "description": "Temperature outside the wall, with sun.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_w"
+        },
+        {
+          "name": "roof_temperature",
+          "description": "Temperature above the roof insulation, with sun.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_r",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "bottom_temperature",
+          "description": "Temperature below the bottom insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "wall_insulation",
+          "description": "Thickness of the insulation of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_w"
+        },
+        {
+          "name": "wall_conductivity",
+          "description": "Thermal conductivity of the insulation of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_w",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "roof_insulation",
+          "description": "Thickness of the insulation of the roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_r"
+        },
+        {
+          "name": "roof_conductivity",
+          "description": "Thermal conductivity of the insulation of the roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_r",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_r"
+        },
+        {
+          "name": "bottom_insulation",
+          "description": "Thickness of the insulation of the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_b"
+        },
+        {
+          "name": "bottom_conductivity",
+          "description": "Thermal conductivity of the insulation of the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_b",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "extra_heat",
+          "description": "Other heat: pumps, pipes, supports, ring of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_x",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kW"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no other heat given",
+            "unit": "kW"
+          },
+          "symbol_latex": "Q_x"
+        },
+        {
+          "name": "target_rate",
+          "description": "Target for the part that boils off each day.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_t",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "percent"
+          },
+          "symbol_latex": "b_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "boiloff_rate",
+          "description": "Part of the full tank that boils off each day.",
+          "unit": "percent",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "boiloff_mass",
+          "description": "Vapour each hour.",
+          "unit": "kg/hour",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "total_heat",
+          "description": "Total heat into the liquid.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "wall_heat",
+          "description": "Heat through the wall.",
+          "unit": "kW",
+          "symbol": "Q_w",
+          "symbol_latex": "Q_w"
+        },
+        {
+          "name": "roof_heat",
+          "description": "Heat through the roof.",
+          "unit": "kW",
+          "symbol": "Q_r",
+          "symbol_latex": "Q_r"
+        },
+        {
+          "name": "bottom_heat",
+          "description": "Heat through the bottom.",
+          "unit": "kW",
+          "symbol": "Q_b",
+          "symbol_latex": "Q_b"
+        },
+        {
+          "name": "liquid_mass",
+          "description": "Mass of the full liquid.",
+          "unit": "t",
+          "symbol": "m_L",
+          "symbol_latex": "m_{L}"
+        },
+        {
+          "name": "daily_loss",
+          "description": "Vapour each day.",
+          "unit": "t",
+          "symbol": "m_d",
+          "symbol_latex": "m_{d}"
+        },
+        {
+          "name": "insulation_factor",
+          "description": "Factor on all insulation thicknesses for the target.",
+          "unit": "1",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_w = 2·π·k_w·H_s·(T_w − T_L)/ln(1 + 2·s_w/D)",
+          "latex": "Q_w = \\frac{2 \\pi k_w H_s (T_w - T_L)}{\\ln (1 + 2 s_w / D)}"
+        },
+        {
+          "text": "Q_r = k_r·π/4·D²·(T_r − T_L)/s_r, Q_b = k_b·π/4·D²·(T_b − T_L)/s_b",
+          "latex": "Q_r = k_r \\frac{\\pi}{4} D^2 \\frac{T_r - T_L}{s_r}, \\quad Q_b = k_b \\frac{\\pi}{4} D^2 \\frac{T_b - T_L}{s_b}"
+        },
+        {
+          "text": "Q = Q_w + Q_r + Q_b + Q_x, m_v = Q/r, m_L = 1000·G·π/4·D²·H_L",
+          "latex": "Q = Q_w + Q_r + Q_b + Q_x, \\quad m_v = \\frac{Q}{r}, \\quad m_L = 1000 \\, G \\frac{\\pi}{4} D^2 H_L"
+        },
+        {
+          "text": "b = m_v·24 h/m_L; f solves b = b_t with s_w, s_r and s_b multiplied by f",
+          "latex": "b = \\frac{24 \\text{ h} \\cdot m_v}{m_L}, \\quad b(f s_w, f s_r, f s_b) = b_t"
+        }
+      ],
+      "assumptions": [
+        "All heat that comes in boils liquid at steady state. The vapour leaves at the temperature of the liquid.",
+        "The whole wall counts, also above the liquid. Air films and steel plates do not slow the heat. Both are on the safe side."
+      ],
+      "limitations": [
+        "Conductivity changes with temperature, gas and moisture. Use the mean value over the insulation from the maker.",
+        "Cold bridges such as anchors, bearing rings and nozzles often add a tenth or more. Put them into the extra heat.",
+        "Changes of the air pressure, filling and rollover release more vapour than this. Size the vents for them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat conduction through plane and cylindrical layers with evaporation",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Fourier's law and a heat balance of the liquid, checked by numerical integration."
+        }
+      ],
+      "related": [
+        "mechanical/T-9102",
+        "mechanical/P-916",
+        "mechanical/T-9105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-9103.yaml"
+      },
+      "name_zh": "低温储罐漏热与日蒸发率",
+      "keywords": [
+        "boil-off rate LNG tank",
+        "cryogenic tank heat leak",
+        "cold tank insulation thickness",
+        "boil-off gas per day",
+        "ammonia tank boil-off",
+        "低温储罐日蒸发率",
+        "LNG 储罐蒸发率",
+        "低温储罐保冷层厚度",
+        "储罐漏热",
+        "gas that boils off a cold tank",
+        "低温储罐每天蒸发多少"
+      ],
+      "group": "tank-heat",
+      "slug": "t-9103-cold-tank-boil-off",
+      "guidance": "Use this for a first size of the insulation of a tank for LNG, ammonia, ethylene or liquid nitrogen, and for the gas that the compressor must take away. Heat always leaks in, and all of it boils liquid. Compare the three parts: a wide tank gets most heat through roof and bottom. Add heat from pumps and cold bridges as extra heat.",
+      "updated": "2026-12-23T05:19:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 524,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/524"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-9103-V1"
+    },
+    {
       "id": "mechanical/T-9105",
       "name": "Storage sphere plate thickness by zones",
       "version": "1.0.0",
@@ -583243,6 +584694,341 @@
         }
       ],
       "featured_case": "T-9301-V1"
+    },
+    {
+      "id": "mechanical/T-9303",
+      "name": "EN 1991-4 pressures in a silo hopper",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure and friction on the wall of a conical or square silo hopper while the silo fills and empties, for steep and shallow hoppers, by section 6 of EN 1991-4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "half_angle",
+          "description": "Angle between hopper wall and the vertical.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 85.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "hopper_height",
+          "description": "Height from the apex to the top of the hopper.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_h"
+        },
+        {
+          "name": "top_pressure",
+          "description": "Vertical pressure of the solid at the top of the hopper after filling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_vf",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{vf}"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Bulk density of the solid, upper value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8000.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "wall_friction",
+          "description": "Friction coefficient of the hopper wall, lower value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_h"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Ratio of side to vertical pressure at the vertical wall, lower value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.99,
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "internal_friction",
+          "description": "Angle of internal friction of the solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_i",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 80.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_i"
+        },
+        {
+          "name": "level",
+          "description": "Height above the apex where the pressures are wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "bottom_factor",
+          "description": "Factor on the pressure at the top of the hopper.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1991-4, 6.1.2(3), action assessment classes 2 and 3 without dynamic loads",
+            "unit": "1"
+          },
+          "symbol_latex": "C_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "steep",
+          "description": "1 for a steep hopper, 0 for a shallow one.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "limit_angle",
+          "description": "Angle between steep and shallow.",
+          "unit": "deg",
+          "symbol": "β_l",
+          "symbol_latex": "\\beta_l"
+        },
+        {
+          "name": "largest_normal",
+          "description": "Largest pressure on the wall at this level.",
+          "unit": "kPa",
+          "symbol": "p_n",
+          "symbol_latex": "p_{n}"
+        },
+        {
+          "name": "normal_filling",
+          "description": "Pressure on the wall after filling.",
+          "unit": "kPa",
+          "symbol": "p_nf",
+          "symbol_latex": "p_{nf}"
+        },
+        {
+          "name": "friction_filling",
+          "description": "Friction on the wall after filling.",
+          "unit": "kPa",
+          "symbol": "p_tf",
+          "symbol_latex": "p_{tf}"
+        },
+        {
+          "name": "normal_discharge",
+          "description": "Pressure on the wall while emptying.",
+          "unit": "kPa",
+          "symbol": "p_ne",
+          "symbol_latex": "p_{ne}"
+        },
+        {
+          "name": "friction_discharge",
+          "description": "Friction on the wall while emptying.",
+          "unit": "kPa",
+          "symbol": "p_te",
+          "symbol_latex": "p_{te}"
+        },
+        {
+          "name": "vertical_filling",
+          "description": "Mean vertical pressure in the solid after filling.",
+          "unit": "kPa",
+          "symbol": "p_v,f",
+          "symbol_latex": "p_{v,f}"
+        },
+        {
+          "name": "vertical_discharge",
+          "description": "Mean vertical pressure in the solid while emptying.",
+          "unit": "kPa",
+          "symbol": "p_v,e",
+          "symbol_latex": "p_{v,e}"
+        },
+        {
+          "name": "filling_ratio",
+          "description": "Pressure ratio of the hopper after filling.",
+          "unit": "1",
+          "symbol": "F_f",
+          "symbol_latex": "F_{f}"
+        },
+        {
+          "name": "discharge_ratio",
+          "description": "Pressure ratio of the hopper while emptying.",
+          "unit": "1",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "mobilized_friction",
+          "description": "Friction coefficient that acts.",
+          "unit": "1",
+          "symbol": "μ_eff",
+          "symbol_latex": "\\mu_{eff}"
+        },
+        {
+          "name": "transition_pressure",
+          "description": "Vertical pressure at the top of the hopper with its factor.",
+          "unit": "kPa",
+          "symbol": "p_vft",
+          "symbol_latex": "p_{vft}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "steep if tan β < (1 − K)/(2·μ_h) = tan β_l; μ_eff = μ_h if steep, otherwise (1 − K)/(2·tan β)",
+          "latex": "\\text{steep if } \\tan \\beta < \\frac{1 - K}{2 \\mu_h} = \\tan \\beta_l, \\quad \\mu_{eff} = \\begin{cases} \\mu_h & \\text{steep} \\\\ \\dfrac{1 - K}{2 \\tan \\beta} & \\text{shallow} \\end{cases}"
+        },
+        {
+          "text": "p_v = γ·h_h/(n − 1)·[x/h_h − (x/h_h)^n] + p_vft·(x/h_h)^n, γ = ρ·g, p_vft = C_b·p_vf",
+          "latex": "p_v = \\frac{\\gamma h_h}{n - 1} \\left[ \\frac{x}{h_h} - \\left( \\frac{x}{h_h} \\right)^n \\right] + p_{vft} \\left( \\frac{x}{h_h} \\right)^n, \\quad \\gamma = \\rho g, \\quad p_{vft} = C_b p_{vf}"
+        },
+        {
+          "text": "F_f = 1 − 0.2/(1 + tan β/μ_eff), n_f = 1.6·μ_eff·cot β, p_nf = F_f·p_v,f, p_tf = μ_eff·p_nf",
+          "latex": "F_f = 1 - \\frac{0.2}{1 + \\tan \\beta / \\mu_{eff}}, \\quad n_f = 1.6 \\, \\mu_{eff} \\cot \\beta, \\quad p_{nf} = F_f p_{v,f}, \\quad p_{tf} = \\mu_{eff} p_{nf}"
+        },
+        {
+          "text": "F_e = (1 + sin φ_i·cos ε)/(1 − sin φ_i·cos(2β + ε)), ε = φ_w + arcsin(sin φ_w/sin φ_i), φ_w = arctan μ_h",
+          "latex": "F_e = \\frac{1 + \\sin \\varphi_i \\cos \\varepsilon}{1 - \\sin \\varphi_i \\cos (2 \\beta + \\varepsilon)}, \\quad \\varepsilon = \\varphi_w + \\arcsin \\frac{\\sin \\varphi_w}{\\sin \\varphi_i}, \\quad \\varphi_w = \\arctan \\mu_h"
+        },
+        {
+          "text": "n_e = 2·(F_e·μ_h·cot β + F_e) − 2, p_ne = F_e·p_v,e, p_te = μ_h·p_ne; a shallow hopper has the same loads as after filling",
+          "latex": "n_e = 2 (F_e \\mu_h \\cot \\beta + F_e) - 2, \\quad p_{ne} = F_e p_{v,e}, \\quad p_{te} = \\mu_h p_{ne}"
+        }
+      ],
+      "assumptions": [
+        "The hopper is a cone or a square pyramid with the outlet in the middle.",
+        "Emptying uses the reference method of 6.3.3 (Walker). Annex G has another one by Enstad."
+      ],
+      "limitations": [
+        "These are characteristic values. Partial factors, and the lower and upper values of the solid from Annex E, are up to you.",
+        "Wedge-shaped and long rectangular hoppers are not covered. Expression (6.8) as printed does not balance the forces for them.",
+        "Read in the edition of 2006 without later corrections. National annexes can differ.",
+        "Solids that hold air can act like a liquid and need 6.5. This page does not tell mass flow from funnel flow."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-4:2006, Eurocode 1 — Actions on structures — Silos and tanks",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2006,
+          "section": "6.1.1, 6.1.2, 6.3 and 6.4, expressions (6.1) to (6.9) and (6.16) to (6.30)",
+          "note": "Formulas read from a public PDF copy. The properties of the solids in Table E.1 are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/T-9301",
+        "mechanical/L-1304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/T-9303.yaml"
+      },
+      "name_zh": "料斗壁压力：装料与卸料（EN 1991-4）",
+      "keywords": [
+        "EN 1991-4 hopper pressure",
+        "silo hopper loads",
+        "steep or shallow hopper",
+        "Walker discharge pressure",
+        "cone pressure during emptying",
+        "料斗压力",
+        "筒仓漏斗壁压力",
+        "漏斗卸料压力",
+        "锥斗侧压力",
+        "pressure on the cone below a silo",
+        "料斗壁上的压力"
+      ],
+      "group": "silos",
+      "slug": "t-9303-hopper-pressure",
+      "guidance": "Use this for the cone or pyramid below a silo. Take the vertical pressure at the top of the hopper from the page on silo walls. Filling loads the bottom of the hopper most, emptying loads its top edge most, so check both. Smooth and steep walls carry the whole friction; a shallow hopper mobilizes only a part of it.",
+      "updated": "2026-12-23T05:19:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 524,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/524"
+            }
+          ]
+        }
+      ],
+      "featured_case": "T-9303-V1"
     },
     {
       "id": "mechanical/V-1001",

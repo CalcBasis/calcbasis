@@ -10,7 +10,8 @@ TANK_GROUPS = {
         "name_zh": "储罐容积与重量",
         "description": (
             "Diameter and height for a capacity, volume at a gauged level, working volume, alarm and fill "
-            "levels, volume of roofs and bottoms, mass of steel and liquid, and pressure on the ground."
+            "levels, volume of roofs and bottoms, the cheapest diameter and height, mass of steel and liquid, "
+            "and pressure on the ground."
         ),
     },
     "tank-shells": {
@@ -28,7 +29,8 @@ TANK_GROUPS = {
         "name_zh": "罐底",
         "description": (
             "Bottom plates, their slope, plate layout and weld length, the width of the annular plate under "
-            "the shell, and filling and settlement in the water test."
+            "the shell, filling and settlement in the water test, and the cycle life of the corner of hot "
+            "tanks."
         ),
     },
     "tank-foundations": {
@@ -53,8 +55,8 @@ TANK_GROUPS = {
         "name_zh": "浮顶",
         "description": (
             "Buoyancy and draft of pontoon and double-deck roofs with rain or flooded compartments, internal "
-            "floating roofs, roof drains, support legs, circulation vents and the rolling ladder, by API 650, "
-            "Appendices C and H."
+            "floating roofs, roof drains, support legs, circulation vents, automatic bleeder vents and the "
+            "rolling ladder, by API 650, Appendices C and H."
         ),
     },
     "tank-wind": {
@@ -92,6 +94,14 @@ TANK_GROUPS = {
             "shape tolerances, by API 653."
         ),
     },
+    "tank-heat": {
+        "name": "Heat and evaporation of tanks",
+        "name_zh": "储罐传热与蒸发",
+        "description": (
+            "Heat that leaks into tanks for cold liquids, the part of the liquid that boils off each day, and "
+            "the insulation for a target rate."
+        ),
+    },
     "tank-yards": {
         "name": "Dikes and tank spacing",
         "name_zh": "防火堤与储罐间距",
@@ -111,7 +121,10 @@ TANK_GROUPS = {
     "silos": {
         "name": "Silos and bins",
         "name_zh": "筒仓与料仓",
-        "description": ("Pressure of grain and powder on the walls and floor of a silo, for filling and emptying."),
+        "description": (
+            "Pressure of grain and powder on the walls and floor of a silo, and in the hopper below it, for "
+            "filling and emptying."
+        ),
     },
 }
 
@@ -213,6 +226,23 @@ TANKS = {
             r"m = (1 + f_a) (m_s + m_b + m_r + m_c)",
             r"m_L = G \rho_w A H, \quad m_1 = m + m_L, \quad m_2 = m + \rho_w A H, \quad \rho_w = 1000 \text{ kg/m}^3",
             r"q_0 = \frac{m g}{A}, \quad q_1 = \frac{\max(m_1, m_2) \, g}{A}",
+        ],
+    },
+    "mechanical/T-1007": {
+        "group": "tank-geometry",
+        "slug": "t-1007-economic-proportions",
+        "featured_case": "T-1007-V1",
+        "guidance": (
+            "Use this at the start of a project, when only the volume is known. A wide tank needs much bottom "
+            "and roof, a high tank needs a thick shell. Give the prices of bottom, roof and ground as "
+            "kilograms of finished shell steel for the same money. The price hardly changes near the best "
+            "point, so choose a diameter that suits the plates and the site."
+        ),
+        "formulas_latex": [
+            r"H = \frac{4V}{\pi D^2}, \quad t(z) = \max \left( t_{min}, \; \frac{g G z D}{2 S} + CA \right)",
+            r"M(D) = \rho \pi D \int_0^H t \, dz + (m_b + m_r) \frac{\pi}{4} D^2 \to \min \text{ at } D_0",
+            r"D = D_0 \text{ within } H \le H_{max}, \; D \le D_{max}, \quad \Delta = \frac{M(D)}{M(D_0)} - 1",
+            r"H_a = \sqrt[3]{\frac{V}{\pi} \left( \frac{m_b + m_r}{\rho t_{min}} \right)^2}, \quad H_b = \sqrt{\frac{(m_b + m_r) S}{\rho g G}}",
         ],
     },
     "mechanical/T-1101": {
@@ -526,6 +556,24 @@ TANKS = {
             r"L_1 = \sum_{\text{seams}} \sqrt{D_b^2 - 4 y^2}, \quad L_2 = \sum_i (N_i - 1) \, w_p, \quad L = L_1 + L_2",
             r"A_b = \frac{\pi}{4} D_b^2, \quad A_l = L c, \quad m_n = \rho t_b (A_b + A_l), \quad m_p = \rho t_b N w_p l_p",
             r"h_c = \frac{s D}{2}",
+        ],
+    },
+    "mechanical/T-3008": {
+        "group": "tank-bottoms",
+        "slug": "t-3008-hot-bottom-cycles",
+        "featured_case": "T-3008-V1",
+        "guidance": (
+            "Use this for tanks that are heated again and again, for example for asphalt, sulfur or heavy "
+            "fuel oil. The hot shell wants to grow and the bottom holds it back, so the corner bends each "
+            "time the tank is filled and heated. If too few cycles come out, use butt-welded annular plates, "
+            "a thinner annular plate or keep hot liquid in the tank."
+        ),
+        "formulas_latex": [
+            r"a_H = \frac{58 H G}{\sqrt{D t}}, \quad a_T = \frac{26.2 \, C T \sqrt{t}}{D^{1.5}}, \quad a_b = \frac{4.8 \, B S_y t_b^2}{(D t)^{1.5}}",
+            r"S = \frac{0.028 \, D^2 t_b^{0.25}}{t} \left( a_H + a_T - a_b - G \right) > 0",
+            r"N = \left( \frac{9700}{K S} \right)^{2.44}, \quad \eta = \frac{N_p}{N}",
+            r"K = \begin{cases} 4 & \text{fillet or lap welds} \\ 2 & \text{butt-welded annular plates, tested} \end{cases} \quad B = \begin{cases} 2 & \text{earth} \\ 4 & \text{concrete ringwall} \end{cases}",
+            r"H_s = 0.3 \sqrt{D t} \quad (H_s, D \text{ in ft}, \; t \text{ in in})",
         ],
     },
     "mechanical/T-3101": {
@@ -869,6 +917,24 @@ TANKS = {
             r"\lambda = \frac{K L}{r}, \quad r = \frac{\sqrt{d_o^2 + d_i^2}}{4}, \quad d_i = d_o - 2 t",
             r"F_e = \frac{\pi^2 E}{\lambda^2}, \quad F_{cr} = \begin{cases} 0.658^{F_y / F_e} F_y & F_y / F_e \le 2.25 \\ 0.877 F_e & F_y / F_e > 2.25 \end{cases}",
             r"P_a = \frac{F_{cr}}{1.67} \cdot \frac{\pi}{4} (d_o^2 - d_i^2), \quad \eta = \frac{P}{P_a}",
+        ],
+    },
+    "mechanical/T-4208": {
+        "group": "tank-floating-roofs",
+        "slug": "t-4208-bleeder-vents",
+        "featured_case": "T-4208-V1",
+        "guidance": (
+            "Use this for a floating roof that can come to rest on its legs. Below that level the space under "
+            "the roof must breathe: air comes in while the tank empties, and air and vapour leave while it "
+            "fills. Vents that are too small bend the deck or lift it. Enter the free area of the open vent "
+            "from the drawing of the maker."
+        ),
+        "formulas_latex": [
+            r"p_l = m_d g, \quad p_o = p_l \text{ if not given}",
+            r"A_{in} = \frac{Q_{in}}{C_d \sqrt{2 p_o / \rho_g}}, \quad A_{out} = \frac{Q_{out}}{C_d \sqrt{2 p_u / \rho_a}}, \quad A_{req} = \max(A_{in}, A_{out})",
+            r"n_{req} = \left\lceil \frac{A_{req}}{A_1} \right\rceil, \quad \eta = \frac{A_{req}}{n A_1}",
+            r"\Delta p_1 = \frac{\rho_g}{2} \left( \frac{Q_{in}}{C_d n A_1} \right)^2, \quad \Delta p_2 = \frac{\rho_a}{2} \left( \frac{Q_{out}}{C_d n A_1} \right)^2",
+            r"F_v = \Delta p_2 \frac{\pi}{4} D^2, \quad w = \frac{\max(Q_{in}, Q_{out})}{n A_1}",
         ],
     },
     "mechanical/T-4209": {
@@ -1619,6 +1685,23 @@ TANKS = {
             r"S_{ca} = \min(S_{cs}, \; M(N) \cdot 15\,000 \text{ psi}), \quad S_{ta} = \min(N(M), E) \, S_{ts}",
         ],
     },
+    "mechanical/T-9103": {
+        "group": "tank-heat",
+        "slug": "t-9103-cold-tank-boil-off",
+        "featured_case": "T-9103-V1",
+        "guidance": (
+            "Use this for a first size of the insulation of a tank for LNG, ammonia, ethylene or liquid "
+            "nitrogen, and for the gas that the compressor must take away. Heat always leaks in, and all of "
+            "it boils liquid. Compare the three parts: a wide tank gets most heat through roof and bottom. "
+            "Add heat from pumps and cold bridges as extra heat."
+        ),
+        "formulas_latex": [
+            r"Q_w = \frac{2 \pi k_w H_s (T_w - T_L)}{\ln (1 + 2 s_w / D)}",
+            r"Q_r = k_r \frac{\pi}{4} D^2 \frac{T_r - T_L}{s_r}, \quad Q_b = k_b \frac{\pi}{4} D^2 \frac{T_b - T_L}{s_b}",
+            r"Q = Q_w + Q_r + Q_b + Q_x, \quad m_v = \frac{Q}{r}, \quad m_L = 1000 \, G \frac{\pi}{4} D^2 H_L",
+            r"b = \frac{24 \text{ h} \cdot m_v}{m_L}, \quad b(f s_w, f s_r, f s_b) = b_t",
+        ],
+    },
     "mechanical/T-9105": {
         "group": "tank-shells",
         "slug": "t-9105-sphere-zones",
@@ -1655,12 +1738,32 @@ TANKS = {
             r"F_b = \begin{cases} G_t & h / D \le 2 \\ P_v(h) \, \frac{\pi}{4} D^2 & h / D > 2 \end{cases}, \quad G_t = W g h \, \frac{\pi}{4} D^2",
         ],
     },
+    "mechanical/T-9303": {
+        "group": "silos",
+        "slug": "t-9303-hopper-pressure",
+        "featured_case": "T-9303-V1",
+        "guidance": (
+            "Use this for the cone or pyramid below a silo. Take the vertical pressure at the top of the "
+            "hopper from the page on silo walls. Filling loads the bottom of the hopper most, emptying loads "
+            "its top edge most, so check both. Smooth and steep walls carry the whole friction; a shallow "
+            "hopper mobilizes only a part of it."
+        ),
+        "formulas_latex": [
+            r"\text{steep if } \tan \beta < \frac{1 - K}{2 \mu_h} = \tan \beta_l, \quad \mu_{eff} = \begin{cases} \mu_h & \text{steep} \\ \dfrac{1 - K}{2 \tan \beta} & \text{shallow} \end{cases}",
+            r"p_v = \frac{\gamma h_h}{n - 1} \left[ \frac{x}{h_h} - \left( \frac{x}{h_h} \right)^n \right] + p_{vft} \left( \frac{x}{h_h} \right)^n, \quad \gamma = \rho g, \quad p_{vft} = C_b p_{vf}",
+            r"F_f = 1 - \frac{0.2}{1 + \tan \beta / \mu_{eff}}, \quad n_f = 1.6 \, \mu_{eff} \cot \beta, \quad p_{nf} = F_f p_{v,f}, \quad p_{tf} = \mu_{eff} p_{nf}",
+            r"F_e = \frac{1 + \sin \varphi_i \cos \varepsilon}{1 - \sin \varphi_i \cos (2 \beta + \varepsilon)}, \quad \varepsilon = \varphi_w + \arcsin \frac{\sin \varphi_w}{\sin \varphi_i}, \quad \varphi_w = \arctan \mu_h",
+            r"n_e = 2 (F_e \mu_h \cot \beta + F_e) - 2, \quad p_{ne} = F_e p_{v,e}, \quad p_{te} = \mu_h p_{ne}",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
 TANK_SYMBOLS = {
+    "A_in": r"A_{in}",
     "A_max": r"A_{max}",
     "A_min": r"A_{min}",
+    "A_out": r"A_{out}",
     "A_req": r"A_{req}",
     "A_s/A": r"A_s / A",
     "A_st": r"A_{st}",
@@ -1670,6 +1773,7 @@ TANK_SYMBOLS = {
     "C_net": r"C_{net}",
     "D_LR": r"D_{LR}",
     "D_LS": r"D_{LS}",
+    "D_max": r"D_{max}",
     "E_min": r"E_{min}",
     "F_EXX": r"F_{EXX}",
     "F_by": r"F_{by}",
@@ -1707,7 +1811,9 @@ TANK_SYMBOLS = {
     "P_h,f": r"P_{h,f}",
     "P_max": r"P_{max}",
     "Q_end": r"Q_{end}",
+    "Q_in": r"Q_{in}",
     "Q_max": r"Q_{max}",
+    "Q_out": r"Q_{out}",
     "RT_bc": r"RT_{bc}",
     "RT_ip": r"RT_{ip}",
     "RT_req": r"RT_{req}",
@@ -1748,8 +1854,17 @@ TANK_SYMBOLS = {
     "h_req": r"h_{req}",
     "h_smin": r"h_{smin}",
     "n_min": r"n_{min}",
+    "n_req": r"n_{req}",
     "p_max": r"p_{max}",
     "p_min": r"p_{min}",
+    "p_ne": r"p_{ne}",
+    "p_nf": r"p_{nf}",
+    "p_te": r"p_{te}",
+    "p_tf": r"p_{tf}",
+    "p_v,e": r"p_{v,e}",
+    "p_v,f": r"p_{v,f}",
+    "p_vf": r"p_{vf}",
+    "p_vft": r"p_{vft}",
     "r_min": r"r_{min}",
     "r_r/D": r"r_r / D",
     "r_ts": r"r_{ts}",
@@ -1769,6 +1884,7 @@ TANK_SYMBOLS = {
     "w_AB": r"w_{AB}",
     "w_int": r"w_{int}",
     "z_0i": r"z_{0i}",
+    "Δ": r"\Delta",
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
     "ΔT": r"\Delta T",
@@ -1779,6 +1895,8 @@ TANK_SYMBOLS = {
     "Δ_2": r"\Delta_2",
     "Δ_2a": r"\Delta_{2a}",
     "Δh": r"\Delta h",
+    "Δp_1": r"\Delta p_1",
+    "Δp_2": r"\Delta p_2",
     "Δp_F": r"\Delta p_F",
     "Δp_V": r"\Delta p_V",
     "Δs": r"\Delta s",
@@ -1786,6 +1904,8 @@ TANK_SYMBOLS = {
     "Δt": r"\Delta t",
     "Δx": r"\Delta x",
     "α": r"\alpha",
+    "β": r"\beta",
+    "β_l": r"\beta_l",
     "δ_s": r"\delta_s",
     "η": r"\eta",
     "η_1": r"\eta_1",
@@ -1799,11 +1919,15 @@ TANK_SYMBOLS = {
     "λ": r"\lambda",
     "λ_w": r"\lambda_w",
     "μ": r"\mu",
+    "μ_eff": r"\mu_{eff}",
+    "μ_h": r"\mu_h",
     "μ_req": r"\mu_{req}",
     "ν": r"\nu",
     "ρ": r"\rho",
+    "ρ_a": r"\rho_a",
     "ρ_c": r"\rho_c",
     "ρ_d": r"\rho_d",
+    "ρ_g": r"\rho_g",
     "ρ_s": r"\rho_s",
     "ρ_w": r"\rho_w",
     "σ": r"\sigma",
@@ -1822,5 +1946,7 @@ TANK_SYMBOLS = {
     "τ": r"\tau",
     "τ_25": r"\tau_{25}",
     "φ": r"\varphi",
+    "φ_i": r"\varphi_i",
+    "φ_s": r"\varphi_s",
     "ψ": r"\psi",
 }
