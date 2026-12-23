@@ -1,0 +1,187 @@
+calculation: mechanical/G-7712
+cases:
+- id: G-7712-V1
+  title: Stability alone, allowable stress
+  kind: hand_calculation
+  source: The stiffness of a diagonal, E·A·cos²α/L, must be four times P/h.
+  inputs:
+    gravity_load: 120 kip
+    frame_width: 96 in
+    frame_height: 108 in
+    design_basis: ASD
+    brace_stress: 19.8 ksi
+    lateral_force: 0 kip
+    elastic_modulus: 29500.0 ksi
+    brace_area: 0.2 in^2
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 31.8212
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 0.246615
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_area:
+        value: 31.8212
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strength_area:
+        value: 23.5417
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stability_force:
+        value: 3.21382
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_force:
+        value: 3.21382
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 3670.28
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7712-V2
+  title: With wind, factored
+  kind: hand_calculation
+  source: The strength governs.
+  inputs:
+    gravity_load: 160 kip
+    frame_width: 120 in
+    frame_height: 108 in
+    design_basis: LRFD
+    brace_stress: 31.35 ksi
+    lateral_force: 5 kip
+    elastic_modulus: 29500.0 ksi
+    brace_area: 0.3 in^2
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 156.152
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 0.806788
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_area:
+        value: 25.2785
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strength_area:
+        value: 156.152
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stability_force:
+        value: 3.83006
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_force:
+        value: 33.7524
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 4100.66
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7712-V3
+  title: Narrow bay, small strap
+  kind: boundary
+  source: Warning brace_too_small.
+  inputs:
+    gravity_load: 300 kip
+    frame_width: 48 in
+    frame_height: 108 in
+    design_basis: ASD
+    brace_stress: 19.8 ksi
+    lateral_force: 0 kip
+    elastic_modulus: 29500.0 ksi
+    brace_area: 0.1 in^2
+  expect:
+    warnings:
+    - brace_too_small
+    results:
+      needed_area:
+        value: 174.109
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 2.6987
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_area:
+        value: 174.109
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strength_area:
+        value: 96.2741
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stability_force:
+        value: 13.143
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_force:
+        value: 13.143
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 3001.93
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7712-V4
+  title: Area just enough
+  kind: boundary
+  source: Square bay without wind, no area entered.
+  inputs:
+    gravity_load: 100 kip
+    frame_width: 100 in
+    frame_height: 100 in
+    design_basis: LRFD
+    brace_stress: 31.35 ksi
+    lateral_force: 0 kip
+    elastic_modulus: 29500.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 16.5159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stiffness_area:
+        value: 16.5159
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strength_area:
+        value: 11.6414
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stability_force:
+        value: 2.51629
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_force:
+        value: 2.51629
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 3592.1
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7712-V5
+  title: Bay without width
+  kind: reject
+  source: A bay has a width.
+  inputs:
+    gravity_load: 100 kip
+    frame_width: 0 in
+    frame_height: 100 in
+    design_basis: LRFD
+    brace_stress: 31.35 ksi
+    lateral_force: 0 kip
+    elastic_modulus: 29500.0 ksi
+  expect_error: out_of_scope

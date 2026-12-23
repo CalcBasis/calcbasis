@@ -12262,4 +12262,66 @@ STEEL = {
             r"\eta_c = \frac{T_b}{N_c}",
         ],
     },
+    "mechanical/G-7709": {
+        "group": "steel-cold-formed",
+        "slug": "g-7709-veneer-stud-wall",
+        "featured_case": "G-7709-V1",
+        "guidance": (
+            "Deflection governs most of these walls. Choose the stud for L/600 first, then read the capacity that the anchors need."
+        ),
+        "formulas_latex": [
+            r"M_s = \frac{W_d s L^2}{8}, \quad M_a = \frac{k_w F_y S_x}{1.67}",
+            r"\delta = \frac{5 W_d s L^4}{384 E_s I_s}, \quad \delta_a = \frac{L}{600}",
+            r"W_{cr} = 0.001644 \left( \frac{t_n}{L} \right)^2, \quad I_b = \frac{s t_b^3}{12}",
+            r"W_{tot} = W_{cr} \frac{E_b I_b + E_s I_s}{E_b I_b}",
+            r"W_{tot} \le W_d \text{: } A_{max} = \frac{W_{cr} L s}{2}",
+            r"W_{tot} > W_d \text{: } A_{max} = \frac{W_d L s}{2} \cdot \frac{E_b I_b}{E_b I_b + E_s I_s}",
+            r"A_{seis} = 2 S_{DS} V_w A_r",
+            r"\begin{aligned} A_{cap} &= 1.25 \max(A_{max}; A_{seis}) \quad (K \le 350 \text{ N/mm}) \\ A_{cap} &= 2 \max(A_{max}; A_{seis}) \quad (K > 350 \text{ N/mm}) \end{aligned}",
+        ],
+    },
+    "mechanical/G-7710": {
+        "group": "steel-cold-formed",
+        "slug": "g-7710-slip-track",
+        "featured_case": "G-7710-V1",
+        "guidance": (
+            "Take the gap from the deflection of the floor above plus some reserve. A double track is worth it when the gap is large."
+        ),
+        "formulas_latex": [
+            r"\text{single: } b_e = \min \left( s; W_s + \frac{2 (e + D)}{\tan 30^\circ} \right)",
+            r"\text{double: } b_e = s",
+            r"t_r = \sqrt{\frac{7.5338 P e}{F_y b_e}} \ge t_s",
+            r"P_a = \frac{t^2 F_y b_e}{7.5338 e}, \quad \eta = \frac{P}{P_a}",
+        ],
+    },
+    "mechanical/G-7711": {
+        "group": "steel-cold-formed",
+        "slug": "g-7711-joist-floor-walking",
+        "featured_case": "G-7711-V1",
+        "guidance": (
+            "Use it in the first layout of a floor in a house. A thicker board often helps as much as a deeper joist."
+        ),
+        "formulas_latex": [
+            r"\delta_1 = \frac{F L^3}{48 E I}, \quad F = 1.134 \text{ kN}",
+            r"D_x = \frac{E_c t^3}{12}, \quad D_y = \frac{E I}{S}, \quad x_o = 1.06 \left( \frac{D_x}{D_y} \right)^{0.25} L",
+            r"N_e = 1 + 2 \sum_{x_i < x_o} \cos \frac{\pi x_i}{2 x_o}, \quad x_i = i S",
+            r"\delta_o = \frac{\delta_1}{N_e}",
+            r"y_c = \frac{37.32}{L^{1.3}} \ \text{(inches)}",
+            r"\eta = \frac{\delta_o}{y_c}",
+        ],
+    },
+    "mechanical/G-7712": {
+        "group": "steel-cold-formed",
+        "slug": "g-7712-stud-wall-brace",
+        "featured_case": "G-7712-V1",
+        "guidance": (
+            "Use it for the walls of a light steel building where wind and earthquake are small and the gravity load still has to stay upright."
+        ),
+        "formulas_latex": [
+            r"L = \sqrt{B^2 + h^2}, \quad F_{br} = \frac{0.004 P L}{B}",
+            r"A_b = \frac{C P L^3}{E h B^2}, \quad C = 4 \ \text{(ASD)}, \ 2.67 \ \text{(LRFD)}",
+            r"F = F_{br} + \frac{H L}{B}",
+            r"A_s = \frac{F}{f_d}, \quad A_r = \max(A_b; A_s), \quad \eta = \frac{A_r}{A}",
+        ],
+    },
 }

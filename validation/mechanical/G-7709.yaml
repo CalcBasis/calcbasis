@@ -1,0 +1,295 @@
+calculation: mechanical/G-7709
+cases:
+- id: G-7709-V1
+  title: Design example of the manual
+  kind: published
+  source: 'TI 809-07 in UFC 3-310-07A (2006), Chapter 4, paragraph 6, pages 4-7 to 4-9: 37.3 lb/ft, stud moment
+    672 ft·lb, allowable 2359 ft·lb with the wind increase, deflection 0.189 in against 0.240 in. The veneer stiffness
+    is chosen here.'
+  inputs:
+    wind_pressure: 1.3406472514494032 kPa
+    wall_span: 12 ft
+    stud_spacing: 16 in
+    stud_modulus: 1.077 in^3
+    stud_inertia: 3.167 in^4
+    stud_yield: 33000.0 psi
+    elastic_modulus: 29000000.0 psi
+    stress_increase: 1.33
+    veneer_nominal_thickness: 4 in
+    veneer_thickness: 3.625 in
+    veneer_modulus: 2400000.0 psi
+    veneer_weight: 0.0 kPa
+    spectral_acceleration: 0
+    anchor_area: 1.7777777777777777 ft^2
+    anchor_stiffness: 1.5 kip/in
+  expect:
+    no_warnings: true
+    results:
+      stud_use:
+        value: 0.284896
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.790218
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_moment:
+        value: 0.91111
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 3.19805
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection:
+        value: 4.81717
+        unit: mm
+        rel_tol: 1.0e-05
+      cracking_pressure:
+        value: 1.26852
+        unit: kPa
+        rel_tol: 1.0e-05
+      wall_cracking_pressure:
+        value: 2.03283
+        unit: kPa
+        rel_tol: 1.0e-05
+      wind_anchor_force:
+        value: 0.621771
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_anchor_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      anchor_capacity:
+        value: 0.777214
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 6.096
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7709-V2
+  title: Strong wind, cracked veneer
+  kind: hand_calculation
+  source: The veneer cracks, so its cracking load goes through the anchors. Warnings veneer_cracks and studs_too_weak.
+  inputs:
+    wind_pressure: 2.8728155388201495 kPa
+    wall_span: 14 ft
+    stud_spacing: 16 in
+    stud_modulus: 1.077 in^3
+    stud_inertia: 3.167 in^4
+    stud_yield: 33000.0 psi
+    elastic_modulus: 29000000.0 psi
+    stress_increase: 1.0
+    veneer_nominal_thickness: 4 in
+    veneer_thickness: 3.5 in
+    veneer_modulus: 2000000.0 psi
+    veneer_weight: 0.0 kPa
+    spectral_acceleration: 0
+    anchor_area: 2 ft^2
+    anchor_stiffness: 3.0 kip/in
+  expect:
+    warnings:
+    - studs_too_weak
+    - veneer_cracks
+    results:
+      stud_use:
+        value: 1.10516
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 2.68894
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_moment:
+        value: 2.6574
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 2.40455
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection:
+        value: 19.1237
+        unit: mm
+        rel_tol: 1.0e-05
+      cracking_pressure:
+        value: 0.931973
+        unit: kPa
+        rel_tol: 1.0e-05
+      wall_cracking_pressure:
+        value: 1.68062
+        unit: kPa
+        rel_tol: 1.0e-05
+      wind_anchor_force:
+        value: 0.808109
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_anchor_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      anchor_capacity:
+        value: 1.61622
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 7.112
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7709-V3
+  title: Earthquake governs the anchor
+  kind: hand_calculation
+  source: Stiff anchor, factor 2.
+  inputs:
+    wind_pressure: 0.57456310776403 kPa
+    wall_span: 10 ft
+    stud_spacing: 24 in
+    stud_modulus: 0.8 in^3
+    stud_inertia: 2.3 in^4
+    stud_yield: 33000.0 psi
+    elastic_modulus: 29000000.0 psi
+    stress_increase: 1.0
+    veneer_nominal_thickness: 4 in
+    veneer_thickness: 3.625 in
+    veneer_modulus: 2400000.0 psi
+    veneer_weight: 1.915210359213433 kPa
+    spectral_acceleration: 1.0
+    anchor_area: 4 ft^2
+    anchor_stiffness: 2.5 kip/in
+  expect:
+    no_warnings: true
+    results:
+      stud_use:
+        value: 0.227727
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.404798
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_moment:
+        value: 0.406745
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 1.78611
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.05637
+        unit: mm
+        rel_tol: 1.0e-05
+      cracking_pressure:
+        value: 1.82667
+        unit: kPa
+        rel_tol: 1.0e-05
+      wall_cracking_pressure:
+        value: 2.35953
+        unit: kPa
+        rel_tol: 1.0e-05
+      wind_anchor_force:
+        value: 0.413238
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_anchor_force:
+        value: 1.42343
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_capacity:
+        value: 2.84686
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 5.08
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7709-V4
+  title: Deflection just at the limit
+  kind: boundary
+  source: The wind pressure is chosen to give L/600.
+  inputs:
+    wind_pressure: 1.6965534820721386 kPa
+    wall_span: 12 ft
+    stud_spacing: 16 in
+    stud_modulus: 1.077 in^3
+    stud_inertia: 3.167 in^4
+    stud_yield: 33000.0 psi
+    elastic_modulus: 29000000.0 psi
+    stress_increase: 1.0
+    veneer_nominal_thickness: 4 in
+    veneer_thickness: 3.625 in
+    veneer_modulus: 2400000.0 psi
+    veneer_weight: 0.0 kPa
+    spectral_acceleration: 0
+    anchor_area: 2 ft^2
+    anchor_stiffness: 1.0 kip/in
+  expect:
+    no_warnings: true
+    results:
+      stud_use:
+        value: 0.479502
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_moment:
+        value: 1.15299
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stud_resistance:
+        value: 2.40455
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection:
+        value: 6.096
+        unit: mm
+        rel_tol: 1.0e-05
+      cracking_pressure:
+        value: 1.26852
+        unit: kPa
+        rel_tol: 1.0e-05
+      wall_cracking_pressure:
+        value: 2.03283
+        unit: kPa
+        rel_tol: 1.0e-05
+      wind_anchor_force:
+        value: 0.786835
+        unit: kN
+        rel_tol: 1.0e-05
+      seismic_anchor_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      anchor_capacity:
+        value: 0.983544
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 6.096
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7709-V5
+  title: No veneer thickness
+  kind: reject
+  source: A veneer has a thickness.
+  inputs:
+    wind_pressure: 1.3406472514494032 kPa
+    wall_span: 12 ft
+    stud_spacing: 16 in
+    stud_modulus: 1.077 in^3
+    stud_inertia: 3.167 in^4
+    stud_yield: 33000.0 psi
+    elastic_modulus: 29000000.0 psi
+    stress_increase: 1.0
+    veneer_nominal_thickness: 4 in
+    veneer_thickness: 0 in
+    veneer_modulus: 2400000.0 psi
+    veneer_weight: 0.0 kPa
+    spectral_acceleration: 0
+    anchor_area: 1.7777777777777777 ft^2
+    anchor_stiffness: 1.5 kip/in
+  expect_error: out_of_scope

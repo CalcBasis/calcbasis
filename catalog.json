@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2224,
+    "available": 2228,
     "hosted": 294,
     "planned": 0
   },
@@ -278422,7 +278422,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7705-strap-shear-panel",
       "guidance": "Start here for a strap-braced stud wall. The greatest shear from this page loads the columns, the strap ends and the anchors.",
-      "updated": "2026-12-23T07:10:16+00:00",
+      "updated": "2026-12-23T07:11:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -278972,7 +278972,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7706-strap-panel-column",
       "guidance": "Take the section values of the stud pack from the maker or from a section calculation, with the bending in the plane of the wall first.",
-      "updated": "2026-12-23T07:10:16+00:00",
+      "updated": "2026-12-23T07:11:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -279423,7 +279423,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7707-strap-panel-connection",
       "guidance": "Count first with the screw data of the maker, then draw the pattern and enter the net areas along the line where the strap would tear.",
-      "updated": "2026-12-23T07:10:16+00:00",
+      "updated": "2026-12-23T07:11:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -280075,7 +280075,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7708-strap-panel-anchor",
       "guidance": "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold.",
-      "updated": "2026-12-23T07:10:16+00:00",
+      "updated": "2026-12-23T07:11:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -280092,6 +280092,1214 @@
         }
       ],
       "featured_case": "G-7708-V1"
+    },
+    {
+      "id": "mechanical/G-7709",
+      "name": "Steel stud wall behind a masonry veneer: stud strength, L/600 deflection and anchor force, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of the non-bearing steel studs that hold a brick veneer against wind, with the strict deflection limit for brick, the wind pressure at which the veneer cracks and the capacity that each veneer anchor needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_pressure",
+          "description": "Service wind pressure on the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_d",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "W_{d}"
+        },
+        {
+          "name": "wall_span",
+          "description": "Vertical span of the studs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "stud_spacing",
+          "description": "Spacing of the studs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "stud_modulus",
+          "description": "Effective section modulus of one stud.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S_x"
+        },
+        {
+          "name": "stud_inertia",
+          "description": "Second moment of area of one stud.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "stud_yield",
+          "description": "Yield strength of the studs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the studs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Manual, design example.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        },
+        {
+          "name": "stress_increase",
+          "description": "Increase of the allowable stress for wind. The manual uses 1.33.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.34,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No increase, as current codes have it.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "veneer_nominal_thickness",
+          "description": "Nominal thickness of the veneer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "veneer_thickness",
+          "description": "Real thickness of the veneer, for its stiffness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "veneer_modulus",
+          "description": "Modulus of elasticity of the masonry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{b}"
+        },
+        {
+          "name": "veneer_weight",
+          "description": "Weight of the veneer per wall area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_w",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No earthquake load on the anchors.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "spectral_acceleration",
+          "description": "Design spectral response acceleration for short periods, as a multiple of g.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_DS",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No earthquake load on the anchors.",
+            "unit": "1"
+          },
+          "symbol_latex": "S_{DS}"
+        },
+        {
+          "name": "anchor_area",
+          "description": "Wall area for one anchor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_r",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "anchor_stiffness",
+          "description": "Stiffness of one anchor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "K"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stud_use",
+          "description": "Stud moment over the allowable moment. At most 1.",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "deflection_use",
+          "description": "Deflection over L/600. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "stud_moment",
+          "description": "Moment in one stud. It takes the whole wind load.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "stud_resistance",
+          "description": "Allowable moment of one stud.",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection of the stud at mid-height.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "cracking_pressure",
+          "description": "Pressure on the veneer alone when it cracks.",
+          "unit": "kPa",
+          "symbol": "W_cr",
+          "symbol_latex": "W_{\\mathrm{cr}}"
+        },
+        {
+          "name": "wall_cracking_pressure",
+          "description": "Pressure on the whole wall when the veneer cracks.",
+          "unit": "kPa",
+          "symbol": "W_tot",
+          "symbol_latex": "W_{\\mathrm{tot}}"
+        },
+        {
+          "name": "wind_anchor_force",
+          "description": "Greatest anchor force from wind.",
+          "unit": "kN",
+          "symbol": "A_max",
+          "symbol_latex": "A_{max}"
+        },
+        {
+          "name": "seismic_anchor_force",
+          "description": "Anchor force from the earthquake.",
+          "unit": "kN",
+          "symbol": "A_seis",
+          "symbol_latex": "A_{\\mathrm{seis}}"
+        },
+        {
+          "name": "anchor_capacity",
+          "description": "Tested capacity that the anchor needs, in tension and compression.",
+          "unit": "kN",
+          "symbol": "A_cap",
+          "symbol_latex": "A_{\\mathrm{cap}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "deflection_limit",
+          "description": "Greatest deflection allowed.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_s = W_d·s·L²/8; M_a = k_w·F_y·S_x/1.67",
+          "latex": "M_s = \\frac{W_d s L^2}{8}, \\quad M_a = \\frac{k_w F_y S_x}{1.67}"
+        },
+        {
+          "text": "δ = 5·W_d·s·L⁴/(384·E_s·I_s); δ_a = L/600",
+          "latex": "\\delta = \\frac{5 W_d s L^4}{384 E_s I_s}, \\quad \\delta_a = \\frac{L}{600}"
+        },
+        {
+          "text": "W_cr = 0.001644·(t_n/L)², in kPa, mm and m; I_b = s·t_b³/12",
+          "latex": "W_{cr} = 0.001644 \\left( \\frac{t_n}{L} \\right)^2, \\quad I_b = \\frac{s t_b^3}{12}"
+        },
+        {
+          "text": "W_tot = W_cr·(E_b·I_b + E_s·I_s)/(E_b·I_b)",
+          "latex": "W_{tot} = W_{cr} \\frac{E_b I_b + E_s I_s}{E_b I_b}"
+        },
+        {
+          "text": "W_tot ≤ W_d: A_max = W_cr·L·s/2",
+          "latex": "W_{tot} \\le W_d \\text{: } A_{max} = \\frac{W_{cr} L s}{2}"
+        },
+        {
+          "text": "W_tot > W_d: A_max = W_d·L·s/2·E_b·I_b/(E_b·I_b + E_s·I_s)",
+          "latex": "W_{tot} > W_d \\text{: } A_{max} = \\frac{W_d L s}{2} \\cdot \\frac{E_b I_b}{E_b I_b + E_s I_s}"
+        },
+        {
+          "text": "A_seis = 2·S_DS·V_w·A_r",
+          "latex": "A_{seis} = 2 S_{DS} V_w A_r"
+        },
+        {
+          "text": "A_cap = 1.25·max(A_max; A_seis) if K ≤ 350 N/mm, otherwise 2·max(A_max; A_seis)",
+          "latex": "\\begin{aligned} A_{cap} &= 1.25 \\max(A_{max}; A_{seis}) \\quad (K \\le 350 \\text{ N/mm}) \\\\ A_{cap} &= 2 \\max(A_{max}; A_{seis}) \\quad (K > 350 \\text{ N/mm}) \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The studs span freely between floor and head, and carry no weight.",
+        "The studs take the whole wind load, although the veneer helps before it cracks."
+      ],
+      "limitations": [
+        "The allowable moment has no check of buckling between the bridging rows, so both flanges need sheathing or bridging.",
+        "The metric factor of 2,000,000 that the manual prints for the seismic anchor force does not agree with the US one. Here the US value of 2 is used in plain units.",
+        "The rule for the anchors comes from tests with clay brick.",
+        "The end reaction of the stud also loads the track. See G-7710.",
+        "The document dates from 1998 and is marked as cancelled. Compare the result with the current code and the data of the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 4, paragraphs 4 and 6, equations 4-1 and 4-4 to 4-20, pages 4-5 to 4-9",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7710",
+        "mechanical/G-7125"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7709.yaml"
+      },
+      "name_zh": "砖饰面后的轻钢龙骨外墙：龙骨强度、L/600 挠度与拉结件（TI 809-07）",
+      "keywords": [
+        "brick veneer steel stud wall",
+        "masonry veneer anchor capacity",
+        "L/600 stud deflection veneer",
+        "veneer cracking wind load steel stud backup",
+        "砖饰面 轻钢龙骨 外墙 挠度",
+        "砌体饰面 拉结件 承载力",
+        "L/600 龙骨 挠度限值 砖饰面"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7709-veneer-stud-wall",
+      "guidance": "Deflection governs most of these walls. Choose the stud for L/600 first, then read the capacity that the anchors need.",
+      "updated": "2026-12-23T07:15:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7709-V1"
+    },
+    {
+      "id": "mechanical/G-7710",
+      "name": "Deflection track (slip track) of a steel stud wall: flange thickness for the wind reaction, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of the top track that lets the floor above move while it still holds the studs against wind, for single and double tracks, with the effective width of the track flange.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reaction",
+          "description": "Service wind reaction at the head of one stud.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "gap",
+          "description": "Gap that the track must bridge, the movement of the floor with some reserve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "track_system",
+          "description": "single: the stud ends in the track itself. double: an inner track holds the studs.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single",
+            "double"
+          ]
+        },
+        {
+          "name": "stud_spacing",
+          "description": "Spacing of the studs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "stud_flange",
+          "description": "Width of the stud flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 41.3,
+            "reason": "Common stud, 1 5/8 in.",
+            "unit": "mm"
+          },
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "overlap",
+          "description": "Depth over which stud and track overlap below the gap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 31.75,
+            "reason": "Manual, 1.25 in.",
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "track_yield",
+          "description": "Yield strength of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "track_thickness",
+          "description": "Base metal thickness of a chosen track. Entered: it is checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stud_thickness",
+          "description": "Base metal thickness of the studs. Entered: the track is made no thinner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_thickness",
+          "description": "Smallest base metal thickness of the track.",
+          "unit": "mm",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "effective_width",
+          "description": "Width of the track flange that carries one stud.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_e"
+        },
+        {
+          "name": "use",
+          "description": "Reaction over the allowable one. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "allowable_reaction",
+          "description": "Allowable reaction of the chosen track.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "single: b_e = min(s; W_s + 2·(e + D)/tan 30°)",
+          "latex": "\\text{single: } b_e = \\min \\left( s; W_s + \\frac{2 (e + D)}{\\tan 30^\\circ} \\right)"
+        },
+        {
+          "text": "double: b_e = s",
+          "latex": "\\text{double: } b_e = s"
+        },
+        {
+          "text": "t_r = √(7.5338·P·e/(F_y·b_e)) ≥ t_s",
+          "latex": "t_r = \\sqrt{\\frac{7.5338 P e}{F_y b_e}} \\ge t_s"
+        },
+        {
+          "text": "P_a = t²·F_y·b_e/(7.5338·e); η = P/P_a",
+          "latex": "P_a = \\frac{t^2 F_y b_e}{7.5338 e}, \\quad \\eta = \\frac{P}{P_a}"
+        }
+      ],
+      "assumptions": [
+        "The flange of the track bends like a cantilever over the gap.",
+        "The studs do not stand at the end of the track."
+      ],
+      "limitations": [
+        "For a single track, the width is limited here to the stud spacing. The manual does not say so.",
+        "The factor 7.5338 works with service loads. Do not enter a factored reaction.",
+        "The fasteners of the track to the structure need their own check. See G-7127 for driven pins.",
+        "AISI S240 has other rules for this track.",
+        "The document dates from 1998 and is marked as cancelled. Compare the result with the current code and the data of the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 4, paragraph 4, equations 4-2 and 4-3, Figure 4-1, page 4-5",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7709",
+        "mechanical/G-7125",
+        "mechanical/G-7127"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7710.yaml"
+      },
+      "name_zh": "轻钢龙骨墙的滑动顶龙骨：风荷载反力下的翼缘厚度",
+      "keywords": [
+        "slip track thickness steel stud",
+        "deflection track gap wind reaction",
+        "double track slip joint stud wall",
+        "deep leg track flange bending",
+        "滑动顶龙骨 厚度 轻钢隔墙",
+        "天地龙骨 变形缝 翼缘 抗弯",
+        "双层顶龙骨 风荷载 反力"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7710-slip-track",
+      "guidance": "Take the gap from the deflection of the floor above plus some reserve. A double track is worth it when the gap is large.",
+      "updated": "2026-12-23T07:15:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7710-V1"
+    },
+    {
+      "id": "mechanical/G-7711",
+      "name": "Light steel joist floor: walking comfort from the deflection under a point load, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Quick vibration check of a residential floor on cold-formed steel joists: deflection of the floor under 1.13 kN at mid-span, shared by the joists that act together, against the critical value for the span.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "joist_spacing",
+          "description": "Spacing of the joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "joist_inertia",
+          "description": "Second moment of area of one joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the joists.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 203395.0,
+            "reason": "Manual, 29,500 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "board_thickness",
+          "description": "Thickness of the floor board.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "board_modulus",
+          "description": "Modulus of elasticity of the floor board across the joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "joists_each_side",
+          "description": "Joists on each side of the middle one. Leave out for a wide floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Deflection of the floor over the critical one. Below 1 is good, up to 1.1 is marginal.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "floor_deflection",
+          "description": "Deflection of the floor under the point load.",
+          "unit": "mm",
+          "symbol": "δ_o",
+          "symbol_latex": "\\delta_o"
+        },
+        {
+          "name": "critical_deflection",
+          "description": "Critical deflection for this span.",
+          "unit": "mm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "effective_joists",
+          "description": "Number of joists that act together.",
+          "unit": "1",
+          "symbol": "N_e",
+          "symbol_latex": "N_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "joist_deflection",
+          "description": "Deflection of one joist alone.",
+          "unit": "mm",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "effective_reach",
+          "description": "Distance from the middle joist to the edge of the part that helps.",
+          "unit": "mm",
+          "symbol": "x_o",
+          "symbol_latex": "x_{o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_1 = F·L³/(48·E·I); F = 1.134 kN (255 lb)",
+          "latex": "\\delta_1 = \\frac{F L^3}{48 E I}, \\quad F = 1.134 \\text{ kN}"
+        },
+        {
+          "text": "D_x = E_c·t³/12; D_y = E·I/S; x_o = 1.06·(D_x/D_y)^0.25·L",
+          "latex": "D_x = \\frac{E_c t^3}{12}, \\quad D_y = \\frac{E I}{S}, \\quad x_o = 1.06 \\left( \\frac{D_x}{D_y} \\right)^{0.25} L"
+        },
+        {
+          "text": "N_e = 1 + 2·Σ cos(π·x_i/(2·x_o)); x_i = i·S < x_o",
+          "latex": "N_e = 1 + 2 \\sum_{x_i < x_o} \\cos \\frac{\\pi x_i}{2 x_o}, \\quad x_i = i S"
+        },
+        {
+          "text": "δ_o = δ_1/N_e",
+          "latex": "\\delta_o = \\frac{\\delta_1}{N_e}"
+        },
+        {
+          "text": "y_c = 37.32/L^1.3, in inches",
+          "latex": "y_c = \\frac{37.32}{L^{1.3}} \\ \\text{(inches)}"
+        },
+        {
+          "text": "η = δ_o/y_c",
+          "latex": "\\eta = \\frac{\\delta_o}{y_c}"
+        }
+      ],
+      "assumptions": [
+        "The joists span freely and all are alike.",
+        "The floor board acts only by its bending across the joists."
+      ],
+      "limitations": [
+        "The rule stands for floors in homes. Offices and long spans need a check of frequency and acceleration.",
+        "Blocking, ceilings and glue between board and joist make the floor better than this.",
+        "The board modulus is the one across the joists, along the stiff direction of plywood when it is laid so.",
+        "The document dates from 1998 and is marked as cancelled. Compare the result with the current code and the data of the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 2, paragraph 4m, equations 2-8 to 2-11, pages 2-10 and 2-11",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7160",
+        "mechanical/G-8106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7711.yaml"
+      },
+      "name_zh": "轻钢搁栅楼板的走动舒适度：集中力挠度判别（TI 809-07）",
+      "keywords": [
+        "cold-formed joist floor vibration",
+        "residential steel floor walking comfort",
+        "Onysko criterion point load deflection",
+        "effective number of joists floor",
+        "轻钢搁栅 楼板 振动 舒适度",
+        "冷弯搁栅 楼盖 集中荷载 挠度",
+        "住宅 轻钢楼板 走动 颤动"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7711-joist-floor-walking",
+      "guidance": "Use it in the first layout of a floor in a house. A thicker board often helps as much as a deeper joist.",
+      "updated": "2026-12-23T07:15:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7711-V1"
+    },
+    {
+      "id": "mechanical/G-7712",
+      "name": "Diagonal brace for the stability of a steel stud wall: force and smallest area, TI 809-07",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force and least cross-section of the flat strap that keeps the walls of a light steel storey from leaning over under gravity load, from strength and from stiffness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gravity_load",
+          "description": "Gravity load that this braced frame keeps stable, its share of the whole storey. Service load for ASD, factored for LRFD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "frame_width",
+          "description": "Width of the braced bay.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "frame_height",
+          "description": "Height of the braced bay.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "design_basis",
+          "description": "Design method.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ASD",
+            "LRFD"
+          ]
+        },
+        {
+          "name": "brace_stress",
+          "description": "Tension stress that the brace may carry: the allowable stress for ASD, the factored design strength for LRFD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{d}"
+        },
+        {
+          "name": "lateral_force",
+          "description": "Wind or other horizontal force on this bay, on the same design basis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Stability only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 203395.0,
+            "reason": "Manual, 29,500 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area of the braces that work in one direction. Entered: it is checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_area",
+          "description": "Smallest area of the brace.",
+          "unit": "mm^2",
+          "symbol": "A_r",
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "use",
+          "description": "Needed area over the area of the brace. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "stiffness_area",
+          "description": "Area for the stiffness.",
+          "unit": "mm^2",
+          "symbol": "A_b",
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "strength_area",
+          "description": "Area for the strength.",
+          "unit": "mm^2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "stability_force",
+          "description": "Brace force from the stability of the frame.",
+          "unit": "kN",
+          "symbol": "F_br",
+          "symbol_latex": "F_{\\mathrm{br}}"
+        },
+        {
+          "name": "brace_force",
+          "description": "Brace force with the horizontal load.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "brace_length",
+          "description": "Length of the brace.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L = √(B² + h²); F_br = 0.004·P·L/B",
+          "latex": "L = \\sqrt{B^2 + h^2}, \\quad F_{br} = \\frac{0.004 P L}{B}"
+        },
+        {
+          "text": "A_b = C·P·L³/(E·h·B²); C = 4 (ASD) or 2.67 (LRFD)",
+          "latex": "A_b = \\frac{C P L^3}{E h B^2}, \\quad C = 4 \\ \\text{(ASD)}, \\ 2.67 \\ \\text{(LRFD)}"
+        },
+        {
+          "text": "F = F_br + H·L/B",
+          "latex": "F = F_{br} + \\frac{H L}{B}"
+        },
+        {
+          "text": "A_s = F/f_d; A_r = max(A_b; A_s); η = A_r/A",
+          "latex": "A_s = \\frac{F}{f_d}, \\quad A_r = \\max(A_b; A_s), \\quad \\eta = \\frac{A_r}{A}"
+        }
+      ],
+      "assumptions": [
+        "Only the brace in tension works.",
+        "Studs and tracks are hinged and give no stiffness."
+      ],
+      "limitations": [
+        "The stiffness of the brace alone counts. Loose straps and slip in the screws take some of it away.",
+        "The addition of the stability force to the horizontal force is a safe choice made here. The manual gives the stability force alone.",
+        "For earthquake loads see G-7705.",
+        "The document dates from 1998 and is marked as cancelled. Compare the result with the current code and the data of the maker."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-310-07A (19 June 2006) with TI 809-07, Cold-Formed Load Bearing Steel Systems and Masonry Veneer/Steel Stud Walls (30 November 1998)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense, US Army Corps of Engineers",
+          "section": "Chapter 2, paragraph 4i, equations 2-6 and 2-7, page 2-9",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_310_07a_2006.pdf",
+          "note": "Approved for public release; distribution unlimited. The document is marked as cancelled. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7705",
+        "mechanical/G-7138"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7712.yaml"
+      },
+      "name_zh": "轻钢墙架的稳定斜撑：竖向荷载下的支撑力与最小截面",
+      "keywords": [
+        "stud wall stability bracing gravity load",
+        "brace stiffness requirement light steel frame",
+        "0.004 P brace force",
+        "minimum strap area stability cold-formed wall",
+        "轻钢墙 稳定支撑 最小截面",
+        "竖向荷载 墙架 斜撑 刚度要求",
+        "冷弯 墙体 支撑 刚度 稳定"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7712-stud-wall-brace",
+      "guidance": "Use it for the walls of a light steel building where wind and earthquake are small and the gravity load still has to stay upright.",
+      "updated": "2026-12-23T07:15:15+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7712-V1"
     },
     {
       "id": "mechanical/G-8001",
