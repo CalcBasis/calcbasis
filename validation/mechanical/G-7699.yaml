@@ -1,0 +1,429 @@
+calculation: mechanical/G-7699
+cases:
+- id: G-7699-V1
+  title: 32LH11 joist over 50 ft, manual example 5A-5 (A)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-5 (A), pages 1575 to 1581: r_u = 1215 lb/ft in step 3, stiffness
+    14,260 lb/in, T_N = 120.2 ms. Step 6 goes on with 1105 lb/ft and finds ductility 2.3, 1.7° and a chord force
+    of 137.1 kips. With 1215 lb/ft all the way, both chords are overloaded.'
+  inputs:
+    joist_governed_by: flexure
+    peak_pressure: 2 psi
+    duration: 40 ms
+    span: 50 ft
+    spacing: 7 ft
+    safe_load: 8.78552956819823 kN/m
+    joist_mass: 41.668590419947506 kg/m
+    carried_mass: 19.5297105455322 kg/m^2
+    yield_strength: 50.0 ksi
+    dynamic_factor: 1.19
+    inertia: 1383 in^4
+    chord_distance: 30.22 in
+    panel_length: 51 in
+    top_area: 3.56 in^2
+    top_radius: 0.92 in
+    bottom_area: 2.62 in^2
+    bottom_radius_x: 0.945 in
+    bottom_radius_y: 1.28 in
+    bottom_brace_spacing: 51 in
+    elastic_modulus: 29000 ksi
+    top_plastic_modulus: 2.549 in^3
+  expect:
+    warnings:
+    - rebound_buckling
+    - top_chord_overloaded
+    results:
+      deformation_use:
+        value: 0.6854
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_chord_use:
+        value: 1.08116
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebound_use:
+        value: 1.15357
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.68513
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.3708
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 182.343
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 17.7318
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 29.4213
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 120.231
+        unit: ms
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 135.116
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 670.663
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_chord_force:
+        value: 670.663
+        unit: kN
+        rel_tol: 1.0e-05
+      top_chord_strength:
+        value: 779.649
+        unit: kN
+        rel_tol: 1.0e-05
+      bottom_chord_strength:
+        value: 581.378
+        unit: kN
+        rel_tol: 1.0e-05
+      panel_moment:
+        value: 2.47959
+        unit: kN*m
+        rel_tol: 1.0e-05
+      panel_moment_strength:
+        value: 17.4938
+        unit: kN*m
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 451.262
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7699-V2
+  title: 22H11 joist limited by its end reaction, manual example 5A-5 (B)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-5 (B), pages 1582 to 1586: r_u = 1035 lb/ft, T_N = 81.8 ms,
+    elastic, dynamic load factor 0.87, chord force 54.3 kips.'
+  inputs:
+    joist_governed_by: end_reaction
+    peak_pressure: 1 psi
+    duration: 25 ms
+    span: 32 ft
+    spacing: 6 ft
+    safe_load: 7.384514886226419 kN/m
+    joist_mass: 25.298787040682413 kg/m
+    carried_mass: 19.5297105455322 kg/m^2
+    yield_strength: 50.0 ksi
+    dynamic_factor: 1.19
+    inertia: 396 in^4
+    chord_distance: 21.28 in
+    panel_length: 24 in
+    top_area: 1.935 in^2
+    top_radius: 0.485 in
+    bottom_area: 1.575 in^2
+    bottom_radius_x: 0.497 in
+    bottom_radius_y: 1.469 in
+    bottom_brace_spacing: 120 in
+    elastic_modulus: 29000 ksi
+  expect:
+    warnings:
+    - panel_bending_left_out
+    results:
+      deformation_use:
+        value: 0.721746
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_chord_use:
+        value: 0.537611
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebound_use:
+        value: 0.950373
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.721746
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.457855
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 38.9717
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 15.1013
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 12.6091
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 81.9635
+        unit: ms
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 53.1536
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 239.791
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_chord_force:
+        value: 239.791
+        unit: kN
+        rel_tol: 1.0e-05
+      top_chord_strength:
+        value: 446.03
+        unit: kN
+        rel_tol: 1.0e-05
+      bottom_chord_strength:
+        value: 252.312
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 451.262
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7699-V3
+  title: Stronger blast on the shear-limited joist
+  kind: boundary
+  source: 'Warning too_much_movement: a ductility above 1 is not allowed.'
+  inputs:
+    joist_governed_by: end_reaction
+    peak_pressure: 2 psi
+    duration: 25 ms
+    span: 32 ft
+    spacing: 6 ft
+    safe_load: 7.384514886226419 kN/m
+    joist_mass: 25.298787040682413 kg/m
+    carried_mass: 19.5297105455322 kg/m^2
+    yield_strength: 50.0 ksi
+    dynamic_factor: 1.19
+    inertia: 396 in^4
+    chord_distance: 21.28 in
+    panel_length: 24 in
+    top_area: 1.935 in^2
+    top_radius: 0.485 in
+    bottom_area: 1.575 in^2
+    bottom_radius_x: 0.497 in
+    bottom_radius_y: 1.469 in
+    bottom_brace_spacing: 120 in
+    elastic_modulus: 29000 ksi
+  expect:
+    warnings:
+    - panel_bending_left_out
+    - rebound_buckling
+    - too_much_movement
+    results:
+      deformation_use:
+        value: 1.54456
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_chord_use:
+        value: 0.744875
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebound_use:
+        value: 1.31677
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.54456
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.97975
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 83.4008
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 15.1013
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 25.2183
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 81.9635
+        unit: ms
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 73.6458
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 332.237
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_chord_force:
+        value: 332.237
+        unit: kN
+        rel_tol: 1.0e-05
+      top_chord_strength:
+        value: 446.03
+        unit: kN
+        rel_tol: 1.0e-05
+      bottom_chord_strength:
+        value: 252.312
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 451.262
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7699-V4
+  title: Cold-formed chords, weak rebound bracing
+  kind: boundary
+  source: The slenderness of the bottom chord is just below the limit.
+  inputs:
+    joist_governed_by: flexure
+    peak_pressure: 0.8 psi
+    duration: 40 ms
+    span: 50 ft
+    spacing: 7 ft
+    safe_load: 8.78552956819823 kN/m
+    joist_mass: 41.668590419947506 kg/m
+    carried_mass: 19.5297105455322 kg/m^2
+    yield_strength: 50.0 ksi
+    dynamic_factor: 1.19
+    inertia: 1383 in^4
+    chord_distance: 30.22 in
+    panel_length: 51 in
+    top_area: 3.56 in^2
+    top_radius: 0.92 in
+    bottom_area: 2.62 in^2
+    bottom_radius_x: 0.945 in
+    bottom_radius_y: 1.28 in
+    bottom_brace_spacing: 119 in
+    elastic_modulus: 29000 ksi
+    chords: cold_formed
+  expect:
+    warnings:
+    - panel_bending_left_out
+    - rebound_buckling
+    results:
+      deformation_use:
+        value: 0.613497
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_chord_use:
+        value: 0.527737
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebound_use:
+        value: 1.20215
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.613497
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.499145
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 66.385
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 17.7318
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 11.7685
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 120.231
+        unit: ms
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 82.8934
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 411.45
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_chord_force:
+        value: 411.45
+        unit: kN
+        rel_tol: 1.0e-05
+      top_chord_strength:
+        value: 779.649
+        unit: kN
+        rel_tol: 1.0e-05
+      bottom_chord_strength:
+        value: 342.26
+        unit: kN
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 451.262
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7699-V5
+  title: Bottom chord without bracing
+  kind: reject
+  source: The slenderness is above the limit.
+  inputs:
+    joist_governed_by: flexure
+    peak_pressure: 2 psi
+    duration: 40 ms
+    span: 50 ft
+    spacing: 7 ft
+    safe_load: 8.78552956819823 kN/m
+    joist_mass: 41.668590419947506 kg/m
+    carried_mass: 19.5297105455322 kg/m^2
+    yield_strength: 50.0 ksi
+    dynamic_factor: 1.19
+    inertia: 1383 in^4
+    chord_distance: 30.22 in
+    panel_length: 51 in
+    top_area: 3.56 in^2
+    top_radius: 0.92 in
+    bottom_area: 2.62 in^2
+    bottom_radius_x: 0.945 in
+    bottom_radius_y: 1.28 in
+    bottom_brace_spacing: 10 ft
+    elastic_modulus: 29000 ksi
+    top_plastic_modulus: 2.549 in^3
+  expect_error: out_of_scope
+- id: G-7699-V6
+  title: Deck heavier than the safe load
+  kind: reject
+  source: Nothing is left for the blast.
+  inputs:
+    joist_governed_by: flexure
+    peak_pressure: 2 psi
+    duration: 40 ms
+    span: 50 ft
+    spacing: 7 ft
+    safe_load: 8.78552956819823 kN/m
+    joist_mass: 41.668590419947506 kg/m
+    carried_mass: 500 kg/m^2
+    yield_strength: 50.0 ksi
+    dynamic_factor: 1.19
+    inertia: 1383 in^4
+    chord_distance: 30.22 in
+    panel_length: 51 in
+    top_area: 3.56 in^2
+    top_radius: 0.92 in
+    bottom_area: 2.62 in^2
+    bottom_radius_x: 0.945 in
+    bottom_radius_y: 1.28 in
+    bottom_brace_spacing: 51 in
+    elastic_modulus: 29000 ksi
+    top_plastic_modulus: 2.549 in^3
+  expect_error: invalid_value

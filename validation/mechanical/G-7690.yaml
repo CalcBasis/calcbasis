@@ -1,0 +1,473 @@
+calculation: mechanical/G-7690
+cases:
+- id: G-7690-V1
+  title: Roof purlin W12×26, manual example 5A-1
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-1, pages 1553 to 1555: M_p = 150.3 kip·ft, r_u·L = 70.7 kip,
+    T_N = 32.8 ms, ductility 2.1 from the chart, movement 2.69 in, rotation 1.52° and support shear 35.4 kip.'
+  inputs:
+    supports: simple
+    protection: personnel
+    peak_pressure: 6.5 psi
+    duration: 40 ms
+    span: 17 ft
+    spacing: 4.5 ft
+    beam_mass: 38.6922625328084 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36 ksi
+    dynamic_factor: 1.29
+    elastic_section_modulus: 33.4 in^3
+    plastic_modulus: 37.2 in^3
+    inertia: 204 in^4
+    depth: 12.22 in
+    flange_thickness: 0.38 in
+    web_thickness: 0.23 in
+    elastic_modulus: 30000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.785577
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.477452
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 2.19032
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.57115
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 71.0623
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 203.742
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 60.7074
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 61.4695
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 32.8034
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 21.0738
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.19855
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 157.281
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 329.417
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 31.7302
+        unit: kN/m
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 32.4437
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7690-V2
+  title: Beam fixed at one end, longer load
+  kind: hand_calculation
+  source: Checked by step-by-step integration. The ductility is above 3, so the full plastic moment counts.
+  inputs:
+    supports: fixed_simple
+    protection: personnel
+    peak_pressure: 9.0 psi
+    duration: 60 ms
+    span: 17 ft
+    spacing: 4.5 ft
+    beam_mass: 38.6922625328084 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36 ksi
+    dynamic_factor: 1.29
+    elastic_section_modulus: 33.4 in^3
+    plastic_modulus: 37.2 in^3
+    inertia: 204 in^4
+    depth: 12.22 in
+    flange_thickness: 0.38 in
+    web_thickness: 0.23 in
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.702836
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.895222
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 2.63085
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.40567
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 63.5744
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 203.742
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 91.0612
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 85.1116
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 23.1154
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 18.5316
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.284463
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 294.902
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 329.417
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 27.4797
+        unit: kN/m
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 24.165
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7690-V3
+  title: Beam fixed at both ends, collapse prevention
+  kind: hand_calculation
+  source: High pressure for a short time.
+  inputs:
+    supports: fixed_fixed
+    protection: collapse
+    peak_pressure: 40 psi
+    duration: 8 ms
+    span: 17 ft
+    spacing: 4.5 ft
+    beam_mass: 38.6922625328084 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36 ksi
+    dynamic_factor: 1.36
+    elastic_section_modulus: 33.4 in^3
+    plastic_modulus: 37.2 in^3
+    inertia: 204 in^4
+    depth: 12.22 in
+    flange_thickness: 0.38 in
+    web_thickness: 0.23 in
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - shear_governs
+    results:
+      deformation_use:
+        value: 0.361056
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 1.0063
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 7.22111
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 2.97664
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 134.719
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 226.359
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 134.893
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 378.274
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 16.6295
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 12.8
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.758266
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 349.481
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 347.293
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 134.893
+        unit: kN/m
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 371.324
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 18.6563
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7690-V4
+  title: Weak load, the beam stays elastic
+  kind: boundary
+  source: The ductility is below 1 and the rebound is as large as the first movement.
+  inputs:
+    supports: simple
+    protection: personnel
+    peak_pressure: 3.0 psi
+    duration: 10 ms
+    span: 17 ft
+    spacing: 4.5 ft
+    beam_mass: 38.6922625328084 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36 ksi
+    dynamic_factor: 1.29
+    elastic_section_modulus: 33.4 in^3
+    plastic_modulus: 37.2 in^3
+    inertia: 204 in^4
+    depth: 12.22 in
+    flange_thickness: 0.38 in
+    web_thickness: 0.23 in
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.147843
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.190205
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.398375
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.295686
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 13.3704
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 203.742
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 60.7074
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 28.3705
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 33.3642
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 11.6287
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.0603459
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 62.6567
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 329.417
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 24.1843
+        unit: kN/m
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 33.5625
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7690-V5
+  title: Short beam with a thin web
+  kind: boundary
+  source: The web fails in shear before the beam bends far. Warning shear_governs.
+  inputs:
+    supports: fixed_fixed
+    protection: personnel
+    peak_pressure: 23.5 psi
+    duration: 60 ms
+    span: 8 ft
+    spacing: 6 ft
+    beam_mass: 38.6922625328084 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36 ksi
+    dynamic_factor: 1.29
+    elastic_section_modulus: 33.4 in^3
+    plastic_modulus: 37.2 in^3
+    inertia: 204 in^4
+    depth: 12.22 in
+    flange_thickness: 0.38 in
+    web_thickness: 0.12 in
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - shear_governs
+    results:
+      deformation_use:
+        value: 0.106744
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 3.88924
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.06744
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.186543
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 3.96946
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 203.742
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 548.264
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 296.315
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 3.95138
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 1.98955
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 1.06439
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 668.444
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 171.87
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 258.994
+        unit: kN/m
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 3.71868
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7690-V6
+  title: Load far above the strength
+  kind: reject
+  source: The movement would be more than 100 times the elastic one.
+  inputs:
+    supports: simple
+    protection: personnel
+    peak_pressure: 60 psi
+    duration: 40 ms
+    span: 17 ft
+    spacing: 4.5 ft
+    beam_mass: 38.6922625328084 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36 ksi
+    dynamic_factor: 1.29
+    elastic_section_modulus: 33.4 in^3
+    plastic_modulus: 37.2 in^3
+    inertia: 204 in^4
+    depth: 12.22 in
+    flange_thickness: 0.38 in
+    web_thickness: 0.23 in
+    elastic_modulus: 29000.0 ksi
+  expect_error: out_of_scope

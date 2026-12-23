@@ -1,0 +1,138 @@
+calculation: mechanical/G-7679
+cases:
+- id: G-7679-V1
+  title: Girder B of the Lakeport bridge
+  kind: published
+  source: 'FHWA/TX-16/5-6719-01-1, Appendix A, pages 88 and 89: 928 trucks per day for 25 years give 8 470 000 cycles
+    and 17.5 ksi; at 14.9 ksi the life is 77 years.'
+  inputs:
+    stress_range: 14.9 ksi
+    trucks: 928
+    years: 25
+  expect:
+    warnings:
+    - finite_life_design
+    results:
+      utilisation:
+        value: 0.8519
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 120.592
+        unit: MPa
+        rel_tol: 1.0e-05
+      life:
+        value: 76.7752
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 8468000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 348000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7679-V2
+  title: Connector close to an interior support
+  kind: hand_calculation
+  source: 1.5 cycles per truck. Warning fatigue_exceeded.
+  inputs:
+    stress_range: 16.5 ksi
+    trucks: 3000
+    years: 50
+    cycles_per_truck: 1.5
+  expect:
+    warnings:
+    - fatigue_exceeded
+    - finite_life_design
+    results:
+      utilisation:
+        value: 1.3051
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 87.1687
+        unit: MPa
+        rel_tol: 1.0e-05
+      life:
+        value: 7.75306
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 82125000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 116000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7679-V3
+  title: Traffic above the limit
+  kind: hand_calculation
+  source: 'Infinite life: 15 ksi.'
+  inputs:
+    stress_range: 12 ksi
+    trucks: 100000
+    years: 100
+  expect:
+    warnings:
+    - infinite_life_design
+    results:
+      utilisation:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 103.421
+        unit: MPa
+        rel_tol: 1.0e-05
+      cycles:
+        value: 3650000000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 87000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7679-V4
+  title: Traffic exactly at the limit
+  kind: boundary
+  source: Still a finite life design, with half of the endurance limit because of the load factor.
+  inputs:
+    stress_range: 7 ksi
+    trucks: 87000
+    years: 100
+  expect:
+    warnings:
+    - finite_life_design
+    results:
+      utilisation:
+        value: 0.933295
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_resistance:
+        value: 51.7128
+        unit: MPa
+        rel_tol: 1.0e-05
+      life:
+        value: 162.132
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 3175500000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      traffic_limit:
+        value: 87000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7679-V5
+  title: Life in days instead of years
+  kind: reject
+  source: A life of 9125 years is out of range.
+  inputs:
+    stress_range: 14.9 ksi
+    trucks: 928
+    years: 9125
+  expect_error: out_of_scope

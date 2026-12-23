@@ -1,0 +1,257 @@
+calculation: mechanical/G-7688
+cases:
+- id: G-7688-V1
+  title: Tunnel of 6 m diameter, wood blocks at 1.2 m
+  kind: hand_calculation
+  source: Checked by numerical integration over one sector.
+  inputs:
+    pressure: 150 kPa
+    tunnel_radius: 3.0 m
+    rib_spacing: 1.2 m
+    block_spacing: 1.2 m
+    block_thickness: 150 mm
+    depth: 203 mm
+    area: 5890 mm^2
+    inertia: 45800000.0 mm^4
+    allowable_stress: 250 MPa
+    block_width: 200 mm
+    block_modulus: 10000.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 134.429
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 0.537714
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_pressure:
+        value: 278.959
+        unit: kPa
+        rel_tol: 1.0e-05
+      thrust:
+        value: 543.617
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_at_block:
+        value: 19.8422
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_between:
+        value: 9.94097
+        unit: kN*m
+        rel_tol: 1.0e-05
+      block_force:
+        value: 216.0
+        unit: kN
+        rel_tol: 1.0e-05
+      block_stress:
+        value: 5.4
+        unit: MPa
+        rel_tol: 1.0e-05
+      movement:
+        value: 1.38482
+        unit: mm
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 324.951
+        unit: MPa
+        rel_tol: 1.0e-05
+      hoop_stress:
+        value: 91.6808
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7688-V2
+  title: Close blocks of shotcrete, 0.508 m apart
+  kind: hand_calculation
+  source: Largest distance that the manual gives for shotcrete. The bending almost vanishes.
+  inputs:
+    pressure: 250 kPa
+    tunnel_radius: 3.5 m
+    rib_spacing: 1.0 m
+    block_spacing: 0.508 m
+    block_thickness: 50 mm
+    depth: 203 mm
+    area: 5890 mm^2
+    inertia: 45800000.0 mm^4
+    allowable_stress: 250 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 159.699
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 0.638796
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_pressure:
+        value: 391.361
+        unit: kPa
+        rel_tol: 1.0e-05
+      thrust:
+        value: 875.769
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_at_block:
+        value: 5.14542
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_between:
+        value: 2.57339
+        unit: kN*m
+        rel_tol: 1.0e-05
+      block_force:
+        value: 127.0
+        unit: kN
+        rel_tol: 1.0e-05
+      movement:
+        value: 2.48943
+        unit: mm
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 351.486
+        unit: MPa
+        rel_tol: 1.0e-05
+      hoop_stress:
+        value: 148.557
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7688-V3
+  title: Wide spacing of the blocks
+  kind: hand_calculation
+  source: Warning overstressed.
+  inputs:
+    pressure: 200 kPa
+    tunnel_radius: 4.5 m
+    rib_spacing: 1.5 m
+    block_spacing: 2.5 m
+    block_thickness: 100 mm
+    depth: 203 mm
+    area: 5890 mm^2
+    inertia: 45800000.0 mm^4
+    allowable_stress: 165 MPa
+    block_width: 200 mm
+  expect:
+    warnings:
+    - overstressed
+    results:
+      stress:
+        value: 555.76
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 3.36824
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_pressure:
+        value: 59.3782
+        unit: kPa
+        rel_tol: 1.0e-05
+      thrust:
+        value: 1367.52
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_at_block:
+        value: 150.027
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_between:
+        value: 75.304
+        unit: kN*m
+        rel_tol: 1.0e-05
+      block_force:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-05
+      block_stress:
+        value: 18.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      movement:
+        value: 6.49851
+        unit: mm
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 138.493
+        unit: MPa
+        rel_tol: 1.0e-05
+      hoop_stress:
+        value: 229.202
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7688-V4
+  title: Four blocks only
+  kind: boundary
+  source: A quarter circle between two blocks.
+  inputs:
+    pressure: 40 kPa
+    tunnel_radius: 2.5 m
+    rib_spacing: 1.0 m
+    block_spacing: 3.9269908169872414 m
+    block_thickness: 100 mm
+    depth: 203 mm
+    area: 5890 mm^2
+    inertia: 45800000.0 mm^4
+    allowable_stress: 250 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 122.649
+        unit: MPa
+        rel_tol: 1.0e-05
+      use:
+        value: 0.490596
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_pressure:
+        value: 81.5334
+        unit: kPa
+        rel_tol: 1.0e-05
+      thrust:
+        value: 111.072
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_at_block:
+        value: 49.3262
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_between:
+        value: 25.4492
+        unit: kN*m
+        rel_tol: 1.0e-05
+      block_force:
+        value: 157.08
+        unit: kN
+        rel_tol: 1.0e-05
+      movement:
+        value: 1.46292
+        unit: mm
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 68.3565
+        unit: MPa
+        rel_tol: 1.0e-05
+      hoop_stress:
+        value: 16.9779
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7688-V5
+  title: Two blocks
+  kind: reject
+  source: Two blocks cannot hold a ring.
+  inputs:
+    pressure: 40 kPa
+    tunnel_radius: 2.5 m
+    rib_spacing: 1.0 m
+    block_spacing: 8 m
+    block_thickness: 100 mm
+    depth: 203 mm
+    area: 5890 mm^2
+    inertia: 45800000.0 mm^4
+    allowable_stress: 250 MPa
+  expect_error: invalid_value

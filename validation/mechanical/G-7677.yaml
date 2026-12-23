@@ -1,0 +1,229 @@
+calculation: mechanical/G-7677
+cases:
+- id: G-7677-V1
+  title: Diaphragm on a stiff wall pier
+  kind: hand_calculation
+  source: Checked with two springs in series that reach the elastic displacement.
+  inputs:
+    elastic_force: 3000 kN
+    diaphragm_stiffness: 150 kN/mm
+    substructure_stiffness: 1500 kN/mm
+    girder_height: 2000 mm
+    flange_width: 200 mm
+    flange_thickness: 15 mm
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      response_factor:
+        value: 3.72727
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_force:
+        value: 804.878
+        unit: kN
+        rel_tol: 1.0e-05
+      diaphragm_drift:
+        value: 21.4634
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 0.536585
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_displacement:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_force:
+        value: 62.1
+        unit: kN
+        rel_tol: 1.0e-05
+      greatest_unbraced_length:
+        value: 2153.53
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7677-V2
+  title: Diaphragm on a flexible pier
+  kind: hand_calculation
+  source: 'Equal stiffness: the factor drops from 4 to 2.5.'
+  inputs:
+    elastic_force: 2000 kN
+    diaphragm_stiffness: 200 kN/mm
+    substructure_stiffness: 200 kN/mm
+    girder_height: 2400 mm
+  expect:
+    no_warnings: true
+    results:
+      response_factor:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_force:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diaphragm_drift:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_displacement:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7677-V3
+  title: Less ductile diaphragm on a very soft pier
+  kind: hand_calculation
+  source: Warning soft_substructure.
+  inputs:
+    elastic_force: 1200 kN
+    diaphragm_stiffness: 300 kN/mm
+    substructure_stiffness: 60 kN/mm
+    girder_height: 1500 mm
+    ductility: 3
+  expect:
+    warnings:
+    - soft_substructure
+    results:
+      response_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_force:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diaphragm_drift:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_displacement:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7677-V4
+  title: No ductility at all
+  kind: boundary
+  source: The factor is exactly 1. Warning soft_substructure.
+  inputs:
+    elastic_force: 1500 kN
+    diaphragm_stiffness: 120 kN/mm
+    substructure_stiffness: 800 kN/mm
+    girder_height: 1800 mm
+    ductility: 1
+  expect:
+    warnings:
+    - soft_substructure
+    results:
+      response_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_force:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diaphragm_drift:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_limit:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 0.347222
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_displacement:
+        value: 14.375
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7677-V5
+  title: Soft diaphragm under a shallow girder
+  kind: boundary
+  source: Warning drift_exceeded.
+  inputs:
+    elastic_force: 3500 kN
+    diaphragm_stiffness: 60 kN/mm
+    substructure_stiffness: 1000 kN/mm
+    girder_height: 1200 mm
+  expect:
+    warnings:
+    - drift_exceeded
+    results:
+      response_factor:
+        value: 3.83019
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_force:
+        value: 913.793
+        unit: kN
+        rel_tol: 1.0e-05
+      diaphragm_drift:
+        value: 60.9195
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 2.53831
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_displacement:
+        value: 61.8333
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7677-V6
+  title: Flange width alone
+  kind: reject
+  source: The bracing needs all three values.
+  inputs:
+    elastic_force: 3000 kN
+    diaphragm_stiffness: 150 kN/mm
+    substructure_stiffness: 1500 kN/mm
+    girder_height: 2000 mm
+    flange_width: 200 mm
+  expect_error: missing_input

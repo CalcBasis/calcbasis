@@ -1,0 +1,368 @@
+calculation: mechanical/G-7691
+cases:
+- id: G-7691-V1
+  title: Outer plate of a double door, manual example 5A-7 (A)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-7 (A), pages 1598 to 1601: M_p = 4.16 in·kip/in, r_u = 25.7
+    psi, K_E = 27.0 psi/in, T_N = 22 ms, movement 0.713 in and rotation 2.27°, above 2°.'
+  inputs:
+    supports: two_edges
+    protection: personnel
+    peak_pressure: 14.8 psi
+    duration: 13 ms
+    short_side: 36 in
+    thickness: 0.625 in
+    yield_strength: 36 ksi
+    dynamic_factor: 1.29
+    elastic_modulus: 29000.0 ksi
+    density: 7849.047053240468 kg/m^3
+  expect:
+    warnings:
+    - too_much_movement
+    results:
+      deformation_use:
+        value: 1.13078
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.0196579
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.747314
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 2.26156
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 18.0558
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 18.4923
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 176.933
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 21.992
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 9.1549
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.143793
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 60.4529
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 3075.25
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 127.393
+        unit: kPa
+        rel_tol: 1.0e-05
+      load_mass_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 7.32307
+        unit: kPa/mm
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 24.161
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7691-V2
+  title: Single door on four edges, manual example 5A-7 (B)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-7 (B), pages 1605 to 1609: M_p = 56.8 in·kip/in, yield line
+    at 29.4 in, r_u = 329 psi. The example reads 492 psi/in from a chart, where the plate series gives 449. Its
+    load also has a long gas pressure of 100 psi, which is left out here.'
+  inputs:
+    supports: four_edges
+    protection: collapse
+    peak_pressure: 1100 psi
+    duration: 1.0 ms
+    short_side: 48 in
+    thickness: 2 in
+    yield_strength: 50 ksi
+    dynamic_factor: 1.24
+    elastic_modulus: 29600.0 ksi
+    density: 7849.047053240468 kg/m^3
+    long_side: 84 in
+  expect:
+    warnings:
+    - bent_door
+    results:
+      deformation_use:
+        value: 0.165376
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.077139
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.14246
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.98451
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 21.1227
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 252.807
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 2257.07
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 9.19252
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 2.69449
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 1.20407
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 1013.45
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 13138.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 2257.07
+        unit: kPa
+        rel_tol: 1.0e-05
+      yield_line_distance:
+        value: 748.354
+        unit: mm
+        rel_tol: 1.0e-05
+      load_mass_factor:
+        value: 0.655339
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 122.078
+        unit: kPa/mm
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 18.4888
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7691-V3
+  title: Square cover with parts fixed to it
+  kind: hand_calculation
+  source: Yield lines meet in the middle.
+  inputs:
+    supports: four_edges
+    protection: personnel
+    peak_pressure: 60 psi
+    duration: 15 ms
+    short_side: 40 in
+    thickness: 1.0 in
+    yield_strength: 36 ksi
+    dynamic_factor: 1.36
+    elastic_modulus: 29600.0 ksi
+    density: 7849.047053240468 kg/m^3
+    long_side: 40 in
+    attached_mass: 48.824276363830506 kg/m^2
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.567961
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.0418744
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.736989
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.13592
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 10.0727
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 49.909
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 966.99
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 8.84561
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 4.15932
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.32239
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 217.219
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 5187.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 453.249
+        unit: kPa
+        rel_tol: 1.0e-05
+      yield_line_distance:
+        value: 508.0
+        unit: mm
+        rel_tol: 1.0e-05
+      load_mass_factor:
+        value: 0.565
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 70.7517
+        unit: kPa/mm
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 13.6674
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7691-V4
+  title: Very long opening on four edges
+  kind: boundary
+  source: The load-mass factor stops growing at a ratio of 2.
+  inputs:
+    supports: four_edges
+    protection: collapse
+    peak_pressure: 120 psi
+    duration: 5 ms
+    short_side: 30 in
+    thickness: 0.75 in
+    yield_strength: 36 ksi
+    dynamic_factor: 1.36
+    elastic_modulus: 29600.0 ksi
+    density: 7849.047053240468 kg/m^3
+    long_side: 120 in
+  expect:
+    warnings:
+    - bent_door
+    results:
+      deformation_use:
+        value: 0.478502
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.0408249
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 2.40089
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 5.74203
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 38.3111
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 28.0738
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 477.049
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 11.7804
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 5.8185
+        unit: ms
+        rel_tol: 1.0e-05
+      strain_rate:
+        value: 0.772072
+        unit: 1/s
+        rel_tol: 1.0e-05
+      shear:
+        value: 158.831
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 3890.55
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 477.049
+        unit: kPa
+        rel_tol: 1.0e-05
+      yield_line_distance:
+        value: 542.443
+        unit: mm
+        rel_tol: 1.0e-05
+      load_mass_factor:
+        value: 0.702847
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness:
+        value: 29.8959
+        unit: kPa/mm
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 15.957
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7691-V5
+  title: Four edges without the long side
+  kind: reject
+  source: The long side is missing.
+  inputs:
+    supports: four_edges
+    protection: personnel
+    peak_pressure: 60 psi
+    duration: 15 ms
+    short_side: 40 in
+    thickness: 1.0 in
+    yield_strength: 36 ksi
+    dynamic_factor: 1.36
+    elastic_modulus: 29600.0 ksi
+    density: 7849.047053240468 kg/m^3
+  expect_error: missing_input

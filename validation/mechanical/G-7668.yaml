@@ -1,0 +1,449 @@
+calculation: mechanical/G-7668
+cases:
+- id: G-7668-V1
+  title: 'Data of manual Example 9-1a: rigid supports'
+  kind: cross_check
+  source: FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges (2014), Example 9-1a prints 5.98 in, 1.66
+    s and 117.7 kip. It reads the damping factor from an older table (1.53), while Equation 9-8 gives 1.56, so the
+    displacement here is 2 % smaller.
+  inputs:
+    weight: 533 kip
+    spectral_acceleration: 0.55
+    damping_method: energy
+    supports:
+    - strength: 39.975 kip
+      stiffness: 13 kip/in
+      support_stiffness: 0 kip/in
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 148.625
+        unit: mm
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 516.185
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.217717
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 1.65775
+        unit: s
+        rel_tol: 1.0e-05
+      largest_support_shear:
+        value: 516.185
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_isolator_displacement:
+        value: 148.625
+        unit: mm
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.175172
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.219306
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_factor:
+        value: 1.5582
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 3.47307
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7668-V2
+  title: 'Data of manual Example 9-2a: soft pier, damping as in the example'
+  kind: cross_check
+  source: FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges (2014), Example 9-2a prints 6.26 in, 104.1
+    kip in total, 58.5 kip on the pier and 4.13 in across its isolators, with the damping factor of the older table.
+    Equation 9-8 gives 2 % less.
+  inputs:
+    weight: 533 kip
+    spectral_acceleration: 0.55
+    damping_method: system
+    supports:
+    - strength: 7.5 kip
+      stiffness: 2.44 kip/in
+      support_stiffness: 10000 kip/in
+    - strength: 25 kip
+      stiffness: 8.12 kip/in
+      support_stiffness: 27.48 kip/in
+    - strength: 7.5 kip
+      stiffness: 2.44 kip/in
+      support_stiffness: 10000 kip/in
+    support_number: 2
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 155.981
+        unit: mm
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 457.036
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.192769
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 1.80483
+        unit: s
+        rel_tol: 1.0e-05
+      largest_support_shear:
+        value: 257.058
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_isolator_displacement:
+        value: 155.924
+        unit: mm
+        rel_tol: 1.0e-05
+      support_shear:
+        value: 257.058
+        unit: kN
+        rel_tol: 1.0e-05
+      isolator_displacement:
+        value: 102.566
+        unit: mm
+        rel_tol: 1.0e-05
+      support_displacement:
+        value: 53.4147
+        unit: mm
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.166912
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.247843
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_factor:
+        value: 1.61645
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 2.93008
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7668-V3
+  title: The same bridge with the energy of each support
+  kind: hand_calculation
+  source: The damping falls and the displacement grows.
+  inputs:
+    weight: 533 kip
+    spectral_acceleration: 0.55
+    damping_method: energy
+    supports:
+    - strength: 7.5 kip
+      stiffness: 2.44 kip/in
+      support_stiffness: 10000 kip/in
+    - strength: 25 kip
+      stiffness: 8.12 kip/in
+      support_stiffness: 27.48 kip/in
+    - strength: 7.5 kip
+      stiffness: 2.44 kip/in
+      support_stiffness: 10000 kip/in
+    support_number: 2
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 174.0
+        unit: mm
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 492.21
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.207605
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 1.83686
+        unit: s
+        rel_tol: 1.0e-05
+      largest_support_shear:
+        value: 276.836
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_isolator_displacement:
+        value: 173.938
+        unit: mm
+        rel_tol: 1.0e-05
+      support_shear:
+        value: 276.836
+        unit: kN
+        rel_tol: 1.0e-05
+      isolator_displacement:
+        value: 116.475
+        unit: mm
+        rel_tol: 1.0e-05
+      support_displacement:
+        value: 57.5246
+        unit: mm
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.149627
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.18255
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_factor:
+        value: 1.47477
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 2.8288
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7668-V4
+  title: Four supports with a yield displacement
+  kind: hand_calculation
+  source: Mixed isolators, corner period of 0.5 s.
+  inputs:
+    weight: 2400 kip
+    spectral_acceleration: 0.4
+    damping_method: energy
+    supports:
+    - strength: 35 kip
+      stiffness: 9 kip/in
+      support_stiffness: 0 kip/in
+    - strength: 80 kip
+      stiffness: 22 kip/in
+      support_stiffness: 150 kip/in
+    - strength: 80 kip
+      stiffness: 22 kip/in
+      support_stiffness: 90 kip/in
+    - strength: 35 kip
+      stiffness: 9 kip/in
+      support_stiffness: 0 kip/in
+    yield_displacement: 0.3 in
+    support_number: 3
+    corner_period: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 93.4554
+        unit: mm
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 1805.62
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.169133
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 1.49145
+        unit: s
+        rel_tol: 1.0e-05
+      largest_support_shear:
+        value: 624.35
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_isolator_displacement:
+        value: 93.4554
+        unit: mm
+        rel_tol: 1.0e-05
+      support_shear:
+        value: 575.294
+        unit: kN
+        rel_tol: 1.0e-05
+      isolator_displacement:
+        value: 56.9553
+        unit: mm
+        rel_tol: 1.0e-05
+      support_displacement:
+        value: 36.5002
+        unit: mm
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.26302
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.250395
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_factor:
+        value: 1.62142
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 19.3206
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7668-V5
+  title: One pier too soft to load its isolators
+  kind: boundary
+  source: Warning isolator_not_yielding.
+  inputs:
+    weight: 900 kip
+    spectral_acceleration: 0.3
+    damping_method: energy
+    supports:
+    - strength: 40 kip
+      stiffness: 10 kip/in
+      support_stiffness: 0 kip/in
+    - strength: 60 kip
+      stiffness: 12 kip/in
+      support_stiffness: 3 kip/in
+    - strength: 40 kip
+      stiffness: 10 kip/in
+      support_stiffness: 0 kip/in
+    support_number: 2
+  expect:
+    warnings:
+    - high_damping
+    - isolator_not_yielding
+    results:
+      displacement:
+        value: 55.7775
+        unit: mm
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 580.525
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.145008
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 1.24438
+        unit: s
+        rel_tol: 1.0e-05
+      largest_support_shear:
+        value: 275.61
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_isolator_displacement:
+        value: 55.7775
+        unit: mm
+        rel_tol: 1.0e-05
+      support_shear:
+        value: 29.3044
+        unit: kN
+        rel_tol: 1.0e-05
+      isolator_displacement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      support_displacement:
+        value: 55.7775
+        unit: mm
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.320189
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.390243
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 10.4079
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7668-V6
+  title: High friction with little stiffness
+  kind: boundary
+  source: Warnings high_damping, weak_restoring_force and long_period.
+  inputs:
+    weight: 1000 kip
+    spectral_acceleration: 0.2
+    damping_method: energy
+    supports:
+    - strength: 150 kip
+      stiffness: 1.5 kip/in
+      support_stiffness: 0 kip/in
+  expect:
+    warnings:
+    - high_damping
+    - long_period
+    - weak_restoring_force
+    results:
+      displacement:
+        value: 23.7431
+        unit: mm
+        rel_tol: 1.0e-05
+      base_shear:
+        value: 673.47
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.151402
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 0.794551
+        unit: s
+        rel_tol: 1.0e-05
+      largest_support_shear:
+        value: 673.47
+        unit: kN
+        rel_tol: 1.0e-05
+      largest_isolator_displacement:
+        value: 23.7431
+        unit: mm
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 17.8298
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.630724
+        unit: '1'
+        rel_tol: 1.0e-05
+      damping_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 28.3649
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7668-V7
+  title: Isolators without strength
+  kind: reject
+  source: There is no damping.
+  inputs:
+    weight: 533 kip
+    spectral_acceleration: 0.55
+    damping_method: energy
+    supports:
+    - strength: 0 kN
+      stiffness: 2 kN/mm
+      support_stiffness: 0 kN/mm
+  expect_error: invalid_value
+- id: G-7668-V8
+  title: Support that does not exist
+  kind: reject
+  source: Only one row is given.
+  inputs:
+    weight: 533 kip
+    spectral_acceleration: 0.55
+    damping_method: energy
+    supports:
+    - strength: 40 kip
+      stiffness: 13 kip/in
+      support_stiffness: 0 kip/in
+    support_number: 4
+  expect_error: invalid_value

@@ -11416,4 +11416,947 @@ STEEL = {
             r"o_{min} = \max(1.5 D,\ 0.4 L_b)",
         ],
     },
+    "mechanical/G-7660": {
+        "group": "steel-systems",
+        "slug": "g-7660-impact-damage-strain",
+        "featured_case": "G-7660-V1",
+        "guidance": (
+            "Measure the straight parts on both sides first. Then take three offsets at the sharpest point of the bend."
+        ),
+        "formulas_latex": [
+            r"\varphi_d = \arctan \frac{r_1}{L_1} + \arctan \frac{r_2}{L_2}",
+            r"\frac{1}{R} = \frac{\left| y_a - 2 y_b + y_c \right|}{s^2}",
+            r"R = \frac{c_d}{2 \sin(\varphi_d / 2)} \quad \text{(average)}",
+            r"\varepsilon_{max} = \frac{D}{2R}, \quad R_y = \frac{E D}{2 F_y}",
+            r"\mu = \frac{R_y}{R}, \quad \eta = \frac{\mu}{100}",
+            r"S = 0.005 D \varphi_d \quad (\varphi_d \text{ in degrees},\ \le 24°)",
+        ],
+    },
+    "mechanical/G-7661": {
+        "group": "steel-systems",
+        "slug": "g-7661-vee-heat-rotation",
+        "featured_case": "G-7661-V1",
+        "guidance": ("Start with section plate. For a rolled shape add the modulus ratio and the three dimensions."),
+        "formulas_latex": [
+            r"\varphi_p = F_l F_s F_a F_t \varphi_b, \quad \varphi_b = 0.0147 \sin \frac{\theta}{3}",
+            r"F_l = 0.6 + 2k",
+            r"F_s = 1 + \frac{b_s d_s}{2 d^2}",
+            r"F_a = \left[ 1 - 2 \left( 1 - \frac{2}{3} Z_r \right) k \right] (1 - f_r)",
+            r"Z_r = 1.5 \text{ (plate)}, \quad z \text{ (beam, channel)}, \quad F_s z \text{ (angle)}",
+            r"F_t = 0.5 + 0.00225 (C - 427) \le 1",
+            r"n = \left\lceil \frac{\varphi_d}{\varphi_p} \right\rceil",
+        ],
+    },
+    "mechanical/G-7662": {
+        "group": "steel-systems",
+        "slug": "g-7662-composite-girder-jacking",
+        "featured_case": "G-7662-V1",
+        "guidance": ("Take the moment per force from an elastic analysis of the flange between its diaphragms."),
+        "formulas_latex": [
+            r"M_p = \frac{F_y b_f^2 t_f}{4}",
+            r"\gamma = \frac{d/t_w}{10000} \left( 15 + 2.75 \frac{d}{t_w} \right) \le 1",
+            r"M_f = k_f M_p - M_r, \quad M_j = \frac{M_f}{\gamma}",
+            r"P_j = \frac{M_j}{j}, \quad j = \frac{L}{4} \text{ without an analysis}",
+            r"P_1 = \frac{P_j}{2} \quad \text{(first two heats)}",
+            r"\varphi_c = \left( \frac{d}{46 t_w} \right)^2 \left( 0.6 + 2 \frac{M_f}{M_p} \right) 0.0147 \sin \frac{\theta}{3}",
+            r"n = \left\lceil \frac{\varphi_d}{\varphi_c} \right\rceil",
+        ],
+    },
+    "mechanical/G-7663": {
+        "group": "steel-systems",
+        "slug": "g-7663-loaded-column-jacking",
+        "featured_case": "G-7663-V1",
+        "guidance": ("Repeat the calculation after each heat with the new deflection."),
+        "formulas_latex": [
+            r"P_a = P_j + P_{ec}",
+            r"P_j = \frac{k M_p L}{a b}, \quad b = L - a",
+            r"P_{ec} = \frac{P e L}{a b}",
+            r"\sigma_a = \frac{P}{A}, \quad \sigma_{o,t} = \sigma_a \pm \frac{k M_p}{W}",
+            r"\sigma_i = \sigma_a - \frac{P e}{W}",
+        ],
+    },
+    "mechanical/G-7664": {
+        "group": "steel-systems",
+        "slug": "g-7664-vee-heat-layout",
+        "featured_case": "G-7664-V1",
+        "guidance": ("Enter the span to get the deflection that marks the allowed jacking force before heating."),
+        "formulas_latex": [
+            r"h = d_r W, \quad V = 2 h \tan \frac{\theta}{2}",
+            r"V_{max} = \min \left( \frac{W}{2},\ 254\ \text{mm} \right), \quad \theta_{max} = 2 \arctan \frac{V_{max}}{2h}",
+            r"n_v = \left\lfloor \frac{L_z}{W} \right\rfloor + 1",
+            r"\delta_{max} = \frac{k F_y L^2}{12 E (W/2)} \quad \text{(simple ends)}",
+            r"\delta_{max} = \frac{k F_y L^2}{24 E (W/2)} \quad \text{(fixed ends)}",
+        ],
+    },
+    "mechanical/G-7665": {
+        "group": "steel-systems",
+        "slug": "g-7665-cable-corrosion-map",
+        "featured_case": "G-7665-V1",
+        "guidance": (
+            "Group neighbouring rings with the same observations into one row. The last row ends at the center."
+        ),
+        "formulas_latex": [
+            r"X = \left\lceil \sqrt{\frac{N}{\pi}} + 0.5 \right\rceil",
+            r"n_x = \frac{2 x (N - 1)}{X (X + 1)}, \quad x = X + 1 - d",
+            r"N_{sk} = \sum n_x \frac{o_k}{o_1 + o_2 + o_3 + o_4}",
+            r"p_{sk} = \frac{N_{sk}}{N}",
+            r"n_b = \left\lceil n_{b1} \frac{d_0}{2} \right\rceil",
+        ],
+    },
+    "mechanical/G-7666": {
+        "group": "steel-systems",
+        "slug": "g-7666-cable-wire-strength",
+        "featured_case": "G-7666-V1",
+        "guidance": ("Run it once for each sample wire. Then average the lowest strengths of each group."),
+        "formulas_latex": [
+            r"\mu_s = \frac{1}{n} \sum x_i",
+            r"\sigma_s = \sqrt{\frac{\sum (x_i - \mu_s)^2}{n - 1}}",
+            r"k_L = \Phi^{-1} \left( \frac{L_0}{L} \right)",
+            r"x_1 = \mu_s + k_L \sigma_s \ge 0",
+            r"x_1 = \min(x_i) \quad \text{(cracked wire)}",
+            r"F_1 = x_1 \frac{\pi d_w^2}{4}",
+        ],
+    },
+    "mechanical/G-7667": {
+        "group": "steel-systems",
+        "slug": "g-7667-suspension-cable-strength",
+        "featured_case": "G-7667-V1",
+        "guidance": (
+            "Take the wire counts from the corrosion map and the strengths from the wire tests. Run each inspected panel."
+        ),
+        "formulas_latex": [
+            r"N_n = N_b - N_r \ge 0",
+            r"N_5 = \lceil p_{c3} N_{3s} \rceil + \lceil p_{c4} (N_{4s} - N_n) \rceil",
+            r"p_k = \frac{N_k}{N_u}, \quad \mu_s = \sum p_k \mu_k",
+            r"\sigma_s = \sqrt{\sum p_k (\sigma_k^2 + \mu_k^2) - \mu_s^2}",
+            r"R = N_u a_w \mu_s K",
+            r"K = \frac{e^{-(1 + \ln m)/m}}{\Gamma(1 + 1/m)}, \quad m \text{ from } \frac{\sigma_s}{\mu_s}",
+            r"R_b = a_w \max_s \left[ s \sum N_k (1 - F_k(s)) \right]",
+            r"SF = \frac{R}{T}",
+        ],
+    },
+    "mechanical/G-7668": {
+        "group": "steel-systems",
+        "slug": "g-7668-isolated-bridge-response",
+        "featured_case": "G-7668-V1",
+        "guidance": (
+            "Add up the isolators of each abutment or pier in one row. Enter 0 for the stiffness of a rigid support."
+        ),
+        "formulas_latex": [
+            r"D_i = \frac{K_s D - Q_d}{K_s + K_d}, \quad D_i = D \text{ (rigid support)}",
+            r"K_j = \frac{Q_d + K_d D_i}{D}, \quad K_{eff} = \sum K_j",
+            r"T_{eff} = 2 \pi \sqrt{\frac{W}{g K_{eff}}}",
+            r"h = \frac{2 \sum Q_d (D_i - D_y)}{\pi K_{eff} D^2} \quad \text{(energy)}",
+            r"h = \frac{2 \sum Q_d (D - D_y)}{\pi K_{eff} D^2} \quad \text{(system)}",
+            r"B_L = \left( \frac{h}{0.05} \right)^{0.3} \le 1.7",
+            r"D = 254\ \text{mm} \cdot \frac{S_{D1} T_{eff}}{B_L}",
+            r"F = K_{eff} D, \quad F_j = K_j D",
+            r"\eta_r = \frac{0.025 W}{D \sum K_d}",
+        ],
+    },
+    "mechanical/G-7669": {
+        "group": "steel-systems",
+        "slug": "g-7669-lead-rubber-isolator",
+        "featured_case": "G-7669-V1",
+        "guidance": (
+            "Start from the displacement of the bridge calculation. Bolt the bearing if the rollover warning shows."
+        ),
+        "formulas_latex": [
+            r"Q_d = 0.9 f_{yL} \frac{\pi d_L^2}{4}",
+            r"K_d = 1.1 \frac{G A_b}{T_r}, \quad A_b = \frac{\pi (d_b^2 - d_L^2)}{4}, \quad T_r = n t_i",
+            r"F = Q_d + K_d D, \quad K_{eff} = \frac{F}{D}, \quad h = \frac{2 Q_d}{\pi F}",
+            r"S = \frac{d_b^2 - d_L^2}{4 d_b t_i}",
+            r"\gamma_c = \frac{P}{A_b G S}, \quad \gamma_s = \frac{D}{T_r}, \quad \gamma_r = \frac{0.375 d_b^2 \theta}{t_i T_r}",
+            r"\eta = \frac{\gamma_c + \gamma_s + 0.5 \gamma_r}{5.5}",
+            r"E_c = \left( \frac{1}{6 G S^2} + \frac{4}{3 \kappa} \right)^{-1}, \quad K_c = \frac{E_c A_b}{T_r}",
+            r"P_{cr} = \sqrt{\frac{\pi^2 E_c I G A}{3 T_r^2}}, \quad SF_1 = \frac{P_{cr}}{P}",
+            r"SF_2 = \frac{P_{cr} (\delta - \sin\delta)}{\pi P_E}, \quad \delta = 2 \arccos \frac{k_D D}{d_b}",
+            r"D_{cr} = \frac{P_E d_b - Q_d H}{P_E + K_d H}",
+        ],
+    },
+    "mechanical/G-7670": {
+        "group": "steel-systems",
+        "slug": "g-7670-concave-friction-isolator",
+        "featured_case": "G-7670-V1",
+        "guidance": ("Choose the radius for the wanted period. Repeat with the lowest and highest friction."),
+        "formulas_latex": [
+            r"Q_d = \mu W, \quad K_d = \frac{W}{R}",
+            r"F = \mu W + \frac{W D}{R}, \quad K_{eff} = \frac{F}{D}",
+            r"T_d = 2 \pi \sqrt{\frac{R}{g}}",
+            r"T_{eff} = 2 \pi \sqrt{\frac{W}{g K_{eff}}}",
+            r"h = \frac{2}{\pi} \cdot \frac{\mu}{\mu + D/R}",
+            r"\eta_r = \frac{0.025 R}{D}",
+            r"d_s = \sqrt{\frac{4 W}{\pi p}}, \quad d_o = d_s + 2 D + 2 s",
+            r"v = R - \sqrt{R^2 - D^2}",
+        ],
+    },
+    "mechanical/G-7671": {
+        "group": "steel-systems",
+        "slug": "g-7671-steel-buckling-ductility",
+        "featured_case": "G-7671-V1",
+        "guidance": ("Check each flange, web and wall in turn. Add the member slenderness for braces and struts."),
+        "formulas_latex": [
+            r"\lambda_p = k_p \sqrt{\frac{E}{F_y}}, \quad \lambda_r = k_r \sqrt{\frac{E}{F_y}}",
+            r"\lambda_p = 3.14 \sqrt{\frac{E}{F_y}} \, (1 - 1.54 p) \quad \text{(web, } p \le 0.125 \text{)}",
+            r"\lambda_p = \max(1.12 (2.33 - p); \; 1.49) \sqrt{\frac{E}{F_y}} \quad \text{(web, } p > 0.125 \text{)}",
+            r"\lambda_r = 5.70 \sqrt{\frac{E}{F_y}} \, (1 - 0.74 p) \quad \text{(web)}",
+            r"\lambda_p = 0.44 \sqrt{\frac{k E}{F_y}}, \quad \lambda_r = 0.66 \sqrt{\frac{k E}{F_y}} \quad \text{(stiffened plate)}",
+            r"\lambda_p = \frac{0.044 E}{F_y}, \quad \lambda_r = \frac{0.09 E}{F_y} \quad \text{(round tube)}",
+            r"\mu_l = 6 - 5 \cdot \frac{b/t - \lambda_p}{\lambda_r - \lambda_p}, \quad 1 \le \mu_l \le 6",
+            r"\lambda = \frac{\lambda_m^2 F_y}{\pi^2 E}",
+            r"\mu_m = \mu_0 - (\mu_0 - 1) \cdot \frac{\lambda - 1}{1.25}, \quad 1 \le \mu_m \le \mu_0, \quad \mu_0 = 3 \text{ or } 4",
+            r"\mu_g = \min(\mu_l; \; \mu_m)",
+        ],
+    },
+    "mechanical/G-7672": {
+        "group": "steel-systems",
+        "slug": "g-7672-falsework-steel-beam",
+        "featured_case": "G-7672-V1",
+        "guidance": ("Enter the unbraced length of the top flange. Give the web bearing length to check crippling."),
+        "formulas_latex": [
+            r"M = \frac{w L_s^2}{8}, \quad V = \frac{w L_s}{2}",
+            r"f_b = \frac{M}{S}",
+            r"F_b = \frac{12\,000\,000\ \text{psi}}{L d / (b t)} \le 22\,000\ \text{psi}",
+            r"f_v = \frac{V}{d t_w} \le 14\,500\ \text{psi}",
+            r"f_w = \frac{V}{t_w l_w} \le 16\,000\ \text{psi}",
+            r"\delta = \frac{5 w_c L_s^4}{384 E I} \le \frac{L_s}{240}",
+            r"\eta = \max\left( \frac{f_b}{F_b}; \; \frac{f_v}{F_v}; \; \frac{f_w}{F_w}; \; \frac{240 \delta}{L_s} \right)",
+        ],
+    },
+    "mechanical/G-7673": {
+        "group": "steel-systems",
+        "slug": "g-7673-falsework-steel-post",
+        "featured_case": "G-7673-V1",
+        "guidance": (
+            "Use the least radius of gyration. Choose the traffic option for posts over or beside an open road."
+        ),
+        "formulas_latex": [
+            r"F_a = c \left( 16\,000 - 0.38 \left( \frac{L}{r} \right)^2 \right) \text{psi}, \quad \frac{L}{r} \le 120",
+            r"F_b = c \cdot \min\left( \frac{12\,000\,000}{L d / (b t)}; \; 22\,000 \right) \text{psi}",
+            r"c = 1 \text{ or } 1.33 \text{ (with wind)}",
+            r"f_a = \frac{k P}{A}, \quad k = 1.5 \text{ (open road) or } 1",
+            r"f_b = \frac{M}{S}",
+            r"\eta = \frac{f_a}{F_a} + \frac{f_b}{F_b} \le 1",
+            r"P_a = \frac{F_a A}{k}",
+        ],
+    },
+    "mechanical/G-7674": {
+        "group": "steel-systems",
+        "slug": "g-7674-falsework-overturning",
+        "featured_case": "G-7674-V1",
+        "guidance": ("Run it for both directions of the bent. A ratio below 1.2 means external bracing."),
+        "formulas_latex": [
+            r"Q = 1 + 0.2 W \le 10 \quad (W \text{ in ft})",
+            r"p_i = (1.5 + 0.5 i + 0.5 j) Q \ \text{psf}",
+            r"i = 0 \ldots 3 \text{ (from 0, 30, 50, 100 ft)}, \quad j = 0 \ldots 3 \text{ (70 to 100 mph)}",
+            r"F_w = \sum p_i B_f h_i, \quad M_w = \max\left( \sum p_i B_f h_i z_i; \; F_w h \right)",
+            r"H = \max(H_a; \; 0.02 G)",
+            r"M = H h \text{ or } M_w \text{ where } F_w > H",
+            r"SF = \frac{G B}{2 M} \ge 1.2",
+        ],
+    },
+    "mechanical/G-7675": {
+        "group": "steel-systems",
+        "slug": "g-7675-bridge-joint-restrainers",
+        "featured_case": "G-7675-V1",
+        "guidance": (
+            "Take the seat width after the joint gap and cover on both faces. For simple spans, each span is one frame."
+        ),
+        "formulas_latex": [
+            r"D_y = \frac{f_y L_r}{E}, \quad D_r = D_y + D_{rs}",
+            r"\xi = 0.05 + \frac{1 - 0.95/\sqrt{\mu} - 0.05 \sqrt{\mu}}{\pi}, \quad c_d = \frac{1.5}{40 \xi + 1} + 0.5",
+            r"T_i = 2 \pi \sqrt{\frac{W_i \mu}{g K_i}}, \quad D_i = \left( \frac{T_i}{2 \pi} \right)^2 g c_d S_a(T_i)",
+            r"S_a = \min\left( \frac{S_{D1}}{T}; \; S_{DS} \right)",
+            r"\rho = \frac{8 \xi^2 (1 + \beta) \beta^{1.5}}{(1 - \beta^2)^2 + 4 \xi^2 \beta (1 + \beta)^2}, \quad \beta = \frac{T_2}{T_1}",
+            r"D_{eq0} = \sqrt{D_1^2 - 2 \rho D_1 D_2 + D_2^2}",
+            r"D_{eq}(K_r) = D_r \quad \text{(two masses joined by } K_r \text{)}",
+            r"N_r = \frac{K_r D_r}{f_y A_r \cos\alpha}",
+            r"K_s = K_m \left( 0.5 + \frac{0.5 - \eta^2}{\eta} \right), \quad \eta = \frac{D_r}{D_{eq0}}",
+            r"K_m = \frac{K_1 K_2}{\mu (K_1 + K_2)}",
+        ],
+    },
+    "mechanical/G-7676": {
+        "group": "steel-systems",
+        "slug": "g-7676-column-steel-jacket",
+        "featured_case": "G-7676-V1",
+        "guidance": (
+            "Start with the simplified thickness. Enter the strain demand of a push-over analysis to check a thinner jacket."
+        ),
+        "formulas_latex": [
+            r"t_{min} = \frac{2.07 D}{400} \text{ (lap splice)}, \quad 0.833 \cdot \frac{2.07 D}{400} \text{ (no splice)}",
+            r"f_l = \frac{2 t f_{ys}}{D}",
+            r"f_{cc} = f_c \left( -1.254 + 2.254 \sqrt{1 + \frac{7.94 f_l}{f_c}} - \frac{2 f_l}{f_c} \right)",
+            r"\varepsilon_{cu} = 0.004 + \frac{5.6 t f_{ys} \varepsilon_{su}}{D f_{cc}}",
+            r"l_p = s_g + 2 \chi d_b",
+            r"\rho_v = \frac{4 t}{D}, \quad n = \frac{E_s}{E_c}",
+            r"\theta = \arctan\left( \frac{\rho_v n + c \rho_v / \rho_l}{1 + \rho_v n} \right)^{1/4} \ge \alpha",
+            r"c = 1.26 \text{ or } 0.46",
+            r"V_{sj} = \frac{\pi}{2} \cdot \frac{t f_{ys} D}{\tan\theta}",
+        ],
+    },
+    "mechanical/G-7677": {
+        "group": "steel-systems",
+        "slug": "g-7677-ductile-end-diaphragm",
+        "featured_case": "G-7677-V1",
+        "guidance": (
+            "Include the girders in the stiffness of the diaphragm. Add the flange data to size the lateral bracing."
+        ),
+        "formulas_latex": [
+            r"k = \frac{K_d}{K_s}",
+            r"R = \frac{\mu + k}{1 + k}, \quad \mu \le 4",
+            r"F_d = \frac{F_e}{R}",
+            r"\Delta = \frac{\mu F_d}{K_d} \le 0.02 h_g",
+            r"\Delta_t = \Delta + \frac{F_d}{K_s}",
+            r"F_b = 0.06 b_f t_f f_y",
+            r"L_b = \frac{200 b_f}{\sqrt{f_y}}",
+        ],
+    },
+    "mechanical/G-7678": {
+        "group": "steel-composite",
+        "slug": "g-7678-post-installed-connectors",
+        "featured_case": "G-7678-V1",
+        "guidance": (
+            "Count the connectors between the point of zero moment and the point of greatest moment. Enter unfactored moments."
+        ),
+        "formulas_latex": [
+            r"Q_n = 0.5 \cdot 0.8 \cdot \frac{\pi d_{sc}^2}{4} F_u",
+            r"\begin{aligned} C_{full} &= \min( 0.85 f_c b_{eff} t_d; \; A_s F_y ) \\ N_{full} &= \frac{C_{full}}{Q_n}, \quad \eta = \frac{N}{N_{full}} \le 1 \end{aligned}",
+            r"C_f = \min( C_{full}; \; N Q_n ), \quad a = \frac{C_f}{0.85 f_c b_{eff}}",
+            r"\begin{aligned} z &= \frac{C_f}{2 F_y t_w} \\ M_p &= Z_x F_y + C_f \frac{d - z}{2} + C_f \left( t_d - \frac{a}{2} \right) \end{aligned}",
+            r"y = \frac{A_s F_y - C_f}{2 F_y b_f}",
+            r"M_p = A_s F_y \frac{d}{2} - (A_s F_y - C_f) \frac{y}{2} + C_f \left( t_d - \frac{a}{2} \right)",
+            r"S_{eff} = S_x + \sqrt{\eta} (S_{tr} - S_x), \quad n = \frac{E_s}{E_c}",
+            r"f_O = \frac{M_{D1}}{S_x} + \frac{M_{D2}}{S_{LT}} + \gamma_{LO} \frac{M_L}{S_{ST}} \le 0.95 F_y",
+            r"M_u = \gamma_D (M_{D1} + M_{D2}) + \gamma_{LM} M_L + M_{rd} \le M_p",
+            r"RF_O = \frac{0.95 F_y - f_D}{\gamma_{LO} f_L}",
+            r"RF_M = \frac{M_p - \gamma_D (M_{D1} + M_{D2}) - M_{rd}}{\gamma_{LM} M_L}",
+        ],
+    },
+    "mechanical/G-7679": {
+        "group": "steel-composite",
+        "slug": "g-7679-post-installed-connector-fatigue",
+        "featured_case": "G-7679-V1",
+        "guidance": ("Use the critical connector, which is often the one nearest to an interior support."),
+        "formulas_latex": [
+            r"ADTT_{lim} = \frac{8\,700\,000}{Y n}",
+            r"N = 365 Y n ADTT",
+            r"f_n = \left( \frac{4.24 \times 10^{15}}{N} \right)^{1/7} \text{ ksi}, \quad ADTT \le ADTT_{lim}",
+            r"f_n = 15 \text{ ksi} = 103.4 \text{ MPa}, \quad ADTT > ADTT_{lim}",
+            r"Y_a = \frac{4.24 \times 10^{15}}{365 n ADTT (\Delta f)^7}",
+        ],
+    },
+    "mechanical/G-7680": {
+        "group": "steel-systems",
+        "slug": "g-7680-crack-stop-hole",
+        "featured_case": "G-7680-V1",
+        "guidance": (
+            "For a crack inside a plate, enter half of its length. For a crack from an edge, enter its full length."
+        ),
+        "formulas_latex": [
+            r"K_r = S_r \sqrt{\pi a}",
+            r"\frac{K_r}{\sqrt{\rho}} \le 10.5 \sqrt{\sigma_y}",
+            r"D_c = 2 \rho = \frac{2}{\sigma_y} \left( \frac{K_r}{10.5} \right)^2",
+            r"D_c = 1.25 \cdot \frac{2}{\sigma_y} \left( \frac{K_r}{10.5} \right)^2 \text{ (edge)}",
+            r"D_{min} = \max( D_c; \; 25.4 \text{ mm} )",
+        ],
+    },
+    "mechanical/G-7681": {
+        "group": "steel-joints",
+        "slug": "g-7681-cracked-flange-splice",
+        "featured_case": "G-7681-V1",
+        "guidance": (
+            "Enter the slip resistance for your bolt grade and faces. Place the same number of bolts on both sides of the crack."
+        ),
+        "formulas_latex": [
+            r"A_f = b_f t_f, \quad A_{req} = A_f + n_r d_h t_f",
+            r"A_{pl} = b_o t_o + 2 b_i t_i \ge A_{req}",
+            r"P_f = A_f F_y",
+            r"R_s = n_s \frac{\pi d_b^2}{4} F_v",
+            r"n_b = \left\lceil \frac{P_f}{R_s} \right\rceil",
+        ],
+    },
+    "mechanical/G-7682": {
+        "group": "steel-joints",
+        "slug": "g-7682-connection-angle-thickness",
+        "featured_case": "G-7682-V1",
+        "guidance": (
+            "Measure the gauge from the back of the angle to the bolts or rivets in the leg on the girder web."
+        ),
+        "formulas_latex": [
+            r"t \le \frac{12 g^2}{L}",
+            r"g_{min} = \sqrt{\frac{t L}{12}}",
+            r"S_m < 165 \text{ MPa}",
+        ],
+    },
+    "mechanical/G-7683": {
+        "group": "steel-systems",
+        "slug": "g-7683-corrugated-steel-culvert",
+        "featured_case": "G-7683-V1",
+        "guidance": (
+            "Take the wall properties and the seam strength from the pipe maker. Enter the pressure at the crown."
+        ),
+        "formulas_latex": [
+            r"T = \frac{P S}{2}",
+            r"K = \frac{0.22 S_b}{r}, \quad S_b = S \text{ or } 2 r_t",
+            r"\begin{aligned} f_{cr} &= f_u - \frac{f_u^2 K^2}{48 E}, & K &< \sqrt{24 E / f_u} \\ f_{cr} &= \frac{12 E}{K^2}, & K &\ge \sqrt{24 E / f_u} \end{aligned}",
+            r"f_a = \frac{\min(f_y; f_{cr})}{2}, \quad S_{req} = 3 T",
+            r"f_a = \varphi_m \min(f_y; f_{cr}), \quad S_{req} = \frac{T}{\varphi_m}",
+            r"A_{req} = \frac{T}{f_a}",
+            r"F_F = \frac{S_b^2}{E I}",
+            r"H_{min} = \max\left( \frac{S}{8}; \; 0.305 \text{ m} \right)",
+            r"a_{min} = \min\left( \frac{S}{2}; \; 0.914 \text{ m} \right), \quad S > 1.219 \text{ m}",
+            r"P_c = \frac{T}{r_c}",
+        ],
+    },
+    "mechanical/G-7684": {
+        "group": "steel-beams",
+        "slug": "g-7684-king-post-strengthened-beam",
+        "featured_case": "G-7684-V1",
+        "guidance": (
+            "Enter the load that the bare beam carries before the rods are tightened as dead load. All other loads act on the beam with its tie."
+        ),
+        "formulas_latex": [
+            r"l = \sqrt{a^2 + h^2}, \quad s = \frac{h}{l}, \quad c = \frac{a}{l}",
+            r"D_b = \frac{s^2}{E I} \left( \frac{2 a^3}{3} + a^2 (L - 2 a) \right)",
+            r"D_a = \frac{c^2 L}{E A}",
+            r"D_t = \frac{2 l + c^2 (L - 2 a)}{E_t A_t}",
+            r"B = \frac{w_2 a (L^3 - 2 a^2 L + a^3)}{12} + \frac{P a (3 L^2 - 4 a^2)}{24}",
+            r"X = \frac{s B}{E I (D_b + D_a + D_t)}, \quad T = T_0 + X",
+            r"M(x) = \frac{(w_1 + w_2) x (L - x)}{2} + \frac{P x}{2} - T s \min(x; a)",
+            r"N_b = T c, \quad f_B = \frac{N_b}{A} + \frac{\max |M|}{S}",
+            r"V_p = 2 T s \text{ (one post)}, \quad T s \text{ (two posts)}",
+        ],
+    },
+    "mechanical/G-7685": {
+        "group": "steel-systems",
+        "slug": "g-7685-cantilever-sign-fatigue",
+        "featured_case": "G-7685-V1",
+        "guidance": (
+            "Enter each sign, each signal head and each piece of the arm as a row. Put the 3.7 m strip above the truck lane in a row of its own when its centre differs from that of the sign."
+        ),
+        "formulas_latex": [
+            r"P_G = 21\,\text{psf} \cdot I_F, \quad F_G = P_G \sum A_g",
+            r"P_{NW} = 5.2\,\text{psf} \cdot I_F, \quad F_{NW} = P_{NW} \sum C_d A_f",
+            r"P_{TG} = 18.8\,\text{psf} \cdot I_F, \quad F_{TG} = P_{TG} \sum k_h C_d A_u",
+            r"k_h = \frac{10\,\text{m} - h}{4\,\text{m}}, \quad 0 \le k_h \le 1",
+            r"M = \sum F_i x_i",
+            r"f_r = \frac{M_{max}}{S} \le F_{TH}",
+        ],
+    },
+    "mechanical/G-7686": {
+        "group": "steel-systems",
+        "slug": "g-7686-high-mast-tower-fatigue",
+        "featured_case": "G-7686-V1",
+        "guidance": (
+            "Use the effective projected area from the maker of the lamp ring. It already contains the drag coefficient."
+        ),
+        "formulas_latex": [
+            r"V_m \le 9\,\text{mph}: \quad P_F = 6.5\,\text{psf} \ (L_r \le H), \quad 5.8\,\text{psf} \ (L_r > H)",
+            r"9\,\text{mph} < V_m \le 11\,\text{mph}: \quad P_F = 6.5\,\text{psf}; \quad V_m > 11\,\text{mph}: \quad P_F = 7.2\,\text{psf}",
+            r"D_t = D - k H, \quad F_L = P_F A_E, \quad F_P = P_F C_d H \frac{D + D_t}{2}",
+            r"y = \frac{H}{3} \cdot \frac{D + 2 D_t}{D + D_t}",
+            r"M = F_L H + F_P y, \quad f_r = \frac{M}{S}",
+            r"S = \frac{\pi (D^4 - (D - 2 t)^4)}{32 D}",
+            r"f_b = \frac{4 M}{n D_b A_t} \le 7\,\text{ksi}",
+        ],
+    },
+    "mechanical/G-7687": {
+        "group": "steel-joints",
+        "slug": "g-7687-anchor-rod-pretension",
+        "featured_case": "G-7687-V1",
+        "guidance": (
+            "Enter the plate thickness, the nut width and the thread pitch to also get the stiffness ratio and the elastic turn."
+        ),
+        "formulas_latex": [
+            r"F = 0.5 f_y A_t \text{ (grade 36)}, \quad 0.6 f_y A_t \text{ (grades 55, 105)}",
+            r"T_v = K d F, \quad T_r = 1.1 T_v, \quad F_a = \frac{T_a}{K d}",
+            r"\theta = 60^\circ \ (d \le 1.5\,\text{in}), \quad 30^\circ \text{ above (grade 36)}",
+            r"\theta = 120^\circ \ (d \le 1.5\,\text{in}), \quad 60^\circ \text{ above (grades 55, 105)}",
+            r"l = t_p + 2 t_w, \quad k_r = \frac{A_t E}{l + p}",
+            r"a = l \tan 30^\circ",
+            r"k_b = \frac{\pi E d \tan 30^\circ}{2 \ln \frac{(a + d_w - d)(d_w + d)}{(a + d_w + d)(d_w - d)}}",
+            r"C = \frac{k_r}{k_r + k_b}",
+            r"\theta_e = \frac{360^\circ (F - 0.1 f_y A_t)}{p} \left( \frac{1}{k_r} + \frac{1}{k_b} \right)",
+        ],
+    },
+    "mechanical/G-7688": {
+        "group": "steel-systems",
+        "slug": "g-7688-tunnel-steel-rib",
+        "featured_case": "G-7688-V1",
+        "guidance": (
+            "Enter the radius of the rock surface, not that of the rib. The rib sits inside it by the thickness of the blocks."
+        ),
+        "formulas_latex": [
+            r"\vartheta = \frac{a_b}{2 r_i}, \quad r = r_i - t_B - \frac{X}{2}",
+            r"F_B = 2 p S_r \vartheta r_i, \quad N = \frac{F_B}{2 \sin \vartheta}",
+            r"M_1 = N r \left( \frac{\sin \vartheta}{\vartheta} - \cos \vartheta \right), \quad M_2 = N r \left( 1 - \frac{\sin \vartheta}{\vartheta} \right)",
+            r"f = \max \left( \frac{N \cos \vartheta}{A} + \frac{M_1}{S}; \ \frac{N}{A} + \frac{M_2}{S} \right), \quad S = \frac{2 I}{X}",
+            r"g = \vartheta + \sin \vartheta \cos \vartheta",
+            r"u = \frac{F_B r}{4 E \sin^2 \vartheta} \left( \frac{g}{A} + \frac{r^2 (g - 2 \sin^2 \vartheta / \vartheta)}{I} \right) + \frac{F_B t_B}{E_B W^2}",
+            r"K = \frac{p r_i}{u}, \quad p_{max} = \frac{p f_a}{f}",
+        ],
+    },
+    "mechanical/G-7689": {
+        "group": "steel-columns",
+        "slug": "g-7689-steel-pile-resistance",
+        "featured_case": "G-7689-V1",
+        "guidance": (
+            "For an H-pile, enter the section values from the table of the maker. For a pipe pile, the diameter and the wall are enough."
+        ),
+        "formulas_latex": [
+            r"d_f = 1.4 \left( \frac{E I_y}{67 s_u} \right)^{0.25} \text{ (clay)}",
+            r"d_f = 1.8 \left( \frac{E I_y}{n_h} \right)^{0.2} \text{ (sand)}",
+            r"l = L_0 + d_f, \quad r = \sqrt{\frac{I_y}{A_g}}, \quad \lambda = \frac{K l}{r} \le 120",
+            r"P_e = \frac{\pi^2 E A_g}{\lambda^2}",
+            r"P_{ez} = \left( \frac{\pi^2 E C_w}{(K_z l)^2} + 0.385 E J \right) \frac{A_g}{I_x + I_y}, \quad C_w = \frac{I_y (d - t_f)^2}{4}",
+            r"\begin{aligned} P_n &= 0.658^{P_o / P_e} P_o \quad (P_e \ge 0.44 P_o), \\ P_n &= 0.877 P_e \quad (P_e < 0.44 P_o), \quad P_o = F_y A_g \end{aligned}",
+            r"P_r = \varphi_c P_n, \quad \varphi_c = 0.60, 0.50 \text{ (H)}, \ 0.70, 0.60 \text{ (pipe)}",
+            r"P_{rc} = \varphi P_n, \quad \varphi = 0.70 \text{ (H)}, \ 0.80 \text{ (pipe)}",
+            r"M_{ry} = 1.5 F_y S_y, \quad \frac{b_f}{2 t_f} \le 0.38 \sqrt{\frac{E}{F_y}}",
+            r"M_{ry} = \left( 1 - \left( 1 - \frac{S_y}{Z_y} \right) \frac{\lambda_f - 0.38 \sqrt{E / F_y}}{0.45 \sqrt{E / F_y}} \right) F_y Z_y",
+            r"M_r = F_y Z \ \left( \frac{D}{t} \le \frac{0.07 E}{F_y} \right), \quad \left( \frac{0.021 E t}{D} + F_y \right) S \text{ above}",
+            r"V_r = 0.58 F_y d t_w, \quad \sigma_{dr} = 0.9 F_y",
+            r"\eta_{PM} = \frac{P_u}{2 P_{rc}} + m \ (P_u < 0.2 P_{rc}), \quad \frac{P_u}{P_{rc}} + \frac{8 m}{9} \text{ above}, \quad m = \frac{M_{ux}}{M_{rx}} + \frac{M_{uy}}{M_{ry}}",
+        ],
+    },
+    "mechanical/G-7690": {
+        "group": "steel-beams",
+        "slug": "g-7690-blast-steel-beam",
+        "featured_case": "G-7690-V1",
+        "guidance": (
+            "Enter the pressure on the surface and the width that loads the beam. Compare the strain rate in the results with the one behind your dynamic increase factor."
+        ),
+        "formulas_latex": [
+            r"f_{ds} = c a f_y, \quad P = p b",
+            r"M_p = \frac{f_{ds} (S + Z)}{2} \ (\mu \le 3), \quad M_p = f_{ds} Z \ (\mu > 3)",
+            r"r_u = \frac{k_r M_p}{L^2}, \quad k_r = 8, 12, 16",
+            r"K_E = \frac{k_K E I}{L^4}, \quad k_K = \frac{384}{5}, 160, 307",
+            r"T_N = 2 \pi \sqrt{\frac{K_{LM} (m_b + m_c b)}{K_E}}, \quad K_{LM} = 0.72, 0.72, 0.715",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_E = \frac{r_u}{K_E}, \quad X_m = \mu X_E, \quad \tan \Theta = \frac{2 X_m}{L}",
+            r"V = k_V r_u \min(1, \mu) L, \quad k_V = 0.5, 0.625, 0.5",
+            r"V_p = 0.55 f_{ds} (d - 2 t_f) t_w",
+            r"\varepsilon_r = \frac{f_{ds} \min(1, \mu)}{E t_E}",
+        ],
+    },
+    "mechanical/G-7691": {
+        "group": "steel-plates",
+        "slug": "g-7691-blast-door-plate",
+        "featured_case": "G-7691-V1",
+        "guidance": ("Enter the clear opening. The plate rests on the frame outside of it."),
+        "formulas_latex": [
+            r"f_{ds} = c a f_y, \quad M_p = \frac{f_{ds}}{2} \left( \frac{t^2}{6} + \frac{t^2}{4} \right)",
+            r"r_u = \frac{8 M_p}{H^2}, \quad K_E = \frac{384 E t^3}{60 H^4}, \quad K_{LM} = 0.72 \text{ (two edges)}",
+            r"r_u = \frac{5 M_p}{x^2} = \frac{8 M_p (3 L - x)}{H^2 (3 L - 4 x)} \text{ (four edges)}",
+            r"K_E = \frac{E t^3}{12 (1 - \nu^2) \gamma H^4}",
+            r"K_e = 0.63 + 0.16 \left( \frac{L}{H} - 1 \right) \le 0.79",
+            r"K_p = \frac{x}{2 L} + \frac{(L - x)(2 L - 3 x)}{L (3 L - 4 x)}, \quad K_{LM} = \frac{K_e + K_p}{2}",
+            r"T_N = 2 \pi \sqrt{\frac{K_{LM} (\rho t + m_c)}{K_E}}",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \frac{\mu r_u}{K_E}, \quad \tan \Theta = \frac{2 X_m}{H}",
+            r"V = \frac{r_u H}{2} \text{ (two)}, \quad V = \max \left( \frac{3 r_u x}{5}; \ \frac{3 r_u H (1 - x / L)}{2 (3 - x / L)} \right) \text{ (four)}",
+            r"V_p = 0.55 f_{ds} t",
+        ],
+    },
+    "mechanical/G-7692": {
+        "group": "steel-combined",
+        "slug": "g-7692-blast-beam-column",
+        "featured_case": "G-7692-V1",
+        "guidance": (
+            "Take the axial force and the moments from a dynamic analysis of the frame. Do not multiply them by load factors of static design."
+        ),
+        "formulas_latex": [
+            r"f_{ds} = c a f_y, \quad C_c = \sqrt{\frac{2 \pi^2 E}{f_{ds}}} \ge \lambda = \max \left( \frac{K l}{r} \right)",
+            r"s = \frac{\lambda}{C_c}, \quad F_a = \frac{(1 - s^2 / 2) f_{ds}}{5/3 + 3 s / 8 - s^3 / 8}",
+            r"P_u = 1.7 A F_a, \quad P_p = A f_{ds}, \quad P_e = \frac{\pi^2 E A}{(K l / r)^2}",
+            r"M_p = f_{ds} Z, \quad M_m = M_p \text{ (braced)}",
+            r"M_{mx} = \left( 1.07 - \frac{l_y}{r_y} \frac{\sqrt{f_{ds}}}{3160} \right) M_{px} \le M_{px} \text{ (unbraced, ksi)}",
+            r"\eta_1 = \frac{P}{P_u} + \frac{C_{mx} M_x}{(1 - P / P_{ex}) M_{mx}} + \frac{C_{my} M_y}{(1 - P / P_{ey}) M_{my}}",
+            r"\frac{P}{P_p} \ge 0.15: \ \eta_2 = \frac{P}{P_p} + \frac{M_x}{1.18 M_{px}} + \frac{M_y}{1.18 M_{py}}",
+            r"\frac{P}{P_p} < 0.15: \ \eta_2 = \frac{M_x}{M_{px}} + \frac{M_y}{M_{py}}",
+        ],
+    },
+    "mechanical/G-7693": {
+        "group": "steel-stability",
+        "slug": "g-7693-blast-beam-bracing",
+        "featured_case": "G-7693-V1",
+        "guidance": (
+            "Take the ductility from the dynamic analysis, for example G-7690. For a ductility up to 3, enter the radius of gyration of the compression flange as well."
+        ),
+        "formulas_latex": [
+            r"f_{ds} = c a f_y \text{ (in ksi below)}",
+            r"\mu \le 3: \ l_{cr} = r_T \sqrt{\frac{102\,000 \, C_b}{f_{ds}}}",
+            r"\mu > 3, \ \frac{M}{M_p} > -0.5: \ l_{cr} = \frac{r_y}{\beta} \left( \frac{1375}{f_{ds}} + 25 \right)",
+            r"\mu > 3, \ \frac{M}{M_p} \le -0.5: \ l_{cr} = \frac{1375 r_y}{\beta f_{ds}}, \quad \beta = 0.86 + 0.0974 \mu",
+            r"\frac{b_f}{2 t_f} \le 8.5, 8.0, 7.4, 7.0, 6.6, 6.3, 6.0",
+            r"\frac{d}{t_w} \le \frac{412}{\sqrt{f_y}} \left( 1 - 1.4 \frac{P}{P_y} \right) \ (P \le 0.27 P_y), \quad \frac{257}{\sqrt{f_y}} \text{ above}",
+            r"f = 1.67 \left( \frac{2}{3} - \frac{f_{ds} (l / r_T)^2}{1\,530\,000 \, C_b} \right) f_{ds} \le f_{ds}",
+        ],
+    },
+    "mechanical/G-7694": {
+        "group": "steel-cold-formed",
+        "slug": "g-7694-blast-steel-panel",
+        "featured_case": "G-7694-V1",
+        "guidance": ("Take the effective section values from the table of the panel maker, per metre width."),
+        "formulas_latex": [
+            r"f_{ds} = a c f_y, \quad M_{up} = f_{ds} S_p, \quad M_{un} = f_{ds} S_n",
+            r"r_u = \frac{7.2 M_{up}}{L^2} \text{ (single)}, \quad r_u = \frac{3.6 (M_{un} + 2 M_{up})}{L^2} \text{ (continuous)}",
+            r"X_E = \frac{k r_u L^4}{E I_{20}}, \quad k = 0.0130, \ 0.0062",
+            r"T_N = 2 \pi \sqrt{\frac{0.74 m X_E}{r_u}}",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"\tan \Theta = \frac{2 \mu X_E}{L}",
+            r"V_e = 0.5 r_u L \text{ or } 0.45 r_u L, \quad V_i = 0.55 r_u L",
+            r"f_{dv} = \min \left( 0.5 f_{ds}; \ \frac{190 \sqrt{f_{ds}}}{h / t}; \ \frac{107\,000}{(h / t)^2} \right) \text{ (ksi)}",
+            r"Q_e = 1.5 f_{ds} t^2 \left( 4.44 + 0.558 \sqrt{\frac{N_e}{t}} \right) n_w",
+            r"Q_i = 1.5 f_{ds} t^2 \left( 6.66 + 1.446 \sqrt{\frac{N_i}{t}} \right) \frac{n_w}{2}",
+        ],
+    },
+    "mechanical/G-7695": {
+        "group": "steel-plates",
+        "slug": "g-7695-fragment-steel-plate",
+        "featured_case": "G-7695-V1",
+        "guidance": ("Enter the speed at the plate, which is lower than the speed at the explosion."),
+        "formulas_latex": [
+            r"\text{in, oz, 1000 ft/s}",
+            r"x = C W_f^{0.33} V_s^{1.22}, \quad C = 0.21, \ 0.30",
+            r"V_x = \left( \frac{t}{C W_f^{0.33}} \right)^{1 / 1.22}",
+            r"V_r = \frac{V_s \sqrt{1 - (V_x / V_s)^2}}{1 + t / d}",
+        ],
+    },
+    "mechanical/G-7696": {
+        "group": "steel-systems",
+        "slug": "g-7696-blast-frame-mechanisms",
+        "featured_case": "G-7696-V1",
+        "guidance": (
+            "Start with a ratio of 2 for the inner columns and more than 2 for the outer ones. Then change both until a frame mechanism governs."
+        ),
+        "formulas_latex": [
+            r"w_1 = D_1 q_v, \quad w_2 = D_2 q_v, \quad \alpha = \frac{q_h}{q_v}, \quad R_u = \alpha w_2 H",
+            r"F = m A_b f_{db} H \cos \gamma, \quad j = (n - 1) \min(C_1; 2)",
+            r"b = b_2 = 0 \text{ (pinned)}, \quad b = 2 C + (n - 1) C_1, \ b_2 = b + C \text{ (fixed)}",
+            r"M_1 = \frac{w_1 L^2}{16}, \quad M_2 = \frac{\alpha w_1 H^2}{4 (2 C + 1)} \text{ (pinned)}, \ \frac{\alpha w_1 H^2}{4 (3 C + 1)} \text{ (fixed)}",
+            r"M_3 = \frac{R_u H / 2 - F}{2 + j + b}",
+            r"M_4 = \frac{R_u H / 2 - F + n w_2 L^2 / 4}{4 n + b}",
+            r"M_5 = \frac{3 R_u H / 4 - F}{2 C + 1 + j + b_2}",
+            r"M_6 = \frac{3 R_u H / 4 - F + (n - 1) w_2 L^2 / 4}{2 C + 4 n - 3 + b_2}",
+            r"M_p = \max(M_1, \ldots, M_6), \quad M_o = C M_p, \quad M_i = C_1 M_p",
+            r"V_g = \frac{w_1 L}{2}, \quad P_o = \frac{w_1 L}{2} + F_v, \quad P_i = w_1 L + F_v, \quad F_v = A_b f_{db} \sin \gamma",
+        ],
+    },
+    "mechanical/G-7697": {
+        "group": "steel-systems",
+        "slug": "g-7697-blast-frame-sidesway",
+        "featured_case": "G-7697-V1",
+        "guidance": (
+            "Take the resistance from G-7696 or from a plastic analysis with the sections that you have chosen."
+        ),
+        "formulas_latex": [
+            r"D = \frac{I_g / L}{I_c (0.75 + 0.25 \beta) / H}",
+            r"K = \frac{E I_c C_2}{H^3} \left( 1 + (0.7 - 0.1 \beta)(n - 1) \right)",
+            r"C_2 = 3.06, 4.65, 6.04 \ (\beta = 0), \quad 26.7, 32.0, 37.3 \ (\beta = 1), \quad D = 0.25, 0.5, 1",
+            r"K_L = 0.55 (1 - 0.25 \beta), \quad K_b = \frac{m A_b E \cos^3 \gamma}{L}",
+            r"T_N = 2 \pi \sqrt{\frac{m_r + m_w / 3}{K K_L + K_b}}",
+            r"\frac{P}{R_u}, \frac{T}{T_N} \rightarrow \mu, t_m",
+            r"X_E = \frac{R_u}{K} \text{ or } \frac{R_u}{K K_L + K_b}, \quad \delta = \mu X_E",
+            r"\mu_b = \frac{\delta E \cos^2 \gamma}{L f_{db}}, \quad r_b = \frac{\sqrt{L^2 + H^2}}{600}",
+        ],
+    },
+    "mechanical/G-7698": {
+        "group": "steel-beams",
+        "slug": "g-7698-inclined-blast-beam",
+        "featured_case": "G-7698-V1",
+        "guidance": (
+            "For a purlin on a sloped roof, the angle is that between the normal of the roof and the web. A small angle already costs much strength."
+        ),
+        "formulas_latex": [
+            r"\tan \alpha = \frac{I_x}{I_y} \tan \varphi, \quad S_x = \frac{2 I_x}{d}, \quad S_y = \frac{2 I_y}{b_f}",
+            r"S = \frac{S_x S_y}{S_y \cos \varphi + S_x \sin \varphi}",
+            r"Z = \min_{\psi} \frac{\int |y \cos \psi - x \sin \psi| \, dA}{\cos(\psi - \varphi)}",
+            r"M_p = \frac{c a f_y (S + Z)}{2}, \quad r_u = \frac{8 M_p}{L^2}, \quad P = p b",
+            r"K_E = \frac{384 E}{5 L^4} \left( \left( \frac{\cos \varphi}{I_x} \right)^2 + \left( \frac{\sin \varphi}{I_y} \right)^2 \right)^{-1/2}",
+            r"T_N = 2 \pi \sqrt{\frac{0.72 (m_b + m_c b)}{K_E}}, \quad X_E = \frac{r_u}{K_E}",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \mu X_E, \quad \tan \Theta = \frac{2 X_m}{L}",
+            r"V = \frac{r_u \min(1, \mu) L}{2}, \quad V_p = 0.55 f_{ds} (d - 2 t_f) t_w, \quad f_{ds} = c a f_y",
+        ],
+    },
+    "mechanical/G-7699": {
+        "group": "steel-systems",
+        "slug": "g-7699-blast-steel-joist",
+        "featured_case": "G-7699-V1",
+        "guidance": (
+            "Look first at what limits the table load of the joist. One that is limited by its end reaction must stay elastic."
+        ),
+        "formulas_latex": [
+            r"f_{ds} = c a f_y, \quad m = m_b + m_c b, \quad P = p b",
+            r"r_u = 1.7 a c (w_s - m g)",
+            r"K_E = \frac{384 E I}{5 L^4}, \quad T_N = 2 \pi \sqrt{\frac{K_{LM} m}{K_E}}, \quad K_{LM} = 0.72 \text{ or } 0.78",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \mu \frac{r_u}{K_E}, \quad \tan \Theta = \frac{2 X_m}{L}, \quad V = \frac{\min(1; \mu) r_u L}{2}",
+            r"N = \frac{\min(1; \mu) r_u L^2}{8 d}, \quad N_r = \frac{r_r L^2}{8 d}",
+            r"C_c = \sqrt{\frac{2 \pi^2 E}{f_{ds}}} \ge \lambda, \quad s = \frac{\lambda}{C_c}",
+            r"F_a = \frac{(1 - s^2 / 2) f_{ds}}{5/3 + 3 s / 8 - s^3 / 8}, \quad N_t = 1.7 A_t F_a, \quad N_b = 1.7 A_b F_a",
+            r"\lambda_t = \frac{l}{r_t}, \quad \lambda_b = \max \left( \frac{l}{r_x}; \frac{l_b}{r_y} \right)",
+            r"M_t = \frac{\min(1; \mu) r_u l^2}{12}, \quad M_m = f_{ds} Z_t \min \left( 1; 1.07 - \frac{\lambda_t \sqrt{f_{ds}}}{3160} \right)",
+            r"\eta_t = \frac{N}{N_t} + \frac{0.85 M_t}{(1 - N / N_e) M_m}, \quad N_e = \frac{\pi^2 E A_t}{\lambda_t^2}",
+        ],
+    },
+    "mechanical/G-7700": {
+        "group": "steel-plates",
+        "slug": "g-7700-blast-door-stiffener",
+        "featured_case": "G-7700-V1",
+        "guidance": (
+            "Choose the plate thickness with G-7691 first. Then size the stiffeners and the edge members here."
+        ),
+        "formulas_latex": [
+            r"A_i, y_i, I_i \ (i = p, w, f)",
+            r"y = \frac{\sum A_i y_i}{\sum A_i}, \quad I = \sum \left( I_i + A_i (y_i - y)^2 \right), \quad S = \frac{I}{\max(y; h_t - y)}",
+            r"Z = \int |z - y_p| \, dA",
+            r"\mu \le 3: M_p = \frac{c a f_y (S + Z)}{2}, \quad \mu > 3: M_p = c a f_y Z",
+            r"r_u = \frac{8 M_p}{L^2}, \quad P = p b",
+            r"m = \rho (h t_w + b_f t_f + t_p b) + m_c b",
+            r"K_E = \frac{384 E I}{5 L^4}, \quad T_N = 2 \pi \sqrt{\frac{0.72 m}{K_E}}",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \mu \frac{r_u}{K_E}, \quad \tan \Theta = \frac{2 X_m}{L}, \quad V = \frac{\min(1; \mu) r_u L}{2}",
+            r"V_p = 0.55 f_{ds} h t_w, \quad q_w = \frac{V b_p t_p (y - t_p / 2)}{I}",
+        ],
+    },
+    "mechanical/G-7701": {
+        "group": "steel-systems",
+        "slug": "g-7701-collapse-tie-forces",
+        "featured_case": "G-7701-V1",
+        "guidance": (
+            "Start with the slab: the reinforcement over the steel deck usually carries the internal and edge ties. The columns need splices for the vertical tie."
+        ),
+        "formulas_latex": [
+            r"w_F = 1.2 D + 0.5 L, \quad w_{Fp} = w_F + \frac{1.2 f}{L_p}, \quad L_p = 0.914 \text{ m}",
+            r"F_1 = 3 w_F L_1, \quad F_2 = 3 w_F L_2",
+            r"F_{p1} = 6 w_{Fp} L_1 L_p, \quad F_{p2} = 6 w_{Fp} L_2 L_p",
+            r"F_v = w_F A + 1.2 f l_f, \quad F_b = \max(F_1; F_2) s",
+            r"s_1 = 0.2 L_2, \quad s_2 = 0.2 L_1",
+            r"\eta = \max \left( \frac{\max(F_1; F_2)}{R_i}; \frac{\max(F_{p1}; F_{p2})}{R_p} \right)",
+        ],
+    },
+    "mechanical/G-7702": {
+        "group": "steel-joints",
+        "slug": "g-7702-collapse-connection-static",
+        "featured_case": "G-7702-V1",
+        "guidance": (
+            "Remove one column in an elastic frame model and read the moment and shear at the connection for unfactored dead and live load."
+        ),
+        "formulas_latex": [
+            r"m = m_a - m_b d",
+            r"m_{LIF} = \min(m; m_o)",
+            r"\Omega_{LD} = 0.9 m_{LIF} + 1.1, \quad \Omega_{LF} = 2",
+            r"Q_{UD} = \Omega_{LD} (\gamma M_D + 0.5 M_L) + M_o, \quad M_c = \varphi m Q_{CE}",
+            r"Q_{UF} = \Omega_{LF} (\gamma V_D + 0.5 V_L) + V_o",
+            r"\eta_M = \frac{Q_{UD}}{M_c}, \quad \eta_V = \frac{Q_{UF}}{V_c}",
+        ],
+    },
+    "mechanical/G-7703": {
+        "group": "steel-systems",
+        "slug": "g-7703-lost-column-frame",
+        "featured_case": "G-7703-V1",
+        "guidance": (
+            "Use it to size the beams of a moment frame before you build the full model for the loss of a column."
+        ),
+        "formulas_latex": [
+            r"\theta_a = a - b d",
+            r"\theta_y = \frac{f_{ye} Z \max(L_1; L_2)}{6 E I}, \quad \rho = \min \left( \frac{\theta_a}{\theta_y}; \rho_o \right)",
+            r"\Omega_N = 1.08 + \frac{0.76}{\rho + 0.83}",
+            r"G_N = \Omega_N (\gamma D + 0.5 L)",
+            r"M_h = \varphi \min(f_{ye} Z; M_c)",
+            r"w_p = \frac{4 M_h}{L_1 L_2}",
+            r"\delta_a = (\theta_a + \theta_y) \min(L_1; L_2)",
+            r"V = \frac{G_N \max(L_1; L_2)}{2} + \frac{2 M_h}{\min(L_1; L_2)}",
+            r"\eta = \frac{G_N}{w_p}, \quad \eta_{\theta} = \frac{\theta_p}{\theta_a}",
+        ],
+    },
+    "mechanical/G-7704": {
+        "group": "steel-columns",
+        "slug": "g-7704-enhanced-local-resistance",
+        "featured_case": "G-7704-V1",
+        "guidance": (
+            "Check the shear in the direction out of the facade. For a column that bends about its weak axis, enter the two flanges as the web."
+        ),
+        "formulas_latex": [
+            r"M_p = f_{ye} Z, \quad q = \frac{k M_p}{H^2}",
+            r"(k; s) = (8; 0.5), \ (12; 0.625), \ (16; 0.5)",
+            r"q_r = q \ \text{(II, III)}, \quad q_r = \max \left( q; \frac{2 k f_{ye} Z_g}{H^2} \right) \ \text{(IV)}",
+            r"V_u = s q_r H, \quad V_2 = (1 - s) q_r H, \quad V_n = 0.6 f_{ye} h t_w",
+            r"t = \frac{k s Z / H - 0.6 h t_w}{0.6 h - k s h^2 / (4 H)}",
+        ],
+    },
+    "mechanical/G-7705": {
+        "group": "steel-cold-formed",
+        "slug": "g-7705-strap-shear-panel",
+        "featured_case": "G-7705-V1",
+        "guidance": (
+            "Start here for a strap-braced stud wall. The greatest shear from this page loads the columns, the strap ends and the anchors."
+        ),
+        "formulas_latex": [
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}",
+            r"Q_{sy} = A_s F_{sy} \cos \alpha, \quad V_d = \varphi Q_{sy}, \quad V = V_x + Q_t",
+            r"\delta_{sy} = \frac{F_{sy}}{E} \cdot \frac{H^2 + W^2}{W}, \quad k_s = \frac{Q_{sy}}{\delta_{sy}}",
+            r"\delta_{xe} = \delta_{sy} \frac{V}{Q_{sy}}, \quad \Delta = \frac{C_d \delta_{xe}}{I}",
+            r"\begin{aligned} \theta &= \frac{P_x \Delta}{V H C_d}, \quad \theta_m = \min \left( 0.25; \frac{0.5}{C_d} \right) \\ &\theta > 0.1 \text{: } \Delta / (1 - \theta) \end{aligned}",
+            r"\eta_V = \frac{V}{V_d}, \quad \eta_D = \frac{\Delta}{r H}",
+            r"V_{ym} = A_s F_{ym} \cos \alpha, \quad V_{um} = A_s F_{um} \cos \alpha",
+        ],
+    },
+    "mechanical/G-7706": {
+        "group": "steel-cold-formed",
+        "slug": "g-7706-strap-panel-column",
+        "featured_case": "G-7706-V1",
+        "guidance": (
+            "Take the section values of the stud pack from the maker or from a section calculation, with the bending in the plane of the wall first."
+        ),
+        "formulas_latex": [
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}",
+            r"P_u = \frac{G}{2} + A_s F_{um} \sin \alpha, \quad V_a = A_s F_{um} \cos \alpha - V_c \ge 0",
+            r"\begin{aligned} F_e &= \frac{\pi^2 E}{(K H / r)^2}, \quad F_n = 0.658^{F_{cy} / F_e} F_{cy} \\ F_n &= 0.877 F_e \quad (F_{cy} / F_e > 2.25) \end{aligned}",
+            r"w = d_s - 4 t_c, \quad \lambda = 0.526 \frac{w}{t_c} \sqrt{\frac{F_n}{E}}",
+            r"\begin{aligned} b &= w - d_h \quad (\lambda \le 0.673) \\ b &= \frac{w (1 - 0.22 / \lambda - 0.8 d_h / w)}{\lambda} \quad (\lambda > 0.673) \end{aligned}",
+            r"\begin{aligned} A_e &= A_c - n t_c (w - b), \quad P_d = 0.85 A_e F_n \\ V_c &= 0.6 F_{cy} h_c n_s t_c \end{aligned}",
+            r"\delta_m = \frac{F_{ym}}{E} \cdot \frac{H^2 + W^2}{W}, \quad M_a = \frac{6 E I_c \delta_m}{H^2} + P_u \delta_m",
+            r"M_n = \frac{F_{cy} I_c}{h_c - c}, \quad \eta_N = \frac{P_u}{P_d}, \quad \eta_M = \frac{P_u}{F_{cy} A_c} + \frac{M_a}{M_n}",
+            r"V_m = \frac{2 F_{cy} I_c}{H c}, \quad q = \frac{V_m A_1 y_1}{I_c}, \quad s_w = \frac{1.5 \cdot 0.55 \, t_c F_{cu} L_w}{q}",
+        ],
+    },
+    "mechanical/G-7707": {
+        "group": "steel-cold-formed",
+        "slug": "g-7707-strap-panel-connection",
+        "featured_case": "G-7707-V1",
+        "guidance": (
+            "Count first with the screw data of the maker, then draw the pattern and enter the net areas along the line where the strap would tear."
+        ),
+        "formulas_latex": [
+            r"P_{um} = n_s b_s t_s F_{um}, \quad P_y = n_s b_s t_s F_{sy}",
+            r"\begin{aligned} P_b &= 2.7 d \min(t_s F_{su}; t_c F_{cu}) \\ P_a &= \min \left( 4.2 \sqrt{t_c^3 d} \, F_{cu}; P_b \right) \end{aligned}",
+            r"P_{ns} = P_a + (P_b - P_a) \frac{t_c / t_s - 1}{1.5}, \quad 1 \le \frac{t_c}{t_s} \le 2.5",
+            r"\begin{aligned} P_o &= 1.5 t_s d_w F_{su}, \quad P_s = 0.5 \min(P_{ns}; P_o; P_t) \\ n_r &\ge \frac{P_{um}}{n_s P_s} \end{aligned}",
+            r"R_n = n_s F_{su} (0.6 A_{nv} + 0.8 A_{ns} + A_{nt}), \quad \varphi_a = \frac{P_y}{R_n}",
+            r"P_w = n_s t F_u (\beta L_1 + 0.6 L_2 + 0.505 L_3)",
+            r"\begin{aligned} \beta &= 0.6 \left( 1 - \frac{0.01 L_1}{t} \right) \quad (L_1 / t < 25) \\ \beta &= 0.413 \quad (L_1 / t \ge 25) \end{aligned}",
+            r"\begin{aligned} \text{screws: } \eta &= \max \left( \frac{P_{um}}{n_s P_s n_1}; \varphi_a \right) \\ \text{welds: } \eta &= \frac{P_y}{P_w} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7708": {
+        "group": "steel-cold-formed",
+        "slug": "g-7708-strap-panel-anchor",
+        "featured_case": "G-7708-V1",
+        "guidance": (
+            "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold."
+        ),
+        "formulas_latex": [
+            r"A_s = n_s b_s t_s, \quad \cos \alpha = \frac{W}{\sqrt{H^2 + W^2}}, \quad \sin \alpha = \frac{H}{\sqrt{H^2 + W^2}}",
+            r"P_y = A_s F_{ym}, \quad V_u = A_s F_{um} \cos \alpha",
+            r"P_v = P_y \sin \alpha - \frac{G}{2}, \quad a = d_c - k - \frac{s_n}{2}",
+            r"M_A = \frac{0.9 F_{ay} b_c (t_a^2 + t_p^2)}{4}, \quad P_M = \frac{2 M_A}{a} - \frac{P_v}{2}",
+            r"P_e = \frac{P_y e}{h_c + t_a + k}, \quad P_c = P_M - P_e",
+            r"\begin{aligned} P_A &= 0.6 t_c b_c F_{cu} + 0.55 \beta t_c L_v F_{cu} \\ \beta &= 1.5 \ (t_w \ge 2 t_c), \quad \beta = 0.75 \ (t_w < 2 t_c) \end{aligned}",
+            r"\eta_w = \frac{P_v / 2 + P_M}{P_A}, \quad \eta_V = \frac{A_s F_{um} \cos \alpha}{V_c + 1.2 F_{ay} b_c t_a}",
+            r"T_b = \frac{(\max(P_c; 0) + P_e + P_v / 2) (l_a - t_a / 2)}{(l_a - d_c) \, n / 2}",
+            r"\eta_v = \frac{A_s F_{um} \cos \alpha}{0.75 n F_v A_b}, \quad \eta_t = \frac{T_b}{0.75 F_t A_b}, \quad A_b = \frac{\pi d_b^2}{4}",
+            r"A_n = \sqrt{2} \pi l_b^2, \quad n = 4: \ A_n \le \frac{l_b (\pi l_b + 2 s_b)}{\sqrt{2}}",
+            r"N_c = 4 \cdot 0.85 \sqrt{f_c} A_n, \quad m = d_b \sqrt{\frac{F_t}{73 \sqrt{f_c}}}",
+            r"\eta_c = \frac{T_b}{N_c}",
+        ],
+    },
+    "mechanical/G-7709": {
+        "group": "steel-cold-formed",
+        "slug": "g-7709-veneer-stud-wall",
+        "featured_case": "G-7709-V1",
+        "guidance": (
+            "Deflection governs most of these walls. Choose the stud for L/600 first, then read the capacity that the anchors need."
+        ),
+        "formulas_latex": [
+            r"M_s = \frac{W_d s L^2}{8}, \quad M_a = \frac{k_w F_y S_x}{1.67}",
+            r"\delta = \frac{5 W_d s L^4}{384 E_s I_s}, \quad \delta_a = \frac{L}{600}",
+            r"W_{cr} = 0.001644 \left( \frac{t_n}{L} \right)^2, \quad I_b = \frac{s t_b^3}{12}",
+            r"W_{tot} = W_{cr} \frac{E_b I_b + E_s I_s}{E_b I_b}",
+            r"W_{tot} \le W_d \text{: } A_{max} = \frac{W_{cr} L s}{2}",
+            r"W_{tot} > W_d \text{: } A_{max} = \frac{W_d L s}{2} \cdot \frac{E_b I_b}{E_b I_b + E_s I_s}",
+            r"A_{seis} = 2 S_{DS} V_w A_r",
+            r"\begin{aligned} A_{cap} &= 1.25 \max(A_{max}; A_{seis}) \quad (K \le 350 \text{ N/mm}) \\ A_{cap} &= 2 \max(A_{max}; A_{seis}) \quad (K > 350 \text{ N/mm}) \end{aligned}",
+        ],
+    },
+    "mechanical/G-7710": {
+        "group": "steel-cold-formed",
+        "slug": "g-7710-slip-track",
+        "featured_case": "G-7710-V1",
+        "guidance": (
+            "Take the gap from the deflection of the floor above plus some reserve. A double track is worth it when the gap is large."
+        ),
+        "formulas_latex": [
+            r"\text{single: } b_e = \min \left( s; W_s + \frac{2 (e + D)}{\tan 30^\circ} \right)",
+            r"\text{double: } b_e = s",
+            r"t_r = \sqrt{\frac{7.5338 P e}{F_y b_e}} \ge t_s",
+            r"P_a = \frac{t^2 F_y b_e}{7.5338 e}, \quad \eta = \frac{P}{P_a}",
+        ],
+    },
+    "mechanical/G-7711": {
+        "group": "steel-cold-formed",
+        "slug": "g-7711-joist-floor-walking",
+        "featured_case": "G-7711-V1",
+        "guidance": (
+            "Use it in the first layout of a floor in a house. A thicker board often helps as much as a deeper joist."
+        ),
+        "formulas_latex": [
+            r"\delta_1 = \frac{F L^3}{48 E I}, \quad F = 1.134 \text{ kN}",
+            r"D_x = \frac{E_c t^3}{12}, \quad D_y = \frac{E I}{S}, \quad x_o = 1.06 \left( \frac{D_x}{D_y} \right)^{0.25} L",
+            r"N_e = 1 + 2 \sum_{x_i < x_o} \cos \frac{\pi x_i}{2 x_o}, \quad x_i = i S",
+            r"\delta_o = \frac{\delta_1}{N_e}",
+            r"y_c = \frac{37.32}{L^{1.3}} \ \text{(inches)}",
+            r"\eta = \frac{\delta_o}{y_c}",
+        ],
+    },
+    "mechanical/G-7712": {
+        "group": "steel-cold-formed",
+        "slug": "g-7712-stud-wall-brace",
+        "featured_case": "G-7712-V1",
+        "guidance": (
+            "Use it for the walls of a light steel building where wind and earthquake are small and the gravity load still has to stay upright."
+        ),
+        "formulas_latex": [
+            r"L = \sqrt{B^2 + h^2}, \quad F_{br} = \frac{0.004 P L}{B}",
+            r"A_b = \frac{C P L^3}{E h B^2}, \quad C = 4 \ \text{(ASD)}, \ 2.67 \ \text{(LRFD)}",
+            r"F = F_{br} + \frac{H L}{B}",
+            r"A_s = \frac{F}{f_d}, \quad A_r = \max(A_b; A_s), \quad \eta = \frac{A_r}{A}",
+        ],
+    },
+    "mechanical/G-7713": {
+        "group": "steel-systems",
+        "slug": "g-7713-elevator-guide-rail",
+        "featured_case": "G-7713-V1",
+        "guidance": (
+            "Check both directions of the rail. The direction toward one rail often governs for stress, the other for deflection."
+        ),
+        "formulas_latex": [
+            r"P = \frac{2}{3} c F_p",
+            r"M = \frac{P s}{4}, \quad \sigma = \frac{M}{S_r}",
+            r"\delta_r = \frac{P s^3}{48 E I_r} \le 12.7 \text{ mm}",
+            r"\delta_b = \frac{P a^3}{3 E I_b} \le 6.4 \text{ mm}",
+            r"\eta_f = \frac{\sigma}{f_b}, \quad \eta_r = \frac{\delta_r}{12.7 \text{ mm}}, \quad \eta_b = \frac{\delta_b}{6.4 \text{ mm}}",
+            r"\begin{aligned} n_s &= 0 \ (s \le 3.0 \text{ m}), \quad n_s = 1 \ (s \le 4.3 \text{ m}) \\ n_s &= 2 \ (s > 4.3 \text{ m}) \end{aligned}",
+        ],
+    },
+    "mechanical/G-7714": {
+        "group": "steel-systems",
+        "slug": "g-7714-steel-pole-class",
+        "featured_case": "G-7714-V1",
+        "guidance": (
+            "Run it once for each load case. Extreme wind often governs in the end, although the district loads carry larger factors."
+        ),
+        "formulas_latex": [
+            r"d = d_e \ \text{or} \ 0.1 L + 0.61 \text{ m}, \quad x_g = L - d, \quad x_f = 0.93 L",
+            r"M_w(x) = \sum_{x_i < x} F_i (x - x_i)",
+            r"M(x) = M_w(x) + W_p (x - x_p) + M_v + p M_w(x_g)",
+            r"P_r = \max_{x = x_g, x_f} \frac{M(x)}{x - 0.61 \text{ m}}",
+            r"x_i > 1.52 \text{ m: } P_r \ge \frac{(1 + p) M_w(x_i)}{x_i - 0.61 \text{ m}}",
+            r"M_t = (1 + p) M_w(1.52 \text{ m}), \quad P_e = k_w P_w, \quad P_r \ge P_e",
+            r"\eta = \frac{P_r}{P_S} \le 1, \quad \eta_t = \frac{M_t}{M_S} \le 1",
+            r"\delta_a = 0.15 x_f",
+        ],
+    },
 }

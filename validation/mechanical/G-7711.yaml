@@ -1,0 +1,169 @@
+calculation: mechanical/G-7711
+cases:
+- id: G-7711-V1
+  title: Joists 9.25 in deep over 14 ft
+  kind: hand_calculation
+  source: Equations 2-8 to 2-11 in inches and pounds.
+  inputs:
+    span: 168 in
+    joist_spacing: 16 in
+    joist_inertia: 12.5 in^4
+    elastic_modulus: 29500000.0 psi
+    board_thickness: 0.71875 in
+    board_modulus: 1200000.0 psi
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.502533
+        unit: '1'
+        rel_tol: 1.0e-05
+      floor_deflection:
+        value: 0.60959
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_deflection:
+        value: 1.21303
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_joists:
+        value: 2.84637
+        unit: '1'
+        rel_tol: 1.0e-05
+      joist_deflection:
+        value: 1.73512
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_reach:
+        value: 906.211
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7711-V2
+  title: Weak joists
+  kind: hand_calculation
+  source: Warning unacceptable.
+  inputs:
+    span: 192 in
+    joist_spacing: 24 in
+    joist_inertia: 7.0 in^4
+    elastic_modulus: 29500000.0 psi
+    board_thickness: 0.71875 in
+    board_modulus: 1200000.0 psi
+  expect:
+    warnings:
+    - unacceptable
+    results:
+      use:
+        value: 1.64924
+        unit: '1'
+        rel_tol: 1.0e-05
+      floor_deflection:
+        value: 1.68178
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_deflection:
+        value: 1.01973
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_joists:
+        value: 2.7501
+        unit: '1'
+        rel_tol: 1.0e-05
+      joist_deflection:
+        value: 4.62505
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_reach:
+        value: 1324.94
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7711-V3
+  title: Narrow strip with one joist on each side
+  kind: boundary
+  source: Only three joists share the load.
+  inputs:
+    span: 144 in
+    joist_spacing: 16 in
+    joist_inertia: 9.0 in^4
+    elastic_modulus: 29500000.0 psi
+    board_thickness: 0.71875 in
+    board_modulus: 1200000.0 psi
+    joists_each_side: 1
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.417277
+        unit: '1'
+        rel_tol: 1.0e-05
+      floor_deflection:
+        value: 0.618484
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_deflection:
+        value: 1.48219
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_joists:
+        value: 2.45373
+        unit: '1'
+        rel_tol: 1.0e-05
+      joist_deflection:
+        value: 1.51759
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_reach:
+        value: 843.236
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7711-V4
+  title: Joist alone
+  kind: boundary
+  source: No neighbour helps.
+  inputs:
+    span: 120 in
+    joist_spacing: 24 in
+    joist_inertia: 12.0 in^4
+    elastic_modulus: 29500000.0 psi
+    board_thickness: 0.71875 in
+    board_modulus: 1200000.0 psi
+    joists_each_side: 0
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.350617
+        unit: '1'
+        rel_tol: 1.0e-05
+      floor_deflection:
+        value: 0.658678
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_deflection:
+        value: 1.87862
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_joists:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      joist_deflection:
+        value: 0.658678
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_reach:
+        value: 723.696
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7711-V5
+  title: Floor without board
+  kind: reject
+  source: The board shares the load.
+  inputs:
+    span: 168 in
+    joist_spacing: 16 in
+    joist_inertia: 12.5 in^4
+    elastic_modulus: 29500000.0 psi
+    board_thickness: 0 in
+    board_modulus: 1200000.0 psi
+  expect_error: out_of_scope
