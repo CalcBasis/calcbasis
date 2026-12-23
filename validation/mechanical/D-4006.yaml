@@ -1,0 +1,129 @@
+calculation: mechanical/D-4006
+cases:
+- id: D-4006-P1
+  title: Wood of 25.4 mm, dried on both faces
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.9-1: 0.29 to 0.09 with an equilibrium of 0.04 and 2.97e-6 m²/h; 30.8
+    h.'
+  inputs:
+    shape: slab
+    path: 12.7 mm
+    diffusivity: 8.25e-10 m**2/s
+    initial_moisture: 0.29
+    equilibrium_moisture: 0.04
+    final_moisture: 0.09
+  expect:
+    no_warnings: true
+    results:
+      drying_time:
+        value: 30.8
+        unit: h
+        rel_tol: 0.003
+      moisture_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4006-V1
+  title: Finite volumes, cylinder
+  kind: hand_calculation
+  source: Fo = 0.1; the diffusion equation solved with 400 cells and Crank-Nicolson steps.
+  inputs:
+    shape: cylinder
+    path: 10 mm
+    diffusivity: 1e-9 m**2/s
+    initial_moisture: 1
+    time: 2.77777777778 h
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.394177419
+        unit: '1'
+        rel_tol: 0.0001
+      fourier:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4006-V2
+  title: Finite volumes, sphere
+  kind: hand_calculation
+  source: Fo = 0.05; the diffusion equation solved with 400 cells and Crank-Nicolson steps.
+  inputs:
+    shape: sphere
+    path: 10 mm
+    diffusivity: 1e-9 m**2/s
+    initial_moisture: 1
+    time: 1.38888888889 h
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.393062912
+        unit: '1'
+        rel_tol: 0.0001
+      fourier:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4006-V3
+  title: Finite volumes, slab
+  kind: hand_calculation
+  source: Fo = 0.05; the diffusion equation solved with 400 cells and Crank-Nicolson steps.
+  inputs:
+    shape: slab
+    path: 10 mm
+    diffusivity: 1e-9 m**2/s
+    initial_moisture: 1
+    time: 1.38888888889 h
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.747688726
+        unit: '1'
+        rel_tol: 0.0001
+      fourier:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4006-B1
+  title: Very short time
+  kind: boundary
+  source: 'The front has not reached the middle: 1 - 6 √(Fo/π) + 3 Fo at Fo = 1e-6.'
+  inputs:
+    shape: sphere
+    path: 10 mm
+    diffusivity: 1e-9 m**2/s
+    initial_moisture: 1
+    time: 2.77777777778e-05 h
+  expect:
+    results:
+      moisture_ratio:
+        value: 0.996617862
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4006-R1
+  title: Final moisture at equilibrium
+  kind: reject
+  source: Reached only after an endless time.
+  inputs:
+    shape: slab
+    path: 12.7 mm
+    diffusivity: 8.25e-10 m**2/s
+    initial_moisture: 0.29
+    equilibrium_moisture: 0.04
+    final_moisture: 0.04
+  expect_error: invalid_value
+- id: D-4006-R2
+  title: Time and moisture given
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    shape: slab
+    path: 12.7 mm
+    diffusivity: 8.25e-10 m**2/s
+    initial_moisture: 0.29
+    equilibrium_moisture: 0.04
+    final_moisture: 0.09
+    time: 10 h
+  expect_error: invalid_value

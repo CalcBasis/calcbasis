@@ -1,0 +1,15 @@
+---
+/** A triangle with two layers and the mixture between them. Slots: F, S (streams), M (mixture), R, E (layers). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="Triangular diagram: feed and solvent mix on a straight line; the mixture splits along a tie line into raffinate and extract.">
+  <Defs />
+  <path d="M60 280 H380 L220 30 Z" fill="none" stroke="#14232b" stroke-width="2" /><path d="M76 280 C100 190 150 150 205 150 S330 200 362 280 Z" fill="#cfe3ee" stroke="#2f6f8f" stroke-width="1.5" />
+  <line x1="128" y1="174" x2="380" y2="280" stroke="#3a4a52" stroke-width="1.5" stroke-dasharray="5 4" /><line x1="98" y1="231" x2="312" y2="205" stroke="#b93a0a" stroke-width="2" />
+  <g fill="#b93a0a"><circle cx="98" cy="231" r="4.5" /><circle cx="312" cy="205" r="4.5" /></g><g fill="#14232b"><circle cx="128" cy="174" r="4.5" /><circle cx="380" cy="280" r="4.5" /><circle cx="220" cy="213" r="4.5" /></g>
+  <g class="sym"><Sym s={l.F} x={116} y={170} anchor="end" /><Sym s={l.S} x={392} y={276} /><Sym s={l.M} x={224} y={234} /><Sym s={l.R} x={86} y={230} anchor="end" /><Sym s={l.E} x={322} y={200} /></g>
+  <g class="note"><text x="220" y="22" text-anchor="middle">solute</text><text x="60" y="300" text-anchor="middle">carrier</text><text x="380" y="300" text-anchor="middle">solvent</text><text x="206" y="256" text-anchor="middle">two layers</text></g>
+</svg>

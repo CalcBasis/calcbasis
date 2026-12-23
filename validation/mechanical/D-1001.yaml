@@ -1,0 +1,202 @@
+calculation: mechanical/D-1001
+cases:
+- id: D-1001-P1
+  title: Moist air of 40 °C with a wet bulb of 20 °C
+  kind: published
+  source: 'ASHRAE Handbook, chapter 6, example 1, read from the chart: 6.5 g/kg, 56.7 kJ/kg, dew point 7 °C, 14 % and 0.896
+    m³/kg.'
+  inputs:
+    temperature: 40 degC
+    wet_bulb: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      humidity:
+        value: 0.0065
+        unit: '1'
+        rel_tol: 0.02
+      enthalpy:
+        value: 56.7
+        unit: kJ/kg
+        rel_tol: 0.006
+      dew_point_result:
+        value: 7.0
+        unit: degC
+        rel_tol: 0.07
+      relative_humidity_result:
+        value: 0.14
+        unit: '1'
+        rel_tol: 0.02
+      specific_volume:
+        value: 0.896
+        unit: m**3/kg
+        rel_tol: 0.002
+- id: D-1001-P2
+  title: Humidity from the dew point
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.3-2: 60 °C with a dew point of 26.7 °C, chart values 0.0225 kg/kg,
+    humid heat 1.047 kJ/(kg K) and 0.977 m³/kg.'
+  inputs:
+    temperature: 60 degC
+    dew_point: 26.7 degC
+  expect:
+    no_warnings: true
+    results:
+      humidity:
+        value: 0.0225
+        unit: '1'
+        rel_tol: 0.01
+      humid_heat:
+        value: 1.047
+        unit: kJ/(kg*K)
+        rel_tol: 0.003
+      specific_volume:
+        value: 0.977
+        unit: m**3/kg
+        rel_tol: 0.003
+- id: D-1001-P3
+  title: Humidity from the wet bulb
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.3-4: 60 °C with a wet bulb of 29.5 °C, chart value 0.0135 kg/kg.'
+  inputs:
+    temperature: 60 degC
+    wet_bulb: 29.5 degC
+  expect:
+    no_warnings: true
+    results:
+      humidity:
+        value: 0.0135
+        unit: '1'
+        rel_tol: 0.02
+- id: D-1001-V1
+  title: Room air
+  kind: cross_check
+  source: PsychroLib 2.5.0 gives these values.
+  inputs:
+    temperature: 25 degC
+    relative_humidity: 50 percent
+  expect:
+    no_warnings: true
+    results:
+      humidity:
+        value: 0.00988104369
+        unit: '1'
+        rel_tol: 1.0e-06
+      enthalpy:
+        value: 50.3219588
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      specific_volume:
+        value: 0.858043264
+        unit: m**3/kg
+        rel_tol: 1.0e-05
+      wet_bulb_result:
+        value: 17.8893423
+        unit: degC
+        rel_tol: 1.0e-05
+      dew_point_result:
+        value: 13.8639733
+        unit: degC
+        rel_tol: 1.0e-05
+      density:
+        value: 1.17695819
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+- id: D-1001-V2
+  title: Frost at 1500 m
+  kind: cross_check
+  source: PsychroLib 2.5.0 gives these values. The dew point is the frost point.
+  inputs:
+    temperature: -10 degC
+    relative_humidity: 0.8
+    altitude: 1500 m
+  expect:
+    no_warnings: true
+    results:
+      total_pressure:
+        value: 84.5559323
+        unit: kPa
+        rel_tol: 1.0e-06
+      humidity:
+        value: 0.00153312722
+        unit: '1'
+        rel_tol: 1.0e-06
+      wet_bulb_result:
+        value: -10.736688
+        unit: degC
+        rel_tol: 0.0001
+      dew_point_result:
+        value: -12.4895572
+        unit: degC
+        rel_tol: 1.0e-05
+- id: D-1001-B1
+  title: Saturated air
+  kind: boundary
+  source: All three temperatures are the same.
+  inputs:
+    temperature: 20 degC
+    relative_humidity: 1
+  expect:
+    results:
+      wet_bulb_result:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point_result:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      humidity:
+        value: 0.0146950516
+        unit: '1'
+        rel_tol: 1.0e-06
+      saturation_humidity:
+        value: 0.0146950516
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1001-B2
+  title: Dry air
+  kind: boundary
+  source: h = 1.006 x 30 and v = 0.287042 x 303.15/101.325.
+  inputs:
+    temperature: 30 degC
+    humidity_ratio: 0
+  expect:
+    results:
+      enthalpy:
+        value: 30.18
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      specific_volume:
+        value: 0.85878887
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      relative_humidity_result:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-1001-R1
+  title: Wet bulb above dry bulb
+  kind: reject
+  source: Not possible.
+  inputs:
+    temperature: 20 degC
+    wet_bulb: 25 degC
+  expect_error: out_of_scope
+- id: D-1001-R2
+  title: Two humidities
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    temperature: 20 degC
+    wet_bulb: 15 degC
+    relative_humidity: 0.5
+  expect_error: invalid_value
+- id: D-1001-R3
+  title: More water than the air can hold
+  kind: reject
+  source: Saturated air of 20 °C holds 0.0147 kg/kg.
+  inputs:
+    temperature: 20 degC
+    humidity_ratio: 0.02
+  expect_error: out_of_scope

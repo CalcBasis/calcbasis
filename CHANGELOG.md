@@ -17,6 +17,34 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-23
 
 - **Engine** · Inputs with more than 200 choices, such as the cities of a code, are described with the first 12 and the total. A name that is not in the list returns the closest ones.
+- `mechanical/D-1001` 1.0.0 · added · First release.
+- `mechanical/D-1002` 1.0.0 · added · First release.
+- `mechanical/D-1004` 1.0.0 · added · First release.
+- `mechanical/D-1007` 1.0.0 · added · First release.
+- `mechanical/D-1008` 1.0.0 · added · First release.
+- `mechanical/D-1009` 1.0.0 · added · First release.
+- `mechanical/D-1010` 1.0.0 · added · First release.
+- `mechanical/D-1101` 1.0.0 · added · First release.
+- `mechanical/D-1203` 1.0.0 · added · First release.
+- `mechanical/D-1204` 1.0.0 · added · First release.
+- `mechanical/D-1205` 1.0.0 · added · First release.
+- `mechanical/D-2001` 1.0.0 · added · First release.
+- `mechanical/D-2101` 1.0.0 · added · First release.
+- `mechanical/D-2106` 1.0.0 · added · First release.
+- `mechanical/D-2201` 1.0.0 · added · First release.
+- `mechanical/D-3001` 1.0.0 · added · First release.
+- `mechanical/D-3006` 1.0.0 · added · First release.
+- `mechanical/D-3201` 1.0.0 · added · First release.
+- `mechanical/D-3301` 1.0.0 · added · First release.
+- `mechanical/D-4001` 1.0.0 · added · First release.
+- `mechanical/D-4004` 1.0.0 · added · First release.
+- `mechanical/D-4006` 1.0.0 · added · First release.
+- `mechanical/D-4101` 1.0.0 · added · First release.
+- `mechanical/D-4102` 1.0.0 · added · First release.
+- `mechanical/D-5002` 1.0.0 · added · First release.
+- `mechanical/D-5102` 1.0.0 · added · First release.
+- `mechanical/D-5103` 1.0.0 · added · First release.
+- `mechanical/D-6001` 1.0.0 · added · First release.
 - `mechanical/G-1315` 1.0.0 · added · First release.
 - `mechanical/G-4608` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-5405` 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))

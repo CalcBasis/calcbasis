@@ -1,0 +1,102 @@
+calculation: mechanical/D-1203
+cases:
+- id: D-1203-P1
+  title: Saturated salt solution
+  kind: published
+  source: 'Earle, example 8.5: water boils at 71.7 °C at this pressure, the solution at 79 °C after the chart (79.4 °C on
+    the line).'
+  inputs:
+    water_boiling_point_1: 100 degC
+    solution_boiling_point_1: 109 degC
+    water_boiling_point_2: 65.6 degC
+    solution_boiling_point_2: 73.3 degC
+    water_boiling_point: 71.7 degC
+  expect:
+    no_warnings: true
+    results:
+      solution_boiling_point:
+        value: 79.4
+        unit: degC
+        rel_tol: 0.004
+- id: D-1203-V1
+  title: Pressure given
+  kind: hand_calculation
+  source: IAPWS-IF97 gives 71.4430 °C at 33.2 kPa; the slope is 35.7/34.4.
+  inputs:
+    water_boiling_point_1: 100 degC
+    solution_boiling_point_1: 109 degC
+    water_boiling_point_2: 65.6 degC
+    solution_boiling_point_2: 73.3 degC
+    absolute_pressure: 33.2 kPa
+  expect:
+    no_warnings: true
+    results:
+      slope:
+        value: 1.0377907
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_temperature:
+        value: 71.4430291
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_boiling_point:
+        value: 79.3638413
+        unit: degC
+        rel_tol: 1.0e-06
+      boiling_point_rise:
+        value: 7.92081215
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      intercept:
+        value: 5.22093023
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1203-B1
+  title: At a known point
+  kind: boundary
+  source: The line passes through it.
+  inputs:
+    water_boiling_point_1: 100 degC
+    solution_boiling_point_1: 109 degC
+    water_boiling_point_2: 65.6 degC
+    solution_boiling_point_2: 73.3 degC
+    water_boiling_point: 100 degC
+  expect:
+    results:
+      solution_boiling_point:
+        value: 109.0
+        unit: degC
+        rel_tol: 1.0e-06
+      boiling_point_rise:
+        value: 9.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: D-1203-V2
+  title: Far outside
+  kind: hand_calculation
+  source: At 40 °C the line gives 73.3 - 25.6 x 35.7/34.4.
+  inputs:
+    water_boiling_point_1: 100 degC
+    solution_boiling_point_1: 109 degC
+    water_boiling_point_2: 65.6 degC
+    solution_boiling_point_2: 73.3 degC
+    water_boiling_point: 40 degC
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      solution_boiling_point:
+        value: 46.7325581
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1203-R1
+  title: Swapped points
+  kind: reject
+  source: The solution would boil below water.
+  inputs:
+    water_boiling_point_1: 100 degC
+    solution_boiling_point_1: 95 degC
+    water_boiling_point_2: 65.6 degC
+    solution_boiling_point_2: 73.3 degC
+    water_boiling_point: 80 degC
+  expect_error: invalid_value

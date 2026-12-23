@@ -1,0 +1,93 @@
+calculation: mechanical/D-1204
+cases:
+- id: D-1204-V1
+  title: Water activity of 0.8
+  kind: cross_check
+  source: 'IAPWS-IF97: the temperature at which 0.8 times the pressure of water is 101.325 kPa.'
+  inputs:
+    absolute_pressure: 101.325 kPa
+    water_activity: 0.8
+  expect:
+    no_warnings: true
+    results:
+      solution_boiling_point:
+        value: 106.348746
+        unit: degC
+        rel_tol: 1.0e-06
+      boiling_point_rise:
+        value: 6.3744462
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      simple_rise:
+        value: 6.35401398
+        unit: delta_degC
+        rel_tol: 1.0e-05
+- id: D-1204-V2
+  title: Sugar solution of 40 % at 20 kPa
+  kind: cross_check
+  source: a = 0.966103 from the mole fractions; boiling point from IAPWS-IF97.
+  inputs:
+    absolute_pressure: 20 kPa
+    solute_fraction: 0.4
+    solute_molar_mass: 342.3 g/mol
+  expect:
+    no_warnings: true
+    results:
+      water_activity_used:
+        value: 0.96610313
+        unit: '1'
+        rel_tol: 1.0e-06
+      solution_boiling_point:
+        value: 60.8059485
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1204-V3
+  title: Strong salt solution
+  kind: hand_calculation
+  source: '10 % of sodium chloride as two ions: n_w = 0.9/18.015, n_s = 0.2/58.44.'
+  inputs:
+    absolute_pressure: 101.325 kPa
+    solute_fraction: 0.1
+    solute_molar_mass: 58.44 g/mol
+    particles: 2
+  expect:
+    warnings:
+    - not_dilute
+    results:
+      water_activity_used:
+        value: 0.935888539
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1204-B1
+  title: Pure water
+  kind: boundary
+  source: 'Activity 1: no rise.'
+  inputs:
+    absolute_pressure: 101.325 kPa
+    water_activity: 1
+  expect:
+    results:
+      boiling_point_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      solution_boiling_point:
+        value: 99.9743
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1204-R1
+  title: Molar mass missing
+  kind: reject
+  source: The mole fraction needs it.
+  inputs:
+    absolute_pressure: 20 kPa
+    solute_fraction: 0.4
+  expect_error: missing_input
+- id: D-1204-R2
+  title: Pressure below the triple point
+  kind: reject
+  source: Water does not boil at 0.1 kPa.
+  inputs:
+    absolute_pressure: 0.1 kPa
+    water_activity: 0.9
+  expect_error: out_of_scope
