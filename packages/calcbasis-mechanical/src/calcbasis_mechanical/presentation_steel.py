@@ -12782,4 +12782,89 @@ STEEL = {
             r"s_d = \frac{a/t}{0.19 (D_p/D_h) \sqrt{E/F_y}}",
         ],
     },
+    "mechanical/G-6312": {
+        "group": "steel-joints",
+        "slug": "g-6312-eurocode-rocker-roller",
+        "featured_case": "G-6312-V1",
+        "guidance": (
+            "Use a larger radius before a stronger steel: the resistance of a point rocker grows with the square of its radius. Check the plates above and below on their own."
+        ),
+        "formulas_latex": [
+            r"n_{Rk} = 23 R \frac{f_u^2}{E_d} \quad (\text{line contact})",
+            r"N_{Rd} = \frac{n_{Rk}}{\gamma_m^2} n L, \text{ times } \frac{2}{3} \text{ with more than two rollers}",
+            r"N_{Rk} = 220 R_{eff}^2 \frac{f_u^3}{E_d^2} \quad (\text{point contact})",
+            r"R_{eff} = R \text{ on a flat plate}, \ \frac{R_1 R}{R_1 - R} \text{ in a seat}",
+            r"N_{Rd} = \frac{N_{Rk}}{\gamma_m^3}",
+        ],
+    },
+    "mechanical/G-9008": {
+        "group": "steel-systems",
+        "slug": "g-9008-space-grid-forces",
+        "featured_case": "G-9008-V1",
+        "guidance": (
+            "Use the forces to pick first bar sizes, then analyse the grid bar by bar. A square plan shares the load best between the two directions."
+        ),
+        "formulas_latex": [
+            r"K \frac{\partial^4 w}{\partial x^4} + k K \frac{\partial^4 w}{\partial y^4} = q",
+            r"w = \sum_{n = 1, 3, 5} X_n(x) \sin \frac{n \pi y}{b}",
+            r"K \frac{d^4 X_n}{dx^4} + k K \left(\frac{n \pi}{b}\right)^4 X_n = \frac{4 q}{n \pi}",
+            r"N_x = \frac{m_x s}{h}, \quad N_y = \frac{m_y s}{h}",
+            r"l_d = \sqrt{h^2 + \frac{s^2}{2}} \text{ pyramids}, \ \sqrt{h^2 + s^2} \text{ crossed trusses}",
+            r"D = \frac{R l_d}{2 h} \text{ pyramids}, \ \frac{R l_d}{h} \text{ crossed trusses}",
+            r"K = \frac{E A_t A_b}{A_t + A_b} \frac{h^2}{s}",
+        ],
+    },
+    "mechanical/G-9410": {
+        "group": "steel-systems",
+        "slug": "g-9410-pallet-rack-down-aisle",
+        "featured_case": "G-9410-V1",
+        "guidance": (
+            "The connectors rule the result, so take their stiffness from a test report. If the critical load factor is low, stiffen the base plates or add bracing along the aisle."
+        ),
+        "formulas_latex": [
+            r"k_{be} = \frac{6 E I_b}{L}, \quad k_{ce} = \frac{4 E I_c}{H}",
+            r"k_{bu} = \frac{k_c k_{be}}{k_c + k_{be}}, \quad k_u = \frac{k_b k_{ce}}{k_b + k_{ce}}",
+            r"K = N_c k_{bu} + N_b k_u",
+            r"\alpha = \frac{\sum W h}{K}, \quad \alpha_{cr} = \frac{1}{\alpha}",
+            r"T_1 = 2 \pi \sqrt{\frac{\psi \sum W h^2}{g K}}",
+            r"D_{max} = (1 + \alpha) \frac{g S_{M1}}{4 \pi^2 B} T_1 \cdot 1 \text{ s}",
+            r"\theta = \frac{D_{max}}{0.72 h_{top}}",
+        ],
+    },
+    "mechanical/G-5016": {
+        "group": "steel-plates",
+        "slug": "g-5016-new-eurocode-patch-loading",
+        "featured_case": "G-5016-V1",
+        "guidance": (
+            "Use this to see what the new edition changes for your girder. The change is often a loss or gain of up to ten percent. For other load positions stay with G-5206."
+        ),
+        "formulas_latex": [
+            r"F_{cr} = 0.9 k_F E \frac{t_w^3}{h_w}, \quad k_F = 6 + 2 \left(\frac{h_w}{a}\right)^2",
+            r"\text{with stiffener: } k_F = 6 + 2 \left(\frac{h_w}{a}\right)^2 + \left(5.44 \frac{b_1}{a} - 0.21\right) \sqrt{\gamma_s}",
+            r"\gamma_s = \frac{10.9 I_{sl}}{h_w t_w^3} \le 13 \left(\frac{a}{h_w}\right)^3 + 210 \left(0.3 - \frac{b_1}{a}\right)",
+            r"l_y = s_s + 2 t_f \left(1 + \sqrt{\frac{f_{yf} b_f}{f_{yw} t_w}}\right) \le a",
+            r"\lambda_F = \sqrt{\frac{l_y t_w f_{yw}}{F_{cr}}}",
+            r"\varphi_F = 0.5 \left(1 + 0.75 (\lambda_F - 0.5) + \lambda_F\right)",
+            r"\chi_F = \frac{1}{\varphi_F + \sqrt{\varphi_F^2 - \lambda_F}} \le 1",
+            r"F_{Rd} = \frac{\chi_F l_y f_{yw} t_w}{\gamma_{M1}}",
+            r"\text{2006: } + 0.02 \left(\frac{h_w}{t_f}\right)^2 \text{ under the root of } l_y, \quad \chi_F = \frac{0.5}{\lambda_F}",
+        ],
+    },
+    "mechanical/G-8213": {
+        "group": "steel-beams",
+        "slug": "g-8213-crane-rail-clips-stops",
+        "featured_case": "G-8213-V1",
+        "guidance": (
+            "Get the lateral force from mechanical/G-8203 and the buffer force from mechanical/K-1306. A rail with a wide base needs less from its clips."
+        ),
+        "formulas_latex": [
+            r"T = \frac{\max(H - \mu P;\ 0)}{n}",
+            r"U = \frac{\max(H h_R - P b_R/2;\ 0)}{b_R n}",
+            r"N_b = \frac{U (a + c)}{c m}, \quad V_b = \frac{T}{m}",
+            r"M_c = U a",
+            r"P_0 = \frac{2 H h_R}{b_R}",
+            r"M_s = F h",
+            r"N_s = \frac{M_s}{z n_t}, \quad V_s = \frac{F}{n_s}",
+        ],
+    },
 }
