@@ -4599,6 +4599,78 @@ _PLANNED = (
         keywords=("UFC 3-340-02", "blast load on building", "external explosion", "clearing time", "front wall reflected pressure", "equivalent uniform roof pressure", "side wall and rear wall blast load", "blast resistant design", "爆炸荷载 建筑物", "抗爆设计", "前墙 屋面 侧墙 后墙 爆炸荷载", "绕流时间",),
         related=("mechanical/L-9104", "mechanical/L-9006",),
     ),
+    PlannedCalculation(
+        id="mechanical/T-1102",
+        name="API 650 minimum design metal temperature of tank plates",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lowest design metal temperature of a tank plate without impact tests, from its API 650 material group and thickness, and the largest thickness for a given cold climate (Figure 4-1)."
+        ),
+        methods=("API 650 Figure 4-1 impact test exemption",),
+        keywords=("API 650 Figure 4-1", "tank plate impact test exemption", "minimum design metal temperature storage tank", "API 650 material group I II III IV V VI", "lowest one-day mean temperature tank steel", "储罐最低设计金属温度", "储罐钢板免冲击试验", "API 650 材料组别", "低温地区储罐选材",),
+        related=("mechanical/T-1101", "mechanical/T-2201", "mechanical/T-2204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-2011",
+        name="API 650 shell stress by elastic analysis",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Hoop stress in every course of a large storage tank shell by elastic shell analysis, with a yielding bottom plate, for tanks outside the variable-design-point method (API 650, 5.6.5)."
+        ),
+        methods=("API 650 5.6.5 elastic analysis",),
+        keywords=("API 650 5.6.5 elastic analysis", "tank shell elastic analysis", "stepped shell hoop stress", "tank above 60 m L/H greater than 1000/6", "shell bottom junction plastic moment", "罐壁弹性分析", "大型储罐罐壁应力", "阶梯壁厚罐壁应力", "罐壁环向应力",),
+        related=("mechanical/T-2002", "mechanical/T-2001", "mechanical/T-2207", "mechanical/T-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-2205",
+        name="API 650 flush-type cleanout fitting and shell connection",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reinforcement over a flush-type cleanout or flush shell connection at the bottom of a tank shell, the bottom reinforcing plate and the cover plate (API 650, 5.7.7 and 5.7.8)."
+        ),
+        methods=("API 650 5.7.7 and 5.7.8 flush-type openings",),
+        keywords=("flush-type cleanout fitting", "flush-type shell connection", "API 650 5.7.7 reinforcement", "tank cleanout door cover plate thickness", "Figure 5-11 K1 coefficient", "齐平型清扫孔", "储罐清扫孔补强", "齐平型罐壁接管", "清扫孔盖板厚度",),
+        related=("mechanical/T-2201", "mechanical/T-2204", "mechanical/T-2206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-2206",
+        name="API 650 Appendix P limit loads on a tank shell nozzle",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest pipe force and moments on a low nozzle of a large storage tank, a check of the given pipe loads, and the shell stiffness for the pipe stress analysis (API 650, Appendix P.2)."
+        ),
+        methods=("API 650 Appendix P.2 nozzle limit loads",),
+        keywords=("API 650 Appendix P nozzle loads", "allowable piping loads tank nozzle", "tank shell nozzle limit load nomogram", "stiffness coefficients KR KL KC tank nozzle", "external loads on tank shell openings", "储罐接管许用外载荷", "罐壁接管管道载荷", "储罐管口刚度系数", "API 650 附录 P",),
+        related=("mechanical/T-2207", "mechanical/T-2201", "mechanical/V-4301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-4105",
+        name="API 650 framing layout of a supported cone roof",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Numbers of rafters, bending moments of rafters and girders, needed section moduli, and loads and lengths of all columns for a whole supported cone roof from the rings of columns (API 650, 5.10.4)."
+        ),
+        methods=("API 650 5.10.4 supported cone roof",),
+        keywords=("supported cone roof framing layout", "tank roof rafters girders columns", "API 650 5.10.4", "roof column load tank", "number of columns tank roof", "支承式锥顶布置", "储罐罐顶骨架", "罐顶立柱载荷", "椽子檩梁立柱整体计算",),
+        related=("mechanical/T-4101", "mechanical/T-4102", "mechanical/T-4103", "mechanical/T-4104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-9304",
+        name="Smallest silo hopper outlet against arching and piping",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Smallest circular, square or slot outlet of a silo hopper so that a cohesive bulk solid does not form an arch or a stable pipe, from the measured flow function and the flow factor (Jenike's method in IS 9178-3)."
+        ),
+        methods=("IS 9178 Part 3 outlet size after Jenike",),
+        keywords=("minimum hopper outlet size", "arching dimension Jenike", "critical outlet diameter bulk solid", "flow function flow factor intersection", "rat-hole diameter funnel flow silo", "料斗最小卸料口", "料仓防结拱", "粉体卸料口尺寸", "流动函数 流动因数",),
+        related=("mechanical/T-9301", "mechanical/T-9302", "mechanical/T-9303",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
