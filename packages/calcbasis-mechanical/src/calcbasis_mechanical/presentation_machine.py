@@ -204,6 +204,17 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "γ": r"\gamma",
+    "γ_L": r"\gamma_L",
+    "γ_T": r"\gamma_T",
+    "γ_a": r"\gamma_a",
+    "γ_t": r"\gamma_t",
+    "μ_max": r"\mu_{max}",
+    "μ_min": r"\mu_{min}",
+    "σ_a": r"\sigma_a",
+    "τ_a": r"\tau_a",
+    "τ_c": r"\tau_c",
+    "τ_f": r"\tau_f",
     "ν_1": r"\nu_1",
     "ν_100": r"\nu_{100}",
     "ν_n": r"\nu_n",
@@ -7911,6 +7922,21 @@ MACHINE = {
             r"P_m = W z_h, \quad w_A = \frac{W}{A}, \quad p_A = \frac{P_{max}}{A}, \quad \Delta T = \frac{W}{m c}",
         ],
     },
+    "mechanical/M-7106": {
+        "group": "clutches-brakes",
+        "slug": "m-7106-friction-lining-data",
+        "featured_case": "M-7106-H1",
+        "guidance": (
+            "Use this at the start of a brake or clutch design, before you have the data sheet of a lining. "
+            "Take the low friction value for the torque and the high value for shocks and heat. If your "
+            "pressure is above the first limit, ask the maker for a stronger grade."
+        ),
+        "formulas_latex": [
+            r"\mu_{min},\ \mu_{max},\ p_1,\ p_2,\ T_1,\ T_2 \text{ from the tables}",
+            r"u_p = \frac{p}{p_1}, \quad \tau_f = \mu_{min} \, p",
+            r"q = \mu_{max} \, p \, v",
+        ],
+    },
     "mechanical/M-7107": {
         "group": "clutches-brakes",
         "slug": "m-7107-lining-wear-life",
@@ -9042,6 +9068,22 @@ MACHINE = {
             r"F_B = \tau_w A, \quad T_B = \frac{\tau_w A d}{2}",
             r"F_e = \sqrt{\left( \frac{2 T}{d} \right)^2 + F_a^2}, \quad \tau = \frac{F_e}{A}, \quad S = \frac{\tau_w}{\tau}",
             r"L_{req} = \frac{S_w F_e}{\pi d \tau_w}, \quad V = \frac{\pi d L c}{2}",
+        ],
+    },
+    "mechanical/M-8304": {
+        "group": "bonded-joints",
+        "slug": "m-8304-adhesive-design-strength",
+        "featured_case": "M-8304-H1",
+        "guidance": (
+            "Use this to turn the strength in an adhesive data sheet into a strength that you can design "
+            "with. The factors must come from tests: strength hot over strength cold, strength aged over "
+            "strength new, and the fatigue curve at your number of cycles. Compare the result with the peak "
+            "stress at the ends of the overlap."
+        ),
+        "formulas_latex": [
+            r"\gamma = \gamma_T \, \gamma_t \, \gamma_a \, \gamma_L",
+            r"\tau_a = \frac{\tau_c \, \gamma}{S_d}, \quad \sigma_a = \frac{\sigma_c \, \gamma}{S_d}",
+            r"u = \sqrt{ \left( \frac{\sigma_{max}}{\sigma_a} \right)^2 + \left( \frac{\tau_{max}}{\tau_a} \right)^2 } \le 1",
         ],
     },
     "mechanical/M-8305": {

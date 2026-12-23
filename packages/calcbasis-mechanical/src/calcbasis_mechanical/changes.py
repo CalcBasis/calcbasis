@@ -8513,6 +8513,9 @@ CATALOG_CHANGES = {
     "mechanical/M-7104": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 482},
     ],
+    "mechanical/M-7106": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 551},
+    ],
     "mechanical/M-7107": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
     ],
@@ -8695,6 +8698,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/M-8303": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},
+    ],
+    "mechanical/M-8304": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 551},
     ],
     "mechanical/M-8305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 499},

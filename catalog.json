@@ -654,7 +654,7 @@
     }
   },
   "counts": {
-    "available": 2490,
+    "available": 2492,
     "hosted": 430,
     "planned": 0
   },
@@ -334860,7 +334860,7 @@
           "description": "Shear buckling stress.",
           "unit": "MPa",
           "symbol": "τ_c",
-          "symbol_latex": "\\tau_{c}"
+          "symbol_latex": "\\tau_c"
         },
         {
           "name": "effective_upright_area",
@@ -434446,7 +434446,7 @@
             "reason": "All other elements (4.3.5.3(2)).",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{a}"
+          "symbol_latex": "\\gamma_a"
         }
       ],
       "outputs": [
@@ -462205,7 +462205,7 @@
       "group": "contact-lubrication",
       "slug": "m-1420-bearing-grease-selection",
       "guidance": "Use this when you choose a grease for a rolling bearing or want to check the one you have. First take the grade from the speed and the temperature. Then look up the base oil in the data sheet of the grease and see if the viscosity ratio is above 1. For most machines indoors the answer is grade 2.",
-      "updated": "2026-12-23T21:28:33+00:00",
+      "updated": "2026-12-23T21:29:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -516550,7 +516550,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4410-gear-oil-viscosity",
       "guidance": "Use this for a first choice of the oil of a gear drive, or to check if an oil is much too thin. Take the operating pitch diameter and the speed of the pinion. Add the temperature around the drive, or the oil temperature if there is a cooler. The oil on the name plate always goes first.",
-      "updated": "2026-12-23T21:28:33+00:00",
+      "updated": "2026-12-23T21:29:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -526923,7 +526923,7 @@
           "description": "Shear stress at the solid length, without correction.",
           "unit": "MPa",
           "symbol": "τ_c",
-          "symbol_latex": "\\tau_{c}"
+          "symbol_latex": "\\tau_c"
         },
         {
           "name": "utilization",
@@ -559920,6 +559920,248 @@
       "featured_case": "M-7104-X1"
     },
     {
+      "id": "mechanical/M-7106",
+      "name": "Friction linings: friction, pressure and temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Usual friction coefficients of clutch and brake linings, dry and in oil, with the pressure and temperature they take, and a check of your own pressure and temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pair",
+          "description": "Friction material. Linings run against steel or cast iron.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "molded_lining",
+            "woven_lining",
+            "sintered_metal",
+            "cast_iron_on_hard_steel",
+            "cast_iron_on_cast_iron",
+            "hard_steel_on_hard_steel",
+            "aramid_lining",
+            "carbon_graphite",
+            "wood",
+            "leather",
+            "cork",
+            "felt"
+          ]
+        },
+        {
+          "name": "condition",
+          "description": "Dry, or running in oil.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "in_oil"
+          ],
+          "default": {
+            "value": "dry",
+            "reason": "most brakes"
+          }
+        },
+        {
+          "name": "pressure",
+          "description": "Largest pressure on the lining.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "temperature",
+          "description": "Highest temperature of the lining.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "sliding_speed",
+          "description": "Sliding speed at the start of the slip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lowest_friction",
+          "description": "Low end of the friction coefficient. Use it for the torque.",
+          "unit": "1",
+          "symbol": "μ_min",
+          "symbol_latex": "\\mu_{min}"
+        },
+        {
+          "name": "highest_friction",
+          "description": "High end of the friction coefficient. Use it for shocks and heat.",
+          "unit": "1",
+          "symbol": "μ_max",
+          "symbol_latex": "\\mu_{max}"
+        },
+        {
+          "name": "pressure_limit",
+          "description": "Pressure that every grade takes.",
+          "unit": "MPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "highest_pressure_limit",
+          "description": "Pressure that the best grades take.",
+          "unit": "MPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "temperature_limit",
+          "description": "Temperature that every grade takes.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "highest_temperature_limit",
+          "description": "Temperature that the best grades take.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "pressure_use",
+          "description": "Your pressure over p_1.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        },
+        {
+          "name": "friction_stress",
+          "description": "Friction force on each square metre of lining, with μ_min.",
+          "unit": "kPa",
+          "symbol": "τ_f",
+          "symbol_latex": "\\tau_f"
+        },
+        {
+          "name": "heat_flux",
+          "description": "Heat per area at the start of the slip, with μ_max.",
+          "unit": "kW/m**2",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ, p_1, p_2, T_1 and T_2 from the tables of the sources",
+          "latex": "\\mu_{min},\\ \\mu_{max},\\ p_1,\\ p_2,\\ T_1,\\ T_2 \\text{ from the tables}"
+        },
+        {
+          "text": "u_p = p/p_1, τ_f = μ_min·p",
+          "latex": "u_p = \\frac{p}{p_1}, \\quad \\tau_f = \\mu_{min} \\, p"
+        },
+        {
+          "text": "q = μ_max·p·v",
+          "latex": "q = \\mu_{max} \\, p \\, v"
+        }
+      ],
+      "assumptions": [
+        "Clean faces, run in. The other face is steel or cast iron."
+      ],
+      "limitations": [
+        "The values are ranges for a first design. The data sheet of your lining always goes first.",
+        "Friction falls when a dry lining gets hot (fade), or when oil or water reaches it.",
+        "Cork, leather, wood and felt are found only in light or old machines."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "K. Gopinath and M. M. Mayuram, Machine Design II, lecture 3.5, table 3.2.1: Properties of common clutch and brake lining materials",
+          "license_status": "method_cited",
+          "publisher": "Indian Institute of Technology Madras (NPTEL)",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112106137/pdf/3_5.pdf",
+          "note": "Read on 2026-12-23: molded and woven linings, sintered metal and cast iron on hard steel."
+        },
+        {
+          "title": "Friction Materials for Clutches and Brakes",
+          "license_status": "method_cited",
+          "publisher": "RoyMech",
+          "url": "https://www.roymech.co.uk/Useful_Tables/Drive/Brake_Clutch_mat.html",
+          "note": "Read on 2026-12-23: the other pairs. The page calls its values very general. Its asbestos linings are left out."
+        }
+      ],
+      "related": [
+        "mechanical/M-7101",
+        "mechanical/M-7102",
+        "mechanical/M-7107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-7106.yaml"
+      },
+      "name_zh": "摩擦材料数据：摩擦系数、许用比压与温度",
+      "keywords": [
+        "friction material data",
+        "brake lining friction coefficient",
+        "clutch lining material",
+        "allowable lining pressure",
+        "maximum lining temperature",
+        "sintered metal friction",
+        "wet clutch friction coefficient",
+        "摩擦材料数据",
+        "摩擦片 摩擦系数",
+        "刹车片 许用比压",
+        "离合器摩擦材料",
+        "摩擦片 许用温度",
+        "what friction coefficient do clutch linings have",
+        "离合器摩擦片的摩擦系数取多少"
+      ],
+      "group": "clutches-brakes",
+      "slug": "m-7106-friction-lining-data",
+      "guidance": "Use this at the start of a brake or clutch design, before you have the data sheet of a lining. Take the low friction value for the torque and the high value for shocks and heat. If your pressure is above the first limit, ask the maker for a stronger grade.",
+      "updated": "2026-12-23T21:36:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-7106-H1"
+    },
+    {
       "id": "mechanical/M-7107",
       "name": "Wear life of clutch and brake linings",
       "version": "1.0.0",
@@ -575021,7 +575263,7 @@
           "description": "Smallest transmission angle in one turn of the crank.",
           "unit": "deg",
           "symbol": "μ_min",
-          "symbol_latex": "\\mu_{\\min}"
+          "symbol_latex": "\\mu_{min}"
         },
         {
           "name": "swing",
@@ -581932,6 +582174,294 @@
         }
       ],
       "featured_case": "M-8303-V1"
+    },
+    {
+      "id": "mechanical/M-8304",
+      "name": "Design strength of an adhesive joint",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of an adhesive that is left for the design after heat, thickness, ageing and repeated load, and the check of the peak shear and tensile stress against it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_strength",
+          "description": "Lap shear strength of the new adhesive at room temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_c"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the new adhesive at room temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Strength at the hottest or coldest use over the strength at room temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "use at room temperature",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_T"
+        },
+        {
+          "name": "thickness_factor",
+          "description": "Strength at your glue line thickness over the strength at the tested thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "same thickness as in the test",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_t"
+        },
+        {
+          "name": "ageing_factor",
+          "description": "Strength after the ageing test over the new strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no ageing",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_a"
+        },
+        {
+          "name": "load_factor",
+          "description": "Strength at the number of load cycles, or under lasting load, over the static strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "static load for a short time",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_L"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor, mostly 1.5 to 2.5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "middle of the usual range",
+            "unit": "1"
+          },
+          "symbol_latex": "S_d"
+        },
+        {
+          "name": "peak_shear_stress",
+          "description": "Largest shear stress in the glue line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{max}"
+        },
+        {
+          "name": "peak_tensile_stress",
+          "description": "Largest tensile or peel stress in the glue line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_shear_strength",
+          "description": "Shear strength for the design.",
+          "unit": "MPa",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_a"
+        },
+        {
+          "name": "design_tensile_strength",
+          "description": "Tensile strength for the design.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "utilization",
+          "description": "Peak stresses over the design strength.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "total_factor",
+          "description": "Product of all reduction factors.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "γ = γ_T·γ_t·γ_a·γ_L",
+          "latex": "\\gamma = \\gamma_T \\, \\gamma_t \\, \\gamma_a \\, \\gamma_L"
+        },
+        {
+          "text": "τ_a = τ_c·γ/S_d, σ_a = σ_c·γ/S_d",
+          "latex": "\\tau_a = \\frac{\\tau_c \\, \\gamma}{S_d}, \\quad \\sigma_a = \\frac{\\sigma_c \\, \\gamma}{S_d}"
+        },
+        {
+          "text": "u = √((σ_max/σ_a)² + (τ_max/τ_a)²) ≤ 1",
+          "latex": "u = \\sqrt{ \\left( \\frac{\\sigma_{max}}{\\sigma_a} \\right)^2 + \\left( \\frac{\\tau_{max}}{\\tau_a} \\right)^2 } \\le 1"
+        }
+      ],
+      "assumptions": [
+        "The effects are independent, so their factors multiply.",
+        "Tension is reduced by the same factors as shear."
+      ],
+      "limitations": [
+        "The factors must come from tests of your adhesive on your surfaces. This calculation does not know them.",
+        "Compare the peak stress at the ends of the overlap, not the mean stress. M-8302 gives it.",
+        "Ageing in the laboratory does not predict the life outdoors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "General Guideline Structural Bonding, version 2, July 2022",
+          "license_status": "method_cited",
+          "publisher": "Sika Services AG",
+          "section": "2.5 and 2.6, equations 1, 2 and 7",
+          "url": "https://industry.sika.com/dam/dms/global-industry/b/general-guidelinestructuralbonding.pdf",
+          "note": "Read on 2026-12-23: the reduction factors, the safety factor of 1.5 to 2.5, the example of a train door and the combined check of shear and tension."
+        }
+      ],
+      "related": [
+        "mechanical/M-8301",
+        "mechanical/M-8302",
+        "mechanical/M-8303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-8304.yaml"
+      },
+      "name_zh": "胶接强度的设计折减系数",
+      "keywords": [
+        "adhesive design strength",
+        "adhesive reduction factor",
+        "bonded joint safety factor",
+        "adhesive ageing factor",
+        "adhesive temperature factor",
+        "adhesive fatigue reduction",
+        "structural bonding design",
+        "VDI 2229",
+        "胶接强度",
+        "胶水强度",
+        "胶粘剂 折减系数",
+        "胶接 设计强度",
+        "胶接 安全系数",
+        "结构胶 老化",
+        "how much weaker does glue get with heat and age",
+        "胶水高温老化后设计强度打几折"
+      ],
+      "group": "bonded-joints",
+      "slug": "m-8304-adhesive-design-strength",
+      "guidance": "Use this to turn the strength in an adhesive data sheet into a strength that you can design with. The factors must come from tests: strength hot over strength cold, strength aged over strength new, and the fatigue curve at your number of cycles. Compare the result with the peak stress at the ends of the overlap.",
+      "updated": "2026-12-23T21:36:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-8304-H1"
     },
     {
       "id": "mechanical/M-8305",

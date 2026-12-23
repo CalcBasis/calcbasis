@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,920** in total: 2,490 open source, 430 closed source in the hosted service |
-| **Verification cases** | **16,777**: 1,390 from published literature, 7,185 hand calculations, 728 cross-checks, 3,223 boundary and 4,251 reject cases |
+| **Calculations** | **2,922** in total: 2,492 open source, 430 closed source in the hosted service |
+| **Verification cases** | **16,793**: 1,394 from published literature, 7,189 hand calculations, 728 cross-checks, 3,227 boundary and 4,255 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -325,7 +325,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 394 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 396 open, more being added</summary>
 
 <br>
 
@@ -350,10 +350,10 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
 | [Wire ropes, drums and tackles](https://calcbasis.com/calculations/mechanical/ropes-hoists/) | 8 |
-| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 3 |
+| [Adhesive joints](https://calcbasis.com/calculations/mechanical/bonded-joints/) | 4 |
 | [Snap-fits and joints in plastic parts](https://calcbasis.com/calculations/mechanical/plastic-joints/) | 6 |
 | [Seals and packings](https://calcbasis.com/calculations/mechanical/seals/) | 8 |
-| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 21 |
+| [Clutches and brakes](https://calcbasis.com/calculations/mechanical/clutches-brakes/) | 22 |
 | [Flywheels and drive selection](https://calcbasis.com/calculations/mechanical/drive-selection/) | 13 |
 | [Cams](https://calcbasis.com/calculations/mechanical/cams/) | 11 |
 | [Linkages, indexing and clamping](https://calcbasis.com/calculations/mechanical/linkages/) | 10 |
@@ -625,7 +625,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,490 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,492 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

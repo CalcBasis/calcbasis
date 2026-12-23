@@ -1,0 +1,207 @@
+calculation: mechanical/M-7106
+cases:
+- id: M-7106-P1
+  title: Molded lining, dry
+  kind: published
+  source: 'IIT Madras, Machine Design II, table 3.2.1: friction 0.25 to 0.45 dry, 1030 to 2070 kPa, 204 to 260 °C.'
+  inputs:
+    pair: molded_lining
+  expect:
+    no_warnings: true
+    results:
+      lowest_friction:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_friction:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_limit:
+        value: 1.03
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_pressure_limit:
+        value: 2.07
+        unit: MPa
+        rel_tol: 1.0e-06
+      temperature_limit:
+        value: 204.0
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_temperature_limit:
+        value: 260.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-7106-P2
+  title: Woven lining in oil
+  kind: published
+  source: 'IIT Madras, Machine Design II, table 3.2.1: friction 0.08 to 0.10 in oil, 345 to 690 kPa.'
+  inputs:
+    pair: woven_lining
+    condition: in_oil
+  expect:
+    no_warnings: true
+    results:
+      lowest_friction:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_friction:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_limit:
+        value: 0.345
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_pressure_limit:
+        value: 0.69
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-7106-P3
+  title: Carbon-graphite, dry
+  kind: published
+  source: 'RoyMech, Friction Materials for Clutches and Brakes: friction 0.25, 500 °C, 2.1 MPa.'
+  inputs:
+    pair: carbon_graphite
+  expect:
+    no_warnings: true
+    results:
+      lowest_friction:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_friction:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_limit:
+        value: 2.1
+        unit: MPa
+        rel_tol: 1.0e-06
+      temperature_limit:
+        value: 500.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-7106-H1
+  title: Sintered clutch plate at 0.9 MPa and 12 m/s
+  kind: hand_calculation
+  source: u = 0.9/1.03; friction force per area 0.15 · 900 kPa; heat 0.45 · 900 kPa · 12 m/s = 4860 kW/m².
+  inputs:
+    pair: sintered_metal
+    pressure:
+      value: 0.9
+      unit: MPa
+    temperature:
+      value: 220
+      unit: degC
+    sliding_speed:
+      value: 12
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      pressure_use:
+        value: 0.873786408
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_stress:
+        value: 135.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 4860.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: M-7106-H2
+  title: Woven lining that needs a better grade
+  kind: hand_calculation
+  source: 0.5 MPa is between 0.345 and 0.69 MPa; 230 °C is between 204 and 260 °C.
+  inputs:
+    pair: woven_lining
+    pressure:
+      value: 0.5
+      unit: MPa
+    temperature:
+      value: 230
+      unit: degC
+  expect:
+    warnings:
+    - pressure_needs_grade
+    - temperature_needs_grade
+    results:
+      pressure_use:
+        value: 1.44927536
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_stress:
+        value: 125.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: M-7106-B1
+  title: Exactly at both limits
+  kind: boundary
+  source: Cast iron on cast iron at 0.8 MPa and 300 °C.
+  inputs:
+    pair: cast_iron_on_cast_iron
+    pressure:
+      value: 0.8
+      unit: MPa
+    temperature:
+      value: 300
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      pressure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_stress:
+        value: 120.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: M-7106-B2
+  title: Above both limits
+  kind: boundary
+  source: Cork takes 0.1 MPa and 100 °C.
+  inputs:
+    pair: cork
+    condition: in_oil
+    pressure:
+      value: 0.2
+      unit: MPa
+    temperature:
+      value: 120
+      unit: degC
+  expect:
+    warnings:
+    - pressure_high
+    - temperature_high
+    results:
+      pressure_use:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_stress:
+        value: 30.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: M-7106-R1
+  title: Asbestos lining
+  kind: reject
+  source: Asbestos linings are not in the list.
+  inputs:
+    pair: woven_asbestos
+  expect_error: invalid_value
+- id: M-7106-R2
+  title: Negative pressure
+  kind: reject
+  source: The pressure must be positive.
+  inputs:
+    pair: cork
+    pressure:
+      value: -1
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,186 @@
+calculation: mechanical/M-8304
+cases:
+- id: M-8304-P1
+  title: Train door with an epoxy adhesive
+  kind: published
+  source: 'Sika, Structural Bonding, equation 2: 28 MPa · 0.58 · 0.94 · 0.39 / 2 = 3 MPa.'
+  inputs:
+    shear_strength:
+      value: 28
+      unit: MPa
+    temperature_factor:
+      value: 0.58
+      unit: '1'
+    ageing_factor:
+      value: 0.94
+      unit: '1'
+    load_factor:
+      value: 0.39
+      unit: '1'
+    safety_factor:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_shear_strength:
+        value: 3.0
+        unit: MPa
+        rel_tol: 0.01
+      total_factor:
+        value: 0.212628
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8304-H1
+  title: Shear and peel together
+  kind: hand_calculation
+  source: γ = 0.7 · 0.9 · 0.85 · 0.5 = 0.26775; the shares add as squares.
+  inputs:
+    shear_strength:
+      value: 22
+      unit: MPa
+    tensile_strength:
+      value: 30
+      unit: MPa
+    temperature_factor:
+      value: 0.7
+      unit: '1'
+    thickness_factor:
+      value: 0.9
+      unit: '1'
+    ageing_factor:
+      value: 0.85
+      unit: '1'
+    load_factor:
+      value: 0.5
+      unit: '1'
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    peak_shear_stress:
+      value: 1.6
+      unit: MPa
+    peak_tensile_stress:
+      value: 1.1
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      total_factor:
+        value: 0.26775
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_shear_strength:
+        value: 2.3562
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_tensile_strength:
+        value: 3.213
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.760481168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8304-H2
+  title: Overloaded bond with a low safety factor
+  kind: hand_calculation
+  source: τ_a = 10 · 0.5 / 1.2 = 4.17 MPa against 5 MPa.
+  inputs:
+    shear_strength:
+      value: 10
+      unit: MPa
+    temperature_factor:
+      value: 0.5
+      unit: '1'
+    safety_factor:
+      value: 1.2
+      unit: '1'
+    peak_shear_stress:
+      value: 5
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    - low_safety
+    results:
+      design_shear_strength:
+        value: 4.16666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8304-B1
+  title: Exactly at the limit with the lowest usual safety factor
+  kind: boundary
+  source: τ_a = 15 · 0.8 / 1.5 = 8 MPa.
+  inputs:
+    shear_strength:
+      value: 15
+      unit: MPa
+    ageing_factor:
+      value: 0.8
+      unit: '1'
+    safety_factor:
+      value: 1.5
+      unit: '1'
+    peak_shear_stress:
+      value: 8
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_shear_strength:
+        value: 8.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8304-B2
+  title: No reduction at all
+  kind: boundary
+  source: Only the safety factor is left.
+  inputs:
+    shear_strength:
+      value: 20
+      unit: MPa
+  expect:
+    warnings:
+    - no_reduction
+    results:
+      design_shear_strength:
+        value: 10.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      total_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8304-R1
+  title: Peel stress without a tensile strength
+  kind: reject
+  source: The peel stress cannot be compared.
+  inputs:
+    shear_strength:
+      value: 20
+      unit: MPa
+    peak_tensile_stress:
+      value: 1
+      unit: MPa
+  expect_error: missing_input
+- id: M-8304-R2
+  title: Factor of zero
+  kind: reject
+  source: A factor must be above zero.
+  inputs:
+    shear_strength:
+      value: 20
+      unit: MPa
+    ageing_factor:
+      value: 0
+      unit: '1'
+  expect_error: out_of_scope
