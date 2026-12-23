@@ -1,0 +1,359 @@
+calculation: mechanical/M-1210
+cases:
+- id: M-1210-P1
+  title: Ground shaft
+  kind: published
+  source: 'McKelvey, Lee, Barkey 2012, example 1: Rz 12 µm, 1400·0.949·0.843 = 1120 MPa: C_σR = 0.823.'
+  inputs:
+    roughness:
+      value: 12
+      unit: um
+    tensile_strength:
+      value: 1120
+      unit: MPa
+    rule: fkm
+  expect:
+    results:
+      normal_factor:
+        value: 0.823
+        unit: '1'
+        rel_tol: 0.002
+- id: M-1210-P2
+  title: Turned axle
+  kind: published
+  source: 'McKelvey, Lee, Barkey 2012, example 3: Rz 100 µm, 690·0.828·0.843 = 482 MPa: C_σR = 0.832.'
+  inputs:
+    roughness:
+      value: 100
+      unit: um
+    tensile_strength:
+      value: 482
+      unit: MPa
+    rule: fkm
+  expect:
+    results:
+      normal_factor:
+        value: 0.832
+        unit: '1'
+        rel_tol: 0.002
+- id: M-1210-H1
+  title: Turned shaft by DIN 743
+  kind: hand_calculation
+  source: 'Rz 25 µm, 1000 MPa: K_Fσ = 1 − 0.22·lg 25·(lg 50 − 1), K_Fτ = 0.575·K_Fσ + 0.425; fatigue limit 500 MPa.'
+  inputs:
+    roughness:
+      value: 25
+      unit: um
+    tensile_strength:
+      value: 1000
+      unit: MPa
+    fatigue_limit:
+      value: 500
+      unit: MPa
+  expect:
+    results:
+      normal_factor:
+        value: 0.785034011
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.876394556
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_limit:
+        value: 392.517005
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1210-H2
+  title: Press fit seat rougher than the test bars
+  kind: hand_calculation
+  source: Rz 50 against 20 µm at 900 MPa.
+  inputs:
+    roughness:
+      value: 50
+      unit: um
+    tensile_strength:
+      value: 900
+      unit: MPa
+    test_roughness:
+      value: 20
+      unit: um
+  expect:
+    results:
+      corrected_normal:
+        value: 0.929662569
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_shear:
+        value: 0.963156806
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H3
+  title: How fine to machine for a factor of 0.9
+  kind: hand_calculation
+  source: lg Rz = 0.1/[0.22·(lg 50 − 1)] at 1000 MPa.
+  inputs:
+    roughness:
+      value: 25
+      unit: um
+    tensile_strength:
+      value: 1000
+      unit: MPa
+    wanted_factor: 0.9
+  expect:
+    warnings:
+    - too_rough
+    results:
+      greatest_roughness:
+        value: 4.47000003
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1210-X1
+  title: The greatest roughness gives the wanted factor
+  kind: cross_check
+  source: The result of the last case put back in.
+  inputs:
+    roughness:
+      value: 4.47000003361
+      unit: um
+    tensile_strength:
+      value: 1000
+      unit: MPa
+    wanted_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      normal_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-X2
+  title: Both rules for one shaft
+  kind: cross_check
+  source: 'Steel of 800 MPa, Rz 10 µm. DIN 743 has lg(R_m/200), FKM lg(R_m/200) too, with the same 0.22: the normal
+    factors agree.'
+  inputs:
+    roughness:
+      value: 10
+      unit: um
+    tensile_strength:
+      value: 800
+      unit: MPa
+    rule: fkm
+  expect:
+    results:
+      normal_factor:
+        value: 0.867546802
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.923574505
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H4
+  title: Cast steel
+  kind: hand_calculation
+  source: FKM with a_R = 0.2 and R_min = 400 MPa; 300 MPa, Rz 40 µm.
+  inputs:
+    roughness:
+      value: 40
+      unit: um
+    tensile_strength:
+      value: 300
+      unit: MPa
+    rule: fkm
+    material: cast_steel
+  expect:
+    results:
+      normal_factor:
+        value: 0.943578248
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.967444649
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H5
+  title: Ductile iron
+  kind: hand_calculation
+  source: FKM with a_R = 0.16 and R_min = 400 MPa; 300 MPa, Rz 40 µm.
+  inputs:
+    roughness:
+      value: 40
+      unit: um
+    tensile_strength:
+      value: 300
+      unit: MPa
+    rule: fkm
+    material: ductile_iron
+  expect:
+    results:
+      normal_factor:
+        value: 0.954862598
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.970660689
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H6
+  title: Malleable iron
+  kind: hand_calculation
+  source: FKM with a_R = 0.12 and R_min = 350 MPa; 300 MPa, Rz 40 µm.
+  inputs:
+    roughness:
+      value: 40
+      unit: um
+    tensile_strength:
+      value: 300
+      unit: MPa
+    rule: fkm
+    material: malleable_iron
+  expect:
+    results:
+      normal_factor:
+        value: 0.954998159
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.966248619
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H7
+  title: Grey iron
+  kind: hand_calculation
+  source: FKM with a_R = 0.06 and R_min = 100 MPa; 300 MPa, Rz 40 µm.
+  inputs:
+    roughness:
+      value: 40
+      unit: um
+    tensile_strength:
+      value: 300
+      unit: MPa
+    rule: fkm
+    material: grey_iron
+  expect:
+    results:
+      normal_factor:
+        value: 0.925201301
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.936421106
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H8
+  title: Wrought aluminium
+  kind: hand_calculation
+  source: FKM with a_R = 0.22 and R_min = 133 MPa; 300 MPa, Rz 40 µm.
+  inputs:
+    roughness:
+      value: 40
+      unit: um
+    tensile_strength:
+      value: 300
+      unit: MPa
+    rule: fkm
+    material: wrought_aluminium
+  expect:
+    results:
+      normal_factor:
+        value: 0.76939001
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.866938036
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-H9
+  title: Cast aluminium
+  kind: hand_calculation
+  source: FKM with a_R = 0.2 and R_min = 133 MPa; 300 MPa, Rz 40 µm.
+  inputs:
+    roughness:
+      value: 40
+      unit: um
+    tensile_strength:
+      value: 300
+      unit: MPa
+    rule: fkm
+    material: cast_aluminium
+  expect:
+    results:
+      normal_factor:
+        value: 0.790354555
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.842765916
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-B1
+  title: Polished
+  kind: boundary
+  source: Rz 0.4 µm counts as 1 µm.
+  inputs:
+    roughness:
+      value: 0.4
+      unit: um
+    tensile_strength:
+      value: 1000
+      unit: MPa
+  expect:
+    results:
+      normal_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1210-B2
+  title: Very soft steel
+  kind: boundary
+  source: At 200 MPa roughness does not count; any roughness reaches the factor.
+  inputs:
+    roughness:
+      value: 200
+      unit: um
+    tensile_strength:
+      value: 200
+      unit: MPa
+    wanted_factor: 1
+  expect:
+    results:
+      normal_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      greatest_roughness:
+        value: 1000.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-1210-R1
+  title: Outside the range of the formula
+  kind: reject
+  source: Rz 1000 µm on steel of 2500 MPa.
+  inputs:
+    roughness:
+      value: 1000
+      unit: um
+    tensile_strength:
+      value: 2500
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1210-R2
+  title: Impossible aluminium
+  kind: reject
+  source: 1000 MPa.
+  inputs:
+    roughness:
+      value: 10
+      unit: um
+    tensile_strength:
+      value: 1000
+      unit: MPa
+    rule: fkm
+    material: wrought_aluminium
+  expect_error: invalid_value

@@ -1,0 +1,667 @@
+calculation: mechanical/M-4408
+cases:
+- id: M-4408-P1
+  title: Second stage of an electric car drive, full torque
+  kind: published
+  source: 'Rodrigues 2018, tables 8.1 to 8.4, stage 2 at maximum torque: 0.8120 N·m and 25.36 W printed. Torque
+    times speed gives 25.54 W.'
+  inputs:
+    speed:
+      value: 300.33
+      unit: rpm
+    pitch_diameter:
+      value: 194.356
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    immersion_depth:
+      value: 97.2
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 151
+    normal_module:
+      value: 1.25
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 3.265
+      unit: mm
+    oil_volume:
+      value: 2
+      unit: L
+  expect:
+    results:
+      churning_torque:
+        value: 0.812
+        unit: N*m
+        rel_tol: 0.003
+      churning_loss:
+        value: 25.36
+        unit: W
+        rel_tol: 0.008
+- id: M-4408-P2
+  title: Second stage at full speed
+  kind: published
+  source: 'Rodrigues 2018, tables 8.1 to 8.4, stage 2 at maximum speed: 2.4612 N·m and 309.61 W.'
+  inputs:
+    speed:
+      value: 1201.3
+      unit: rpm
+    pitch_diameter:
+      value: 194.356
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    immersion_depth:
+      value: 97.2
+      unit: mm
+    viscosity:
+      value: 18
+      unit: mm**2/s
+    teeth: 151
+    normal_module:
+      value: 1.25
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 3.265
+      unit: mm
+    oil_volume:
+      value: 2
+      unit: L
+  expect:
+    results:
+      churning_torque:
+        value: 2.4612
+        unit: N*m
+        rel_tol: 0.003
+      churning_loss:
+        value: 309.61
+        unit: W
+        rel_tol: 0.003
+- id: M-4408-P3
+  title: First stage without flanges
+  kind: published
+  source: 'Rodrigues 2018, tables 8.1 to 8.4, stage 1 at maximum torque: 0.1223 N·m.'
+  inputs:
+    speed:
+      value: 889.23
+      unit: rpm
+    pitch_diameter:
+      value: 151.509
+      unit: mm
+    face_width:
+      value: 30
+      unit: mm
+    immersion_depth:
+      value: 21.7
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 185
+    normal_module:
+      value: 0.8
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 2.049
+      unit: mm
+    oil_volume:
+      value: 1
+      unit: L
+  expect:
+    results:
+      churning_torque:
+        value: 0.1223
+        unit: N*m
+        rel_tol: 0.003
+      flange_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4408-P4
+  title: First stage between two plates
+  kind: published
+  source: Rodrigues 2018, tables 8.1 to 8.4, plates of 190 mm with a gap of 2 mm leave 53.55 % of the loss, 6.10
+    W.
+  inputs:
+    speed:
+      value: 889.23
+      unit: rpm
+    pitch_diameter:
+      value: 151.509
+      unit: mm
+    face_width:
+      value: 30
+      unit: mm
+    immersion_depth:
+      value: 21.7
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 185
+    normal_module:
+      value: 0.8
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 2.049
+      unit: mm
+    oil_volume:
+      value: 1
+      unit: L
+    flange_diameter:
+      value: 190
+      unit: mm
+    flange_gap:
+      value: 2
+      unit: mm
+  expect:
+    results:
+      flange_ratio:
+        value: 0.5355
+        unit: '1'
+        rel_tol: 0.002
+      churning_loss:
+        value: 6.1
+        unit: W
+        rel_tol: 0.003
+- id: M-4408-X1
+  title: Thick oil, slow gear
+  kind: cross_check
+  source: Own arithmetic with the wetted side faces added up in thin strips; Reynolds number below 4000, first regime.
+  inputs:
+    speed:
+      value: 300
+      unit: rpm
+    pitch_diameter:
+      value: 160
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    immersion_depth:
+      value: 30
+      unit: mm
+    viscosity:
+      value: 220
+      unit: mm**2/s
+    teeth: 40
+    normal_module:
+      value: 4
+      unit: mm
+    helix_angle:
+      value: 0
+      unit: deg
+    oil_volume:
+      value: 3
+      unit: L
+  expect:
+    results:
+      churning_torque:
+        value: 0.184437684
+        unit: N*m
+        rel_tol: 1.0e-05
+      churning_loss:
+        value: 5.79428073
+        unit: W
+        rel_tol: 1.0e-05
+- id: M-4408-X2
+  title: Fast gear in thin oil
+  kind: cross_check
+  source: Own arithmetic with the wetted side faces added up in thin strips; second regime.
+  inputs:
+    speed:
+      value: 4000
+      unit: rpm
+    pitch_diameter:
+      value: 120
+      unit: mm
+    face_width:
+      value: 25
+      unit: mm
+    immersion_depth:
+      value: 20
+      unit: mm
+    viscosity:
+      value: 20
+      unit: mm**2/s
+    teeth: 48
+    normal_module:
+      value: 2.5
+      unit: mm
+    helix_angle:
+      value: 15
+      unit: deg
+    oil_volume:
+      value: 1.5
+      unit: L
+  expect:
+    results:
+      churning_torque:
+        value: 0.269017329
+        unit: N*m
+        rel_tol: 1.0e-05
+      churning_loss:
+        value: 112.685715
+        unit: W
+        rel_tol: 1.0e-05
+- id: M-4408-X3
+  title: Fast gear in cold thick oil
+  kind: cross_check
+  source: Own arithmetic with the wetted side faces added up in thin strips; second regime with a Reynolds number
+    below 4000.
+  inputs:
+    speed:
+      value: 5000
+      unit: rpm
+    pitch_diameter:
+      value: 80
+      unit: mm
+    face_width:
+      value: 15
+      unit: mm
+    immersion_depth:
+      value: 15
+      unit: mm
+    viscosity:
+      value: 150
+      unit: mm**2/s
+    teeth: 40
+    normal_module:
+      value: 2
+      unit: mm
+    helix_angle:
+      value: 0
+      unit: deg
+    oil_volume:
+      value: 1
+      unit: L
+  expect:
+    results:
+      churning_torque:
+        value: 0.0428815369
+        unit: N*m
+        rel_tol: 1.0e-05
+      churning_loss:
+        value: 22.4527202
+        unit: W
+        rel_tol: 1.0e-05
+- id: M-4408-X4
+  title: Between the regimes
+  kind: cross_check
+  source: Own arithmetic with the wetted side faces added up in thin strips; the drag coefficient lies on the line
+    between both regimes.
+  inputs:
+    speed:
+      value: 2200
+      unit: rpm
+    pitch_diameter:
+      value: 150
+      unit: mm
+    face_width:
+      value: 30
+      unit: mm
+    immersion_depth:
+      value: 30
+      unit: mm
+    viscosity:
+      value: 40
+      unit: mm**2/s
+    teeth: 50
+    normal_module:
+      value: 3
+      unit: mm
+    helix_angle:
+      value: 0
+      unit: deg
+    oil_volume:
+      value: 2
+      unit: L
+  expect:
+    warnings:
+    - between_regimes
+    results:
+      churning_torque:
+        value: 0.553723357
+        unit: N*m
+        rel_tol: 1.0e-05
+      churning_loss:
+        value: 127.568704
+        unit: W
+        rel_tol: 1.0e-05
+- id: M-4408-B1
+  title: Gear fully in the oil
+  kind: boundary
+  source: Own arithmetic with the wetted side faces added up in thin strips; the depth equals the pitch diameter.
+  inputs:
+    speed:
+      value: 500
+      unit: rpm
+    pitch_diameter:
+      value: 100
+      unit: mm
+    face_width:
+      value: 20
+      unit: mm
+    immersion_depth:
+      value: 100
+      unit: mm
+    viscosity:
+      value: 60
+      unit: mm**2/s
+    teeth: 50
+    normal_module:
+      value: 2
+      unit: mm
+    helix_angle:
+      value: 0
+      unit: deg
+    oil_volume:
+      value: 3
+      unit: L
+  expect:
+    warnings:
+    - deep_oil
+    results:
+      churning_torque:
+        value: 0.293421823
+        unit: N*m
+        rel_tol: 1.0e-05
+      churning_loss:
+        value: 15.3635307
+        unit: W
+        rel_tol: 1.0e-05
+- id: M-4408-H1
+  title: Helical gear, ISO/TR 14179-1
+  kind: hand_calculation
+  source: Side faces and teeth by equations 3 and 4 of Heingartner and Mba 2005.
+  inputs:
+    method: iso_tr_14179_1
+    speed:
+      value: 600
+      unit: rpm
+    pitch_diameter:
+      value: 500
+      unit: mm
+    face_width:
+      value: 200
+      unit: mm
+    immersion_depth:
+      value: 90
+      unit: mm
+    viscosity:
+      value: 46
+      unit: mm**2/s
+    normal_module:
+      value: 8
+      unit: mm
+    helix_angle:
+      value: 25
+      unit: deg
+  expect:
+    results:
+      churning_loss:
+        value: 8147.33371
+        unit: W
+        rel_tol: 1.0e-06
+      churning_torque:
+        value: 129.668843
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-4408-H2
+  title: Spur gear with a helix angle of 10° in the formula
+  kind: hand_calculation
+  source: Equations 3 and 4 with 10° in place of 0° and the dip factor 1.
+  inputs:
+    method: iso_tr_14179_1
+    speed:
+      value: 300
+      unit: rpm
+    pitch_diameter:
+      value: 204
+      unit: mm
+    tip_diameter:
+      value: 212
+      unit: mm
+    face_width:
+      value: 60
+      unit: mm
+    immersion_depth:
+      value: 250
+      unit: mm
+    viscosity:
+      value: 100
+      unit: mm**2/s
+    normal_module:
+      value: 4
+      unit: mm
+  expect:
+    warnings:
+    - helix_raised
+    - deep_oil
+    results:
+      churning_loss:
+        value: 86.2318618
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-4408-H3
+  title: Gear pair in a housing, ISO/TR 14179-2, with two seals
+  kind: hand_calculation
+  source: Equations 6 to 11 of Fernandes 2023; depths of 30 and 10 mm; seals 7.69e-6·50²·600·2.
+  inputs:
+    method: iso_tr_14179_2
+    speed:
+      value: 600
+      unit: rpm
+    pitch_diameter:
+      value: 200
+      unit: mm
+    tip_diameter:
+      value: 208
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    immersion_depth:
+      value: 30
+      unit: mm
+    mate_immersion_depth:
+      value: 10
+      unit: mm
+    viscosity:
+      value: 100
+      unit: mm**2/s
+    housing_length:
+      value: 400
+      unit: mm
+    housing_height:
+      value: 300
+      unit: mm
+    seal_count: 2
+    shaft_diameter:
+      value: 50
+      unit: mm
+  expect:
+    results:
+      churning_torque:
+        value: 0.181375863
+        unit: N*m
+        rel_tol: 1.0e-06
+      seal_loss:
+        value: 23.07
+        unit: W
+        rel_tol: 1.0e-06
+      total_loss:
+        value: 34.4661816
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-4408-H4
+  title: Seal after Linke
+  kind: hand_calculation
+  source: 'Equation 3.4.2 of Filipe 2016: VG 100 at 60 °C, 50 mm, 1500 rpm.'
+  inputs:
+    speed:
+      value: 1500
+      unit: rpm
+    pitch_diameter:
+      value: 194.356
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    immersion_depth:
+      value: 20
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 151
+    normal_module:
+      value: 1.25
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 3.265
+      unit: mm
+    oil_volume:
+      value: 2
+      unit: L
+    seal_count: 1
+    shaft_diameter:
+      value: 50
+      unit: mm
+    seal_model: linke
+    oil_temperature:
+      value: 60
+      unit: degC
+    viscosity_40:
+      value: 100
+      unit: mm**2/s
+  expect:
+    results:
+      seal_loss:
+        value: 57.9837289
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-4408-R1
+  title: Flanges at high speed
+  kind: reject
+  source: The published ratio holds below 750 m/s².
+  inputs:
+    speed:
+      value: 3556.8
+      unit: rpm
+    pitch_diameter:
+      value: 151.509
+      unit: mm
+    face_width:
+      value: 30
+      unit: mm
+    immersion_depth:
+      value: 21.7
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 185
+    normal_module:
+      value: 0.8
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 2.049
+      unit: mm
+    oil_volume:
+      value: 1
+      unit: L
+    flange_diameter:
+      value: 190
+      unit: mm
+    flange_gap:
+      value: 2
+      unit: mm
+  expect_error: out_of_scope
+- id: M-4408-R2
+  title: Oil volume missing
+  kind: reject
+  source: Changenet's model needs the volume of the oil.
+  inputs:
+    speed:
+      value: 889.23
+      unit: rpm
+    pitch_diameter:
+      value: 151.509
+      unit: mm
+    face_width:
+      value: 30
+      unit: mm
+    immersion_depth:
+      value: 21.7
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 185
+    normal_module:
+      value: 0.8
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 2.049
+      unit: mm
+  expect_error: missing_input
+- id: M-4408-R3
+  title: Deeper than the gear
+  kind: reject
+  source: The gear lies fully below the oil.
+  inputs:
+    speed:
+      value: 889.23
+      unit: rpm
+    pitch_diameter:
+      value: 151.509
+      unit: mm
+    face_width:
+      value: 30
+      unit: mm
+    immersion_depth:
+      value: 200
+      unit: mm
+    viscosity:
+      value: 28.5
+      unit: mm**2/s
+    teeth: 185
+    normal_module:
+      value: 0.8
+      unit: mm
+    helix_angle:
+      value: 12
+      unit: deg
+    tooth_height:
+      value: 2.049
+      unit: mm
+    oil_volume:
+      value: 1
+      unit: L
+  expect_error: out_of_scope

@@ -1,0 +1,286 @@
+calculation: mechanical/M-6309
+cases:
+- id: M-6309-H1
+  title: Chain 08B on a motor
+  kind: hand_calculation
+  source: 'p = 12.7 mm, 19 teeth at 970/min: v = 3.90 m/s; limits 0.67, 1.69 and 8.43 m/s, so an oil bath.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    wheel_speed:
+      value: 970
+      unit: rpm
+    teeth: 19
+    supply: drip
+  expect:
+    warnings:
+    - too_little_oil
+    results:
+      method:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_speed_result:
+        value: 3.90101667
+        unit: m/s
+        rel_tol: 1.0e-06
+      manual_limit:
+        value: 0.674571436
+        unit: m/s
+        rel_tol: 1.0e-06
+      drip_limit:
+        value: 1.68642859
+        unit: m/s
+        rel_tol: 1.0e-06
+      bath_limit:
+        value: 8.43214295
+        unit: m/s
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-H2
+  title: Range 1
+  kind: hand_calculation
+  source: 0.5 m/s for p = 12.7 mm.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 0.5
+      unit: m/s
+    supply: manual
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-H3
+  title: Range 2
+  kind: hand_calculation
+  source: 1.0 m/s for p = 12.7 mm.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1.0
+      unit: m/s
+    supply: drip
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-H4
+  title: Range 3
+  kind: hand_calculation
+  source: 5.0 m/s for p = 12.7 mm.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 5.0
+      unit: m/s
+    supply: bath_or_disc
+  expect:
+    no_warnings: true
+    results:
+      method:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-H5
+  title: Range 4
+  kind: hand_calculation
+  source: 10.0 m/s for p = 12.7 mm.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 10.0
+      unit: m/s
+    supply: forced_feed
+  expect:
+    warnings:
+    - forced_feed
+    results:
+      method:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-P1
+  title: Oil at 0 °C
+  kind: published
+  source: 'Autodesk help, table of the oil viscosity class by ambient temperature: VG 68.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1
+      unit: m/s
+    ambient_temperature:
+      value: 0
+      unit: degC
+  expect:
+    results:
+      viscosity_grade:
+        value: 68.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-P2
+  title: Oil at 5 °C
+  kind: published
+  source: 'Autodesk help, table of the oil viscosity class by ambient temperature: VG 68.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1
+      unit: m/s
+    ambient_temperature:
+      value: 5
+      unit: degC
+  expect:
+    results:
+      viscosity_grade:
+        value: 68.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-P3
+  title: Oil at 15 °C
+  kind: published
+  source: 'Autodesk help, table of the oil viscosity class by ambient temperature: VG 100.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1
+      unit: m/s
+    ambient_temperature:
+      value: 15
+      unit: degC
+  expect:
+    results:
+      viscosity_grade:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-P4
+  title: Oil at 40 °C
+  kind: published
+  source: 'Autodesk help, table of the oil viscosity class by ambient temperature: VG 150.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1
+      unit: m/s
+    ambient_temperature:
+      value: 40
+      unit: degC
+  expect:
+    results:
+      viscosity_grade:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-P5
+  title: Oil at 60 °C
+  kind: published
+  source: 'Autodesk help, table of the oil viscosity class by ambient temperature: VG 220.'
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1
+      unit: m/s
+    ambient_temperature:
+      value: 60
+      unit: degC
+  expect:
+    results:
+      viscosity_grade:
+        value: 220.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-X1
+  title: Limits as revolutions
+  kind: cross_check
+  source: The limit of the oil bath put in as speed of a wheel with 25 teeth of a 50.8 mm chain.
+  inputs:
+    pitch:
+      value: 50.8
+      unit: mm
+    wheel_speed:
+      value: 183.286914648
+      unit: rpm
+    teeth: 25
+  expect:
+    results:
+      method:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      chain_speed_result:
+        value: 3.87957691
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: M-6309-B1
+  title: Just above the limit
+  kind: boundary
+  source: 1.0001 times the limit of the oil can.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 0.674638893293
+      unit: m/s
+  expect:
+    results:
+      method:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-6309-R1
+  title: Too cold
+  kind: reject
+  source: −20 °C is below the range of the table.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    chain_speed:
+      value: 1
+      unit: m/s
+    ambient_temperature:
+      value: -20
+      unit: degC
+  expect_error: out_of_scope
+- id: M-6309-R2
+  title: Teeth missing
+  kind: reject
+  source: Speed of the wheel without its teeth.
+  inputs:
+    pitch:
+      value: 12.7
+      unit: mm
+    wheel_speed:
+      value: 1000
+      unit: rpm
+  expect_error: missing_input
