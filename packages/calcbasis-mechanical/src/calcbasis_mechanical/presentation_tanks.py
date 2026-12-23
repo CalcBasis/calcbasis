@@ -129,6 +129,66 @@ TANK_GROUPS = {
 }
 
 TANKS = {
+    "mechanical/T-2011": {
+        "group": "tank-shells",
+        "slug": "t-2011-elastic-shell-analysis",
+        "guidance": (
+            "Use this for shells where L/H is above 1000/6 and the variable-design-point method stops, or to "
+            "check the stresses of a shell you already have. Give a first set of thicknesses, look at the "
+            "use of each course, and run again with the suggested thicknesses until no course is above 100 "
+            "%. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-4105": {
+        "group": "tank-roofs",
+        "slug": "t-4105-supported-roof-framing",
+        "guidance": (
+            "Use this at the start, to compare numbers of column rings before you pick any section. More "
+            "rings give shorter and lighter rafters but more columns. Enter guessed masses of rafters and "
+            "girders, choose sections from the needed moduli, and then check each member in its own "
+            "calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-9304": {
+        "group": "silos",
+        "slug": "t-9304-hopper-outlet-size",
+        "guidance": (
+            "Use this when you have shear test results of the powder. Read the flow factor for your hopper "
+            "slope and wall friction from the figures of IS 9178 Part 3, then enter the measured strength "
+            "for at least two consolidating stresses. For a solid that rests in the silo over a weekend, use "
+            "the strength after that time. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-1102": {
+        "group": "tank-shells",
+        "slug": "t-1102-minimum-metal-temperature",
+        "guidance": (
+            "Use this when you choose the plate steel for a cold site. Find the material group of the steel "
+            "in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one- "
+            "day mean temperature of the place. If the margin is negative, take a tougher group or have the "
+            "plates impact tested. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-2205": {
+        "group": "tank-shells",
+        "slug": "t-2205-flush-type-cleanout",
+        "guidance": (
+            "Use this for a cleanout door or a pipe connection that sits flush with the tank bottom. The "
+            "opening cuts the most loaded course, and only the plate above it can carry the hoop force "
+            "around it. Take the calculated shell thicknesses from the one-foot method with joint efficiency "
+            "1. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-2206": {
+        "group": "tank-shells",
+        "slug": "t-2206-nozzle-limit-loads",
+        "guidance": (
+            "Use this for the large nozzles near the bottom of big tanks, where the shell bulges and turns "
+            "when the tank fills. First give the stiffness to the pipe stress program together with the "
+            "shell movement of mechanical/T-2207. Then enter the pipe loads that come out and check that the "
+            "use stays below 100 %. It is part of the hosted service."
+        ),
+    },
     "mechanical/T-2002": {
         "group": "tank-shells",
         "slug": "t-2002-variable-design-point",
