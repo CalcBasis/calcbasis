@@ -112,7 +112,7 @@ register(
             "rebar area for moment",
             "lever arm z",
             "IS 456 Annex G",
-            "moment of resistance",
+            "moment capacity of a concrete section",
             "Hong Kong code beam design",
             "欧标受弯配筋",
             "受弯配筋",
