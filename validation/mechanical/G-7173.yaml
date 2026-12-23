@@ -1,0 +1,390 @@
+calculation: mechanical/G-7173
+cases:
+- id: G-7173-V1
+  title: OSB on one face, earthquake, LRFD
+  kind: hand_calculation
+  source: V_n = 15·2.44 = 36.6 kN, Ω_E = (1.1·15 + 1.5)/15 = 1.2.
+  inputs:
+    loading: seismic_s400
+    design_basis: LRFD
+    sheathing: wood
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 15 kN/m
+    arrangement: one_face
+    anchor_length: 2.3 m
+    shear: 18 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 21.96
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 36.6
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.819672
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 43.92
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_uplift:
+        value: 52.3221
+        unit: kN
+        rel_tol: 1.0e-05
+      end_uplift:
+        value: 21.4435
+        unit: kN
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 7.37705
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 15.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.12295
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V2
+  title: 'The same with a strong finish: the limit of 1.8'
+  kind: boundary
+  source: (1.1·15 + 12)/15 = 1.9 is above 1.8.
+  inputs:
+    loading: seismic_s400
+    design_basis: ASD
+    sheathing: wood
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 15 kN/m
+    arrangement: one_face
+    finish_unit_strength: 12 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 14.64
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 36.6
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 65.88
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_uplift:
+        value: 73.98
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 15.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.12295
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V3
+  title: Slender wall in wind
+  kind: hand_calculation
+  source: 'h/w = 2.74/0.915 = 2.99: k_s = 2·0.915/2.74 = 0.668.'
+  inputs:
+    loading: wind_s240
+    design_basis: LRFD
+    sheathing: wood
+    wall_height: 2.74 m
+    wall_length: 0.915 m
+    unit_strength: 13 kN/m
+    arrangement: one_face
+    shear: 4 kN
+  expect:
+    warnings:
+    - slender_wall
+    results:
+      available_strength:
+        value: 5.16391
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 7.94447
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.774607
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_uplift:
+        value: 11.9781
+        unit: kN
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 4.37158
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 8.68248
+        unit: kN/m
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.667883
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 2.99454
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V4
+  title: OSB and gypsum board on opposite faces
+  kind: hand_calculation
+  source: max(2·4.2, 13) = 13 kN/m.
+  inputs:
+    loading: wind_s240
+    design_basis: ASD
+    sheathing: wood
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 13 kN/m
+    arrangement: both_faces
+    second_unit_strength: 4.2 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 15.86
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 31.72
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 13.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.12295
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V5
+  title: Equal gypsum board on both faces, Canada
+  kind: hand_calculation
+  source: 2·4.2 = 8.4 kN/m, φ = 0.60 for gypsum in LSD.
+  inputs:
+    loading: wind_s240
+    design_basis: LSD
+    sheathing: gypsum
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 4.2 kN/m
+    arrangement: both_faces
+    second_unit_strength: 4.2 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 12.2976
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 20.496
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 8.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.12295
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V6
+  title: Closer screws over part of the wall
+  kind: hand_calculation
+  source: max(13, 20·3/3.66) = 16.39 kN/m.
+  inputs:
+    loading: seismic_s400
+    design_basis: LRFD
+    sheathing: wood
+    wall_height: 2.74 m
+    wall_length: 3.66 m
+    unit_strength: 13 kN/m
+    arrangement: mixed_along_wall
+    second_unit_strength: 20 kN/m
+    stronger_length: 3 m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 16.3934
+        unit: kN/m
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.748634
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V7
+  title: Canadian softwood plywood, probable strength
+  kind: hand_calculation
+  source: φ = 0.70 and Ω_E = 1.45.
+  inputs:
+    loading: seismic_s400
+    design_basis: LSD
+    sheathing: wood
+    wall_height: 2.44 m
+    wall_length: 2.44 m
+    unit_strength: 11.8 kN/m
+    arrangement: one_face
+    canadian_panel: csp
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 20.1544
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 28.792
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 41.7484
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_uplift:
+        value: 41.7484
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 11.8
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V8
+  title: Gypsum board in an earthquake
+  kind: hand_calculation
+  source: Ω_E = 1.5 and Ω = 2.50.
+  inputs:
+    loading: seismic_s400
+    design_basis: ASD
+    sheathing: gypsum
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 4.2 kN/m
+    arrangement: one_face
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4.0992
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 10.248
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_strength:
+        value: 15.372
+        unit: kN
+        rel_tol: 1.0e-05
+      expected_uplift:
+        value: 17.262
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_unit_strength:
+        value: 4.2
+        unit: kN/m
+        rel_tol: 1.0e-05
+      expected_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.12295
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7173-V9
+  title: Fiberboard wall higher than long
+  kind: reject
+  source: h/w = 1.12 is above 1.
+  inputs:
+    loading: wind_s240
+    design_basis: LRFD
+    sheathing: fiberboard
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 6 kN/m
+    arrangement: one_face
+  expect_error: out_of_scope
+- id: G-7173-V10
+  title: Second face without a strength
+  kind: reject
+  source: second_unit_strength is needed.
+  inputs:
+    loading: wind_s240
+    design_basis: LRFD
+    sheathing: wood
+    wall_height: 2.74 m
+    wall_length: 2.44 m
+    unit_strength: 13 kN/m
+    arrangement: both_faces
+  expect_error: missing_input

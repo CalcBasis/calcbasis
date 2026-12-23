@@ -12,13 +12,14 @@ CALC_ID = "mechanical/G-7158"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 
-def _formula(v, ctx):
+def stiffened_width(v, calc_id, cap=2.0):
+    """Section 1.4.1.2 for the inputs of this calculation; cap is the greatest factor R_w."""
     width, t, sub = v["flat_width"], v["thickness"], v["largest_sub_width"]
     rows = v["stiffeners"]
     if sub >= width or any(row["position"] >= width for row in rows):
         raise CalcError(
             "invalid_value",
-            f"{CALC_ID}: every stiffener and part must lie within the width b_o. No result is returned.",
+            f"{calc_id}: every stiffener and part must lie within the width b_o. No result is returned.",
             hint="Positions are measured from one edge of the flat element.",
         )
     bending = area = 0.0
@@ -34,7 +35,7 @@ def _formula(v, ctx):
     k_d = ((1.0 + half_wave**2) ** 2 + 2.0 * bending) / (half_wave**2 * (1.0 + 2.0 * area))
     k_loc = 4.0 * (width / sub) ** 2
     slope = width / v["adjoining_width"]
-    modifier = 2.0 if slope < 1.0 else max((11.0 - slope) / 5.0, 0.5)
+    modifier = min(cap, 2.0 if slope < 1.0 else max((11.0 - slope) / 5.0, 0.5))
     k = min(modifier * k_d, k_loc)
     critical = k * pi**2 * E_STEEL / (12.0 * (1.0 - 0.3**2)) * (t / width) ** 2
     slenderness = sqrt(v["stress"] / critical)
@@ -52,6 +53,10 @@ def _formula(v, ctx):
         "critical_stress": critical,
         "slenderness": slenderness,
     }
+
+
+def _formula(v, ctx):
+    return stiffened_width(v, CALC_ID)
 
 
 register(

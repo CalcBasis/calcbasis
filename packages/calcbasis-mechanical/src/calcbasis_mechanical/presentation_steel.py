@@ -10007,4 +10007,98 @@ STEEL = {
             r"m_x = q y_b, \quad \text{with } \frac{1}{\Omega} \text{ for } \phi \text{ in ASD}",
         ],
     },
+    "mechanical/G-7173": {
+        "group": "steel-cold-formed",
+        "slug": "g-7173-panel-shear-wall",
+        "featured_case": "G-7173-V1",
+        "guidance": (
+            "Use this for a stud wall with OSB, plywood or gypsum board and no openings. Read the unit strength for your panel, screws and studs from the table of the standard. The deflection is in mechanical/G-7134, and a wall with openings in mechanical/G-7146."
+        ),
+        "formulas_latex": [
+            r"V_n = v_s w k_s, \quad k_s = \frac{2 w}{h} \le 1",
+            r"\text{One face: } v_s = v_1",
+            r"\text{Both faces: } v_s = \max(2 v_{min}, v_{max})",
+            r"\text{Mixed along the wall: } v_s = \max \left( v_{min}, v_{max} \frac{w_s}{w} \right)",
+            r"\begin{aligned} &\text{S240: } V_a = 0.65 V_n\ \text{(LRFD)}, \quad \frac{V_n}{2.00}\ \text{(ASD)}, \\ &0.70 V_n\ \text{(LSD; 0.60 without wood)} \end{aligned}",
+            r"\text{S400: } V_a = 0.60 V_n\ \text{(LRFD)}, \quad \frac{V_n}{2.50}\ \text{(ASD)}, \quad 0.70 V_n\ \text{(LSD)}",
+            r"E_v = \Omega_E V_n, \quad \Omega_E = \frac{1.1 v_1 + v_f}{v_1} \le 1.8, \quad v_f \ge 0.1 v_1",
+            r"\Omega_E = 1.33\ \text{or}\ 1.45\ \text{(Canada)}, \quad 1.5\ \text{(gypsum, fiberboard)}",
+            r"C = \frac{V h}{L}, \quad C_E = \frac{E_v h}{L}",
+        ],
+    },
+    "mechanical/G-7174": {
+        "group": "steel-cold-formed",
+        "slug": "g-7174-wood-panel-diaphragm",
+        "featured_case": "G-7174-V1",
+        "guidance": (
+            "Use this for floors and roofs of plywood or OSB on steel joists. For steel deck use mechanical/G-7131 and mechanical/G-7132. Take the shear modulus from the product standard of the panel."
+        ),
+        "formulas_latex": [
+            r"\delta_b = \delta_1 + \delta_2 + \delta_3 + \delta_4, \quad v = \frac{V}{2 b}",
+            r"\delta = \delta_b\ \text{(blocked)}, \quad 2.5 \delta_b\ \text{(unblocked)}",
+            r"\delta_1 = \frac{0.052 v L^3}{E A_c b}",
+            r"\delta_2 = \omega_1 \omega_2 \frac{v L}{\rho G t_s}",
+            r"\delta_3 = \omega_1^{5/4} \omega_2 \alpha \left( \frac{v}{2 \beta} \right)^2",
+            r"\delta_4 = \frac{\sum \Delta_c X}{2 b}",
+            r"\omega_1 = \frac{s}{152.4}, \quad \omega_2 = \frac{0.838}{t_f}",
+            r"\begin{aligned} &\text{Plywood: } \beta = 2.35,\ \rho = 1.85 \\ &\text{OSB and CSP: } \beta = 1.91,\ \rho = 1.05 \end{aligned}",
+            r"\begin{aligned} &v_a = 0.65 k_d v_n\ \text{(LRFD)}, \quad \frac{k_d v_n}{2.00}\ \text{(ASD)} \\ &k_d = 1,\ 0.75\ \text{(normal)},\ 0.67\ \text{(permanent)} \end{aligned}",
+            r"C = \frac{V L}{8 b}",
+        ],
+    },
+    "mechanical/G-7175": {
+        "group": "steel-cold-formed",
+        "slug": "g-7175-lipped-flange-stiffeners",
+        "featured_case": "G-7175-V1",
+        "guidance": (
+            "Use this for wide C- and Z-section flanges with a lip and one or two stiffeners. Without stiffeners use mechanical/G-7117. For a flange between two webs use mechanical/G-7158."
+        ),
+        "formulas_latex": [
+            r"\frac{b_o}{t} \le 0.328 S: \text{ fully effective}, \quad S = 1.28 \sqrt{\frac{E}{f}}",
+            r"k_l = c_D R_I^n + 0.43 \le 4, \quad n = 0.582 - \frac{b_o / t}{4 S} \ge \frac{1}{3}",
+            r"c_D = 3.57\ (D / b_o \le 0.25), \quad 4.82 - 5 \frac{D}{b_o}\ \text{(up to 0.8)}",
+            r"R_I = \frac{I_s}{I_a} \le 1, \quad I_s = \frac{d^3 t \sin^2 \theta}{12}",
+            r"I_a = 399 t^4 \left( \frac{b_o / t}{S} - 0.328 \right)^3 \le t^4 \left( 115 \frac{b_o / t}{S} + 5 \right)",
+            r"\begin{aligned} &k_l < 4: \quad b_e = \rho b_o\ \text{with}\ k = k_l, \\ &b_1 = \frac{b_e R_I}{2}, \quad b_2 = b_e - b_1 \end{aligned}",
+            r"k_l = 4: \quad b_e = \frac{\rho A_g}{t}, \quad k = \min(R_w k_d, k_{loc}), \quad R_w \le 1",
+            r"k_{loc} = 4 \left( \frac{b_o}{b_p} \right)^2, \quad R_w = \frac{11 - b_o / h}{5} \ge 0.5",
+            r"k_d \text{ as in mechanical/G-7158}, \quad \rho = \frac{1 - 0.22 / \lambda}{\lambda} \le 1, \quad \lambda = \sqrt{\frac{f}{F_{cr}}}",
+            r"F_{cr} = \frac{k \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{b_o} \right)^2",
+            r"d_s = \rho_l d R_I",
+        ],
+    },
+    "mechanical/G-7176": {
+        "group": "steel-cold-formed",
+        "slug": "g-7176-unstiffened-stress-gradient",
+        "featured_case": "G-7176-V1",
+        "guidance": (
+            "Use this for lips of beams and for channel flanges bent about the weak axis. For an even stress, or a web in bending, use mechanical/G-7117."
+        ),
+        "formulas_latex": [
+            r"b = \rho w, \quad \psi = \left| \frac{f_2}{f_1} \right|, \quad \lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{k \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{w} \right)^2",
+            r"\text{Both edges compressed: } \rho = \frac{1 - 0.22 / \lambda}{\lambda} \le 1",
+            r"\begin{aligned} &k = \frac{0.578}{\psi + 0.34}\ \text{(more at the web)}, \\ &k = 0.57 - 0.21 \psi + 0.07 \psi^2\ \text{(more at the free edge)} \end{aligned}",
+            r"\text{Free edge compressed, tension at the web: } k = 0.57 + 0.21 \psi + 0.07 \psi^2",
+            r"\rho = (1 + \psi) \frac{1 - 0.22 (1 + \psi) / \lambda}{\lambda}\ \text{for}\ \lambda > 0.673 (1 + \psi)",
+            r"\text{Web side compressed, tension at the free edge: } k = 1.70 + 5 \psi + 17.1 \psi^2",
+            r"\rho = (1 - \psi) \frac{1 - 0.22 / \lambda}{\lambda} + \psi\ \text{for}\ \lambda > 0.673,\ \psi < 1",
+            r"\text{Plain C-section: } k = 0.145 \frac{b_o}{h_o} + 1.256, \quad \rho = \frac{0.925}{\sqrt{\lambda}}\ \text{for}\ \lambda > 0.856",
+        ],
+    },
+    "mechanical/G-7177": {
+        "group": "steel-cold-formed",
+        "slug": "g-7177-distortional-buckling-holes",
+        "featured_case": "G-7177-V1",
+        "guidance": (
+            "Use this for punched studs, joists and rack columns. Put the result in the strength checks of mechanical/G-7155 for columns or mechanical/G-7156 for beams. Without holes use mechanical/G-7124."
+        ),
+        "formulas_latex": [
+            r"F_{crd} = \frac{k_{\phi fe} + k_{\phi we} + k_{\phi}}{k_{\phi fg} + k_{\phi wg}}, \quad L = \min(L_{crd}, L_m)",
+            r"\text{Single holes: } t_r = t \left( 1 - \frac{L_h}{L_{crd}} \right)^{1/3}, \quad L_{crd}\ \text{with}\ t",
+            r"\text{Pattern: } t_r = t r_w^{1/3}, \quad L_{crd}\ \text{with}\ t_r",
+            r"k_{\phi we} = \frac{E t_r^3}{6 h_o (1 - \mu^2)}, \quad k_{\phi wg} = \left( \frac{\pi}{L} \right)^2 \frac{t_r h_o^3}{60}\ \text{(compression)}",
+            r"k_{\phi we} = \frac{E t_r^3}{12 (1 - \mu^2)} \left[ \frac{3}{h_o} + \left( \frac{\pi}{L} \right)^2 \frac{19 h_o}{60} + \left( \frac{\pi}{L} \right)^4 \frac{h_o^3}{240} \right]\ \text{(bending)}",
+            r"\begin{aligned} &k_{\phi wg}\ \text{in bending},\ k_{\phi fe}\ \text{and}\ k_{\phi fg}\ \text{as in mechanical/G-7124}, \\ &\text{with}\ t_r\ \text{for the web only} \end{aligned}",
+        ],
+    },
 }

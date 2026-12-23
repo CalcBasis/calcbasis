@@ -549,7 +549,7 @@
     }
   },
   "counts": {
-    "available": 2079,
+    "available": 2084,
     "hosted": 230,
     "planned": 0
   },
@@ -209114,7 +209114,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7158-intermediate-stiffener-width",
       "guidance": "Use this for the compression flange of steel deck, hat sections and panels with ribs along the span. For flat elements without ribs, or with a lip on one edge, use mechanical/G-7117.",
-      "updated": "2026-12-23T02:00:58+00:00",
+      "updated": "2026-12-23T02:53:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -212600,7 +212600,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7168-cold-formed-frame-stability",
       "guidance": "Use this for cold-formed steel frames and racks of columns after AISI S100. For hot-rolled frames after AISC 360 use mechanical/G-4302. Check the member with the results in mechanical/G-7128.",
-      "updated": "2026-12-23T02:31:03+00:00",
+      "updated": "2026-12-23T02:44:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -212859,7 +212859,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7169-web-crippling-holes",
       "guidance": "Use this for punched studs and joists with a hole near a support or a point load. First get the strength without the hole, for example from mechanical/G-7111.",
-      "updated": "2026-12-23T02:31:03+00:00",
+      "updated": "2026-12-23T02:44:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -213135,7 +213135,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7170-cover-plate-width",
       "guidance": "Use this for the flat plate of cellular deck in compression when the welds or screws along the span are far apart. For the spacing that avoids this use mechanical/G-7130.",
-      "updated": "2026-12-23T02:31:03+00:00",
+      "updated": "2026-12-23T02:44:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -213431,7 +213431,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7171-slotted-hole-effective-width",
       "guidance": "Use this for punched studs and joists by the Effective Width Method. For elements without holes or with round holes in compression use mechanical/G-7117, and for the Direct Strength Method mechanical/G-7155 or mechanical/G-7156.",
-      "updated": "2026-12-23T02:31:03+00:00",
+      "updated": "2026-12-23T02:44:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -213710,7 +213710,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7172-diaphragm-perimeter-load",
       "guidance": "Use this when the wind load of the wall enters the deck through its end fasteners, without a collector. Get the connection factor β from mechanical/G-7131.",
-      "updated": "2026-12-23T02:31:03+00:00",
+      "updated": "2026-12-23T02:44:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -213727,6 +213727,1932 @@
         }
       ],
       "featured_case": "G-7172-V1"
+    },
+    {
+      "id": "mechanical/G-7173",
+      "name": "Cold-formed steel shear wall with wood panels, gypsum board or fiberboard: strength (AISI S240, S400)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of a cold-formed steel stud wall without openings that is sheathed with panels on one or both faces, with the rules for mixed sheathing, the reduction of slender walls, and the expected strength and uplift.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "loading",
+          "description": "Wind and earthquakes where S400 is not required (S240), or earthquakes with S400.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wind_s240",
+            "seismic_s400"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "sheathing",
+          "description": "Panels of the wall.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "wood",
+            "gypsum",
+            "fiberboard"
+          ]
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.61,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "unit_strength",
+          "description": "Nominal shear strength per length of the sheathing on one face, from the table of the standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_1",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "arrangement",
+          "description": "One sheathed face, both faces, or one face with two kinds of sheathing or screw spacing along the wall.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "one_face",
+            "both_faces",
+            "mixed_along_wall"
+          ],
+          "default": {
+            "value": "one_face",
+            "reason": "The usual wall, and the lowest strength."
+          }
+        },
+        {
+          "name": "second_unit_strength",
+          "description": "Nominal shear strength per length of the other face, or of the other part of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_2",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "stronger_length",
+          "description": "Length that has the stronger sheathing, for sheathing that changes along the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "w_s"
+        },
+        {
+          "name": "finish_unit_strength",
+          "description": "Mean shear strength per length of the wall finish, for the expected strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_f",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{f}"
+        },
+        {
+          "name": "canadian_panel",
+          "description": "Canadian wood panel, for the probable strength: Douglas fir plywood or OSB, or softwood plywood.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dfp_or_osb",
+            "csp"
+          ]
+        },
+        {
+          "name": "anchor_length",
+          "description": "Distance between the hold-downs. The wall length when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shear",
+          "description": "Shear in the plane of the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Shear over available strength.",
+          "unit": "1",
+          "symbol": "V/V_a",
+          "symbol_latex": "\\mathrm{V/V}_{a}"
+        },
+        {
+          "name": "expected_strength",
+          "description": "Expected (probable) strength for the parts to be protected.",
+          "unit": "kN",
+          "symbol": "E_v",
+          "symbol_latex": "E_{v}"
+        },
+        {
+          "name": "expected_uplift",
+          "description": "Uplift at the wall end from the expected strength.",
+          "unit": "kN",
+          "symbol": "C_E",
+          "symbol_latex": "C_{E}"
+        },
+        {
+          "name": "end_uplift",
+          "description": "Uplift at the wall end from the shear.",
+          "unit": "kN",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "unit_shear",
+          "description": "Shear per length of the wall.",
+          "unit": "kN/m",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wall_unit_strength",
+          "description": "Nominal strength per length of the wall.",
+          "unit": "kN/m",
+          "symbol": "v_n",
+          "symbol_latex": "v_n"
+        },
+        {
+          "name": "expected_factor",
+          "description": "Expected strength factor.",
+          "unit": "1",
+          "symbol": "Ω_E",
+          "symbol_latex": "\\Omega_{E}"
+        },
+        {
+          "name": "slenderness_factor",
+          "description": "Factor for h/w above 2.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Height over length.",
+          "unit": "1",
+          "symbol": "h/w",
+          "symbol_latex": "\\mathrm{h/w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_n = v_s·w·k_s, k_s = 2·w/h ≤ 1",
+          "latex": "V_n = v_s w k_s, \\quad k_s = \\frac{2 w}{h} \\le 1"
+        },
+        {
+          "text": "One face: v_s = v_1",
+          "latex": "\\text{One face: } v_s = v_1"
+        },
+        {
+          "text": "Both faces: v_s = max(2·v_min, v_max)",
+          "latex": "\\text{Both faces: } v_s = \\max(2 v_{min}, v_{max})"
+        },
+        {
+          "text": "Mixed along the wall: v_s = max(v_min, v_max·w_s/w)",
+          "latex": "\\text{Mixed along the wall: } v_s = \\max \\left( v_{min}, v_{max} \\frac{w_s}{w} \\right)"
+        },
+        {
+          "text": "S240: V_a = 0.65·V_n (LRFD), V_n/2.00 (ASD), 0.70·V_n (LSD; 0.60 without wood)",
+          "latex": "\\begin{aligned} &\\text{S240: } V_a = 0.65 V_n\\ \\text{(LRFD)}, \\quad \\frac{V_n}{2.00}\\ \\text{(ASD)}, \\\\ &0.70 V_n\\ \\text{(LSD; 0.60 without wood)} \\end{aligned}"
+        },
+        {
+          "text": "S400: V_a = 0.60·V_n (LRFD), V_n/2.50 (ASD), 0.70·V_n (LSD)",
+          "latex": "\\text{S400: } V_a = 0.60 V_n\\ \\text{(LRFD)}, \\quad \\frac{V_n}{2.50}\\ \\text{(ASD)}, \\quad 0.70 V_n\\ \\text{(LSD)}"
+        },
+        {
+          "text": "E_v = Ω_E·V_n; wood: Ω_E = (1.1·v_1 + v_f)/v_1 ≤ 1.8, v_f ≥ 0.1·v_1",
+          "latex": "E_v = \\Omega_E V_n, \\quad \\Omega_E = \\frac{1.1 v_1 + v_f}{v_1} \\le 1.8, \\quad v_f \\ge 0.1 v_1"
+        },
+        {
+          "text": "Ω_E = 1.33 or 1.45 (Canada), 1.5 (gypsum, fiberboard)",
+          "latex": "\\Omega_E = 1.33\\ \\text{or}\\ 1.45\\ \\text{(Canada)}, \\quad 1.5\\ \\text{(gypsum, fiberboard)}"
+        },
+        {
+          "text": "C = V·h/L, C_E = E_v·h/L",
+          "latex": "C = \\frac{V h}{L}, \\quad C_E = \\frac{E_v h}{L}"
+        }
+      ],
+      "assumptions": [
+        "The unit strengths come from the tables of the standard for the panel, screws, stud thickness and spacing used, with panel edges blocked. They are inputs, as the tables are not reproduced.",
+        "Two equal faces add up, which the rule for both faces also gives."
+      ],
+      "limitations": [
+        "Short loads only, such as wind and earthquakes. Longer loads need the reduction in section B5.2.2.3.3 of S240.",
+        "Not for walls with openings that are designed as Type II, see mechanical/G-7146, or steel sheet, see mechanical/G-7133.",
+        "The expected strength is given for one sheathed face only. Uplift is for one storey and without dead load.",
+        "The increase of 30 % that S240 allows for one wood and gypsum assembly is not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "B5.2.2.1, B5.2.2.3.6, B5.2.3, B5.2.4.2.2",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        },
+        {
+          "title": "AISI S400-20, North American Standard for Seismic Design of Cold-Formed Steel Structural Systems",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "E1.3.1.1, E1.3.2, E1.3.3, E6.3",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7134",
+        "mechanical/G-7146",
+        "mechanical/G-7133"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7173.yaml"
+      },
+      "name_zh": "冷弯型钢墙骨剪力墙（木板、石膏板、纤维板覆面）：承载力（AISI S240、S400）",
+      "keywords": [
+        "wood structural panel shear wall cold-formed steel strength",
+        "OSB plywood sheathed steel stud shear wall",
+        "gypsum board shear wall steel studs",
+        "different sheathing on opposite faces of shear wall",
+        "expected strength factor shear wall AISI S400",
+        "Type I shear wall aspect ratio reduction 2w/h",
+        "冷弯薄壁型钢 剪力墙 OSB 胶合板 承载力",
+        "轻钢龙骨 石膏板 剪力墙 抗剪",
+        "双面覆板 剪力墙 不同板材 AISI S240"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7173-panel-shear-wall",
+      "guidance": "Use this for a stud wall with OSB, plywood or gypsum board and no openings. Read the unit strength for your panel, screws and studs from the table of the standard. The deflection is in mechanical/G-7134, and a wall with openings in mechanical/G-7146.",
+      "updated": "2026-12-23T02:53:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7173-V1"
+    },
+    {
+      "id": "mechanical/G-7174",
+      "name": "Floor or roof diaphragm of wood panels on cold-formed steel joists: shear and deflection (AISI S240)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Unit shear, chord force and mid-span deflection of a horizontal diaphragm of plywood or OSB on cold-formed steel framing, blocked or unblocked, and the check against the tabulated strength.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD or ASD.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "blocking",
+          "description": "Whether all panel edges are blocked.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "blocked",
+            "unblocked"
+          ]
+        },
+        {
+          "name": "sheathing",
+          "description": "Kind of panel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plywood",
+            "osb_or_canadian_softwood_plywood"
+          ]
+        },
+        {
+          "name": "load",
+          "description": "Total lateral load on the diaphragm, spread evenly.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "span",
+          "description": "Length across the load, between the walls.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Depth along the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "chord_area",
+          "description": "Gross area of one chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "framing_thickness",
+          "description": "Thickness of the framing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "sheathing_thickness",
+          "description": "Nominal thickness of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "fastener_spacing",
+          "description": "Greatest screw spacing at the panel edges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "screw_pattern_ratio",
+          "description": "Mean load per screw with an uneven screw pattern, over that with an even pattern.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The same screw spacing over the whole diaphragm.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "chord_splices",
+          "description": "Splices of both chords that slip.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "slip",
+              "description": "Deformation of the splice.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Δ_c",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              },
+              "symbol_latex": "\\Delta_{c}"
+            },
+            {
+              "name": "distance",
+              "description": "Distance to the nearest support.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "X",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "X"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 40
+        },
+        {
+          "name": "unit_strength",
+          "description": "Nominal shear strength per length from the table of the standard, for short loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_n",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_n"
+        },
+        {
+          "name": "load_duration",
+          "description": "Short (wind, earthquake), normal, or permanent load.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "short",
+            "normal",
+            "permanent"
+          ],
+          "default": {
+            "value": "short",
+            "reason": "Wind and earthquakes."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Deflection at mid-span.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "unit_shear",
+          "description": "Greatest shear per length, at the supports.",
+          "unit": "kN/m",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "chord_force",
+          "description": "Greatest force in the chords.",
+          "unit": "kN",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "available_unit_strength",
+          "description": "Available shear strength per length.",
+          "unit": "kN/m",
+          "symbol": "v_a",
+          "symbol_latex": "v_a"
+        },
+        {
+          "name": "utilisation",
+          "description": "Unit shear over available strength.",
+          "unit": "1",
+          "symbol": "v/v_a",
+          "symbol_latex": "\\mathrm{v/v}_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "blocked_deflection",
+          "description": "Deflection with blocking.",
+          "unit": "mm",
+          "symbol": "δ_b",
+          "symbol_latex": "\\delta_b"
+        },
+        {
+          "name": "bending_part",
+          "description": "Part from the chords.",
+          "unit": "mm",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "shear_part",
+          "description": "Part from shear in the panels.",
+          "unit": "mm",
+          "symbol": "δ_2",
+          "symbol_latex": "\\delta_2"
+        },
+        {
+          "name": "nonlinear_part",
+          "description": "Part from slip of the screws.",
+          "unit": "mm",
+          "symbol": "δ_3",
+          "symbol_latex": "\\delta_{3}"
+        },
+        {
+          "name": "splice_part",
+          "description": "Part from slip of the chord splices.",
+          "unit": "mm",
+          "symbol": "δ_4",
+          "symbol_latex": "\\delta_{4}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_b = δ_1 + δ_2 + δ_3 + δ_4, v = V/(2·b)",
+          "latex": "\\delta_b = \\delta_1 + \\delta_2 + \\delta_3 + \\delta_4, \\quad v = \\frac{V}{2 b}"
+        },
+        {
+          "text": "δ = δ_b (blocked), 2.5·δ_b (unblocked)",
+          "latex": "\\delta = \\delta_b\\ \\text{(blocked)}, \\quad 2.5 \\delta_b\\ \\text{(unblocked)}"
+        },
+        {
+          "text": "δ_1 = 0.052·v·L³/(E·A_c·b)",
+          "latex": "\\delta_1 = \\frac{0.052 v L^3}{E A_c b}"
+        },
+        {
+          "text": "δ_2 = ω_1·ω_2·v·L/(ρ·G·t_s)",
+          "latex": "\\delta_2 = \\omega_1 \\omega_2 \\frac{v L}{\\rho G t_s}"
+        },
+        {
+          "text": "δ_3 = ω_1^1.25·ω_2·α·(v/(2·β))²",
+          "latex": "\\delta_3 = \\omega_1^{5/4} \\omega_2 \\alpha \\left( \\frac{v}{2 \\beta} \\right)^2"
+        },
+        {
+          "text": "δ_4 = Σ(Δ_c·X)/(2·b)",
+          "latex": "\\delta_4 = \\frac{\\sum \\Delta_c X}{2 b}"
+        },
+        {
+          "text": "ω_1 = s/152.4, ω_2 = 0.838/t_f",
+          "latex": "\\omega_1 = \\frac{s}{152.4}, \\quad \\omega_2 = \\frac{0.838}{t_f}"
+        },
+        {
+          "text": "Plywood: β = 2.35, ρ = 1.85; OSB and CSP: β = 1.91, ρ = 1.05",
+          "latex": "\\begin{aligned} &\\text{Plywood: } \\beta = 2.35,\\ \\rho = 1.85 \\\\ &\\text{OSB and CSP: } \\beta = 1.91,\\ \\rho = 1.05 \\end{aligned}"
+        },
+        {
+          "text": "v_a = 0.65·k_d·v_n (LRFD), k_d·v_n/2.00 (ASD); k_d = 1, 0.75 (normal), 0.67 (permanent)",
+          "latex": "\\begin{aligned} &v_a = 0.65 k_d v_n\\ \\text{(LRFD)}, \\quad \\frac{k_d v_n}{2.00}\\ \\text{(ASD)} \\\\ &k_d = 1,\\ 0.75\\ \\text{(normal)},\\ 0.67\\ \\text{(permanent)} \\end{aligned}"
+        },
+        {
+          "text": "C = V·L/(8·b)",
+          "latex": "C = \\frac{V L}{8 b}"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa. Lengths in mm, v in N/mm and β in N/mm^1.5 give δ in mm.",
+        "The chord force is that of a simple beam under even load, from statics."
+      ],
+      "limitations": [
+        "Length over depth up to 4 with blocking and 3 without.",
+        "Simple span between two lines of walls. Movement of the walls below is not included.",
+        "The unit strength is an input, as the table is not reproduced. The table is for the USA and Mexico."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "B5.4.2.1 to B5.4.2.4",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7134",
+        "mechanical/G-7173",
+        "mechanical/G-7131"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7174.yaml"
+      },
+      "name_zh": "冷弯型钢楼盖、屋盖木板横隔板：剪力、弦杆力与挠度（AISI S240）",
+      "keywords": [
+        "wood structural panel diaphragm cold-formed steel joists",
+        "blocked diaphragm deflection steel framing",
+        "unblocked diaphragm deflection 2.5",
+        "plywood OSB floor diaphragm chord force steel joists",
+        "AISI S240 B5.4.2",
+        "木板 横隔板 冷弯型钢 楼盖 挠度",
+        "OSB 楼面 横隔 抗剪 轻钢",
+        "AISI S240 横隔板 弦杆力"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7174-wood-panel-diaphragm",
+      "guidance": "Use this for floors and roofs of plywood or OSB on steel joists. For steel deck use mechanical/G-7131 and mechanical/G-7132. Take the shear modulus from the product standard of the panel.",
+      "updated": "2026-12-23T02:53:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7174-V1"
+    },
+    {
+      "id": "mechanical/G-7175",
+      "name": "Effective width of a lipped flange with intermediate stiffeners (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a uniformly compressed flange with a lip on one edge and one or two intermediate stiffeners, as in wide C- and Z-sections: when the stiffeners count, and which buckling mode governs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flat_width",
+          "description": "Total flat width of the flange with its stiffeners, without the corners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "largest_sub_width",
+          "description": "Largest flat width beside a stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_p"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the flange with its stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "adjoining_width",
+          "description": "Width of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "stress",
+          "description": "Uniform compressive stress in the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "lip_flat_width",
+          "description": "Flat width of the lip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "lip_overall_width",
+          "description": "Overall width of the lip with its corner.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "lip_angle",
+          "description": "Angle between the lip and the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 140.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "A lip at a right angle.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "stiffeners",
+          "description": "Intermediate stiffeners, one row each.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from the edge of the flange.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "c",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "c"
+            },
+            {
+              "name": "area",
+              "description": "Area of the stiffener.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_s",
+              "unit": "mm^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm^2"
+              },
+              "symbol_latex": "A_s"
+            },
+            {
+              "name": "inertia",
+              "description": "Moment of inertia about the plane of the flat parts.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_sp",
+              "unit": "mm^4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm^4"
+              },
+              "symbol_latex": "I_{\\mathrm{sp}}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 2
+        },
+        {
+          "name": "brace_spacing",
+          "description": "Distance between supports that keep the whole flange from buckling. Left out: none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_br",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{br}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width of the flange.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_e"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area of the flange.",
+          "unit": "mm^2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_lip",
+          "description": "Effective width of the lip.",
+          "unit": "mm",
+          "symbol": "d_s",
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "governing_rule",
+          "description": "0 = fully effective, 1 = stiffeners ignored, 2 = local beside the stiffeners, 3 = whole flange.",
+          "unit": "1"
+        },
+        {
+          "name": "web_side_part",
+          "description": "Effective part at the web, when the stiffeners are ignored.",
+          "unit": "mm",
+          "symbol": "b_2",
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "lip_side_part",
+          "description": "Effective part at the lip, when the stiffeners are ignored.",
+          "unit": "mm",
+          "symbol": "b_1",
+          "symbol_latex": "b_1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reduction",
+          "description": "Reduction factor.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "buckling_coefficient",
+          "description": "Plate buckling coefficient used.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "lip_coefficient",
+          "description": "Coefficient that the lip allows.",
+          "unit": "1",
+          "symbol": "k_l",
+          "symbol_latex": "k_{l}"
+        },
+        {
+          "name": "lip_inertia",
+          "description": "Moment of inertia of the lip.",
+          "unit": "cm^4",
+          "symbol": "I_s",
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "adequate_inertia",
+          "description": "Adequate moment of inertia of the lip.",
+          "unit": "cm^4",
+          "symbol": "I_a",
+          "symbol_latex": "I_a"
+        },
+        {
+          "name": "inertia_ratio",
+          "description": "Lip inertia over the adequate value, up to 1.",
+          "unit": "1",
+          "symbol": "R_I",
+          "symbol_latex": "R_{I}"
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "Flat width over thickness.",
+          "unit": "1",
+          "symbol": "b_o/t",
+          "symbol_latex": "b_{\\mathrm{o/t}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_o/t ≤ 0.328·S: fully effective, S = 1.28·√(E/f)",
+          "latex": "\\frac{b_o}{t} \\le 0.328 S: \\text{ fully effective}, \\quad S = 1.28 \\sqrt{\\frac{E}{f}}"
+        },
+        {
+          "text": "k_l = c_D·R_I^n + 0.43 ≤ 4, n = 0.582 − (b_o/t)/(4·S) ≥ 1/3",
+          "latex": "k_l = c_D R_I^n + 0.43 \\le 4, \\quad n = 0.582 - \\frac{b_o / t}{4 S} \\ge \\frac{1}{3}"
+        },
+        {
+          "text": "c_D = 3.57 (D/b_o ≤ 0.25), 4.82 − 5·D/b_o (up to 0.8)",
+          "latex": "c_D = 3.57\\ (D / b_o \\le 0.25), \\quad 4.82 - 5 \\frac{D}{b_o}\\ \\text{(up to 0.8)}"
+        },
+        {
+          "text": "R_I = I_s/I_a ≤ 1, I_s = d³·t·sin²θ/12",
+          "latex": "R_I = \\frac{I_s}{I_a} \\le 1, \\quad I_s = \\frac{d^3 t \\sin^2 \\theta}{12}"
+        },
+        {
+          "text": "I_a = 399·t⁴·[(b_o/t)/S − 0.328]³ ≤ t⁴·[115·(b_o/t)/S + 5]",
+          "latex": "I_a = 399 t^4 \\left( \\frac{b_o / t}{S} - 0.328 \\right)^3 \\le t^4 \\left( 115 \\frac{b_o / t}{S} + 5 \\right)"
+        },
+        {
+          "text": "k_l < 4: b_e = ρ·b_o with k = k_l, b_1 = b_e·R_I/2, b_2 = b_e − b_1",
+          "latex": "\\begin{aligned} &k_l < 4: \\quad b_e = \\rho b_o\\ \\text{with}\\ k = k_l, \\\\ &b_1 = \\frac{b_e R_I}{2}, \\quad b_2 = b_e - b_1 \\end{aligned}"
+        },
+        {
+          "text": "k_l = 4: b_e = ρ·A_g/t with k = min(R_w·k_d, k_loc), R_w ≤ 1",
+          "latex": "k_l = 4: \\quad b_e = \\frac{\\rho A_g}{t}, \\quad k = \\min(R_w k_d, k_{loc}), \\quad R_w \\le 1"
+        },
+        {
+          "text": "k_loc = 4·(b_o/b_p)², R_w = (11 − b_o/h)/5 ≥ 0.5",
+          "latex": "k_{loc} = 4 \\left( \\frac{b_o}{b_p} \\right)^2, \\quad R_w = \\frac{11 - b_o / h}{5} \\ge 0.5"
+        },
+        {
+          "text": "k_d as in mechanical/G-7158, ρ = (1 − 0.22/λ)/λ ≤ 1, λ = √(f/F_cr)",
+          "latex": "k_d \\text{ as in mechanical/G-7158}, \\quad \\rho = \\frac{1 - 0.22 / \\lambda}{\\lambda} \\le 1, \\quad \\lambda = \\sqrt{\\frac{f}{F_{cr}}}"
+        },
+        {
+          "text": "F_cr = k·π²·E/(12·(1 − 0.3²))·(t/b_o)²",
+          "latex": "F_{cr} = \\frac{k \\pi^2 E}{12 (1 - 0.3^2)} \\left( \\frac{t}{b_o} \\right)^2"
+        },
+        {
+          "text": "d_s = ρ_l·d·R_I, with ρ_l of the lip for k = 0.43",
+          "latex": "d_s = \\rho_l d R_I"
+        }
+      ],
+      "assumptions": [
+        "The flange is uniformly compressed and joins the web on its other edge.",
+        "The lip counts as an evenly compressed free edge with k = 0.43, a little on the safe side.",
+        "For deflections, enter the stress under service load instead of the stress at the strength."
+      ],
+      "limitations": [
+        "Simple lips only, and at most two intermediate stiffeners (table B4.1-1).",
+        "b_o/t up to 90, or 60 when the lip is smaller than adequate.",
+        "Without a lip, or with webs on both edges, use mechanical/G-7117 or mechanical/G-7158."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "appendix 1, 1.3, 1.4.1.2 and 1.4.2, table B4.1-1",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7117",
+        "mechanical/G-7158",
+        "mechanical/G-7176"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7175.yaml"
+      },
+      "name_zh": "带中间加劲肋的卷边翼缘有效宽度（冷弯型钢，AISI S100）",
+      "keywords": [
+        "edge-stiffened element with intermediate stiffener effective width",
+        "lipped flange with intermediate stiffener",
+        "AISI S100 1.4.2",
+        "C-section wide flange stiffener ignored k less than 4",
+        "卷边翼缘 中间加劲肋 有效宽度",
+        "带中间加劲肋的卷边槽钢 翼缘 AISI S100",
+        "边缘加劲板件 加劲肋 屈曲系数 美标"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7175-lipped-flange-stiffeners",
+      "guidance": "Use this for wide C- and Z-section flanges with a lip and one or two stiffeners. Without stiffeners use mechanical/G-7117. For a flange between two webs use mechanical/G-7158.",
+      "updated": "2026-12-23T02:53:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7175-V1"
+    },
+    {
+      "id": "mechanical/G-7176",
+      "name": "Effective width of an unstiffened element or lip under a stress gradient (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a cold-formed flange or lip with one free edge when the stress changes over its width, as in a C-section bent about its weak axis or a lip in bending.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "compressed_edge",
+          "description": "Edge with the larger compression: the free edge, or the edge at the web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "free",
+            "supported"
+          ]
+        },
+        {
+          "name": "flat_width",
+          "description": "Flat width of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "edge_stress",
+          "description": "Larger compressive stress, at one edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "second_stress",
+          "description": "Stress at the other edge, tension negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_2",
+          "unit": "MPa",
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "design_stress",
+          "description": "Greatest compression on the effective part. Equal to f_1 when left out, on the safe side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "method",
+          "description": "The general rule, or the alternative for the flanges of plain C-sections.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "c_section_alternative"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "It holds for every element with one free edge."
+          }
+        },
+        {
+          "name": "flange_width",
+          "description": "Overall flange width of the plain C-section, for the alternative.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "section_depth",
+          "description": "Overall depth of the plain C-section, for the alternative.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_o"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width, measured from the supported edge.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "reduction",
+          "description": "Reduction factor.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "removed_width",
+          "description": "Width at the free edge that does not count.",
+          "unit": "mm",
+          "symbol": "w − b",
+          "symbol_latex": "w - b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plate_coefficient",
+          "description": "Plate buckling coefficient.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the edge stresses, without sign.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "Flat width over thickness.",
+          "unit": "1",
+          "symbol": "w/t",
+          "symbol_latex": "w/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b = ρ·w, ψ = |f_2/f_1|, λ = √(f/F_cr), F_cr = k·π²·E/(12·(1 − 0.3²))·(t/w)²",
+          "latex": "b = \\rho w, \\quad \\psi = \\left| \\frac{f_2}{f_1} \\right|, \\quad \\lambda = \\sqrt{\\frac{f}{F_{cr}}}, \\quad F_{cr} = \\frac{k \\pi^2 E}{12 (1 - 0.3^2)} \\left( \\frac{t}{w} \\right)^2"
+        },
+        {
+          "text": "Both edges compressed: ρ = (1 − 0.22/λ)/λ ≤ 1",
+          "latex": "\\text{Both edges compressed: } \\rho = \\frac{1 - 0.22 / \\lambda}{\\lambda} \\le 1"
+        },
+        {
+          "text": "k = 0.578/(ψ + 0.34) (more at the web), 0.57 − 0.21·ψ + 0.07·ψ² (more at the free edge)",
+          "latex": "\\begin{aligned} &k = \\frac{0.578}{\\psi + 0.34}\\ \\text{(more at the web)}, \\\\ &k = 0.57 - 0.21 \\psi + 0.07 \\psi^2\\ \\text{(more at the free edge)} \\end{aligned}"
+        },
+        {
+          "text": "Free edge compressed, tension at the web: k = 0.57 + 0.21·ψ + 0.07·ψ²",
+          "latex": "\\text{Free edge compressed, tension at the web: } k = 0.57 + 0.21 \\psi + 0.07 \\psi^2"
+        },
+        {
+          "text": "ρ = (1 + ψ)·[1 − 0.22·(1 + ψ)/λ]/λ for λ > 0.673·(1 + ψ), otherwise 1",
+          "latex": "\\rho = (1 + \\psi) \\frac{1 - 0.22 (1 + \\psi) / \\lambda}{\\lambda}\\ \\text{for}\\ \\lambda > 0.673 (1 + \\psi)"
+        },
+        {
+          "text": "Web side compressed, tension at the free edge: k = 1.70 + 5·ψ + 17.1·ψ²",
+          "latex": "\\text{Web side compressed, tension at the free edge: } k = 1.70 + 5 \\psi + 17.1 \\psi^2"
+        },
+        {
+          "text": "ρ = (1 − ψ)·(1 − 0.22/λ)/λ + ψ for λ > 0.673 and ψ < 1, otherwise 1",
+          "latex": "\\rho = (1 - \\psi) \\frac{1 - 0.22 / \\lambda}{\\lambda} + \\psi\\ \\text{for}\\ \\lambda > 0.673,\\ \\psi < 1"
+        },
+        {
+          "text": "Plain C-section: k = 0.145·b_o/h_o + 1.256, ρ = 0.925/√λ for λ > 0.856",
+          "latex": "\\text{Plain C-section: } k = 0.145 \\frac{b_o}{h_o} + 1.256, \\quad \\rho = \\frac{0.925}{\\sqrt{\\lambda}}\\ \\text{for}\\ \\lambda > 0.856"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa. The edge stresses belong to the effective section. For a plain C-section in which only the flanges are reduced they may be taken on the gross section, with f = f_1.",
+        "For deflections, enter the stresses under service load."
+      ],
+      "limitations": [
+        "w/t up to 60. The element has no lip.",
+        "For a plain C-section with the web side compressed the standard also allows the rule for webs, in mechanical/G-7117.",
+        "The section modulus of the effective section, and its neutral axis, are separate steps."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "appendix 1, 1.2.2, equations 1.2.2-1 to 1.2.2-11",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7117",
+        "mechanical/G-7175",
+        "mechanical/G-7119"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7176.yaml"
+      },
+      "name_zh": "应力不均匀的悬伸板件和卷边有效宽度（冷弯型钢，AISI S100）",
+      "keywords": [
+        "unstiffened element stress gradient effective width",
+        "C-section weak axis bending flange effective width",
+        "edge stiffener lip stress gradient plate buckling coefficient",
+        "AISI S100 1.2.2",
+        "悬伸板件 应力梯度 有效宽度",
+        "槽钢 绕弱轴受弯 翼缘 有效宽度 冷弯",
+        "卷边 应力不均匀 屈曲系数 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7176-unstiffened-stress-gradient",
+      "guidance": "Use this for lips of beams and for channel flanges bent about the weak axis. For an even stress, or a web in bending, use mechanical/G-7117.",
+      "updated": "2026-12-23T02:53:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7176-V1"
+    },
+    {
+      "id": "mechanical/G-7177",
+      "name": "Elastic distortional buckling of C- and Z-sections with web holes (AISI S100 appendix 2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic distortional buckling stress, load or moment of a lipped C- or Z-section with single holes or a pattern of holes in the web, by the reduced web thickness of AISI S100-16 appendix 2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "loading",
+          "description": "Uniform compression, or bending about the axis across the web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "bending"
+          ]
+        },
+        {
+          "name": "holes",
+          "description": "Single holes at a distance, or a pattern of holes along the whole web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single",
+            "pattern"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "flange_width",
+          "description": "Overall width of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "lip_length",
+          "description": "Overall length of the lip.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "hole_length",
+          "description": "Length of a single hole along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "net_web_ratio",
+          "description": "Web surface without the holes over the whole web surface, for a pattern.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "r_{w}"
+        },
+        {
+          "name": "lip_angle",
+          "description": "Angle of the lip to the flange line. 90° for C-sections, often 50° for Z-sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "A lip at a right angle.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "restraint_distance",
+          "description": "Distance between braces that stop the rotation of the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "web_stress_gradient",
+          "description": "ξ = (f_1 − f_2)/f_1 of the web in bending, compression positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Equal compression and tension, as in a symmetric section.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "rotational_restraint",
+          "description": "Rotational stiffness of sheathing per length, for example from mechanical/G-7124.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_φ",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No sheathing, on the safe side.",
+            "unit": "N"
+          },
+          "symbol_latex": "k_\\phi"
+        },
+        {
+          "name": "area",
+          "description": "Gross area, to get the buckling load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Gross modulus, to get the buckling moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_f",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength, to get the slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distortional_stress",
+          "description": "Elastic distortional buckling stress on the gross section.",
+          "unit": "MPa",
+          "symbol": "F_crd",
+          "symbol_latex": "F_{\\mathrm{crd}}"
+        },
+        {
+          "name": "distortional_load",
+          "description": "Elastic distortional buckling load.",
+          "unit": "kN",
+          "symbol": "P_crd",
+          "symbol_latex": "P_{\\mathrm{crd}}"
+        },
+        {
+          "name": "distortional_moment",
+          "description": "Elastic distortional buckling moment.",
+          "unit": "kN*m",
+          "symbol": "M_crd",
+          "symbol_latex": "M_{\\mathrm{crd}}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "Slenderness for distortional buckling.",
+          "unit": "1",
+          "symbol": "λ_d",
+          "symbol_latex": "λ_{d}"
+        },
+        {
+          "name": "ratio_to_solid",
+          "description": "Stress over that of the section without holes.",
+          "unit": "1",
+          "symbol": "F_crd/F_0",
+          "symbol_latex": "F_{\\mathrm{crd/F_0}}"
+        },
+        {
+          "name": "reduced_web_thickness",
+          "description": "Reduced thickness of the web.",
+          "unit": "mm",
+          "symbol": "t_r",
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "half_wavelength",
+          "description": "Half-wavelength of the mode.",
+          "unit": "mm",
+          "symbol": "L_crd",
+          "symbol_latex": "L_{\\mathrm{crd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "used_length",
+          "description": "Half-wavelength or distance of braces.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "solid_stress",
+          "description": "Stress without holes.",
+          "unit": "MPa",
+          "symbol": "F_0",
+          "symbol_latex": "F_{0}"
+        },
+        {
+          "name": "flange_elastic_stiffness",
+          "description": "Elastic stiffness of the flange.",
+          "unit": "N",
+          "symbol": "k_φfe",
+          "symbol_latex": "k_{\\phi fe}"
+        },
+        {
+          "name": "web_elastic_stiffness",
+          "description": "Elastic stiffness of the web.",
+          "unit": "N",
+          "symbol": "k_φwe",
+          "symbol_latex": "k_{\\phi we}"
+        },
+        {
+          "name": "flange_geometric_stiffness",
+          "description": "Geometric stiffness of the flange.",
+          "unit": "mm^2",
+          "symbol": "k_φfg",
+          "symbol_latex": "k_{\\phi fg}"
+        },
+        {
+          "name": "web_geometric_stiffness",
+          "description": "Geometric stiffness of the web.",
+          "unit": "mm^2",
+          "symbol": "k_φwg",
+          "symbol_latex": "k_{\\phi wg}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_crd = (k_φfe + k_φwe + k_φ)/(k_φfg + k_φwg), L = min(L_crd, L_m)",
+          "latex": "F_{crd} = \\frac{k_{\\phi fe} + k_{\\phi we} + k_{\\phi}}{k_{\\phi fg} + k_{\\phi wg}}, \\quad L = \\min(L_{crd}, L_m)"
+        },
+        {
+          "text": "Single holes: t_r = t·(1 − L_h/L_crd)^(1/3), L_crd with t",
+          "latex": "\\text{Single holes: } t_r = t \\left( 1 - \\frac{L_h}{L_{crd}} \\right)^{1/3}, \\quad L_{crd}\\ \\text{with}\\ t"
+        },
+        {
+          "text": "Pattern: t_r = t·r_w^(1/3), L_crd with t_r",
+          "latex": "\\text{Pattern: } t_r = t r_w^{1/3}, \\quad L_{crd}\\ \\text{with}\\ t_r"
+        },
+        {
+          "text": "k_φwe = E·t_r³/[6·h_o·(1 − μ²)], k_φwg = (π/L)²·t_r·h_o³/60 (compression)",
+          "latex": "k_{\\phi we} = \\frac{E t_r^3}{6 h_o (1 - \\mu^2)}, \\quad k_{\\phi wg} = \\left( \\frac{\\pi}{L} \\right)^2 \\frac{t_r h_o^3}{60}\\ \\text{(compression)}"
+        },
+        {
+          "text": "k_φwe = E·t_r³/[12·(1 − μ²)]·[3/h_o + (π/L)²·19·h_o/60 + (π/L)⁴·h_o³/240] (bending)",
+          "latex": "k_{\\phi we} = \\frac{E t_r^3}{12 (1 - \\mu^2)} \\left[ \\frac{3}{h_o} + \\left( \\frac{\\pi}{L} \\right)^2 \\frac{19 h_o}{60} + \\left( \\frac{\\pi}{L} \\right)^4 \\frac{h_o^3}{240} \\right]\\ \\text{(bending)}"
+        },
+        {
+          "text": "k_φwg in bending, k_φfe and k_φfg as in mechanical/G-7124, with t_r for the web only",
+          "latex": "\\begin{aligned} &k_{\\phi wg}\\ \\text{in bending},\\ k_{\\phi fe}\\ \\text{and}\\ k_{\\phi fg}\\ \\text{as in mechanical/G-7124}, \\\\ &\\text{with}\\ t_r\\ \\text{for the web only} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "Flat-punched holes without stiffened edges, in the web only. The flange keeps its full thickness.",
+        "The increase for a moment gradient is not applied, on the safe side."
+      ],
+      "limitations": [
+        "C- and Z-sections with simple lips and equal flanges that meet the geometric criteria of appendix 2.",
+        "Single holes must be shorter than the half-wavelength.",
+        "Local and global buckling, and the net section, are separate. See mechanical/G-7155 and mechanical/G-7156."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "appendix 2, 2.3.1.3, 2.3.2.3, 2.3.3.3, 2.3.4.3 and commentary to 2.3.2.3",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7124",
+        "mechanical/G-7155",
+        "mechanical/G-7156",
+        "mechanical/G-7161"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7177.yaml"
+      },
+      "name_zh": "腹板开孔的冷弯 C、Z 型钢弹性畸变屈曲（AISI S100 附录 2）",
+      "keywords": [
+        "distortional buckling web holes cold-formed",
+        "punched stud distortional buckling reduced web thickness",
+        "AISI S100 2.3.2.3 2.3.4.3 holes",
+        "perforated rack column distortional buckling Pcrd",
+        "slotted stud web Mcrd",
+        "腹板开孔 畸变屈曲 折减厚度",
+        "开孔墙骨 冷弯 畸变屈曲应力",
+        "货架立柱 开孔 畸变屈曲 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7177-distortional-buckling-holes",
+      "guidance": "Use this for punched studs, joists and rack columns. Put the result in the strength checks of mechanical/G-7155 for columns or mechanical/G-7156 for beams. Without holes use mechanical/G-7124.",
+      "updated": "2026-12-23T02:53:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7177-V1"
     },
     {
       "id": "mechanical/G-7201",

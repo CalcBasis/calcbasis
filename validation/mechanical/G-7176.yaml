@@ -1,0 +1,318 @@
+calculation: mechanical/G-7176
+cases:
+- id: G-7176-V1
+  title: Lip of a joist flange, more stress at the flange
+  kind: hand_calculation
+  source: 'ψ = 0.8: k = 0.578/1.14 = 0.507.'
+  inputs:
+    compressed_edge: supported
+    flat_width: 30 mm
+    thickness: 1.2 mm
+    edge_stress: 300 MPa
+    second_stress: 240 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 17.8565
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.595216
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 12.1435
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 0.507018
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.41972
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V2
+  title: Lip that points outwards
+  kind: hand_calculation
+  source: 'ψ = 0.8: k = 0.57 − 0.168 + 0.0448 = 0.4468.'
+  inputs:
+    compressed_edge: free
+    flat_width: 30 mm
+    thickness: 1.2 mm
+    edge_stress: 300 MPa
+    second_stress: 240 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 16.9509
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.56503
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 13.0491
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 0.4468
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.51237
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V3
+  title: Plain channel about its weak axis, free edges compressed
+  kind: hand_calculation
+  source: 'ψ = 0.4: k = 0.6652, and λ/(1 + ψ) goes in the usual curve.'
+  inputs:
+    compressed_edge: free
+    flat_width: 60 mm
+    thickness: 1.5 mm
+    edge_stress: 300 MPa
+    second_stress: -120 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 35.7783
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.596305
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 24.2217
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 0.6652
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.98316
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V4
+  title: The same with the alternative for C-sections
+  kind: hand_calculation
+  source: k = 0.145·64/150 + 1.256 = 1.3179, ρ = 0.925/√λ.
+  inputs:
+    compressed_edge: free
+    flat_width: 60 mm
+    thickness: 1.5 mm
+    edge_stress: 300 MPa
+    second_stress: -120 MPa
+    method: c_section_alternative
+    flange_width: 64 mm
+    section_depth: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 46.7567
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.779278
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 13.2433
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 1.31787
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.40896
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V5
+  title: Web side compressed
+  kind: hand_calculation
+  source: 'ψ = 0.2: k = 1.7 + 1 + 0.684 = 3.384.'
+  inputs:
+    compressed_edge: supported
+    flat_width: 60 mm
+    thickness: 1.2 mm
+    edge_stress: 340 MPa
+    second_stress: -68 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 45.3101
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.755169
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 14.6899
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 3.384
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.17006
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V6
+  title: Lower stress at the edge of the effective part
+  kind: hand_calculation
+  source: f = 260 MPa in place of 300 MPa.
+  inputs:
+    compressed_edge: free
+    flat_width: 60 mm
+    thickness: 1.5 mm
+    edge_stress: 300 MPa
+    second_stress: -120 MPa
+    design_stress: 260 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 37.908
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.631799
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 22.092
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 0.6652
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.84622
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V7
+  title: Tension as large as the compression
+  kind: boundary
+  source: 'ψ = 1 with the web side compressed: ρ = 1.'
+  inputs:
+    compressed_edge: supported
+    flat_width: 60 mm
+    thickness: 1.2 mm
+    edge_stress: 340 MPa
+    second_stress: -340 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      removed_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      plate_coefficient:
+        value: 23.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.441199
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7176-V8
+  title: Too slender
+  kind: reject
+  source: w/t = 66.7 is above 60.
+  inputs:
+    compressed_edge: free
+    flat_width: 80 mm
+    thickness: 1.2 mm
+    edge_stress: 300 MPa
+    second_stress: -120 MPa
+  expect_error: out_of_scope
+- id: G-7176-V9
+  title: Alternative with compression at both edges
+  kind: reject
+  source: The web must be in tension.
+  inputs:
+    compressed_edge: free
+    flat_width: 60 mm
+    thickness: 1.5 mm
+    edge_stress: 300 MPa
+    second_stress: 120 MPa
+    method: c_section_alternative
+    flange_width: 64 mm
+    section_depth: 150 mm
+  expect_error: invalid_value
