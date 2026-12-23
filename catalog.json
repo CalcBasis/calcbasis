@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2154,
+    "available": 2157,
     "hosted": 277,
     "planned": 0
   },
@@ -253659,7 +253659,7 @@
       "group": "steel-combined",
       "slug": "g-7640-tee-bracing-member",
       "guidance": "Take the centroid, moments of inertia and torsion constant from the section table. For lateral bracing, check the deck casting stage first: it often governs.",
-      "updated": "2026-12-23T04:41:20+00:00",
+      "updated": "2026-12-23T04:42:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -254048,7 +254048,7 @@
       "group": "steel-composite",
       "slug": "g-7641-staged-deck-casting",
       "guidance": "Run it at the point of largest moment, at the end of each earlier cast, and with the reactions of each end support.",
-      "updated": "2026-12-23T04:41:20+00:00",
+      "updated": "2026-12-23T04:42:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -254372,7 +254372,7 @@
       "group": "steel-systems",
       "slug": "g-7642-girder-equivalent-torsion",
       "guidance": "Give the interior value to all elements between cross-frames and the end value to the first and last part of the girder.",
-      "updated": "2026-12-23T04:41:20+00:00",
+      "updated": "2026-12-23T04:42:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -254702,7 +254702,7 @@
       "group": "steel-systems",
       "slug": "g-7643-cross-frame-equivalent-beam",
       "guidance": "Use the inertia and the shear area in the 2D model. Then come back with the shear and moment of one load case to get the member forces.",
-      "updated": "2026-12-23T04:41:20+00:00",
+      "updated": "2026-12-23T04:42:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -254719,6 +254719,1253 @@
         }
       ],
       "featured_case": "G-7643-V1"
+    },
+    {
+      "id": "mechanical/G-7644",
+      "name": "Elastic section properties of a composite steel bridge girder: steel, 3n, n and cracked section (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment of inertia, section moduli and neutral axis of a plate or tub girder: bare steel, long-term and short-term composite section with the deck, and steel with the deck bars over a pier.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange. Both flanges together in a tub girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{t}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_t"
+        },
+        {
+          "name": "web_depth",
+          "description": "Vertical depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of one web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{b}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "web_count",
+          "description": "Number of webs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 4,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "Plate girder.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "web_slope",
+          "description": "Slope of inclined webs, vertical for 1 horizontal. Leave out for vertical webs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "s_w"
+        },
+        {
+          "name": "deck_width",
+          "description": "Effective width of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Structural thickness of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "deck_gap",
+          "description": "Height from the top of the steel to the underside of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "modular_ratio",
+          "description": "Short-term modular ratio.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "creep_multiple",
+          "description": "Factor on the modular ratio for long-term loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "AASHTO LRFD uses 3n.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "bar_area",
+          "description": "Area of the deck bars over the effective width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_r",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_r"
+        },
+        {
+          "name": "bar_height",
+          "description": "Height of the bars above the underside of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "steel_inertia",
+          "description": "Moment of inertia, bare steel section.",
+          "unit": "cm^4",
+          "symbol": "I_s",
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "steel_top_modulus",
+          "description": "Section modulus at the top of the steel, bare steel section.",
+          "unit": "cm^3",
+          "symbol": "S_t,s",
+          "symbol_latex": "S_{t,s}"
+        },
+        {
+          "name": "steel_bottom_modulus",
+          "description": "Section modulus at the bottom of the steel, bare steel section.",
+          "unit": "cm^3",
+          "symbol": "S_b,s",
+          "symbol_latex": "S_{b,s}"
+        },
+        {
+          "name": "long_inertia",
+          "description": "Moment of inertia, long-term composite section.",
+          "unit": "cm^4",
+          "symbol": "I_3n",
+          "symbol_latex": "I_{\\mathrm{3n}}"
+        },
+        {
+          "name": "long_top_modulus",
+          "description": "Section modulus at the top of the steel, long-term composite section.",
+          "unit": "cm^3",
+          "symbol": "S_t,3n",
+          "symbol_latex": "S_{t,\\mathrm{3n}}"
+        },
+        {
+          "name": "long_bottom_modulus",
+          "description": "Section modulus at the bottom of the steel, long-term composite section.",
+          "unit": "cm^3",
+          "symbol": "S_b,3n",
+          "symbol_latex": "S_{b,\\mathrm{3n}}"
+        },
+        {
+          "name": "short_inertia",
+          "description": "Moment of inertia, short-term composite section.",
+          "unit": "cm^4",
+          "symbol": "I_n",
+          "symbol_latex": "I_{n}"
+        },
+        {
+          "name": "short_top_modulus",
+          "description": "Section modulus at the top of the steel, short-term composite section.",
+          "unit": "cm^3",
+          "symbol": "S_t,n",
+          "symbol_latex": "S_{t,n}"
+        },
+        {
+          "name": "short_bottom_modulus",
+          "description": "Section modulus at the bottom of the steel, short-term composite section.",
+          "unit": "cm^3",
+          "symbol": "S_b,n",
+          "symbol_latex": "S_{b,n}"
+        },
+        {
+          "name": "cracked_inertia",
+          "description": "Moment of inertia, steel section with the deck bars.",
+          "unit": "cm^4",
+          "symbol": "I_r",
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "cracked_top_modulus",
+          "description": "Section modulus at the top of the steel, steel section with the deck bars.",
+          "unit": "cm^3",
+          "symbol": "S_t,r",
+          "symbol_latex": "S_{t,r}"
+        },
+        {
+          "name": "cracked_bottom_modulus",
+          "description": "Section modulus at the bottom of the steel, steel section with the deck bars.",
+          "unit": "cm^3",
+          "symbol": "S_b,r",
+          "symbol_latex": "S_{b,r}"
+        },
+        {
+          "name": "deck_modulus",
+          "description": "Section modulus for the stress in the top of the deck concrete, short-term section.",
+          "unit": "cm^3",
+          "symbol": "S_d",
+          "symbol_latex": "S_d"
+        },
+        {
+          "name": "steel_web_compression",
+          "description": "Depth of the web in compression of the bare steel in sagging.",
+          "unit": "mm",
+          "symbol": "D_c",
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "cracked_web_compression",
+          "description": "Depth of the web in compression over a pier, steel with bars.",
+          "unit": "mm",
+          "symbol": "D_c,r",
+          "symbol_latex": "D_{c,r}"
+        },
+        {
+          "name": "least_reinforcement",
+          "description": "1 % of the deck area over the effective width.",
+          "unit": "mm^2",
+          "symbol": "A_r,min",
+          "symbol_latex": "A_{r,\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_axis",
+          "description": "Height of the neutral axis above the bottom of the steel, bare steel section.",
+          "unit": "mm",
+          "symbol": "y_s",
+          "symbol_latex": "y_{s}"
+        },
+        {
+          "name": "long_axis",
+          "description": "Height of the neutral axis above the bottom of the steel, long-term composite section.",
+          "unit": "mm",
+          "symbol": "y_3n",
+          "symbol_latex": "y_{\\mathrm{3n}}"
+        },
+        {
+          "name": "short_axis",
+          "description": "Height of the neutral axis above the bottom of the steel, short-term composite section.",
+          "unit": "mm",
+          "symbol": "y_n",
+          "symbol_latex": "y_{n}"
+        },
+        {
+          "name": "cracked_axis",
+          "description": "Height of the neutral axis above the bottom of the steel, steel section with the deck bars.",
+          "unit": "mm",
+          "symbol": "y_r",
+          "symbol_latex": "y_r"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel girder.",
+          "unit": "mm^2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "y = ΣA_i·y_i/ΣA_i, I = Σ[I_oi + A_i·(y_i − y)²]",
+          "latex": "y = \\frac{\\sum A_i y_i}{\\sum A_i}, \\quad I = \\sum \\left[ I_{oi} + A_i (y_i - y)^2 \\right]"
+        },
+        {
+          "text": "Deck: A = b_s·t_s/n (short-term) or b_s·t_s/(k_c·n) (long-term)",
+          "latex": "A_d = \\frac{b_s t_s}{n} \\text{ (short-term)}, \\quad \\frac{b_s t_s}{k_c n} \\text{ (long-term)}"
+        },
+        {
+          "text": "S_t = I/(h − y), S_b = I/y",
+          "latex": "S_t = \\frac{I}{h - y}, \\quad S_b = \\frac{I}{y}"
+        },
+        {
+          "text": "S_d = I_n·n/(h + g + t_s − y_n)",
+          "latex": "S_d = \\frac{I_n n}{h + g + t_s - y_n}"
+        },
+        {
+          "text": "Inclined web: A = t_w·D·√(1 + 1/s_w²), I_o = A·D²/12",
+          "latex": "A_w = t_w D \\sqrt{1 + \\frac{1}{s_w^2}}, \\quad I_o = \\frac{A_w D^2}{12}"
+        },
+        {
+          "text": "A_r,min = 0.01·b_s·t_s",
+          "latex": "A_{r,min} = 0.01 b_s t_s"
+        }
+      ],
+      "assumptions": [
+        "Plane sections stay plane and the deck does not slip on the steel.",
+        "The haunch counts for height, not for area. Over a pier the deck concrete is cracked."
+      ],
+      "limitations": [
+        "Uneven strips, longitudinal stiffeners and lateral bracing are not included.",
+        "Use 3n for permanent loads on the composite section and n for live load. Use n for stresses in the deck concrete.",
+        "The 1 % rule applies to the whole deck area. Tapered overhangs add to it.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.4.2.3 (pages 6.189 to 6.207)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The positive section gives I = 62,658, 122,232 and 166,612 in⁴. The pier section with bars gives 129,636 in⁴."
+        }
+      ],
+      "related": [
+        "mechanical/G-7188",
+        "mechanical/G-7616"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7644.yaml"
+      },
+      "name_zh": "钢桥组合梁弹性截面特性：钢梁、3n、n 与负弯矩区（AASHTO LRFD）",
+      "keywords": [
+        "composite bridge girder section properties 3n and n",
+        "long-term short-term composite section modulus plate girder deck",
+        "steel girder plus longitudinal reinforcement negative flexure section properties",
+        "transformed section modular ratio bridge girder",
+        "钢桥 组合梁 截面特性 3n",
+        "组合梁 换算截面 惯性矩 长期 短期",
+        "负弯矩区 钢梁加钢筋 截面模量"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7644-bridge-girder-section-properties",
+      "guidance": "Use the bare steel for the wet deck, 3n for later permanent loads and n for live load. The moduli go straight into the flexure checks.",
+      "updated": "2026-12-23T04:50:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7644-V1"
+    },
+    {
+      "id": "mechanical/G-7645",
+      "name": "High-strength bolts of a steel bridge connection: shear, bearing, tension and slip (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Factored shear, bearing, tension and slip resistance of the bolts of a bridge joint, with threads in the shear plane, long joints, undeveloped fillers, slotted holes and combined tension and shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal diameter of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bolt_strength",
+          "description": "Tensile strength of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ub}}"
+        },
+        {
+          "name": "shear_planes",
+          "description": "Number of shear planes, also used as slip planes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 4,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "end_bolts",
+          "description": "Number of bolts next to the edge, along the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{e}"
+        },
+        {
+          "name": "inner_bolts",
+          "description": "Number of the other bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{i}"
+        },
+        {
+          "name": "threads",
+          "description": "Whether threads lie in a shear plane.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "included",
+            "excluded"
+          ],
+          "default": {
+            "value": "included",
+            "reason": "Safe if the bolt length is not checked."
+          }
+        },
+        {
+          "name": "hole_type",
+          "description": "Shape of the holes. Slots lie across or along the force.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "standard",
+            "oversize_or_short_slot",
+            "long_slot_across",
+            "long_slot_along"
+          ],
+          "default": {
+            "value": "standard",
+            "reason": "Usual hole."
+          }
+        },
+        {
+          "name": "surface",
+          "description": "Surface class for slip: A mill scale, B blast-cleaned, C galvanized and roughened.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "class_a",
+            "class_b",
+            "class_c"
+          ],
+          "default": {
+            "value": "class_b",
+            "reason": "Blast-cleaned steel, as in the manual."
+          }
+        },
+        {
+          "name": "joint_length",
+          "description": "Length between the outer bolts along the force, on one side of a splice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_j"
+        },
+        {
+          "name": "filler_ratio",
+          "description": "Area of undeveloped fillers divided by the smaller of the connected and the splice plate area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{f}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the connected plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "plate_strength",
+          "description": "Tensile strength of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "end_clear",
+          "description": "Clear distance from the edge of the hole to the end of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_ce",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{ce}}"
+        },
+        {
+          "name": "inner_clear",
+          "description": "Clear distance between holes along the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_ci",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{ci}}"
+        },
+        {
+          "name": "shear",
+          "description": "Factored shear on the whole group.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "bolt_tension",
+          "description": "Factored tension in one bolt, with prying.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{u}"
+        },
+        {
+          "name": "pretension",
+          "description": "Least pretension of one bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "service_shear",
+          "description": "Shear on the group under Service II.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_II",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{II}}"
+        },
+        {
+          "name": "service_tension",
+          "description": "Tension in one bolt under Service II.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_II",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{\\mathrm{II}}"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Resistance factor for bolts in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "bearing_factor",
+          "description": "Resistance factor for bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_bb",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{\\mathrm{bb}}"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Resistance factor for bolts in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resistance",
+          "description": "Factored resistance of the group for shear and bearing.",
+          "unit": "kN",
+          "symbol": "R_r",
+          "symbol_latex": "R_r"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Use in shear or bearing.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "bolt_shear_resistance",
+          "description": "Factored shear resistance of one bolt.",
+          "unit": "kN",
+          "symbol": "R_s1",
+          "symbol_latex": "R_{\\mathrm{s1}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Factored shear resistance of the group.",
+          "unit": "kN",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "bearing_resistance",
+          "description": "Factored bearing resistance of the plate.",
+          "unit": "kN",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "bolt_tension_resistance",
+          "description": "Factored tension resistance of one bolt, with the shear.",
+          "unit": "kN",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "tension_ratio",
+          "description": "Use in tension.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "bolt_slip_resistance",
+          "description": "Slip resistance of one bolt.",
+          "unit": "kN",
+          "symbol": "R_f1",
+          "symbol_latex": "R_{\\mathrm{f1}}"
+        },
+        {
+          "name": "slip_resistance",
+          "description": "Slip resistance of the group.",
+          "unit": "kN",
+          "symbol": "R_f",
+          "symbol_latex": "R_f"
+        },
+        {
+          "name": "slip_ratio",
+          "description": "Use against slip.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "filler_factor",
+          "description": "Reduction for fillers.",
+          "unit": "1",
+          "symbol": "R_fil",
+          "symbol_latex": "R_{\\mathrm{fil}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = 0.48·A_b·F_ub·N_s (threads excluded) or 0.38·A_b·F_ub·N_s (included)",
+          "latex": "R_n = 0.48 A_b F_{ub} N_s \\text{ (threads excluded)}, \\quad 0.38 A_b F_{ub} N_s \\text{ (included)}"
+        },
+        {
+          "text": "Joint above 1,270 mm (50 in): 0.8·R_n",
+          "latex": "L_j > 1270\\ \\text{mm}: \\quad 0.8 R_n"
+        },
+        {
+          "text": "Fillers: R_fil = (1 + γ_f)/(1 + 2·γ_f)",
+          "latex": "R_{fil} = \\frac{1 + \\gamma_f}{1 + 2 \\gamma_f}"
+        },
+        {
+          "text": "Bearing of one bolt: 1.2·L_c·t·F_u ≤ 2.4·d·t·F_u",
+          "latex": "R_{b1} = 1.2 L_c t F_u \\le 2.4 d t F_u"
+        },
+        {
+          "text": "Long slot across the force: L_c·t·F_u ≤ 2.0·d·t·F_u",
+          "latex": "\\text{Long slot across: } R_{b1} = L_c t F_u \\le 2.0 d t F_u"
+        },
+        {
+          "text": "T_n = 0.76·A_b·F_ub if P_u1/R_n ≤ 0.33",
+          "latex": "T_n = 0.76 A_b F_{ub} \\quad (P_{u1} / R_n \\le 0.33)"
+        },
+        {
+          "text": "otherwise T_n = 0.76·A_b·F_ub·√(1 − (P_u1/(φ_s·R_n))²)",
+          "latex": "T_n = 0.76 A_b F_{ub} \\sqrt{1 - \\left( \\frac{P_{u1}}{\\varphi_s R_n} \\right)^2}"
+        },
+        {
+          "text": "R_f1 = K_h·K_s·N_s·P_t·(1 − T_II/P_t)",
+          "latex": "R_{f1} = K_h K_s N_s P_t \\left( 1 - \\frac{T_{II}}{P_t} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The force acts through the centroid and all bolts share the shear.",
+        "Slip is checked for Service II with a resistance factor of 1."
+      ],
+      "limitations": [
+        "Bolt spacing, edge distances and the resistance of the plates themselves are separate checks.",
+        "The factor for long joints does not apply to web splices, where the shear is even along the joint: leave out joint_length there.",
+        "Fillers thinner than 6.35 mm (0.25 in) need no reduction. Slip is not reduced by fillers.",
+        "The slip factors are those of the 2014 edition.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.6.4.2.4.2 and 6.6.4.2.5 (pages 6.774 to 6.796), 6.6.5.5.2",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The examples give 39.0 kip for slip, 55.4 kip for shear, 1,642 kip for bearing and 22.6 kip for tension with shear."
+        }
+      ],
+      "related": [
+        "mechanical/G-7181",
+        "mechanical/G-7182"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7645.yaml"
+      },
+      "name_zh": "钢桥高强螺栓连接：抗剪、承压、抗拉与抗滑移（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO LRFD bolt shear resistance bridge",
+        "slip-critical bolt resistance Service II bridge class B surface",
+        "bridge bolted connection bearing resistance clear distance",
+        "undeveloped filler plate reduction factor bolts",
+        "combined tension and shear bolt AASHTO",
+        "钢桥 高强螺栓 抗剪 承压 AASHTO",
+        "桥梁 螺栓 抗滑移 摩擦面 使用极限",
+        "填板 螺栓 折减系数 钢桥"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7645-bridge-bolted-connection",
+      "guidance": "Take the tension of a bolt with prying. Check slip with Service II loads and the rest with the strength loads.",
+      "updated": "2026-12-23T04:50:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7645-V1"
+    },
+    {
+      "id": "mechanical/G-7646",
+      "name": "Fatigue of angle or tee bracing at its welded or bolted end connection (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress range in single-angle or tee cross-frame members at the gusset with the shear lag factor, checked against the detail category for infinite life and for a number of cycles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "force_range",
+          "description": "Range of the axial force from the fatigue truck, without load factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔP",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Delta P"
+        },
+        {
+          "name": "area",
+          "description": "Gross area of the member. Use the net area for bolts that are not slip-critical.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "Distance from the centroid of the member to the face of the gusset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x_{c}"
+        },
+        {
+          "name": "connection_length",
+          "description": "Largest length of the welds along the member, or distance between the outer bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "connection",
+          "description": "Connection and detail category. Holes: drilled or reamed full size (B), or punched full size (D).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded_category_e",
+            "welded_category_e_prime",
+            "bolted_drilled_holes",
+            "bolted_punched_holes"
+          ]
+        },
+        {
+          "name": "cycles",
+          "description": "Number of stress cycles in the design life.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "infinite_life_ratio",
+          "description": "Use for infinite life, Fatigue I.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "finite_life_ratio",
+          "description": "Use for the entered cycles, Fatigue II.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range without load factor.",
+          "unit": "MPa",
+          "symbol": "Δf",
+          "symbol_latex": "\\Delta f"
+        },
+        {
+          "name": "allowed_force_range",
+          "description": "Force range for infinite life, without load factor.",
+          "unit": "kN",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "finite_life_cycles",
+          "description": "Cycles to the end of life under Fatigue II.",
+          "unit": "1",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "threshold",
+          "description": "Constant-amplitude fatigue threshold.",
+          "unit": "MPa",
+          "symbol": "F_th",
+          "symbol_latex": "F_{th}"
+        },
+        {
+          "name": "shear_lag_factor",
+          "description": "Shear lag factor.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "U = 1 − x_c/L_c",
+          "latex": "U = 1 - \\frac{x_c}{L_c}"
+        },
+        {
+          "text": "Δf = ΔP/(U·A_g)",
+          "latex": "\\Delta f = \\frac{\\Delta P}{U A_g}"
+        },
+        {
+          "text": "η_1 = 1.5·Δf/F_th",
+          "latex": "\\eta_1 = \\frac{1.5 \\Delta f}{F_{th}}"
+        },
+        {
+          "text": "η_2 = 0.75·Δf/(A/N)^(1/3)",
+          "latex": "\\eta_2 = \\frac{0.75 \\Delta f}{(A / N)^{1/3}}"
+        },
+        {
+          "text": "N_max = A/(0.75·Δf)³",
+          "latex": "N_{max} = \\frac{A}{(0.75 \\Delta f)^3}"
+        },
+        {
+          "text": "E: 4.5 ksi, 11·10⁸ ksi³; E′: 2.6 ksi, 3.9·10⁸ ksi³; B: 16 ksi, 120·10⁸; D: 7 ksi, 22·10⁸",
+          "latex": "\\begin{aligned} E &: 4.5\\ \\text{ksi},\\ 11 \\cdot 10^8\\ \\text{ksi}^3; \\quad E': 2.6\\ \\text{ksi},\\ 3.9 \\cdot 10^8 \\\\ B &: 16\\ \\text{ksi},\\ 120 \\cdot 10^8; \\quad D: 7\\ \\text{ksi},\\ 22 \\cdot 10^8 \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The member has net tension at some time in the stress cycle.",
+        "Bending from the eccentric connection is covered by the shear lag factor and is not added."
+      ],
+      "limitations": [
+        "Welded angles: category E was the rule in the manual. It says that full-scale tests point to category E′.",
+        "The manual allows holes in cross-frames to be taken as drilled only if this is specified. Otherwise use punched holes.",
+        "Fatigue of the gusset, the connection plate and the girder are separate checks.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.6.3.3.5 (pages 6.675 to 6.678) and tables 6.5.5.2.2.1.1-1 and 6.5.5.2.2.1.1-2",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7195",
+        "mechanical/G-7182"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7646.yaml"
+      },
+      "name_zh": "角钢或 T 形撑杆端部连接的疲劳（AASHTO LRFD）",
+      "keywords": [
+        "fatigue single angle cross-frame weld gusset category E",
+        "tee bracing end connection fatigue shear lag",
+        "cross-frame member fatigue stress range bridge",
+        "bolted bracing punched holes fatigue category D",
+        "横联 角钢 焊接端部 疲劳",
+        "支撑杆件 节点板 疲劳 剪力滞后",
+        "钢桥 平联 横联 疲劳 应力幅"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7646-bracing-connection-fatigue",
+      "guidance": "Take the force range from the fatigue truck in the analysis model. The allowed force range shows at once how much is left.",
+      "updated": "2026-12-23T04:50:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7646-V1"
     },
     {
       "id": "mechanical/G-8001",

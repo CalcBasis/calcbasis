@@ -11153,4 +11153,54 @@ STEEL = {
             r"M_2 = V S - M_1",
         ],
     },
+    "mechanical/G-7644": {
+        "group": "steel-composite",
+        "slug": "g-7644-bridge-girder-section-properties",
+        "featured_case": "G-7644-V1",
+        "guidance": (
+            "Use the bare steel for the wet deck, 3n for later permanent loads and n for live load. The moduli go straight into the flexure checks."
+        ),
+        "formulas_latex": [
+            r"y = \frac{\sum A_i y_i}{\sum A_i}, \quad I = \sum \left[ I_{oi} + A_i (y_i - y)^2 \right]",
+            r"A_d = \frac{b_s t_s}{n} \text{ (short-term)}, \quad \frac{b_s t_s}{k_c n} \text{ (long-term)}",
+            r"S_t = \frac{I}{h - y}, \quad S_b = \frac{I}{y}",
+            r"S_d = \frac{I_n n}{h + g + t_s - y_n}",
+            r"A_w = t_w D \sqrt{1 + \frac{1}{s_w^2}}, \quad I_o = \frac{A_w D^2}{12}",
+            r"A_{r,min} = 0.01 b_s t_s",
+        ],
+    },
+    "mechanical/G-7645": {
+        "group": "steel-joints",
+        "slug": "g-7645-bridge-bolted-connection",
+        "featured_case": "G-7645-V1",
+        "guidance": (
+            "Take the tension of a bolt with prying. Check slip with Service II loads and the rest with the strength loads."
+        ),
+        "formulas_latex": [
+            r"R_n = 0.48 A_b F_{ub} N_s \text{ (threads excluded)}, \quad 0.38 A_b F_{ub} N_s \text{ (included)}",
+            r"L_j > 1270\ \text{mm}: \quad 0.8 R_n",
+            r"R_{fil} = \frac{1 + \gamma_f}{1 + 2 \gamma_f}",
+            r"R_{b1} = 1.2 L_c t F_u \le 2.4 d t F_u",
+            r"\text{Long slot across: } R_{b1} = L_c t F_u \le 2.0 d t F_u",
+            r"T_n = 0.76 A_b F_{ub} \quad (P_{u1} / R_n \le 0.33)",
+            r"T_n = 0.76 A_b F_{ub} \sqrt{1 - \left( \frac{P_{u1}}{\varphi_s R_n} \right)^2}",
+            r"R_{f1} = K_h K_s N_s P_t \left( 1 - \frac{T_{II}}{P_t} \right)",
+        ],
+    },
+    "mechanical/G-7646": {
+        "group": "steel-joints",
+        "slug": "g-7646-bracing-connection-fatigue",
+        "featured_case": "G-7646-V1",
+        "guidance": (
+            "Take the force range from the fatigue truck in the analysis model. The allowed force range shows at once how much is left."
+        ),
+        "formulas_latex": [
+            r"U = 1 - \frac{x_c}{L_c}",
+            r"\Delta f = \frac{\Delta P}{U A_g}",
+            r"\eta_1 = \frac{1.5 \Delta f}{F_{th}}",
+            r"\eta_2 = \frac{0.75 \Delta f}{(A / N)^{1/3}}",
+            r"N_{max} = \frac{A}{(0.75 \Delta f)^3}",
+            r"\begin{aligned} E &: 4.5\ \text{ksi},\ 11 \cdot 10^8\ \text{ksi}^3; \quad E': 2.6\ \text{ksi},\ 3.9 \cdot 10^8 \\ B &: 16\ \text{ksi},\ 120 \cdot 10^8; \quad D: 7\ \text{ksi},\ 22 \cdot 10^8 \end{aligned}",
+        ],
+    },
 }
