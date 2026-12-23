@@ -1,0 +1,86 @@
+calculation: mechanical/G-7695
+cases:
+- id: G-7695-V1
+  title: Mild steel fragment of 4 oz at 5000 ft/s through a 0.75 in plate
+  kind: hand_calculation
+  source: Penetration 0.21·4^0.33·5^1.22 = 2.36 in.
+  inputs:
+    fragment: mild_steel
+    mass: 113.3980925 g
+    speed: 1524.0 m/s
+    plate_thickness: 0.75 in
+    fragment_diameter: 0.9 in
+  expect:
+    warnings:
+    - perforated
+    results:
+      penetration:
+        value: 60.0449
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 3.15196
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_speed:
+        value: 594.719
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_speed:
+        value: 765.365
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: G-7695-V2
+  title: Armour-piercing fragment stopped by a thick plate
+  kind: hand_calculation
+  source: The speed behind the plate is zero.
+  inputs:
+    fragment: armour_piercing
+    mass: 56.69904625 g
+    speed: 914.4000000000001 m/s
+    plate_thickness: 2.0 in
+    fragment_diameter: 0.7 in
+  expect:
+    no_warnings: true
+    results:
+      penetration:
+        value: 36.5917
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.720309
+        unit: '1'
+        rel_tol: 1.0e-05
+      perforation_speed:
+        value: 1196.53
+        unit: m/s
+        rel_tol: 1.0e-05
+      residual_speed:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+- id: G-7695-V3
+  title: Depth only, very fast fragment
+  kind: boundary
+  source: Above the range of the charts. Warning fast_fragment.
+  inputs:
+    fragment: mild_steel
+    mass: 14.1747615625 g
+    speed: 2590.8 m/s
+  expect:
+    warnings:
+    - fast_fragment
+    results:
+      penetration:
+        value: 57.7569
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7695-V4
+  title: Mass of zero
+  kind: reject
+  source: A fragment without mass.
+  inputs:
+    fragment: mild_steel
+    mass: 0 g
+    speed: 1524.0 m/s
+  expect_error: out_of_scope

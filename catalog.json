@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2205,
+    "available": 2211,
     "hosted": 294,
     "planned": 0
   },
@@ -270861,7 +270861,7 @@
       "group": "steel-systems",
       "slug": "g-7688-tunnel-steel-rib",
       "guidance": "Enter the radius of the rock surface, not that of the rib. The rib sits inside it by the thickness of the blocks.",
-      "updated": "2026-12-23T06:27:55+00:00",
+      "updated": "2026-12-23T06:30:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -271520,7 +271520,7 @@
       "group": "steel-columns",
       "slug": "g-7689-steel-pile-resistance",
       "guidance": "For an H-pile, enter the section values from the table of the maker. For a pipe pile, the diameter and the wall are enough.",
-      "updated": "2026-12-23T06:27:55+00:00",
+      "updated": "2026-12-23T06:30:33+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -271537,6 +271537,2579 @@
         }
       ],
       "featured_case": "G-7689-V1"
+    },
+    {
+      "id": "mechanical/G-7690",
+      "name": "Steel beam under blast load: ductility, rotation and support shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak movement, ductility, end rotation, support shear and rebound of a purlin, girt or floor beam under a triangular blast pulse, with an elastic-plastic model of one degree of freedom.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "supports",
+          "description": "Supports of the beam: simple, fixed at one end, or fixed at both ends.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simple",
+            "fixed_simple",
+            "fixed_fixed"
+          ]
+        },
+        {
+          "name": "protection",
+          "description": "personnel: people are protected, 2 degrees and ductility 10. collapse: collapse is prevented, 12 degrees and ductility 20.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "personnel",
+            "collapse"
+          ]
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak pressure of the blast on the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "span",
+          "description": "Span of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Width of the surface that loads the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "beam_mass",
+          "description": "Mass of the beam per metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_b",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "carried_mass",
+          "description": "Mass of the cladding or deck that moves with the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_c",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Beam alone.",
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The manual gives A36 steel in bending 1.29 at low and 1.36 at high pressure, and A588 1.19 and 1.24.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "elastic_section_modulus",
+          "description": "Elastic section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deformation_use",
+          "description": "Greater of rotation and ductility over their limits. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "shear_use",
+          "description": "Support shear over the shear strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak movement over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "rotation",
+          "description": "Rotation at the supports.",
+          "unit": "deg",
+          "symbol": "Θ",
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "peak_deflection",
+          "description": "Peak movement at midspan.",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "moment",
+          "description": "Design plastic moment.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "resistance",
+          "description": "Ultimate resistance per metre.",
+          "unit": "kN/m",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "load",
+          "description": "Peak load per metre.",
+          "unit": "kN/m",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "period",
+          "description": "Natural period.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time of the peak movement.",
+          "unit": "ms",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "strain_rate",
+          "description": "Average strain rate up to yield, per second. Compare it with the one behind the dynamic increase factor.",
+          "unit": "1/s",
+          "symbol": "ε_r",
+          "symbol_latex": "\\varepsilon_r"
+        },
+        {
+          "name": "shear",
+          "description": "Greater support shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear strength of the web.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "rebound_resistance",
+          "description": "Resistance needed in the other direction for the rebound.",
+          "unit": "kN/m",
+          "symbol": "r_r",
+          "symbol_latex": "r_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "dynamic_strength",
+          "description": "Dynamic design stress.",
+          "unit": "MPa",
+          "symbol": "f_ds",
+          "symbol_latex": "f_{\\mathrm{ds}}"
+        },
+        {
+          "name": "elastic_limit",
+          "description": "Movement at the elastic limit.",
+          "unit": "mm",
+          "symbol": "X_E",
+          "symbol_latex": "X_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ds = c·a·f_y; P = p·b",
+          "latex": "f_{ds} = c a f_y, \\quad P = p b"
+        },
+        {
+          "text": "μ ≤ 3: M_p = f_ds·(S + Z)/2; μ > 3: M_p = f_ds·Z",
+          "latex": "M_p = \\frac{f_{ds} (S + Z)}{2} \\ (\\mu \\le 3), \\quad M_p = f_{ds} Z \\ (\\mu > 3)"
+        },
+        {
+          "text": "r_u = k_r·M_p/L²; k_r = 8 simple, 12 fixed-simple, 16 fixed-fixed",
+          "latex": "r_u = \\frac{k_r M_p}{L^2}, \\quad k_r = 8, 12, 16"
+        },
+        {
+          "text": "K_E = k_K·E·I/L⁴; k_K = 384/5, 160, 307",
+          "latex": "K_E = \\frac{k_K E I}{L^4}, \\quad k_K = \\frac{384}{5}, 160, 307"
+        },
+        {
+          "text": "T_N = 2·π·√(K_LM·(m_b + m_c·b)/K_E); K_LM = 0.72, 0.72, 0.715",
+          "latex": "T_N = 2 \\pi \\sqrt{\\frac{K_{LM} (m_b + m_c b)}{K_E}}, \\quad K_{LM} = 0.72, 0.72, 0.715"
+        },
+        {
+          "text": "P/r_u and T/T_N give μ, t_m and t_E: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{r_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m, t_E"
+        },
+        {
+          "text": "X_E = r_u/K_E; X_m = μ·X_E; tan Θ = 2·X_m/L",
+          "latex": "X_E = \\frac{r_u}{K_E}, \\quad X_m = \\mu X_E, \\quad \\tan \\Theta = \\frac{2 X_m}{L}"
+        },
+        {
+          "text": "V = k_V·r_u·min(1, μ)·L; k_V = 0.5, 0.625, 0.5",
+          "latex": "V = k_V r_u \\min(1, \\mu) L, \\quad k_V = 0.5, 0.625, 0.5"
+        },
+        {
+          "text": "V_p = 0.55·f_ds·(d − 2·t_f)·t_w",
+          "latex": "V_p = 0.55 f_{ds} (d - 2 t_f) t_w"
+        },
+        {
+          "text": "ε_r = f_ds·min(1, μ)/(E·t_E)",
+          "latex": "\\varepsilon_r = \\frac{f_{ds} \\min(1, \\mu)}{E t_E}"
+        }
+      ],
+      "assumptions": [
+        "The beam acts as an elastic-plastic system of one degree of freedom without damping.",
+        "The compression flange is braced and the section is stocky enough to turn plastically. Check this with G-7693."
+      ],
+      "limitations": [
+        "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
+        "Permanent loads are not taken off the resistance.",
+        "If the ductility is above 3 with the lower moment but not with the full one, the lower moment is kept.",
+        "The rebound loads the other flange, which then needs bracing too.",
+        "Connections, web crippling and fragments are not covered.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-12 to 5-23 and Table 5-8, pages 1444 to 1496; Tables 3-1, 3-8, 3-9 and 3-12, pages 572 to 594",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7693",
+        "mechanical/G-7691",
+        "mechanical/L-9006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7690.yaml"
+      },
+      "name_zh": "抗爆钢梁（檩条、墙梁）：延性比、支座转角与支座剪力",
+      "keywords": [
+        "blast resistant steel beam design",
+        "steel purlin girt explosion pressure ductility",
+        "elastic-plastic SDOF blast response",
+        "UFC 3-340-02 steel beam support rotation",
+        "抗爆 钢梁 延性比 支座转角",
+        "爆炸荷载 钢檩条 设计",
+        "爆炸 冲击波 钢梁 单自由度 弹塑性"
+      ],
+      "group": "steel-beams",
+      "slug": "g-7690-blast-steel-beam",
+      "guidance": "Enter the pressure on the surface and the width that loads the beam. Compare the strain rate in the results with the one behind your dynamic increase factor.",
+      "updated": "2026-12-23T06:41:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7690-V1"
+    },
+    {
+      "id": "mechanical/G-7691",
+      "name": "Steel plate of a blast door: thickness check under a blast pulse",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak movement, ductility, edge rotation, edge shear and rebound load of a flat steel plate that covers an opening, held along two or four edges, under a triangular blast pulse.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "supports",
+          "description": "Edges that rest on the frame: all four, or only the two long ones. The plate can turn freely there.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "four_edges",
+            "two_edges"
+          ]
+        },
+        {
+          "name": "protection",
+          "description": "personnel: people are protected, 2 degrees and ductility 10. collapse: collapse is prevented, 12 degrees and ductility 20.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "personnel",
+            "collapse"
+          ]
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak pressure of the blast on the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "short_side",
+          "description": "Clear short side of the opening. It is the span for two edges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "long_side",
+          "description": "Clear long side of the opening, for four edges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The manual gives A36 steel in bending 1.29 at low and 1.36 at high pressure, and A588 1.19 and 1.24.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "attached_mass",
+          "description": "Mass of parts fixed to the plate, per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_c",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Plate alone.",
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "density",
+          "description": "Density of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "Structural steel, 490 lb/ft³.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 204000.0,
+            "reason": "29,600 ksi, the value of the manual for plates.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deformation_use",
+          "description": "Greater of rotation and ductility over their limits. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "shear_use",
+          "description": "Edge shear over the shear strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak movement over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "rotation",
+          "description": "Rotation at the edges.",
+          "unit": "deg",
+          "symbol": "Θ",
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "peak_deflection",
+          "description": "Peak movement at the centre.",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "moment",
+          "description": "Design plastic moment per metre.",
+          "unit": "kN*m/m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "resistance",
+          "description": "Ultimate resistance.",
+          "unit": "kPa",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "period",
+          "description": "Natural period.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time of the peak movement.",
+          "unit": "ms",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "strain_rate",
+          "description": "Average strain rate up to yield, per second. Compare it with the one behind the dynamic increase factor.",
+          "unit": "1/s",
+          "symbol": "ε_r",
+          "symbol_latex": "\\varepsilon_r"
+        },
+        {
+          "name": "shear",
+          "description": "Greatest edge shear.",
+          "unit": "kN/m",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear strength of the plate.",
+          "unit": "kN/m",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "rebound_resistance",
+          "description": "Load on the latches and hinges from the rebound, at least half of the peak response.",
+          "unit": "kPa",
+          "symbol": "r_r",
+          "symbol_latex": "r_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_line_distance",
+          "description": "Distance from the short edge to the end of the middle yield line.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "load_mass_factor",
+          "description": "Load-mass factor.",
+          "unit": "1",
+          "symbol": "K_LM",
+          "symbol_latex": "K_{\\mathrm{LM}}"
+        },
+        {
+          "name": "stiffness",
+          "description": "Stiffness: pressure per movement of the centre.",
+          "unit": "kPa/mm",
+          "symbol": "K_E",
+          "symbol_latex": "K_{E}"
+        },
+        {
+          "name": "elastic_limit",
+          "description": "Movement at the elastic limit.",
+          "unit": "mm",
+          "symbol": "X_E",
+          "symbol_latex": "X_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ds = c·a·f_y; M_p = f_ds·(t²/6 + t²/4)/2",
+          "latex": "f_{ds} = c a f_y, \\quad M_p = \\frac{f_{ds}}{2} \\left( \\frac{t^2}{6} + \\frac{t^2}{4} \\right)"
+        },
+        {
+          "text": "Two edges: r_u = 8·M_p/H²; K_E = 384·E·t³/(60·H⁴); K_LM = 0.72",
+          "latex": "r_u = \\frac{8 M_p}{H^2}, \\quad K_E = \\frac{384 E t^3}{60 H^4}, \\quad K_{LM} = 0.72 \\text{ (two edges)}"
+        },
+        {
+          "text": "Four edges: r_u = 5·M_p/x² = 8·M_p·(3·L − x)/(H²·(3·L − 4·x)), solved for x",
+          "latex": "r_u = \\frac{5 M_p}{x^2} = \\frac{8 M_p (3 L - x)}{H^2 (3 L - 4 x)} \\text{ (four edges)}"
+        },
+        {
+          "text": "K_E = E·t³/(12·(1 − ν²)·γ·H⁴); γ = centre deflection factor of the plate",
+          "latex": "K_E = \\frac{E t^3}{12 (1 - \\nu^2) \\gamma H^4}"
+        },
+        {
+          "text": "K_e = 0.63 + 0.16·(L/H − 1) ≤ 0.79",
+          "latex": "K_e = 0.63 + 0.16 \\left( \\frac{L}{H} - 1 \\right) \\le 0.79"
+        },
+        {
+          "text": "K_p = x/(2·L) + (L − x)·(2·L − 3·x)/(L·(3·L − 4·x)); K_LM = (K_e + K_p)/2",
+          "latex": "K_p = \\frac{x}{2 L} + \\frac{(L - x)(2 L - 3 x)}{L (3 L - 4 x)}, \\quad K_{LM} = \\frac{K_e + K_p}{2}"
+        },
+        {
+          "text": "T_N = 2·π·√(K_LM·(ρ·t + m_c)/K_E)",
+          "latex": "T_N = 2 \\pi \\sqrt{\\frac{K_{LM} (\\rho t + m_c)}{K_E}}"
+        },
+        {
+          "text": "P/r_u and T/T_N give μ, t_m and t_E: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{r_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m, t_E"
+        },
+        {
+          "text": "X_m = μ·r_u/K_E; tan Θ = 2·X_m/H",
+          "latex": "X_m = \\frac{\\mu r_u}{K_E}, \\quad \\tan \\Theta = \\frac{2 X_m}{H}"
+        },
+        {
+          "text": "Two edges: V = r_u·H/2; four: V = max(3·r_u·x/5; 3·r_u·H·(1 − x/L)/(2·(3 − x/L)))",
+          "latex": "V = \\frac{r_u H}{2} \\text{ (two)}, \\quad V = \\max \\left( \\frac{3 r_u x}{5}; \\ \\frac{3 r_u H (1 - x / L)}{2 (3 - x / L)} \\right) \\text{ (four)}"
+        },
+        {
+          "text": "V_p = 0.55·f_ds·t",
+          "latex": "V_p = 0.55 f_{ds} t"
+        }
+      ],
+      "assumptions": [
+        "The plate is flat, has one thickness and lies on its frame without being clamped.",
+        "The plate acts as an elastic-plastic system of one degree of freedom without damping."
+      ],
+      "limitations": [
+        "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
+        "The example in the manual takes 0.72 as load-mass factor for four edges too. Here it follows from the turning sectors, which gives a slightly shorter period.",
+        "Membrane action, stiffeners, fragments, latches, hinges and the frame are not covered.",
+        "Above a ductility of 10, the manual allows a higher stress from strain hardening. It is left out here, on the safe side.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-16.7 and 5-27 to 5-36, pages 1454 to 1501; Tables 3-2, 3-10 and 3-13 and equations 3-55 to 3-59, pages 573 to 595",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690",
+        "mechanical/G-7695"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7691.yaml"
+      },
+      "name_zh": "抗爆门钢板：厚度、延性比、转角与回弹力",
+      "keywords": [
+        "steel plate blast door design",
+        "blast door plate thickness",
+        "steel plate explosion pressure yield line",
+        "blast resistant plate support rotation",
+        "抗爆门 钢板 厚度",
+        "防爆门 钢板 爆炸荷载 计算",
+        "钢板 爆炸 延性比 屈服线"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7691-blast-door-plate",
+      "guidance": "Enter the clear opening. The plate rests on the frame outside of it.",
+      "updated": "2026-12-23T06:41:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7691-V1"
+    },
+    {
+      "id": "mechanical/G-7692",
+      "name": "Steel column under blast: axial load with bending about both axes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Plastic interaction check of a steel column or frame girder for the dynamic axial force and moments of a blast analysis, with the dynamic yield strength.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_load",
+          "description": "Dynamic axial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "moment_x",
+          "description": "Greatest dynamic moment about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_y",
+          "description": "Greatest dynamic moment about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Bending in one plane.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "length_x",
+          "description": "Unbraced length for buckling about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{x}"
+        },
+        {
+          "name": "length_y",
+          "description": "Unbraced length for buckling about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_y"
+        },
+        {
+          "name": "length_factor_x",
+          "description": "Effective length factor, strong axis. The manual takes 1.5 for columns and 0.75 for girders of unbraced frames.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Braced frame.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_x"
+        },
+        {
+          "name": "length_factor_y",
+          "description": "Effective length factor, weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Braced frame.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{y}"
+        },
+        {
+          "name": "weak_axis",
+          "description": "braced: held sideways closely enough to reach the plastic moment. unbraced: the moment strength is lowered.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "braced",
+            "unbraced"
+          ]
+        },
+        {
+          "name": "moment_shape_x",
+          "description": "Factor for the shape of the moment line, strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_mx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Safe value. The examples of the manual take 0.85 for frames.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{mx}"
+        },
+        {
+          "name": "moment_shape_y",
+          "description": "Factor for the shape of the moment line, weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_my",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Safe value. The examples of the manual take 0.85 for frames.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{my}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The examples take the value for bending, 1.29 for A36 steel. For axial load alone, the manual gives A36 1.19 at low and 1.24 at high pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "radius_x",
+          "description": "Radius of gyration, strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_x"
+        },
+        {
+          "name": "radius_y",
+          "description": "Radius of gyration, weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_y"
+        },
+        {
+          "name": "plastic_modulus_x",
+          "description": "Plastic section modulus, strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "plastic_modulus_y",
+          "description": "Plastic section modulus, weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_y",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_{y}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Greater of the two checks. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "stability_use",
+          "description": "Check with buckling.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "section_use",
+          "description": "Check of the plastic section.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Buckling strength for axial load alone.",
+          "unit": "kN",
+          "symbol": "P_u",
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "squash_load",
+          "description": "Plastic axial load.",
+          "unit": "kN",
+          "symbol": "P_p",
+          "symbol_latex": "P_p"
+        },
+        {
+          "name": "bending_strength_x",
+          "description": "Moment strength without axial load, strong axis.",
+          "unit": "kN*m",
+          "symbol": "M_mx",
+          "symbol_latex": "M_{\\mathrm{mx}}"
+        },
+        {
+          "name": "bending_strength_y",
+          "description": "Moment strength without axial load, weak axis.",
+          "unit": "kN*m",
+          "symbol": "M_my",
+          "symbol_latex": "M_{\\mathrm{my}}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Greater effective slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Greatest slenderness for plastic design.",
+          "unit": "1",
+          "symbol": "C_c",
+          "symbol_latex": "C_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "euler_x",
+          "description": "Elastic buckling load, strong axis.",
+          "unit": "kN",
+          "symbol": "P_ex",
+          "symbol_latex": "P_{\\mathrm{ex}}"
+        },
+        {
+          "name": "euler_y",
+          "description": "Elastic buckling load, weak axis.",
+          "unit": "kN",
+          "symbol": "P_ey",
+          "symbol_latex": "P_{\\mathrm{ey}}"
+        },
+        {
+          "name": "dynamic_strength",
+          "description": "Dynamic design stress.",
+          "unit": "MPa",
+          "symbol": "f_ds",
+          "symbol_latex": "f_{\\mathrm{ds}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ds = c·a·f_y; C_c = √(2·π²·E/f_ds) ≥ λ = max(K·l/r)",
+          "latex": "f_{ds} = c a f_y, \\quad C_c = \\sqrt{\\frac{2 \\pi^2 E}{f_{ds}}} \\ge \\lambda = \\max \\left( \\frac{K l}{r} \\right)"
+        },
+        {
+          "text": "s = λ/C_c; F_a = (1 − s²/2)·f_ds/(5/3 + 3·s/8 − s³/8)",
+          "latex": "s = \\frac{\\lambda}{C_c}, \\quad F_a = \\frac{(1 - s^2 / 2) f_{ds}}{5/3 + 3 s / 8 - s^3 / 8}"
+        },
+        {
+          "text": "P_u = 1.7·A·F_a; P_p = A·f_ds; P_e = π²·E·A/(K·l/r)² per axis",
+          "latex": "P_u = 1.7 A F_a, \\quad P_p = A f_{ds}, \\quad P_e = \\frac{\\pi^2 E A}{(K l / r)^2}"
+        },
+        {
+          "text": "M_p = f_ds·Z; braced: M_m = M_p",
+          "latex": "M_p = f_{ds} Z, \\quad M_m = M_p \\text{ (braced)}"
+        },
+        {
+          "text": "Unbraced: M_mx = (1.07 − (l_y/r_y)·√f_ds/3160)·M_px ≤ M_px, f_ds in ksi; M_my with l_x/r_x",
+          "latex": "M_{mx} = \\left( 1.07 - \\frac{l_y}{r_y} \\frac{\\sqrt{f_{ds}}}{3160} \\right) M_{px} \\le M_{px} \\text{ (unbraced, ksi)}"
+        },
+        {
+          "text": "η_1 = P/P_u + C_mx·M_x/((1 − P/P_ex)·M_mx) + C_my·M_y/((1 − P/P_ey)·M_my)",
+          "latex": "\\eta_1 = \\frac{P}{P_u} + \\frac{C_{mx} M_x}{(1 - P / P_{ex}) M_{mx}} + \\frac{C_{my} M_y}{(1 - P / P_{ey}) M_{my}}"
+        },
+        {
+          "text": "P/P_p ≥ 0.15: η_2 = P/P_p + M_x/(1.18·M_px) + M_y/(1.18·M_py)",
+          "latex": "\\frac{P}{P_p} \\ge 0.15: \\ \\eta_2 = \\frac{P}{P_p} + \\frac{M_x}{1.18 M_{px}} + \\frac{M_y}{1.18 M_{py}}"
+        },
+        {
+          "text": "P/P_p < 0.15: η_2 = M_x/M_px + M_y/M_py",
+          "latex": "\\frac{P}{P_p} < 0.15: \\ \\eta_2 = \\frac{M_x}{M_{px}} + \\frac{M_y}{M_{py}}"
+        }
+      ],
+      "assumptions": [
+        "The forces come from a dynamic analysis, and their peaks are taken at the same time.",
+        "Flanges and web are stocky enough for plastic design. Check them with G-7693."
+      ],
+      "limitations": [
+        "The manual prints the last term of the allowable stress as (K·l/r)³/C_c³. Its own examples need 1/8 of that, so 1/8 is used here.",
+        "The examples scale an allowable stress from a table for 36 ksi. The formula with the dynamic strength gives a lower buckling strength, on the safe side.",
+        "The plain slenderness l/r may not exceed the limit either, about the strong axis and, with bending about both axes, about the weak one.",
+        "Check the shear of the web, the sidesway of at most 1/25 of the height, and the member rotation of at most 2 degrees as well.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-37 to 5-39, pages 1507 to 1510; examples 5A-4 (A) and (B), pages 1564 to 1571",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690",
+        "mechanical/G-7693"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7692.yaml"
+      },
+      "name_zh": "抗爆钢柱：动力轴压与双向弯曲验算",
+      "keywords": [
+        "blast resistant steel column",
+        "beam-column dynamic yield strength interaction",
+        "steel frame blast axial load and biaxial bending",
+        "UFC 3-340-02 beam column",
+        "抗爆 钢柱 压弯",
+        "爆炸荷载 钢柱 动力强度 双向弯曲",
+        "抗爆钢框架 柱 验算"
+      ],
+      "group": "steel-combined",
+      "slug": "g-7692-blast-beam-column",
+      "guidance": "Take the axial force and the moments from a dynamic analysis of the frame. Do not multiply them by load factors of static design.",
+      "updated": "2026-12-23T06:41:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7692-V1"
+    },
+    {
+      "id": "mechanical/G-7693",
+      "name": "Bracing distance and flange and web limits for a steel beam under blast",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Greatest distance between sideways braces of a plastically designed steel beam for a given ductility, with the thickness limits of flange and web and the bracing check for the rebound.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "brace_spacing",
+          "description": "Distance between braces of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "ductility",
+          "description": "Ductility ratio from the dynamic analysis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Smaller over greater end moment of the braced part, for ductility above 3. Negative if it bends in one direction, positive if it bends both ways.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M/M_p",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": -1.0,
+            "reason": "Worst case, constant moment.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{M/M}_{p}"
+        },
+        {
+          "name": "weak_radius",
+          "description": "Radius of gyration about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_y"
+        },
+        {
+          "name": "flange_radius",
+          "description": "Radius of gyration of the compression flange with one third of the compressed web. For ductility up to 3 and for the rebound.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{T}"
+        },
+        {
+          "name": "bending_coefficient",
+          "description": "Factor for the shape of the moment line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Constant moment, the worst case.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "rebound_stress",
+          "description": "Bending stress in the rebound. Entered: the brace distance is checked for it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The manual gives A36 steel in bending 1.29 at low and 1.36 at high pressure, and A588 1.19 and 1.24.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial compression over area times the minimum yield strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P/P_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Beam without axial load.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{P/P}_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "greatest_spacing",
+          "description": "Greatest distance between braces.",
+          "unit": "mm",
+          "symbol": "l_cr",
+          "symbol_latex": "l_{cr}"
+        },
+        {
+          "name": "bracing_use",
+          "description": "Brace distance over the greatest one. At most 1.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "flange_use",
+          "description": "Flange ratio over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "web_use",
+          "description": "Web ratio over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Half flange width over thickness.",
+          "unit": "1",
+          "symbol": "λ_f",
+          "symbol_latex": "\\lambda_f"
+        },
+        {
+          "name": "flange_limit",
+          "description": "Limit of the flange ratio.",
+          "unit": "1",
+          "symbol": "λ_fm",
+          "symbol_latex": "λ_{\\mathrm{fm}}"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Depth over web thickness.",
+          "unit": "1",
+          "symbol": "λ_w",
+          "symbol_latex": "\\lambda_w"
+        },
+        {
+          "name": "web_limit",
+          "description": "Limit of the web ratio.",
+          "unit": "1",
+          "symbol": "λ_wm",
+          "symbol_latex": "λ_{\\mathrm{wm}}"
+        },
+        {
+          "name": "rebound_stress_limit",
+          "description": "Greatest bending stress in the rebound for this brace distance.",
+          "unit": "MPa",
+          "symbol": "f",
+          "symbol_latex": "f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_correction",
+          "description": "Correction of the brace distance for ductility.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ds = c·a·f_y; stresses in ksi in the lines below",
+          "latex": "f_{ds} = c a f_y \\text{ (in ksi below)}"
+        },
+        {
+          "text": "μ ≤ 3: l_cr = r_T·√(102 000·C_b/f_ds)",
+          "latex": "\\mu \\le 3: \\ l_{cr} = r_T \\sqrt{\\frac{102\\,000 \\, C_b}{f_{ds}}}"
+        },
+        {
+          "text": "μ > 3, M/M_p > −0.5: l_cr = (1375/f_ds + 25)·r_y/β",
+          "latex": "\\mu > 3, \\ \\frac{M}{M_p} > -0.5: \\ l_{cr} = \\frac{r_y}{\\beta} \\left( \\frac{1375}{f_{ds}} + 25 \\right)"
+        },
+        {
+          "text": "μ > 3, M/M_p ≤ −0.5: l_cr = 1375·r_y/(β·f_ds); β = 0.86 + 0.0974·μ",
+          "latex": "\\mu > 3, \\ \\frac{M}{M_p} \\le -0.5: \\ l_{cr} = \\frac{1375 r_y}{\\beta f_{ds}}, \\quad \\beta = 0.86 + 0.0974 \\mu"
+        },
+        {
+          "text": "b_f/(2·t_f) ≤ 8.5, 8.0, 7.4, 7.0, 6.6, 6.3, 6.0 for f_y = 36, 42, 45, 50, 55, 60, 65",
+          "latex": "\\frac{b_f}{2 t_f} \\le 8.5, 8.0, 7.4, 7.0, 6.6, 6.3, 6.0"
+        },
+        {
+          "text": "P/P_y ≤ 0.27: d/t_w ≤ 412·(1 − 1.4·P/P_y)/√f_y; above: d/t_w ≤ 257/√f_y",
+          "latex": "\\frac{d}{t_w} \\le \\frac{412}{\\sqrt{f_y}} \\left( 1 - 1.4 \\frac{P}{P_y} \\right) \\ (P \\le 0.27 P_y), \\quad \\frac{257}{\\sqrt{f_y}} \\text{ above}"
+        },
+        {
+          "text": "Rebound: f = 1.67·(2/3 − f_ds·(l/r_T)²/(1 530 000·C_b))·f_ds ≤ f_ds",
+          "latex": "f = 1.67 \\left( \\frac{2}{3} - \\frac{f_{ds} (l / r_T)^2}{1\\,530\\,000 \\, C_b} \\right) f_{ds} \\le f_{ds}"
+        }
+      ],
+      "assumptions": [
+        "Rolled or welded I-section, bent about its strong axis, with braces that hold the compression flange.",
+        "A deck or siding fixed firmly to the flange, and points without moment, count as braces."
+      ],
+      "limitations": [
+        "β is the straight line of Figure 5-8, read from the drawing. The text of the manual gives 39.7 in for a ductility of 20 where this line gives 37.0 in.",
+        "The equations print the web limits without the root sign over f_y. The examples use the root, and so does this page.",
+        "Flange limits between the listed yield strengths are interpolated.",
+        "The strength and stiffness of the braces are not covered.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-24 and 5-26 and Figure 5-8, pages 1466 to 1472; example 5A-2, pages 1556 and 1557",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690",
+        "mechanical/G-7692"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7693.yaml"
+      },
+      "name_zh": "抗爆钢梁：侧向支撑间距与宽厚比限值",
+      "keywords": [
+        "lateral bracing spacing blast steel beam",
+        "unbraced length plastic hinge ductility",
+        "width-thickness limit blast design",
+        "rebound bracing steel beam blast",
+        "抗爆 钢梁 侧向支撑 间距",
+        "塑性铰 侧向支撑 最大间距 延性比",
+        "爆炸荷载 翼缘 宽厚比 限值"
+      ],
+      "group": "steel-stability",
+      "slug": "g-7693-blast-beam-bracing",
+      "guidance": "Take the ductility from the dynamic analysis, for example G-7690. For a ductility up to 3, enter the radius of gyration of the compression flange as well.",
+      "updated": "2026-12-23T06:41:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7693-V1"
+    },
+    {
+      "id": "mechanical/G-7694",
+      "name": "Cold-formed steel roof or wall panel under blast load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance, ductility, support rotation, web shear and web crippling of a cold-formed steel deck or wall panel under a triangular blast pulse, for one span or a continuous panel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spans",
+          "description": "single: one span on two supports. continuous: end span of a panel over two or more equal spans.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single",
+            "continuous"
+          ]
+        },
+        {
+          "name": "end_anchorage",
+          "description": "nominal: usual fasteners. membrane: the ends are anchored so that the panel can hang like a membrane.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "nominal",
+            "membrane"
+          ]
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak pressure of the blast on the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "span",
+          "description": "Span of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "sagging_modulus",
+          "description": "Effective section modulus for bending between supports, per metre width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_p",
+          "unit": "mm^3/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3/m"
+          },
+          "symbol_latex": "S_{p}"
+        },
+        {
+          "name": "hogging_modulus",
+          "description": "Effective section modulus for bending over supports, per metre width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_n",
+          "unit": "mm^3/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3/m"
+          },
+          "symbol_latex": "S_{n}"
+        },
+        {
+          "name": "inertia",
+          "description": "Effective moment of inertia at a service stress of 20 ksi (138 MPa), per metre width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_20",
+          "unit": "mm^4/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4/m"
+          },
+          "symbol_latex": "I_{\\mathrm{20}}"
+        },
+        {
+          "name": "panel_mass",
+          "description": "Mass of the panel and what is fixed to it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "web_height",
+          "description": "Flat height of a web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "sheet_thickness",
+          "description": "Thickness of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "webs_per_metre",
+          "description": "Number of webs per metre width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_w",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "end_bearing",
+          "description": "Bearing length at an end support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "N_e"
+        },
+        {
+          "name": "inner_bearing",
+          "description": "Bearing length at an inner support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "N_i"
+        },
+        {
+          "name": "combined_shear_strength",
+          "description": "Dynamic shear stress for shear with bending over the inner support, from Tables 5-5 to 5-7 of the manual.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_vb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{vb}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.21,
+            "reason": "Value of the manual for cold-formed panels.",
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Value of the manual for cold-formed panels at any strain rate.",
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deformation_use",
+          "description": "Greater of rotation and ductility over their limits. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "shear_use",
+          "description": "Web shear over its strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "crippling_use",
+          "description": "Support force over the crippling strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_Q",
+          "symbol_latex": "\\eta_Q"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak movement over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "rotation",
+          "description": "Rotation at the supports.",
+          "unit": "deg",
+          "symbol": "Θ",
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "peak_deflection",
+          "description": "Peak movement.",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "resistance",
+          "description": "Ultimate resistance.",
+          "unit": "kPa",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "period",
+          "description": "Natural period.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "end_shear",
+          "description": "Shear at an end support, per metre width.",
+          "unit": "kN/m",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "inner_shear",
+          "description": "Shear beside the inner support, per metre width.",
+          "unit": "kN/m",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear stress that the webs can take without bending.",
+          "unit": "MPa",
+          "symbol": "f_dv",
+          "symbol_latex": "f_{\\mathrm{dv}}"
+        },
+        {
+          "name": "end_crippling",
+          "description": "Crippling strength at an end support, per metre width.",
+          "unit": "kN/m",
+          "symbol": "Q_e",
+          "symbol_latex": "Q_{e}"
+        },
+        {
+          "name": "inner_crippling",
+          "description": "Crippling strength for one side of an inner support, per metre width.",
+          "unit": "kN/m",
+          "symbol": "Q_i",
+          "symbol_latex": "Q_i"
+        },
+        {
+          "name": "rebound_resistance",
+          "description": "Uplift that the fasteners must hold in the rebound.",
+          "unit": "kPa",
+          "symbol": "r_r",
+          "symbol_latex": "r_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "dynamic_strength",
+          "description": "Dynamic design stress.",
+          "unit": "MPa",
+          "symbol": "f_ds",
+          "symbol_latex": "f_{\\mathrm{ds}}"
+        },
+        {
+          "name": "elastic_limit",
+          "description": "Movement at the elastic limit.",
+          "unit": "mm",
+          "symbol": "X_E",
+          "symbol_latex": "X_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ds = a·c·f_y; M_up = f_ds·S_p; M_un = f_ds·S_n",
+          "latex": "f_{ds} = a c f_y, \\quad M_{up} = f_{ds} S_p, \\quad M_{un} = f_{ds} S_n"
+        },
+        {
+          "text": "Single: r_u = 7.2·M_up/L²; continuous: r_u = 3.6·(M_un + 2·M_up)/L²",
+          "latex": "r_u = \\frac{7.2 M_{up}}{L^2} \\text{ (single)}, \\quad r_u = \\frac{3.6 (M_{un} + 2 M_{up})}{L^2} \\text{ (continuous)}"
+        },
+        {
+          "text": "X_E = k·r_u·L⁴/(E·I_20); k = 0.0130 single, 0.0062 continuous",
+          "latex": "X_E = \\frac{k r_u L^4}{E I_{20}}, \\quad k = 0.0130, \\ 0.0062"
+        },
+        {
+          "text": "T_N = 2·π·√(0.74·m·X_E/r_u)",
+          "latex": "T_N = 2 \\pi \\sqrt{\\frac{0.74 m X_E}{r_u}}"
+        },
+        {
+          "text": "P/r_u and T/T_N give μ, t_m and t_E: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{r_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m, t_E"
+        },
+        {
+          "text": "tan Θ = 2·μ·X_E/L; limits 1.25° and μ = 1.75; membrane: 4° and μ = 6",
+          "latex": "\\tan \\Theta = \\frac{2 \\mu X_E}{L}"
+        },
+        {
+          "text": "V_e = 0.5·r_u·L single, 0.45·r_u·L continuous; V_i = 0.55·r_u·L",
+          "latex": "V_e = 0.5 r_u L \\text{ or } 0.45 r_u L, \\quad V_i = 0.55 r_u L"
+        },
+        {
+          "text": "f_dv = min(0.5·f_ds; 190·√f_ds·t/h; 107 000·t²/h²), in ksi",
+          "latex": "f_{dv} = \\min \\left( 0.5 f_{ds}; \\ \\frac{190 \\sqrt{f_{ds}}}{h / t}; \\ \\frac{107\\,000}{(h / t)^2} \\right) \\text{ (ksi)}"
+        },
+        {
+          "text": "Q_e = 1.5·f_ds·t²·(4.44 + 0.558·√(N_e/t))·n_w",
+          "latex": "Q_e = 1.5 f_{ds} t^2 \\left( 4.44 + 0.558 \\sqrt{\\frac{N_e}{t}} \\right) n_w"
+        },
+        {
+          "text": "Q_i = 1.5·f_ds·t²·(6.66 + 1.446·√(N_i/t))·n_w/2",
+          "latex": "Q_i = 1.5 f_{ds} t^2 \\left( 6.66 + 1.446 \\sqrt{\\frac{N_i}{t}} \\right) \\frac{n_w}{2}"
+        }
+      ],
+      "assumptions": [
+        "The section values are the effective ones of the panel maker.",
+        "The webs are held against turning, as in a deck or a panel with a flat sheet."
+      ],
+      "limitations": [
+        "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
+        "The manual gives the web shear stress for 44, 66 and 88 ksi only. The formula here matches all three tables. The last line of those tables misses the square on h/t, which the figure shows.",
+        "Half of the crippling strength of an inner support is set against the shear of one side, as in the example.",
+        "Fasteners need a check of their own for the rebound and for membrane forces.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Section 5-34, Tables 5-5 to 5-8 and Figures 5-12 to 5-16, pages 1480 to 1496; example 5A-3, pages 1558 to 1563",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7694.yaml"
+      },
+      "name_zh": "抗爆压型钢板（屋面板、墙板）：承载力、延性比与腹板压跛",
+      "keywords": [
+        "cold-formed steel panel blast design",
+        "metal deck explosion pressure",
+        "steel siding blast resistance ductility",
+        "blast web crippling panel",
+        "抗爆 压型钢板 墙板",
+        "压型钢板 屋面 爆炸荷载 延性比",
+        "爆炸 薄壁 钢板 腹板压跛"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7694-blast-steel-panel",
+      "guidance": "Take the effective section values from the table of the panel maker, per metre width.",
+      "updated": "2026-12-23T06:41:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7694-V1"
+    },
+    {
+      "id": "mechanical/G-7695",
+      "name": "Steel fragment hitting a steel plate: penetration and speed behind the plate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Depth that a steel fragment of an explosion goes into a mild steel plate, the speed at which it goes through, and its speed behind the plate.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fragment",
+          "description": "Steel of the fragment: mild steel, or hard armour-piercing steel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "mild_steel",
+            "armour_piercing"
+          ]
+        },
+        {
+          "name": "mass",
+          "description": "Mass of the fragment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_f",
+          "unit": "g",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "g"
+          },
+          "symbol_latex": "W_{f}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the fragment when it hits the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_s",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fragment_diameter",
+          "description": "Diameter of the cylindrical part of the fragment. It gives the speed behind the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "penetration",
+          "description": "Depth of penetration into thick mild steel. A plate of this thickness is just perforated.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "use",
+          "description": "Penetration over the plate thickness. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "perforation_speed",
+          "description": "Speed at which the fragment just goes through the plate.",
+          "unit": "m/s",
+          "symbol": "V_x",
+          "symbol_latex": "V_{x}"
+        },
+        {
+          "name": "residual_speed",
+          "description": "Speed of the fragment behind the plate.",
+          "unit": "m/s",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Units in the first two lines: in, oz, 1000 ft/s",
+          "latex": "\\text{in, oz, 1000 ft/s}"
+        },
+        {
+          "text": "x = C·W_f^0.33·V_s^1.22; C = 0.21 mild steel, 0.30 armour-piercing",
+          "latex": "x = C W_f^{0.33} V_s^{1.22}, \\quad C = 0.21, \\ 0.30"
+        },
+        {
+          "text": "V_x = (t/(C·W_f^0.33))^(1/1.22)",
+          "latex": "V_x = \\left( \\frac{t}{C W_f^{0.33}} \\right)^{1 / 1.22}"
+        },
+        {
+          "text": "V_r = V_s·√(1 − (V_x/V_s)²)/(1 + t/d)",
+          "latex": "V_r = \\frac{V_s \\sqrt{1 - (V_x / V_s)^2}}{1 + t / d}"
+        }
+      ],
+      "assumptions": [
+        "The compact standard fragment of the manual, with a blunt nose, hits the plate squarely and stays whole.",
+        "The plate is mild steel. Harder plates above 150 Brinell stop more, so the result is on the safe side."
+      ],
+      "limitations": [
+        "Plates above 300 Brinell can fail by a plug that is punched out. This is not covered.",
+        "The manual gives no safety margin here. Add one that suits the protection you need.",
+        "For several plates one behind the other, use the speed behind each plate as the speed at the next one.",
+        "Concrete walls, ricochet and blast pressure are not covered.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Section 5-49, equations 5-64 to 5-66, pages 1531 to 1535",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7691"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7695.yaml"
+      },
+      "name_zh": "爆炸破片侵彻钢板：深度、穿透速度与剩余速度",
+      "keywords": [
+        "steel fragment penetration steel plate",
+        "fragment perforation thickness",
+        "residual velocity fragment steel barrier",
+        "explosion fragment shield plate",
+        "破片 侵彻 钢板 厚度",
+        "爆炸碎片 穿透 钢板",
+        "破片 剩余速度 防护钢板"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7695-fragment-steel-plate",
+      "guidance": "Enter the speed at the plate, which is lower than the speed at the explosion.",
+      "updated": "2026-12-23T06:41:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7695-V1"
     },
     {
       "id": "mechanical/G-8001",
