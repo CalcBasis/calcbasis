@@ -1,0 +1,15 @@
+---
+/** Beam that ties two footings together. Slots: N, l, q, h, As. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Two footings with their columns, joined by a beam. The columns push the footings together or apart, and a wall rests on the beam.">
+  <Defs />
+  <rect x="10" y="120" width="420" height="130" fill="#efe6d5" /><path d="M10 120 H430" stroke="#7d6b45" stroke-width="2" />
+  <path d="M84 120 V30 H116 V120 M324 120 V30 H356 V120" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="50" y="120" width="100" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="290" y="120" width="100" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="150" y="120" width="140" height="36" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M120 128 H320 M120 148 H320" stroke="#2f6f8f" stroke-width="3" fill="none" />
+  <path d="M160 82 H280" stroke="#b93a0a" stroke-width="1.5" /><line x1="160" y1="82" x2="160" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="190" y1="82" x2="190" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="82" x2="220" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="250" y1="82" x2="250" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="280" y1="82" x2="280" y2="116" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="80" y1="78" x2="30" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="360" y1="78" x2="410" y2="78" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M100 184 V230 M340 184 V230" /><line x1="102" y1="222" x2="338" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M196 186 L204 152" marker-end="url(#ah)" /><path d="M250 186 V160" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.l} x={220} y={214} /><Sym s={l.As} x={190} y={200} /><Sym s={l.h} x={262} y={190} /></g><g class="sym load"><Sym s={l.q} x={220} y={70} /><Sym s={l.N} x={48} y={66} /><Sym s={l.N2} x={394} y={66} /></g>
+</svg>

@@ -1,0 +1,496 @@
+calculation: mechanical/C-4307
+cases:
+- id: C-4307-V1
+  title: Rectangular footing with a centred load
+  kind: cross_check
+  source: Moments by summing strips, steel by bisection.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_l:
+        value: 406.40625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 297.070312
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 1988.59571
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 2340.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 1988.59571
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 1438.65478
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 2080.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_way_strength_l:
+        value: 0.290959618
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_strength_b:
+        value: 0.290959618
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 85.7991245
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 48.7635312
+        unit: percent
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 1278.97917
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_stress:
+        value: 0.535227304
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_strength:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 42.8181844
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_capacity:
+        value: 2278.125
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      dowel_area:
+        value: 1012.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4307-V2
+  title: Footing with a moment and a stronger column
+  kind: cross_check
+  source: J by integration over the four faces.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 3.4
+      unit: m
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    moment:
+      value: 240.0
+      unit: kN*m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    column_concrete:
+      value: 35.0
+      unit: MPa
+  expect:
+    results:
+      moment_l:
+        value: 520.917973
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 344.53125
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 2130.89564
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 2652.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 2130.89564
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 1385.31731
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 2194.75862
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_way_strength_l:
+        value: 0.293629502
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_strength_b:
+        value: 0.290959618
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 107.472549
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 51.1962613
+        unit: percent
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 1309.11765
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_stress:
+        value: 0.659487143
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_strength:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 52.7589714
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_capacity:
+        value: 2835.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      dowel_area:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4307-V3
+  title: Heavy load
+  kind: cross_check
+  source: The column concrete carries 0.45·20·400² = 1440 kN.
+  inputs:
+    load:
+      value: 2700.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    warnings:
+    - dowels_carry_load
+    - shear_too_high
+    results:
+      moment_l:
+        value: 760.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 760.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 4208.91064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 4208.91064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 4208.91064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 4208.91064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 4208.91064
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_way_strength_l:
+        value: 0.36806175
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_strength_b:
+        value: 0.36806175
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 118.417373
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 118.417373
+        unit: percent
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 2440.53
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_stress:
+        value: 1.23784236
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_strength:
+        value: 1.11803399
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 110.715987
+        unit: percent
+        rel_tol: 1.0e-06
+      bearing_capacity:
+        value: 1440.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      excess_load:
+        value: 1260.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dowel_area:
+        value: 4531.55907
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4307-B1
+  title: Column twice as long as wide
+  kind: boundary
+  source: '0.5 + 1/2 = 1: the shape does not matter yet.'
+  inputs:
+    load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 200.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    results:
+      punching_strength:
+        value: 1.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      band_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4307-B2
+  title: Plain bars in a footing of 1 m
+  kind: boundary
+  source: 0.0015·b·h; at 1 m no extra steel is needed yet.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    width:
+      value: 2.5
+      unit: m
+    length:
+      value: 2.5
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel_l:
+        value: 3750.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 3750.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4307-R1
+  title: Concrete M10
+  kind: reject
+  source: Below M15.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 10.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-4307-R2
+  title: Load outside the core
+  kind: reject
+  source: One edge lifts off.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    moment:
+      value: 200.0
+      unit: kN*m
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope

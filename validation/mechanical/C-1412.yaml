@@ -1,0 +1,423 @@
+calculation: mechanical/C-1412
+cases:
+- id: C-1412-V1
+  title: 20 mm bar in C30/37 to EN 1992
+  kind: hand_calculation
+  source: 'f_bd = 3.04 MPa, so 715 mm or 36 diameters; all bars lapped: 1.5.'
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bond_stress:
+        value: 3.04129156
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 714.799288
+        unit: mm
+        rel_tol: 1.0e-06
+      length_in_diameters:
+        value: 35.7399644
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 1072.19893
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_length:
+        value: 714.799288
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1412-V2
+  title: Top bar with good cover to EN 1992
+  kind: hand_calculation
+  source: 'η_1 = 0.7; α_2 = 1 − 0.15·(50 − 16)/16 = 0.68, so 0.7; half of the bars lapped. With a bend: c_d = 50
+    > 48, so 0.7·(1 − 0.15·2/16).'
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    position: top
+    lap_share:
+      value: 50.0
+      unit: percent
+    cover:
+      value: 50.0
+      unit: mm
+    spacing:
+      value: 160.0
+      unit: mm
+  expect:
+    results:
+      anchorage_length:
+        value: 571.839431
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 808.703078
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 561.117441
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-V3
+  title: No. 6 Grade 60 bar in 4000 psi, close bars
+  kind: published
+  source: The commentary to 12.2 prints 57 diameters.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    bar_diameter:
+      value: 19.05
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      length_in_diameters:
+        value: 57.0
+        unit: '1'
+        rel_tol: 0.005
+      lap_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 571.5
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_length:
+        value: 361.448337
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 361.448337
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-V4
+  title: No. 6 Grade 60 bar, cover and spacing of one and two diameters
+  kind: published
+  source: The commentary to 12.2 prints 38 diameters.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    bar_diameter:
+      value: 19.05
+      unit: mm
+    cover:
+      value: 19.05
+      unit: mm
+    spacing:
+      value: 38.1
+      unit: mm
+  expect:
+    results:
+      length_in_diameters:
+        value: 38.0
+        unit: '1'
+        rel_tol: 0.005
+- id: C-1412-V5
+  title: Epoxy top bar No. 8 in 3000 psi
+  kind: hand_calculation
+  source: 1.3·1.5 = 1.95, at most 1.7.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    bar_diameter:
+      value: 25.4
+      unit: mm
+    coating: epoxy
+    position: top
+  expect:
+    results:
+      basic_length:
+        value: 3547.599
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 4611.87871
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-V6
+  title: 16 mm Fe 415 bar in M25 to IS 456
+  kind: hand_calculation
+  source: 'τ_bd = 1.4·1.6 = 2.24 MPa: 40.3 diameters.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      anchorage_length:
+        value: 644.732143
+        unit: mm
+        rel_tol: 1.0e-06
+      bond_stress:
+        value: 2.24
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_length:
+        value: 515.785714
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 644.732143
+        unit: mm
+        rel_tol: 1.0e-06
+      bent_length:
+        value: 516.732143
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 515.785714
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-V7
+  title: Table 8.4 of the Hong Kong code, C35
+  kind: hand_calculation
+  source: The table prints 38 diameters in tension and 30 in compression, rounded up.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      length_in_diameters:
+        value: 36.7642101
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_length:
+        value: 583.55889
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 729.448613
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1412-V8
+  title: Close top laps to the Hong Kong code
+  kind: hand_calculation
+  source: 'Cover below two diameters at the top and laps closer than 120 mm: 2.0.'
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    position: top
+    cover:
+      value: 30.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    results:
+      lap_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 1470.5684
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-B1
+  title: Thin bar with little stress to EN 1992
+  kind: boundary
+  source: Least lengths of 100 and 200 mm.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    stress_share:
+      value: 20.0
+      unit: percent
+  expect:
+    warnings:
+    - reduced_for_stress
+    results:
+      anchorage_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-B2
+  title: Class A lap to ACI
+  kind: boundary
+  source: Twice the steel needed and half of it lapped; the lap takes the length without the cut.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    bar_diameter:
+      value: 19.05
+      unit: mm
+    stress_share:
+      value: 50.0
+      unit: percent
+    lap_share:
+      value: 50.0
+      unit: percent
+  expect:
+    warnings:
+    - reduced_for_stress
+    results:
+      lap_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 1084.34501
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 542.172505
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-B3
+  title: 40 mm bar in C90/105 to EN 1992
+  kind: boundary
+  source: η_2 = 0.92, and f_ctd of C60.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 90.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 40.0
+      unit: mm
+  expect:
+    warnings:
+    - no_lap
+    results:
+      bond_stress:
+        value: 4.20668108
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 1033.55258
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1412-R1
+  title: Epoxy to EN 1992
+  kind: reject
+  source: The code has no factor for it.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    coating: epoxy
+  expect_error: invalid_value
+- id: C-1412-R2
+  title: M15 to IS 456
+  kind: reject
+  source: The bond stresses start at M20.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+  expect_error: out_of_scope

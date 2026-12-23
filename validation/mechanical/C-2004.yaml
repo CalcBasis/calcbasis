@@ -1,0 +1,192 @@
+calculation: mechanical/C-2004
+cases:
+- id: C-2004-V1
+  title: Lift-off at e/r_1 = 0.4 and r_2/r_1 = 0.5
+  kind: published
+  source: 'GB 50135-2019, Table H.0.1, row 0.40, column 0.50: τ = 1.750, ξ = 1.023; the table is rounded to 0.001.'
+  inputs:
+    column_load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 20000.0
+      unit: kN*m
+    outer_diameter:
+      value: 10.0
+      unit: m
+    inner_diameter:
+      value: 5.0
+      unit: m
+  expect:
+    results:
+      contact_width:
+        value: 8.75
+        unit: m
+        rel_tol: 0.001
+      pressure_factor:
+        value: 1.023
+        unit: '1'
+        rel_tol: 0.002
+      maximum_pressure:
+        value: 391.006843
+        unit: kPa
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2004-V2
+  title: Lift-off at e/r_1 = 0.45 and r_2/r_1 = 0.7
+  kind: published
+  source: 'GB 50135-2019, Table H.0.1, row 0.45, column 0.70: τ = 1.804, ξ = 0.721; the table is rounded to 0.001.'
+  inputs:
+    column_load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 22500.0
+      unit: kN*m
+    outer_diameter:
+      value: 10.0
+      unit: m
+    inner_diameter:
+      value: 7.0
+      unit: m
+  expect:
+    results:
+      contact_width:
+        value: 9.02
+        unit: m
+        rel_tol: 0.001
+      pressure_factor:
+        value: 0.721
+        unit: '1'
+        rel_tol: 0.002
+      maximum_pressure:
+        value: 554.785021
+        unit: kPa
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2004-V3
+  title: Lift-off at e/r_1 = 0.6 and r_2/r_1 = 0.9
+  kind: published
+  source: 'GB 50135-2019, Table H.0.1, row 0.60, column 0.90: τ = 1.578, ξ = 0.246; the table is rounded to 0.001.'
+  inputs:
+    column_load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 30000.0
+      unit: kN*m
+    outer_diameter:
+      value: 10.0
+      unit: m
+    inner_diameter:
+      value: 9.0
+      unit: m
+  expect:
+    results:
+      contact_width:
+        value: 7.89
+        unit: m
+        rel_tol: 0.001
+      pressure_factor:
+        value: 0.246
+        unit: '1'
+        rel_tol: 0.002
+      maximum_pressure:
+        value: 1626.01626
+        unit: kPa
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2004-V4
+  title: Small moment, whole ring in contact
+  kind: hand_calculation
+  source: N/A ± M/W with r_1 = 6 m and r_2 = 3 m.
+  inputs:
+    column_load:
+      value: 20000.0
+      unit: kN
+    moment:
+      value: 20000.0
+      unit: kN*m
+    outer_diameter:
+      value: 12.0
+      unit: m
+    inner_diameter:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 235.785101
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 361.537155
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 110.033047
+        unit: kPa
+        rel_tol: 1.0e-06
+      kern_radius:
+        value: 1.875
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2004-B1
+  title: Resultant at the edge of the kern
+  kind: boundary
+  source: e = (r_1² + r_2²)/(4·r_1).
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 1875.0
+      unit: kN*m
+    outer_diameter:
+      value: 12.0
+      unit: m
+    inner_diameter:
+      value: 6.0
+      unit: m
+  expect:
+    results:
+      maximum_pressure:
+        value: 23.5785101
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      contact_width:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2004-R1
+  title: Hole as large as the base
+  kind: reject
+  source: No ring is left.
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    outer_diameter:
+      value: 6.0
+      unit: m
+    inner_diameter:
+      value: 6.0
+      unit: m
+  expect_error: invalid_value

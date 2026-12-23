@@ -1,0 +1,151 @@
+calculation: mechanical/C-4002
+cases:
+- id: C-4002-V1
+  title: Strip footing of C20 concrete
+  kind: hand_calculation
+  source: 400·0.5 = 200 kN against 0.366·1100·0.6.
+  inputs:
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    overhang:
+      value: 0.5
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    tensile_strength:
+      value: 1.1
+      unit: MPa
+    characteristic_pressure:
+      value: 320.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 241.56
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.827951648
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 496.770989
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4002-V2
+  title: Pad footing with a low section
+  kind: hand_calculation
+  source: 500·0.6·2 = 600 kN against 0.366·1100·2·0.5.
+  inputs:
+    net_pressure:
+      value: 500.0
+      unit: kPa
+    overhang:
+      value: 0.6
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    tensile_strength:
+      value: 1.1
+      unit: MPa
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - shear
+    results:
+      shear_force:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 402.6
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_overhang:
+        value: 0.4026
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4002-B1
+  title: Force equal to the resistance
+  kind: boundary
+  source: p = 0.366·f_t·H/b.
+  inputs:
+    net_pressure:
+      value: 366.0
+      unit: kPa
+    overhang:
+      value: 0.5
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    tensile_strength:
+      value: 1.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_height:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4002-B2
+  title: Soil pressure of 300 kPa
+  kind: boundary
+  source: The check starts above 300 kPa.
+  inputs:
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    overhang:
+      value: 0.5
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    tensile_strength:
+      value: 1.0
+      unit: MPa
+    characteristic_pressure:
+      value: 300.0
+      unit: kPa
+  expect:
+    warnings:
+    - not_required
+    results:
+      shear_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4002-R1
+  title: No height
+  kind: reject
+  source: Zero is not allowed.
+  inputs:
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    overhang:
+      value: 0.5
+      unit: m
+    height:
+      value: 0.0
+      unit: mm
+    tensile_strength:
+      value: 1.0
+      unit: MPa
+  expect_error: out_of_scope

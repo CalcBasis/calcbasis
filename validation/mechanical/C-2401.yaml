@@ -1,0 +1,126 @@
+calculation: mechanical/C-2401
+cases:
+- id: C-2401-V1
+  title: Footing on sand, friction only
+  kind: hand_calculation
+  source: 0.4·1000/200 = 2.
+  inputs:
+    vertical_load:
+      value: 1000.0
+      unit: kN
+    horizontal_force:
+      value: 200.0
+      unit: kN
+    friction_coefficient:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_resistance:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 307.692308
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 650.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2401-V2
+  title: Raft with side friction and earth pressure
+  kind: hand_calculation
+  source: (0.3·50000 + 1000 + 6000 − 2000)/16000.
+  inputs:
+    vertical_load:
+      value: 50000.0
+      unit: kN
+    horizontal_force:
+      value: 16000.0
+      unit: kN
+    friction_coefficient:
+      value: 0.3
+      unit: '1'
+    side_friction:
+      value: 1000.0
+      unit: kN
+    passive_force:
+      value: 6000.0
+      unit: kN
+    active_force:
+      value: 2000.0
+      unit: kN
+  expect:
+    warnings:
+    - sliding
+    - passive_needs_movement
+    results:
+      resistance:
+        value: 20000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 52666.6667
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2401-B1
+  title: Safety exactly as required
+  kind: boundary
+  source: 0.25·1200/200 = 1.5, the value for a footing on the surface.
+  inputs:
+    vertical_load:
+      value: 1200.0
+      unit: kN
+    horizontal_force:
+      value: 200.0
+      unit: kN
+    friction_coefficient:
+      value: 0.25
+      unit: '1'
+    required_safety:
+      value: 1.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_load:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2401-R1
+  title: No friction coefficient
+  kind: reject
+  source: Zero is not allowed.
+  inputs:
+    vertical_load:
+      value: 1000.0
+      unit: kN
+    horizontal_force:
+      value: 100.0
+      unit: kN
+    friction_coefficient:
+      value: 0.0
+      unit: '1'
+  expect_error: out_of_scope
