@@ -1,0 +1,262 @@
+calculation: mechanical/T-9105
+cases:
+- id: T-9105-V1
+  title: Propane sphere of 18 m in four zones
+  kind: hand_calculation
+  source: Balance of forces on half a sphere for each zone; areas and liquid volume by numerical integration.
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    gas_pressure:
+      value: 1.6
+      unit: MPa
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 0.5
+    zones:
+    - lower_angle:
+        value: 45.0
+        unit: deg
+    - lower_angle:
+        value: 90.0
+        unit: deg
+    - lower_angle:
+        value: 135.0
+        unit: deg
+    - lower_angle:
+        value: 180.0
+        unit: deg
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      thickness_1:
+        value: 45.045045
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_2:
+        value: 45.8741538
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_3:
+        value: 46.7535897
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_4:
+        value: 47.1178741
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_thickness:
+        value: 47.1178741
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_pressure:
+        value: 1.67354988
+        unit: MPa
+        rel_tol: 1.0e-06
+      shell_mass:
+        value: 369.519051
+        unit: t
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 2827.43339
+        unit: m**3
+        rel_tol: 1.0e-06
+      liquid_mass:
+        value: 1413.71669
+        unit: t
+        rel_tol: 1.0e-06
+      volume:
+        value: 3053.62806
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-9105-V2
+  title: Water test of the same sphere
+  kind: hand_calculation
+  source: 'Full of water at 2 MPa: the bottom sees 0.18 MPa more.'
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    gas_pressure:
+      value: 2.0
+      unit: MPa
+    liquid_level:
+      value: 18.0
+      unit: m
+    specific_gravity: 1.0
+    zones:
+    - lower_angle:
+        value: 180.0
+        unit: deg
+    allowable_stress:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      thickness_1:
+        value: 39.2114924
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_pressure:
+        value: 2.1765197
+        unit: MPa
+        rel_tol: 1.0e-06
+      fill_ratio:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-9105-V3
+  title: Corrosion and welds of 0.85
+  kind: hand_calculation
+  source: R grows by 1.5 mm.
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    gas_pressure:
+      value: 1.6
+      unit: MPa
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 0.5
+    zones:
+    - lower_angle:
+        value: 45.0
+        unit: deg
+    - lower_angle:
+        value: 90.0
+        unit: deg
+    - lower_angle:
+        value: 135.0
+        unit: deg
+    - lower_angle:
+        value: 180.0
+        unit: deg
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    corrosion_allowance:
+      value: 1.5
+      unit: mm
+    joint_efficiency: 0.85
+  expect:
+    no_warnings: true
+    results:
+      thickness_4:
+        value: 56.9522781
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-9105-B1
+  title: 'Half full: no head above the equator'
+  kind: boundary
+  source: Level at the equator.
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    gas_pressure:
+      value: 1.6
+      unit: MPa
+    liquid_level:
+      value: 9.0
+      unit: m
+    specific_gravity: 0.5
+    zones:
+    - lower_angle:
+        value: 45.0
+        unit: deg
+    - lower_angle:
+        value: 90.0
+        unit: deg
+    - lower_angle:
+        value: 135.0
+        unit: deg
+    - lower_angle:
+        value: 180.0
+        unit: deg
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      thickness_1:
+        value: 45.045045
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_2:
+        value: 45.045045
+        unit: mm
+        rel_tol: 1.0e-06
+      fill_ratio:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-9105-R1
+  title: Last zone does not reach the bottom
+  kind: reject
+  source: The zones end at 135°.
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    gas_pressure:
+      value: 1.6
+      unit: MPa
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 0.5
+    zones:
+    - lower_angle:
+        value: 45.0
+        unit: deg
+    - lower_angle:
+        value: 90.0
+        unit: deg
+    - lower_angle:
+        value: 135.0
+        unit: deg
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect_error: invalid_value
+- id: T-9105-R2
+  title: Level above the top
+  kind: reject
+  source: 19 m in a sphere of 18 m.
+  inputs:
+    diameter:
+      value: 18.0
+      unit: m
+    gas_pressure:
+      value: 1.6
+      unit: MPa
+    liquid_level:
+      value: 19.0
+      unit: m
+    specific_gravity: 0.5
+    zones:
+    - lower_angle:
+        value: 45.0
+        unit: deg
+    - lower_angle:
+        value: 90.0
+        unit: deg
+    - lower_angle:
+        value: 135.0
+        unit: deg
+    - lower_angle:
+        value: 180.0
+        unit: deg
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect_error: invalid_value

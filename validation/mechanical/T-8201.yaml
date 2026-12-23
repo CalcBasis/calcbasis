@@ -1,0 +1,304 @@
+calculation: mechanical/T-8201
+cases:
+- id: T-8201-V1
+  title: Three tanks, vertical walls, height wanted
+  kind: hand_calculation
+  source: 1200 m³ on 2400 m² less the two smaller tanks.
+  inputs:
+    inner_length:
+      value: 60.0
+      unit: m
+    inner_width:
+      value: 40.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+    - tank_diameter:
+        value: 10.0
+        unit: m
+      tank_volume:
+        value: 900.0
+        unit: m**3
+    - tank_diameter:
+        value: 8.0
+        unit: m
+      tank_volume:
+        value: 500.0
+        unit: m**3
+  expect:
+    no_warnings: true
+    results:
+      needed_volume:
+        value: 1200.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      least_height:
+        value: 0.528356287
+        unit: m
+        rel_tol: 1.0e-06
+      used_height:
+        value: 0.528356287
+        unit: m
+        rel_tol: 1.0e-06
+      net_volume:
+        value: 1200.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_tank:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_force:
+        value: 1.368814
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: T-8201-V2
+  title: Earth walls of 0.8 m with 0.2 m of freeboard
+  kind: hand_calculation
+  source: The area grows with the height; it is summed over 200,000 layers.
+  inputs:
+    inner_length:
+      value: 60.0
+      unit: m
+    inner_width:
+      value: 40.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+    - tank_diameter:
+        value: 10.0
+        unit: m
+      tank_volume:
+        value: 900.0
+        unit: m**3
+    - tank_diameter:
+        value: 8.0
+        unit: m
+      tank_volume:
+        value: 500.0
+        unit: m**3
+    wall_slope: 1.5
+    wall_height:
+      value: 0.8
+      unit: m
+    freeboard:
+      value: 0.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      gross_volume:
+        value: 1494.648
+        unit: m**3
+        rel_tol: 1.0e-06
+      deducted_volume:
+        value: 77.2831793
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_volume:
+        value: 1417.36482
+        unit: m**3
+        rel_tol: 1.0e-06
+      utilization:
+        value: 84.6641586
+        unit: percent
+        rel_tol: 1.0e-06
+      least_height:
+        value: 0.710938628
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-8201-V3
+  title: Boilover crude and a factor of 1.1
+  kind: hand_calculation
+  source: All three tanks are deducted.
+  inputs:
+    inner_length:
+      value: 60.0
+      unit: m
+    inner_width:
+      value: 40.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+    - tank_diameter:
+        value: 10.0
+        unit: m
+      tank_volume:
+        value: 900.0
+        unit: m**3
+    - tank_diameter:
+        value: 8.0
+        unit: m
+      tank_volume:
+        value: 500.0
+        unit: m**3
+    boilover_crude: 'yes'
+    volume_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      needed_volume:
+        value: 1320.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      least_height:
+        value: 0.611649882
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-8201-B1
+  title: Wall of exactly 6 ft
+  kind: boundary
+  source: 1.8288 m is still allowed.
+  inputs:
+    inner_length:
+      value: 60.0
+      unit: m
+    inner_width:
+      value: 40.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+    - tank_diameter:
+        value: 10.0
+        unit: m
+      tank_volume:
+        value: 900.0
+        unit: m**3
+    - tank_diameter:
+        value: 8.0
+        unit: m
+      tank_volume:
+        value: 500.0
+        unit: m**3
+    wall_height:
+      value: 1.8288
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      net_volume:
+        value: 4153.56087
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-8201-B2
+  title: Low wall
+  kind: boundary
+  source: 0.4 m holds 908 m³ of the needed 1200 m³.
+  inputs:
+    inner_length:
+      value: 60.0
+      unit: m
+    inner_width:
+      value: 40.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+    - tank_diameter:
+        value: 10.0
+        unit: m
+      tank_volume:
+        value: 900.0
+        unit: m**3
+    - tank_diameter:
+        value: 8.0
+        unit: m
+      tank_volume:
+        value: 500.0
+        unit: m**3
+    wall_height:
+      value: 0.4
+      unit: m
+  expect:
+    warnings:
+    - dike_too_small
+    results:
+      net_volume:
+        value: 908.47788
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-8201-B3
+  title: Small yard needs a high wall
+  kind: boundary
+  source: '400 m² for a tank of 1200 m³: 3 m.'
+  inputs:
+    inner_length:
+      value: 20.0
+      unit: m
+    inner_width:
+      value: 20.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+  expect:
+    warnings:
+    - dike_too_high
+    results:
+      least_height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-8201-R1
+  title: Tanks larger than the yard
+  kind: reject
+  source: Three tanks on 10 × 10 m.
+  inputs:
+    inner_length:
+      value: 10.0
+      unit: m
+    inner_width:
+      value: 10.0
+      unit: m
+    tanks:
+    - tank_diameter:
+        value: 12.0
+        unit: m
+      tank_volume:
+        value: 1200.0
+        unit: m**3
+    - tank_diameter:
+        value: 10.0
+        unit: m
+      tank_volume:
+        value: 900.0
+        unit: m**3
+    - tank_diameter:
+        value: 8.0
+        unit: m
+      tank_volume:
+        value: 500.0
+        unit: m**3
+  expect_error: invalid_value

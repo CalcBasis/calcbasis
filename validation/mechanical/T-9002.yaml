@@ -1,0 +1,230 @@
+calculation: mechanical/T-9002
+cases:
+- id: T-9002-V1
+  title: Flooded ground, earth only
+  kind: hand_calculation
+  source: Upright strips across the tank; soil in water 900 kg/m³. The tank floats.
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    tank_mass:
+      value: 3000.0
+      unit: kg
+    earth_cover:
+      value: 900.0
+      unit: mm
+  expect:
+    warnings:
+    - tank_floats
+    results:
+      buoyancy:
+        value: 266.185435
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 147.11434
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_weight:
+        value: 176.53429
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.663200412
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_concrete:
+        value: 10.4075319
+        unit: m**3
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 609.6
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 27.1433605
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-9002-V2
+  title: Ground water 1.5 m deep, slab and traffic
+  kind: hand_calculation
+  source: The water covers part of the tank. Slab of 200 mm above.
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    tank_mass:
+      value: 3000.0
+      unit: kg
+    earth_cover:
+      value: 900.0
+      unit: mm
+    surface: traffic_concrete
+    slab_thickness:
+      value: 200.0
+      unit: mm
+    water_depth:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      buoyancy:
+        value: 214.145887
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 274.941614
+        unit: kN
+        rel_tol: 1.0e-06
+      slab_weight:
+        value: 67.7835648
+        unit: kN
+        rel_tol: 1.0e-06
+      least_cover:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+      least_slab:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.052379
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-9002-V3
+  title: Water between surface and tank, blocks with four straps
+  kind: hand_calculation
+  source: 6 m³ of concrete in water weigh 1400 kg/m³.
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    tank_mass:
+      value: 3000.0
+      unit: kg
+    earth_cover:
+      value: 900.0
+      unit: mm
+    water_depth:
+      value: 0.4
+      unit: m
+    deadman_volume:
+      value: 12.0
+      unit: m**3
+    straps: 4
+  expect:
+    no_warnings: true
+    results:
+      buoyancy:
+        value: 266.185437
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 192.303384
+        unit: kN
+        rel_tol: 1.0e-06
+      deadman_weight:
+        value: 164.75172
+        unit: kN
+        rel_tol: 1.0e-06
+      strap_force:
+        value: 12.2123986
+        unit: kN
+        rel_tol: 1.0e-05
+- id: T-9002-B1
+  title: Ground water below the tank
+  kind: boundary
+  source: No uplift, so no safety factor is given.
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    tank_mass:
+      value: 3000.0
+      unit: kg
+    earth_cover:
+      value: 900.0
+      unit: mm
+    water_depth:
+      value: 3.3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      buoyancy:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      extra_concrete:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+- id: T-9002-B2
+  title: Thin cover under traffic
+  kind: boundary
+  source: 900 mm is below 3 ft (914 mm).
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    tank_mass:
+      value: 3000.0
+      unit: kg
+    earth_cover:
+      value: 900.0
+      unit: mm
+    surface: traffic_earth
+    water_depth:
+      value: 3.3
+      unit: m
+  expect:
+    warnings:
+    - cover_too_thin
+    results:
+      least_cover:
+        value: 914.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-9002-R1
+  title: Dry soil heavier than soaked soil
+  kind: reject
+  source: 2000 against 1900 kg/m³.
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    tank_mass:
+      value: 3000.0
+      unit: kg
+    earth_cover:
+      value: 900.0
+      unit: mm
+    dry_density:
+      value: 2000.0
+      unit: kg/m**3
+  expect_error: invalid_value

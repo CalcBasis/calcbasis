@@ -1,0 +1,161 @@
+calculation: mechanical/T-8202
+cases:
+- id: T-8202-V1
+  title: Tanks of 30 m and 24 m
+  kind: hand_calculation
+  source: 54/6 = 9 m.
+  inputs:
+    first_diameter:
+      value: 30.0
+      unit: m
+    second_diameter:
+      value: 24.0
+      unit: m
+    distance:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      needed_distance:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 36.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      small_tank_rule:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: T-8202-V2
+  title: Unstable liquid
+  kind: hand_calculation
+  source: 54/2 = 27 m.
+  inputs:
+    first_diameter:
+      value: 30.0
+      unit: m
+    second_diameter:
+      value: 24.0
+      unit: m
+    service: unstable
+    distance:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - tanks_too_close
+    results:
+      needed_distance:
+        value: 27.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-8202-V3
+  title: Small tank next to a large one
+  kind: hand_calculation
+  source: '8 m is less than half of 30 m: 4 m, but the sum gives 38/6 m.'
+  inputs:
+    first_diameter:
+      value: 30.0
+      unit: m
+    second_diameter:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      needed_distance:
+        value: 6.33333333
+        unit: m
+        rel_tol: 1.0e-06
+      small_tank_rule:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-8202-V4
+  title: Crude oil production, tank of exactly 126,000 gal
+  kind: hand_calculation
+  source: 3 ft.
+  inputs:
+    first_diameter:
+      value: 9.0
+      unit: m
+    second_diameter:
+      value: 9.0
+      unit: m
+    service: crude_production
+    largest_volume:
+      value: 476.961884784
+      unit: m**3
+  expect:
+    no_warnings: true
+    results:
+      needed_distance:
+        value: 0.9144
+        unit: m
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-8202-B1
+  title: Two tanks of 9 ft
+  kind: boundary
+  source: '18 ft/6 = 3 ft: both rules give the same.'
+  inputs:
+    first_diameter:
+      value: 2.7432
+      unit: m
+    second_diameter:
+      value: 2.7432
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      needed_distance:
+        value: 0.9144
+        unit: m
+        rel_tol: 1.0e-06
+      sum_rule:
+        value: 0.9144
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-8202-R1
+  title: Production tank too large
+  kind: reject
+  source: 1000 m³ is above 477 m³.
+  inputs:
+    first_diameter:
+      value: 12.0
+      unit: m
+    second_diameter:
+      value: 12.0
+      unit: m
+    service: crude_production
+    largest_volume:
+      value: 1000.0
+      unit: m**3
+  expect_error: out_of_scope
+- id: T-8202-R2
+  title: Production tank without a volume
+  kind: reject
+  source: The rule depends on the volume.
+  inputs:
+    first_diameter:
+      value: 12.0
+      unit: m
+    second_diameter:
+      value: 12.0
+      unit: m
+    service: crude_production
+  expect_error: missing_input
