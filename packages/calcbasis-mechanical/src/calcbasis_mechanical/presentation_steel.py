@@ -12341,4 +12341,22 @@ STEEL = {
             r"\begin{aligned} n_s &= 0 \ (s \le 3.0 \text{ m}), \quad n_s = 1 \ (s \le 4.3 \text{ m}) \\ n_s &= 2 \ (s > 4.3 \text{ m}) \end{aligned}",
         ],
     },
+    "mechanical/G-7714": {
+        "group": "steel-systems",
+        "slug": "g-7714-steel-pole-class",
+        "featured_case": "G-7714-V1",
+        "guidance": (
+            "Run it once for each load case. Extreme wind often governs in the end, although the district loads carry larger factors."
+        ),
+        "formulas_latex": [
+            r"d = d_e \ \text{or} \ 0.1 L + 0.61 \text{ m}, \quad x_g = L - d, \quad x_f = 0.93 L",
+            r"M_w(x) = \sum_{x_i < x} F_i (x - x_i)",
+            r"M(x) = M_w(x) + W_p (x - x_p) + M_v + p M_w(x_g)",
+            r"P_r = \max_{x = x_g, x_f} \frac{M(x)}{x - 0.61 \text{ m}}",
+            r"x_i > 1.52 \text{ m: } P_r \ge \frac{(1 + p) M_w(x_i)}{x_i - 0.61 \text{ m}}",
+            r"M_t = (1 + p) M_w(1.52 \text{ m}), \quad P_e = k_w P_w, \quad P_r \ge P_e",
+            r"\eta = \frac{P_r}{P_S} \le 1, \quad \eta_t = \frac{M_t}{M_S} \le 1",
+            r"\delta_a = 0.15 x_f",
+        ],
+    },
 }

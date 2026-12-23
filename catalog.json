@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2229,
+    "available": 2230,
     "hosted": 294,
     "planned": 0
   },
@@ -280079,7 +280079,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7708-strap-panel-anchor",
       "guidance": "Raise the plate thickness until the bending uplift is above zero, then see if welds and bolts still hold.",
-      "updated": "2026-12-23T07:23:29+00:00",
+      "updated": "2026-12-23T07:24:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -281620,7 +281620,7 @@
       "group": "steel-systems",
       "slug": "g-7713-elevator-guide-rail",
       "guidance": "Check both directions of the rail. The direction toward one rail often governs for stress, the other for deflection.",
-      "updated": "2026-12-23T07:23:29+00:00",
+      "updated": "2026-12-23T07:24:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -281637,6 +281637,390 @@
         }
       ],
       "featured_case": "G-7713-V1"
+    },
+    {
+      "id": "mechanical/G-7714",
+      "name": "Standard class of a steel transmission pole: needed tip load and check of the class, USDA RUS",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength class of a direct-embedded tubular steel pole for a power line from the factored wire and wind loads, or as a replacement for a wood pole, with the ground line moment, the embedment and the deflection limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pole_length",
+          "description": "Whole length of the pole with the part in the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "embedment",
+          "description": "Depth in the ground. Left out: 10 % of the length plus 0.61 m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "loads",
+          "description": "Sideways loads of the wires, with their load factors. Leave out for a plain wood pole replacement.",
+          "kind": "table",
+          "required": false,
+          "symbol": "F",
+          "row_fields": [
+            {
+              "name": "distance",
+              "description": "Distance from the pole top down to the load.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "x"
+            },
+            {
+              "name": "force",
+              "description": "Factored sideways force.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "F"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 20,
+          "symbol_latex": "F"
+        },
+        {
+          "name": "pole_wind",
+          "description": "Factored wind force on the pole itself.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Wind on the pole not entered.",
+            "unit": "kN"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "pole_wind_distance",
+          "description": "Distance from the pole top down to this force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x_{p}"
+        },
+        {
+          "name": "extra_moment",
+          "description": "Factored moment of vertical loads that hang on one side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_v",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Vertical loads balanced.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{v}"
+        },
+        {
+          "name": "second_order_share",
+          "description": "Second-order moment as a share of the wire moment at the ground line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.15,
+            "reason": "Value of the example in the bulletin.",
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "wood_tip_load",
+          "description": "Tip load of the wood pole class that the steel pole replaces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_w",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{w}"
+        },
+        {
+          "name": "wood_strength_factor",
+          "description": "Strength factor of wood over that of steel: 0.65 for the district loads, 0.75 for extreme wind and ice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "Larger of the two values in the bulletin.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_w"
+        },
+        {
+          "name": "class_tip_load",
+          "description": "Tip load of the chosen class, from Table 1 of the bulletin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_S",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{S}"
+        },
+        {
+          "name": "class_moment",
+          "description": "Least moment strength of the class 1.52 m below the top, from the same table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_S",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{S}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_tip_load",
+          "description": "Tip load that the pole needs, 0.61 m below the top.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "use",
+          "description": "Needed tip load over that of the class.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "top_use",
+          "description": "Moment near the top over that of the class.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "ground_moment",
+          "description": "Moment at the ground line.",
+          "unit": "kN*m",
+          "symbol": "M_g",
+          "symbol_latex": "M_{g}"
+        },
+        {
+          "name": "fixity_moment",
+          "description": "Moment at the point of fixity.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "top_moment",
+          "description": "Moment 1.52 m below the top.",
+          "unit": "kN*m",
+          "symbol": "M_t",
+          "symbol_latex": "M_t"
+        },
+        {
+          "name": "replacement_tip_load",
+          "description": "Tip load that matches the wood pole.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Greatest deflection of the tip under the tip load of the class.",
+          "unit": "m",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        },
+        {
+          "name": "embedment_used",
+          "description": "Depth in the ground.",
+          "unit": "m",
+          "symbol": "d",
+          "symbol_latex": "d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d = d_e, or 0.1·L + 0.61 m; x_g = L − d; x_f = 0.93·L",
+          "latex": "d = d_e \\ \\text{or} \\ 0.1 L + 0.61 \\text{ m}, \\quad x_g = L - d, \\quad x_f = 0.93 L"
+        },
+        {
+          "text": "M_w(x) = Σ F_i·(x − x_i), for loads above x",
+          "latex": "M_w(x) = \\sum_{x_i < x} F_i (x - x_i)"
+        },
+        {
+          "text": "M(x) = M_w(x) + W_p·(x − x_p) + M_v + p·M_w(x_g)",
+          "latex": "M(x) = M_w(x) + W_p (x - x_p) + M_v + p M_w(x_g)"
+        },
+        {
+          "text": "P_r = max(M(x)/(x − 0.61 m)) at x_g and x_f",
+          "latex": "P_r = \\max_{x = x_g, x_f} \\frac{M(x)}{x - 0.61 \\text{ m}}"
+        },
+        {
+          "text": "loads below 1.52 m: P_r ≥ (1 + p)·M_w(x_i)/(x_i − 0.61 m)",
+          "latex": "x_i > 1.52 \\text{ m: } P_r \\ge \\frac{(1 + p) M_w(x_i)}{x_i - 0.61 \\text{ m}}"
+        },
+        {
+          "text": "M_t = (1 + p)·M_w(1.52 m); P_e = k_w·P_w; P_r ≥ P_e",
+          "latex": "M_t = (1 + p) M_w(1.52 \\text{ m}), \\quad P_e = k_w P_w, \\quad P_r \\ge P_e"
+        },
+        {
+          "text": "η = P_r/P_S ≤ 1; η_t = M_t/M_S ≤ 1",
+          "latex": "\\eta = \\frac{P_r}{P_S} \\le 1, \\quad \\eta_t = \\frac{M_t}{M_S} \\le 1"
+        },
+        {
+          "text": "δ_a = 0.15·x_f",
+          "latex": "\\delta_a = 0.15 x_f"
+        }
+      ],
+      "assumptions": [
+        "The pole stands without guys and is loaded in one direction.",
+        "The strength of a standard pole grows in a straight line from its tip load to the point of fixity."
+      ],
+      "limitations": [
+        "Do this for each load case with its own load factors. The strongest class counts.",
+        "Guyed poles are outside the standard classes, because thin walls buckle under the vertical part of the guy force.",
+        "Between the wires and the ground line, the wind on the pole and one-sided vertical loads are left out of the check of the upper sections.",
+        "The embedment rule is only a first value. Soft ground needs a deeper hole.",
+        "The second-order share is a first value. Check it with an analysis of the bent pole.",
+        "The pole maker designs the shaft after ASCE 48. This page only picks the strength class to order."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bulletin 1724E-214, Guide Specification for Standard Class Steel Transmission Poles",
+          "license_status": "public_domain",
+          "publisher": "US Department of Agriculture, Rural Utilities Service",
+          "section": "Section 5 with Table 1, pages 5 to 7; Appendix A, Tables A-1 and A-2; Appendix C, examples 1 and 2",
+          "url": "https://www.rd.usda.gov/files/UEP_Bulletin_1724E-214.pdf",
+          "note": "Publication of the US federal government without a copyright notice. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7686",
+        "mechanical/G-9407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7714.yaml"
+      },
+      "name_zh": "输电线路钢管杆标准等级：所需梢部荷载与等级选型校核",
+      "keywords": [
+        "steel transmission pole class",
+        "RUS Bulletin 1724E-214 standard class steel pole",
+        "tip load steel utility pole",
+        "wood pole equivalent steel pole class",
+        "输电线路 钢管杆 等级 选型",
+        "钢电杆 梢部荷载 等级",
+        "木杆 替换 钢杆 等效",
+        "steel power pole ground line moment"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7714-steel-pole-class",
+      "guidance": "Run it once for each load case. Extreme wind often governs in the end, although the district loads carry larger factors.",
+      "updated": "2026-12-23T07:28:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7714-V1"
     },
     {
       "id": "mechanical/G-8001",

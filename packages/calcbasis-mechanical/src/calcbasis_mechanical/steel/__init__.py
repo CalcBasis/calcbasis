@@ -548,6 +548,7 @@ from . import (  # noqa: F401
     g7711_joist_floor_walking,
     g7712_stud_wall_brace,
     g7713_elevator_guide_rail,
+    g7714_steel_pole_class,
     g8001_gb_deflection_limits,
     g8002_gb_drift_limits,
     g8003_en_deflection_definitions,
