@@ -1,0 +1,162 @@
+calculation: mechanical/G-7650
+cases:
+- id: G-7650-V1
+  title: Short end span with live load uplift
+  kind: hand_calculation
+  source: Lift-off, warning uplift. The wind combination governs.
+  inputs:
+    dead_down: 60 kip
+    wearing_down: 5 kip
+    live_up: 32 kip
+    gradient_up: 4 kip
+    uniform_up: 2 kip
+    wind_structure_up: 9 kip
+    wind_vehicle_up: 5 kip
+    unstable_if_lifted: 'yes'
+  expect:
+    warnings:
+    - uplift
+    results:
+      uplift_ratio:
+        value: 1.15284
+        unit: '1'
+        rel_tol: 1.0e-05
+      margin:
+        value: -38.9219
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_down_force:
+        value: 7.78439
+        unit: kN
+        rel_tol: 1.0e-05
+      uplift:
+        value: 293.583
+        unit: kN
+        rel_tol: 1.0e-05
+      resisting_reaction:
+        value: 254.661
+        unit: kN
+        rel_tol: 1.0e-05
+      uplift_wind:
+        value: 293.583
+        unit: kN
+        rel_tol: 1.0e-05
+      uplift_thermal:
+        value: 275.79
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7650-V2
+  title: Stable bridge with several girders
+  kind: hand_calculation
+  source: Service-type combination, no lift-off.
+  inputs:
+    dead_down: 60 kip
+    wearing_down: 5 kip
+    live_up: 32 kip
+    gradient_up: 4 kip
+    uniform_up: 2 kip
+    unstable_if_lifted: 'no'
+  expect:
+    no_warnings: true
+    results:
+      uplift_ratio:
+        value: 0.628821
+        unit: '1'
+        rel_tol: 1.0e-05
+      margin:
+        value: 94.5247
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_down_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      uplift:
+        value: 160.136
+        unit: kN
+        rel_tol: 1.0e-05
+      resisting_reaction:
+        value: 254.661
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7650-V3
+  title: Curved bridge with dead load uplift
+  kind: hand_calculation
+  source: Temperature governs. The bearing has no dead load reaction.
+  inputs:
+    dead_down: 0 kip
+    dead_up: 12 kip
+    wearing_up: 2 kip
+    live_up: 20 kip
+    gradient_up: 6 kip
+    uniform_up: 4 kip
+    unstable_if_lifted: 'yes'
+  expect:
+    warnings:
+    - uplift
+    results:
+      margin:
+        value: -280.238
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_down_force:
+        value: 257.997
+        unit: kN
+        rel_tol: 1.0e-05
+      uplift:
+        value: 280.238
+        unit: kN
+        rel_tol: 1.0e-05
+      resisting_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      uplift_wind:
+        value: 257.997
+        unit: kN
+        rel_tol: 1.0e-05
+      uplift_thermal:
+        value: 280.238
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7650-V4
+  title: Uplift equal to the resisting reaction
+  kind: boundary
+  source: Lift-off is assumed as soon as the inequality is not met.
+  inputs:
+    dead_down: 50 kip
+    live_up: 45 kip
+    unstable_if_lifted: 'no'
+  expect:
+    warnings:
+    - uplift
+    results:
+      uplift_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      margin:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tie_down_force:
+        value: 150.127
+        unit: kN
+        rel_tol: 1.0e-05
+      uplift:
+        value: 200.17
+        unit: kN
+        rel_tol: 1.0e-05
+      resisting_reaction:
+        value: 200.17
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7650-V5
+  title: Negative dead load reaction
+  kind: reject
+  source: Uplift from dead load has its own input.
+  inputs:
+    dead_down: -10 kN
+    live_up: 30 kip
+    unstable_if_lifted: 'yes'
+  expect_error: out_of_scope

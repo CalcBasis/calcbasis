@@ -1,0 +1,315 @@
+calculation: mechanical/G-7615
+cases:
+- id: G-7615-V1
+  title: Four girders with a radius of 250 m
+  kind: hand_calculation
+  source: The couple of the cross-frame forces balances ΣM·d/R at each cross-frame. For four girders C = 10/9.
+  inputs:
+    girder_moments:
+    - moment: 5000 kN*m
+    - moment: 5100 kN*m
+    - moment: 5200 kN*m
+    - moment: 5400 kN*m
+    radius: 250 m
+    span: 45 m
+    panels: 8
+    girder_spacing: 2.8 m
+    flange_distance: 2000 mm
+    flange_width: 500 mm
+    flange_thickness: 35 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_moment:
+        value: 7294.71
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_moment:
+        value: 3105.29
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_ratio:
+        value: 1.35087
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_ratio:
+        value: 0.621058
+        unit: '1'
+        rel_tol: 1.0e-05
+      v_load:
+        value: 49.9018
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_lateral_moment:
+        value: 45.3991
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_lateral_stress:
+        value: 31.1308
+        unit: MPa
+        rel_tol: 1.0e-05
+      added_moment:
+        value: 1894.71
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_coefficient:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_frame_distance:
+        value: 5.625
+        unit: m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 10.3132
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7615-V2
+  title: Two girders
+  kind: hand_calculation
+  source: 'C = 1: V = ΣM·d/(R·S).'
+  inputs:
+    girder_moments:
+    - moment: 3000 kN*m
+    - moment: 3200 kN*m
+    radius: 150 m
+    span: 30 m
+    panels: 5
+    girder_spacing: 3 m
+    flange_distance: 1500 mm
+    lateral_constant: 12
+  expect:
+    no_warnings: true
+    results:
+      outer_moment:
+        value: 4469.76
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_moment:
+        value: 1730.24
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_ratio:
+        value: 1.3968
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_ratio:
+        value: 0.576747
+        unit: '1'
+        rel_tol: 1.0e-05
+      v_load:
+        value: 82.6667
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_lateral_moment:
+        value: 59.0067
+        unit: kN*m
+        rel_tol: 1.0e-05
+      added_moment:
+        value: 1269.76
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_frame_distance:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 11.4592
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7615-V3
+  title: Slight curvature
+  kind: hand_calculation
+  source: The moments change by 3.5 percent.
+  inputs:
+    girder_moments:
+    - moment: 8000 kN*m
+    - moment: 8000 kN*m
+    - moment: 8000 kN*m
+    - moment: 8000 kN*m
+    - moment: 8000 kN*m
+    radius: 2500 m
+    span: 50 m
+    panels: 8
+    girder_spacing: 3 m
+    flange_distance: 2200 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_moment:
+        value: 8281.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_moment:
+        value: 7718.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_ratio:
+        value: 1.03516
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_ratio:
+        value: 0.964844
+        unit: '1'
+        rel_tol: 1.0e-05
+      v_load:
+        value: 6.66667
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_lateral_moment:
+        value: 5.86749
+        unit: kN*m
+        rel_tol: 1.0e-05
+      added_moment:
+        value: 281.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_coefficient:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_frame_distance:
+        value: 6.25
+        unit: m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 1.14592
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7615-V4
+  title: Smallest number of panels
+  kind: boundary
+  source: 'One cross-frame at mid-span: M_V = V·L/4.'
+  inputs:
+    girder_moments:
+    - moment: 400 kN*m
+    - moment: 420 kN*m
+    radius: 200 m
+    span: 12 m
+    panels: 2
+    girder_spacing: 2.5 m
+    flange_distance: 900 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_moment:
+        value: 449.52
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_moment:
+        value: 370.48
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_ratio:
+        value: 1.07029
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_ratio:
+        value: 0.9262
+        unit: '1'
+        rel_tol: 1.0e-05
+      v_load:
+        value: 9.84
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_lateral_moment:
+        value: 8.93456
+        unit: kN*m
+        rel_tol: 1.0e-05
+      added_moment:
+        value: 29.52
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_frame_distance:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 3.43775
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7615-V5
+  title: Cross-frames too far apart
+  kind: hand_calculation
+  source: d/R = 0.125 gives the warning cross_frame_spacing.
+  inputs:
+    girder_moments:
+    - moment: 2500 kN*m
+    - moment: 2600 kN*m
+    - moment: 2700 kN*m
+    radius: 80 m
+    span: 30 m
+    panels: 3
+    girder_spacing: 2.5 m
+    flange_distance: 1500 mm
+  expect:
+    warnings:
+    - cross_frame_spacing
+    results:
+      outer_moment:
+        value: 4433.33
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_moment:
+        value: 766.667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_ratio:
+        value: 1.64198
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_ratio:
+        value: 0.306667
+        unit: '1'
+        rel_tol: 1.0e-05
+      v_load:
+        value: 195.0
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_lateral_moment:
+        value: 358.249
+        unit: kN*m
+        rel_tol: 1.0e-05
+      added_moment:
+        value: 1733.33
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_coefficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cross_frame_distance:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 21.4859
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7615-V6
+  title: Radius smaller than half the width
+  kind: reject
+  source: x_o = 9 m, R = 8 m.
+  inputs:
+    girder_moments:
+    - moment: 400 kN*m
+    - moment: 400 kN*m
+    - moment: 400 kN*m
+    - moment: 400 kN*m
+    - moment: 400 kN*m
+    - moment: 400 kN*m
+    - moment: 400 kN*m
+    radius: 8 m
+    span: 12 m
+    panels: 2
+    girder_spacing: 3 m
+    flange_distance: 900 mm
+  expect_error: invalid_value

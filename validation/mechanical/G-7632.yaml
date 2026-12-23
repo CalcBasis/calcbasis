@@ -1,0 +1,198 @@
+calculation: mechanical/G-7632
+cases:
+- id: G-7632-V1
+  title: Disc with a shear pin on concrete
+  kind: hand_calculation
+  source: The share of 15 % of the vertical load governs the shear force.
+  inputs:
+    disc_diameter: 16 in
+    service_load: 800 kip
+    support: concrete
+    hole_diameter: 3 in
+    strength_shear: 90 kip
+    disc_thickness: 2.5 in
+    deflection: 0.18 in
+    creep_deflection: 0.12 in
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.824771
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_thickness:
+        value: 24.384
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_depth:
+        value: 12.192
+        unit: mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 533.787
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 28.433
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 370.456
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-05
+      creep_limit:
+        value: 5.08
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7632-V2
+  title: Disc under a girder with an earthquake load
+  kind: hand_calculation
+  source: The extreme event governs the shear force.
+  inputs:
+    disc_diameter: 12 in
+    service_load: 420 kip
+    support: steel
+    hole_diameter: 2.5 in
+    strength_shear: 60 kip
+    extreme_shear: 110 kip
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.776422
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_thickness:
+        value: 13.716
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_depth:
+        value: 9.144
+        unit: mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 489.304
+        unit: kN
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 26.7662
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 270.247
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7632-V3
+  title: Disc too small and too soft
+  kind: hand_calculation
+  source: The warnings disc_stress and deflection are given.
+  inputs:
+    disc_diameter: 10 in
+    service_load: 480 kip
+    support: steel
+    disc_thickness: 1.5 in
+    deflection: 0.2 in
+  expect:
+    warnings:
+    - deflection
+    - disc_stress
+    results:
+      stress_ratio:
+        value: 1.22231
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_thickness:
+        value: 11.43
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_depth:
+        value: 7.62
+        unit: mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 320.272
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 42.1377
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 280.818
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 3.81
+        unit: mm
+        rel_tol: 1.0e-05
+      creep_limit:
+        value: 3.048
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7632-V4
+  title: Solid disc, no horizontal load given
+  kind: boundary
+  source: H = 0.15·P_s.
+  inputs:
+    disc_diameter: 14 in
+    service_load: 600 kip
+    support: concrete
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.779534
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_thickness:
+        value: 21.336
+        unit: mm
+        rel_tol: 1.0e-05
+      ring_depth:
+        value: 10.668
+        unit: mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 400.34
+        unit: kN
+        rel_tol: 1.0e-05
+      disc_stress:
+        value: 26.8735
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_diameter:
+        value: 313.964
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7632-V5
+  title: Hole as wide as the disc
+  kind: reject
+  source: d_o must be below D_d.
+  inputs:
+    disc_diameter: 16 in
+    service_load: 800 kip
+    support: concrete
+    hole_diameter: 16 in
+  expect_error: invalid_value
+- id: G-7632-V6
+  title: Deflection without disc thickness
+  kind: reject
+  source: disc_thickness is needed.
+  inputs:
+    disc_diameter: 16 in
+    service_load: 800 kip
+    support: concrete
+    deflection: 0.1 in
+  expect_error: missing_input

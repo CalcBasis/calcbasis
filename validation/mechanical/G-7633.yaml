@@ -1,0 +1,181 @@
+calculation: mechanical/G-7633
+cases:
+- id: G-7633-V1
+  title: 'Manual example: two 7/8 in A307 rods'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 8.2.6.3: H = 11.8 kip, R_r = 26.0 kip, f_b = 2.38 ksi, A_1 = 5.0 in² and L =
+    5.7 in.'
+  inputs:
+    permanent_load: 78.4 kip
+    rods: 2
+    rod_diameter: 0.875 in
+    tensile_strength: 60 ksi
+    concrete_strength: 4 ksi
+    threads: not_in_plane
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.452707
+        unit: '1'
+        rel_tol: 1.0e-05
+      embedment:
+        value: 143.435
+        unit: mm
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 52.3111
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 115.552
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_stress:
+        value: 16.4095
+        unit: MPa
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 3187.85
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7633-V2
+  title: Four rods with threads in the shear plane
+  kind: hand_calculation
+  source: A horizontal load governs. The embedment is enough.
+  inputs:
+    permanent_load: 300 kip
+    rods: 4
+    rod_diameter: 1.5 in
+    tensile_strength: 58 ksi
+    concrete_strength: 4 ksi
+    horizontal_load: 85 kip
+    confinement_factor: 1.3
+    embedment_length: 15 in
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.727468
+        unit: '1'
+        rel_tol: 1.0e-05
+      embedment:
+        value: 232.601
+        unit: mm
+        rel_tol: 1.0e-05
+      embedment_ratio:
+        value: 0.610501
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 378.099
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 519.747
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_stress:
+        value: 21.3324
+        unit: MPa
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 8862.09
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7633-V3
+  title: Rods too weak and too short
+  kind: hand_calculation
+  source: The warnings shear and embedment are given.
+  inputs:
+    permanent_load: 200 kip
+    rods: 2
+    rod_diameter: 0.75 in
+    tensile_strength: 60 ksi
+    concrete_strength: 3 ksi
+    horizontal_load: 40 kip
+    embedment_length: 8 in
+  expect:
+    warnings:
+    - embedment
+    - shear
+    results:
+      shear_ratio:
+        value: 2.64741
+        unit: '1'
+        rel_tol: 1.0e-05
+      embedment:
+        value: 758.917
+        unit: mm
+        rel_tol: 1.0e-05
+      embedment_ratio:
+        value: 3.73483
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 177.929
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 67.2086
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_stress:
+        value: 12.3071
+        unit: MPa
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 14457.4
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7633-V4
+  title: No seismic share
+  kind: boundary
+  source: 'k_EQ = 0: only H_u counts.'
+  inputs:
+    permanent_load: 100 kip
+    rods: 2
+    rod_diameter: 1 in
+    tensile_strength: 60 ksi
+    concrete_strength: 4 ksi
+    horizontal_load: 12 kip
+    seismic_coefficient: 0
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.446751
+        unit: '1'
+        rel_tol: 1.0e-05
+      embedment:
+        value: 128.067
+        unit: mm
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 53.3787
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 119.482
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_stress:
+        value: 16.4095
+        unit: MPa
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 3252.91
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7633-V5
+  title: No horizontal load at all
+  kind: reject
+  source: k_EQ = 0 and H_u = 0.
+  inputs:
+    permanent_load: 100 kip
+    rods: 2
+    rod_diameter: 1 in
+    tensile_strength: 60 ksi
+    concrete_strength: 4 ksi
+    seismic_coefficient: 0
+  expect_error: invalid_value

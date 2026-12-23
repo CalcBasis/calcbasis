@@ -1,0 +1,407 @@
+calculation: mechanical/G-7657
+cases:
+- id: G-7657-V1
+  title: 'Manual example: end weld of a cover plate, minimum life'
+  kind: published
+  source: 'FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture (2016), 8.3.3: factor
+    1.0018, 7.99 ksi and a minimum life of 42 years.'
+  inputs:
+    detail_constant: 127826693669.53864 MPa^3
+    fatigue_threshold: 2.6 ksi
+    life_factor: 1
+    life_level: minimum
+    single_lane_trucks: 850
+    trucks_per_day: 1000
+    traffic_growth: 0.02
+    age: 48
+    span: 65 ft
+    lanes: 2
+    estimate_factor: 1
+    load_path_members: 4
+    continuous: 'no'
+    route: major
+    member: longitudinal
+    permanent_compression: 0 ksi
+    stress_range: 4.56 ksi
+  expect:
+    warnings:
+    - life_used_up
+    results:
+      life:
+        value: 42.1991
+        unit: '1'
+        rel_tol: 1.0e-05
+      remaining_life:
+        value: -5.80086
+        unit: '1'
+        rel_tol: 1.0e-05
+      serviceability_index:
+        value: -0.0469869
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 3.07483
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 25.198
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 55.1206
+        unit: MPa
+        rel_tol: 1.0e-05
+      presence_factor:
+        value: 1.00183
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V2
+  title: 'Manual example: evaluation 2 life, updated without cracks'
+  kind: published
+  source: 'FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture (2016), 8.3.3 and 8.4.3.2.4:
+    57 years, updated to 64 years with a probability of 0.14. The remaining life is 16 years.'
+  inputs:
+    detail_constant: 127826693669.53864 MPa^3
+    fatigue_threshold: 2.6 ksi
+    life_factor: 1.6
+    life_level: evaluation_2
+    single_lane_trucks: 850
+    trucks_per_day: 1000
+    traffic_growth: 0.02
+    age: 48
+    span: 65 ft
+    lanes: 2
+    estimate_factor: 1
+    load_path_members: 4
+    continuous: 'no'
+    route: major
+    member: longitudinal
+    permanent_compression: 0 ksi
+    stress_range: 4.56 ksi
+    mean_life_factor: 1.9
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 56.9727
+        unit: '1'
+        rel_tol: 1.0e-05
+      remaining_life:
+        value: 8.97265
+        unit: '1'
+        rel_tol: 1.0e-05
+      serviceability_index:
+        value: 0.0726785
+        unit: '1'
+        rel_tol: 1.0e-05
+      updated_life:
+        value: 63.4777
+        unit: '1'
+        rel_tol: 1.0e-05
+      updated_remaining_life:
+        value: 15.4777
+        unit: '1'
+        rel_tol: 1.0e-05
+      updated_index:
+        value: 0.125369
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 3.07483
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 25.198
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 55.1206
+        unit: MPa
+        rel_tol: 1.0e-05
+      presence_factor:
+        value: 1.00183
+        unit: '1'
+        rel_tol: 1.0e-05
+      elapsed_probability:
+        value: 0.140844
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V3
+  title: 'Manual example: evaluation 1 life'
+  kind: published
+  source: 'FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture (2016), 8.3.3: 50 years.'
+  inputs:
+    detail_constant: 127826693669.53864 MPa^3
+    fatigue_threshold: 2.6 ksi
+    life_factor: 1.3
+    life_level: evaluation_1
+    single_lane_trucks: 850
+    trucks_per_day: 1000
+    traffic_growth: 0.02
+    age: 48
+    span: 65 ft
+    lanes: 2
+    estimate_factor: 1
+    load_path_members: 4
+    continuous: 'no'
+    route: major
+    member: longitudinal
+    permanent_compression: 0 ksi
+    stress_range: 4.56 ksi
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 50.1242
+        unit: '1'
+        rel_tol: 1.0e-05
+      remaining_life:
+        value: 2.12424
+        unit: '1'
+        rel_tol: 1.0e-05
+      serviceability_index:
+        value: 0.0172063
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 3.07483
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 25.198
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 55.1206
+        unit: MPa
+        rel_tol: 1.0e-05
+      presence_factor:
+        value: 1.00183
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V4
+  title: Measured stress range on a two-girder bridge
+  kind: hand_calculation
+  source: Constant traffic and a partial factor of 0.85.
+  inputs:
+    detail_constant: 360536828298.69867 MPa^3
+    fatigue_threshold: 4.5 ksi
+    life_factor: 1.2
+    life_level: evaluation_1
+    single_lane_trucks: 1500
+    trucks_per_day: 3000
+    traffic_growth: 0
+    age: 30
+    span: 150 ft
+    lanes: 2
+    estimate_factor: 0.85
+    load_path_members: 2
+    continuous: 'yes'
+    route: secondary
+    member: longitudinal
+    permanent_compression: 0 ksi
+    measured_range: 3.2 ksi
+    mean_life_factor: 1.6
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 119.807
+        unit: '1'
+        rel_tol: 1.0e-05
+      remaining_life:
+        value: 89.8072
+        unit: '1'
+        rel_tol: 1.0e-05
+      serviceability_index:
+        value: 0.569694
+        unit: '1'
+        rel_tol: 1.0e-05
+      updated_life:
+        value: 93.5042
+        unit: '1'
+        rel_tol: 1.0e-05
+      updated_remaining_life:
+        value: 63.5042
+        unit: '1'
+        rel_tol: 1.0e-05
+      updated_index:
+        value: 0.482632
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 1.56444
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 18.7537
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 48.5391
+        unit: MPa
+        rel_tol: 1.0e-05
+      elapsed_probability:
+        value: 0.00137271
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V5
+  title: Range below the threshold
+  kind: boundary
+  source: Warning infinite_life, no life is given.
+  inputs:
+    detail_constant: 1442147313194.7947 MPa^3
+    fatigue_threshold: 10 ksi
+    life_factor: 1
+    life_level: minimum
+    single_lane_trucks: 2000
+    trucks_per_day: 8000
+    traffic_growth: 0.02
+    age: 20
+    span: 180 ft
+    lanes: 4
+    estimate_factor: 1
+    load_path_members: 4
+    continuous: 'no'
+    route: major
+    member: longitudinal
+    permanent_compression: 0 ksi
+    stress_range: 3 ksi
+  expect:
+    warnings:
+    - infinite_life
+    results:
+      infinite_life_ratio:
+        value: 0.543439
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 17.1286
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 37.4688
+        unit: MPa
+        rel_tol: 1.0e-05
+      presence_factor:
+        value: 1.03512
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V6
+  title: Detail in permanent compression, long span
+  kind: boundary
+  source: Warnings outside_tested_range and no_net_tension.
+  inputs:
+    detail_constant: 721073656597.3973 MPa^3
+    fatigue_threshold: 7 ksi
+    life_factor: 1
+    life_level: minimum
+    single_lane_trucks: 2000
+    trucks_per_day: 8000
+    traffic_growth: 0.02
+    age: 20
+    span: 300 ft
+    lanes: 4
+    estimate_factor: 1
+    load_path_members: 4
+    continuous: 'no'
+    route: major
+    member: longitudinal
+    permanent_compression: 12 ksi
+    stress_range: 4 ksi
+  expect:
+    warnings:
+    - no_net_tension
+    - outside_tested_range
+    results:
+      infinite_life_ratio:
+        value: 1.04337
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 23.02
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 50.3562
+        unit: MPa
+        rel_tol: 1.0e-05
+      presence_factor:
+        value: 1.04337
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V7
+  title: Transverse member
+  kind: hand_calculation
+  source: No factor for trucks side by side.
+  inputs:
+    detail_constant: 1442147313194.7947 MPa^3
+    fatigue_threshold: 10 ksi
+    life_factor: 1.3
+    life_level: evaluation_1
+    single_lane_trucks: 1200
+    trucks_per_day: 2400
+    traffic_growth: 0.01
+    age: 25
+    span: 40 ft
+    lanes: 2
+    estimate_factor: 1
+    load_path_members: 3
+    continuous: 'no'
+    route: rural
+    member: transverse
+    permanent_compression: 0 ksi
+    stress_range: 6 ksi
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 92.0615
+        unit: '1'
+        rel_tol: 1.0e-05
+      remaining_life:
+        value: 67.0615
+        unit: '1'
+        rel_tol: 1.0e-05
+      serviceability_index:
+        value: 0.543198
+        unit: '1'
+        rel_tol: 1.0e-05
+      infinite_life_ratio:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_range:
+        value: 33.0948
+        unit: MPa
+        rel_tol: 1.0e-05
+      largest_range:
+        value: 72.395
+        unit: MPa
+        rel_tol: 1.0e-05
+      presence_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7657-V8
+  title: No stress range
+  kind: reject
+  source: Either a calculated or a measured range is needed.
+  inputs:
+    detail_constant: 127826693669.53864 MPa^3
+    fatigue_threshold: 2.6 ksi
+    life_factor: 1
+    life_level: minimum
+    single_lane_trucks: 850
+    trucks_per_day: 1000
+    traffic_growth: 0.02
+    age: 48
+    span: 65 ft
+    lanes: 2
+    estimate_factor: 1
+    load_path_members: 4
+    continuous: 'no'
+    route: major
+    member: longitudinal
+    permanent_compression: 0 ksi
+  expect_error: missing_input

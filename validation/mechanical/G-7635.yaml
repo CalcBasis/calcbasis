@@ -1,0 +1,426 @@
+calculation: mechanical/G-7635
+cases:
+- id: G-7635-V1
+  title: 'Manual example 1: deck plate at the rib weld'
+  kind: published
+  source: 'FHWA-IF-12-027, example 1, section 11.1.6: 2.25·1.15·21.6 = 55.9 MPa, below 69 MPa.'
+  inputs:
+    detail: rib_to_deck_weld
+    stress_max: 21.6 MPa
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.810616
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 55.89
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 21.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V2
+  title: 'Manual example 1: welded rib splice, printed result not reproduced'
+  kind: hand_calculation
+  source: 'FHWA-IF-12-027, example 1, section 11.1.6: 1.5·1.15·[12.97 − (−4.7)] = 34.3 MPa by the printed line.
+    The product is 30.5 MPa, so the printed value does not follow from the printed stresses.'
+  inputs:
+    detail: rib_splice_welded
+    stress_max: 12.97 MPa
+    stress_min: -4.7 MPa
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.631551
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 30.4808
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 48.2633
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 17.67
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V3
+  title: 'Manual example 1: rib at the floorbeam'
+  kind: published
+  source: 'FHWA-IF-12-027, example 1, section 11.1.6: extrapolated stress 22.86 MPa, factored 39.5 MPa.'
+  inputs:
+    detail: rib_at_floorbeam
+    stress_max: 19.1 MPa
+    stress_max_far: 11.59 MPa
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.571809
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 39.4249
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 22.855
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V4
+  title: 'Manual example 1: floorbeam at the rib'
+  kind: published
+  source: 'FHWA-IF-12-027, example 1, section 11.1.6: 6.72 and −9.7 MPa, factored 28.3 MPa.'
+  inputs:
+    detail: floorbeam_at_rib
+    stress_max: 5.82 MPa
+    stress_max_far: 4.02 MPa
+    stress_min: -8.97 MPa
+    stress_min_far: -7.52 MPa
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.410687
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 28.3159
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 16.415
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V5
+  title: 'Manual example 2: rib wall at the cut-out, finite life'
+  kind: published
+  source: 'FHWA-IF-12-027, example 2, section 11.2.5: 55.3 MPa, factored 47.7 MPa, resistance 47.7 MPa for 485 trucks
+    a day.'
+  inputs:
+    detail: rib_wall_at_cutout
+    stress_max: 44.9 MPa
+    stress_max_far: 24.1 MPa
+    trucks_per_day: 485
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 2.07533
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 0.999646
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 143.089
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 47.6962
+        unit: MPa
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 47.7131
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 55.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 13276900.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V6
+  title: 'Manual example 2: edge of the cut-out, finite life'
+  kind: published
+  source: 'FHWA-IF-12-027, example 2, section 11.2.5: stress range 75.7 MPa, factored 65.3 MPa, resistance 85.2
+    MPa.'
+  inputs:
+    detail: cutout_edge
+    stress_max: 0 MPa
+    stress_max_far: 0 MPa
+    stress_min: -60.2 MPa
+    stress_min_far: -29.2 MPa
+    trucks_per_day: 485
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 1.18371
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 0.766869
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 195.874
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 165.474
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 65.2913
+        unit: MPa
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 85.14
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 75.7
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 13276900.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V7
+  title: Bolted rib splice with heavy traffic
+  kind: hand_calculation
+  source: Category B, 100 years.
+  inputs:
+    detail: rib_splice_bolted
+    stress_max: 50 MPa
+    stress_min: -40 MPa
+    trucks_per_day: 3000
+    design_life: 100
+  expect:
+    warnings:
+    - overstressed
+    results:
+      infinite_life_ratio:
+        value: 1.40732
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 2.35267
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 155.25
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 110.316
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 77.625
+        unit: MPa
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 32.9945
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 109500000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V8
+  title: Deck splices
+  kind: hand_calculation
+  source: Category D, five cycles for each truck. Both checks fail.
+  inputs:
+    detail: deck_splice_in_plane
+    stress_max: 30 MPa
+    trucks_per_day: 1500
+  expect:
+    warnings:
+    - overstressed
+    results:
+      infinite_life_ratio:
+        value: 1.60836
+        unit: '1'
+        rel_tol: 1.0e-05
+      finite_life_ratio:
+        value: 1.70226
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 77.625
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 48.2633
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_finite:
+        value: 25.875
+        unit: MPa
+        rel_tol: 1.0e-05
+      finite_resistance:
+        value: 15.2004
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycles:
+        value: 205312000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V9
+  title: Deck splice, bending across the weld
+  kind: hand_calculation
+  source: Category C. The manual prints 40.0 MPa (section 11.1.6.3), 39.8 by the rounded stress.
+  inputs:
+    detail: deck_splice_out_of_plane
+    stress_max: 15.4 MPa
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.577939
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 39.8475
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 15.4
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V10
+  title: No allowance for finite life given
+  kind: hand_calculation
+  source: The warning no_infinite_life is given.
+  inputs:
+    detail: floorbeam_at_cutout
+    stress_max: 40 MPa
+  expect:
+    warnings:
+    - no_infinite_life
+    results:
+      infinite_life_ratio:
+        value: 1.50114
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 103.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V11
+  title: Compression only
+  kind: boundary
+  source: 'The largest stress is zero: the whole compression range counts.'
+  inputs:
+    detail: rib_at_floorbeam
+    stress_max: 0 MPa
+    stress_min: -20 MPa
+  expect:
+    no_warnings: true
+    results:
+      infinite_life_ratio:
+        value: 0.50038
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_infinite:
+        value: 34.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 68.9476
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7635-V12
+  title: No stress range
+  kind: reject
+  source: Both stresses are zero.
+  inputs:
+    detail: rib_to_deck_weld
+    stress_max: 0 MPa
+  expect_error: invalid_value
