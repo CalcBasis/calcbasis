@@ -1011,8 +1011,17 @@ CATALOG_CHANGES = {
     "mechanical/M-4023": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/M-4104": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 551},
+    ],
+    "mechanical/M-4105": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 551},
+    ],
     "mechanical/M-4106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/M-4108": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 551},
     ],
     "mechanical/M-4109": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},

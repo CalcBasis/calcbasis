@@ -204,6 +204,22 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "F_id": r"F_{id}",
+    "F_idT": r"F_{idT}",
+    "F_pT": r"F_{pT}",
+    "F_pkT": r"F_{pkT}",
+    "F_rT": r"F_{rT}",
+    "F_αT": r"F_{\alpha T}",
+    "F_β": r"F_{\beta}",
+    "F_βT": r"F_{\beta T}",
+    "f_HαT": r"f_{H\alpha T}",
+    "f_HβT": r"f_{H\beta T}",
+    "f_fαT": r"f_{f\alpha T}",
+    "f_fβT": r"f_{f\beta T}",
+    "f_id": r"f_{id}",
+    "f_idT": r"f_{idT}",
+    "f_pT": r"f_{pT}",
+    "f_uT": r"f_{uT}",
     "pv_max": r"pv_{max}",
     "u_pv": r"u_{pv}",
     "Δθ": r"\Delta \theta",
@@ -1644,6 +1660,22 @@ MACHINE = {
             "which quality the gear reaches. For the tooth thickness fit and the backlash take "
             "mechanical/M-4109. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4108": {
+        "group": "cylindrical-gears",
+        "slug": "m-4108-gear-blank-tolerances",
+        "featured_case": "M-4108-H1",
+        "guidance": (
+            "Use this when you draw a gear and need tolerances for the bore, the journals and the end faces. "
+            "Take the tooth tolerances from M-4104 first. A blank that is cheap to turn well saves money at "
+            "the teeth."
+        ),
+        "formulas_latex": [
+            r"\text{two short surfaces:} \quad t_o = \min \left( 0.04 \frac{L}{b} F_\beta, \; 0.1 F_p \right)",
+            r"\text{one long surface:} \quad t_z = \min \left( 0.04 \frac{L}{b} F_\beta, \; 0.1 F_p \right)",
+            r"t_r = \max \left( 0.15 \frac{L}{b} F_\beta, \; 0.3 F_p \right), \quad \lambda = \frac{L}{b}",
+            r"\text{short surface and face:} \quad t_o = 0.06 F_p, \; t_e = 0.06 \frac{D_d}{b} F_\beta, \; t_r = 0.3 F_p, \; t_a = 0.2 \frac{D_d}{b} F_\beta, \; \lambda = \frac{D_d}{b}",
+        ],
     },
     "mechanical/M-4109": {
         "group": "cylindrical-gears",
@@ -5535,6 +5567,41 @@ MACHINE = {
             r"h_c = m_n (h_a^* + x - k) + \frac{m_n z_v}{2} (1 - \cos \psi)",
             r"s_{cc} = s_n \cos^2 \alpha_n",
             r"h_{cc} = m_n (h_a^* + x - k) - \frac{s_{cc}}{2} \tan \alpha_n",
+        ],
+    },
+    "mechanical/M-4104": {
+        "group": "cylindrical-gears",
+        "slug": "m-4104-gear-flank-tolerances",
+        "featured_case": "M-4104-P1",
+        "guidance": (
+            "Use this when a drawing names a flank tolerance class after ISO 1328-1:2013 and you need the "
+            "permitted deviations, or to choose a class. A step of two classes doubles the tolerances. For "
+            "blank and bore go on with M-4108."
+        ),
+        "formulas_latex": [
+            r"d = \frac{m_n z}{\cos \beta}, \quad q = \sqrt{2}^{\,A - 5}",
+            r"f_{pT} = \left( 0.001 d + 0.4 m_n + 5 \right) q, \quad F_{pT} = \left( 0.002 d + 0.55 \sqrt{d} + 0.7 m_n + 12 \right) q",
+            r"f_{H\alpha T} = \left( 0.4 m_n + 0.001 d + 4 \right) q, \quad f_{f\alpha T} = \left( 0.55 m_n + 5 \right) q, \quad F_{\alpha T} = \sqrt{f_{H\alpha T}^2 + f_{f\alpha T}^2}",
+            r"f_{H\beta T} = \left( 0.05 \sqrt{d} + 0.35 \sqrt{b} + 4 \right) q, \quad f_{f\beta T} = \left( 0.07 \sqrt{d} + 0.45 \sqrt{b} + 4 \right) q, \quad F_{\beta T} = \sqrt{f_{H\beta T}^2 + f_{f\beta T}^2}",
+            r"F_{rT} = 0.9 F_{pT}, \quad f_{uT} = \sqrt{2} f_{pT}",
+            r"F_{pkT} = f_{pT} + \frac{4 k}{z} \left( 0.001 d + 0.55 \sqrt{d} + 0.3 m_n + 7 \right) q",
+        ],
+    },
+    "mechanical/M-4105": {
+        "group": "cylindrical-gears",
+        "slug": "m-4105-radial-composite-tolerance",
+        "featured_case": "M-4105-H1",
+        "guidance": (
+            "Use this for small gears that are checked by rolling them against a master gear. Enter the "
+            "measured values to see which class the gear reaches. The class numbers R30 to R50 have nothing "
+            "to do with the classes 1 to 11 of part 1."
+        ),
+        "formulas_latex": [
+            r"z_c = \min(z, 200), \quad d = \frac{m_n z}{\cos \beta}",
+            r"R_x = 5 \left( 1 - 1.12^{(1 - z_c) / 1.12} \right)",
+            r"F_0 = \left( \frac{0.08 z_c m_n}{\cos \beta} + 64 \right) 2^{(R - 44) / 4}, \quad f_0 = \frac{F_0}{2^{R_x / 4}}",
+            r"\frac{z_k}{z} \le \frac{2}{3}: \quad F_0 \left( (1 - u) 2^{-R_x / 4} + u \right), \quad u = \frac{1.5 (z_k - 1)}{z}",
+            r"F_{idT} = \operatorname{round}(F_0), \quad f_{idT} = \operatorname{round}(f_0)",
         ],
     },
     "mechanical/M-4201": {

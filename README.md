@@ -334,7 +334,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 403 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 406 open, more being added</summary>
 
 <br>
 
@@ -349,7 +349,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 34 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 37 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
