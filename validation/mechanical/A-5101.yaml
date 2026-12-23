@@ -1,0 +1,260 @@
+calculation: mechanical/A-5101
+cases:
+- id: A-5101-V1
+  title: One stiffener in the middle
+  kind: cross_check
+  source: Buckling load as the smallest value over all half wavelengths up to L of a strut on an elastic bed; χ
+    by bisection.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    length:
+      value: 3000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffeners: one
+    inertia:
+      value: 6000000.0
+      unit: mm**4
+    effective_area:
+      value: 9000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    edge_width:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 601.768474
+        unit: kN
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.9336441
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.23698856
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_resistance:
+        value: 484.749327
+        unit: kN
+        rel_tol: 1.0e-06
+      half_wavelength:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-5101-V2
+  title: Two stiffeners, long plate
+  kind: cross_check
+  source: Buckling load as the smallest value over all half wavelengths up to L of a strut on an elastic bed; χ
+    by bisection. The buckles are shorter than the plate.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    length:
+      value: 6000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffeners: two
+    inertia:
+      value: 6000000.0
+      unit: mm**4
+    effective_area:
+      value: 9000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    edge_width:
+      value: 300.0
+      unit: mm
+    net_area:
+      value: 7000.0
+      unit: mm**2
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 639.407133
+        unit: kN
+        rel_tol: 1.0e-06
+      column_resistance:
+        value: 512.293817
+        unit: kN
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 1624.0
+        unit: kN
+        rel_tol: 1.0e-06
+      half_wavelength:
+        value: 3600.81474
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-5101-V3
+  title: Many stiffeners with a moment in the plane
+  kind: cross_check
+  source: Buckling load as the smallest value over all half wavelengths up to L of a strut on an elastic bed; χ
+    by bisection.
+  inputs:
+    force:
+      value: 250.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffeners: multiple
+    inertia:
+      value: 6000000.0
+      unit: mm**4
+    effective_area:
+      value: 9000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    inplane_inertia:
+      value: 800000000.0
+      unit: mm**4
+    outer_distance:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 1165.58457
+        unit: kN
+        rel_tol: 1.0e-06
+      moment_resistance:
+        value: 191.332105
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-5101-B1
+  title: Plate as long as one buckle
+  kind: boundary
+  source: Both formulas give 2·√(c·E·I).
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    length:
+      value: 3365.29153725
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffeners: multiple
+    inertia:
+      value: 6000000.0
+      unit: mm**4
+    effective_area:
+      value: 9000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 732.038032
+        unit: kN
+        rel_tol: 1.0e-06
+      half_wavelength:
+        value: 3365.29154
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-5101-R1
+  title: Stiffener outside the plate
+  kind: reject
+  source: 1200 on 1000 mm.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffeners: one
+    inertia:
+      value: 6000000.0
+      unit: mm**4
+    effective_area:
+      value: 9000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    edge_width:
+      value: 1200.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-5101-R2
+  title: Place of the stiffener missing
+  kind: reject
+  source: One stiffener needs b_1.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 1000.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    stiffeners: one
+    inertia:
+      value: 6000000.0
+      unit: mm**4
+    effective_area:
+      value: 9000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: missing_input

@@ -1,0 +1,184 @@
+calculation: mechanical/A-6107
+cases:
+- id: A-6107-V1
+  title: Long joint with packing
+  kind: hand_calculation
+  source: 'L_j = 480 = 30·d: 1 − 15/200 = 0.925; t_p = 10: 144/158.'
+  inputs:
+    force:
+      value: 400.0
+      unit: kN
+    bolts:
+      value: 9
+      unit: '1'
+    diameter:
+      value: 16.0
+      unit: mm
+    joint_length:
+      value: 480.0
+      unit: mm
+    shear_resistance:
+      value: 60.0
+      unit: kN
+    bearing_resistance:
+      value: 75.0
+      unit: kN
+    packing:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      long_joint_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-06
+      packing_factor:
+        value: 0.911392405
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_shear:
+        value: 50.5822785
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 455.240506
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6107-V2
+  title: Single lap, one row
+  kind: hand_calculation
+  source: 1.5·290·16·5/1.25 = 27.84 kN.
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    bolts:
+      value: 2
+      unit: '1'
+    diameter:
+      value: 16.0
+      unit: mm
+    joint_length:
+      value: 0.0
+      unit: mm
+    shear_resistance:
+      value: 60.0
+      unit: kN
+    bearing_resistance:
+      value: 75.0
+      unit: kN
+    single_lap_one_row: 'yes'
+    thickness:
+      value: 5.0
+      unit: mm
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bearing_cap:
+        value: 27.84
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 55.68
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6107-B1
+  title: At 15 diameters
+  kind: boundary
+  source: No reduction yet; packing of d/3 does not count.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    bolts:
+      value: 4
+      unit: '1'
+    diameter:
+      value: 16.0
+      unit: mm
+    joint_length:
+      value: 240.0
+      unit: mm
+    shear_resistance:
+      value: 60.0
+      unit: kN
+    bearing_resistance:
+      value: 75.0
+      unit: kN
+    packing:
+      value: 5.33333333333
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      long_joint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      packing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6107-B2
+  title: Very long joint
+  kind: boundary
+  source: Never below 0.75.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    bolts:
+      value: 40
+      unit: '1'
+    diameter:
+      value: 16.0
+      unit: mm
+    joint_length:
+      value: 2000.0
+      unit: mm
+    shear_resistance:
+      value: 60.0
+      unit: kN
+    bearing_resistance:
+      value: 75.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      long_joint_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6107-R1
+  title: Plate thickness missing
+  kind: reject
+  source: A single lap joint needs it.
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    bolts:
+      value: 2
+      unit: '1'
+    diameter:
+      value: 16.0
+      unit: mm
+    joint_length:
+      value: 0.0
+      unit: mm
+    shear_resistance:
+      value: 60.0
+      unit: kN
+    bearing_resistance:
+      value: 75.0
+      unit: kN
+    single_lap_one_row: 'yes'
+  expect_error: missing_input

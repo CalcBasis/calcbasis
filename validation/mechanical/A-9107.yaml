@@ -1,0 +1,326 @@
+calculation: mechanical/A-9107
+cases:
+- id: A-9107-V1
+  title: Screw into a thick steel purlin
+  kind: hand_calculation
+  source: 't_s/t = 3: 1.5·200·1·6.3/1.25; α_L = 1 for 200 MPa; 0.95·360·√(27·6.3)/1.25; shear 380·20/1.25.'
+  inputs:
+    fastener: screw
+    support: steel
+    shear_force:
+      value: 0.5
+      unit: kN
+    tension_force:
+      value: 0.4
+      unit: kN
+    diameter:
+      value: 6.3
+      unit: mm
+    sheet_thickness:
+      value: 1.0
+      unit: mm
+    sheet_ultimate_strength:
+      value: 200.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 180.0
+      unit: MPa
+    support_thickness:
+      value: 3.0
+      unit: mm
+    support_ultimate_strength:
+      value: 360.0
+      unit: MPa
+    stress_area:
+      value: 20.0
+      unit: mm**2
+    head_diameter:
+      value: 22.0
+      unit: mm
+    span:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bearing_resistance:
+        value: 1.512
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_through:
+        value: 0.976
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_out:
+        value: 3.56835661
+        unit: kN
+        rel_tol: 1.0e-06
+      fastener_shear:
+        value: 6.08
+        unit: kN
+        rel_tol: 1.0e-06
+      fastener_tension:
+        value: 8.96
+        unit: kN
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.740523896
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.740523896
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9107-V2
+  title: Strong sheet, 3 m span, one screw beside the middle
+  kind: hand_calculation
+  source: α_L = 1.25 − 0.5 = 0.75, α_E = 0.9, α_M = 0.8, d_w = 16, f_u capped at 260.
+  inputs:
+    fastener: screw
+    support: timber
+    shear_force:
+      value: 0.0
+      unit: kN
+    tension_force:
+      value: 0.2
+      unit: kN
+    diameter:
+      value: 6.3
+      unit: mm
+    sheet_thickness:
+      value: 0.8
+      unit: mm
+    sheet_ultimate_strength:
+      value: 280.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 240.0
+      unit: MPa
+    stress_area:
+      value: 20.0
+      unit: mm**2
+    head_diameter:
+      value: 16.0
+      unit: mm
+    span:
+      value: 3.0
+      unit: m
+    washer: aluminium
+    position: quarter_point
+    flange_width:
+      value: 120.0
+      unit: mm
+  expect:
+    warnings:
+    - timber
+    results:
+      pull_through:
+        value: 0.467439671
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9107-V3
+  title: Sheet on sheet of the same thickness
+  kind: hand_calculation
+  source: 2.5·200·√(4.8)/1.25; rivet 38·4.8²/1.25 = 0.700 kN.
+  inputs:
+    fastener: blind_rivet
+    support: aluminium
+    shear_force:
+      value: 0.3
+      unit: kN
+    tension_force:
+      value: 0.0
+      unit: kN
+    diameter:
+      value: 4.8
+      unit: mm
+    sheet_thickness:
+      value: 1.0
+      unit: mm
+    sheet_ultimate_strength:
+      value: 200.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 180.0
+      unit: MPa
+    support_thickness:
+      value: 1.0
+      unit: mm
+    support_ultimate_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    warnings:
+    - fastener_shears
+    results:
+      bearing_resistance:
+        value: 0.876356092
+        unit: kN
+        rel_tol: 1.0e-06
+      fastener_shear:
+        value: 0.700416
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.428316886
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9107-V4
+  title: Rivet in tension
+  kind: hand_calculation
+  source: 2.35·1·1·180/1.25; 0.20·2·4.8·200/1.25; bearing halfway up to t_s/t = 2 (2/3).
+  inputs:
+    fastener: blind_rivet
+    support: aluminium
+    shear_force:
+      value: 0.0
+      unit: kN
+    tension_force:
+      value: 0.1
+      unit: kN
+    diameter:
+      value: 4.8
+      unit: mm
+    sheet_thickness:
+      value: 1.0
+      unit: mm
+    sheet_ultimate_strength:
+      value: 200.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 180.0
+      unit: MPa
+    support_thickness:
+      value: 2.0
+      unit: mm
+    support_ultimate_strength:
+      value: 240.0
+      unit: MPa
+    support_proof_strength:
+      value: 200.0
+      unit: MPa
+    head_diameter:
+      value: 9.5
+      unit: mm
+  expect:
+    warnings:
+    - fastener_shears
+    results:
+      pull_through:
+        value: 0.3384
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_out:
+        value: 0.3072
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 1.0601187
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.325520833
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9107-B1
+  title: Support 2.5 times as thick
+  kind: boundary
+  source: The full bearing resistance 1.5·f_u·t·d/γ_M3.
+  inputs:
+    fastener: screw
+    support: aluminium
+    shear_force:
+      value: 0.5
+      unit: kN
+    tension_force:
+      value: 0.0
+      unit: kN
+    diameter:
+      value: 6.3
+      unit: mm
+    sheet_thickness:
+      value: 1.0
+      unit: mm
+    sheet_ultimate_strength:
+      value: 200.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 180.0
+      unit: MPa
+    support_thickness:
+      value: 2.5
+      unit: mm
+    support_ultimate_strength:
+      value: 250.0
+      unit: MPa
+    stress_area:
+      value: 20.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      bearing_resistance:
+        value: 1.512
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9107-R1
+  title: Thin screw
+  kind: reject
+  source: 4.8 mm is below 5.5 mm.
+  inputs:
+    fastener: screw
+    support: aluminium
+    shear_force:
+      value: 0.5
+      unit: kN
+    tension_force:
+      value: 0.0
+      unit: kN
+    diameter:
+      value: 4.8
+      unit: mm
+    sheet_thickness:
+      value: 1.0
+      unit: mm
+    sheet_ultimate_strength:
+      value: 200.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 180.0
+      unit: MPa
+    support_thickness:
+      value: 2.0
+      unit: mm
+    support_ultimate_strength:
+      value: 250.0
+      unit: MPa
+    stress_area:
+      value: 12.0
+      unit: mm**2
+  expect_error: out_of_scope
+- id: A-9107-R2
+  title: Rivet in timber
+  kind: reject
+  source: Not possible.
+  inputs:
+    fastener: blind_rivet
+    support: timber
+    shear_force:
+      value: 0.1
+      unit: kN
+    tension_force:
+      value: 0.0
+      unit: kN
+    diameter:
+      value: 4.8
+      unit: mm
+    sheet_thickness:
+      value: 1.0
+      unit: mm
+    sheet_ultimate_strength:
+      value: 200.0
+      unit: MPa
+    sheet_proof_strength:
+      value: 180.0
+      unit: MPa
+  expect_error: out_of_scope

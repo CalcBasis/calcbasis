@@ -1,0 +1,175 @@
+calculation: mechanical/C-1203
+cases:
+- id: C-1203-V1
+  title: Row of 30 blows
+  kind: hand_calculation
+  source: 'FHWA GEC 12, Table 5-5: 35° to 40°; FHWA GEC 5, Table 34: 40° and 60 %; √(15.4·30) + 20 = 41.49°; tan
+    φ_S = (30/32.5)^0.34.'
+  inputs:
+    energy_count:
+      value: 30.0
+      unit: '1'
+    overburden:
+      value: 101.325
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      friction_low:
+        value: 35.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_high:
+        value: 40.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_meyerhof:
+        value: 40.0
+        unit: deg
+        rel_tol: 1.0e-06
+      relative_density:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      friction_hatanaka:
+        value: 41.4941853
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_schmertmann:
+        value: 44.2204576
+        unit: deg
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1203-V2
+  title: Clayey sand between two rows
+  kind: hand_calculation
+  source: 'N_60 = 20: Meyerhof 37.5 − 5, D_r 50 %. N_160 = 20·√2 = 28.28: 30 + 5·18.28/20.'
+  inputs:
+    energy_count:
+      value: 20.0
+      unit: '1'
+    overburden:
+      value: 50.6625
+      unit: kPa
+    soil: clayey
+  expect:
+    results:
+      friction_meyerhof:
+        value: 32.5
+        unit: deg
+        rel_tol: 1.0e-06
+      relative_density:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 28.2842712
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_low:
+        value: 34.5710678
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_high:
+        value: 39.5710678
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-1203-V3
+  title: Fine wet sand
+  kind: hand_calculation
+  source: 15 + (25 − 15)/2 = 20.
+  inputs:
+    energy_count:
+      value: 25.0
+      unit: '1'
+    overburden:
+      value: 101.325
+      unit: kPa
+    fine_saturated: 'yes'
+  expect:
+    results:
+      used_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_meyerhof:
+        value: 37.5
+        unit: deg
+        rel_tol: 1.0e-06
+      corrected_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1203-B1
+  title: Very loose sand
+  kind: boundary
+  source: 'Two blows: no angle after Meyerhof.'
+  inputs:
+    energy_count:
+      value: 2.0
+      unit: '1'
+    overburden:
+      value: 101.325
+      unit: kPa
+  expect:
+    warnings:
+    - very_loose
+    results:
+      friction_low:
+        value: 26.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_high:
+        value: 31.0
+        unit: deg
+        rel_tol: 1.0e-06
+      relative_density:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1203-B2
+  title: Above the tables
+  kind: boundary
+  source: '70 blows: last row.'
+  inputs:
+    energy_count:
+      value: 70.0
+      unit: '1'
+    overburden:
+      value: 101.325
+      unit: kPa
+  expect:
+    warnings:
+    - above_table
+    results:
+      friction_low:
+        value: 38.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_high:
+        value: 43.0
+        unit: deg
+        rel_tol: 1.0e-06
+      friction_meyerhof:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      relative_density:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1203-R1
+  title: No blows
+  kind: reject
+  source: Zero count.
+  inputs:
+    energy_count:
+      value: 0.0
+      unit: '1'
+    overburden:
+      value: 101.325
+      unit: kPa
+  expect_error: out_of_scope

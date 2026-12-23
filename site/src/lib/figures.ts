@@ -10,15 +10,18 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'crane-equalizer' | 'crane-gantry-frame' | 'crane-overhang-girder' | 'crane-lattice-boom' | 'crane-boom-overlap' | 'crane-luffing-cylinder' | 'crane-a-frame' | 'crane-wall-jib' | 'crane-mast-panel' | 'crane-mast-ties' | 'crane-tie-rods' | 'crane-crawler-pressure' | 'crane-tandem-lift' | 'crane-cableway' | 'crane-travel-inertia' | 'crane-slewing' | 'crane-stress' | 'crane-weld-joint' | 'crane-fatigue' | 'crane-panel' | 'crane-strut' | 'crane-built-up' | 'crane-taper' | 'crane-box-stress' | 'crane-wheel-spread' | 'crane-rail-diaphragms' | 'crane-wheel-base' | 'crane-end-carriage' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'footing-pressure' | 'footing-depth' | 'rock-footing' | 'weak-layer' | 'plain-footing' | 'wall-footing' | 'footing-punch' | 'footing-shear' | 'footing-moment' | 'footing-bars' | 'footing-details'
+  | 'building-on-layers' | 'frame-settlement' | 'combined-footing' | 'strip-beam' | 'strip-section' | 'tie-beam' | 'socket-footing' | 'starter-bars' | 'embedded-plate' | 'slab-bars' | 'pad-shear' | 'column-dowels' | 'footing-bar-end' | 'punching-moment' | 'inclined-footing' | 'pressure-settlement' | 'tilted-footing' | 'base-depth' | 'frost-depth' | 'rebar-section' | 'slab-shear' | 'local-pressure' | 'rebar-anchorage' | 'phase-block' | 'plasticity-scale' | 'blow-count' | 'oedometer-curve' | 'soil-modulus' | 'bearing-failure' | 'seismic-footing' | 'liquefaction-layers' | 'soil-column' | 'point-load' | 'stress-below' | 'load-spread' | 'settlement-layers' | 'neighbour-footings' | 'settlement-dish' | 'strain-influence' | 'clay-layer' | 'footing-weight' | 'column-loads' | 'round-base' | 'ring-base' | 'octagon-base' | 'effective-area' | 'lift-off' | 'footing-forces' | 'slope-edge' | 'uplift-cone' | 'floating-basement' | 'top-bars'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'thrust-ball-slip' | 'track-roller-stud' | 'bearing-heat-out' | 'bearing-heat-balance' | 'speed-over-load' | 'spline-shaft-torsion' | 'gear-in-oil' | 'tooth-single-contact' | 'scuffing-bell' | 'chain-two-wheels' | 'chain-rating-tent' | 'chain-oil-supply' | 'hardened-depth' | 'shaft-cross-hole' | 'gradient-at-notch' | 'rough-profile' | 'two-notches' | 'key-flanks' | 'helical-pair-forces' | 'tooth-root-bending' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
+  | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
@@ -44,6 +47,26 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b_haz', t1: 't_1', t2: 't_2', e: 'e' },
     caption: 'The hatched metal has lost strength. The width counts from the face of the upright plate, not from the edge of the weld.',
   },
+  'mechanical/A-1204': {
+    figure: 'alu-haz', title: 'Reach of the soft zone',
+    labels: { b: 'b_haz' },
+    caption: 'The hatched metal is softened by the heat of the weld. It reaches the same distance in every direction.',
+  },
+  'mechanical/A-1208': {
+    figure: 'alu-weld-section', title: 'Soft zones in the section',
+    labels: { h: 'h', yc: 'y_c', yi: 'y_i', hi: 'h_i', bi: 'b_i' },
+    caption: 'The hatched zones beside the welds count with a smaller thickness. The dashed line is the centroid of the gross section.',
+  },
+  'mechanical/A-1302': {
+    figure: 'alu-curve', title: 'Stress-strain curve',
+    labels: { s: 'σ', fo: 'f_o', eo: 'ε_o', E: 'E', Et: 'E_t' },
+    caption: 'The curve starts with the slope E and bends smoothly. At the proof strength the lasting strain is 0.2 %.',
+  },
+  'mechanical/A-1402': {
+    figure: 'alu-channel', title: 'Shear centre of a channel',
+    labels: { e: 'e' },
+    caption: 'The shear centre S lies behind the web, away from the centroid O. A load through S bends the beam without twisting it.',
+  },
   'mechanical/A-1501': {
     figure: 'alu-plates', title: 'Width and thickness of a plate',
     labels: { b: 'b', t: 't' },
@@ -53,6 +76,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pipe-section', title: 'Section of the tube',
     labels: { D: 'D', t: 't' },
     caption: 'The outside diameter counts.',
+  },
+  'mechanical/A-1504': {
+    figure: 'alu-ribs', title: 'Lip and rib of a part',
+    labels: { b: 'b', t: 't', c: 'c' },
+    caption: 'On the left a lip at the free edge, on the right a rib between two held edges. The height counts from the inner face.',
+  },
+  'mechanical/A-1505': {
+    figure: 'pipe-section', title: 'Section of the tube',
+    labels: { D: 'D_o', t: 't' },
+    caption: 'The slenderness uses the diameter at the middle of the wall.',
   },
   'mechanical/A-1601': {
     figure: 'alu-plates', title: 'Plates that can buckle locally',
@@ -64,6 +97,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', hi: 'σ_max', lo: 'σ_min', t: 't' },
     caption: 'Compression counts as positive. Here the lower edge is in tension, so the stress ratio is negative.',
   },
+  'mechanical/A-1603': {
+    figure: 'alu-ribs', title: 'Lip and rib of a plate',
+    labels: { b: 'b', t: 't', c: 'c' },
+    caption: 'On the left a lip at the free edge, on the right a rib between two held edges. The height counts from the face of the plate.',
+  },
+  'mechanical/A-2006': {
+    figure: 'alu-stagger', title: 'Zigzag line through staggered holes',
+    labels: { s: 's_k', p: 'p_k', d: 'd' },
+    caption: 'The plate can tear along the dashed line. Each slanting step wins back some area.',
+  },
   'mechanical/A-2102': {
     figure: 'column-buckling', title: 'Column in axial compression',
     labels: { Le: 'l_0x', N: 'N' },
@@ -73,6 +116,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-channel', title: 'Centroid and shear centre of a channel',
     labels: { y0: 'y_0', far: 'y_max', near: 'y_min' },
     caption: 'The force acts at the centroid O. The section twists about the shear centre S, which lies outside the web. The y-axis is the axis of symmetry.',
+  },
+  'mechanical/A-2104': {
+    figure: 'column-buckling', title: 'Buckling length of the strut',
+    labels: { Le: 'l_0' },
+    caption: 'With both ends pinned the buckling length is the full length. A welded end counts as pinned.',
+  },
+  'mechanical/A-2106': {
+    figure: 'alu-truss-lengths', title: 'Side supports of the chord',
+    labels: { l: 'l', l1: 'l_1', N1: 'N_1', N2: 'N_2' },
+    caption: 'The chord is held sideways at the marked joints, two panels apart. In the plane of the truss it buckles between the joints.',
+  },
+  'mechanical/A-2203': {
+    figure: 'column-buckling', title: 'Strut in compression',
+    labels: { Le: 'L_cr', N: 'N_Ed' },
+    caption: 'The buckling length is the distance between the points where the buckled shape has no bending.',
+  },
+  'mechanical/A-2501': {
+    figure: 'alu-built-up', title: 'Built-up columns',
+    labels: { N: 'N_Ed', h0: 'h_0', a: 'a' },
+    caption: 'This calculation is for the laced column on the left. The panel of a zigzag lacing runs over two diagonals.',
+  },
+  'mechanical/A-2502': {
+    figure: 'alu-built-up', title: 'Built-up columns',
+    labels: { N: 'N_Ed', h0: 'h_0', a: 'a' },
+    caption: 'This calculation is for the battened column on the right. Its chords bend between the plates.',
   },
   'mechanical/A-3003': {
     figure: 'alu-load-height', title: 'Height of the load',
@@ -84,15 +152,150 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Lb: 'l' },
     caption: 'Seen from above. The supports of the beam and all side supports count as points that hold the flange.',
   },
+  'mechanical/A-3102': {
+    figure: 'beam-ltb', title: 'Beam that buckles sideways',
+    labels: {},
+    caption: 'The flange in compression moves sideways and the section twists.',
+  },
+  'mechanical/A-3103': {
+    figure: 'alu-load-height', title: 'Height of the load',
+    labels: { zg: 'z_g' },
+    caption: 'A load above the shear centre helps the beam to twist. Below it, the load holds the beam back.',
+  },
+  'mechanical/A-3104': {
+    figure: 'beam-ltb', title: 'Beam that buckles sideways',
+    labels: { Lb: 'l_c' },
+    caption: 'The sideways bow is largest in the middle between the braces. A weld across the beam does most harm there.',
+  },
+  'mechanical/A-3106': {
+    figure: 'alu-shear-lag', title: 'Stress across a wide flange',
+    labels: { b0: 'b_0', beff: 'b_eff' },
+    caption: 'The stress falls away from the web. The dashed box with the full stress carries the same force as the curve.',
+  },
   'mechanical/A-3401': {
     figure: 'built-up-beam', title: 'Shear in the web',
     labels: { V: 'V', Q: 'S' },
     caption: 'S is the first moment of the area above the neutral axis. The shear stress is largest there.',
   },
+  'mechanical/A-3402': {
+    figure: 'built-up-beam', title: 'Shear in the web',
+    labels: { V: 'V_Ed' },
+    caption: 'The web carries nearly all of the shear force.',
+  },
+  'mechanical/A-3501': {
+    figure: 'alu-web-load', title: 'Web under a point load',
+    labels: { F: 'F_Ed', ss: 's_s', hw: 'h_w', tw: 't_w', tf: 't_f', bf: 'b_f' },
+    caption: 'The flange spreads the force into the web. A thin web folds sideways below it.',
+  },
+  'mechanical/A-4002': {
+    figure: 'column-buckling', title: 'Member in compression and bending',
+    labels: { Le: 'l_0x', N: 'N' },
+    caption: 'The force acts on the bent member and raises the moment. The buckling length is the one in the plane of bending.',
+  },
+  'mechanical/A-4102': {
+    figure: 'i-section', title: 'Section with two equal flanges',
+    labels: { h: 'h', b: 'b_f', tf: 't_f', tw: 't_w' },
+    caption: 'The shear force acts in the web. Above half of the shear resistance the web counts with less strength.',
+  },
+  'mechanical/A-4103': {
+    figure: 'column-buckling', title: 'Member in compression and bending',
+    labels: { N: 'N_Ed' },
+    caption: 'The axial force acts on the bent member and raises the moment.',
+  },
+  'mechanical/A-5001': {
+    figure: 'alu-plates', title: 'Plates held along one or two edges',
+    labels: { b: 'b', t: 't' },
+    caption: 'On the left an outstand held along one edge, on the right a wall held along both edges.',
+  },
+  'mechanical/A-5101': {
+    figure: 'alu-rib-plate', title: 'Plate with ribs along the force',
+    labels: { N: 'N_Ed', L: 'L', b: 'b', t: 't' },
+    caption: 'The ribs act as columns. The plate between them holds them back when they start to bow.',
+  },
+  'mechanical/A-5104': {
+    figure: 'alu-rib-plate', title: 'Plate with ribs along the force',
+    labels: { L: 'L', b: 'b', t: 't' },
+    caption: 'The panel is stiff along the ribs and soft across them. A hollow or corrugated panel is stiff in the same direction.',
+  },
+  'mechanical/A-5201': {
+    figure: 'alu-girder', title: 'Plate girder',
+    labels: { hw: 'h_w', tw: 't_w', bf: 'b_f1', tf: 't_f1' },
+    caption: 'The upper flange is the pressed one. Stiffeners divide the web into bays.',
+  },
+  'mechanical/A-5203': {
+    figure: 'alu-girder', title: 'Plate girder with stiffeners',
+    labels: { a: 'a', hw: 'h_w', tw: 't_w', bf: 'b_f', tf: 't_f' },
+    caption: 'Shear folds the web along the dashed lines. The bands between the folds then work in tension.',
+  },
+  'mechanical/A-5204': {
+    figure: 'alu-web-load', title: 'Web under a point load',
+    labels: { F: 'F_Ed', ss: 's_s', hw: 'h_w', tw: 't_w', tf: 't_f', bf: 'b_f' },
+    caption: 'The flange spreads the force into the web. A rib along the web, not drawn here, keeps the web below the load from folding.',
+  },
+  'mechanical/A-5206': {
+    figure: 'alu-girder', title: 'Plate girder',
+    labels: { a: 'a', hw: 'b_w', tw: 't_w' },
+    caption: 'The pressed flange pushes on the web as the girder bends. Stiffeners hold the web straight.',
+  },
+  'mechanical/A-5301': {
+    figure: 'alu-girder', title: 'Stiffeners across the web',
+    labels: { a: 'a', hw: 'h_w', tw: 't_w' },
+    caption: 'The stiffeners stop the folds of the web and carry the upright part of the tension bands.',
+  },
   'mechanical/A-6001': {
     figure: 'lap-shear', title: 'Bolt or rivet in shear',
     labels: { F: 'N_v', d: 'd', t: 't_s' },
     caption: 'With one shear plane the thinner of the two parts counts for bearing.',
+  },
+  'mechanical/A-6005': {
+    figure: 'lap-shear', title: 'Bolt in shear and bearing',
+    labels: { F: 'N_v', d: 'd', t: 't_s' },
+    caption: 'With one shear plane the thinner of the two parts counts for bearing.',
+  },
+  'mechanical/A-6007': {
+    figure: 'hole-pattern', title: 'Distances of the holes',
+    labels: { e1: 'e_1', e2: 'e_2', p1: 's_1', p2: 's_2', d0: 'd_0' },
+    caption: 'Distances with index 1 run along the force, those with index 2 across it.',
+  },
+  'mechanical/A-6008': {
+    figure: 'fillet-section', title: 'Leg of the fillet weld',
+    labels: { leg: 'h_f' },
+    caption: 'The leg must not be small against the thinner plate, or the weld does not fuse well.',
+  },
+  'mechanical/A-6101': {
+    figure: 'lap-shear', title: 'Bolt in shear and bearing',
+    labels: { F: 'F_v', d: 'd', t: 't' },
+    caption: 'With one shear plane the thinner part counts for bearing.',
+  },
+  'mechanical/A-6103': {
+    figure: 'hole-pattern', title: 'Distances of the holes',
+    labels: { e1: 'e_1', e2: 'e_2', p1: 'p_1', p2: 'p_2', d0: 'd_0' },
+    caption: 'Distances with index 1 run along the force, those with index 2 across it.',
+  },
+  'mechanical/A-6105': {
+    figure: 'lap-shear', title: 'Bolt that clamps two plates',
+    labels: { F: 'F_v' },
+    caption: 'Friction between the plates carries the force, so the bolt itself is not sheared as long as nothing slips.',
+  },
+  'mechanical/A-6106': {
+    figure: 'block-shear', title: 'Block that tears out',
+    labels: { Ant: 'A_nt', Anv: 'A_nv', N: 'V_Ed' },
+    caption: 'The metal tears across the last holes and shears along the lines of bolts.',
+  },
+  'mechanical/A-6107': {
+    figure: 'lap-shear', title: 'Lap joint with one bolt',
+    labels: { F: 'F_Ed', d: 'd', t: 't' },
+    caption: 'In a single lap the two forces do not lie on one line, so the joint tilts and the bolt is pulled as well.',
+  },
+  'mechanical/A-6108': {
+    figure: 'alu-pin', title: 'Pin with three plates',
+    labels: { F: 'F_Ed', d: 'd', t1: 't_1', t2: 't_2', e: 'e' },
+    caption: 'The pin bends between the plates. Wide gaps and thick plates make the moment larger.',
+  },
+  'mechanical/A-6110': {
+    figure: 't-stub', title: 'T-stub in tension',
+    labels: { T: 'F_Ed', B: 'B_u', q: 'Q', a: 'e', b: 'm', t: 't_f' },
+    caption: 'The plate bends and its edges press on the support. Q is the sum of the forces at both edges.',
   },
   'mechanical/A-6401': {
     figure: 'butt-weld', title: 'Forces on the butt weld',
@@ -108,6 +311,111 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-haz', title: 'Where the soft metal can break',
     labels: { leg: 'h_f', t1: 't', N: 'N' },
     caption: 'The dashed line 1 is the section through the plate at the weld toe. Line 2 is the leg face where the weld joins the plate.',
+  },
+  'mechanical/A-6405': {
+    figure: 'butt-weld', title: 'Forces on the butt weld',
+    labels: { t: 't', L: 'L_w', N: 'N_Ed', V: 'V_Ed' },
+    caption: 'One force acts across the weld, the other along it.',
+  },
+  'mechanical/A-6406': {
+    figure: 'fillet-stress', title: 'Stresses on the throat',
+    labels: { sigma_perp: 'σ_⊥', tau_perp: 'τ_⊥', tau_par: 'τ_∥' },
+    caption: 'The forces are resolved on the throat, the smallest section of the weld.',
+  },
+  'mechanical/A-6407': {
+    figure: 'alu-haz', title: 'Where the soft metal can break',
+    labels: { leg: 'g', N: 'N_Ed' },
+    caption: 'The soft metal can break through the plate at the weld toe or along the leg of the weld.',
+  },
+  'mechanical/A-7001': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'On logarithmic axes the curve is a straight line. Plain members have the same slope on both sides of the limit, so there the bend disappears.',
+  },
+  'mechanical/A-7002': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'The category is the stress range that the detail stands for two million cycles. Beyond the limit the curve is flatter.',
+  },
+  'mechanical/A-7003': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'The category is the stress range that the joint stands for two million cycles. Beyond the limit the curve is flatter.',
+  },
+  'mechanical/A-7004': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'The category is the stress range that the flange stands for two million cycles. Beyond the limit the curve is flatter.',
+  },
+  'mechanical/A-7005': {
+    figure: 'lap-shear', title: 'Plates at the bolt',
+    labels: { F: 'Δ N' },
+    caption: 'The force in the plates goes up and down. With preload it passes by friction, without preload through the bolt. The sketch shows one lap.',
+  },
+  'mechanical/A-7006': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1' },
+    caption: 'Read from the stress range to the number of cycles, or back. Below the cut-off limit a cycle does no damage.',
+  },
+  'mechanical/A-7013': {
+    figure: 'bonded-lap', title: 'Glued lap joint',
+    labels: { F: 'Δ q', l: 'L', t: 't' },
+    caption: 'The glue at the ends of the lap carries most of the force. The sketch shows one lap and a scarf joint. This check is for plates glued on both sides, taken one bond line at a time.',
+  },
+  'mechanical/A-8001': {
+    figure: 'alu-hot-strength', title: 'Strength over the temperature',
+    labels: { f: 'f_o', h: 'f_o,θ', T: 'θ_al' },
+    caption: 'Up to about 100 °C little changes. Then the strength falls quickly, and at 550 °C nothing is left.',
+  },
+  'mechanical/A-8101': {
+    figure: 'alu-fire-heating', title: 'Fire and metal',
+    labels: { g: 'θ_g', a: 'θ_al', cr: 'θ_cr', tcr: 't_cr', t: 't' },
+    caption: 'The metal follows the hot gas. The time to the critical temperature is the fire resistance.',
+  },
+  'mechanical/A-8102': {
+    figure: 'alu-fire-heating', title: 'Fire and insulated metal',
+    labels: { g: 'θ_g', a: 'θ_al', cr: 'θ_cr', tcr: 't_cr', t: 't' },
+    caption: 'The protection slows the heat down. The time to the critical temperature is the fire resistance.',
+  },
+  'mechanical/A-8103': {
+    figure: 'alu-fire-section', title: 'Outline and box',
+    labels: { b: 'b', h: 'h' },
+    caption: 'The fire heats the whole outline of a bare section. The dashed box is the surface of a casing, and also the part of the outline that the fire can see.',
+  },
+  'mechanical/A-8204': {
+    figure: 'column-buckling', title: 'Column in a fire',
+    labels: { N: 'N_fi,Ed' },
+    caption: 'The hot column bows sideways under a lower force than the cold one.',
+  },
+  'mechanical/A-9001': {
+    figure: 'alu-ribs', title: 'Lip and rib of a flange',
+    labels: { b: 'b', t: 't', c: 'c' },
+    caption: 'On the left a flange at one web with a lip, on the right a flange between two webs with a rib.',
+  },
+  'mechanical/A-9002': {
+    figure: 'alu-panel', title: 'Pitch of the panel',
+    labels: { B: 'B' },
+    caption: 'All moments and section moduli belong to one pitch.',
+  },
+  'mechanical/A-9003': {
+    figure: 'alu-panel', title: 'Web of the panel',
+    labels: { h: 'h', theta: 'θ', t: 't' },
+    caption: 'The height of the web runs along its slope, between the bends.',
+  },
+  'mechanical/A-9004': {
+    figure: 'alu-panel', title: 'Web of the panel over a support',
+    labels: { theta: 'θ', t: 't' },
+    caption: 'The support force passes through the webs. Steep webs carry more.',
+  },
+  'mechanical/A-9005': {
+    figure: 'alu-clip', title: 'Clip of a standing seam roof',
+    labels: { t1: 't_1', t2: 't_2', H: 'H', Ls: 'L_s' },
+    caption: 'On the left the clip seen along the seam, on the right from the side.',
+  },
+  'mechanical/A-9107': {
+    figure: 'alu-sheet-screw', title: 'Screw through the sheet',
+    labels: { Ft: 'F_t,Ed', Fv: 'F_v,Ed', t: 't', ts: 't_s', dw: 'd_w', d: 'd' },
+    caption: 'Wind suction lifts the sheet. It can tear over the washer, or the screw can come out of the support.',
   },
   'mechanical/D-1001': {
     figure: 'humidity-chart', title: 'State of humid air',
@@ -138,6 +446,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'air-coil', title: 'Humidifier in a duct',
     labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', ms: 'm_w' },
     caption: 'Steam brings its own heat and hardly changes the temperature. Water takes its heat from the air and cools it.',
+  },
+  'mechanical/D-1103': {
+    figure: 'sorption-curve', title: 'Grain in balance with air',
+    labels: { X: 'X_e', h: 'φ_e', t: 't' },
+    caption: 'The grain dries only down to the curve. In warmer air of the same humidity it holds less water.',
   },
   'mechanical/D-1105': {
     figure: 'board-shrink', title: 'Board before and after drying',
@@ -178,6 +491,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'evaporator-train', title: 'Vapour heats the next effect',
     labels: { tS: 't_S', t1: 't_1', t2: 't_2', t3: 't_3', tC: 't_C' },
     caption: 'The temperature falls from effect to effect. The one with the poorest heat transfer takes the largest step.',
+  },
+  'mechanical/D-2105': {
+    figure: 'cost-curves', title: 'Cost over the number of effects',
+    labels: { Cf: 'C_f', Cs: 'C_s', Cy: 'C_y', ne: 'n_e' },
+    caption: 'Each further effect saves less steam than the one before, while the plant gets dearer.',
   },
   'mechanical/D-2106': {
     figure: 'evaporator-train', title: 'Several effects',
@@ -238,6 +556,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'submerged-heater', title: 'Heater below the level',
     labels: { H: 'H', p: 'p', t1: 't_1', t2: 't_2', p2: 'p_2', L: 'L_t', u: 'u', Qc: 'Q_c', hp: 'h_p' },
     caption: 'The liquid column raises the pressure at the top of the heater, so the hot liquor boils only after it has reached the vessel.',
+  },
+  'mechanical/D-2405': {
+    figure: 'calandria', title: 'Side view and tube sheet',
+    labels: { l: 'l', Ds: 'D_s', Dd: 'D_d', n: 'n_t' },
+    caption: 'The liquid boils up through the tubes and flows back through the wide downtake in the middle.',
+  },
+  'mechanical/D-2408': {
+    figure: 'calandria', title: 'Vapour space over the tubes',
+    labels: { V: 'V', D: 'D', ua: 'u_a', h: 'h_v', Ds: 'D_s' },
+    caption: 'The slower the vapour rises, the more of its drops fall back into the liquid.',
   },
   'mechanical/D-2409': {
     figure: 'evaporator-body', title: 'Droplets in the vapour',
@@ -404,6 +732,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { G1: 'G_1', t1: 't_1', t0: 't_0', Gl: 'G_l', G2: 'G_2', t2: 't_2', q1: 'q_1', ql: 'q_l', mv: 'm_v' },
     caption: 'The exhaust holds the water of the product. Its humidity tells how much air there is, and the rest leaked in.',
   },
+  'mechanical/D-4201': {
+    figure: 'rotary-dryer', title: 'Gas against material in the shell',
+    labels: { G2: 'G', t2: 't_G', D: 'D' },
+    caption: 'The shell must be wide enough that the gas does not carry fine material out.',
+  },
+  'mechanical/D-4202': {
+    figure: 'rotary-dryer', title: 'Heat passes in the whole volume',
+    labels: { G2: 'G_c', D: 'D', L: 'L', Ua: 'U_a' },
+    caption: 'The raining material takes up the heat, so the coefficient counts per volume of the shell.',
+  },
+  'mechanical/D-4203': {
+    figure: 'rotary-dryer', title: 'Three zones of the shell',
+    labels: { F: 'L_s', G2: 'G', t2: 't_G2', t1: 't_G1', tS1: 't_S1', tS2: 't_S2', n1: 'n_1', n2: 'n_2', n3: 'n_3', tA: 't_A', tB: 't_B', L: 'L' },
+    caption: 'From the left: the feed warms up, the water evaporates, the dry product heats up.',
+  },
+  'mechanical/D-4204': {
+    figure: 'rotary-dryer', title: 'Way of the material',
+    labels: { F: 'L_s', G2: 'G_c', L: 'L', D: 'D', N: 'N', S: 'S' },
+    caption: 'Each turn lifts the material and drops it a little further down the slope. Gas against it holds it back.',
+  },
+  'mechanical/D-4205': {
+    figure: 'rotary-dryer', title: 'Material in the shell',
+    labels: { F: 'L_s', L: 'L', D: 'D', y: 'y_f' },
+    caption: 'The longer the material stays, the more of the shell it fills.',
+  },
+  'mechanical/D-4206': {
+    figure: 'rotary-flights', title: 'Lifting flights',
+    labels: { D: 'D', h: 'h_f', s: 's_f', n: 'n_f', N: 'N', u: 'u_r' },
+    caption: 'The flights take material from the bottom and let it rain through the gas on the way over the top.',
+  },
+  'mechanical/D-4207': {
+    figure: 'rotary-flights', title: 'Loads of the drive',
+    labels: { N: 'N', D: 'D', ml: 'm_l', Dr: 'D_g', P: 'P' },
+    caption: 'Most of the power lifts the material, the rest overcomes the friction of the rings on their rollers.',
+  },
   'mechanical/D-4210': {
     figure: 'steam-tube-dryer', title: 'Drum with steam tubes',
     labels: { F: 'F_1', mv: 'm_v', tv: 't_v', S: 'S', tS: 't_S', Lt: 'L_t', da: 'd_a' },
@@ -448,6 +811,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'paddle-dryer', title: 'Bed in a heated vessel',
     labels: { yf: 'y_f', hb: 'h_b', di: 'd_i', L: 'L', p: 'p', tW: 't_W', tv: 't_v' },
     caption: 'Only the wall below the bed passes heat to the product. The vacuum lets the water boil at a low temperature.',
+  },
+  'mechanical/D-4505': {
+    figure: 'drum-pair', title: 'Film on two hot drums',
+    labels: { F: 'F', tF: 't_F', mv: 'm_v', tS: 't_s', tv: 't_v', D: 'D', N: 'N', d: 'δ_f' },
+    caption: 'The feed dries within less than one turn and a knife scrapes the dry film off.',
   },
   'mechanical/D-4601': {
     figure: 'desiccant-wheel', title: 'Wheel between two air streams',
@@ -2849,15 +3217,190 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P1: 'P_1', W: 'W', A: 'A' },
     caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
   },
+  'mechanical/C-1001': {
+    figure: 'building-on-layers', title: 'Building on the main bearing layer',
+    labels: { n: 'n_s', f: 'f_ak', i: 'i_s' },
+    caption: 'The storeys, the capacity f_ak of the bearing layer and the slope i_s of the layers decide.',
+  },
+  'mechanical/C-1005': {
+    figure: 'footing-weight', title: 'Footing, soil and water',
+    labels: { d: 'd', hw: 'h_w', A: 'A', G: 'G_k', U: 'U' },
+    caption: 'The soil straight above the base counts as weight. The water pushes from below as far as the base lies under the water table.',
+  },
+  'mechanical/C-1006': {
+    figure: 'column-loads', title: 'Loads moved to the middle of the base',
+    labels: { F: 'F', H: 'H_x', M: 'M_x', h: 'h', a: 'a_x', e: 'e_x', N: 'N', G: 'G' },
+    caption: 'All loads together act like one force N at the distance e from the middle of the base.',
+  },
+  'mechanical/C-1007': {
+    figure: 'base-depth', title: 'Tall building beside an old footing',
+    labels: { H: 'H_g', d: 'd', dn: 'd_n', df: 'd_f' },
+    caption: 'A tall building goes deep into the ground so that it cannot tip or slide. The old footing beside it lies higher.',
+  },
+  'mechanical/C-1008': {
+    figure: 'frost-depth', title: 'Footing in ground that freezes',
+    labels: { zd: 'z_d', dm: 'd_min', hm: 'h_max' },
+    caption: 'The soil freezes from the top. Frozen soil below the base can lift the footing.',
+  },
+  'mechanical/C-1101': {
+    figure: 'phase-block', title: 'Grains, water and air in a soil',
+    labels: { g: 'γ', w: 'w', e: 'e', n: 'n' },
+    caption: 'The grains fill only a part of the volume. Water and air share the voids between them.',
+  },
+  'mechanical/C-1102': {
+    figure: 'plasticity-scale', title: 'States of a clay by its water content',
+    labels: { w: 'w', wp: 'w_P', wl: 'w_L', ip: 'I_P' },
+    caption: 'With more water a clay goes from hard to fluid. The two limits mark the plastic range.',
+  },
+  'mechanical/C-1103': {
+    figure: 'blow-count', title: 'Penetration test in a borehole',
+    labels: { N: 'N' },
+    caption: 'A hammer falls on the rods and drives the sampler into the soil. The blows for the last 300 mm count.',
+  },
+  'mechanical/C-1106': {
+    figure: 'oedometer-curve', title: 'Curve of an oedometer test',
+    labels: { e1: 'e_1', e2: 'e_2', p1: 'p_1', p2: 'p_2', a: 'a' },
+    caption: 'The steeper the curve between the two pressures, the more the soil is compressed.',
+  },
+  'mechanical/C-1108': {
+    figure: 'soil-modulus', title: 'Soil with and without support at the sides',
+    labels: { E: 'E', Es: 'E_s', K0: 'K_0' },
+    caption: 'Left: free sides, elastic modulus. Right: in a stiff ring, compression modulus. The ring presses back.',
+  },
+  'mechanical/C-1202': {
+    figure: 'blow-count', title: 'Test with its corrections',
+    labels: { N: 'N', ER: 'E_R', Lr: 'L_r', sv: "σ'_v" },
+    caption: 'Hammer, rods, borehole and the weight of the soil above all change the number of blows.',
+  },
+  'mechanical/C-1203': {
+    figure: 'blow-count', title: 'Blow count at a depth',
+    labels: { N: 'N_60', sv: "σ'_v" },
+    caption: 'Dense sand has a high friction angle and needs many blows. So does sand deep in the ground.',
+  },
+  'mechanical/C-1301': {
+    figure: 'soil-column', title: 'Stress that grows with the depth',
+    labels: { q: 'q', z: 'z', zw: 'z_w', sv: "σ'_z", u: 'u' },
+    caption: 'Red: stress between the grains. Blue: water pressure. Below the water table the stress between the grains grows more slowly.',
+  },
+  'mechanical/C-1302': {
+    figure: 'point-load', title: 'Load on the ground and a point below',
+    labels: { P: 'P', z: 'z', r: 'r', psi: 'ψ', s: 'σ_z' },
+    caption: 'A line load looks the same in this section. It goes on at right angles to the picture.',
+  },
+  'mechanical/C-1303': {
+    figure: 'stress-below', title: 'Stress below the centre',
+    labels: { p: 'p_0', b: 'b', z: 'z', s: 'σ_c' },
+    caption: 'The width of the coloured area shows the stress. It starts with the full pressure and fades with the depth.',
+  },
+  'mechanical/C-1304': {
+    figure: 'stress-below', title: 'Pressure that grows along the width',
+    labels: { p2: 'p_2', p1: 'p_1', b: 'b', z: 'z', s1: 'σ_1', s2: 'σ_2' },
+    caption: 'The two dots lie below the corners of the loaded area, on the lighter and on the heavier side.',
+  },
+  'mechanical/C-1307': {
+    figure: 'stress-below', title: 'Mean of the stress over the depth',
+    labels: { am: 'α_m', b: 'b', z: 'z' },
+    caption: 'The dashed blue rectangle has the same area as the red curve. Its width is the mean factor.',
+  },
+  'mechanical/C-1308': {
+    figure: 'load-spread', title: 'Simple spread and elastic stress',
+    labels: { p: 'p_0', b: 'b', z: 'z', th: 'θ', s: 'σ_θ', sc: 'σ_c' },
+    caption: 'The simple rule puts an even stress between the dashed lines. The blue curve shows the elastic stress, drawn downwards.',
+  },
+  'mechanical/C-1401': {
+    figure: 'rebar-section', title: 'Where the strengths act in a section',
+    labels: { fc: 'f_c', fy: 'f_y' },
+    caption: 'Concrete carries the pressure at the top, and the bars carry the pull at the bottom.',
+  },
+  'mechanical/C-1402': {
+    figure: 'rebar-section', title: 'Where the strengths act in a section',
+    labels: { fc: 'f_c', fy: 'f_yd' },
+    caption: 'Concrete carries the pressure at the top, and the bars carry the pull at the bottom.',
+  },
+  'mechanical/C-1403': {
+    figure: 'rebar-section', title: 'Rectangular section in bending',
+    labels: { M: 'M', b: 'b', h: 'h', h0: 'h_0', x: 'x', a: 'a_s', As: 'A_s', At: "A'_s" },
+    caption: 'The concrete presses over the depth x at the top. The steel near the bottom edge pulls.',
+  },
+  'mechanical/C-1404': {
+    figure: 'rebar-section', title: 'Rectangular section in bending',
+    labels: { M: 'M_u', b: 'b', h: 'h', h0: 'd', x: 'a', a: 'a_s', As: 'A_s', At: "A'_s" },
+    caption: 'The concrete presses over the depth a at the top. The steel near the bottom edge pulls.',
+  },
+  'mechanical/C-1405': {
+    figure: 'rebar-section', title: 'Rectangular section in bending',
+    labels: { M: 'M', b: 'b', h: 'h', h0: 'd', a: 'a_s', As: 'A_s', At: "A'_s" },
+    caption: 'The concrete presses at the top. The steel near the bottom edge pulls.',
+  },
+  'mechanical/C-1406': {
+    figure: 'slab-shear', title: 'Shear crack in a slab',
+    labels: { V: 'V', h0: 'h_0' },
+    caption: 'Without stirrups the slab breaks along a sloping crack beside the support.',
+  },
+  'mechanical/C-1407': {
+    figure: 'slab-shear', title: 'Shear crack in a slab',
+    labels: { V: 'V', h0: 'd' },
+    caption: 'Without stirrups the slab breaks along a sloping crack beside the support.',
+  },
+  'mechanical/C-1408': {
+    figure: 'local-pressure', title: 'Load on a small area',
+    labels: { F: 'F_l', a: 'a', b: 'b', ca: 'c_a', cb: 'c_b', Ab: 'A_b' },
+    caption: 'The load spreads into the concrete around it, but only as far as the nearest edge allows.',
+  },
+  'mechanical/C-1409': {
+    figure: 'local-pressure', title: 'Load on a small area',
+    labels: { F: 'F', a: 'a', b: 'b', ca: 'c_a', cb: 'c_b', Ab: 'A_2' },
+    caption: 'The load spreads into the concrete around it, but only as far as the nearest edge allows.',
+  },
+  'mechanical/C-1411': {
+    figure: 'rebar-anchorage', title: 'Straight bar, hook and lap',
+    labels: { la: 'l_a', lh: 'l_h', ll: 'l_l', d: 'd' },
+    caption: 'Top: straight bar. Middle: a hook makes the length shorter. Bottom: two bars that overlap.',
+  },
+  'mechanical/C-1412': {
+    figure: 'rebar-anchorage', title: 'Straight bar, bend and lap',
+    labels: { la: 'l_b', lh: 'l_h', ll: 'l_0', d: 'φ' },
+    caption: 'Top: straight bar. Middle: a bend makes the length shorter. Bottom: two bars that overlap.',
+  },
+  'mechanical/C-1413': {
+    figure: 'slab-bars', title: 'Bars at the bottom of a footing',
+    labels: { h: 'h', d: 'd', s: 's_max', db: 'φ', A: 'A_min' },
+    caption: 'The bars, drawn as red dots, need the steel A_min on each metre and lie no further apart than s_max.',
+  },
   'mechanical/C-2001': {
     figure: 'footing-pressure', title: 'Soil pressure below an eccentric load',
     labels: { N: 'N_k', M: 'M_k', e: 'e', b: 'b', pmin: 'p_kmin', pmax: 'p_kmax' },
     caption: 'The resultant lies at the distance e from the middle. Within the middle third the whole base stays in contact with the soil.',
   },
+  'mechanical/C-2003': {
+    figure: 'round-base', title: 'Round base with one side lifted off',
+    labels: { d: 'd', e: 'e', ac: 'a_c', pmax: 'p_kmax' },
+    caption: 'Top: the coloured part presses on the soil. Below: the pressure grows from the contact edge to the far side.',
+  },
+  'mechanical/C-2004': {
+    figure: 'ring-base', title: 'Ring with one side lifted off',
+    labels: { d: 'd_1', d2: 'd_2', e: 'e', ac: 'a_c', pmax: 'p_kmax' },
+    caption: 'Top: the coloured part presses on the soil. Below: the pressure grows from the contact edge to the far side.',
+  },
+  'mechanical/C-2005': {
+    figure: 'octagon-base', title: 'Eight-sided base with one side lifted off',
+    labels: { d: 'b', e: 'e', ac: 'a_c', pmax: 'p_kmax' },
+    caption: 'Drawn for a moment towards a flat side. Towards a corner the pressed edge lies a little farther out.',
+  },
+  'mechanical/C-2007': {
+    figure: 'effective-area', title: 'Reduced area around the load',
+    labels: { B: 'B_f', L: 'L_f', B1: "B'", L1: "L'", eB: 'e_B', eL: 'e_L' },
+    caption: 'The dot is the load. The coloured area has the load in its middle and carries an even pressure.',
+  },
   'mechanical/C-2008': {
     figure: 'footing-pressure', title: 'Strip footing with a load off the middle',
     labels: { N: 'F_k', M: 'M_0', e: 'e_w', b: 'b', pmin: 'p_kmin', pmax: 'p_kmax' },
     caption: 'Everything counts for one metre of the wall. A wall off the middle acts like a moment.',
+  },
+  'mechanical/C-2009': {
+    figure: 'lift-off', title: 'Lifted and pressed part of a base',
+    labels: { lift: 'κ_0', contact: 'κ' },
+    caption: 'The hatched part has no contact with the soil. The codes limit its share.',
   },
   'mechanical/C-2101': {
     figure: 'footing-depth', title: 'Footing below ground level',
@@ -2884,15 +3427,150 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', z: 'z', d: 'd', th: 'θ', pk: 'p_k', pz: 'p_z', pcz: 'p_cz' },
     caption: 'The weak layer gets the spread pressure of the footing and the weight of the soil above it.',
   },
+  'mechanical/C-2201': {
+    figure: 'bearing-failure', title: 'Footing that breaks into the ground',
+    labels: { q: 'q_ult', b: 'B_f', d: 'D_f', dw: 'D_W', c: 'c', phi: 'φ', ga: 'γ_a', gb: 'γ' },
+    caption: 'The wedge below the footing goes down and pushes the soil out to both sides. The soil above the base holds against it.',
+  },
+  'mechanical/C-2202': {
+    figure: 'bearing-failure', title: 'Footing that breaks into the ground',
+    labels: { q: 'q_ult', b: 'B', d: 'D_f', dw: 'D_w', c: 'c', phi: 'φ', gb: 'γ' },
+    caption: 'The wedge below the footing goes down and pushes the soil out to both sides. The soil above the base holds against it.',
+  },
+  'mechanical/C-2203': {
+    figure: 'inclined-footing', title: 'Force, base and ground that lean',
+    labels: { V: 'V', H: 'H', b: 'B', d: 'D_f', eta: 'η', be: 'β', g: 'γ' },
+    caption: 'A horizontal force, a tilted base and falling ground all make it easier for the soil to slip away to one side.',
+  },
+  'mechanical/C-2304': {
+    figure: 'bearing-failure', title: 'Footing that breaks into the ground',
+    labels: { q: 'q_d', b: 'B', d: 'D_f', dw: 'D_w', c: 'c', phi: 'φ', ga: 'γ_a', gb: 'γ' },
+    caption: 'The wedge below the footing goes down and pushes the soil out to both sides. Water makes the soil lighter and weaker.',
+  },
+  'mechanical/C-2305': {
+    figure: 'pressure-settlement', title: 'Pressure that the settlement allows',
+    labels: { p1: 'p_1', p2: 'p_2', s1: 's_1', s2: 's_2', sa: 's_a', qs: 'q_s' },
+    caption: 'The blue line runs from the permissible settlement to the curve and up to the pressure.',
+  },
+  'mechanical/C-2401': {
+    figure: 'footing-forces', title: 'Forces along the ground',
+    labels: { N: 'N', Q: 'Q', F1: 'F_1', Ep: 'E_p', Ea: 'E_a' },
+    caption: 'Friction at the base and the soil in front, both in blue, work against the horizontal force.',
+  },
+  'mechanical/C-2402': {
+    figure: 'footing-forces', title: 'Forces that hold and tip a footing',
+    labels: { N: 'F', Q: 'H', M: 'M', G: 'G', b: 'b', h: 'h_H', x: 'x_F' },
+    caption: 'The footing tips about the red dot. The loads hold it with their distance from this edge.',
+  },
+  'mechanical/C-2405': {
+    figure: 'slope-edge', title: 'Footing at the top of a slope',
+    labels: { a: 'a', b: 'b', d: 'd', be: 'β', H: 'H_s' },
+    caption: 'The distance counts from the outer edge of the base to the edge of the slope.',
+  },
+  'mechanical/C-2407': {
+    figure: 'uplift-cone', title: 'Soil body above a footing',
+    labels: { F: 'F', ht: 'h_t', b: 'b', a0: 'α_u', Ge: 'G_e', Gf: 'G_f' },
+    caption: 'Drawn for a footing above the critical depth. In deeper ground the sides stand upright below that depth.',
+  },
+  'mechanical/C-2408': {
+    figure: 'uplift-cone', title: 'Slip surface above a footing',
+    labels: { F: 'F', ht: 'h_t', b: 'd', Gf: 'G_f', Ve: 'V_e' },
+    caption: 'The soil has to shear along the dashed surface before the footing comes up.',
+  },
+  'mechanical/C-2412': {
+    figure: 'floating-basement', title: 'Basement below the water level',
+    labels: { hw: 'h_w', h1: 'h_1', h2: 'h_2', G: 'G', S: 'S', A: 'A', tb: 't_b' },
+    caption: 'The water lifts the whole base slab. Its overhang also carries the soil beside the walls.',
+  },
+  'mechanical/C-2501': {
+    figure: 'seismic-footing', title: 'Footing in an earthquake',
+    labels: { p: 'p', pm: 'p_max', f: 'f_aE' },
+    caption: 'The earthquake tilts the building. The pressure grows at one edge and falls at the other.',
+  },
+  'mechanical/C-2502': {
+    figure: 'liquefaction-layers', title: 'Layers above a sand that may liquefy',
+    labels: { du: 'd_u', dw: 'd_w', db: 'd_b' },
+    caption: 'A thick cover and a deep water table keep the building safe, even if the sand below liquefies.',
+  },
+  'mechanical/C-2509': {
+    figure: 'footing-forces', title: 'Forces in an earthquake',
+    labels: { N: 'N_Ed', Q: 'V_Ed', F1: 'F_Rd', Ep: 'E_30' },
+    caption: 'Friction at the base and a part of the soil pressure in front, both in blue, work against the horizontal force.',
+  },
+  'mechanical/C-3001': {
+    figure: 'settlement-layers', title: 'Footing on soil layers',
+    labels: { p: 'p_0', b: 'b', zn: 'z_n', dz: 'Δ z' },
+    caption: 'Each layer is pressed together by the stress in it. The hatched slice at the bottom may give at most 2.5 % of the settlement.',
+  },
+  'mechanical/C-3002': {
+    figure: 'settlement-layers', title: 'Depth that counts for the settlement',
+    labels: { b: 'b', zn: 'z_n', dz: 'Δ z' },
+    caption: 'Below the depth z_n the stress is so small that the soil hardly settles.',
+  },
+  'mechanical/C-3003': {
+    figure: 'neighbour-footings', title: 'Two footings side by side',
+    labels: { s1: 's_1', sa: 's_a', zn: 'z_n', x2: 'x_j' },
+    caption: 'Below the first footing the stress of the neighbour, in blue, comes on top of its own.',
+  },
+  'mechanical/C-3101': {
+    figure: 'settlement-dish', title: 'Ground surface after loading',
+    labels: { p: 'p', b: 'B', sc: 'S_c', sk: 'S_k', sr: 'S_r' },
+    caption: 'A flexible load leaves a dish. A rigid footing settles evenly, down to the dashed line.',
+  },
+  'mechanical/C-3102': {
+    figure: 'strain-influence', title: 'Strain influence below a footing',
+    labels: { b: 'B_f', p: 'p', po: 'p_o', dip: 'D_IP', di: 'D_I', izp: 'I_zp' },
+    caption: 'The width of the coloured area shows how much a slice of sand at this depth adds to the settlement.',
+  },
+  'mechanical/C-3105': {
+    figure: 'clay-layer', title: 'Clay layer under a new load',
+    labels: { H: 'H', dp: 'Δ p', p: 'p_i' },
+    caption: 'The load presses the layer together. The stresses count at the middle of the layer.',
+  },
+  'mechanical/C-3201': {
+    figure: 'clay-layer', title: 'Water that leaves the clay',
+    labels: { H: 'H', Hd: 'H_d' },
+    caption: 'The clay settles as fast as the water gets out. With sand on both sides the longest way is half the thickness.',
+  },
+  'mechanical/C-3301': {
+    figure: 'frame-settlement', title: 'Two columns that sink by different amounts',
+    labels: { s1: 's_1', s2: 's_2', l: 'l' },
+    caption: 'The dashed lines show the frame before it settled. The difference s_2 − s_1 over the distance l is the tilt.',
+  },
+  'mechanical/C-3302': {
+    figure: 'tilted-footing', title: 'Footing that settles more at one edge',
+    labels: { b: 'b', s1: 's_1', s2: 's_2', th: 'tan θ' },
+    caption: 'The tilt is the difference between the two edges over the size of the base.',
+  },
+  'mechanical/C-3305': {
+    figure: 'tilted-footing', title: 'Rigid footing under a load and a moment',
+    labels: { N: 'N', M: 'M_B', b: 'B', s1: 's_max', s2: 's_min', th: 'θ_B' },
+    caption: 'The load pushes the footing down, and the moment makes one edge sink deeper than the other.',
+  },
   'mechanical/C-4001': {
     figure: 'plain-footing', title: 'Load that spreads inside the footing',
     labels: { b: 'b', b0: 'b_0', b2: 'b_2', H: 'H_0', al: 'α', pk: 'p_k' },
     caption: 'The dashed line at the angle α must leave the footing at its base, not at its side.',
   },
+  'mechanical/C-4002': {
+    figure: 'plain-footing', title: 'Overhang of a plain footing',
+    labels: { b2: 'b_2', H: 'H_0', pk: 'p_j' },
+    caption: 'The soil pressure below the overhang shears it off along the face of the wall.',
+  },
+  'mechanical/C-4004': {
+    figure: 'plain-footing', title: 'Overhang of a plain footing',
+    labels: { b2: 'a', H: 'h_F', pk: 'σ_gd' },
+    caption: 'The ground pressure bends the overhang upwards. The concrete alone must hold the pull at its lower face.',
+  },
   'mechanical/C-4005': {
     figure: 'wall-footing', title: 'Strip footing below a wall',
     labels: { b: 'b', bw: 'b_w', b1: 'b_1', h: 'h', h0: 'h_0', p: 'p_max', As: 'A_s', Asd: 'A_sd', V: 'V_s' },
     caption: 'The soil bends the part beside the wall upwards. The main bars lie across the wall, the distribution bars along it.',
+  },
+  'mechanical/C-4006': {
+    figure: 'wall-footing', title: 'Strip footing below a wall',
+    labels: { b: 'b', bw: 'b_w', b1: 'b_1', h: 'h', h0: 'd', p: 'q_u', As: 'A_s', V: 'V_u' },
+    caption: 'The soil bends the part beside the wall upwards. The main bars lie across the wall, near the bottom.',
   },
   'mechanical/C-4101': {
     figure: 'footing-punch', title: 'Cone below the column',
@@ -2918,6 +3596,101 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'footing-details', title: 'Sizes that the rules limit',
     labels: { he: 'h_e', i: 'i', tc: 't_c', c: 'c', ds: 'd_s', b: 'b', h: 'h', s: 's' },
     caption: 'The lean concrete below the footing keeps the bars clean and allows a smaller cover.',
+  },
+  'mechanical/C-4109': {
+    figure: 'top-bars', title: 'Slab that is pulled up',
+    labels: { p: 'p', As: 'a_s1', a1: 'a_1', h: 'h', h0: 'h_0', b: 'b', bt: 'b_t' },
+    caption: 'The weight on the slab bends both overhangs down, so the bars lie at the top.',
+  },
+  'mechanical/C-4201': {
+    figure: 'pad-shear', title: 'Pad footing and its critical sections',
+    labels: { N: 'P_u', q: 'q_u', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2', d: 'd', b0: 'b_0' },
+    caption: 'The red square around the column is the section for punching. The blue line is the section for shear across the whole width.',
+  },
+  'mechanical/C-4202': {
+    figure: 'pad-shear', title: 'Two ways to fail in shear',
+    labels: { N: 'N', M: 'M', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2', d: 'd', b0: 'b_0' },
+    caption: 'The column can push out the block inside the red square, or the overhang can shear off along the blue line.',
+  },
+  'mechanical/C-4203': {
+    figure: 'footing-bars', title: 'Short bars of a long footing',
+    labels: { l: 'L', b: 'B', bb: 'b_s', s: 's_max', lam: 'A_sb' },
+    caption: 'The steel A_sb of the short bars lies in a band as wide as the short side, below the column.',
+  },
+  'mechanical/C-4204': {
+    figure: 'column-dowels', title: 'Bars across the joint',
+    labels: { N: 'N', c1: 'c_1', h: 'h', ld: 'l_dc', ll: 'l_0c', Ad: 'A_d', L: 'L' },
+    caption: 'The load spreads into the wide footing along the red lines. The blue dowels carry the rest and lap with the column bars.',
+  },
+  'mechanical/C-4205': {
+    figure: 'footing-bar-end', title: 'Length from the column face to the end of the bar',
+    labels: { la: 'l_a', ce: 'c_e', c1: 'c_1', db: 'φ' },
+    caption: 'The bar has its full force at the column face, drawn in red. Beyond it the concrete must hold the bar.',
+  },
+  'mechanical/C-4301': {
+    figure: 'pad-shear', title: 'Perimeter with rounded corners',
+    labels: { N: 'N', M: 'M', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2', u: 'u', a: 'a', d: 'd' },
+    caption: 'The calculation moves the red perimeter outwards to find the worst distance a. The blue line is the section for one-way shear.',
+  },
+  'mechanical/C-4302': {
+    figure: 'punching-moment', title: 'More shear on one side',
+    labels: { c1: 'c_1', c2: 'c_2', M: 'M_1', u1: 'u_1', v: 'v_Ed' },
+    caption: 'The moment pushes to the right, so the stress is higher there. The perimeter lies at 2d from the column.',
+  },
+  'mechanical/C-4303': {
+    figure: 'footing-bar-end', title: 'Pull in the bar near the edge',
+    labels: { R: 'R', Fs: 'F_s', ze: 'z_e', h: 'h', c1: 'c_1', ce: 'c_e', db: 'φ' },
+    caption: 'The soil force R near the edge pulls on the bar with F_s. Only the short end of the bar holds this pull.',
+  },
+  'mechanical/C-4306': {
+    figure: 'pad-shear', title: 'Pad footing and its sections',
+    labels: { N: 'N', M: 'M', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2', d: 'd', b0: 'u' },
+    caption: 'The red perimeter lies at 1.5d from the column. The blue line is the section for shear across the whole width.',
+  },
+  'mechanical/C-4307': {
+    figure: 'pad-shear', title: 'Pad footing and its sections',
+    labels: { N: 'N', M: 'M', B: 'B', L: 'L', c1: 'c_1', c2: 'c_2', d: 'd', b0: 'b_0' },
+    caption: 'The red perimeter lies at half the depth d from the column. The blue line is the section for one-way shear.',
+  },
+  'mechanical/C-4401': {
+    figure: 'combined-footing', title: 'Two columns on one footing',
+    labels: { N1: 'N_1', N2: 'N_2', s: 's', a: 'a', L: 'L', B: 'B', q: 'q_u', xr: 'x_r' },
+    caption: 'The line in the middle is the place of the common load. The footing reaches equally far to both sides of it.',
+  },
+  'mechanical/C-4404': {
+    figure: 'strip-beam', title: 'Beam below a row of columns',
+    labels: { N: 'N_i', x: 'x_i', p1: 'p_1', p2: 'p_2', Mb: 'M_b', Mt: 'M_t' },
+    caption: 'The soil presses up, the columns hold the beam down. At the columns the bottom is in tension, between them the top.',
+  },
+  'mechanical/C-4405': {
+    figure: 'strip-beam', title: 'Beam below a row of columns',
+    labels: { N: 'N_i', x: 'x_i', p1: 'p_1', p2: 'p_2', Mb: 'M_b', Mt: 'M_t' },
+    caption: 'The soil reaction runs in a straight line from p_1 to p_2 and balances the column loads.',
+  },
+  'mechanical/C-4408': {
+    figure: 'strip-section', title: 'Section across the strip footing',
+    labels: { bf: 'b_f', b: 'b', h: 'h', hf: 'h_f', p: 'p_j', As: 'A_s', av: 'a_v' },
+    caption: 'The bars A_s run across the flange. The stirrups a_v stand in the beam.',
+  },
+  'mechanical/C-4409': {
+    figure: 'tie-beam', title: 'Beam between two footings',
+    labels: { N: 'N', N2: 'N', l: 'l', q: 'q', h: 'h', As: 'A_s' },
+    caption: 'The force N can pull or press. The load q of a wall bends the beam. The same bars A_s lie at the top and at the bottom.',
+  },
+  'mechanical/C-4504': {
+    figure: 'socket-footing', title: 'Column in its socket',
+    labels: { h: 'h', h1: 'h_1', a1: 'a_1', t: 't', h2: 'h_2', H: 'H' },
+    caption: 'The gap around the column and the 50 mm below it are filled with fine concrete.',
+  },
+  'mechanical/C-4507': {
+    figure: 'starter-bars', title: 'Starter bars in the footing',
+    labels: { h: 'h', as: 'a_s', ls: 'l_s', lw: 'l_w', d: 'd', laE: 'l_aE' },
+    caption: 'The outer bars stand on the bottom bars. In a high footing the inner bars may end after the length l_aE.',
+  },
+  'mechanical/C-4508': {
+    figure: 'embedded-plate', title: 'Plate with anchor bars in concrete',
+    labels: { V: 'V', N: 'N', M: 'M', z: 'z', t: 't', d: 'd' },
+    caption: 'The bars hold the plate against shear, tension and moment. The distance z lies between the outer layers.',
   },
   'mechanical/T-1001': {
     figure: 'tank-level', title: 'Levels in a storage tank',
@@ -3484,6 +4257,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { P: 'φ_i', C: 'C_i', CT: 'C_T' },
     caption: 'Each bar is one size of load. Its width is the number of lifts, its height the load over the rated load.',
   },
+  'mechanical/K-1201': {
+    figure: 'crane-travel-inertia', title: 'Trolley that starts to move',
+    labels: { m: 'm', v: 'v', H: 'H', Rd: 'R_d' },
+    caption: 'The mass resists the start, so its force points backward. Only the driven wheel, in red, can push.',
+  },
+  'mechanical/K-1205': {
+    figure: 'crane-slewing', title: 'Crane that starts to turn, from above',
+    labels: { R: 'R', n: 'n', V: 'V', F: 'F', H: 'H' },
+    caption: 'The side force acts while the crane speeds up or slows down, the outward force while it turns.',
+  },
   'mechanical/K-1301': {
     figure: 'crane-skew', title: 'Crane that runs skew, from above',
     labels: { l: 'l', a: 'a', SF: 'S_F' },
@@ -3509,20 +4292,135 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { H: 'H', b: 'b', w: 'w', Mc: 'M_c', Ff: 'F_f', Fc: 'F_c' },
     caption: 'The force is 20 % larger with the wind on a corner.',
   },
+  'mechanical/K-2002': {
+    figure: 'crane-stress', title: 'Allowable stress on the curve of the steel',
+    labels: { fy: 'f_y', fu: 'f_u', sa: 'σ_a' },
+    caption: 'Both distances must be large enough. The lower result is the allowable stress.',
+  },
+  'mechanical/K-2101': {
+    figure: 'crane-weld-joint', title: 'Bracket with welds in red',
+    labels: { M: 'M', V: 'V', y: 'y', a: 'a' },
+    caption: 'The flange welds carry most of the moment, the web welds the shear force. The throat of the weld counts, drawn too large.',
+  },
+  'mechanical/K-2201': {
+    figure: 'crane-fatigue', title: 'Stress in a detail with each lift',
+    labels: { s1: 'σ_max', s2: 'σ_min', ds: 'Δσ' },
+    caption: 'The range between the largest and the smallest stress sets the life of a weld.',
+  },
+  'mechanical/K-2301': {
+    figure: 'crane-panel', title: 'Panel between stiffeners',
+    labels: { a: 'a', b: 'b', t: 't', s1: 'σ_1', s2: 'ψ', tau: 'τ' },
+    caption: 'The four edges are held by flanges and stiffeners. The dashed lines show how the plate bulges.',
+  },
   'mechanical/K-2309': {
     figure: 'crane-box', title: 'Section of the box girder',
     labels: { h: 'h', b: 'b', c: 'c', hw: 'h_w', t: 't', fc: 'f_c', ft: 'f_t' },
     caption: 'The section is drawn with one longitudinal stiffener on each web. Plate thickness is drawn too large.',
+  },
+  'mechanical/K-2401': {
+    figure: 'crane-strut', title: 'Strut that bends to the side',
+    labels: { l: 'l', N: 'N', M: 'M' },
+    caption: 'The buckled shape is drawn much too large.',
+  },
+  'mechanical/K-2406': {
+    figure: 'crane-built-up', title: 'Two chords with lacing or battens',
+    labels: { e: 'e', l1: 'l_1', e2: 'e', l2: 'l_1', d: 'd', Ft: 'F_t' },
+    caption: 'With lacing, the length counts along the chord for one diagonal. With battens, it counts between two battens.',
+  },
+  'mechanical/K-2407': {
+    figure: 'crane-taper', title: 'Boom with a taper at both ends',
+    labels: { l1: 'l_1', l: 'l', I0: 'I_0', Im: 'I_max', N: 'N_cr' },
+    caption: 'The middle part keeps its full depth. The ends get narrower in a straight line.',
   },
   'mechanical/K-2501': {
     figure: 'crane-deflection', title: 'Camber and deflection of the girder',
     labels: { l: 'l', a: 'a', c0: 'c_0', mQ: 'm_Q', d: 'δ' },
     caption: 'Upper dashed line: camber made in the shop. Red dashed line: deflection under load. Both are drawn much too large.',
   },
+  'mechanical/K-3007': {
+    figure: 'crane-box-stress', title: 'Section of the box girder with its loads',
+    labels: { b: 'b', b0: 'b_0', y0: 'y_0', hw: 'h_w', tw: 't_w', t1: 't_1', t2: 't_2', Mt: 'M_t', My: 'M_y' },
+    caption: 'The dashed line surrounds the area for torsion. The left arrow shows the horizontal load that bends the girder to the side.',
+  },
+  'mechanical/K-3101': {
+    figure: 'crane-wheel-spread', title: 'Wheel load on its way to the web',
+    labels: { c: 'c', hr: 'h_r', tw: 't_w', tf: 't_f', a: 'a', P: 'P' },
+    caption: 'The load starts with 50 mm at the top of the rail and gets wider at 45 degrees. The welds are drawn in red.',
+  },
+  'mechanical/K-3102': {
+    figure: 'crane-rail-diaphragms', title: 'Rail on full and short diaphragms',
+    labels: { a: 'a', S: 'S', W: 'W' },
+    caption: 'The view goes through the web. The rail bends most with the wheel halfway between two diaphragms.',
+  },
+  'mechanical/K-3301': {
+    figure: 'crane-wheel-base', title: 'Bridge crane from above',
+    labels: { l: 'l', w: 'w' },
+    caption: 'The wheel base counts between the outer wheels on one rail.',
+  },
+  'mechanical/K-3302': {
+    figure: 'crane-end-carriage', title: 'End carriage with its moment diagram',
+    labels: { x1: 'x_1', x2: 'x_2', w: 'w', Mx: 'M_x', R1: 'R_1', R2: 'R_2', PA: 'P_A', PB: 'P_B' },
+    caption: 'The two girders press on the carriage, the wheels carry it. The moment is largest below one of the girders.',
+  },
   'mechanical/K-3305': {
     figure: 'crane-wheel-loads', title: 'Trolley at the end of its travel',
     labels: { l: 'l', e: 'e', mb: 'm_b', mt: 'm_t', mQ: 'm_Q', R1: 'R_max', R2: 'R_2' },
     caption: 'The closer the hook comes to a rail, the more the wheels on this side carry.',
+  },
+  'mechanical/K-3306': {
+    figure: 'crane-equalizer', title: 'Equalizer beam with one and two wheels',
+    labels: { V: 'V', H: 'H', h: 'h', a1: 'a_1', a2: 'a_2', P1: 'P_1', P2: 'P_2' },
+    caption: 'The corner of the crane rests on the pin. Here one wheel sits on the left and two on the right.',
+  },
+  'mechanical/K-3402': {
+    figure: 'crane-gantry-frame', title: 'Gantry frame with a trolley',
+    labels: { P: 'P', x: 'x', l: 'l', h: 'h', H: 'H', F: 'F', I1: 'I_1', I2: 'I_2' },
+    caption: 'The rails push the feet inward, against the thrust of the legs.',
+  },
+  'mechanical/K-3405': {
+    figure: 'crane-overhang-girder', title: 'Girder with overhangs and its moments',
+    labels: { l: 'l', c1: 'c_1', c2: 'c_2', s: 's', q: 'q', P1: 'P_1', P2: 'P_2', M1: 'M_1', Mf: 'M_f' },
+    caption: 'The red area shows the shape of the moments: up at the legs, down in the span. They belong to different places of the trolley.',
+  },
+  'mechanical/K-4001': {
+    figure: 'crane-lattice-boom', title: 'Boom on luffing ropes',
+    labels: { L: 'L', th: 'θ', be: 'β', T: 'T', FQ: 'F_Q' },
+    caption: 'The ropes in red hold the head of the boom. The boom itself is pressed together.',
+  },
+  'mechanical/K-4102': {
+    figure: 'crane-boom-overlap', title: 'Overlap of two boom sections',
+    labels: { e: 'e', b: 'b', xg: 'x_g', F: 'F', R1: 'R_1', R2: 'R_2', G: 'G' },
+    caption: 'The pads are drawn in red: one below at the front, one above at the rear. The arrows show the forces on the inner section.',
+  },
+  'mechanical/K-4109': {
+    figure: 'crane-luffing-cylinder', title: 'Boom with its cylinder',
+    labels: { L: 'L', d: 'd', th: 'θ', c: 'c', F: 'F', FQ: 'm_Q' },
+    caption: 'The cylinder pushes the boom up about its pivot.',
+  },
+  'mechanical/K-4202': {
+    figure: 'crane-a-frame', title: 'A-frame on the turntable',
+    labels: { de: 'δ', h: 'h', D: 'D', Z: 'Z', xf: 'x_f', xr: 'x_r', Sw: 'S_w', T: 'T' },
+    caption: 'Ropes and the back stay, in red, are in tension. The strut in front is in compression. Both feet count from the slew axis.',
+  },
+  'mechanical/K-4305': {
+    figure: 'crane-wall-jib', title: 'Jib crane on a column',
+    labels: { R: 'R', h: 'h', z: 'z', Hc: 'H_c', H: 'H', FQ: 'm_Q' },
+    caption: 'The jib pulls at the upper bracket and pushes at the lower one with the same force.',
+  },
+  'mechanical/K-5003': {
+    figure: 'crane-mast-panel', title: 'Mast from the side and from above',
+    labels: { p: 'p', a: 'a', N: 'N', V: 'V', M: 'M', C: 'C', T: 'T' },
+    caption: 'Four chords at the corners and diagonals in each of the four faces.',
+  },
+  'mechanical/K-5201': {
+    figure: 'crane-mast-ties', title: 'Mast with ties to a building',
+    labels: { H: 'H', hi: 'h_i', Ft: 'F_t', Mt: 'M_t', w: 'w', Rn: 'R_n', M0: 'M_0' },
+    caption: 'The free part above the highest tie loads this tie most.',
+  },
+  'mechanical/K-5203': {
+    figure: 'crane-tie-rods', title: 'Tie from above',
+    labels: { N1: 'N_1', N2: 'N_2', N3: 'N_3', ph: 'φ', F: 'F', T: 'T' },
+    caption: 'The axes start in the middle of the mast. The direction of the force counts from the line along the wall.',
   },
   'mechanical/K-6001': {
     figure: 'crane-outriggers', title: 'Mobile crane on its feet, from above',
@@ -3533,6 +4431,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-pad', title: 'Foot on a pad',
     labels: { R: 'R', a: 'a', B: 'B_u', t: 't', e: 'e', q: 'q' },
     caption: 'The ground presses on the whole pad. The parts beside the foot bend upward.',
+  },
+  'mechanical/K-6007': {
+    figure: 'crane-crawler-pressure', title: 'Pressure below a track',
+    labels: { L: 'L', B: 'B', b: 'b', pmax: 'p_max', pmin: 'p_min', W: 'm' },
+    caption: 'Left: one track from the side with the pressure of the ground. Right: both tracks from above, with the centre of all masses in red.',
+  },
+  'mechanical/K-6012': {
+    figure: 'crane-tandem-lift', title: 'Load on two hooks',
+    labels: { a: 'a', b: 'b', F1: 'F_1', F2: 'F_2', W: 'm' },
+    caption: 'The second hook runs ahead, so the load tilts. The dashed line joins the lifting points.',
+  },
+  'mechanical/K-6306': {
+    figure: 'crane-cableway', title: 'Track rope with a load',
+    labels: { l: 'l', x: 'x', f: 'f', h: 'h', P: 'P', S: 'S_max' },
+    caption: 'The sag counts from the straight dashed line down to the load. The largest tension acts at the higher support.',
   },
   'mechanical/K-7002': {
     figure: 'crane-tipping', title: 'Tower crane on its tipping lines',

@@ -1,0 +1,312 @@
+calculation: mechanical/C-4006
+cases:
+- id: C-4006-V1
+  title: Concrete wall of 12 in on a 6 ft footing
+  kind: cross_check
+  source: In kips and feet, steel by bisection.
+  inputs:
+    dead_load:
+      value: 116.751223498
+      unit: kN/m
+    live_load:
+      value: 87.5634176232
+      unit: kN/m
+    width:
+      value: 1.8288
+      unit: m
+    wall_width:
+      value: 0.3048
+      unit: m
+    height:
+      value: 304.8
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    net_allowable_pressure:
+      value: 119.700647451
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      factored_pressure:
+        value: 170.772924
+        unit: kPa
+        rel_tol: 1.0e-06
+      shear_force:
+        value: 93.2590936
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_capacity:
+        value: 138.605727
+        unit: kN/m
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 67.2837233
+        unit: percent
+        rel_tol: 1.0e-06
+      moment:
+        value: 49.5791368
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 639.03728
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 548.64
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 1.70688
+        unit: m
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 111.720604
+        unit: kPa
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 93.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4006-V2
+  title: Masonry wall
+  kind: cross_check
+  source: 'The section lies halfway between the middle and the face: 3 ft + 3 in.'
+  inputs:
+    dead_load:
+      value: 145.939029372
+      unit: kN/m
+    live_load:
+      value: 72.969514686
+      unit: kN/m
+    width:
+      value: 2.1336
+      unit: m
+    wall_width:
+      value: 0.3048
+      unit: m
+    height:
+      value: 355.6
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    wall: masonry
+  expect:
+    results:
+      moment:
+        value: 75.5105477
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 780.612066
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      overhang:
+        value: 0.9144
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4006-V3
+  title: Footing too thin for the shear and too narrow for the soil
+  kind: cross_check
+  source: Two warnings.
+  inputs:
+    dead_load:
+      value: 291.878058744
+      unit: kN/m
+    live_load:
+      value: 218.908544058
+      unit: kN/m
+    width:
+      value: 2.7432
+      unit: m
+    wall_width:
+      value: 0.3048
+      unit: m
+    height:
+      value: 304.8
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+    net_allowable_pressure:
+      value: 143.640776941
+      unit: kPa
+  expect:
+    warnings:
+    - shear_exceeded
+    - soil_pressure_exceeded
+    results:
+      shear_utilization:
+        value: 206.023804
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 3.556
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4006-B1
+  title: Light wall on a short overhang
+  kind: boundary
+  source: The section for the shear lies outside the footing; the smallest steel for 40 000 psi bars is 0.0020·b·h.
+  inputs:
+    dead_load:
+      value: 43.7817088116
+      unit: kN/m
+    live_load:
+      value: 14.5939029372
+      unit: kN/m
+    width:
+      value: 0.6096
+      unit: m
+    wall_width:
+      value: 0.3048
+      unit: m
+    height:
+      value: 254.0
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 275.790291727
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      shear_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      required_steel:
+        value: 508.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4006-B2
+  title: Less than 6 in above the steel
+  kind: boundary
+  source: 15.7.
+  inputs:
+    dead_load:
+      value: 43.7817088116
+      unit: kN/m
+    live_load:
+      value: 14.5939029372
+      unit: kN/m
+    width:
+      value: 0.9144
+      unit: m
+    wall_width:
+      value: 0.3048
+      unit: m
+    height:
+      value: 228.6
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect:
+    warnings:
+    - too_thin
+    results:
+      effective_depth:
+        value: 139.7
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4006-R1
+  title: Wall wider than the footing
+  kind: reject
+  source: Check the units.
+  inputs:
+    dead_load:
+      value: 43.7817088116
+      unit: kN/m
+    live_load:
+      value: 14.5939029372
+      unit: kN/m
+    width:
+      value: 0.6096
+      unit: m
+    wall_width:
+      value: 0.762
+      unit: m
+    height:
+      value: 254.0
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect_error: invalid_value
+- id: C-4006-R2
+  title: Far too thin for the moment
+  kind: reject
+  source: More than 75 % of the balanced steel.
+  inputs:
+    dead_load:
+      value: 583.756117488
+      unit: kN/m
+    live_load:
+      value: 583.756117488
+      unit: kN/m
+    width:
+      value: 4.2672
+      unit: m
+    wall_width:
+      value: 0.3048
+      unit: m
+    height:
+      value: 254.0
+      unit: mm
+    steel_cover:
+      value: 88.9
+      unit: mm
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    yield_strength:
+      value: 413.68543759
+      unit: MPa
+  expect_error: out_of_scope

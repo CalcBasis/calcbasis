@@ -1,0 +1,400 @@
+calculation: mechanical/C-4408
+cases:
+- id: C-4408-V1
+  title: Beam of 900 mm with four legs of 10 mm
+  kind: hand_calculation
+  source: l_f = 0.95 m, M = 180·0.95²/2 = 81.2 kN·m, V_c = 420 kN.
+  inputs:
+    net_pressure:
+      value: 180.0
+      unit: kPa
+    beam_shear:
+      value: 700.0
+      unit: kN
+    footing_width:
+      value: 2.4
+      unit: m
+    beam_width:
+      value: 500.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    beam_depth:
+      value: 840.0
+      unit: mm
+    flange_height:
+      value: 300.0
+      unit: mm
+    flange_depth:
+      value: 255.0
+      unit: mm
+    concrete: C30
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+    stirrup_legs:
+      value: 4.0
+      unit: '1'
+    stirrup_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      flange_moment:
+        value: 81.225
+        unit: kN*m
+        rel_tol: 1.0e-06
+      flange_shear:
+        value: 171.0
+        unit: kN
+        rel_tol: 1.0e-06
+      flange_strength:
+        value: 255.255
+        unit: kN
+        rel_tol: 1.0e-06
+      flange_utilization:
+        value: 66.9918317
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 983.115468
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flange_steel_area:
+        value: 983.115468
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 450.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      section_utilization:
+        value: 46.6200466
+        unit: percent
+        rel_tol: 1.0e-06
+      concrete_shear:
+        value: 420.42
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_stirrups:
+        value: 0.924537037
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      given_stirrups:
+        value: 1.57079633
+        unit: mm
+        rel_tol: 1.0e-06
+      beam_capacity:
+        value: 895.428809
+        unit: kN
+        rel_tol: 1.0e-06
+      beam_utilization:
+        value: 78.1748357
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4408-V2
+  title: Too few stirrups and a thin flange
+  kind: hand_calculation
+  source: V_f = 250·1.05 = 262.5 kN on 0.7·1.43·140 = 140 kN.
+  inputs:
+    net_pressure:
+      value: 250.0
+      unit: kPa
+    beam_shear:
+      value: 800.0
+      unit: kN
+    footing_width:
+      value: 2.6
+      unit: m
+    beam_width:
+      value: 500.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    beam_depth:
+      value: 840.0
+      unit: mm
+    flange_height:
+      value: 180.0
+      unit: mm
+    flange_depth:
+      value: 140.0
+      unit: mm
+    concrete: C30
+    stirrup_diameter:
+      value: 6.0
+      unit: mm
+    stirrup_legs:
+      value: 2.0
+      unit: '1'
+    stirrup_spacing:
+      value: 350.0
+      unit: mm
+  expect:
+    warnings:
+    - flange_too_thin
+    - flange_below_200
+    - more_stirrups
+    - stirrups_too_far
+    - thin_stirrups
+    results:
+      flange_shear:
+        value: 262.5
+        unit: kN
+        rel_tol: 1.0e-06
+      flange_strength:
+        value: 140.14
+        unit: kN
+        rel_tol: 1.0e-06
+      given_stirrups:
+        value: 0.161567622
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4408-V3
+  title: Low shear
+  kind: hand_calculation
+  source: 'V is below V_c: no stirrups by calculation, and wider spacing.'
+  inputs:
+    net_pressure:
+      value: 60.0
+      unit: kPa
+    beam_shear:
+      value: 150.0
+      unit: kN
+    footing_width:
+      value: 1.6
+      unit: m
+    beam_width:
+      value: 400.0
+      unit: mm
+    beam_height:
+      value: 700.0
+      unit: mm
+    beam_depth:
+      value: 640.0
+      unit: mm
+    flange_height:
+      value: 250.0
+      unit: mm
+    flange_depth:
+      value: 205.0
+      unit: mm
+    concrete: C30
+    flange_steel: HPB300
+  expect:
+    no_warnings: true
+    results:
+      needed_stirrups:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      largest_spacing:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 216.802168
+        unit: mm**2
+        rel_tol: 1.0e-06
+      flange_steel_area:
+        value: 375.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4408-B1
+  title: Slender web in C65
+  kind: boundary
+  source: '(1800 − 300)/250 = 6: k_w = 0.2; β_c = 0.9 halfway from C50 to C80.'
+  inputs:
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    beam_shear:
+      value: 1000.0
+      unit: kN
+    footing_width:
+      value: 1.45
+      unit: m
+    beam_width:
+      value: 250.0
+      unit: mm
+    beam_height:
+      value: 1900.0
+      unit: mm
+    beam_depth:
+      value: 1800.0
+      unit: mm
+    flange_height:
+      value: 300.0
+      unit: mm
+    flange_depth:
+      value: 255.0
+      unit: mm
+    concrete: C65
+  expect:
+    no_warnings: true
+    results:
+      section_utilization:
+        value: 41.5679428
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4408-B2
+  title: Shear just above V_c
+  kind: boundary
+  source: 'The smallest stirrups count: 0.24·f_t/f_yv.'
+  inputs:
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    beam_shear:
+      value: 430.0
+      unit: kN
+    footing_width:
+      value: 1.5
+      unit: m
+    beam_width:
+      value: 500.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    beam_depth:
+      value: 840.0
+      unit: mm
+    flange_height:
+      value: 300.0
+      unit: mm
+    flange_depth:
+      value: 255.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      needed_stirrups:
+        value: 0.476666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4408-B3
+  title: Beam too small
+  kind: boundary
+  source: The limit of the section counts.
+  inputs:
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    beam_shear:
+      value: 900.0
+      unit: kN
+    footing_width:
+      value: 1.5
+      unit: m
+    beam_width:
+      value: 300.0
+      unit: mm
+    beam_height:
+      value: 600.0
+      unit: mm
+    beam_depth:
+      value: 540.0
+      unit: mm
+    flange_height:
+      value: 300.0
+      unit: mm
+    flange_depth:
+      value: 255.0
+      unit: mm
+    concrete: C30
+    stirrup_diameter:
+      value: 12.0
+      unit: mm
+    stirrup_legs:
+      value: 4.0
+      unit: '1'
+    stirrup_spacing:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - beam_too_small
+    - more_stirrups
+    results:
+      section_utilization:
+        value: 155.400155
+        unit: percent
+        rel_tol: 1.0e-06
+      beam_capacity:
+        value: 579.15
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4408-R1
+  title: Beam wider than the footing
+  kind: reject
+  source: Check the units.
+  inputs:
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    beam_shear:
+      value: 300.0
+      unit: kN
+    footing_width:
+      value: 0.4
+      unit: m
+    beam_width:
+      value: 500.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    beam_depth:
+      value: 840.0
+      unit: mm
+    flange_height:
+      value: 300.0
+      unit: mm
+    flange_depth:
+      value: 255.0
+      unit: mm
+    concrete: C30
+  expect_error: invalid_value
+- id: C-4408-R2
+  title: Stirrups without legs
+  kind: reject
+  source: All three values are needed.
+  inputs:
+    net_pressure:
+      value: 100.0
+      unit: kPa
+    beam_shear:
+      value: 300.0
+      unit: kN
+    footing_width:
+      value: 1.5
+      unit: m
+    beam_width:
+      value: 500.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    beam_depth:
+      value: 840.0
+      unit: mm
+    flange_height:
+      value: 300.0
+      unit: mm
+    flange_depth:
+      value: 255.0
+      unit: mm
+    concrete: C30
+    stirrup_diameter:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input

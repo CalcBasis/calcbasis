@@ -1,0 +1,353 @@
+calculation: mechanical/C-1408
+cases:
+- id: C-1408-V1
+  title: Column in the middle of a large footing
+  kind: hand_calculation
+  source: 'The load spreads to 1500 × 1500 mm, so β_l = 3: 3·0.85·14.3·0.25 m².'
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    length:
+      value: 500.0
+      unit: mm
+    edge_length:
+      value: 1000.0
+      unit: mm
+    edge_width:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      base_area:
+        value: 2250000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gain:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 9116.25
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 65.8165364
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1408-V2
+  title: Column near two edges, uneven pressure
+  kind: hand_calculation
+  source: Spread of 200 and 100 mm to the edges; ω = 0.75.
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    length:
+      value: 600.0
+      unit: mm
+    edge_length:
+      value: 200.0
+      unit: mm
+    edge_width:
+      value: 100.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    concrete: C25
+    pressure: uneven
+  expect:
+    results:
+      base_area:
+        value: 600000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.58113883
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2878.77947
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1408-V3
+  title: Round plate
+  kind: hand_calculation
+  source: 'Diameter 300 mm spreads to 900 mm: β_l = 3.'
+  inputs:
+    load:
+      value: 1500.0
+      unit: kN
+    length:
+      value: 300.0
+      unit: mm
+    edge_length:
+      value: 500.0
+      unit: mm
+    edge_width:
+      value: 400.0
+      unit: mm
+    concrete: C30
+    shape: circle
+  expect:
+    results:
+      gain:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loaded_area:
+        value: 70685.8347
+        unit: mm**2
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2577.55896
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1408-V4
+  title: Mesh below a small plate
+  kind: hand_calculation
+  source: 8 + 8 bars of 10 mm over 450 mm, every 50 mm.
+  inputs:
+    load:
+      value: 4000.0
+      unit: kN
+    length:
+      value: 300.0
+      unit: mm
+    edge_length:
+      value: 600.0
+      unit: mm
+    edge_width:
+      value: 600.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete: C30
+    steel_type: mesh
+    bar_diameter:
+      value: 10.0
+      unit: mm
+    spacing:
+      value: 50.0
+      unit: mm
+    core_length:
+      value: 450.0
+      unit: mm
+    core_width:
+      value: 450.0
+      unit: mm
+    bars_length:
+      value: 8.0
+      unit: '1'
+    bars_width:
+      value: 8.0
+      unit: '1'
+  expect:
+    warnings:
+    - section_limit
+    results:
+      steel_ratio:
+        value: 5.58505361
+        unit: percent
+        rel_tol: 1.0e-06
+      core_gain:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5212.35
+        unit: kN
+        rel_tol: 1.0e-06
+      section_limit:
+        value: 5212.35
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1408-V5
+  title: Spiral in C60 concrete
+  kind: hand_calculation
+  source: α = 0.95, β_c = 0.9333, plain bars of 8 mm at 60 mm.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    length:
+      value: 250.0
+      unit: mm
+    edge_length:
+      value: 500.0
+      unit: mm
+    edge_width:
+      value: 500.0
+      unit: mm
+    concrete: C60
+    shape: circle
+    steel_type: spiral
+    steel: HPB300
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 60.0
+      unit: mm
+    core_length:
+      value: 350.0
+      unit: mm
+  expect:
+    results:
+      steel_ratio:
+        value: 0.957437761
+        unit: percent
+        rel_tol: 1.0e-06
+      core_gain:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3705.54222
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1408-B1
+  title: Load at a corner
+  kind: boundary
+  source: No spread at all, β_l = 1.
+  inputs:
+    load:
+      value: 2000.0
+      unit: kN
+    length:
+      value: 400.0
+      unit: mm
+    edge_length:
+      value: 0.0
+      unit: mm
+    edge_width:
+      value: 0.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+    concrete: C30
+  expect:
+    warnings:
+    - overloaded
+    results:
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1944.8
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1408-B2
+  title: Core only a little larger than the plate
+  kind: boundary
+  source: 330² is below 1.25·300², so β_cor = 1; the layers are 100 mm apart.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    length:
+      value: 300.0
+      unit: mm
+    edge_length:
+      value: 600.0
+      unit: mm
+    edge_width:
+      value: 600.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete: C30
+    steel_type: mesh
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 100.0
+      unit: mm
+    core_length:
+      value: 330.0
+      unit: mm
+    core_width:
+      value: 330.0
+      unit: mm
+    bars_length:
+      value: 6.0
+      unit: '1'
+    bars_width:
+      value: 6.0
+      unit: '1'
+  expect:
+    warnings:
+    - spacing
+    results:
+      core_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4540.8938
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1408-R1
+  title: Mesh without its sizes
+  kind: reject
+  source: Nothing but the type is given.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    length:
+      value: 300.0
+      unit: mm
+    edge_length:
+      value: 600.0
+      unit: mm
+    edge_width:
+      value: 600.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    concrete: C30
+    steel_type: mesh
+  expect_error: missing_input
+- id: C-1408-R2
+  title: Core smaller than the plate
+  kind: reject
+  source: 200 mm spiral below a 250 mm plate.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    length:
+      value: 250.0
+      unit: mm
+    edge_length:
+      value: 500.0
+      unit: mm
+    edge_width:
+      value: 500.0
+      unit: mm
+    concrete: C30
+    shape: circle
+    steel_type: spiral
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    spacing:
+      value: 60.0
+      unit: mm
+    core_length:
+      value: 200.0
+      unit: mm
+  expect_error: invalid_value

@@ -109,3 +109,53 @@ def test_a_tower_is_two_frames_behind_each_other():
         spacing=q(2.0, "m"),
     )
     assert frames["total_force"] == pytest.approx(tower["face_force"])
+
+
+def test_allowable_stresses_fit_the_girder_check():
+    basic = out("K-2002", yield_strength=q(250, "MPa"), tensile_strength=q(410, "MPa"))
+    girder = out(
+        "K-3007",
+        web_depth=q(1200, "mm"),
+        web_thickness=q(6, "mm"),
+        web_spacing=q(450, "mm"),
+        flange_width=q(500, "mm"),
+        top_thickness=q(12, "mm"),
+        bottom_thickness=q(10, "mm"),
+        vertical_moment=q(500, "kN*m"),
+        allowable_stress=q(basic["basic_stress"], "MPa"),
+    )
+    assert girder["allowable_compression"] == pytest.approx(basic["compression"])
+    assert girder["allowable_shear"] == pytest.approx(basic["shear"])
+
+
+@pytest.mark.parametrize("ratio", (0.0, -1.0))
+def test_panel_coefficient_has_no_step_where_its_formula_changes(ratio):
+    def coefficient(value):
+        return out(
+            "K-2301",
+            panel_length=q(500, "mm"),
+            panel_width=q(1000, "mm"),
+            thickness=q(8, "mm"),
+            compression_stress=q(20, "MPa"),
+            stress_ratio=q(value, "1"),
+            yield_strength=q(250, "MPa"),
+        )["coefficient"]
+
+    assert coefficient(ratio + 1e-7) == pytest.approx(coefficient(ratio - 1e-7), rel=1e-5)
+
+
+@pytest.mark.parametrize("shape", ("tapered_both_ends", "tapered_one_end", "curved_both_ends", "curved_one_end"))
+def test_tapered_member_gets_stiffer_with_its_ends(shape):
+    def factor(end):
+        return out(
+            "K-2407",
+            shape=shape,
+            length=q(20, "m"),
+            largest_inertia=q(10000, "cm**4"),
+            end_inertia=q(end, "cm**4"),
+            area=q(40, "cm**2"),
+        )["reduction_factor"]
+
+    values = [factor(end) for end in (100, 400, 1600, 4900, 10000)]
+    assert values == sorted(values)
+    assert values[-1] == pytest.approx(1.0)

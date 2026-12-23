@@ -1,0 +1,250 @@
+calculation: mechanical/C-2408
+cases:
+- id: C-2408-V1
+  title: Footing in firm clay above the critical depth
+  kind: hand_calculation
+  source: 0.4·2.0·30·3² + 0.8·0.3·18·3³ with factors read by hand.
+  inputs:
+    uplift:
+      value: 150.0
+      unit: kN
+    base_diameter:
+      value: 2.0
+      unit: m
+    uplift_depth:
+      value: 3.0
+      unit: m
+    cohesion:
+      value: 30.0
+      unit: kPa
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    footing_weight:
+      value: 50.0
+      unit: kN
+    factor_1:
+      value: 2.0
+      unit: '1'
+    factor_2:
+      value: 0.3
+      unit: '1'
+    soil: firm_clay
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 332.64
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      critical_depth:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 202.034286
+        unit: kN
+        rel_tol: 1.0e-06
+      depth_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2408-V2
+  title: Below the critical depth, flat slab
+  kind: hand_calculation
+  source: Slip surface over 1.5·d, soil column below it, shear times 1.2.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_diameter:
+      value: 1.5
+      unit: m
+    uplift_depth:
+      value: 4.5
+      unit: m
+    cohesion:
+      value: 20.0
+      unit: kPa
+    soil_unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    footing_weight:
+      value: 30.0
+      unit: kN
+    factor_1:
+      value: 1.2
+      unit: '1'
+    factor_2:
+      value: 0.1
+      unit: '1'
+    slab_angle:
+      value: 90.0
+      unit: deg
+    lower_footing_volume:
+      value: 0.3
+      unit: m**3
+    soil: soft_clay
+  expect:
+    results:
+      shear_resistance:
+        value: 76.9095
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 62.4933294
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 91.1299861
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2408-V3
+  title: Base in soft plastic clay
+  kind: hand_calculation
+  source: 8·2²·10/2 + 28/1.4 = 180 kN.
+  inputs:
+    uplift:
+      value: 200.0
+      unit: kN
+    base_diameter:
+      value: 2.0
+      unit: m
+    uplift_depth:
+      value: 3.0
+      unit: m
+    cohesion:
+      value: 10.0
+      unit: kPa
+    soil_unit_weight:
+      value: 17.0
+      unit: kN/m**3
+    footing_weight:
+      value: 28.0
+      unit: kN
+    method: soft_plastic_clay
+    soil: soft_clay
+  expect:
+    warnings:
+    - uplift
+    results:
+      shear_resistance:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.11111111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2408-B1
+  title: Sand without cohesion at the critical depth
+  kind: boundary
+  source: 'h_t = 2.5·d: no soil column below.'
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_diameter:
+      value: 1.6
+      unit: m
+    uplift_depth:
+      value: 4.0
+      unit: m
+    cohesion:
+      value: 0.0
+      unit: kPa
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    footing_weight:
+      value: 0.0
+      unit: kN
+    factor_1:
+      value: 0.0
+      unit: '1'
+    factor_2:
+      value: 1.0
+      unit: '1'
+    soil: fine_sand
+  expect:
+    results:
+      shear_resistance:
+        value: 921.6
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      capacity:
+        value: 460.8
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-2408-R1
+  title: Factors are missing
+  kind: reject
+  source: The general method needs A_1 and A_2.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_diameter:
+      value: 2.0
+      unit: m
+    uplift_depth:
+      value: 3.0
+      unit: m
+    cohesion:
+      value: 30.0
+      unit: kPa
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    footing_weight:
+      value: 50.0
+      unit: kN
+    soil: firm_clay
+  expect_error: missing_input
+- id: C-2408-R2
+  title: Too deep for the method
+  kind: reject
+  source: h_t/d = 4 in clay; the limit is 3.5.
+  inputs:
+    uplift:
+      value: 100.0
+      unit: kN
+    base_diameter:
+      value: 1.0
+      unit: m
+    uplift_depth:
+      value: 4.0
+      unit: m
+    cohesion:
+      value: 30.0
+      unit: kPa
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    footing_weight:
+      value: 50.0
+      unit: kN
+    factor_1:
+      value: 1.0
+      unit: '1'
+    factor_2:
+      value: 0.1
+      unit: '1'
+    soil: firm_clay
+  expect_error: out_of_scope

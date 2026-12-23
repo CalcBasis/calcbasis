@@ -1,0 +1,167 @@
+calculation: mechanical/A-3102
+cases:
+- id: A-3102-V1
+  title: Beam of class 1 or 2
+  kind: cross_check
+  source: χ from the root equation with 0.1 and 0.6.
+  inputs:
+    moment:
+      value: 8.0
+      unit: kN*m
+    section_class: class_1_2
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    shape_factor:
+      value: 1.2
+      unit: '1'
+    critical_moment:
+      value: 26.4
+      unit: kN*m
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      relative_slenderness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.819002488
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 19.6560597
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_resistance:
+        value: 24.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3102-V2
+  title: Beam of class 3 or 4
+  kind: cross_check
+  source: χ from the root equation with 0.2 and 0.4.
+  inputs:
+    moment:
+      value: 8.0
+      unit: kN*m
+    section_class: class_3_4
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    shape_factor:
+      value: 1.0
+      unit: '1'
+    critical_moment:
+      value: 11.0
+      unit: kN*m
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      relative_slenderness:
+        value: 1.41421356
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.425027846
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 8.50055693
+        unit: kN*m
+        rel_tol: 1.0e-06
+      section_resistance:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3102-V3
+  title: Very slender beam
+  kind: hand_calculation
+  source: 'λ = 5: the resistance comes close to M_cr/γ_M1 from below.'
+  inputs:
+    moment:
+      value: 0.5
+      unit: kN*m
+    section_class: class_1_2
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    shape_factor:
+      value: 1.0
+      unit: '1'
+    critical_moment:
+      value: 0.88
+      unit: kN*m
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      relative_slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.785607975
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3102-B1
+  title: At the plateau
+  kind: boundary
+  source: 'λ = 0.6 for M_cr = 22/0.36: no reduction.'
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    section_class: class_1_2
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    shape_factor:
+      value: 1.0
+      unit: '1'
+    critical_moment:
+      value: 61.1111111111
+      unit: kN*m
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3102-R1
+  title: No critical moment
+  kind: reject
+  source: 0 kN·m.
+  inputs:
+    moment:
+      value: 8.0
+      unit: kN*m
+    section_class: class_1_2
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    shape_factor:
+      value: 1.0
+      unit: '1'
+    critical_moment:
+      value: 0.0
+      unit: kN*m
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect_error: out_of_scope

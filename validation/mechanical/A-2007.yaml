@@ -1,0 +1,180 @@
+calculation: mechanical/A-2007
+cases:
+- id: A-2007-V1
+  title: One bolt
+  kind: hand_calculation
+  source: 2·(24 − 6.5)·6·290/1.25 = 48.72 kN.
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    bolts:
+      value: 1
+      unit: '1'
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    outer_area:
+      value: 105.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 48.72
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.821018062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2007-V2
+  title: Three bolts at 45 mm
+  kind: hand_calculation
+  source: p/d_0 = 3.4615; β = 0.5 + 0.2·0.9615/2.5 = 0.57692.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    bolts:
+      value: 3
+      unit: '1'
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    pitch:
+      value: 45.0
+      unit: mm
+    net_area:
+      value: 500.0
+      unit: mm**2
+    gross_area:
+      value: 580.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.576923077
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 66.9230769
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 131.818182
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2007-B1
+  title: Two bolts five diameters apart
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.3: 0.7 from 5·d_0.'
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    bolts:
+      value: 2
+      unit: '1'
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    pitch:
+      value: 65.0
+      unit: mm
+    net_area:
+      value: 500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 81.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2007-B2
+  title: Two bolts 2.5 diameters apart
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.3: 0.4.'
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    bolts:
+      value: 2
+      unit: '1'
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    pitch:
+      value: 32.5
+      unit: mm
+    net_area:
+      value: 500.0
+      unit: mm**2
+  expect:
+    results:
+      reduction_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 46.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2007-R1
+  title: Bolts too close
+  kind: reject
+  source: Below 2.2·d_0.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    bolts:
+      value: 2
+      unit: '1'
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    pitch:
+      value: 26.0
+      unit: mm
+    net_area:
+      value: 500.0
+      unit: mm**2
+  expect_error: out_of_scope

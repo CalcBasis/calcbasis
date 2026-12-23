@@ -1,0 +1,226 @@
+calculation: mechanical/K-6007
+cases:
+- id: K-6007-V1
+  title: Boom along the tracks
+  kind: hand_calculation
+  source: '1 m is L/6: the triangle just covers the whole length, twice the mean pressure.'
+  inputs:
+    total_mass:
+      value: 100.0
+      unit: t
+    centre_radius:
+      value: 1.0
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    track_gauge:
+      value: 5.0
+      unit: m
+    shoe_width:
+      value: 0.8
+      unit: m
+    slew_angle:
+      value: 0.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 102.152604
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 204.305208
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      contact_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      track_load:
+        value: 490.3325
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6007-V2
+  title: Boom over the side
+  kind: hand_calculation
+  source: N = W·(0.5 + 1/5), even along the track.
+  inputs:
+    total_mass:
+      value: 100.0
+      unit: t
+    centre_radius:
+      value: 1.0
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    track_gauge:
+      value: 5.0
+      unit: m
+    shoe_width:
+      value: 0.8
+      unit: m
+    slew_angle:
+      value: 90.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      track_load:
+        value: 686.4655
+        unit: kN
+        rel_tol: 1.0e-06
+      other_track_load:
+        value: 294.1995
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 143.013646
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 143.013646
+        unit: kPa
+        rel_tol: 1.0e-06
+      peak_ratio:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6007-V3
+  title: Triangle on a part of the track
+  kind: hand_calculation
+  source: '1.5 m from the middle: 4.5 m in contact, p = 2·N/(4.5·0.8).'
+  inputs:
+    total_mass:
+      value: 100.0
+      unit: t
+    centre_radius:
+      value: 1.5
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    track_gauge:
+      value: 5.0
+      unit: m
+    shoe_width:
+      value: 0.8
+      unit: m
+    slew_angle:
+      value: 0.0
+      unit: deg
+    allowable_pressure:
+      value: 250.0
+      unit: kPa
+  expect:
+    warnings:
+    - track_lifts
+    - ground_overloaded
+    results:
+      contact_length:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-06
+      largest_pressure:
+        value: 272.406944
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.962778
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6007-V4
+  title: Worst direction
+  kind: hand_calculation
+  source: All 721 directions tried by hand formula in the script of this page.
+  inputs:
+    total_mass:
+      value: 100.0
+      unit: t
+    centre_radius:
+      value: 0.9
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    track_gauge:
+      value: 5.0
+      unit: m
+    shoe_width:
+      value: 0.8
+      unit: m
+    base_offset:
+      value: 0.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_pressure:
+        value: 226.645569
+        unit: kPa
+        rel_tol: 1.0e-06
+      worst_angle:
+        value: 32.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: K-6007-B1
+  title: Centre in the middle
+  kind: boundary
+  source: Every place has the mean pressure.
+  inputs:
+    total_mass:
+      value: 100.0
+      unit: t
+    centre_radius:
+      value: 0.0
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    track_gauge:
+      value: 5.0
+      unit: m
+    shoe_width:
+      value: 0.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_pressure:
+        value: 102.152604
+        unit: kPa
+        rel_tol: 1.0e-06
+      peak_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6007-R1
+  title: Crane tips
+  kind: reject
+  source: The centre lies 3.2 m out, the tracks end at 3 m.
+  inputs:
+    total_mass:
+      value: 100.0
+      unit: t
+    centre_radius:
+      value: 3.2
+      unit: m
+    track_length:
+      value: 6.0
+      unit: m
+    track_gauge:
+      value: 5.0
+      unit: m
+    shoe_width:
+      value: 0.8
+      unit: m
+    slew_angle:
+      value: 0.0
+      unit: deg
+  expect_error: out_of_scope

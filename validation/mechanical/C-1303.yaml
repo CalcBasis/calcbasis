@@ -1,0 +1,161 @@
+calculation: mechanical/C-1303
+cases:
+- id: C-1303-V1
+  title: Corner factor from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.1-1: l/b = 2.0, z/b = 1.0 gives 0.200.'
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      corner_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 0.003
+- id: C-1303-V2
+  title: Corner factor of a long rectangle from the table
+  kind: published
+  source: 'GB 50007-2011, Table K.0.1-1: l/b = 10, z/b = 2.0 gives 0.137.'
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 10.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      corner_factor:
+        value: 0.137
+        unit: '1'
+        rel_tol: 0.004
+- id: C-1303-V3
+  title: Point inside the footing
+  kind: cross_check
+  source: Point loads summed over the area.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    offset_x:
+      value: 0.7
+      unit: m
+    offset_y:
+      value: -1.1
+      unit: m
+  expect:
+    results:
+      stress:
+        value: 60.1456935
+        unit: kPa
+        rel_tol: 1.0e-06
+      centre_stress:
+        value: 74.8412613
+        unit: kPa
+        rel_tol: 1.0e-06
+      corner_stress:
+        value: 31.0971444
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1303-V4
+  title: Point beside the footing
+  kind: cross_check
+  source: Point loads summed over the area.
+  inputs:
+    pressure:
+      value: 200.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    offset_x:
+      value: 4.0
+      unit: m
+    offset_y:
+      value: 1.0
+      unit: m
+  expect:
+    results:
+      stress:
+        value: 4.7144947
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1303-B1
+  title: Point on the edge line
+  kind: boundary
+  source: Half of a rectangle on each side; the other parts vanish.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    offset_x:
+      value: 1.0
+      unit: m
+    offset_y:
+      value: 0.0
+      unit: m
+  expect:
+    results:
+      stress:
+        value: 44.7227145
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-1303-R1
+  title: No depth
+  kind: reject
+  source: Zero is not allowed.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    depth:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

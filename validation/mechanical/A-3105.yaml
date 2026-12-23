@@ -1,0 +1,182 @@
+calculation: mechanical/A-3105
+cases:
+- id: A-3105-V1
+  title: Class 1, ductile alloy
+  kind: hand_calculation
+  source: 'α_0 = 1.15, n_p = 10: α_10 = 1.15^0.84·10^0.0796 = 1.351. The rotation capacity comes from adding up
+    the curvature along a beam with a straight moment line.'
+  inputs:
+    section_class: '1'
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    plastic_modulus:
+      value: 115000.0
+      unit: mm**3
+    hardening_exponent:
+      value: 10.0
+      unit: '1'
+    ultimate_strain:
+      value: 10.0
+      unit: percent
+    moment:
+      value: 20.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      factor_10:
+        value: 1.35078487
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_5:
+        value: 1.24311861
+        unit: '1'
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.35078487
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 27.0156973
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.740310338
+        unit: '1'
+        rel_tol: 1.0e-06
+      rotation_capacity:
+        value: 1.9177893
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: A-3105-V2
+  title: Class 1, failure strain 6 %
+  kind: hand_calculation
+  source: Between 4 and 8 % the factor at five times the elastic curvature counts.
+  inputs:
+    section_class: '1'
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    plastic_modulus:
+      value: 115000.0
+      unit: mm**3
+    hardening_exponent:
+      value: 10.0
+      unit: '1'
+    ultimate_strain:
+      value: 6.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      correction_factor:
+        value: 1.24311861
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3105-V3
+  title: Class 2 with welds
+  kind: hand_calculation
+  source: α = 1.05.
+  inputs:
+    section_class: '2'
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    plastic_modulus:
+      value: 115000.0
+      unit: mm**3
+    plastic_modulus_haz:
+      value: 105000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      correction_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 21.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3105-V4
+  title: Class 4
+  kind: hand_calculation
+  source: W_eff/W_el = 0.8.
+  inputs:
+    section_class: '4'
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    effective_modulus:
+      value: 80000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      correction_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 16.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3105-B1
+  title: Class 3
+  kind: boundary
+  source: The elastic moment.
+  inputs:
+    section_class: '3'
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      correction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3105-R1
+  title: Brittle alloy
+  kind: reject
+  source: 3 % at failure.
+  inputs:
+    section_class: '1'
+    elastic_modulus:
+      value: 100000.0
+      unit: mm**3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    plastic_modulus:
+      value: 115000.0
+      unit: mm**3
+    hardening_exponent:
+      value: 10.0
+      unit: '1'
+    ultimate_strain:
+      value: 3.0
+      unit: percent
+  expect_error: out_of_scope

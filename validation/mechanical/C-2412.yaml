@@ -1,0 +1,156 @@
+calculation: mechanical/C-2412
+cases:
+- id: C-2412-V1
+  title: Basement with soil on an overhang
+  kind: hand_calculation
+  source: S = 10·500·4; soil 60·(18·1 + 19·3); 18000 kN of structure.
+  inputs:
+    structure_weight:
+      value: 18000.0
+      unit: kN
+    base_area:
+      value: 500.0
+      unit: m**2
+    water_head:
+      value: 4.0
+      unit: m
+    soil_area:
+      value: 60.0
+      unit: m**2
+    soil_above_water:
+      value: 1.0
+      unit: m
+    soil_below_water:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      uplift:
+        value: 20000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 4500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 22500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-2412-V2
+  title: Empty tank that floats
+  kind: hand_calculation
+  source: 1.05·3000 − 2000 = 1150 kN of plain concrete on 100 m².
+  inputs:
+    structure_weight:
+      value: 2000.0
+      unit: kN
+    base_area:
+      value: 100.0
+      unit: m**2
+    water_head:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - floats
+    results:
+      safety:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 1150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      missing_thickness:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2412-V3
+  title: Ballast and anchors together
+  kind: hand_calculation
+  source: 2000 + 500 + 800 = 3300 against 3000.
+  inputs:
+    structure_weight:
+      value: 2000.0
+      unit: kN
+    base_area:
+      value: 100.0
+      unit: m**2
+    water_head:
+      value: 3.0
+      unit: m
+    ballast_weight:
+      value: 500.0
+      unit: kN
+    anchor_resistance:
+      value: 800.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.954545455
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2412-B1
+  title: Safety exactly as required
+  kind: boundary
+  source: 3150/3000 = 1.05.
+  inputs:
+    structure_weight:
+      value: 3150.0
+      unit: kN
+    base_area:
+      value: 100.0
+      unit: m**2
+    water_head:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-2412-R1
+  title: More soil than base
+  kind: reject
+  source: 120 m² on 100 m².
+  inputs:
+    structure_weight:
+      value: 2000.0
+      unit: kN
+    base_area:
+      value: 100.0
+      unit: m**2
+    water_head:
+      value: 3.0
+      unit: m
+    soil_area:
+      value: 120.0
+      unit: m**2
+  expect_error: invalid_value

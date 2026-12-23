@@ -1,0 +1,212 @@
+calculation: mechanical/A-5001
+cases:
+- id: A-5001-V1
+  title: Panel 500 × 10 mm, long
+  kind: hand_calculation
+  source: 'β = 50: ρ_c = 32/50 − 220/2500 = 0.552. As a column 2 m long it would carry almost nothing.'
+  inputs:
+    force:
+      value: 400.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      plate_factor:
+        value: 0.552
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.552
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 627.272727
+        unit: kN
+        rel_tol: 1.0e-06
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5001-V2
+  title: Short wide plate
+  kind: cross_check
+  source: '100 mm long: a strip column with the code''s 3.5 in place of √12.'
+  inputs:
+    force:
+      value: 400.0
+      unit: kN
+    length:
+      value: 100.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      column_reduction:
+        value: 0.846639513
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.846639513
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 962.090356
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5001-V3
+  title: Panel with a lengthwise weld and holes
+  kind: hand_calculation
+  source: 'β = 30, welded: ρ_c = 29/30 − 198/900; soft zone of 60 mm with ρ_o = 0.5.'
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    welds: 'yes'
+    haz_width:
+      value: 60.0
+      unit: mm
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+    net_area:
+      value: 2000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      plate_factor:
+        value: 0.746666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 2092.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 464.0
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 464.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5001-B1
+  title: Outstand at the limit of class 3
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, table 6.2: β = 6·ε is not yet reduced.'
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    part: outstand
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 136.363636
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5001-R1
+  title: Soft zone wider than the plate
+  kind: reject
+  source: 600 on 500 mm.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    length:
+      value: 2000.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    part: internal
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    haz_width:
+      value: 600.0
+      unit: mm
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+  expect_error: invalid_value

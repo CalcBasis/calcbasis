@@ -1,0 +1,116 @@
+calculation: mechanical/A-5206
+cases:
+- id: A-5206-V1
+  title: Class 4 flange
+  kind: hand_calculation
+  source: 0.55·280·√(9600/4500) = 224.9.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_area:
+      value: 4500.0
+      unit: mm**2
+    flange_strength:
+      value: 250.0
+      unit: MPa
+    flange_class: elastic
+  expect:
+    no_warnings: true
+    results:
+      web_ratio:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_limit:
+        value: 224.931397
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.666869997
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5206-V2
+  title: Curved girder with stiffeners
+  kind: hand_calculation
+  source: √(1 + 800·280/(3·60000)) and 1 + (800/1500)².
+  inputs:
+    web_depth:
+      value: 800.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_area:
+      value: 4500.0
+      unit: mm**2
+    flange_strength:
+      value: 250.0
+      unit: MPa
+    flange_class: plastic
+    radius:
+      value: 60000.0
+      unit: mm
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      web_limit:
+        value: 114.515071
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5206-B1
+  title: Very large radius
+  kind: boundary
+  source: The curvature no longer matters.
+  inputs:
+    web_depth:
+      value: 400.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_area:
+      value: 4500.0
+      unit: mm**2
+    flange_strength:
+      value: 250.0
+      unit: MPa
+    flange_class: plastic_rotation
+    radius:
+      value: 1000000000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      web_limit:
+        value: 70.8350196
+        unit: '1'
+        rel_tol: 0.0001
+- id: A-5206-R1
+  title: Radius zero
+  kind: reject
+  source: Must be positive.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_area:
+      value: 4500.0
+      unit: mm**2
+    flange_strength:
+      value: 250.0
+      unit: MPa
+    flange_class: elastic
+    radius:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope

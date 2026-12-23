@@ -1,0 +1,177 @@
+calculation: mechanical/K-4102
+cases:
+- id: K-4102-V1
+  title: 2 m of overlap, 8 m out
+  kind: hand_calculation
+  source: M = 800 kN·m, R2 = 400 kN, R1 = 500 kN.
+  inputs:
+    overlap:
+      value: 2.0
+      unit: m
+    outer_length:
+      value: 8.0
+      unit: m
+    tip_force:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      pad_moment:
+        value: 800.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_pad_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      front_pad_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_pad:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      resultant:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4102-V2
+  title: With weight, tip moment, side load and torsion
+  kind: hand_calculation
+  source: 'M = 800 + 50 + 12·3 = 886. Side: 10·8 + 6 = 86. T/s = 20/0.4 = 50 kN.'
+  inputs:
+    overlap:
+      value: 2.0
+      unit: m
+    outer_length:
+      value: 8.0
+      unit: m
+    tip_force:
+      value: 100.0
+      unit: kN
+    tip_moment:
+      value: 50.0
+      unit: kN*m
+    section_weight:
+      value: 12.0
+      unit: kN
+    section_centre:
+      value: 3.0
+      unit: m
+    side_force:
+      value: 10.0
+      unit: kN
+    side_moment:
+      value: 6.0
+      unit: kN*m
+    torsion:
+      value: 20.0
+      unit: kN*m
+    pad_spacing:
+      value: 0.4
+      unit: m
+    pad_area:
+      value: 200.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      rear_pad_force:
+        value: 443.0
+        unit: kN
+        rel_tol: 1.0e-06
+      front_pad_force:
+        value: 555.0
+        unit: kN
+        rel_tol: 1.0e-06
+      side_pad_moment:
+        value: 86.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rear_side_force:
+        value: 43.0
+        unit: kN
+        rel_tol: 1.0e-06
+      front_side_force:
+        value: 53.0
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_pad:
+        value: 327.5
+        unit: kN
+        rel_tol: 1.0e-06
+      pad_pressure:
+        value: 16.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      resultant:
+        value: 557.524887
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4102-V3
+  title: Short overlap
+  kind: hand_calculation
+  source: '0.5 m on 8 m: the rear pads get 16 times the load.'
+  inputs:
+    overlap:
+      value: 0.5
+      unit: m
+    outer_length:
+      value: 8.0
+      unit: m
+    tip_force:
+      value: 100.0
+      unit: kN
+  expect:
+    warnings:
+    - short_overlap
+    results:
+      rear_pad_force:
+        value: 1600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      front_pad_force:
+        value: 1700.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4102-B1
+  title: Overlap of a tenth of the free length
+  kind: boundary
+  source: Not yet called short.
+  inputs:
+    overlap:
+      value: 0.8
+      unit: m
+    outer_length:
+      value: 8.0
+      unit: m
+    tip_force:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      rear_pad_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4102-R1
+  title: Torsion without pad spacing
+  kind: reject
+  source: The lever arm is missing.
+  inputs:
+    overlap:
+      value: 2.0
+      unit: m
+    outer_length:
+      value: 8.0
+      unit: m
+    tip_force:
+      value: 100.0
+      unit: kN
+    torsion:
+      value: 5.0
+      unit: kN*m
+  expect_error: missing_input

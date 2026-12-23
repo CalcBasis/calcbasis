@@ -1,0 +1,85 @@
+calculation: mechanical/A-8204
+cases:
+- id: A-8204-V1
+  title: Column at 200 °C
+  kind: hand_calculation
+  source: '6061-T6: 0.79·120·1.1/1.2 = 86.9 kN.'
+  inputs:
+    alloy: 6061_T6
+    temperature:
+      value: 200.0
+      unit: degC
+    buckling_resistance:
+      value: 120.0
+      unit: kN
+    force:
+      value: 43.45
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 86.9
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8204-V2
+  title: Column through several storeys
+  kind: published
+  source: 'EN 1999-1-2:2007, 4.2.2.4(5): 0.5·L in an intermediate storey.'
+  inputs:
+    alloy: 6061_T6
+    temperature:
+      value: 200.0
+      unit: degC
+    buckling_resistance:
+      value: 120.0
+      unit: kN
+    storey: intermediate
+    storey_height:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-8204-B1
+  title: Force equal to the resistance
+  kind: boundary
+  source: 86.9 kN.
+  inputs:
+    alloy: 6061_T6
+    temperature:
+      value: 200.0
+      unit: degC
+    buckling_resistance:
+      value: 120.0
+      unit: kN
+    force:
+      value: 86.9
+      unit: kN
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8204-R1
+  title: Above 550 °C
+  kind: reject
+  source: No strength data.
+  inputs:
+    alloy: 6061_T6
+    temperature:
+      value: 600.0
+      unit: degC
+    buckling_resistance:
+      value: 120.0
+      unit: kN
+  expect_error: out_of_scope

@@ -1,0 +1,272 @@
+calculation: mechanical/C-4409
+cases:
+- id: C-4409-V1
+  title: Column shear and a wall
+  kind: hand_calculation
+  source: N/(2·f_y) + M/(f_y·420) = 278 + 446 mm²; l/b = 20 gives φ = 0.75.
+  inputs:
+    rule: column_shear
+    beam_spacing:
+      value: 6.0
+      unit: m
+    beam_width:
+      value: 300.0
+      unit: mm
+    beam_height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    column_shear:
+      value: 200.0
+      unit: kN
+    line_load:
+      value: 15.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      axial_force:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      moment:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 724.206349
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_side:
+        value: 724.206349
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_capacity:
+        value: 1799.83929
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_utilization:
+        value: 11.1121033
+        unit: percent
+        rel_tol: 1.0e-06
+      low_height:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4409-V2
+  title: Eurocode 8 on ground C
+  kind: hand_calculation
+  source: 0.4·0.25·1.15·1500 = 172.5 kN.
+  inputs:
+    rule: eurocode8
+    beam_spacing:
+      value: 6.0
+      unit: m
+    beam_width:
+      value: 300.0
+      unit: mm
+    beam_height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    ground_type: C
+    column_load:
+      value: 1500.0
+      unit: kN
+    acceleration_ratio:
+      value: 0.25
+      unit: '1'
+    soil_factor:
+      value: 1.15
+      unit: '1'
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      axial_force:
+        value: 172.5
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 239.583333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_side:
+        value: 300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4409-V3
+  title: A tenth of the column load
+  kind: hand_calculation
+  source: 'l/b = 28.8: φ = 0.56 − 0.4·0.04 = 0.544. 7200/15 = 480 mm.'
+  inputs:
+    rule: tenth_of_load
+    beam_spacing:
+      value: 7.2
+      unit: m
+    beam_width:
+      value: 250.0
+      unit: mm
+    beam_height:
+      value: 400.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    column_load:
+      value: 3000.0
+      unit: kN
+  expect:
+    warnings:
+    - shallow_beam
+    results:
+      axial_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      steel_per_side:
+        value: 416.666667
+        unit: mm**2
+        rel_tol: 1.0e-06
+      stability_factor:
+        value: 0.544
+        unit: '1'
+        rel_tol: 1.0e-06
+      low_height:
+        value: 480.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4409-B1
+  title: Beam at the end of the table
+  kind: boundary
+  source: 'l/b = 50: φ = 0.19.'
+  inputs:
+    rule: column_shear
+    beam_spacing:
+      value: 12.5
+      unit: m
+    beam_width:
+      value: 250.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    column_shear:
+      value: 400.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.19
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_by_force:
+        value: 555.555556
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4409-B2
+  title: Small beam with a small force
+  kind: boundary
+  source: 0.2 % is 200 mm²; two bars of 12 mm have 226 mm².
+  inputs:
+    rule: column_shear
+    beam_spacing:
+      value: 4.0
+      unit: m
+    beam_width:
+      value: 250.0
+      unit: mm
+    beam_height:
+      value: 400.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C25
+    column_shear:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      minimum_steel:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_side:
+        value: 226.194671
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4409-R1
+  title: Beam too slender
+  kind: reject
+  source: l/b = 52.
+  inputs:
+    rule: column_shear
+    beam_spacing:
+      value: 13.0
+      unit: m
+    beam_width:
+      value: 250.0
+      unit: mm
+    beam_height:
+      value: 900.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    column_shear:
+      value: 100.0
+      unit: kN
+  expect_error: out_of_scope
+- id: C-4409-R2
+  title: Eurocode 8 without the ground
+  kind: reject
+  source: The factor follows the ground type.
+  inputs:
+    rule: eurocode8
+    beam_spacing:
+      value: 6.0
+      unit: m
+    beam_width:
+      value: 300.0
+      unit: mm
+    beam_height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 40.0
+      unit: mm
+    concrete: C30
+    column_load:
+      value: 1500.0
+      unit: kN
+    acceleration_ratio:
+      value: 0.25
+      unit: '1'
+    soil_factor:
+      value: 1.15
+      unit: '1'
+  expect_error: missing_input

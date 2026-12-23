@@ -1,0 +1,248 @@
+calculation: mechanical/A-2203
+cases:
+- id: A-2203-V1
+  title: Extruded strut
+  kind: cross_check
+  source: χ by bisection, N = χ·1000·220/1.1.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 54.8173422
+        unit: kN
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.274086711
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.912120107
+        unit: '1'
+        rel_tol: 1.0e-06
+      squash_resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2203-V2
+  title: Welds along the strut, class A
+  kind: hand_calculation
+  source: 'A_haz·(1 − ρ_o) = 200·0.5: r_A = 0.9; κ with natural logarithms.'
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    haz_area:
+      value: 200.0
+      unit: mm**2
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      lengthwise_weld_factor:
+        value: 0.920799103
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 50.4757595
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2203-V3
+  title: Welds along the strut, class B
+  kind: hand_calculation
+  source: κ of table 6.5 does not use the soft area.
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: B
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    haz_area:
+      value: 200.0
+      unit: mm**2
+    haz_proof_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      lengthwise_weld_factor:
+        value: 0.886739551
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 44.9090266
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2203-V4
+  title: Weld across at mid-length
+  kind: cross_check
+  source: sin(π/2) = 1, so ω_x = 0.6; χ_w for λ·√0.6.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    local_weld_factor:
+      value: 0.6
+      unit: '1'
+    weld_distance:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      weld_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_at_weld:
+        value: 50.9299522
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 50.9299522
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2203-V5
+  title: Bay of a trussed post connected on one side
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, 6.3.1.5: 40 % of the resistance.'
+  inputs:
+    force:
+      value: 15.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    connection: one_side
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 21.9269369
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2203-B1
+  title: Weld at the pinned end
+  kind: boundary
+  source: 'sin 0 = 0: ω_x·χ_w = ω_0, the squash value with the weld.'
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    local_weld_factor:
+      value: 0.6
+      unit: '1'
+    weld_distance:
+      value: 0.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      resistance_at_weld:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2203-R1
+  title: Factor for the soft zone missing
+  kind: reject
+  source: Lengthwise welds need ρ_o.
+  inputs:
+    force:
+      value: 50.0
+      unit: kN
+    buckling_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    buckling_class: A
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    haz_area:
+      value: 200.0
+      unit: mm**2
+  expect_error: missing_input

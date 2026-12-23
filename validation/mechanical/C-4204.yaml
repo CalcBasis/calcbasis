@@ -1,0 +1,341 @@
+calculation: mechanical/C-4204
+cases:
+- id: C-4204-V1
+  title: Column of 450 mm that needs only the smallest dowels
+  kind: hand_calculation
+  source: 0.70·0.85·30·450² = 3615 kN; 0.005·450² = 1012.5 mm².
+  inputs:
+    load:
+      value: 2280.0
+      unit: kN
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    column_concrete:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      column_bearing:
+        value: 3614.625
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      footing_bearing:
+        value: 6024.375
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_capacity:
+        value: 3614.625
+        unit: kN
+        rel_tol: 1.0e-06
+      dowel_area:
+        value: 1012.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+      excess_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bearing_utilization:
+        value: 63.0770827
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4204-V2
+  title: Heavy load with eight dowels of 25 mm
+  kind: cross_check
+  source: Lengths in inches and psi by hand.
+  inputs:
+    load:
+      value: 3400.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 700.0
+      unit: mm
+    column_concrete:
+      value: 28.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    dowel_diameter:
+      value: 25.0
+      unit: mm
+    dowel_count:
+      value: 8.0
+      unit: '1'
+    embedment_depth:
+      value: 580.0
+      unit: mm
+  expect:
+    warnings:
+    - dowels_carry_load
+    results:
+      excess_load:
+        value: 734.4
+        unit: kN
+        rel_tol: 1.0e-06
+      dowel_area:
+        value: 2622.85714
+        unit: mm**2
+        rel_tol: 1.0e-06
+      provided_area:
+        value: 3926.99082
+        unit: mm**2
+        rel_tol: 1.0e-06
+      dowel_utilization:
+        value: 66.7905087
+        unit: percent
+        rel_tol: 1.0e-06
+      dowel_embedment:
+        value: 321.747552
+        unit: mm
+        rel_tol: 1.0e-06
+      dowel_lap:
+        value: 725.188689
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4204-V3
+  title: Pedestal little larger than the column, with uplift
+  kind: hand_calculation
+  source: The reach is 50 mm; 200 kN of tension need 200 000/(0.9·400) mm², less than 0.005·A_g.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    width:
+      value: 0.4
+      unit: m
+    length:
+      value: 0.5
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    column_concrete:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    tension:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      bearing_gain:
+        value: 1.29099445
+        unit: '1'
+        rel_tol: 1.0e-06
+      footing_bearing:
+        value: 2304.42509
+        unit: kN
+        rel_tol: 1.0e-06
+      dowel_area:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_dowel_area:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4204-B1
+  title: Footing as wide as the column
+  kind: boundary
+  source: No gain.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    width:
+      value: 0.3
+      unit: m
+    length:
+      value: 0.4
+      unit: m
+    height:
+      value: 1000.0
+      unit: mm
+    column_concrete:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bearing_gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4204-B2
+  title: Thin footing
+  kind: boundary
+  source: 'The reach is 2·h = 100 mm: √(600·600/400²) = 1.5.'
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 50.0
+      unit: mm
+    column_concrete:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      bearing_gain:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4204-R1
+  title: Dowel size without the number
+  kind: reject
+  source: Both are needed.
+  inputs:
+    load:
+      value: 2000.0
+      unit: kN
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    column_concrete:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    dowel_diameter:
+      value: 20.0
+      unit: mm
+  expect_error: missing_input
+- id: C-4204-R2
+  title: Dowels of 40 mm
+  kind: reject
+  source: No. 11 bars are the largest dowels.
+  inputs:
+    load:
+      value: 2000.0
+      unit: kN
+    column_length:
+      value: 450.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    column_concrete:
+      value: 30.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    dowel_diameter:
+      value: 40.0
+      unit: mm
+    dowel_count:
+      value: 4.0
+      unit: '1'
+  expect_error: out_of_scope
