@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2216,
+    "available": 2220,
     "hosted": 294,
     "planned": 0
   },
@@ -273388,7 +273388,7 @@
       "group": "steel-stability",
       "slug": "g-7693-blast-beam-bracing",
       "guidance": "Take the ductility from the dynamic analysis, for example G-7690. For a ductility up to 3, enter the radius of gyration of the compression flange as well.",
-      "updated": "2026-12-23T06:54:30+00:00",
+      "updated": "2026-12-23T06:56:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -276084,7 +276084,7 @@
       "group": "steel-systems",
       "slug": "g-7699-blast-steel-joist",
       "guidance": "Look first at what limits the table load of the joist. One that is limited by its end reaction must stay elastic.",
-      "updated": "2026-12-23T06:54:30+00:00",
+      "updated": "2026-12-23T06:56:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -276595,7 +276595,7 @@
       "group": "steel-plates",
       "slug": "g-7700-blast-door-stiffener",
       "guidance": "Choose the plate thickness with G-7691 first. Then size the stiffeners and the edge members here.",
-      "updated": "2026-12-23T06:54:30+00:00",
+      "updated": "2026-12-23T06:56:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -276612,6 +276612,1419 @@
         }
       ],
       "featured_case": "G-7700-V1"
+    },
+    {
+      "id": "mechanical/G-7701",
+      "name": "Tie forces of a steel framed building against progressive collapse, US rules",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Forces of the internal, edge and column ties that hold a framed building together when a column is lost, with the greatest tie spacing and the share of a beam that acts as a tie.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_load",
+          "description": "Dead load of the floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_load",
+          "description": "Live load of the floor, not reduced.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "longitudinal_span",
+          "description": "Greatest distance between column lines in the long direction, of any two neighbouring bays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "transverse_span",
+          "description": "Greatest distance between column lines in the other direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "facade_load",
+          "description": "Dead load of the cladding per length of the floor edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No cladding on the frame.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "column_area",
+          "description": "Floor area that one storey brings to the column. Entered: the column tie is found.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "column_facade_length",
+          "description": "Length of the floor edge that belongs to the column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_f",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Inner column.",
+            "unit": "m"
+          },
+          "symbol_latex": "l_f"
+        },
+        {
+          "name": "beam_spacing",
+          "description": "Spacing of beams that are to act as ties.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "floor_tie_strength",
+          "description": "Design tensile strength of the internal ties per width of floor, in the weaker direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_i",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "edge_tie_strength",
+          "description": "Design tensile strength of the edge ties.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "longitudinal_tie",
+          "description": "Internal tie force per width of floor, long direction.",
+          "unit": "kN/m",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        },
+        {
+          "name": "transverse_tie",
+          "description": "Internal tie force per width of floor, other direction.",
+          "unit": "kN/m",
+          "symbol": "F_2",
+          "symbol_latex": "F_2"
+        },
+        {
+          "name": "longitudinal_edge_tie",
+          "description": "Edge tie force along the long side.",
+          "unit": "kN",
+          "symbol": "F_p1",
+          "symbol_latex": "F_{\\mathrm{p1}}"
+        },
+        {
+          "name": "transverse_edge_tie",
+          "description": "Edge tie force along the other side.",
+          "unit": "kN",
+          "symbol": "F_p2",
+          "symbol_latex": "F_{\\mathrm{p2}}"
+        },
+        {
+          "name": "column_tie",
+          "description": "Tension that the column and its splices must carry.",
+          "unit": "kN",
+          "symbol": "F_v",
+          "symbol_latex": "F_v"
+        },
+        {
+          "name": "beam_tie",
+          "description": "Greatest tie force in one beam.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        },
+        {
+          "name": "use",
+          "description": "Greatest tie force over tie strength. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "longitudinal_tie_spacing",
+          "description": "Greatest spacing of the ties that run in the long direction.",
+          "unit": "m",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "transverse_tie_spacing",
+          "description": "Greatest spacing of the ties that run in the other direction.",
+          "unit": "m",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "floor_load",
+          "description": "Floor load for the tie forces.",
+          "unit": "kPa",
+          "symbol": "w_F",
+          "symbol_latex": "w_{F}"
+        },
+        {
+          "name": "edge_load",
+          "description": "Load of the edge strip, cladding included.",
+          "unit": "kPa",
+          "symbol": "w_Fp",
+          "symbol_latex": "w_{\\mathrm{Fp}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "w_F = 1.2·D + 0.5·L; w_Fp = w_F + 1.2·f/L_p; L_p = 0.914 m",
+          "latex": "w_F = 1.2 D + 0.5 L, \\quad w_{Fp} = w_F + \\frac{1.2 f}{L_p}, \\quad L_p = 0.914 \\text{ m}"
+        },
+        {
+          "text": "F_1 = 3·w_F·L_1; F_2 = 3·w_F·L_2",
+          "latex": "F_1 = 3 w_F L_1, \\quad F_2 = 3 w_F L_2"
+        },
+        {
+          "text": "F_p1 = 6·w_Fp·L_1·L_p; F_p2 = 6·w_Fp·L_2·L_p",
+          "latex": "F_{p1} = 6 w_{Fp} L_1 L_p, \\quad F_{p2} = 6 w_{Fp} L_2 L_p"
+        },
+        {
+          "text": "F_v = w_F·A + 1.2·f·l_f; F_b = max(F_1; F_2)·s",
+          "latex": "F_v = w_F A + 1.2 f l_f, \\quad F_b = \\max(F_1; F_2) s"
+        },
+        {
+          "text": "s_1 = 0.2·L_2; s_2 = 0.2·L_1",
+          "latex": "s_1 = 0.2 L_2, \\quad s_2 = 0.2 L_1"
+        },
+        {
+          "text": "η = max(max(F_1; F_2)/R_i; max(F_p1; F_p2)/R_p)",
+          "latex": "\\eta = \\max \\left( \\frac{\\max(F_1; F_2)}{R_i}; \\frac{\\max(F_{p1}; F_{p2})}{R_p} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The floor has one load over the whole storey. With different loads, divide the floor as the manual says.",
+        "The tie strength counts alone, without the forces from normal loads."
+      ],
+      "limitations": [
+        "The edge ties lie within 0.91 m of the edge and run around corners without a gap.",
+        "The floor must keep the tie strength while it turns by 0.20 rad.",
+        "Buildings of a higher risk class also need a check for a lost column. See G-7703.",
+        "EN 1991-1-7 has other tie forces. See L-9107.",
+        "This is the edition of July 2009 as first issued. Later changes exist, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 4-023-03, Design of Buildings to Resist Progressive Collapse (14 July 2009)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Section 3-1, equations 3-1 to 3-6, pages 21 to 33",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_4_023_03_2009.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7703",
+        "mechanical/L-9107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7701.yaml"
+      },
+      "name_zh": "美标抗连续倒塌拉结强度：楼板内部、周边与柱（UFC 4-023-03）",
+      "keywords": [
+        "UFC 4-023-03 tie force",
+        "progressive collapse tie forces steel frame",
+        "peripheral tie internal tie vertical tie",
+        "slab reinforcement tie composite deck collapse",
+        "美标 抗连续倒塌 拉结力",
+        "钢框架 周边拉结 内部拉结",
+        "UFC 4-023-03 拉结强度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7701-collapse-tie-forces",
+      "guidance": "Start with the slab: the reinforcement over the steel deck usually carries the internal and edge ties. The columns need splices for the vertical tie.",
+      "updated": "2026-12-23T07:02:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7701-V1"
+    },
+    {
+      "id": "mechanical/G-7702",
+      "name": "Steel beam connection over a lost column: linear static check with m-factors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of a moment or shear connection of a steel frame after the loss of a column, with the ductility factor of the connection, the load increase factor and the separate check of the shear force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "Connection of the beam to the column, with its weakest part for tees and angles. wuf: welded flanges and bolted web of the older kind.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "improved_wuf_bolted_web",
+            "reduced_beam_section",
+            "wuf",
+            "side_plate",
+            "split_tee_bolt_shear",
+            "split_tee_bolt_tension",
+            "split_tee_tee_tension",
+            "split_tee_tee_flexure",
+            "double_angle_bolt_shear",
+            "double_angle_bolt_tension",
+            "double_angle_flexure",
+            "shear_tab"
+          ]
+        },
+        {
+          "name": "part",
+          "description": "primary: the connection carries the load over the lost column. secondary: it only follows the movement.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "primary",
+            "secondary"
+          ],
+          "default": {
+            "value": "primary",
+            "reason": "Part of the moment frame."
+          }
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam. For double angles and shear tabs, the depth of the bolt group.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "expected_moment",
+          "description": "Expected moment strength of the connection, or of the beam if that is lower, with the expected yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_CE",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "Q_{\\mathrm{CE}}"
+        },
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor for this strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "Bending of steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "dead_moment",
+          "description": "Moment from the dead load of the bays next to the lost column, from an elastic frame without the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_D",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{D}"
+        },
+        {
+          "name": "live_moment",
+          "description": "The same for the live load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_L",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_L"
+        },
+        {
+          "name": "other_moment",
+          "description": "Factored moment from all other bays and the small sideways load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_o",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "Bays next to the column only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "dead_load_factor",
+          "description": "Factor of the dead load. Take 0.9 where the dead load helps.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1.2",
+            "0.9"
+          ],
+          "default": {
+            "value": "1.2",
+            "reason": "Dead load acts against the frame."
+          }
+        },
+        {
+          "name": "least_factor",
+          "description": "Smallest m-factor of the other primary beams and connections next to the lost column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "m_o"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the connection, with the minimum material strength. Entered: the shear is checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "dead_shear",
+          "description": "Shear from the dead load, from the same frame.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_D",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Not checked.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{D}"
+        },
+        {
+          "name": "live_shear",
+          "description": "Shear from the live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_L",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Not checked.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_L"
+        },
+        {
+          "name": "other_shear",
+          "description": "Factored shear from all other bays.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_o",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Bays next to the column only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_use",
+          "description": "Moment over the capacity. At most 1.",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear over the shear strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "demand_factor",
+          "description": "m-factor of the connection.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "load_increase",
+          "description": "Load increase factor for the moment.",
+          "unit": "1",
+          "symbol": "Ω_LD",
+          "symbol_latex": "\\Omega_{\\mathrm{LD}}"
+        },
+        {
+          "name": "moment_demand",
+          "description": "Moment with the increased load.",
+          "unit": "kN*m",
+          "symbol": "Q_UD",
+          "symbol_latex": "Q_{\\mathrm{UD}}"
+        },
+        {
+          "name": "moment_capacity",
+          "description": "Capacity with the m-factor.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "shear_demand",
+          "description": "Shear with the load increase factor of 2.",
+          "unit": "kN",
+          "symbol": "Q_UF",
+          "symbol_latex": "Q_{\\mathrm{UF}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m = m_a − m_b·d, by connection, d in inches",
+          "latex": "m = m_a - m_b d"
+        },
+        {
+          "text": "m_LIF = min(m; m_o); secondary: m_LIF = m_o",
+          "latex": "m_{LIF} = \\min(m; m_o)"
+        },
+        {
+          "text": "Ω_LD = 0.9·m_LIF + 1.1; Ω_LF = 2",
+          "latex": "\\Omega_{LD} = 0.9 m_{LIF} + 1.1, \\quad \\Omega_{LF} = 2"
+        },
+        {
+          "text": "Q_UD = Ω_LD·(γ·M_D + 0.5·M_L) + M_o; M_c = φ·m·Q_CE",
+          "latex": "Q_{UD} = \\Omega_{LD} (\\gamma M_D + 0.5 M_L) + M_o, \\quad M_c = \\varphi m Q_{CE}"
+        },
+        {
+          "text": "Q_UF = Ω_LF·(γ·V_D + 0.5·V_L) + V_o",
+          "latex": "Q_{UF} = \\Omega_{LF} (\\gamma V_D + 0.5 V_L) + V_o"
+        },
+        {
+          "text": "η_M = Q_UD/M_c; η_V = Q_UF/V_c",
+          "latex": "\\eta_M = \\frac{Q_{UD}}{M_c}, \\quad \\eta_V = \\frac{Q_{UF}}{V_c}"
+        }
+      ],
+      "assumptions": [
+        "The forces come from an elastic model of the frame without the column.",
+        "The frame is regular enough for a linear static analysis."
+      ],
+      "limitations": [
+        "The table of the manual gives m between 1.5 and about 11. The factor holds for the connection. Check the beam with its own m-factor too, and enter it as the smallest one if it is lower.",
+        "Columns are checked separately. Above half of their axial strength they count without ductility.",
+        "The snow load may replace the live load, with 0.2 in place of 0.5. Enter 0.4 times the snow action as live action.",
+        "A frame with irregular shape and high demand needs a nonlinear analysis.",
+        "This is the edition of July 2009 as first issued. Later changes exist, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 4-023-03, Design of Buildings to Resist Progressive Collapse (14 July 2009)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 3-2.11 and 5-4, Tables 3-4 and 5-1, pages 45 to 53 and 69 to 71; Tables E-2 and E-3, page 130",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_4_023_03_2009.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7701",
+        "mechanical/G-7703"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7702.yaml"
+      },
+      "name_zh": "拆除柱后的钢梁柱连接：线性静力法 m 系数与荷载放大系数",
+      "keywords": [
+        "alternate path method steel connection",
+        "m-factor load increase factor progressive collapse",
+        "column removal linear static procedure",
+        "WUF reduced beam section shear tab collapse check",
+        "拆除构件法 钢节点 线性静力",
+        "抗连续倒塌 m 系数 荷载放大系数",
+        "拆柱 梁柱连接 验算"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7702-collapse-connection-static",
+      "guidance": "Remove one column in an elastic frame model and read the moment and shear at the connection for unfactored dead and live load.",
+      "updated": "2026-12-23T07:02:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7702-V1"
+    },
+    {
+      "id": "mechanical/G-7703",
+      "name": "Steel frame over a lost column: plastic hinges and dynamic increase factor",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load that the beams of a moment frame can carry in each storey after the column between two bays is lost, against the floor load with the dynamic increase factor from the rotation that the connections allow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "Connection of the beam to the column, with its weakest part for tees and angles. wuf: welded flanges and bolted web of the older kind.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "improved_wuf_bolted_web",
+            "reduced_beam_section",
+            "wuf",
+            "side_plate",
+            "split_tee_bolt_shear",
+            "split_tee_bolt_tension",
+            "split_tee_tee_tension",
+            "split_tee_tee_flexure",
+            "double_angle_bolt_shear",
+            "double_angle_bolt_tension",
+            "double_angle_flexure",
+            "shear_tab"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the beam. For double angles and shear tabs, the depth of the bolt group.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "left_span",
+          "description": "Span of the beam on one side of the lost column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "right_span",
+          "description": "Span on the other side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "dead_load",
+          "description": "Dead load on the beams of one storey, cladding included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_load",
+          "description": "Live load on these beams, reduced as the building code allows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "dead_load_factor",
+          "description": "Factor of the dead load. Take 0.9 where the dead load helps.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1.2",
+            "0.9"
+          ],
+          "default": {
+            "value": "1.2",
+            "reason": "Dead load acts against the frame."
+          }
+        },
+        {
+          "name": "expected_yield",
+          "description": "Expected yield strength of the beam. The example of the manual takes 1.1 times the minimum for ASTM A992.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ye",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{ye}}"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "connection_moment",
+          "description": "Expected moment strength of the connection, if it is below that of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "Bending of steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "least_ratio",
+          "description": "Smallest ratio of allowed plastic rotation to yield rotation of the other primary parts next to the lost column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "plastic_rotation",
+          "description": "Greatest plastic rotation from a nonlinear analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_p",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta_{p}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Increased load over the plastic capacity. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "rotation_use",
+          "description": "Plastic rotation over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_θ",
+          "symbol_latex": "η_{\\theta}"
+        },
+        {
+          "name": "load_increase",
+          "description": "Dynamic increase factor.",
+          "unit": "1",
+          "symbol": "Ω_N",
+          "symbol_latex": "\\Omega_{N}"
+        },
+        {
+          "name": "load_demand",
+          "description": "Increased load per storey.",
+          "unit": "kN/m",
+          "symbol": "G_N",
+          "symbol_latex": "G_{N}"
+        },
+        {
+          "name": "load_capacity",
+          "description": "Load at which the beams of one storey form a mechanism.",
+          "unit": "kN/m",
+          "symbol": "w_p",
+          "symbol_latex": "w_{p}"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Greatest plastic rotation of the connection.",
+          "unit": "rad",
+          "symbol": "θ_a",
+          "symbol_latex": "\\theta_a"
+        },
+        {
+          "name": "yield_rotation",
+          "description": "End rotation of the beam at yield.",
+          "unit": "rad",
+          "symbol": "θ_y",
+          "symbol_latex": "\\theta_{y}"
+        },
+        {
+          "name": "rotation_ratio",
+          "description": "Ratio behind the increase factor.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "hinge_moment",
+          "description": "Moment of a plastic hinge.",
+          "unit": "kN*m",
+          "symbol": "M_h",
+          "symbol_latex": "M_{h}"
+        },
+        {
+          "name": "drop_limit",
+          "description": "Movement of the point above the lost column at the rotation limit.",
+          "unit": "mm",
+          "symbol": "δ_a",
+          "symbol_latex": "\\delta_{a}"
+        },
+        {
+          "name": "end_shear",
+          "description": "Shear at the beam ends in the mechanism, on the safe side.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ_a = a − b·d, by connection, d in inches",
+          "latex": "\\theta_a = a - b d"
+        },
+        {
+          "text": "θ_y = f_ye·Z·max(L_1; L_2)/(6·E·I); ρ = min(θ_a/θ_y; ρ_o)",
+          "latex": "\\theta_y = \\frac{f_{ye} Z \\max(L_1; L_2)}{6 E I}, \\quad \\rho = \\min \\left( \\frac{\\theta_a}{\\theta_y}; \\rho_o \\right)"
+        },
+        {
+          "text": "Ω_N = 1.08 + 0.76/(ρ + 0.83)",
+          "latex": "\\Omega_N = 1.08 + \\frac{0.76}{\\rho + 0.83}"
+        },
+        {
+          "text": "G_N = Ω_N·(γ·D + 0.5·L)",
+          "latex": "G_N = \\Omega_N (\\gamma D + 0.5 L)"
+        },
+        {
+          "text": "M_h = φ·min(f_ye·Z; M_c)",
+          "latex": "M_h = \\varphi \\min(f_{ye} Z; M_c)"
+        },
+        {
+          "text": "w_p = 4·M_h/(L_1·L_2)",
+          "latex": "w_p = \\frac{4 M_h}{L_1 L_2}"
+        },
+        {
+          "text": "δ_a = (θ_a + θ_y)·min(L_1; L_2)",
+          "latex": "\\delta_a = (\\theta_a + \\theta_y) \\min(L_1; L_2)"
+        },
+        {
+          "text": "V = G_N·max(L_1; L_2)/2 + 2·M_h/min(L_1; L_2)",
+          "latex": "V = \\frac{G_N \\max(L_1; L_2)}{2} + \\frac{2 M_h}{\\min(L_1; L_2)}"
+        },
+        {
+          "text": "η = G_N/w_p; η_θ = θ_p/θ_a",
+          "latex": "\\eta = \\frac{G_N}{w_p}, \\quad \\eta_{\\theta} = \\frac{\\theta_p}{\\theta_a}"
+        }
+      ],
+      "assumptions": [
+        "Every storey above the lost column has the same beams on both sides and carries its own floor.",
+        "Hinges form at both ends of each beam. The connections over the lost column resist a moment from below as well.",
+        "The columns and joints next to the lost column stay elastic."
+      ],
+      "limitations": [
+        "This is a first check with a rigid-plastic mechanism. The manual asks for a model of the whole frame with small sideways loads.",
+        "The tension that a deeply sagging beam develops is left out, on the safe side.",
+        "A hinge between the ends of a beam forms only where the floor load is great against the hinge moment. Check it for long beams.",
+        "Corner columns have a beam on one side only in each direction and are not covered.",
+        "This is the edition of July 2009 as first issued. Later changes exist, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 4-023-03, Design of Buildings to Resist Progressive Collapse (14 July 2009)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 3-2.12 and 5-4, Tables 3-5 and 5-2, pages 53 to 57 and 69 to 72; Table E-8, page 148",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_4_023_03_2009.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23. The plastic mechanism and the yield rotation follow from statics."
+        }
+      ],
+      "related": [
+        "mechanical/G-7702",
+        "mechanical/G-7704"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7703.yaml"
+      },
+      "name_zh": "失去一根柱后的钢框架：塑性机构、动力放大系数与转角限值",
+      "keywords": [
+        "column removal moment frame plastic mechanism",
+        "dynamic increase factor nonlinear static progressive collapse",
+        "lost column steel frame bridging",
+        "plastic rotation limit connection collapse",
+        "抽柱 钢框架 塑性铰 承载力",
+        "抗连续倒塌 动力放大系数 塑性转角",
+        "失去一根柱 钢梁 跨越"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7703-lost-column-frame",
+      "guidance": "Use it to size the beams of a moment frame before you build the full model for the loss of a column.",
+      "updated": "2026-12-23T07:02:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7703-V1"
+    },
+    {
+      "id": "mechanical/G-7704",
+      "name": "Outer steel column: shear strength for its full bending resistance against collapse",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sideways load that bends an outer column to failure, the shear that belongs to it, the shear strength of the web and the thickness of an added web plate, for robustness of the lower storeys.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ends",
+          "description": "Ends of the column in the storey. The example of the manual has a pinned base and a fixed top.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "both_pinned",
+            "fixed_pinned",
+            "both_fixed"
+          ]
+        },
+        {
+          "name": "occupancy_category",
+          "description": "Class of the building. II and III: outer columns must reach their own bending resistance. IV: also twice that of a gravity design.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "II",
+            "III",
+            "IV"
+          ]
+        },
+        {
+          "name": "clear_height",
+          "description": "Clear height of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "expected_yield",
+          "description": "Expected yield strength, 1.1 times the minimum for ASTM A992 in the example.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ye",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{ye}}"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus for bending out of the facade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web, or of the plates that carry the shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web, or of these plates together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "gravity_plastic_modulus",
+          "description": "Plastic section modulus of the column that gravity loads alone need. For category IV.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_g",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_{g}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_use",
+          "description": "Shear over the shear strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "flexure_use",
+          "description": "Required over present bending resistance. At most 1.",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "flexural_resistance",
+          "description": "Sideways load at which the column fails in bending.",
+          "unit": "kN/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "required_resistance",
+          "description": "Sideways load that the column must carry.",
+          "unit": "kN/m",
+          "symbol": "q_r",
+          "symbol_latex": "q_{r}"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment without axial load.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "shear",
+          "description": "Greatest shear. The connection there must carry it too.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_u"
+        },
+        {
+          "name": "far_reaction",
+          "description": "Reaction at the other end.",
+          "unit": "kN",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear strength of the web.",
+          "unit": "kN",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "web_plate",
+          "description": "Thickness of an added web plate that closes the gap.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_p = f_ye·Z; q = k·M_p/H²",
+          "latex": "M_p = f_{ye} Z, \\quad q = \\frac{k M_p}{H^2}"
+        },
+        {
+          "text": "Pinned ends: k = 8, s = 0.5; one fixed: k = 12, s = 0.625; both fixed: k = 16, s = 0.5",
+          "latex": "(k; s) = (8; 0.5), \\ (12; 0.625), \\ (16; 0.5)"
+        },
+        {
+          "text": "II, III: q_r = q; IV: q_r = max(q; 2·k·f_ye·Z_g/H²)",
+          "latex": "q_r = q \\ \\text{(II, III)}, \\quad q_r = \\max \\left( q; \\frac{2 k f_{ye} Z_g}{H^2} \\right) \\ \\text{(IV)}"
+        },
+        {
+          "text": "V_u = s·q_r·H; V_2 = (1 − s)·q_r·H; V_n = 0.6·f_ye·h·t_w",
+          "latex": "V_u = s q_r H, \\quad V_2 = (1 - s) q_r H, \\quad V_n = 0.6 f_{ye} h t_w"
+        },
+        {
+          "text": "t = (k·s·Z/H − 0.6·h·t_w)/(0.6·h − k·s·h²/(4·H))",
+          "latex": "t = \\frac{k s Z / H - 0.6 h t_w}{0.6 h - k s h^2 / (4 H)}"
+        }
+      ],
+      "assumptions": [
+        "The load is even over the height of the storey.",
+        "The axial load does not raise the bending resistance."
+      ],
+      "limitations": [
+        "Class II needs this for the corner columns and their neighbours in the first storey, class III for all outer columns there, class IV for all outer columns of two storeys.",
+        "Corner columns need the check in both directions.",
+        "The factors for one fixed end are those of the example. The exact mechanism gives 11.7 and a shear of 6.8·M_p/H in place of 7.5.",
+        "The web must be stocky enough to yield in shear. Weld the web plate for its full strength.",
+        "Resistance factors are left out, as the manual asks.",
+        "This is the edition of July 2009 as first issued. Later changes exist, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 4-023-03, Design of Buildings to Resist Progressive Collapse (14 July 2009)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Section 3-3, pages 59 to 62; Section E-3.5 and equation E-1, page 139",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_4_023_03_2009.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7701",
+        "mechanical/G-7703"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7704.yaml"
+      },
+      "name_zh": "外围钢柱加强局部抗力：侧向均布荷载下的抗剪与腹板补强板",
+      "keywords": [
+        "enhanced local resistance column",
+        "UFC 4-023-03 perimeter column shear",
+        "web doubler plate column progressive collapse",
+        "column flexural resistance uniform lateral load three hinge",
+        "加强局部抗力 外围钢柱",
+        "抗连续倒塌 底层柱 抗剪",
+        "钢柱 腹板补强板 三铰机构"
+      ],
+      "group": "steel-columns",
+      "slug": "g-7704-enhanced-local-resistance",
+      "guidance": "Check the shear in the direction out of the facade. For a column that bends about its weak axis, enter the two flanges as the web.",
+      "updated": "2026-12-23T07:02:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7704-V1"
     },
     {
       "id": "mechanical/G-8001",

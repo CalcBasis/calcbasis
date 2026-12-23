@@ -12121,4 +12121,70 @@ STEEL = {
             r"V_p = 0.55 f_{ds} h t_w, \quad q_w = \frac{V b_p t_p (y - t_p / 2)}{I}",
         ],
     },
+    "mechanical/G-7701": {
+        "group": "steel-systems",
+        "slug": "g-7701-collapse-tie-forces",
+        "featured_case": "G-7701-V1",
+        "guidance": (
+            "Start with the slab: the reinforcement over the steel deck usually carries the internal and edge ties. The columns need splices for the vertical tie."
+        ),
+        "formulas_latex": [
+            r"w_F = 1.2 D + 0.5 L, \quad w_{Fp} = w_F + \frac{1.2 f}{L_p}, \quad L_p = 0.914 \text{ m}",
+            r"F_1 = 3 w_F L_1, \quad F_2 = 3 w_F L_2",
+            r"F_{p1} = 6 w_{Fp} L_1 L_p, \quad F_{p2} = 6 w_{Fp} L_2 L_p",
+            r"F_v = w_F A + 1.2 f l_f, \quad F_b = \max(F_1; F_2) s",
+            r"s_1 = 0.2 L_2, \quad s_2 = 0.2 L_1",
+            r"\eta = \max \left( \frac{\max(F_1; F_2)}{R_i}; \frac{\max(F_{p1}; F_{p2})}{R_p} \right)",
+        ],
+    },
+    "mechanical/G-7702": {
+        "group": "steel-joints",
+        "slug": "g-7702-collapse-connection-static",
+        "featured_case": "G-7702-V1",
+        "guidance": (
+            "Remove one column in an elastic frame model and read the moment and shear at the connection for unfactored dead and live load."
+        ),
+        "formulas_latex": [
+            r"m = m_a - m_b d",
+            r"m_{LIF} = \min(m; m_o)",
+            r"\Omega_{LD} = 0.9 m_{LIF} + 1.1, \quad \Omega_{LF} = 2",
+            r"Q_{UD} = \Omega_{LD} (\gamma M_D + 0.5 M_L) + M_o, \quad M_c = \varphi m Q_{CE}",
+            r"Q_{UF} = \Omega_{LF} (\gamma V_D + 0.5 V_L) + V_o",
+            r"\eta_M = \frac{Q_{UD}}{M_c}, \quad \eta_V = \frac{Q_{UF}}{V_c}",
+        ],
+    },
+    "mechanical/G-7703": {
+        "group": "steel-systems",
+        "slug": "g-7703-lost-column-frame",
+        "featured_case": "G-7703-V1",
+        "guidance": (
+            "Use it to size the beams of a moment frame before you build the full model for the loss of a column."
+        ),
+        "formulas_latex": [
+            r"\theta_a = a - b d",
+            r"\theta_y = \frac{f_{ye} Z \max(L_1; L_2)}{6 E I}, \quad \rho = \min \left( \frac{\theta_a}{\theta_y}; \rho_o \right)",
+            r"\Omega_N = 1.08 + \frac{0.76}{\rho + 0.83}",
+            r"G_N = \Omega_N (\gamma D + 0.5 L)",
+            r"M_h = \varphi \min(f_{ye} Z; M_c)",
+            r"w_p = \frac{4 M_h}{L_1 L_2}",
+            r"\delta_a = (\theta_a + \theta_y) \min(L_1; L_2)",
+            r"V = \frac{G_N \max(L_1; L_2)}{2} + \frac{2 M_h}{\min(L_1; L_2)}",
+            r"\eta = \frac{G_N}{w_p}, \quad \eta_{\theta} = \frac{\theta_p}{\theta_a}",
+        ],
+    },
+    "mechanical/G-7704": {
+        "group": "steel-columns",
+        "slug": "g-7704-enhanced-local-resistance",
+        "featured_case": "G-7704-V1",
+        "guidance": (
+            "Check the shear in the direction out of the facade. For a column that bends about its weak axis, enter the two flanges as the web."
+        ),
+        "formulas_latex": [
+            r"M_p = f_{ye} Z, \quad q = \frac{k M_p}{H^2}",
+            r"(k; s) = (8; 0.5), \ (12; 0.625), \ (16; 0.5)",
+            r"q_r = q \ \text{(II, III)}, \quad q_r = \max \left( q; \frac{2 k f_{ye} Z_g}{H^2} \right) \ \text{(IV)}",
+            r"V_u = s q_r H, \quad V_2 = (1 - s) q_r H, \quad V_n = 0.6 f_{ye} h t_w",
+            r"t = \frac{k s Z / H - 0.6 h t_w}{0.6 h - k s h^2 / (4 H)}",
+        ],
+    },
 }
