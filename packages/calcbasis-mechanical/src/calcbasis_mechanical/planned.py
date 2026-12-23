@@ -5223,6 +5223,66 @@ _PLANNED = (
         keywords=("hydraulic seal groove dimensions", "ISO 7425", "ISO 5597", "Stepseal groove", "Glyd Ring groove", "rod seal housing", "piston seal housing", "PTFE seal groove", "extrusion gap rod seal", "液压密封沟槽尺寸", "往复密封 沟槽", "斯特封 沟槽", "格莱圈 沟槽", "活塞杆密封 沟槽",),
         related=("mechanical/M-8201", "mechanical/M-8203", "mechanical/M-8206",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1004",
+        name="Choose a preferred fit from the clearance or interference you allow",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds which of the ten preferred fits, from H11/c11 to H7/u6, stays between the least and the most clearance you allow, with its limit deviations and the same fit on the other basis."
+        ),
+        methods=("Search of the preferred ISO fits by the limits of clearance",),
+        keywords=("choose a fit", "preferred fits selection", "which ISO fit for clearance", "hole basis to shaft basis conversion", "H7/g6 or H8/f7", "recommended fits", "优先配合 选择", "常用配合推荐", "基孔制 基轴制 换算", "按间隙选配合", "按过盈量选配合",),
+        related=("mechanical/M-1006", "mechanical/M-1002", "mechanical/M-1003", "mechanical/M-1014", "mechanical/M-2401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1005",
+        name="Inch fits RC, LC, LT, LN and FN: limits of hole and shaft (ANSI B4.1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limits of hole and shaft and the largest and smallest clearance or interference of the 34 inch fits RC1 to RC9, LC1 to LC11, LT1 to LT6, LN1 to LN3 and FN1 to FN5, for sizes up to 19.69 in."
+        ),
+        methods=("ANSI B4.1 tables of inch fits",),
+        keywords=("ANSI B4.1", "ASME B4.1 inch fits", "RC running and sliding fit", "LC locational clearance fit", "LT transition fit", "LN locational interference fit", "FN force and shrink fit", "FN2 press fit interference", "RC4 clearance", "英制配合", "RC LC LT LN FN 配合", "美标英制公差配合", "英制过盈配合 FN2",),
+        related=("mechanical/M-1003", "mechanical/M-1006", "mechanical/M-1014", "mechanical/M-2401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1006",
+        name="Preferred metric fits: limits of hole and shaft (ANSI B4.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limits of hole and shaft and the largest and smallest clearance of the ten preferred metric fits, from loose running to force fit, on the hole basis or the shaft basis, for sizes up to 500 mm."
+        ),
+        methods=("ANSI B4.2 tables of preferred metric fits",),
+        keywords=("ANSI B4.2", "preferred metric fits", "H7/g6 sliding fit limits", "H7/p6 press fit limits", "H8/f7 running fit", "locational clearance fit", "medium drive fit", "force fit H7/u6", "优先配合", "美标公制配合", "H7/g6 极限间隙", "H7/p6 过盈量",),
+        related=("mechanical/M-1002", "mechanical/M-1003", "mechanical/M-1004", "mechanical/M-2401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2202",
+        name="Inch keys and keyseats for a shaft diameter (ANSI B17.1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Width and height of the square or rectangular inch key for a shaft from 5/16 to 13 in, the depth of the keyseat, the dimensions to measure on shaft and hub, and the stresses in the key."
+        ),
+        methods=("ANSI B17.1 tables of keys and keyseats",),
+        keywords=("ANSI B17.1", "ASME B17.1 key size", "inch key size for shaft diameter", "keyway dimensions inch", "keyseat depth", "square key rectangular key", "keyway depth S and T dimension", "英制平键尺寸", "英制键槽 尺寸", "美标 平键 键槽深度",),
+        related=("mechanical/M-2201", "mechanical/M-2203", "mechanical/M-2205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4403",
+        name="Gear micropitting: specific oil film and safety factor",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Specific oil film along the path of contact of a spur or helical gear pair with the film equation of ISO/TS 6336-22, and the safety against micropitting from the failure load stage of the oil."
+        ),
+        methods=("Local film thickness and permissible film after open papers on ISO/TS 6336-22",),
+        keywords=("micropitting", "grey staining", "gray staining", "frosting of gear teeth", "ISO/TS 6336-22", "ISO/TR 15144-1", "specific lubricant film thickness", "FVA 54 micropitting test", "failure load stage SKS", "lambda ratio gear teeth", "齿轮微点蚀", "灰斑", "微点蚀安全系数", "比膜厚",),
+        related=("mechanical/M-4401", "mechanical/M-4402", "mechanical/M-4404", "mechanical/M-4405",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

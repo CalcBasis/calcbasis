@@ -104022,6 +104022,1136 @@
       ]
     },
     {
+      "id": "mechanical/M-1004",
+      "name": "Choose a preferred fit from the clearance or interference you allow",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Finds which of the ten preferred fits, from H11/c11 to H7/u6, stays between the least and the most clearance you allow, with its limit deviations and the same fit on the other basis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal size of the hole and the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm",
+            "reason": "the tables of preferred fits end at 500 mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "least_clearance",
+          "description": "Least clearance you allow. An interference is negative: −0.06 mm means at most 0.06 mm of interference.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "most_clearance",
+          "description": "Most clearance you allow. For a press fit it is negative: −0.01 mm means at least 0.01 mm of interference.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "basis",
+          "description": "hole: H holes, the usual choice. shaft: h shafts, when one plain shaft carries several parts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "hole",
+            "shaft"
+          ],
+          "default": {
+            "value": "hole",
+            "reason": "needs fewer reamers and gauges"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "preferred_fit",
+          "description": "Number of the fit: 1 H11/c11, 2 H9/d9, 3 H8/f7, 4 H7/g6, 5 H7/h6, 6 H7/k6, 7 H7/n6, 8 H7/p6, 9 H7/s6, 10 H7/u6. On the shaft basis: C11/h11, D9/h9, F8/h7, G7/h6, H7/h6, K7/h6, N7/h6, P7/h6, S7/h6, U7/h6.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "suitable_fits",
+          "description": "How many of the ten fits stay inside.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_{s}"
+        },
+        {
+          "name": "largest_clearance",
+          "description": "Largest clearance of the fit; negative means interference.",
+          "unit": "mm",
+          "symbol": "c_max",
+          "symbol_latex": "c_{\\max}"
+        },
+        {
+          "name": "smallest_clearance",
+          "description": "Smallest clearance of the fit; negative means interference.",
+          "unit": "mm",
+          "symbol": "c_min",
+          "symbol_latex": "c_{\\min}"
+        },
+        {
+          "name": "excess",
+          "description": "How far the fit goes beyond your limits; 0 when it stays inside.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "fit_type",
+          "description": "1 clearance fit, 2 transition fit, 3 interference fit.",
+          "unit": "1",
+          "symbol": "k_f",
+          "symbol_latex": "k_{f}"
+        },
+        {
+          "name": "hole_upper_deviation",
+          "description": "Upper limit deviation of the hole.",
+          "unit": "um",
+          "symbol": "ES",
+          "symbol_latex": "\\mathrm{ES}"
+        },
+        {
+          "name": "hole_lower_deviation",
+          "description": "Lower limit deviation of the hole.",
+          "unit": "um",
+          "symbol": "EI",
+          "symbol_latex": "\\mathrm{EI}"
+        },
+        {
+          "name": "shaft_upper_deviation",
+          "description": "Upper limit deviation of the shaft.",
+          "unit": "um",
+          "symbol": "es",
+          "symbol_latex": "\\mathrm{es}"
+        },
+        {
+          "name": "shaft_lower_deviation",
+          "description": "Lower limit deviation of the shaft.",
+          "unit": "um",
+          "symbol": "ei",
+          "symbol_latex": "\\mathrm{ei}"
+        },
+        {
+          "name": "other_largest_clearance",
+          "description": "Largest clearance of the same fit on the other basis.",
+          "unit": "mm",
+          "symbol": "c_max2",
+          "symbol_latex": "c_{\\mathrm{max2}}"
+        },
+        {
+          "name": "other_smallest_clearance",
+          "description": "Smallest clearance of the same fit on the other basis.",
+          "unit": "mm",
+          "symbol": "c_min2",
+          "symbol_latex": "c_{\\mathrm{min2}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "allowed_range",
+          "description": "Range that you allow.",
+          "unit": "um",
+          "symbol": "T_a",
+          "symbol_latex": "T_a"
+        },
+        {
+          "name": "fit_tolerance",
+          "description": "Range of the fit: both tolerances together.",
+          "unit": "um",
+          "symbol": "T_f",
+          "symbol_latex": "T_{f}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c_max = ES − ei, c_min = EI − es",
+          "latex": "c_{max} = ES - ei, \\quad c_{min} = EI - es"
+        },
+        {
+          "text": "e = max(a − c_min, c_max − b, 0)",
+          "latex": "e = \\max(a - c_{min},\\ c_{max} - b,\\ 0)"
+        },
+        {
+          "text": "T_a = b − a, T_f = c_max − c_min",
+          "latex": "T_a = b - a, \\quad T_f = c_{max} - c_{min}"
+        },
+        {
+          "text": "n_f: the fit with e = 0 and the largest T_f; without one, the fit with the smallest e",
+          "latex": "n_f: \\ e = 0 \\text{ and largest } T_f"
+        }
+      ],
+      "assumptions": [
+        "Of the fits that stay inside, the one with the widest tolerances is taken, because it is the cheapest to make.",
+        "The limits hold for every pair of parts, not only for most of them."
+      ],
+      "limitations": [
+        "The ten fits are the preferred ones of ANSI B4.2. ISO 286-1:2010 recommends a longer list, which was not read.",
+        "Heat changes the clearance (M-1014), and rough surfaces lose interference when they are pressed together."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI B4.2-1978 (R1994), Preferred Metric Limits and Fits, tables 11 to 15 as printed in a machinery handbook",
+          "license_status": "method_cited",
+          "publisher": "King Saud University, course handout",
+          "section": "Table 11: Description of preferred fits; tables 12 to 15: limits",
+          "url": "https://faculty.ksu.edu.sa/sites/default/files/2_-_n7h6_ansi_b4_2_fit.pdf",
+          "note": "Read on 2026-12-23 for the ten pairs, their descriptions and printed limits. The appendix of the standard was not read."
+        },
+        {
+          "title": "ISO 286-1:1988, ISO system of limits and fits - Part 1: Bases of tolerances, deviations and fits",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 919 (Part 1):1993",
+          "section": "Tables 1 to 3 and annex A",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.919.1.1993.pdf",
+          "note": "Read on 2026-12-22. ISO 286-1:2010 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-1006",
+        "mechanical/M-1002",
+        "mechanical/M-1003",
+        "mechanical/M-1014",
+        "mechanical/M-2401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "choose a fit",
+        "preferred fits selection",
+        "which ISO fit for clearance",
+        "hole basis to shaft basis conversion",
+        "H7/g6 or H8/f7",
+        "recommended fits",
+        "优先配合 选择",
+        "常用配合推荐",
+        "基孔制 基轴制 换算",
+        "按间隙选配合",
+        "按过盈量选配合"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1004-choose-preferred-fit",
+      "guidance": "Use this when you know how much play or how much interference a joint may have, but not which fit to write on the drawing. If no preferred fit stays inside your limits, take a finer tolerance class or sort the parts by size. It is part of the hosted service.",
+      "updated": "2026-12-23T22:16:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "dad85d198d5093ef",
+      "featured_case": "M-1004-P1",
+      "featured_cases": [
+        {
+          "id": "M-1004-P1",
+          "title": "Sliding fit from its own printed limits",
+          "kind": "published",
+          "source": "ANSI B4.2, table 12, 40 mm: H7/g6 has 0.009 to 0.050 mm; no other preferred fit stays inside.",
+          "inputs": {
+            "nominal_size": "40 mm",
+            "least_clearance": "0.009 mm",
+            "most_clearance": "0.05 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "preferred_fit": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "suitable_fits": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "largest_clearance": {
+                "value": 0.05,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "smallest_clearance": {
+                "value": 0.009,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "excess": {
+                "value": 0.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "fit_type": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hole_upper_deviation": {
+                "value": 25.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "hole_lower_deviation": {
+                "value": 0.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "shaft_upper_deviation": {
+                "value": -9.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "shaft_lower_deviation": {
+                "value": -25.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "allowed_range": {
+                "value": 41.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "fit_tolerance": {
+                "value": 41.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "other_largest_clearance": {
+                "value": 0.05,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "other_smallest_clearance": {
+                "value": 0.009,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-1004-H1",
+          "title": "Wide limits: the coarsest fit wins",
+          "kind": "hand_calculation",
+          "source": "40 mm, 0 to 0.30 mm: H9/d9 (0.080 to 0.204), H8/f7, H7/g6 and H7/h6 stay inside; H9/d9 has the widest tolerances, 124 µm.",
+          "inputs": {
+            "nominal_size": "40 mm",
+            "least_clearance": "0 mm",
+            "most_clearance": "0.3 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "preferred_fit": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "suitable_fits": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "fit_tolerance": {
+                "value": 124.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "allowed_range": {
+                "value": 300.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "excess": {
+                "value": 0.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-1005",
+      "name": "Inch fits RC, LC, LT, LN and FN: limits of hole and shaft (ANSI B4.1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Limits of hole and shaft and the largest and smallest clearance or interference of the 34 inch fits RC1 to RC9, LC1 to LC11, LT1 to LT6, LN1 to LN3 and FN1 to FN5, for sizes up to 19.69 in.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal size of the hole and the shaft. The upper end of a step belongs to the step.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "in",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 19.690000001,
+            "unit": "in",
+            "reason": "the tables end at 19.69 in"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "fit_class",
+          "description": "RC: running and sliding, RC1 close to RC9 loose. LC, LT, LN: parts that stand still and are located with clearance, in between, or with interference. FN: force and shrink fits, FN1 light to FN5 heavy.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "RC1",
+            "RC2",
+            "RC3",
+            "RC4",
+            "RC5",
+            "RC6",
+            "RC7",
+            "RC8",
+            "RC9",
+            "LC1",
+            "LC2",
+            "LC3",
+            "LC4",
+            "LC5",
+            "LC6",
+            "LC7",
+            "LC8",
+            "LC9",
+            "LC10",
+            "LC11",
+            "LT1",
+            "LT2",
+            "LT3",
+            "LT4",
+            "LT5",
+            "LT6",
+            "LN1",
+            "LN2",
+            "LN3",
+            "FN1",
+            "FN2",
+            "FN3",
+            "FN4",
+            "FN5"
+          ]
+        },
+        {
+          "name": "measured_hole",
+          "description": "Measured hole, to compare with the limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_h",
+          "unit": "in",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "in"
+          },
+          "symbol_latex": "D_{h}"
+        },
+        {
+          "name": "measured_shaft",
+          "description": "Measured shaft, to compare with the limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_s",
+          "unit": "in",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "in"
+          },
+          "symbol_latex": "D_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hole_max",
+          "description": "Largest hole.",
+          "unit": "in",
+          "symbol": "D_max",
+          "symbol_latex": "D_{\\max}"
+        },
+        {
+          "name": "hole_min",
+          "description": "Smallest hole.",
+          "unit": "in",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "shaft_max",
+          "description": "Largest shaft.",
+          "unit": "in",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "shaft_min",
+          "description": "Smallest shaft.",
+          "unit": "in",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "largest_clearance",
+          "description": "Largest clearance; negative means interference.",
+          "unit": "in",
+          "symbol": "c_max",
+          "symbol_latex": "c_{\\max}"
+        },
+        {
+          "name": "smallest_clearance",
+          "description": "Smallest clearance; negative means interference.",
+          "unit": "in",
+          "symbol": "c_min",
+          "symbol_latex": "c_{\\min}"
+        },
+        {
+          "name": "mean_clearance",
+          "description": "Clearance in the middle of the tolerances.",
+          "unit": "in",
+          "symbol": "c_m",
+          "symbol_latex": "c_m"
+        },
+        {
+          "name": "fit_type",
+          "description": "1 clearance fit, 2 transition fit, 3 interference fit.",
+          "unit": "1",
+          "symbol": "k_f",
+          "symbol_latex": "k_{f}"
+        },
+        {
+          "name": "measured_clearance",
+          "description": "Clearance of the measured parts.",
+          "unit": "in",
+          "symbol": "c_a",
+          "symbol_latex": "c_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "step_lower",
+          "description": "Lower end of the size step.",
+          "unit": "in",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "step_upper",
+          "description": "Upper end of the size step.",
+          "unit": "in",
+          "symbol": "D_2",
+          "symbol_latex": "D_2"
+        },
+        {
+          "name": "hole_tolerance",
+          "description": "Tolerance of the hole.",
+          "unit": "in",
+          "symbol": "T_h",
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "shaft_tolerance",
+          "description": "Tolerance of the shaft.",
+          "unit": "in",
+          "symbol": "T_s",
+          "symbol_latex": "T_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_max = D + ES, D_min = D, d_max = D + es, d_min = D + ei",
+          "latex": "D_{max} = D + ES, \\quad D_{min} = D, \\quad d_{max} = D + es, \\quad d_{min} = D + ei"
+        },
+        {
+          "text": "ES, es, ei from the table for the class and the size step",
+          "latex": "ES, es, ei \\text{ from ANSI B4.1 for the class and the size step}"
+        },
+        {
+          "text": "c_max = D_max − d_min, c_min = D_min − d_max, c_m = (c_max + c_min)/2",
+          "latex": "c_{max} = D_{max} - d_{min}, \\quad c_{min} = D_{min} - d_{max}, \\quad c_m = \\frac{c_{max} + c_{min}}{2}"
+        },
+        {
+          "text": "c_a = D_h − D_s",
+          "latex": "c_a = D_h - D_s"
+        }
+      ],
+      "assumptions": [
+        "Hole basis: the smallest hole is the nominal size.",
+        "Both parts are measured at 68 °F (20 °C)."
+      ],
+      "limitations": [
+        "Read from a reprint of ANSI B4.1-1967. The part above 19.69 in was not read.",
+        "Check the stress of a force fit in the hub, above all FN4 and FN5.",
+        "Metric drawings use the fits of ANSI B4.2 or ISO 286 (M-1006, M-1002)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI B4.1-1967 (R1987), Preferred Limits and Fits for Cylindrical Parts, tables 3 to 9",
+          "license_status": "method_cited",
+          "publisher": "King Saud University, course handout",
+          "section": "Tables 3 and 4 (RC), 5 and 6 (LC), 7 (LT), 8 (LN), 9 (FN)",
+          "url": "https://fac.ksu.edu.sa/sites/default/files/fits_us_tables_ansi_b4.1-1967_r1987.pdf",
+          "note": "Read on 2026-12-23. For every row the limit of the hole, the limits of the shaft and the limits of the fit were compared with each other. One printed value is wrong: RC3 over 0.12 to 0.24 in has 1.12 as the largest clearance, where hole and shaft give 1.20."
+        }
+      ],
+      "related": [
+        "mechanical/M-1003",
+        "mechanical/M-1006",
+        "mechanical/M-1014",
+        "mechanical/M-2401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "ANSI B4.1",
+        "ASME B4.1 inch fits",
+        "RC running and sliding fit",
+        "LC locational clearance fit",
+        "LT transition fit",
+        "LN locational interference fit",
+        "FN force and shrink fit",
+        "FN2 press fit interference",
+        "RC4 clearance",
+        "英制配合",
+        "RC LC LT LN FN 配合",
+        "美标英制公差配合",
+        "英制过盈配合 FN2"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1005-inch-fits",
+      "guidance": "Use this to write the limits of an inch fit on a drawing or to check finished parts. Take RC for parts that turn or slide, LC, LT or LN to locate parts that stand still, and FN to hold a hub by shrinking or pressing. It is part of the hosted service.",
+      "updated": "2026-12-23T22:28:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ea8f29ead1895ebe",
+      "featured_case": "M-1005-P1",
+      "featured_cases": [
+        {
+          "id": "M-1005-P1",
+          "title": "RC4 at 1 in",
+          "kind": "published",
+          "source": "ANSI B4.1, table 3: clearance 0.8 to 2.8, hole +1.2/0, shaft −0.8/−1.6 thousandths.",
+          "inputs": {
+            "nominal_size": "1 in",
+            "fit_class": "RC4"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "hole_max": {
+                "value": 1.0012,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "hole_min": {
+                "value": 1.0,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "shaft_max": {
+                "value": 0.9992,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "shaft_min": {
+                "value": 0.9984,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "largest_clearance": {
+                "value": 0.0028,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "smallest_clearance": {
+                "value": 0.0008,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "mean_clearance": {
+                "value": 0.0018,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "fit_type": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-1005-H1",
+          "title": "Measured parts of a shrink fit",
+          "kind": "hand_calculation",
+          "source": "FN4 at 4 in: interference 4.6 to 6.9 thousandths; hole 4.0010 and shaft 4.0060 in give −0.0050 in.",
+          "inputs": {
+            "nominal_size": "4 in",
+            "fit_class": "FN4",
+            "measured_hole": "4.001 in",
+            "measured_shaft": "4.006 in"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "measured_clearance": {
+                "value": -0.005,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "largest_clearance": {
+                "value": -0.0046,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "smallest_clearance": {
+                "value": -0.0069,
+                "unit": "in",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-1006",
+      "name": "Preferred metric fits: limits of hole and shaft (ANSI B4.2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Limits of hole and shaft and the largest and smallest clearance of the ten preferred metric fits, from loose running to force fit, on the hole basis or the shaft basis, for sizes up to 500 mm.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal size of the hole and the shaft.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm",
+            "reason": "the tables of preferred fits end at 500 mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "fit",
+          "description": "Hole basis: loose H11/c11, free H9/d9, close H8/f7, sliding H7/g6, locational clearance H7/h6, transition H7/k6 and H7/n6, locational interference H7/p6, medium drive H7/s6, force H7/u6.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "loose_running",
+            "free_running",
+            "close_running",
+            "sliding",
+            "locational_clearance",
+            "locational_transition_k",
+            "locational_transition_n",
+            "locational_interference",
+            "medium_drive",
+            "force"
+          ]
+        },
+        {
+          "name": "basis",
+          "description": "hole: every hole is an H hole, the usual choice. shaft: one plain h shaft carries several parts, as in G7/h6.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "hole",
+            "shaft"
+          ],
+          "default": {
+            "value": "hole",
+            "reason": "needs fewer reamers and gauges"
+          }
+        },
+        {
+          "name": "measured_hole",
+          "description": "Measured hole, to compare with the limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{h}"
+        },
+        {
+          "name": "measured_shaft",
+          "description": "Measured shaft, to compare with the limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hole_max",
+          "description": "Largest hole.",
+          "unit": "mm",
+          "symbol": "D_max",
+          "symbol_latex": "D_{\\max}"
+        },
+        {
+          "name": "hole_min",
+          "description": "Smallest hole.",
+          "unit": "mm",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "shaft_max",
+          "description": "Largest shaft.",
+          "unit": "mm",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "shaft_min",
+          "description": "Smallest shaft.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "largest_clearance",
+          "description": "Largest clearance; negative means interference.",
+          "unit": "mm",
+          "symbol": "c_max",
+          "symbol_latex": "c_{\\max}"
+        },
+        {
+          "name": "smallest_clearance",
+          "description": "Smallest clearance; negative means interference.",
+          "unit": "mm",
+          "symbol": "c_min",
+          "symbol_latex": "c_{\\min}"
+        },
+        {
+          "name": "mean_clearance",
+          "description": "Clearance in the middle of the tolerances.",
+          "unit": "mm",
+          "symbol": "c_m",
+          "symbol_latex": "c_m"
+        },
+        {
+          "name": "fit_type",
+          "description": "1 clearance fit, 2 transition fit, 3 interference fit.",
+          "unit": "1",
+          "symbol": "k_f",
+          "symbol_latex": "k_{f}"
+        },
+        {
+          "name": "measured_clearance",
+          "description": "Clearance of the measured parts.",
+          "unit": "mm",
+          "symbol": "c_a",
+          "symbol_latex": "c_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hole_tolerance",
+          "description": "Tolerance of the hole.",
+          "unit": "um",
+          "symbol": "T_h",
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "shaft_tolerance",
+          "description": "Tolerance of the shaft.",
+          "unit": "um",
+          "symbol": "T_s",
+          "symbol_latex": "T_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_max = D + ES, D_min = D + EI, d_max = D + es, d_min = D + ei",
+          "latex": "D_{max} = D + ES, \\quad D_{min} = D + EI, \\quad d_{max} = D + es, \\quad d_{min} = D + ei"
+        },
+        {
+          "text": "ES, EI, es, ei: limit deviations of ISO 286 for the classes of the fit",
+          "latex": "ES, EI, es, ei \\text{ from ISO 286}"
+        },
+        {
+          "text": "c_max = D_max − d_min, c_min = D_min − d_max, c_m = (c_max + c_min)/2",
+          "latex": "c_{max} = D_{max} - d_{min}, \\quad c_{min} = D_{min} - d_{max}, \\quad c_m = \\frac{c_{max} + c_{min}}{2}"
+        },
+        {
+          "text": "c_a = D_h − D_s",
+          "latex": "c_a = D_h - D_s"
+        }
+      ],
+      "assumptions": [
+        "Both parts are measured at 20 °C."
+      ],
+      "limitations": [
+        "Up to 3 mm the fit H7/p6 can still leave a small clearance.",
+        "Medium drive is the tightest fit for grey cast iron. Check the stress of a drive or force fit.",
+        "The limits come from the tolerance tables of ISO 286. The tables of ANSI B4.2 agree for the sizes that were compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI B4.2-1978 (R1994), Preferred Metric Limits and Fits, tables 11 to 15 as printed in a machinery handbook",
+          "license_status": "method_cited",
+          "publisher": "King Saud University, course handout",
+          "section": "Table 11: Description of preferred fits; tables 12 to 15: limits",
+          "url": "https://faculty.ksu.edu.sa/sites/default/files/2_-_n7h6_ansi_b4_2_fit.pdf",
+          "note": "Read on 2026-12-23 for the ten pairs, their descriptions and printed limits. The appendix of the standard was not read."
+        },
+        {
+          "title": "ISO 286-1:1988, ISO system of limits and fits - Part 1: Bases of tolerances, deviations and fits",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 919 (Part 1):1993",
+          "section": "Tables 1 to 3 and annex A",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.919.1.1993.pdf",
+          "note": "Read on 2026-12-22. ISO 286-1:2010 replaced this edition and was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-1002",
+        "mechanical/M-1003",
+        "mechanical/M-1004",
+        "mechanical/M-2401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "ANSI B4.2",
+        "preferred metric fits",
+        "H7/g6 sliding fit limits",
+        "H7/p6 press fit limits",
+        "H8/f7 running fit",
+        "locational clearance fit",
+        "medium drive fit",
+        "force fit H7/u6",
+        "优先配合",
+        "美标公制配合",
+        "H7/g6 极限间隙",
+        "H7/p6 过盈量"
+      ],
+      "group": "fits-tolerances",
+      "slug": "m-1006-preferred-metric-fits",
+      "guidance": "Use this to write the limits of a common fit on a drawing or to check finished parts. Take the hole basis unless one plain shaft carries several parts with different fits. Give your measured sizes to see whether both parts are good. It is part of the hosted service.",
+      "updated": "2026-12-23T22:16:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "be1e863b75874b5e",
+      "featured_case": "M-1006-P1",
+      "featured_cases": [
+        {
+          "id": "M-1006-P1",
+          "title": "H7/g6 at 40 mm",
+          "kind": "published",
+          "source": "ANSI B4.2, table 12: hole 40.025/40.000, shaft 39.991/39.975, fit 0.050/0.009 mm.",
+          "inputs": {
+            "nominal_size": "40 mm",
+            "fit": "sliding"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "hole_max": {
+                "value": 40.025,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "hole_min": {
+                "value": 40.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shaft_max": {
+                "value": 39.991,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shaft_min": {
+                "value": 39.975,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "largest_clearance": {
+                "value": 0.05,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "smallest_clearance": {
+                "value": 0.009,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "fit_type": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-1006-H1",
+          "title": "Measured parts of an H7/k6 fit",
+          "kind": "hand_calculation",
+          "source": "30 mm: hole +21/0, shaft +15/+2 µm; 30.012 − 30.009 = 0.003 mm.",
+          "inputs": {
+            "nominal_size": "30 mm",
+            "fit": "locational_transition_k",
+            "measured_hole": "30.012 mm",
+            "measured_shaft": "30.009 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "hole_max": {
+                "value": 30.021,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shaft_max": {
+                "value": 30.015,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shaft_min": {
+                "value": 30.002,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "largest_clearance": {
+                "value": 0.019,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "smallest_clearance": {
+                "value": -0.015,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "mean_clearance": {
+                "value": 0.002,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "measured_clearance": {
+                "value": 0.003,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "fit_type": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-1007",
       "name": "General tolerances for lengths, edges and angles (ISO 2768-1, classes f, m, c, v)",
       "version": "1.0.0",
@@ -118313,6 +119443,344 @@
               "key_mass": {
                 "value": 0.0836073615,
                 "unit": "kg",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-2202",
+      "name": "Inch keys and keyseats for a shaft diameter (ANSI B17.1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Width and height of the square or rectangular inch key for a shaft from 5/16 to 13 in, the depth of the keyseat, the dimensions to measure on shaft and hub, and the stresses in the key.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shaft_diameter",
+          "description": "Shaft diameter. The upper end of a step belongs to the step.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "in",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 13.000000001,
+            "unit": "in",
+            "reason": "the table ends at 13 in"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "key_shape",
+          "description": "Square or rectangular key. The standard prefers square keys up to 6 1/2 in and rectangular ones above.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "preferred",
+            "square",
+            "rectangular"
+          ],
+          "default": {
+            "value": "preferred",
+            "reason": "the usual shape for the diameter"
+          }
+        },
+        {
+          "name": "torque",
+          "description": "Torque that the key carries.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "in*lbf",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "in*lbf"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "key_length",
+          "description": "Length on which the key touches the hub.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "in",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "in"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "key_width",
+          "description": "Width of the key and of the keyseat.",
+          "unit": "in",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "key_height",
+          "description": "Height of the key.",
+          "unit": "in",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "keyseat_depth",
+          "description": "Depth of the keyseat at its side, in shaft and hub.",
+          "unit": "in",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "shaft_dimension",
+          "description": "From the bottom of the shaft keyseat to the far side of the shaft.",
+          "unit": "in",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "hub_dimension",
+          "description": "From the bottom of the hub keyway to the far side of the bore.",
+          "unit": "in",
+          "symbol": "T_h",
+          "symbol_latex": "T_{h}"
+        },
+        {
+          "name": "key_force",
+          "description": "Force on the side of the key.",
+          "unit": "lbf",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress in the key.",
+          "unit": "psi",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Pressure on the side of the key.",
+          "unit": "psi",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "arc_height",
+          "description": "Height of the arc that the keyseat cuts off.",
+          "unit": "in",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W, H from the table for the shaft diameter; h = H/2",
+          "latex": "W, H = \\text{table}(D), \\quad h = \\frac{H}{2}"
+        },
+        {
+          "text": "Y = (D − √(D² − W²))/2",
+          "latex": "Y = \\frac{D - \\sqrt{D^2 - W^2}}{2}"
+        },
+        {
+          "text": "S = D − Y − H/2",
+          "latex": "S = D - Y - \\frac{H}{2}"
+        },
+        {
+          "text": "T_h = D − Y + H/2 + 0.005 in",
+          "latex": "T_h = D - Y + \\frac{H}{2} + 0.005 \\text{ in}"
+        },
+        {
+          "text": "F = 2·T/D, τ = F/(W·L), p = F/(h·L)",
+          "latex": "F = \\frac{2 T}{D}, \\quad \\tau = \\frac{F}{W L}, \\quad p = \\frac{F}{h L}"
+        }
+      ],
+      "assumptions": [
+        "One key per hub, with half its height in the shaft and half in the hub.",
+        "The force is spread evenly over the length of the key."
+      ],
+      "limitations": [
+        "The sizes are for a single key. The diameter alone does not show that the key is strong enough.",
+        "Tolerances and classes of fit are not given here.",
+        "Read from reprints of ANSI B17.1-1967. The standard itself was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shop Reference for Students and Apprentices, Keys and keyseats, table 1: Key size versus shaft diameter, ANSI B17.1-1967 (R1998)",
+          "license_status": "method_cited",
+          "publisher": "Industrial Press, on GlobalSpec",
+          "url": "https://www.globalspec.com/reference/77011/203279/keys-and-keyseats",
+          "note": "Read on 2026-12-23: shafts from 5/16 to 7 1/2 in, square and rectangular keys."
+        },
+        {
+          "title": "Keyways and Fasteners, American standard keyways",
+          "license_status": "method_cited",
+          "publisher": "Applied Industrial Technologies",
+          "url": "https://content.applied.com/hubfs/03_Keyways_and_Fasteners.pdf",
+          "note": "Read on 2026-12-23: keyways of bores from 7/8 to 13 in. They agree with the other table; the rows above 7 1/2 in are taken from here, with the height as twice the depth of the keyway."
+        },
+        {
+          "title": "General catalog, page D-72: Shaft and keyseat dimensions",
+          "license_status": "method_cited",
+          "publisher": "U.S. Tsubaki",
+          "url": "https://catalog.ustsubaki.com/view/303480282/351/",
+          "note": "Read on 2026-12-23: control dimensions S and T, for example 0.430 and 0.560 in for a shaft of 1/2 in."
+        },
+        {
+          "title": "Depth of a keyseat in a round shaft (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Y is the height of the arc over the width of the key. A gap of 0.005 in over the key gives the values T of the catalog."
+        }
+      ],
+      "related": [
+        "mechanical/M-2201",
+        "mechanical/M-2203",
+        "mechanical/M-2205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "ANSI B17.1",
+        "ASME B17.1 key size",
+        "inch key size for shaft diameter",
+        "keyway dimensions inch",
+        "keyseat depth",
+        "square key rectangular key",
+        "keyway depth S and T dimension",
+        "英制平键尺寸",
+        "英制键槽 尺寸",
+        "美标 平键 键槽深度"
+      ],
+      "group": "shafts",
+      "slug": "m-2202-inch-parallel-key",
+      "guidance": "Use this for inch shafts and bores in North America. The dimensions S and T are the ones to measure in the shop, because the bottom of a keyseat cannot be reached from the edge. Check the stress of the key too if you know the torque. It is part of the hosted service.",
+      "updated": "2026-12-23T22:16:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "400dbeffd2f3b1ea",
+      "featured_case": "M-2202-P1",
+      "featured_cases": [
+        {
+          "id": "M-2202-P1",
+          "title": "Shaft of 1/2 in",
+          "kind": "published",
+          "source": "U.S. Tsubaki catalog, page D-72: S = 0.430 and T = 0.560 in; the key is 1/8 in square.",
+          "inputs": {
+            "shaft_diameter": "0.5 in"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "key_width": {
+                "value": 0.125,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "key_height": {
+                "value": 0.125,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "keyseat_depth": {
+                "value": 0.0625,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "shaft_dimension": {
+                "value": 0.43,
+                "unit": "in",
+                "rel_tol": 0.0015
+              },
+              "hub_dimension": {
+                "value": 0.56,
+                "unit": "in",
+                "rel_tol": 0.0015
+              }
+            }
+          }
+        },
+        {
+          "id": "M-2202-H1",
+          "title": "Shaft of 2 1/2 in with 8000 in·lbf",
+          "kind": "hand_calculation",
+          "source": "Key 5/8 in square, 3 in long: F = 6400 lbf, τ = 6400/(0.625·3), p = 6400/(0.3125·3).",
+          "inputs": {
+            "shaft_diameter": "2.5 in",
+            "torque": "8000 in*lbf",
+            "key_length": "3 in"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "key_width": {
+                "value": 0.625,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "key_height": {
+                "value": 0.625,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "key_force": {
+                "value": 6400.0,
+                "unit": "lbf",
+                "rel_tol": 1e-06
+              },
+              "shear_stress": {
+                "value": 3413.33333,
+                "unit": "psi",
+                "rel_tol": 1e-06
+              },
+              "bearing_stress": {
+                "value": 6826.66667,
+                "unit": "psi",
+                "rel_tol": 1e-06
+              },
+              "arc_height": {
+                "value": 0.0396927043,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "shaft_dimension": {
+                "value": 2.1478073,
+                "unit": "in",
+                "rel_tol": 1e-06
+              },
+              "hub_dimension": {
+                "value": 2.7778073,
+                "unit": "in",
                 "rel_tol": 1e-06
               }
             }
@@ -154454,6 +155922,933 @@
       ]
     },
     {
+      "id": "mechanical/M-4403",
+      "name": "Gear micropitting: specific oil film and safety factor",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Specific oil film along the path of contact of a spur or helical gear pair with the film equation of ISO/TS 6336-22, and the safety against micropitting from the failure load stage of the oil.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pinion_teeth",
+          "description": "Number of teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_1"
+        },
+        {
+          "name": "wheel_teeth",
+          "description": "Number of teeth of the wheel, at least as many as on the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z_2"
+        },
+        {
+          "name": "module",
+          "description": "Normal module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_n"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle on the reference cylinder, without a sign. Zero for spur gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gear",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Normal pressure angle of the basic rack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_n",
+          "unit": "deg",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "standard basic rack of ISO 53",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_n"
+        },
+        {
+          "name": "pinion_shift",
+          "description": "Profile shift coefficient of the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no profile shift",
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "wheel_shift",
+          "description": "Profile shift coefficient of the wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_2",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no profile shift",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "face_width",
+          "description": "Common face width; for a double-helical gear not usable here.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "pinion_tip_diameter",
+          "description": "Tip diameter of the pinion. Left out: d + 2·m_n·(1 + x), without tip shortening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_a1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{a1}"
+        },
+        {
+          "name": "wheel_tip_diameter",
+          "description": "Tip diameter of the wheel. Left out: as for the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_a2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{a2}"
+        },
+        {
+          "name": "pinion_torque",
+          "description": "Nominal torque of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "pinion_speed",
+          "description": "Speed of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "load_factor",
+          "description": "Product of all load factors, K_A·K_v·K_Hβ·K_Hα.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the torque already contains them",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "tooth_profile",
+          "description": "How the load moves from tooth to tooth. unmodified: no tip relief. smooth_meshing: tip relief on both gears for this load. high_load_pinion_driving and high_load_wheel_driving: relief for high load capacity.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "unmodified",
+            "smooth_meshing",
+            "high_load_pinion_driving",
+            "high_load_wheel_driving"
+          ],
+          "default": {
+            "value": "unmodified",
+            "reason": "gives the thinnest film"
+          }
+        },
+        {
+          "name": "pinion_roughness",
+          "description": "Mean roughness R_a of the pinion flanks after running-in.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_a1",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "R_{a1}"
+        },
+        {
+          "name": "wheel_roughness",
+          "description": "Mean roughness R_a of the wheel flanks after running-in.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_a2",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "R_{a2}"
+        },
+        {
+          "name": "viscosity_40",
+          "description": "Kinematic viscosity of the oil at 40 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_40",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/s",
+            "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
+          },
+          "symbol_latex": "\\nu_{40}"
+        },
+        {
+          "name": "viscosity_100",
+          "description": "Kinematic viscosity of the oil at 100 °C, from its data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_100",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/s",
+            "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
+          },
+          "symbol_latex": "\\nu_{\\mathrm{100}}"
+        },
+        {
+          "name": "oil_type",
+          "description": "Base oil: mineral, pao (polyalphaolefin) or pag (polyglycol). It sets the rise of the viscosity with pressure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "mineral",
+            "pao",
+            "pag"
+          ],
+          "default": {
+            "value": "mineral",
+            "reason": "most common gear oil"
+          }
+        },
+        {
+          "name": "oil_density",
+          "description": "Density of the oil at the tooth temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_oil",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 600.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1300.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 840.0,
+            "reason": "mineral gear oil at about 90 °C",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{\\mathrm{oil}}"
+        },
+        {
+          "name": "oil_temperature",
+          "description": "Temperature of the oil in the sump or at the nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_oil",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{oil}"
+        },
+        {
+          "name": "lubrication",
+          "description": "splash, or spray from nozzles, where the teeth run hotter. Used with oil_temperature.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "splash",
+            "spray"
+          ],
+          "default": {
+            "value": "splash",
+            "reason": "usual for industrial gears"
+          }
+        },
+        {
+          "name": "tooth_temperature",
+          "description": "Tooth temperature before the contact, in place of the oil temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_M",
+          "unit": "degC",
+          "range": {
+            "hard_min": -20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_M"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Mean friction coefficient of the teeth. Left out: from load, speed, viscosity and roughness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_m"
+        },
+        {
+          "name": "failure_load_stage",
+          "description": "Failure load stage of the oil in the micropitting test C-GF/8.3, from its data sheet.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "SKS",
+          "choices": [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          "symbol_latex": "\\mathrm{SKS}"
+        },
+        {
+          "name": "test_temperature",
+          "description": "Oil temperature of this test. The best comparison is a test at the oil temperature of the gearbox.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_test",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "usual test, C-GF/8.3/90",
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{\\mathrm{test}}"
+        },
+        {
+          "name": "steel",
+          "description": "Material of the flanks, for the factor on the film of the test. case_hardened: with at most 25 % retained austenite.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "case_hardened",
+            "case_hardened_austenite_above_25",
+            "gas_nitrided",
+            "induction_hardened",
+            "through_hardened"
+          ],
+          "default": {
+            "value": "case_hardened",
+            "reason": "material of the test gears"
+          }
+        },
+        {
+          "name": "permissible_film",
+          "description": "Permissible specific film, if known from gears in service. In place of failure_load_stage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{P}"
+        },
+        {
+          "name": "thermal_contact_coefficient",
+          "description": "√(λ·ρ·c) of the gear steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_M",
+          "unit": "N/(mm*s**0.5*K)",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "N/(mm*s**0.5*K)"
+          },
+          "default": {
+            "value": 13.6,
+            "reason": "usual value of case-hardened gear steel",
+            "unit": "N/(mm*s**0.5*K)"
+          },
+          "symbol_latex": "B_{M}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of both gears.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "GPa"
+          },
+          "default": {
+            "value": 206.0,
+            "reason": "steel",
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min_specific_film",
+          "description": "Smallest film over roughness along the path of contact.",
+          "unit": "1",
+          "symbol": "λ_min",
+          "symbol_latex": "λ_{\\min}"
+        },
+        {
+          "name": "permissible_film_result",
+          "description": "Permissible film over roughness.",
+          "unit": "1",
+          "symbol": "λ_P",
+          "symbol_latex": "λ_{P}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety against micropitting. Above 2: low risk; below 1: high risk.",
+          "unit": "1",
+          "symbol": "S_λ",
+          "symbol_latex": "S_{λ}"
+        },
+        {
+          "name": "min_film_thickness",
+          "description": "Film thickness at this point.",
+          "unit": "um",
+          "symbol": "h_Y",
+          "symbol_latex": "h_{Y}"
+        },
+        {
+          "name": "critical_diameter",
+          "description": "Diameter on the pinion where the film is thinnest.",
+          "unit": "mm",
+          "symbol": "d_y",
+          "symbol_latex": "d_{y}"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Hertz pressure at this point.",
+          "unit": "MPa",
+          "symbol": "p_Y",
+          "symbol_latex": "p_{Y}"
+        },
+        {
+          "name": "critical_flash_temperature",
+          "description": "Temperature rise in the contact at this point.",
+          "unit": "delta_degC",
+          "symbol": "θ_fl",
+          "symbol_latex": "\\theta_{fl}"
+        },
+        {
+          "name": "film_start",
+          "description": "Film over roughness where the contact starts, at the root of the pinion.",
+          "unit": "1",
+          "symbol": "λ_A",
+          "symbol_latex": "λ_{A}"
+        },
+        {
+          "name": "film_lower",
+          "description": "Film over roughness at the lowest point of single contact.",
+          "unit": "1",
+          "symbol": "λ_B",
+          "symbol_latex": "λ_{B}"
+        },
+        {
+          "name": "film_upper",
+          "description": "Film over roughness at the highest point of single contact.",
+          "unit": "1",
+          "symbol": "λ_D",
+          "symbol_latex": "λ_{D}"
+        },
+        {
+          "name": "film_end",
+          "description": "Film over roughness at the tip of the pinion.",
+          "unit": "1",
+          "symbol": "λ_E",
+          "symbol_latex": "λ_{E}"
+        },
+        {
+          "name": "tooth_temperature_result",
+          "description": "Temperature of the teeth before the contact.",
+          "unit": "degC",
+          "symbol": "θ_M",
+          "symbol_latex": "\\theta_M"
+        },
+        {
+          "name": "friction_result",
+          "description": "Mean friction coefficient.",
+          "unit": "1",
+          "symbol": "μ_m",
+          "symbol_latex": "\\mu_m"
+        },
+        {
+          "name": "pitch_line_speed",
+          "description": "Speed at the pitch circles.",
+          "unit": "m/s",
+          "symbol": "v_t",
+          "symbol_latex": "v_{t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "test_specific_film",
+          "description": "Film over roughness of the test gears at failure.",
+          "unit": "1",
+          "symbol": "λ_T",
+          "symbol_latex": "λ_{T}"
+        },
+        {
+          "name": "viscosity_tooth",
+          "description": "Dynamic viscosity of the oil at the tooth temperature.",
+          "unit": "mPa*s",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "transverse_contact_ratio",
+          "description": "Transverse contact ratio.",
+          "unit": "1",
+          "symbol": "ε_α",
+          "symbol_latex": "ε_{\\alpha}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_λ = λ_min/λ_P, λ_Y = h_Y/R_a, R_a = (R_a1 + R_a2)/2",
+          "latex": "S_{\\lambda} = \\frac{\\lambda_{min}}{\\lambda_P}, \\quad \\lambda_Y = \\frac{h_Y}{R_a}, \\quad R_a = \\frac{R_{a1} + R_{a2}}{2}"
+        },
+        {
+          "text": "h_Y = 1600·ρ_n·G^0.6·U^0.7·W^(−0.13)·S^0.22",
+          "latex": "h_Y = 1600\\, \\rho_n\\, G^{0.6}\\, U^{0.7}\\, W^{-0.13}\\, S^{0.22}"
+        },
+        {
+          "text": "G = α_M·E_r, U = η_M·(v_r1 + v_r2)/(2000·E_r·ρ_n), W = 2π·p_Y²/E_r², S = α_B·η_B/(α_M·η_M)",
+          "latex": "G = \\alpha_M E_r, \\quad U = \\frac{\\eta_M (v_{r1} + v_{r2})}{2000\\, E_r \\rho_n}, \\quad W = \\frac{2 \\pi p_Y^2}{E_r^2}, \\quad S = \\frac{\\alpha_B \\eta_B}{\\alpha_M \\eta_M}"
+        },
+        {
+          "text": "λ_P = 1.4·W_W·λ_T, λ_T: the same calculation for the test gears",
+          "latex": "\\lambda_P = 1.4\\, W_W\\, \\lambda_T"
+        },
+        {
+          "text": "α = k·η^s, log log(ν + 0.7) = A − B·log T",
+          "latex": "\\alpha = k\\, \\eta^s, \\quad \\log \\log (\\nu + 0.7) = A - B \\log T"
+        },
+        {
+          "text": "θ_M = k_S·θ_oil + 0.56·θ_fl,max, θ_B = θ_M + θ_fl",
+          "latex": "\\theta_M = k_S\\, \\theta_{oil} + 0.56\\, \\theta_{fl,max}, \\quad \\theta_B = \\theta_M + \\theta_{fl}"
+        },
+        {
+          "text": "μ_m = 0.045·(w/(cos α_wt·v_ΣC·ρ_C))^0.2·η_oil^(−0.05)·3.8·(R_a/d_1)^0.25 ≤ 0.2",
+          "latex": "\\mu_m = 0.045 \\left( \\frac{w}{\\cos \\alpha_{wt}\\, v_{\\Sigma C}\\, \\rho_C} \\right)^{0.2} \\eta_{oil}^{-0.05} \\cdot 3.8 \\left( \\frac{R_a}{d_1} \\right)^{0.25} \\leq 0.2"
+        }
+      ],
+      "assumptions": [
+        "The film equation, the roughness, the material factors and the factor 1.4 are those of ISO/TR 15144-1, now ISO/TS 6336-22. Friction and temperatures come from the scuffing calculations M-4401 and M-4402, not from that standard.",
+        "The test gears are calculated in the same way as your gears: 16 and 24 teeth, module 4.5 mm, 14 mm wide, 2250 rpm, R_a = 0.5 µm, without tip relief. Errors of the model partly cancel.",
+        "The load is shared between the teeth as in M-4401, and a helical gear carries evenly along its contact lines.",
+        "The density of the oil is the same at all temperatures. Both gears are of the same steel."
+      ],
+      "limitations": [
+        "Compared with six published results for a test gear pair, the film came out 23 to 36 % thicker and the safety factor 7 to 13 % higher. Do not read more than one digit from it, and keep a margin.",
+        "The method is disputed. A review by tribologists for AGMA rejects the influence of the flash temperature on the film.",
+        "The risk also depends on additives, running-in and water in the oil, which the film does not show. Tests decide.",
+        "Tested for modules of 3 to 11 mm and pitch line speeds of 8 to 60 m/s. Internal gears and contact ratios of 2 and more are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Kissling, U.: Application of the first international calculation method for micropitting",
+          "license_status": "method_cited",
+          "publisher": "Gear Technology, May 2012",
+          "section": "equations 1 to 5, tables 1 and 2",
+          "url": "https://ik.imagekit.io/agmamedia/gt/issues/0512x/micropitting.pdf",
+          "note": "Read for the safety factor, the mean roughness, the film equation of ISO/TR 15144-1, the factor 1.4·W_W with the material factors, the torques of the load stages 5 to 10, and the risk bands at 1 and 2."
+        },
+        {
+          "title": "The influence of pulling up on micropitting location for gears with interference fit connections of their conical surface",
+          "license_status": "open_license",
+          "publisher": "Coatings 10 (2020) 1224",
+          "section": "equations 1 to 8",
+          "url": "https://www.mdpi.com/2079-6412/10/12/1224",
+          "note": "Read for the parameters G_M, U_Y, W_Y and S_GF,Y of the film equation and the units of their symbols."
+        },
+        {
+          "title": "Case study of ISO/TS 6336-22 micropitting calculation (NREL/CP-5000-76776)",
+          "license_status": "public_domain",
+          "publisher": "National Renewable Energy Laboratory, 2020",
+          "section": "tables 3 to 6",
+          "url": "https://docs.nlr.gov/docs/fy20osti/76776.pdf",
+          "note": "Read for the test gears, four oils and six results, used for comparison. Here the smallest film comes out 23 to 36 % thicker and the safety factor 7 to 13 % higher, because friction, tooth temperature and pressure-viscosity follow the standard there."
+        },
+        {
+          "title": "MESYS software manual, pressure viscosity coefficient",
+          "license_status": "method_cited",
+          "publisher": "MESYS AG",
+          "url": "https://www.mesys.ag/manual/pressure_viscosity_coefficient.html",
+          "note": "Read for the coefficients k and s of AGMA 925 for three kinds of oil. The exponent of the mineral oil was checked with a film ratio for 70 and 80 °C that Machinery Lubrication prints."
+        },
+        {
+          "title": "Winter, H.; Michaelis, K.: Scoring load capacity of gears lubricated with EP-oils",
+          "license_status": "method_cited",
+          "publisher": "Gear Technology, October/November 1984, pages 20 to 30",
+          "section": "equations 1 to 30, tables 2 and 3",
+          "url": "https://ik.imagekit.io/agmamedia/gt/issues/1084x/gt1084.pdf",
+          "note": "The method of ISO DP 6336 part 4, later DIN 3990-4 and ISO/TS 6336-21, written out by its authors. Two terms of the contact ratio factor are printed with a bracket too many; the form used here is the one that joins without a step."
+        },
+        {
+          "title": "Amendola, J.; Amendola III, J.; Errichello, R.: Calculated scuffing risk: correlating AGMA 925-A03, AGMA 6011-J14, and original MAAG gear predictions",
+          "license_status": "method_cited",
+          "publisher": "Gear Technology, March/April 2020",
+          "section": "equations 1, 3, 11 and 12, tables 3 to 5 and 10",
+          "url": "https://ik.imagekit.io/agmamedia/gt/issues/0320x/scuffing-risk.pdf",
+          "note": "Read for Blok's equation with K = 0.80, the tooth temperature with the factors 1.2 and 0.56, and nine gear sets with sliding speeds, contact temperatures and risks. The friction and load factors behind its flash temperatures are not all printed."
+        },
+        {
+          "title": "ASTM D341-20: Viscosity-temperature equations and charts for liquid petroleum or hydrocarbon products (official preview)",
+          "license_status": "method_cited",
+          "publisher": "ASTM International",
+          "year": 2020,
+          "section": "Equations 1 to 3",
+          "url": "https://cdn.standards.iteh.ai/samples/106293/c908ac8d64bd42de8f4506089905458f/ASTM-D341-20.pdf",
+          "note": "The free preview was read for the equation log log Z = A - B·log T and for Z = ν + 0.7 + exp(-1.47 - 1.84·ν - 0.51·ν²). The last term is below 0.001 mm²/s from 2 mm²/s upwards and is left out here."
+        },
+        {
+          "title": "Errichello, R.: Critique of the ISO 15144-1 method to predict the risk of micropitting",
+          "license_status": "method_cited",
+          "publisher": "Gear Technology, March/April 2016",
+          "url": "https://ik.imagekit.io/agmamedia/gt/issues/0316x/voices.pdf",
+          "note": "Read for the objections of reviewers to the sliding parameter and to the summed roughness."
+        }
+      ],
+      "related": [
+        "mechanical/M-4401",
+        "mechanical/M-4402",
+        "mechanical/M-4404",
+        "mechanical/M-4405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "micropitting",
+        "grey staining",
+        "gray staining",
+        "frosting of gear teeth",
+        "ISO/TS 6336-22",
+        "ISO/TR 15144-1",
+        "specific lubricant film thickness",
+        "FVA 54 micropitting test",
+        "failure load stage SKS",
+        "lambda ratio gear teeth",
+        "齿轮微点蚀",
+        "灰斑",
+        "微点蚀安全系数",
+        "比膜厚"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4403-gear-micropitting",
+      "guidance": "Use this when hardened gears run with thin oil films, as in wind turbines and mills, and a grey, frosted flank is a risk. Read the failure load stage of the micropitting test from the data sheet of the oil. Compare designs and oils with the safety factor; do not take it as proof. It is part of the hosted service.",
+      "updated": "2026-12-23T22:28:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "daa129581c7d9638",
+      "featured_case": "M-4403-P1",
+      "featured_cases": [
+        {
+          "id": "M-4403-P1",
+          "title": "Test gears with mineral oil 460 with EP additives",
+          "kind": "published",
+          "source": "NREL/CP-5000-76776, tables 3, 4 and 6: safety factor 0.331/0.185; friction and temperatures follow the standard there, so only 15 % agreement is asked.",
+          "inputs": {
+            "pinion_teeth": 20,
+            "wheel_teeth": 30,
+            "module": "3.629 mm",
+            "pinion_shift": 0.2533,
+            "wheel_shift": -0.0296,
+            "face_width": "13.97 mm",
+            "pinion_tip_diameter": "82.042 mm",
+            "wheel_tip_diameter": "116.716 mm",
+            "pinion_speed": "2250 rpm",
+            "load_factor": 1.0826,
+            "pinion_roughness": "0.34 um",
+            "wheel_roughness": "0.22 um",
+            "oil_temperature": "80 degC",
+            "failure_load_stage": "10",
+            "viscosity_40": "427.9 mm**2/s",
+            "viscosity_100": "30.6 mm**2/s",
+            "pinion_torque": "265 N*m"
+          },
+          "expect": {
+            "warnings": [
+              "limited_micropitting_risk"
+            ],
+            "results": {
+              "safety_factor": {
+                "value": 1.78918919,
+                "unit": "1",
+                "rel_tol": 0.15
+              },
+              "min_specific_film": {
+                "value": 0.331,
+                "unit": "1",
+                "rel_tol": 0.37
+              },
+              "permissible_film_result": {
+                "value": 0.185,
+                "unit": "1",
+                "rel_tol": 0.27
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4403-H1",
+          "title": "Test gears worked through",
+          "kind": "hand_calculation",
+          "source": "Separate calculation with a = 91.5 mm; the thinnest film is at the root of the pinion, where one third of the load acts.",
+          "inputs": {
+            "pinion_teeth": 20,
+            "wheel_teeth": 30,
+            "module": "3.629 mm",
+            "pinion_shift": 0.2533,
+            "wheel_shift": -0.0296,
+            "face_width": "13.97 mm",
+            "pinion_tip_diameter": "82.042 mm",
+            "wheel_tip_diameter": "116.716 mm",
+            "pinion_speed": "2250 rpm",
+            "load_factor": 1.0826,
+            "pinion_roughness": "0.34 um",
+            "wheel_roughness": "0.22 um",
+            "oil_temperature": "80 degC",
+            "failure_load_stage": "10",
+            "viscosity_40": "211.9 mm**2/s",
+            "viscosity_100": "18.7 mm**2/s",
+            "pinion_torque": "265 N*m"
+          },
+          "expect": {
+            "warnings": [
+              "limited_micropitting_risk"
+            ],
+            "results": {
+              "min_specific_film": {
+                "value": 0.288531378,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "min_film_thickness": {
+                "value": 0.080788786,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "critical_diameter": {
+                "value": 68.9819189,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "critical_pressure": {
+                "value": 1287.09823,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "critical_flash_temperature": {
+                "value": 70.1808526,
+                "unit": "delta_degC",
+                "rel_tol": 1e-06
+              },
+              "tooth_temperature_result": {
+                "value": 119.301277,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "friction_result": {
+                "value": 0.059405067,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "film_start": {
+                "value": 0.288531378,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "film_lower": {
+                "value": 0.414958993,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "film_upper": {
+                "value": 0.406624203,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "film_end": {
+                "value": 0.424369079,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "pitch_line_speed": {
+                "value": 8.62478405,
+                "unit": "m/s",
+                "rel_tol": 1e-06
+              },
+              "permissible_film_result": {
+                "value": 0.150520804,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "safety_factor": {
+                "value": 1.91688704,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-4406",
       "name": "Slow-speed wear of lubricated gears: flank loss and service life (Winter and Plewe)",
       "version": "1.0.0",
@@ -163402,7 +165797,7 @@
       "group": "springs",
       "slug": "m-5010-standard-wire-diameter",
       "guidance": "Use this after a spring calculation gave you a wire diameter that nobody sells. Pick the grade of the wire first, because the grades start and end at different sizes. Then run the spring again with the standard diameter and look at the spread of the rate. It is part of the hosted service.",
-      "updated": "2026-12-23T21:45:32+00:00",
+      "updated": "2026-12-23T21:49:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -165632,7 +168027,7 @@
       "group": "springs",
       "slug": "m-5304-torsion-spring-tolerances",
       "guidance": "Use this when you write the drawing of a torsion spring or judge a delivered one. Choose the grade that your function needs, because grade 1 costs more. Specify either the torque or the free angle with a tolerance, not both. It is part of the hosted service.",
-      "updated": "2026-12-23T21:45:32+00:00",
+      "updated": "2026-12-23T21:49:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -180164,7 +182559,7 @@
       "group": "seals",
       "slug": "m-8213-hydraulic-seal-groove",
       "guidance": "Use this to draw the groove of a rod or piston seal in a hydraulic cylinder. Start with the standard duty. If the clearance that you can hold is too large, take the heavy duty row, a tighter fit behind the seal, or a stiffer guide. It is part of the hosted service.",
-      "updated": "2026-12-23T21:45:32+00:00",
+      "updated": "2026-12-23T21:49:14+00:00",
       "changes": [
         {
           "version": "1.0.0",

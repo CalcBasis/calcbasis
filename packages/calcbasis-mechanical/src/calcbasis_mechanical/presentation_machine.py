@@ -204,6 +204,11 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "pv_max": r"pv_{max}",
+    "u_pv": r"u_{pv}",
+    "Δθ": r"\Delta \theta",
+    "θ_0": r"\theta_0",
+    "θ_max": r"\theta_{max}",
     "C_40": r"C_{40}",
     "T_min": r"T_{min}",
     "w_24": r"w_{24}",
@@ -582,6 +587,52 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1004": {
+        "group": "fits-tolerances",
+        "slug": "m-1004-choose-preferred-fit",
+        "guidance": (
+            "Use this when you know how much play or how much interference a joint may have, but not which "
+            "fit to write on the drawing. If no preferred fit stays inside your limits, take a finer "
+            "tolerance class or sort the parts by size. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1005": {
+        "group": "fits-tolerances",
+        "slug": "m-1005-inch-fits",
+        "guidance": (
+            "Use this to write the limits of an inch fit on a drawing or to check finished parts. Take RC "
+            "for parts that turn or slide, LC, LT or LN to locate parts that stand still, and FN to hold a "
+            "hub by shrinking or pressing. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1006": {
+        "group": "fits-tolerances",
+        "slug": "m-1006-preferred-metric-fits",
+        "guidance": (
+            "Use this to write the limits of a common fit on a drawing or to check finished parts. Take the "
+            "hole basis unless one plain shaft carries several parts with different fits. Give your measured "
+            "sizes to see whether both parts are good. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-2202": {
+        "group": "shafts",
+        "slug": "m-2202-inch-parallel-key",
+        "guidance": (
+            "Use this for inch shafts and bores in North America. The dimensions S and T are the ones to "
+            "measure in the shop, because the bottom of a keyseat cannot be reached from the edge. Check the "
+            "stress of the key too if you know the torque. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4403": {
+        "group": "cylindrical-gears",
+        "slug": "m-4403-gear-micropitting",
+        "guidance": (
+            "Use this when hardened gears run with thin oil films, as in wind turbines and mills, and a "
+            "grey, frosted flank is a risk. Read the failure load stage of the micropitting test from the "
+            "data sheet of the oil. Compare designs and oils with the safety factor; do not take it as "
+            "proof. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-5010": {
         "group": "springs",
         "slug": "m-5010-standard-wire-diameter",
@@ -4972,6 +5023,22 @@ MACHINE = {
             r"T_f = \frac{\mu F d_m}{2}, \quad P_f = \mu F v",
         ],
     },
+    "mechanical/M-3406": {
+        "group": "plain-bearings",
+        "slug": "m-3406-plastic-plain-bearing",
+        "featured_case": "M-3406-P1",
+        "guidance": (
+            "Use this for a nylon or other plastic bush on a steel shaft. The plastic carries heat away "
+            "badly, so the temperature sets the limit, not the pressure. Bore the housing as given, so that "
+            "the bush still has play when it is damp and warm."
+        ),
+        "formulas_latex": [
+            r"p = \frac{F}{d l}, \quad v = \pi d n, \quad Q = \mu F v",
+            r"k = \frac{373}{s} \cdot \frac{\lambda}{0.23} + \frac{373 \cdot 8.33}{l}",
+            r"\Delta\theta = \frac{Q}{k d l}, \quad \theta = \theta_0 + \Delta\theta, \quad pv_{max} = \frac{k (\theta_{max} - \theta_0)}{\mu}",
+            r"h_0 = 0.004 d, \quad h_1 = 3 s \left( \varepsilon + \alpha (\theta - 20) \right), \quad h = h_0 + h_1, \quad D = d + 2 s + h",
+        ],
+    },
     "mechanical/M-3407": {
         "group": "plain-bearings",
         "slug": "m-3407-sintered-bearing",
@@ -7811,6 +7878,25 @@ MACHINE = {
             r"s = 2 c \sinh u",
             r"T = H + q g f",
             r"\tan \theta = \sinh u",
+        ],
+    },
+    "mechanical/M-6312": {
+        "group": "chain-drives",
+        "slug": "m-6312-silent-chain-drive",
+        "featured_case": "M-6312-P1",
+        "guidance": (
+            "Use this when a chain drive must run quietly at high speed or carry much power in a small space. "
+            "Take the smallest pitch that gives a sensible width, and at least 21 teeth on the small "
+            "sprocket. Move the shafts to the corrected centre distance."
+        ),
+        "formulas_latex": [
+            r"P_d = f_s P, \quad v = p z_1 n_1, \quad F = \frac{P}{v}",
+            r"b_{min} = \frac{22.3 P_d}{p v R \left( 1 - 1.34 \cdot 10^{-8} v^2 \right)} \quad \text{(RP, RPV; hp, in, ft/min)}",
+            r"b_{min} = \frac{18000 P_d}{p v \left( 425 - \frac{v}{z_1 - 8} \right)} \quad \text{(SC)}",
+            r"z_2 = \frac{z_1 n_1}{n_2}, \quad d = \frac{p}{\sin(180^\circ / z)}",
+            r"L_0 = \frac{2 a_0}{p} + \frac{z_1 + z_2}{2} + \left( \frac{z_2 - z_1}{2 \pi} \right)^2 \frac{p}{a_0}",
+            r"a = \frac{p}{4} \left( m + \sqrt{m^2 - 8 \left( \frac{z_2 - z_1}{2 \pi} \right)^2} \right), \quad m = L - \frac{z_1 + z_2}{2}",
+            r"\beta_1 = 180^\circ - 2 \arcsin \frac{d_2 - d_1}{2 a}",
         ],
     },
     "mechanical/M-6313": {

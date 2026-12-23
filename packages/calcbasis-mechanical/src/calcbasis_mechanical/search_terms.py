@@ -1391,6 +1391,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-5502": ("leaves of a truck spring same stress", "卡车板簧每一片受的应力"),
     "mechanical/M-5504": ("bent wire hook gives way under load", "弯成钩子的钢丝受力变形"),
     "mechanical/M-6010": ("small idler shortens the life of a belt", "张紧轮太小缩短皮带寿命"),
+    "mechanical/M-6312": ("inverted tooth chain drive for a fan motor", "无声链的链长和中心距怎么算"),
     "mechanical/M-6313": ("motor for a slat conveyor pulled by chains", "链板输送机配多大的电机"),
     "mechanical/M-7006": ("teeth of a gear coupling wear by misalignment", "没对中时齿式联轴器的齿磨损"),
     "mechanical/M-7008": ("extra bearing load from a misaligned coupling", "联轴器没对中给轴承增加的力"),
@@ -1457,6 +1458,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-2114": ("microns of shaft vibration acceptable", "压缩机轴振多少微米能继续开"),
     "mechanical/M-2204": ("keyways for a pair of tangential keys", "切向键的键槽开多宽"),
     "mechanical/M-2301": ("teeth of an involute spline with some module", "某模数渐开线花键的齿数和大径小径"),
+    "mechanical/M-3406": (
+        "how fast can a shaft turn in a plastic bushing before it gets too hot",
+        "塑料滑动轴承转多快会过热",
+    ),
     "mechanical/M-3407": ("oilite bushing carry a load", "含油铜套能受多大力"),
     "mechanical/M-4014": ("play between two gears", "一对齿轮装好以后的侧隙"),
     "mechanical/M-4608": ("tolerances on the drawing of a worm wheel", "蜗轮图纸上标的公差"),

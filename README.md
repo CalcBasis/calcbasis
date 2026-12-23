@@ -334,7 +334,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 401 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 403 open, more being added</summary>
 
 <br>
 
@@ -348,13 +348,13 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 16 |
 | [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 35 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 4 |
-| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 14 |
+| [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 15 |
 | [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 34 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
-| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 10 |
+| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 11 |
 | [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 41 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
