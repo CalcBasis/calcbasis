@@ -1,0 +1,16 @@
+---
+/** I-beam with a load on the top flange and one hung below. Slots: e (distance from the shear centre to the load). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Two equal I-sections. On the left a load stands on the top flange and points at the shear centre. On the right a load hangs from the bottom flange and points away from it.">
+  <Defs />
+  <g fill="url(#hatch)" stroke="#14232b" stroke-width="1.8"><path d="M60 64 H160 V76 H115 V178 H160 V190 H60 V178 H105 V76 H60 Z" /><path d="M280 64 H380 V76 H335 V178 H380 V190 H280 V178 H325 V76 H280 Z" /></g>
+  <g fill="#b93a0a"><circle cx="110" cy="127" r="4" /><circle cx="330" cy="127" r="4" /></g>
+  <g stroke="#b93a0a" stroke-width="2.5"><line x1="110" y1="18" x2="110" y2="62" marker-end="url(#af)" /><line x1="330" y1="192" x2="330" y2="238" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M118 127 H196 M164 64 H196 M338 127 H416 M384 190 H416" /><line x1="188" y1="66" x2="188" y2="125" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="408" y1="129" x2="408" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.e} x={196} y={100} /><Sym s={l.e} x={414} y={164} /></g>
+  <g class="note"><text x="92" y="131" text-anchor="end">S</text><text x="312" y="131" text-anchor="end">S</text><text x="110" y="214" text-anchor="middle">negative</text><text x="330" y="52" text-anchor="middle">positive</text></g>
+</svg>

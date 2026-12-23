@@ -1,0 +1,207 @@
+calculation: mechanical/A-2101
+cases:
+- id: A-2101-V1
+  title: T6 alloy, slenderness 60
+  kind: published
+  source: 'GB 50429-2007, table B-1: φ = 0.583.'
+  inputs:
+    slenderness: 60.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: weak
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.583
+        unit: '1'
+        rel_tol: 0.0010291595197255575
+      table_entry:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-V2
+  title: T6 alloy, slenderness 35
+  kind: published
+  source: 'GB 50429-2007, table B-1: φ = 0.863.'
+  inputs:
+    slenderness: 35.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: weak
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.863
+        unit: '1'
+        rel_tol: 0.0006952491309385863
+      table_entry:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-V3
+  title: T6 alloy, slenderness 140
+  kind: published
+  source: 'GB 50429-2007, table B-1: φ = 0.136.'
+  inputs:
+    slenderness: 140.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: weak
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.136
+        unit: '1'
+        rel_tol: 0.004411764705882352
+      table_entry:
+        value: 140.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-V4
+  title: Alloy with strong hardening, slenderness 60
+  kind: published
+  source: 'GB 50429-2007, table B-2: φ = 0.507.'
+  inputs:
+    slenderness: 60.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: strong
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.507
+        unit: '1'
+        rel_tol: 0.0011834319526627217
+      table_entry:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-V5
+  title: Alloy with strong hardening, slenderness 25
+  kind: published
+  source: 'GB 50429-2007, table B-2: φ = 0.864.'
+  inputs:
+    slenderness: 25.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: strong
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.864
+        unit: '1'
+        rel_tol: 0.0006944444444444444
+      table_entry:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-V6
+  title: 5083 with 110 MPa
+  kind: hand_calculation
+  source: Root of (1 − φ)·(1 − φ·λ_r²) = η_0·φ.
+  inputs:
+    slenderness: 80.0
+    proof_strength:
+      value: 110.0
+      unit: MPa
+    hardening: strong
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.568985463
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.0094561
+        unit: '1'
+        rel_tol: 1.0e-06
+      imperfection:
+        value: 0.318309635
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_stress:
+        value: 62.5884009
+        unit: MPa
+        rel_tol: 1.0e-06
+      table_entry:
+        value: 54.160256
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-B1
+  title: Short column
+  kind: boundary
+  source: 'GB 50429-2007, table B-1: φ = 1 for 8.'
+  inputs:
+    slenderness: 8.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: weak
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      imperfection:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-2101-B2
+  title: End of the table
+  kind: boundary
+  source: 'GB 50429-2007, table B-2: φ = 0.113 for 150.'
+  inputs:
+    slenderness: 150.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: strong
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 0.113
+        unit: '1'
+        rel_tol: 0.0045
+- id: A-2101-B3
+  title: Beyond the table
+  kind: boundary
+  source: 'Slenderness 160: the formula still gives a value.'
+  inputs:
+    slenderness: 160.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: weak
+  expect:
+    warnings:
+    - beyond_table
+    results:
+      column_factor:
+        value: 0.104976223
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2101-R1
+  title: Negative slenderness
+  kind: reject
+  source: −5.
+  inputs:
+    slenderness: -5.0
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    hardening: weak
+  expect_error: out_of_scope

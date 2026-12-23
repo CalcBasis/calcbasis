@@ -1,0 +1,375 @@
+calculation: mechanical/A-2103
+cases:
+- id: A-2103-V1
+  title: Channel strut of 6061-T6
+  kind: hand_calculation
+  source: Flexural-torsional slenderness from the roots of the buckling equation; ψ = 20/50.
+  inputs:
+    axial_force:
+      value: 40.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 900.0
+      unit: mm**2
+    radius_x:
+      value: 20.0
+      unit: mm
+    radius_y:
+      value: 35.0
+      unit: mm
+    shear_centre_distance:
+      value: 40.0
+      unit: mm
+    torsion_constant:
+      value: 7500.0
+      unit: mm**4
+    warping_constant:
+      value: 250000000.0
+      unit: mm**6
+    far_edge:
+      value: 35.0
+      unit: mm
+    near_edge:
+      value: 15.0
+      unit: mm
+    effective_length_x:
+      value: 1.5
+      unit: m
+    effective_length_y:
+      value: 1.5
+      unit: m
+    torsion_length:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      slenderness_x:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_torsion:
+        value: 84.8723006
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_yt:
+        value: 90.719409
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor_x:
+        value: 0.955822973
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_x:
+        value: 0.400939185
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_yt:
+        value: 0.291027605
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 52.3849689
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2103-V2
+  title: Tee without warping stiffness, strong hardening
+  kind: hand_calculation
+  source: I_ω = 0; the number for the shape is 3.2.
+  inputs:
+    axial_force:
+      value: 15.0
+      unit: kN
+    hardening: strong
+    proof_strength:
+      value: 110.0
+      unit: MPa
+    design_strength:
+      value: 90.0
+      unit: MPa
+    area:
+      value: 600.0
+      unit: mm**2
+    radius_x:
+      value: 18.0
+      unit: mm
+    radius_y:
+      value: 18.0
+      unit: mm
+    shear_centre_distance:
+      value: 15.0
+      unit: mm
+    torsion_constant:
+      value: 3200.0
+      unit: mm**4
+    warping_constant:
+      value: 0.0
+      unit: mm**6
+    far_edge:
+      value: 40.0
+      unit: mm
+    near_edge:
+      value: 20.0
+      unit: mm
+    effective_length_x:
+      value: 1.2
+      unit: m
+    effective_length_y:
+      value: 1.2
+      unit: m
+    torsion_length:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      slenderness_torsion:
+        value: 64.859608
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_yt:
+        value: 80.771196
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor_yt:
+        value: 0.955567594
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_yt:
+        value: 0.538234402
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2103-V3
+  title: The channel with local buckling
+  kind: hand_calculation
+  source: A_e = 720 mm².
+  inputs:
+    axial_force:
+      value: 40.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 900.0
+      unit: mm**2
+    radius_x:
+      value: 20.0
+      unit: mm
+    radius_y:
+      value: 35.0
+      unit: mm
+    shear_centre_distance:
+      value: 40.0
+      unit: mm
+    torsion_constant:
+      value: 7500.0
+      unit: mm**4
+    warping_constant:
+      value: 250000000.0
+      unit: mm**6
+    far_edge:
+      value: 35.0
+      unit: mm
+    near_edge:
+      value: 15.0
+      unit: mm
+    effective_length_x:
+      value: 1.5
+      unit: m
+    effective_length_y:
+      value: 1.5
+      unit: m
+    torsion_length:
+      value: 1.5
+      unit: m
+    effective_area:
+      value: 720.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_x:
+        value: 0.320056546
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2103-B1
+  title: Shear centre in the centroid
+  kind: boundary
+  source: Without offset the larger of λ_y and λ_ω counts and the shape factor is 1.
+  inputs:
+    axial_force:
+      value: 40.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 900.0
+      unit: mm**2
+    radius_x:
+      value: 20.0
+      unit: mm
+    radius_y:
+      value: 35.0
+      unit: mm
+    shear_centre_distance:
+      value: 0.0
+      unit: mm
+    torsion_constant:
+      value: 5000000.0
+      unit: mm**4
+    warping_constant:
+      value: 250000000.0
+      unit: mm**6
+    far_edge:
+      value: 25.0
+      unit: mm
+    near_edge:
+      value: 25.0
+      unit: mm
+    effective_length_x:
+      value: 1.5
+      unit: m
+    effective_length_y:
+      value: 1.5
+      unit: m
+    torsion_length:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      slenderness_yt:
+        value: 42.8571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-2103-R1
+  title: Edges swapped
+  kind: reject
+  source: The near edge is farther away.
+  inputs:
+    axial_force:
+      value: 40.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 900.0
+      unit: mm**2
+    radius_x:
+      value: 20.0
+      unit: mm
+    radius_y:
+      value: 35.0
+      unit: mm
+    shear_centre_distance:
+      value: 40.0
+      unit: mm
+    torsion_constant:
+      value: 7500.0
+      unit: mm**4
+    warping_constant:
+      value: 250000000.0
+      unit: mm**6
+    far_edge:
+      value: 15.0
+      unit: mm
+    near_edge:
+      value: 35.0
+      unit: mm
+    effective_length_x:
+      value: 1.5
+      unit: m
+    effective_length_y:
+      value: 1.5
+      unit: m
+    torsion_length:
+      value: 1.5
+      unit: m
+  expect_error: invalid_value
+- id: A-2103-R2
+  title: No torsion constant
+  kind: reject
+  source: I_t = 0.
+  inputs:
+    axial_force:
+      value: 40.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 900.0
+      unit: mm**2
+    radius_x:
+      value: 20.0
+      unit: mm
+    radius_y:
+      value: 35.0
+      unit: mm
+    shear_centre_distance:
+      value: 40.0
+      unit: mm
+    torsion_constant:
+      value: 0.0
+      unit: mm**4
+    warping_constant:
+      value: 250000000.0
+      unit: mm**6
+    far_edge:
+      value: 35.0
+      unit: mm
+    near_edge:
+      value: 15.0
+      unit: mm
+    effective_length_x:
+      value: 1.5
+      unit: m
+    effective_length_y:
+      value: 1.5
+      unit: m
+    torsion_length:
+      value: 1.5
+      unit: m
+  expect_error: out_of_scope

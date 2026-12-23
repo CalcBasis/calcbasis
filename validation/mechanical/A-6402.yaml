@@ -1,0 +1,193 @@
+calculation: mechanical/A-6402
+cases:
+- id: A-6402-V1
+  title: Two side welds 6 × 112
+  kind: hand_calculation
+  source: 2·4.2·100 = 840 mm²; 42 kN give 50 MPa.
+  inputs:
+    transverse_force:
+      value: 0.0
+      unit: kN
+    longitudinal_force:
+      value: 42.0
+      unit: kN
+    leg:
+      value: 6.0
+      unit: mm
+    length:
+      value: 112.0
+      unit: mm
+    weld_count: 2
+    weld_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      throat:
+        value: 4.2
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      longitudinal_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.588235294
+        unit: '1'
+        rel_tol: 1.0e-06
+      longitudinal_resistance:
+        value: 71.4
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_leg:
+        value: 3.52941176
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6402-V2
+  title: Two end welds
+  kind: hand_calculation
+  source: The strength rises by 1.22.
+  inputs:
+    transverse_force:
+      value: 61.0
+      unit: kN
+    longitudinal_force:
+      value: 0.0
+      unit: kN
+    leg:
+      value: 6.0
+      unit: mm
+    length:
+      value: 112.0
+      unit: mm
+    weld_count: 2
+    weld_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      transverse_stress:
+        value: 72.6190476
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 59.5238095
+        unit: MPa
+        rel_tol: 1.0e-06
+      transverse_resistance:
+        value: 87.108
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6402-V3
+  title: Forces in both directions
+  kind: hand_calculation
+  source: √((61/1.22)² + 42²) = 65.3 kN on 840 mm².
+  inputs:
+    transverse_force:
+      value: 61.0
+      unit: kN
+    longitudinal_force:
+      value: 42.0
+      unit: kN
+    leg:
+      value: 6.0
+      unit: mm
+    length:
+      value: 112.0
+      unit: mm
+    weld_count: 2
+    weld_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      combined_stress:
+        value: 77.7372748
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6402-B1
+  title: Weld fully used
+  kind: boundary
+  source: 71.4 kN.
+  inputs:
+    transverse_force:
+      value: 0.0
+      unit: kN
+    longitudinal_force:
+      value: 71.4
+      unit: kN
+    leg:
+      value: 6.0
+      unit: mm
+    length:
+      value: 112.0
+      unit: mm
+    weld_count: 2
+    weld_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6402-B2
+  title: Overloaded
+  kind: boundary
+  source: 90 kN.
+  inputs:
+    transverse_force:
+      value: 0.0
+      unit: kN
+    longitudinal_force:
+      value: 90.0
+      unit: kN
+    leg:
+      value: 6.0
+      unit: mm
+    length:
+      value: 112.0
+      unit: mm
+    weld_count: 2
+    weld_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.2605042
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6402-R1
+  title: Weld shorter than its two ends
+  kind: reject
+  source: 10 mm with a leg of 6 mm.
+  inputs:
+    transverse_force:
+      value: 0.0
+      unit: kN
+    longitudinal_force:
+      value: 10.0
+      unit: kN
+    leg:
+      value: 6.0
+      unit: mm
+    length:
+      value: 10.0
+      unit: mm
+    weld_count: 1
+    weld_strength:
+      value: 85.0
+      unit: MPa
+  expect_error: invalid_value
