@@ -149,6 +149,11 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "The unit library takes a radian as a pure number, so 10 rad/s was read as 10 Hz without an error.",
         "pr": 461,
     },
+    {
+        "date": "2026-12-23",
+        "summary": "Inputs with more than 200 choices, such as the cities of a code, are described with the first 12 "
+        "and the total. A name that is not in the list returns the closest ones.",
+    },
 ]
 
 
@@ -259,7 +264,7 @@ def fingerprint(calc: Any) -> str:
 
     spec = {
         "id": calc.id,
-        "inputs": [strip(p.to_dict()) for p in calc.inputs],
+        "inputs": [strip(p.to_dict()) | ({"choices": list(p.choices)} if p.choices else {}) for p in calc.inputs],
         "outputs": [{"name": o.name, "unit": o.unit, "intermediate": o.intermediate} for o in calc.outputs],
         "formulas": list(calc.formulas),
         "checks": [{"id": c.id, "severity": c.severity} for c in calc.checks],

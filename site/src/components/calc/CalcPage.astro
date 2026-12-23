@@ -64,7 +64,7 @@ const showDefault = (d: unknown): string => (d && typeof d === 'object' && 'valu
 const required = (p: Param) => (p.required ? 'Yes' : p.default !== undefined && p.default !== null ? `No, default ${showDefault(p.default)}` : 'No');
 /** Why the default is what it is, where the catalog says so. */
 const defaultReason = (p: Param): string => { const d = p.default as { reason?: string } | null | undefined; return !p.required && d && typeof d === 'object' && d.reason ? d.reason : ''; };
-const allowed = (p: Param) => (p.kind === 'choice' ? (p.choices ?? []).join(', ') : p.kind === 'table' ? `${p.min_rows ?? 0} to ${p.max_rows} rows` : rangeText(p.range));
+const allowed = (p: Param) => (p.kind === 'choice' ? (p.choices ?? []).join(', ') + (p.choices_total ? ` and ${p.choices_total - (p.choices ?? []).length} more` : '') : p.kind === 'table' ? `${p.min_rows ?? 0} to ${p.max_rows} rows` : rangeText(p.range));
 
 // Torque split chart: only where the engine reports the three torque shares.
 const shares = ['torque_pitch', 'torque_thread_friction', 'torque_bearing_friction'].map((k) => f?.intermediates[k]);
