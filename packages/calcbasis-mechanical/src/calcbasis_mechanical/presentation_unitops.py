@@ -150,6 +150,75 @@ UNITOPS_SYMBOLS = {
 }
 
 UNITOPS = {
+    "mechanical/D-2102": {
+        "group": "evaporators",
+        "slug": "d-2102-multiple-effect-forward-feed",
+        "guidance": (
+            "Use this for the first complete design of a double to quintuple effect evaporator. Take the "
+            "coefficients from similar plants, effect by effect, since they fall as the solution thickens. "
+            "Then compare the number of effects: each one saves steam and costs heating surface. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/D-2103": {
+        "group": "evaporators",
+        "slug": "d-2103-evaporator-feed-arrangements",
+        "guidance": (
+            "Use this when the feed is cold or the concentrate is viscous, where backward or mixed feed "
+            "often beats forward feed. The result shows forward feed next to it. Give coefficients that suit "
+            "the chosen path, since the thick liquid then boils in a hotter effect. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/D-3207": {
+        "group": "crystallization",
+        "slug": "d-3207-crystallizer-cascade",
+        "guidance": (
+            "Use this to see what several stirred crystallizers in a row bring over a single one. More "
+            "stages narrow the size distribution, but only as long as the later stages make few new nuclei. "
+            "Take the rates of growth and nucleation from measurements in each stage. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/D-3208": {
+        "group": "crystallization",
+        "slug": "d-3208-fines-and-classified-removal",
+        "guidance": (
+            "Use this to judge a fines loop or a classifying leg on a crystallizer. Dissolving fines makes "
+            "larger crystals; taking coarse crystals out faster makes the product more even but finer. Give "
+            "the nucleation order if you know it, since the growth rate then settles at a new value. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/D-3211": {
+        "group": "crystallization",
+        "slug": "d-3211-batch-crystallizer-simulation",
+        "guidance": (
+            "Use this to compare cooling curves and seed loads before a trial in the plant. Aim for a small "
+            "share of new crystals: seed more, or cool slowly at first and faster at the end. The kinetic "
+            "constants must come from tests with the same solution. It is part of the hosted service."
+        ),
+    },
+    "mechanical/D-4208": {
+        "group": "drying",
+        "slug": "d-4208-rotary-dryer-design",
+        "guidance": (
+            "Use this to size a direct heat rotary dryer in one run, from the feed to the shell, the flights "
+            "and the filling. Round the diameter and length to a standard shell and run it again. If the "
+            "filling falls outside 5 to 15 %, change the slope or the speed. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/D-4305": {
+        "group": "drying",
+        "slug": "d-4305-corn-drying-simulation",
+        "guidance": (
+            "Use this to find the drying time of shelled corn and how unevenly a bed dries. The layer at the "
+            "air inlet overdries while the last one is still wet, so look at both and not only at the "
+            "average. Check the grain temperature against the limit for the use of the corn. It is part of "
+            "the hosted service."
+        ),
+    },
     "mechanical/D-1001": {
         "group": "humid-air",
         "slug": "d-1001-humid-air-state",

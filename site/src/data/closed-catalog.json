@@ -216187,6 +216187,3981 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/D-2102",
+      "name": "Multiple effect evaporator with forward feed: steam and areas",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete design of a forward feed evaporator with two to five effects of equal area: live steam, steam economy, vapour, temperatures and mass fractions of every effect and the heating surface, from the heat balances with steam properties and boiling point rise.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_flow",
+          "description": "Mass flow of the feed solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Mass fraction of the solute in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "product_fraction",
+          "description": "Mass fraction of the solute in the concentrate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{P}"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Saturation temperature of the live steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC",
+            "reason": "range of the steam properties"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "condenser_temperature",
+          "description": "Saturation temperature at the pressure of the last effect.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC",
+            "reason": "range of the steam properties"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "coefficient_1",
+          "description": "Heat transfer coefficient of effect 1. Live steam enters here.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_1",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "coefficient_2",
+          "description": "Heat transfer coefficient of effect 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_2",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "coefficient_3",
+          "description": "Heat transfer coefficient of effect 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_3",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "coefficient_4",
+          "description": "Heat transfer coefficient of effect 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_4",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "coefficient_5",
+          "description": "Heat transfer coefficient of effect 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_5",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{5}"
+        },
+        {
+          "name": "feed_specific_heat",
+          "description": "Specific heat of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_F",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{F}"
+        },
+        {
+          "name": "product_specific_heat",
+          "description": "Specific heat of the concentrate. Between both it is taken as linear in the mass fraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_P",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{P}"
+        },
+        {
+          "name": "product_boiling_point_rise",
+          "description": "Boiling point rise of the concentrate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_P",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "large molecules",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "E_{P}"
+        },
+        {
+          "name": "rise_exponent",
+          "description": "Exponent of the mass fraction in the boiling point rise.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "rise in proportion to the mass fraction",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area_per_effect",
+          "description": "Heating surface of every effect.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "total_area",
+          "description": "Heating surface of all effects.",
+          "unit": "m**2",
+          "symbol": "ΣA",
+          "symbol_latex": "\\Sigma A"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Live steam to effect 1.",
+          "unit": "kg/h",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "steam_economy",
+          "description": "Water evaporated per live steam.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated in all effects.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "product_flow",
+          "description": "Concentrate.",
+          "unit": "kg/h",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "condenser_vapor",
+          "description": "Vapour of the last effect, which goes to the condenser.",
+          "unit": "kg/h",
+          "symbol": "V_n",
+          "symbol_latex": "V_n"
+        },
+        {
+          "name": "useful_difference",
+          "description": "Temperature difference left for the heat transfer.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_u",
+          "symbol_latex": "\\Delta T_u"
+        },
+        {
+          "name": "vapor_1",
+          "description": "Water evaporated in effect 1.",
+          "unit": "kg/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "vapor_2",
+          "description": "Water evaporated in effect 2.",
+          "unit": "kg/h",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "vapor_3",
+          "description": "Water evaporated in effect 3.",
+          "unit": "kg/h",
+          "symbol": "V_3",
+          "symbol_latex": "V_{3}"
+        },
+        {
+          "name": "vapor_4",
+          "description": "Water evaporated in effect 4.",
+          "unit": "kg/h",
+          "symbol": "V_4",
+          "symbol_latex": "V_{4}"
+        },
+        {
+          "name": "vapor_5",
+          "description": "Water evaporated in effect 5.",
+          "unit": "kg/h",
+          "symbol": "V_5",
+          "symbol_latex": "V_{5}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "solution_temperature_1",
+          "description": "Boiling solution in effect 1.",
+          "unit": "degC",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "solution_temperature_2",
+          "description": "Boiling solution in effect 2.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "solution_temperature_3",
+          "description": "Boiling solution in effect 3.",
+          "unit": "degC",
+          "symbol": "t_3",
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "solution_temperature_4",
+          "description": "Boiling solution in effect 4.",
+          "unit": "degC",
+          "symbol": "t_4",
+          "symbol_latex": "t_4"
+        },
+        {
+          "name": "solution_temperature_5",
+          "description": "Boiling solution in effect 5.",
+          "unit": "degC",
+          "symbol": "t_5",
+          "symbol_latex": "t_5"
+        },
+        {
+          "name": "vapor_temperature_1",
+          "description": "Saturation temperature in effect 1.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "vapor_temperature_2",
+          "description": "Saturation temperature in effect 2.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "vapor_temperature_3",
+          "description": "Saturation temperature in effect 3.",
+          "unit": "degC",
+          "symbol": "T_3",
+          "symbol_latex": "T_{3}"
+        },
+        {
+          "name": "vapor_temperature_4",
+          "description": "Saturation temperature in effect 4.",
+          "unit": "degC",
+          "symbol": "T_4",
+          "symbol_latex": "T_{4}"
+        },
+        {
+          "name": "vapor_temperature_5",
+          "description": "Saturation temperature in effect 5.",
+          "unit": "degC",
+          "symbol": "T_5",
+          "symbol_latex": "T_{5}"
+        },
+        {
+          "name": "difference_1",
+          "description": "Temperature difference in effect 1.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_1",
+          "symbol_latex": "\\Delta T_1"
+        },
+        {
+          "name": "difference_2",
+          "description": "Temperature difference in effect 2.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_2",
+          "symbol_latex": "\\Delta T_2"
+        },
+        {
+          "name": "difference_3",
+          "description": "Temperature difference in effect 3.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_3",
+          "symbol_latex": "\\Delta T_3"
+        },
+        {
+          "name": "difference_4",
+          "description": "Temperature difference in effect 4.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_4",
+          "symbol_latex": "\\Delta T_4"
+        },
+        {
+          "name": "difference_5",
+          "description": "Temperature difference in effect 5.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_5",
+          "symbol_latex": "\\Delta T_5"
+        },
+        {
+          "name": "outlet_fraction_1",
+          "description": "Solute in the liquid leaving effect 1.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "outlet_fraction_2",
+          "description": "Solute in the liquid leaving effect 2.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "outlet_fraction_3",
+          "description": "Solute in the liquid leaving effect 3.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "outlet_fraction_4",
+          "description": "Solute in the liquid leaving effect 4.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "outlet_fraction_5",
+          "description": "Solute in the liquid leaving effect 5.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "duty_1",
+          "description": "Heat transferred in effect 1.",
+          "unit": "kW",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_{1}"
+        },
+        {
+          "name": "duty_2",
+          "description": "Heat transferred in effect 2.",
+          "unit": "kW",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_{2}"
+        },
+        {
+          "name": "duty_3",
+          "description": "Heat transferred in effect 3.",
+          "unit": "kW",
+          "symbol": "Q_3",
+          "symbol_latex": "Q_{3}"
+        },
+        {
+          "name": "duty_4",
+          "description": "Heat transferred in effect 4.",
+          "unit": "kW",
+          "symbol": "Q_4",
+          "symbol_latex": "Q_{4}"
+        },
+        {
+          "name": "duty_5",
+          "description": "Heat transferred in effect 5.",
+          "unit": "kW",
+          "symbol": "Q_5",
+          "symbol_latex": "Q_{5}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = F·(1 − x_F/x_P) = ΣV_i",
+          "latex": "W = F \\left( 1 - \\frac{x_F}{x_P} \\right) = \\sum V_i"
+        },
+        {
+          "text": "Q_i = V_i·r_i + L·c·(t_i − t_L) with the liquid L that enters effect i at t_L",
+          "latex": "Q_1 = S\\, r_0, \\quad Q_i = V_{i-1} (h_v - h_w)_{i-1}"
+        },
+        {
+          "text": "Q_1 = S·r_0, Q_i = V_(i−1)·(h_v − h_w) of the vapour before it",
+          "latex": "Q_i = V_i r_i + L_{i-1} c_{i-1} (t_i - t_{i-1})"
+        },
+        {
+          "text": "Q_i = U_i·A·ΔT_i with the same A everywhere, ΣΔT_i = T_0 − T_c − ΣE_i",
+          "latex": "Q_i = U_i A\\, \\Delta T_i, \\quad \\sum \\Delta T_i = T_0 - T_c - \\sum E_i"
+        },
+        {
+          "text": "E_i = E_P·(x_i/x_P)^k, t_i = T_i + E_i",
+          "latex": "E_i = E_P \\left( \\frac{x_i}{x_P} \\right)^k, \\quad t_i = T_i + E_i"
+        }
+      ],
+      "assumptions": [
+        "Every effect has the same heating surface, and its liquid is fully mixed.",
+        "The vapour is superheated by the boiling point rise; it gives up this heat too when it condenses.",
+        "Condensate leaves at its saturation temperature. Heat losses, bleeding, flashing of condensate and the heat of dilution are left out."
+      ],
+      "limitations": [
+        "The coefficients are inputs; they fall with the viscosity of the concentrate.",
+        "For other paths of the liquid use mechanical/D-2103."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 3: process design of evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Sections 4, 5.3 and 7.2",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod3.pdf",
+          "note": "Read for the split of the temperature difference between effects of equal area, for the steam economy of about 0.8 per effect and for Dühring's rule."
+        },
+        {
+          "title": "NPTEL course 103107096, Module 4, Lecture 2: multiple effect evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 22.1 to 22.6 and the equations with boiling point rise",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103107096/module4/lecture2/lecture2.pdf",
+          "note": "Read for the balances of heat, water and solute of each effect."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2103",
+        "mechanical/D-2101",
+        "mechanical/D-2001",
+        "mechanical/D-2105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "triple effect evaporator",
+        "double effect evaporator",
+        "forward feed evaporator",
+        "multiple effect evaporator design",
+        "equal area evaporator",
+        "evaporator steam consumption effects",
+        "三效蒸发器",
+        "双效蒸发器",
+        "并流蒸发",
+        "多效蒸发计算",
+        "等面积蒸发器"
+      ],
+      "group": "evaporators",
+      "slug": "d-2102-multiple-effect-forward-feed",
+      "guidance": "Use this for the first complete design of a double to quintuple effect evaporator. Take the coefficients from similar plants, effect by effect, since they fall as the solution thickens. Then compare the number of effects: each one saves steam and costs heating surface. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5909b614f16feae9",
+      "featured_case": "D-2102-P1",
+      "featured_cases": [
+        {
+          "id": "D-2102-P1",
+          "title": "Double effect evaporator of a design course",
+          "kind": "published",
+          "source": "NPTEL course 103103027, design of evaporators, worked example: steam 4652 kg/h, vapour 3417 and 3583 kg/h, area 104 m². The course reads its steam tables with fewer digits, so 1 % is allowed.",
+          "inputs": {
+            "feed_flow": "8000 kg/h",
+            "feed_fraction": 0.05,
+            "product_fraction": 0.4,
+            "feed_temperature": "40 degC",
+            "steam_temperature": "148 degC",
+            "condenser_temperature": "60 degC",
+            "coefficient_1": "550 kcal/(hour*m**2*delta_degC)",
+            "coefficient_2": "370 kcal/(hour*m**2*delta_degC)",
+            "feed_specific_heat": "4186 J/(kg*K)",
+            "product_specific_heat": "3642 J/(kg*K)"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "steam_flow": {
+                "value": 4652.0,
+                "unit": "kg/h",
+                "rel_tol": 0.005
+              },
+              "vapor_1": {
+                "value": 3417.0,
+                "unit": "kg/h",
+                "rel_tol": 0.01
+              },
+              "vapor_2": {
+                "value": 3583.0,
+                "unit": "kg/h",
+                "rel_tol": 0.01
+              },
+              "area_per_effect": {
+                "value": 104.0,
+                "unit": "m**2",
+                "rel_tol": 0.01
+              },
+              "evaporation": {
+                "value": 7000.0,
+                "unit": "kg/h",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-2103",
+      "name": "Multiple effect evaporator with backward, mixed or parallel feed",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete design of an evaporator with two to five effects of equal area in which the liquid runs against the vapour, in any mixed order, or enters every effect on its own: steam, economy, vapour, temperatures, mass fractions and heating surface, with forward feed for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_arrangement",
+          "description": "backward: the feed enters the last effect and the concentrate leaves effect 1. parallel: every effect gets fresh feed. mixed: the order given as liquid_path.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "backward",
+            "parallel",
+            "mixed"
+          ]
+        },
+        {
+          "name": "liquid_path",
+          "description": "Order of the effects for the liquid as digits, for example 231.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "path",
+          "unit": "1",
+          "range": {
+            "hard_min": 12,
+            "hard_min_exclusive": false,
+            "hard_max": 54321,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{path}"
+        },
+        {
+          "name": "feed_flow",
+          "description": "Mass flow of the feed solution.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "feed_fraction",
+          "description": "Mass fraction of the solute in the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_F",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{F}"
+        },
+        {
+          "name": "product_fraction",
+          "description": "Mass fraction of the solute in the concentrate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_{P}"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Saturation temperature of the live steam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC",
+            "reason": "range of the steam properties"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "condenser_temperature",
+          "description": "Saturation temperature at the pressure of the last effect.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "degC",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 340.0,
+            "unit": "degC",
+            "reason": "range of the steam properties"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "coefficient_1",
+          "description": "Heat transfer coefficient of effect 1. Live steam enters here.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_1",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "coefficient_2",
+          "description": "Heat transfer coefficient of effect 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U_2",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "coefficient_3",
+          "description": "Heat transfer coefficient of effect 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_3",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "coefficient_4",
+          "description": "Heat transfer coefficient of effect 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_4",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "coefficient_5",
+          "description": "Heat transfer coefficient of effect 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U_5",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U_{5}"
+        },
+        {
+          "name": "feed_specific_heat",
+          "description": "Specific heat of the feed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_F",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{F}"
+        },
+        {
+          "name": "product_specific_heat",
+          "description": "Specific heat of the concentrate. Between both it is taken as linear in the mass fraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_P",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "default": {
+            "value": 4186.0,
+            "reason": "water, for a thin solution",
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{P}"
+        },
+        {
+          "name": "product_boiling_point_rise",
+          "description": "Boiling point rise of the concentrate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_P",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "large molecules",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "E_{P}"
+        },
+        {
+          "name": "rise_exponent",
+          "description": "Exponent of the mass fraction in the boiling point rise.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "rise in proportion to the mass fraction",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "area_per_effect",
+          "description": "Heating surface of every effect.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "total_area",
+          "description": "Heating surface of all effects.",
+          "unit": "m**2",
+          "symbol": "ΣA",
+          "symbol_latex": "\\Sigma A"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Live steam to effect 1.",
+          "unit": "kg/h",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "steam_economy",
+          "description": "Water evaporated per live steam.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated in all effects.",
+          "unit": "kg/h",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "product_flow",
+          "description": "Concentrate.",
+          "unit": "kg/h",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "condenser_vapor",
+          "description": "Vapour of the last effect, which goes to the condenser.",
+          "unit": "kg/h",
+          "symbol": "V_n",
+          "symbol_latex": "V_n"
+        },
+        {
+          "name": "useful_difference",
+          "description": "Temperature difference left for the heat transfer.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_u",
+          "symbol_latex": "\\Delta T_u"
+        },
+        {
+          "name": "vapor_1",
+          "description": "Water evaporated in effect 1.",
+          "unit": "kg/h",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "vapor_2",
+          "description": "Water evaporated in effect 2.",
+          "unit": "kg/h",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "vapor_3",
+          "description": "Water evaporated in effect 3.",
+          "unit": "kg/h",
+          "symbol": "V_3",
+          "symbol_latex": "V_{3}"
+        },
+        {
+          "name": "vapor_4",
+          "description": "Water evaporated in effect 4.",
+          "unit": "kg/h",
+          "symbol": "V_4",
+          "symbol_latex": "V_{4}"
+        },
+        {
+          "name": "vapor_5",
+          "description": "Water evaporated in effect 5.",
+          "unit": "kg/h",
+          "symbol": "V_5",
+          "symbol_latex": "V_{5}"
+        },
+        {
+          "name": "forward_steam_flow",
+          "description": "Live steam with forward feed and the same coefficients.",
+          "unit": "kg/h",
+          "symbol": "S_f",
+          "symbol_latex": "S_{f}"
+        },
+        {
+          "name": "forward_area_per_effect",
+          "description": "Heating surface of every effect then.",
+          "unit": "m**2",
+          "symbol": "A_f",
+          "symbol_latex": "A_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "solution_temperature_1",
+          "description": "Boiling solution in effect 1.",
+          "unit": "degC",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "solution_temperature_2",
+          "description": "Boiling solution in effect 2.",
+          "unit": "degC",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "solution_temperature_3",
+          "description": "Boiling solution in effect 3.",
+          "unit": "degC",
+          "symbol": "t_3",
+          "symbol_latex": "t_3"
+        },
+        {
+          "name": "solution_temperature_4",
+          "description": "Boiling solution in effect 4.",
+          "unit": "degC",
+          "symbol": "t_4",
+          "symbol_latex": "t_4"
+        },
+        {
+          "name": "solution_temperature_5",
+          "description": "Boiling solution in effect 5.",
+          "unit": "degC",
+          "symbol": "t_5",
+          "symbol_latex": "t_5"
+        },
+        {
+          "name": "vapor_temperature_1",
+          "description": "Saturation temperature in effect 1.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "vapor_temperature_2",
+          "description": "Saturation temperature in effect 2.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "vapor_temperature_3",
+          "description": "Saturation temperature in effect 3.",
+          "unit": "degC",
+          "symbol": "T_3",
+          "symbol_latex": "T_{3}"
+        },
+        {
+          "name": "vapor_temperature_4",
+          "description": "Saturation temperature in effect 4.",
+          "unit": "degC",
+          "symbol": "T_4",
+          "symbol_latex": "T_{4}"
+        },
+        {
+          "name": "vapor_temperature_5",
+          "description": "Saturation temperature in effect 5.",
+          "unit": "degC",
+          "symbol": "T_5",
+          "symbol_latex": "T_{5}"
+        },
+        {
+          "name": "difference_1",
+          "description": "Temperature difference in effect 1.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_1",
+          "symbol_latex": "\\Delta T_1"
+        },
+        {
+          "name": "difference_2",
+          "description": "Temperature difference in effect 2.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_2",
+          "symbol_latex": "\\Delta T_2"
+        },
+        {
+          "name": "difference_3",
+          "description": "Temperature difference in effect 3.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_3",
+          "symbol_latex": "\\Delta T_3"
+        },
+        {
+          "name": "difference_4",
+          "description": "Temperature difference in effect 4.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_4",
+          "symbol_latex": "\\Delta T_4"
+        },
+        {
+          "name": "difference_5",
+          "description": "Temperature difference in effect 5.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_5",
+          "symbol_latex": "\\Delta T_5"
+        },
+        {
+          "name": "outlet_fraction_1",
+          "description": "Solute in the liquid leaving effect 1.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "outlet_fraction_2",
+          "description": "Solute in the liquid leaving effect 2.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "outlet_fraction_3",
+          "description": "Solute in the liquid leaving effect 3.",
+          "unit": "1",
+          "symbol": "x_3",
+          "symbol_latex": "x_{3}"
+        },
+        {
+          "name": "outlet_fraction_4",
+          "description": "Solute in the liquid leaving effect 4.",
+          "unit": "1",
+          "symbol": "x_4",
+          "symbol_latex": "x_{4}"
+        },
+        {
+          "name": "outlet_fraction_5",
+          "description": "Solute in the liquid leaving effect 5.",
+          "unit": "1",
+          "symbol": "x_5",
+          "symbol_latex": "x_{5}"
+        },
+        {
+          "name": "duty_1",
+          "description": "Heat transferred in effect 1.",
+          "unit": "kW",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_{1}"
+        },
+        {
+          "name": "duty_2",
+          "description": "Heat transferred in effect 2.",
+          "unit": "kW",
+          "symbol": "Q_2",
+          "symbol_latex": "Q_{2}"
+        },
+        {
+          "name": "duty_3",
+          "description": "Heat transferred in effect 3.",
+          "unit": "kW",
+          "symbol": "Q_3",
+          "symbol_latex": "Q_{3}"
+        },
+        {
+          "name": "duty_4",
+          "description": "Heat transferred in effect 4.",
+          "unit": "kW",
+          "symbol": "Q_4",
+          "symbol_latex": "Q_{4}"
+        },
+        {
+          "name": "duty_5",
+          "description": "Heat transferred in effect 5.",
+          "unit": "kW",
+          "symbol": "Q_5",
+          "symbol_latex": "Q_{5}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = F·(1 − x_F/x_P) = ΣV_i",
+          "latex": "W = F \\left( 1 - \\frac{x_F}{x_P} \\right) = \\sum V_i"
+        },
+        {
+          "text": "Q_i = V_i·r_i + L·c·(t_i − t_L) with the liquid L that enters effect i at t_L",
+          "latex": "Q_1 = S\\, r_0, \\quad Q_i = V_{i-1} (h_v - h_w)_{i-1}"
+        },
+        {
+          "text": "Q_1 = S·r_0, Q_i = V_(i−1)·(h_v − h_w) of the vapour before it",
+          "latex": "Q_i = V_i r_i + L\\, c\\, (t_i - t_L)"
+        },
+        {
+          "text": "Q_i = U_i·A·ΔT_i with the same A everywhere, ΣΔT_i = T_0 − T_c − ΣE_i",
+          "latex": "Q_i = U_i A\\, \\Delta T_i, \\quad \\sum \\Delta T_i = T_0 - T_c - \\sum E_i"
+        },
+        {
+          "text": "E_i = E_P·(x_i/x_P)^k, t_i = T_i + E_i",
+          "latex": "E_i = E_P \\left( \\frac{x_i}{x_P} \\right)^k, \\quad t_i = T_i + E_i"
+        },
+        {
+          "text": "parallel: F_i = V_i/(1 − x_F/x_P)",
+          "latex": "F_i = \\frac{V_i}{1 - x_F / x_P} \\text{ with parallel feed}"
+        }
+      ],
+      "assumptions": [
+        "Every effect has the same heating surface, and its liquid is fully mixed.",
+        "The vapour is superheated by the boiling point rise; it gives up this heat too when it condenses.",
+        "Condensate leaves at its saturation temperature. Heat losses, bleeding, flashing of condensate and the heat of dilution are left out.",
+        "In the comparison the coefficients stay with their effects."
+      ],
+      "limitations": [
+        "In practice the coefficients change with the path, since the concentrate boils at another temperature. Compare with coefficients that suit each path.",
+        "Backward feed needs a pump between the effects; its power is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat balances for any path of the liquid",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The balances of mass, solute and heat of each effect, written for the order in which the liquid passes the effects, and solved together with the condition of equal areas."
+        },
+        {
+          "title": "NPTEL course 103107096, Module 4, Lecture 2: multiple effect evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Equations 22.1 to 22.6 and the equations with boiling point rise",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103107096/module4/lecture2/lecture2.pdf",
+          "note": "Read for the balances of heat, water and solute of each effect."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2102",
+        "mechanical/D-2101",
+        "mechanical/D-2106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "backward feed evaporator",
+        "mixed feed evaporator",
+        "parallel feed evaporator",
+        "multiple effect evaporator feed arrangement",
+        "backward versus forward feed",
+        "逆流蒸发",
+        "平流蒸发",
+        "错流蒸发",
+        "多效蒸发加料方式",
+        "逆流加料"
+      ],
+      "group": "evaporators",
+      "slug": "d-2103-evaporator-feed-arrangements",
+      "guidance": "Use this when the feed is cold or the concentrate is viscous, where backward or mixed feed often beats forward feed. The result shows forward feed next to it. Give coefficients that suit the chosen path, since the thick liquid then boils in a hotter effect. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7468874f891e8514",
+      "featured_case": "D-2103-H1",
+      "featured_cases": [
+        {
+          "id": "D-2103-H1",
+          "title": "Two effects in parallel, feed at the temperature of the condenser",
+          "kind": "hand_calculation",
+          "source": "Steam table: r = 2202.1 kJ/kg at 120 °C, 2284.8 at 89.11 °C, 2357.7 at 60 °C. Effect 2 needs no preheating, so V1/V2 = 2357.7/2284.8 = 1.03191 and V1 = 3554.9, V2 = 3445.1 of 7000 kg/h. Effect 1 heats 3554.9/0.875 = 4062.8 kg/h by 29.11 K: S = (3554.9 x 2284.8 + 4062.8 x 4.186 x 29.11)/2202.1 = 3913.2 kg/h. A = 3554.9 x 2284.8/3600/(2 x 29.11) = 38.75 m², the same as in effect 1: 3913.2 x 2202.1/3600/(2 x 30.89) = 38.75 m².",
+          "inputs": {
+            "feed_flow": "8000 kg/h",
+            "feed_fraction": 0.05,
+            "product_fraction": 0.4,
+            "feed_temperature": "60 degC",
+            "steam_temperature": "120 degC",
+            "condenser_temperature": "60 degC",
+            "coefficient_1": "2000 W/(m**2*K)",
+            "coefficient_2": "2000 W/(m**2*K)",
+            "feed_arrangement": "parallel"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "vapor_1": {
+                "value": 3554.9,
+                "unit": "kg/h",
+                "rel_tol": 0.0001
+              },
+              "vapor_2": {
+                "value": 3445.1,
+                "unit": "kg/h",
+                "rel_tol": 0.0001
+              },
+              "steam_flow": {
+                "value": 3913.2,
+                "unit": "kg/h",
+                "rel_tol": 0.0001
+              },
+              "area_per_effect": {
+                "value": 38.75,
+                "unit": "m**2",
+                "rel_tol": 0.0003
+              },
+              "solution_temperature_1": {
+                "value": 89.11,
+                "unit": "degC",
+                "rel_tol": 0.0001
+              },
+              "steam_economy": {
+                "value": 1.7888,
+                "unit": "1",
+                "rel_tol": 0.0001
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-3207",
+      "name": "Crystallizers in series: crystal size distribution",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Mean, median and Sauter size, width of the distribution and magma density of the crystals leaving up to five mixed crystallizers in series, from the residence time, growth rate and nucleation rate of each stage.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "residence_time_1",
+          "description": "Mean residence time in stage 1: volume over slurry flow.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ_1",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "\\tau_{1}"
+        },
+        {
+          "name": "growth_rate_1",
+          "description": "Growth rate in stage 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_1",
+          "unit": "um/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um/hour"
+          },
+          "symbol_latex": "G_{1}"
+        },
+        {
+          "name": "nucleation_rate_1",
+          "description": "Nuclei per volume of slurry and time in stage 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B_1",
+          "unit": "1/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(m**3*s)"
+          },
+          "symbol_latex": "B_{1}"
+        },
+        {
+          "name": "residence_time_2",
+          "description": "Mean residence time in stage 2: volume over slurry flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_2",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "\\tau_{2}"
+        },
+        {
+          "name": "growth_rate_2",
+          "description": "Growth rate in stage 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_2",
+          "unit": "um/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um/hour"
+          },
+          "symbol_latex": "G_{2}"
+        },
+        {
+          "name": "nucleation_rate_2",
+          "description": "Nuclei per volume of slurry and time in stage 2. None when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_2",
+          "unit": "1/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(m**3*s)"
+          },
+          "symbol_latex": "B_{2}"
+        },
+        {
+          "name": "residence_time_3",
+          "description": "Mean residence time in stage 3: volume over slurry flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_3",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "\\tau_{3}"
+        },
+        {
+          "name": "growth_rate_3",
+          "description": "Growth rate in stage 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_3",
+          "unit": "um/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um/hour"
+          },
+          "symbol_latex": "G_{3}"
+        },
+        {
+          "name": "nucleation_rate_3",
+          "description": "Nuclei per volume of slurry and time in stage 3. None when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_3",
+          "unit": "1/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(m**3*s)"
+          },
+          "symbol_latex": "B_{3}"
+        },
+        {
+          "name": "residence_time_4",
+          "description": "Mean residence time in stage 4: volume over slurry flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_4",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "\\tau_{4}"
+        },
+        {
+          "name": "growth_rate_4",
+          "description": "Growth rate in stage 4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_4",
+          "unit": "um/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um/hour"
+          },
+          "symbol_latex": "G_{4}"
+        },
+        {
+          "name": "nucleation_rate_4",
+          "description": "Nuclei per volume of slurry and time in stage 4. None when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_4",
+          "unit": "1/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(m**3*s)"
+          },
+          "symbol_latex": "B_{4}"
+        },
+        {
+          "name": "residence_time_5",
+          "description": "Mean residence time in stage 5: volume over slurry flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_5",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "\\tau_{5}"
+        },
+        {
+          "name": "growth_rate_5",
+          "description": "Growth rate in stage 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_5",
+          "unit": "um/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um/hour"
+          },
+          "symbol_latex": "G_{5}"
+        },
+        {
+          "name": "nucleation_rate_5",
+          "description": "Nuclei per volume of slurry and time in stage 5. None when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_5",
+          "unit": "1/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(m**3*s)"
+          },
+          "symbol_latex": "B_{5}"
+        },
+        {
+          "name": "crystal_density",
+          "description": "Density of the crystals.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume of a crystal over its size cubed: 0.524 for a ball, 1 for a cube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5235988,
+            "reason": "round crystals",
+            "unit": "1"
+          },
+          "symbol_latex": "k_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_size",
+          "description": "Mean size weighted by mass.",
+          "unit": "um",
+          "symbol": "L_43",
+          "symbol_latex": "L_{\\mathrm{43}}"
+        },
+        {
+          "name": "median_size",
+          "description": "Half of the mass is finer.",
+          "unit": "um",
+          "symbol": "L_50",
+          "symbol_latex": "L_{\\mathrm{50}}"
+        },
+        {
+          "name": "sauter_size",
+          "description": "Mean size weighted by surface.",
+          "unit": "um",
+          "symbol": "L_32",
+          "symbol_latex": "L_{\\mathrm{32}}"
+        },
+        {
+          "name": "variation",
+          "description": "Standard deviation of the mass distribution over its mean.",
+          "unit": "1",
+          "symbol": "CV",
+          "symbol_latex": "\\mathrm{CV}"
+        },
+        {
+          "name": "magma_density",
+          "description": "Crystals per volume of slurry leaving the last stage.",
+          "unit": "kg/m**3",
+          "symbol": "M_T",
+          "symbol_latex": "M_{T}"
+        },
+        {
+          "name": "crystal_count",
+          "description": "Number of crystals per volume of slurry.",
+          "unit": "1/m**3",
+          "symbol": "N_T",
+          "symbol_latex": "N_T"
+        },
+        {
+          "name": "total_time",
+          "description": "Residence time of all stages.",
+          "unit": "hour",
+          "symbol": "Στ",
+          "symbol_latex": "\\Sigma \\tau"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "single_stage_size",
+          "description": "Mean size of a single stage with the same product of growth rate and time.",
+          "unit": "um",
+          "symbol": "L_1",
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "magma_density_1",
+          "description": "Crystals per volume after stage 1.",
+          "unit": "kg/m**3",
+          "symbol": "M_1",
+          "symbol_latex": "M_{1}"
+        },
+        {
+          "name": "magma_density_2",
+          "description": "Crystals per volume after stage 2.",
+          "unit": "kg/m**3",
+          "symbol": "M_2",
+          "symbol_latex": "M_{2}"
+        },
+        {
+          "name": "magma_density_3",
+          "description": "Crystals per volume after stage 3.",
+          "unit": "kg/m**3",
+          "symbol": "M_3",
+          "symbol_latex": "M_{3}"
+        },
+        {
+          "name": "magma_density_4",
+          "description": "Crystals per volume after stage 4.",
+          "unit": "kg/m**3",
+          "symbol": "M_4",
+          "symbol_latex": "M_{4}"
+        },
+        {
+          "name": "magma_density_5",
+          "description": "Crystals per volume after stage 5.",
+          "unit": "kg/m**3",
+          "symbol": "M_5",
+          "symbol_latex": "M_{5}"
+        },
+        {
+          "name": "mean_size_1",
+          "description": "Mean size after stage 1.",
+          "unit": "um",
+          "symbol": "L_43,1",
+          "symbol_latex": "L_{\\mathrm{43},1}"
+        },
+        {
+          "name": "mean_size_2",
+          "description": "Mean size after stage 2.",
+          "unit": "um",
+          "symbol": "L_43,2",
+          "symbol_latex": "L_{\\mathrm{43},2}"
+        },
+        {
+          "name": "mean_size_3",
+          "description": "Mean size after stage 3.",
+          "unit": "um",
+          "symbol": "L_43,3",
+          "symbol_latex": "L_{\\mathrm{43},3}"
+        },
+        {
+          "name": "mean_size_4",
+          "description": "Mean size after stage 4.",
+          "unit": "um",
+          "symbol": "L_43,4",
+          "symbol_latex": "L_{\\mathrm{43},4}"
+        },
+        {
+          "name": "mean_size_5",
+          "description": "Mean size after stage 5.",
+          "unit": "um",
+          "symbol": "L_43,5",
+          "symbol_latex": "L_{\\mathrm{43},5}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G_i·τ_i·dn_i/dL + n_i = n_(i−1), n_i(0) = B_i/G_i",
+          "latex": "G_i \\frac{dn_i}{dL} = \\frac{n_{i-1} - n_i}{\\tau_i}, \\quad n_i(0) = \\frac{B_i}{G_i}"
+        },
+        {
+          "text": "m_0,i = m_0,i−1 + B_i·τ_i, m_j,i = m_j,i−1 + j·G_i·τ_i·m_(j−1),i",
+          "latex": "m_{0,i} = m_{0,i-1} + B_i \\tau_i, \\quad m_{j,i} = m_{j,i-1} + j\\, G_i \\tau_i\\, m_{j-1,i}"
+        },
+        {
+          "text": "M_T = k_v·ρ_c·m_3, L_43 = m_4/m_3, L_32 = m_3/m_2, CV = √(m_3·m_5/m_4² − 1)",
+          "latex": "M_T = k_v \\rho_c m_3, \\quad L_{43} = \\frac{m_4}{m_3}, \\quad CV = \\sqrt{\\frac{m_3 m_5}{m_4^2} - 1}"
+        }
+      ],
+      "assumptions": [
+        "Every stage is fully mixed, works at steady state and passes on slurry of its own composition.",
+        "Crystals grow at the same rate whatever their size, and do not break or stick together.",
+        "Nuclei have no size. The slurry flow does not change from stage to stage."
+      ],
+      "limitations": [
+        "The rates are inputs. They depend on supersaturation and magma density; measure them, for example with mechanical/D-3202.",
+        "The magma density must agree with what the solution can give up (mechanical/D-3001)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Population balance of crystals",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of the number of crystals in each size range, with growth that does not depend on size. The moments and the size distribution follow by integration."
+        }
+      ],
+      "related": [
+        "mechanical/D-3201",
+        "mechanical/D-3202",
+        "mechanical/D-3208",
+        "mechanical/D-3206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "MSMPR cascade",
+        "crystallizers in series",
+        "multistage crystallizer size distribution",
+        "crystal size distribution cascade",
+        "continuous crystallization stages",
+        "多级串联结晶器",
+        "多级MSMPR",
+        "晶体粒度分布",
+        "结晶器串联"
+      ],
+      "group": "crystallization",
+      "slug": "d-3207-crystallizer-cascade",
+      "guidance": "Use this to see what several stirred crystallizers in a row bring over a single one. More stages narrow the size distribution, but only as long as the later stages make few new nuclei. Take the rates of growth and nucleation from measurements in each stage. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "11f4713b2cbc4ea4",
+      "featured_case": "D-3207-H1",
+      "featured_cases": [
+        {
+          "id": "D-3207-H1",
+          "title": "One stage",
+          "kind": "hand_calculation",
+          "source": "G·τ = 108 µm: mean 4 × 108 = 432, surface mean 3 × 108 = 324, median 3.67206 × 108 = 396.583 µm, CV 0.5; M = 0.5235988 × 2000 × 6 × (108e-6)⁴ × 5e6 × 3600/108e-6 = 142.488 kg/m³.",
+          "inputs": {
+            "crystal_density": "2000 kg/m**3",
+            "residence_time_1": "1 hour",
+            "growth_rate_1": "108 um/hour",
+            "nucleation_rate_1": "5000000 1/(m**3*s)"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "mean_size": {
+                "value": 432.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "sauter_size": {
+                "value": 324.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "median_size": {
+                "value": 396.5827,
+                "unit": "um",
+                "rel_tol": 0.0001
+              },
+              "variation": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "magma_density": {
+                "value": 142.470077,
+                "unit": "kg/m**3",
+                "rel_tol": 1e-06
+              },
+              "crystal_count": {
+                "value": 18000000000.0,
+                "unit": "1/m**3",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-3208",
+      "name": "Crystallizer with fines destruction and classified product removal",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Size distribution of a mixed crystallizer that dissolves its fines and lets coarse crystals leave faster: mean and median size, width, nucleation rate it needs, mass dissolved again, and the plain crystallizer for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "growth_rate",
+          "description": "Growth rate of the crystals; with nucleation_order that of the plain crystallizer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "um/hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um/hour"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "residence_time",
+          "description": "Mean residence time of crystals of middle size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "magma_density",
+          "description": "Crystals per volume of slurry in the crystallizer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_T",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "M_{T}"
+        },
+        {
+          "name": "crystal_density",
+          "description": "Density of the crystals.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "fines_size",
+          "description": "Crystals below this size are drawn off and dissolved.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_F",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "um"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no fines loop",
+            "unit": "um"
+          },
+          "symbol_latex": "L_{F}"
+        },
+        {
+          "name": "fines_ratio",
+          "description": "Removal rate of the fines over that of middle sizes: 1 plus fines loop flow over product flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no fines loop",
+            "unit": "1"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "product_cut_size",
+          "description": "Crystals above this size leave faster.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_C",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "L_{C}"
+        },
+        {
+          "name": "product_ratio",
+          "description": "Removal rate of coarse crystals over that of middle sizes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "product leaves as mixed slurry",
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume of a crystal over its size cubed: 0.524 for a ball, 1 for a cube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5235988,
+            "reason": "round crystals",
+            "unit": "1"
+          },
+          "symbol_latex": "k_v"
+        },
+        {
+          "name": "nucleation_order",
+          "description": "Exponent i of the nucleation rate over the growth rate, B = k·G^i. Then the growth rate settles anew.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mean_size",
+          "description": "Mean size of the product weighted by mass.",
+          "unit": "um",
+          "symbol": "L_43",
+          "symbol_latex": "L_{\\mathrm{43}}"
+        },
+        {
+          "name": "median_size",
+          "description": "Half of the product mass is finer.",
+          "unit": "um",
+          "symbol": "L_50",
+          "symbol_latex": "L_{\\mathrm{50}}"
+        },
+        {
+          "name": "variation",
+          "description": "Standard deviation of the mass distribution over its mean.",
+          "unit": "1",
+          "symbol": "CV",
+          "symbol_latex": "\\mathrm{CV}"
+        },
+        {
+          "name": "nucleation_rate",
+          "description": "Nuclei per volume and time for this magma density.",
+          "unit": "1/(m**3*s)",
+          "symbol": "B_0",
+          "symbol_latex": "B_{0}"
+        },
+        {
+          "name": "effective_nucleation_rate",
+          "description": "Crystals per volume and time that outgrow the fines loop.",
+          "unit": "1/(m**3*s)",
+          "symbol": "B_eff",
+          "symbol_latex": "B_{\\mathrm{eff}}"
+        },
+        {
+          "name": "nuclei_density",
+          "description": "Population density of the nuclei.",
+          "unit": "1/m**4",
+          "symbol": "n_0",
+          "symbol_latex": "n_{0}"
+        },
+        {
+          "name": "product_density",
+          "description": "Crystals per volume of product slurry.",
+          "unit": "kg/m**3",
+          "symbol": "M_P",
+          "symbol_latex": "M_{P}"
+        },
+        {
+          "name": "dissolved_share",
+          "description": "Mass dissolved in the fines loop over the product mass.",
+          "unit": "1",
+          "symbol": "w_F",
+          "symbol_latex": "w_{F}"
+        },
+        {
+          "name": "fines_in_product",
+          "description": "Share of the product mass below the size of the fines.",
+          "unit": "1",
+          "symbol": "w_f",
+          "symbol_latex": "w_{f}"
+        },
+        {
+          "name": "coarse_in_product",
+          "description": "Share of the product mass above the cut.",
+          "unit": "1",
+          "symbol": "w_c",
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "growth_rate_result",
+          "description": "Growth rate with the fines loop and classification.",
+          "unit": "um/hour",
+          "symbol": "G_1",
+          "symbol_latex": "G_{1}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plain_mean_size",
+          "description": "Mean size without fines loop and classification.",
+          "unit": "um",
+          "symbol": "L_43,0",
+          "symbol_latex": "L_{\\mathrm{43},0}"
+        },
+        {
+          "name": "plain_nucleation_rate",
+          "description": "Nucleation rate of the plain crystallizer at the same magma density.",
+          "unit": "1/(m**3*s)",
+          "symbol": "B_0,0",
+          "symbol_latex": "B_{0,0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G·dn/dL + h(L)·n/τ = 0, h = R below L_F, 1 between, z above L_C",
+          "latex": "G \\frac{dn}{dL} + \\frac{h(L)\\, n}{\\tau} = 0, \\quad h = R,\\ 1,\\ z"
+        },
+        {
+          "text": "n = n_0·exp(−R·L/(G·τ)), then exp(−(L − L_F)/(G·τ)), then exp(−z·(L − L_C)/(G·τ)), without a jump",
+          "latex": "n = n_0 \\exp \\left( -\\frac{R \\min(L, L_F) + (\\min(L, L_C) - L_F)_+ + z (L - L_C)_+}{G \\tau} \\right)"
+        },
+        {
+          "text": "M_T = k_v·ρ_c·∫n·L³·dL, B_0 = n_0·G, B_eff = B_0·exp(−(R − 1)·L_F/(G·τ))",
+          "latex": "M_T = k_v \\rho_c \\int_0^\\infty n L^3 dL, \\quad B_0 = n_0 G, \\quad B_{eff} = B_0\\, e^{-(R - 1) L_F / (G \\tau)}"
+        },
+        {
+          "text": "with i: B_0 = B_0,0·(G_1/G)^i at the same M_T",
+          "latex": "B_0 = B_{0,0} \\left( \\frac{G_1}{G} \\right)^i"
+        },
+        {
+          "text": "product: p(L) = n(L), and z·n(L) above L_C; L_43 = ∫p·L⁴·dL/∫p·L³·dL",
+          "latex": "L_{43} = \\frac{\\int p L^4 dL}{\\int p L^3 dL}, \\quad p = n \\text{ or } z\\, n \\text{ above } L_C"
+        }
+      ],
+      "assumptions": [
+        "The crystallizer is fully mixed and at steady state; the cuts at L_F and L_C are sharp.",
+        "The fines dissolve completely before they return.",
+        "Crystals grow at the same rate whatever their size, and do not break or stick together."
+      ],
+      "limitations": [
+        "Without nucleation_order the growth rate stays as given. In a plant it rises when fewer nuclei survive, and only that makes the crystals larger; so give the order when it is known (mechanical/D-3202).",
+        "Real cuts are not sharp, and strong classification can make the size swing in cycles."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Population balance of crystals",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of the number of crystals in each size range, with growth that does not depend on size. The moments and the size distribution follow by integration."
+        }
+      ],
+      "related": [
+        "mechanical/D-3201",
+        "mechanical/D-3207",
+        "mechanical/D-3202",
+        "mechanical/D-3206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "fines destruction",
+        "fines dissolving crystallizer",
+        "classified product removal",
+        "DTB crystallizer size distribution",
+        "R-z crystallizer model",
+        "clear liquor advance",
+        "细晶消除",
+        "分级排料",
+        "细晶溶解",
+        "DTB结晶器粒度",
+        "晶体粒度分布"
+      ],
+      "group": "crystallization",
+      "slug": "d-3208-fines-and-classified-removal",
+      "guidance": "Use this to judge a fines loop or a classifying leg on a crystallizer. Dissolving fines makes larger crystals; taking coarse crystals out faster makes the product more even but finer. Give the nucleation order if you know it, since the growth rate then settles at a new value. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c7b9f4f5dac15b7d",
+      "featured_case": "D-3208-H1",
+      "featured_cases": [
+        {
+          "id": "D-3208-H1",
+          "title": "No fines loop, no classification",
+          "kind": "hand_calculation",
+          "source": "Plain crystallizer: mean 4 × 108 = 432 µm, CV 0.5; B = M/(k_v·ρ·6·(Gτ)³·τ).",
+          "inputs": {
+            "growth_rate": "108 um/hour",
+            "residence_time": "1 hour",
+            "magma_density": "200 kg/m**3",
+            "crystal_density": "2000 kg/m**3"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "mean_size": {
+                "value": 432.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "variation": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "nucleation_rate": {
+                "value": 7019017.74,
+                "unit": "1/(m**3*s)",
+                "rel_tol": 1e-06
+              },
+              "product_density": {
+                "value": 200.0,
+                "unit": "kg/m**3",
+                "rel_tol": 1e-06
+              },
+              "plain_mean_size": {
+                "value": 432.0,
+                "unit": "um",
+                "rel_tol": 1e-06
+              },
+              "growth_rate_result": {
+                "value": 108.0,
+                "unit": "um/hour",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-3211",
+      "name": "Batch cooling crystallizer: supersaturation, size and yield over the batch",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Simulates a stirred batch crystallizer during cooling with the moments of the population balance: peak supersaturation, yield, growth of the seeds, share and size of new crystals and width of the distribution, for linear or controlled cooling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "batch_time",
+          "description": "Duration of the cooling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "hour"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "start_temperature",
+          "description": "Temperature at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Temperature at the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "start_solubility",
+          "description": "Solubility at the start temperature, solute per solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c*_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "c^*_0"
+        },
+        {
+          "name": "end_solubility",
+          "description": "Solubility at the end temperature, solute per solvent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c*_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "c^*_1"
+        },
+        {
+          "name": "start_concentration",
+          "description": "Solute per solvent at the start. Saturated when left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{0}"
+        },
+        {
+          "name": "cooling_exponent",
+          "description": "1 for linear cooling, 3 for the cubic profile that starts slowly.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.2,
+            "hard_min_exclusive": false,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "linear cooling",
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "solvent_per_volume",
+          "description": "Solvent per volume of slurry.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "crystal_density",
+          "description": "Density of the crystals.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "volume_factor",
+          "description": "Volume of a crystal over its size cubed: 0.524 for a ball, 1 for a cube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5235988,
+            "reason": "round crystals",
+            "unit": "1"
+          },
+          "symbol_latex": "k_v"
+        },
+        {
+          "name": "growth_constant",
+          "description": "Growth rate at a relative supersaturation of 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_g",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "k_{g}"
+        },
+        {
+          "name": "growth_order",
+          "description": "Exponent of the supersaturation in the growth rate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "growth in proportion to supersaturation",
+            "unit": "1"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "nucleation_constant",
+          "description": "Nuclei per volume and time at a relative supersaturation of 1 and 1 kg/m³ of crystals.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_b",
+          "unit": "1/(m**3*s)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/(m**3*s)"
+          },
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "nucleation_order",
+          "description": "Exponent of the supersaturation in the nucleation rate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 15.0,
+            "unit": "1"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "magma_order",
+          "description": "Exponent of the magma density in kg/m³ in the nucleation rate; 0 when crystals are not needed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "nuclei from crystals that hit the stirrer",
+            "unit": "1"
+          },
+          "symbol_latex": "j"
+        },
+        {
+          "name": "seed_mass",
+          "description": "Seeds per volume of slurry.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_s",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no seeds",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "M_{s}"
+        },
+        {
+          "name": "seed_size",
+          "description": "Size of the seeds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "L_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_share",
+          "description": "Solute crystallized over the most that is possible.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "magma_density",
+          "description": "Crystals per volume at the end.",
+          "unit": "kg/m**3",
+          "symbol": "M_T",
+          "symbol_latex": "M_{T}"
+        },
+        {
+          "name": "mean_size",
+          "description": "Mean size of all crystals weighted by mass.",
+          "unit": "um",
+          "symbol": "L_43",
+          "symbol_latex": "L_{\\mathrm{43}}"
+        },
+        {
+          "name": "variation",
+          "description": "Standard deviation of the mass distribution over its mean.",
+          "unit": "1",
+          "symbol": "CV",
+          "symbol_latex": "\\mathrm{CV}"
+        },
+        {
+          "name": "seed_end_size",
+          "description": "Size of the grown seeds.",
+          "unit": "um",
+          "symbol": "L_e",
+          "symbol_latex": "L_{e}"
+        },
+        {
+          "name": "ideal_seed_size",
+          "description": "Size of the seeds if all solute went to them.",
+          "unit": "um",
+          "symbol": "L_id",
+          "symbol_latex": "L_{\\mathrm{id}}"
+        },
+        {
+          "name": "new_crystal_share",
+          "description": "Mass of new crystals over the mass of all.",
+          "unit": "1",
+          "symbol": "w_n",
+          "symbol_latex": "w_{n}"
+        },
+        {
+          "name": "new_mean_size",
+          "description": "Mean size of the new crystals weighted by mass.",
+          "unit": "um",
+          "symbol": "L_43,n",
+          "symbol_latex": "L_{\\mathrm{43},n}"
+        },
+        {
+          "name": "new_crystals",
+          "description": "New crystals per volume.",
+          "unit": "1/m**3",
+          "symbol": "N_n",
+          "symbol_latex": "N_{n}"
+        },
+        {
+          "name": "peak_supersaturation",
+          "description": "Largest relative supersaturation.",
+          "unit": "1",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time when it occurs.",
+          "unit": "hour",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "end_supersaturation",
+          "description": "Relative supersaturation at the end.",
+          "unit": "1",
+          "symbol": "σ_e",
+          "symbol_latex": "\\sigma_{e}"
+        },
+        {
+          "name": "end_concentration",
+          "description": "Solute per solvent at the end.",
+          "unit": "1",
+          "symbol": "c_e",
+          "symbol_latex": "c_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "seed_count",
+          "description": "Seeds per volume.",
+          "unit": "1/m**3",
+          "symbol": "N_s",
+          "symbol_latex": "N_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T = T_0 − (T_0 − T_1)·(t/t_b)^p, ln c* linear in T between the two points, σ = c/c* − 1",
+          "latex": "T = T_0 - (T_0 - T_1) \\left( \\frac{t}{t_b} \\right)^p, \\quad \\sigma = \\frac{c}{c^*} - 1"
+        },
+        {
+          "text": "G = k_g·σ^g, B = k_b·σ^b·M_T^j",
+          "latex": "G = k_g \\sigma^g, \\quad B = k_b \\sigma^b M_T^j"
+        },
+        {
+          "text": "dm_0/dt = B, dm_j/dt = j·G·m_(j−1), dL_seed/dt = G",
+          "latex": "\\frac{dm_0}{dt} = B, \\quad \\frac{dm_j}{dt} = j\\, G\\, m_{j-1}, \\quad \\frac{dL_e}{dt} = G"
+        },
+        {
+          "text": "w·dc/dt = −3·k_v·ρ_c·G·(m_2 + N_s·L_seed²)",
+          "latex": "w \\frac{dc}{dt} = -3 k_v \\rho_c G (m_2 + N_s L_e^2)"
+        }
+      ],
+      "assumptions": [
+        "The slurry is fully mixed and its volume does not change. The solution follows the cooling curve.",
+        "Crystals grow at the same rate whatever their size, and do not break, dissolve or stick together.",
+        "All seeds have the same size. Nuclei have no size."
+      ],
+      "limitations": [
+        "The constants of growth and nucleation must come from measurements on the same solution and stirrer.",
+        "For a first estimate without kinetics use mechanical/D-3209 and mechanical/D-3302."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Population balance of crystals",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the balance of the number of crystals in each size range, with growth that does not depend on size. The moments and the size distribution follow by integration."
+        }
+      ],
+      "related": [
+        "mechanical/D-3209",
+        "mechanical/D-3302",
+        "mechanical/D-3104",
+        "mechanical/D-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 4,
+          "hand_calculation": 1,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "batch crystallization simulation",
+        "population balance moments",
+        "seeded cooling crystallization",
+        "cooling profile crystallizer",
+        "batch crystallizer nucleation growth",
+        "method of moments",
+        "间歇结晶",
+        "矩方法",
+        "粒数衡算",
+        "降温曲线",
+        "加晶种冷却结晶"
+      ],
+      "group": "crystallization",
+      "slug": "d-3211-batch-crystallizer-simulation",
+      "guidance": "Use this to compare cooling curves and seed loads before a trial in the plant. Aim for a small share of new crystals: seed more, or cool slowly at first and faster at the end. The kinetic constants must come from tests with the same solution. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b5ee3e4b74720a82",
+      "featured_case": "D-3211-H1",
+      "featured_cases": [
+        {
+          "id": "D-3211-H1",
+          "title": "Fast growth and no new crystals",
+          "kind": "hand_calculation",
+          "source": "All solute goes to the seeds: 700 x (1.10 - 0.33) = 539 kg/m³ on 10 kg/m³ of 200 µm, so the size is 200 x (549/10)^(1/3) = 760.13 µm. Seeds: 10/(0.5235988 x 2110 x (200e-6)³) = 1.13143e9 per m³.",
+          "inputs": {
+            "start_temperature": "60 degC",
+            "end_temperature": "20 degC",
+            "start_solubility": 1.1,
+            "end_solubility": 0.33,
+            "batch_time": "3 hour",
+            "solvent_per_volume": "700 kg/m**3",
+            "crystal_density": "2110 kg/m**3",
+            "growth_constant": "0.001 m/s",
+            "nucleation_constant": "0 1/(m**3*s)",
+            "nucleation_order": 2,
+            "magma_order": 1.0,
+            "seed_mass": "10 kg/m**3",
+            "seed_size": "200 um"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_share": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 0.001
+              },
+              "magma_density": {
+                "value": 549.0,
+                "unit": "kg/m**3",
+                "rel_tol": 0.001
+              },
+              "seed_end_size": {
+                "value": 760.13,
+                "unit": "um",
+                "rel_tol": 0.001
+              },
+              "mean_size": {
+                "value": 760.13,
+                "unit": "um",
+                "rel_tol": 0.001
+              },
+              "ideal_seed_size": {
+                "value": 760.13,
+                "unit": "um",
+                "rel_tol": 1e-05
+              },
+              "seed_count": {
+                "value": 1131433000.0,
+                "unit": "1/m**3",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-4208",
+      "name": "Rotary dryer: complete design in counter flow",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "From the material and the gas temperatures to the whole dryer: gas flow, heater duty, shell diameter, heat transfer in three zones, length, speed, flights, residence time and filling, with checks of every step.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_solid_flow",
+          "description": "Flow of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "inlet_moisture",
+          "description": "Moisture of the feed, kg of water per kg of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "X_{1}"
+        },
+        {
+          "name": "outlet_moisture",
+          "description": "Moisture of the product on the same basis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "X_{2}"
+        },
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_{s}"
+        },
+        {
+          "name": "solid_inlet_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_S1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{S1}}"
+        },
+        {
+          "name": "solid_outlet_temperature",
+          "description": "Temperature of the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_S2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{S2}}"
+        },
+        {
+          "name": "gas_inlet_temperature",
+          "description": "Temperature of the hot gas, at the product end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_G2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{G2}}"
+        },
+        {
+          "name": "gas_inlet_humidity",
+          "description": "Water in the hot gas, kg per kg of dry gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "gas_outlet_temperature",
+          "description": "Temperature of the exhaust gas, at the feed end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_G1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{\\mathrm{G1}}"
+        },
+        {
+          "name": "largest_velocity",
+          "description": "Largest gas velocity without dust.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u_max",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{\\max}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Part of this velocity that is used. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "margin against dust",
+            "unit": "1"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "chosen_diameter",
+          "description": "Inside diameter of the shell, when it is rounded.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "chosen_length",
+          "description": "Length of the shell, when it is rounded.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "correlation",
+          "description": "Heat transfer: power_067 is 237·G^0.67/D, power_016 is the older 15·G^0.16/D in US units.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "power_067",
+            "power_016"
+          ],
+          "default": {
+            "value": "power_067",
+            "reason": "used by the source for the zones"
+          }
+        },
+        {
+          "name": "particle_size",
+          "description": "Mean particle size by weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_{p}"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Dry solid per volume of the loose material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_b",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{b}"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the shell, height over length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.04,
+            "reason": "usual slopes are 0 to 0.08",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "shell_velocity",
+          "description": "Velocity of the rim of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_r",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "usual rims move at 9 to 30 m/min",
+            "unit": "m/min"
+          },
+          "symbol_latex": "u_{r}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the gas before the heater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "fresh air",
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{0}"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "length",
+          "description": "Length of the shell.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "needed_diameter",
+          "description": "Diameter that the gas velocity needs.",
+          "unit": "m",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "needed_length",
+          "description": "Length that the heat transfer needs.",
+          "unit": "m",
+          "symbol": "L_min",
+          "symbol_latex": "L_{\\min}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "L/D",
+          "symbol_latex": "L / D"
+        },
+        {
+          "name": "dry_gas_flow",
+          "description": "Flow of dry gas.",
+          "unit": "kg/h",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated.",
+          "unit": "kg/h",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "gas_outlet_humidity",
+          "description": "Water in the exhaust gas, kg per kg of dry gas.",
+          "unit": "1",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "heater_duty",
+          "description": "Heat to warm the gas, without losses.",
+          "unit": "kW",
+          "symbol": "Q_h",
+          "symbol_latex": "Q_{h}"
+        },
+        {
+          "name": "heat_per_water",
+          "description": "Heat of the heater per water evaporated.",
+          "unit": "kJ/kg",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shell.",
+          "unit": "rpm",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "flights",
+          "description": "Number of flights.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "flight_height",
+          "description": "Radial height of the flights.",
+          "unit": "mm",
+          "symbol": "h_f",
+          "symbol_latex": "h_{f}"
+        },
+        {
+          "name": "residence_time",
+          "description": "Mean time of the material in the shell.",
+          "unit": "min",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "filling",
+          "description": "Share of the shell filled with material.",
+          "unit": "1",
+          "symbol": "y_f",
+          "symbol_latex": "y_{f}"
+        },
+        {
+          "name": "live_load",
+          "description": "Mass of the material in the shell.",
+          "unit": "kg",
+          "symbol": "m_l",
+          "symbol_latex": "m_{l}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "drying_temperature",
+          "description": "Wet bulb temperature at which the material dries.",
+          "unit": "degC",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Gas velocity at the hot end.",
+          "unit": "m/s",
+          "symbol": "u_G",
+          "symbol_latex": "u_{G}"
+        },
+        {
+          "name": "volumetric_coefficient",
+          "description": "Heat transfer per volume of the shell.",
+          "unit": "W/(m**3*K)",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "transfer_unit_length",
+          "description": "Length of one transfer unit.",
+          "unit": "m",
+          "symbol": "L_T",
+          "symbol_latex": "L_T"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Transfer units of all zones.",
+          "unit": "1",
+          "symbol": "n_T",
+          "symbol_latex": "n_T"
+        },
+        {
+          "name": "heating_units",
+          "description": "Transfer units where the dry product heats up.",
+          "unit": "1",
+          "symbol": "n_3",
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "drying_units",
+          "description": "Transfer units where the water evaporates.",
+          "unit": "1",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "preheating_units",
+          "description": "Transfer units where the feed warms up.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "G·[h(t_G2, W_2) − h(t_G1, W_1)] = L_s·[(c_s + c_w·X_2)·t_S2 − (c_s + c_w·X_1)·t_S1], W_1 = W_2 + L_s·(X_1 − X_2)/G",
+          "latex": "G\\, [h(t_{G2}, W_2) - h(t_{G1}, W_1)] = L_s\\, [(c_s + c_w X_2) t_{S2} - (c_s + c_w X_1) t_{S1}]"
+        },
+        {
+          "text": "D = √(4·V_G/(π·f_u·u_max)), t_w = wet bulb temperature of the hot gas",
+          "latex": "D = \\sqrt{\\frac{4 V_G}{\\pi f_u u_{max}}}"
+        },
+        {
+          "text": "U_a = 237·G_c^0.67/D (G_c in kg/(s·m²)), L_T = G_c·c_H/U_a",
+          "latex": "U_a = \\frac{237\\, G_c^{0.67}}{D}, \\quad L_T = \\frac{G_c c_H}{U_a}"
+        },
+        {
+          "text": "L = n_T·L_T, n_T = Σ Δt_G/Δt_m of the three zones",
+          "latex": "L = n_T L_T, \\quad n_T = \\sum \\frac{\\Delta t_G}{\\Delta t_m}"
+        },
+        {
+          "text": "θ = 0.23·L/(S·N^0.9·D) + 1.97·B·L·G_c/F_1, y_f = L_s·θ/(ρ_b·(π/4)·D²·L)",
+          "latex": "\\theta = \\frac{0.23 L}{S N^{0.9} D} + 1.97 \\frac{B L G_c}{F_1}, \\quad y_f = \\frac{4 L_s \\theta}{\\pi \\rho_b D^2 L}"
+        }
+      ],
+      "assumptions": [
+        "Hot air or flue gas like air flows against the material; the shell loses no heat.",
+        "The material dries at the wet bulb temperature of the hot gas until it has its final moisture.",
+        "The shell has 3 flights per foot of diameter, each a tenth of the diameter high."
+      ],
+      "limitations": [
+        "Bound moisture that leaves slowly needs a drying test; the heat transfer alone then gives too short a shell.",
+        "Heat lost through the shell must be added to the gas flow, often 5 to 10 %.",
+        "The drive power follows from mechanical/D-4207 with the load found here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Example 2.1, rotary dryer",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read for the balances of mass and heat; the numbers are used as a verification case."
+        },
+        {
+          "title": "ASHRAE Handbook, Fundamentals (SI), chapter 6: Psychrometrics",
+          "license_status": "method_cited",
+          "publisher": "ASHRAE; course copy of the University of Texas at Austin",
+          "year": 2001,
+          "section": "Equations 3 to 38 and examples 1 to 5",
+          "url": "http://caee.webhost.utexas.edu/prof/Novoselac/classes/ARE383/Handouts/F01_06SI.pdf",
+          "note": "Read for the relations between the properties of humid air and for the examples, which are used as verification cases. The layout of the equations is damaged in the copy, so every constant was taken from the open source library PsychroLib instead."
+        }
+      ],
+      "related": [
+        "mechanical/D-4201",
+        "mechanical/D-4202",
+        "mechanical/D-4203",
+        "mechanical/D-4204",
+        "mechanical/D-4207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "rotary dryer design",
+        "rotary drum dryer sizing",
+        "direct heat rotary dryer",
+        "rotary dryer diameter and length",
+        "rotary kiln dryer design",
+        "转筒干燥器设计",
+        "回转干燥机设计",
+        "转筒干燥器尺寸",
+        "滚筒烘干机选型",
+        "回转圆筒干燥"
+      ],
+      "group": "drying",
+      "slug": "d-4208-rotary-dryer-design",
+      "guidance": "Use this to size a direct heat rotary dryer in one run, from the feed to the shell, the flights and the filling. Round the diameter and length to a standard shell and run it again. If the filling falls outside 5 to 15 %, change the slope or the speed. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "41b2e39dd03e499c",
+      "featured_case": "D-4208-P1",
+      "featured_cases": [
+        {
+          "id": "D-4208-P1",
+          "title": "Rotary dryer of a design course",
+          "kind": "published",
+          "source": "NPTEL course 103103027, module 4, example 2.1: 10,560 kg/h of dry air, outlet humidity 0.04306, U_a 115 W/(m³·K), L_T 8.84 m, 1.60 transfer units, about 14 m long. The course rounds the wet bulb and gives 1.98 m for the diameter by an arithmetic slip; its own numbers give 1.92 m.",
+          "inputs": {
+            "dry_solid_flow": "1200 kg/h",
+            "inlet_moisture": 0.25,
+            "outlet_moisture": 0.00301,
+            "solid_specific_heat": "850 J/(kg*K)",
+            "solid_inlet_temperature": "26 degC",
+            "solid_outlet_temperature": "100 degC",
+            "gas_inlet_temperature": "135 degC",
+            "gas_inlet_humidity": 0.015,
+            "gas_outlet_temperature": "60 degC",
+            "largest_velocity": "1.5 m/s",
+            "particle_size": "500 um",
+            "bulk_density": "800 kg/m**3",
+            "chosen_diameter": "2 m"
+          },
+          "expect": {
+            "warnings": [
+              "strong_drift",
+              "filling"
+            ],
+            "results": {
+              "dry_gas_flow": {
+                "value": 10560.0,
+                "unit": "kg/h",
+                "rel_tol": 0.002
+              },
+              "gas_outlet_humidity": {
+                "value": 0.04306,
+                "unit": "1",
+                "rel_tol": 0.002
+              },
+              "needed_diameter": {
+                "value": 1.92,
+                "unit": "m",
+                "rel_tol": 0.003
+              },
+              "volumetric_coefficient": {
+                "value": 115.0,
+                "unit": "W/(m**3*K)",
+                "rel_tol": 0.005
+              },
+              "transfer_unit_length": {
+                "value": 8.84,
+                "unit": "m",
+                "rel_tol": 0.005
+              },
+              "transfer_units": {
+                "value": 1.6,
+                "unit": "1",
+                "rel_tol": 0.03
+              },
+              "length": {
+                "value": 14.0,
+                "unit": "m",
+                "rel_tol": 0.04
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/D-4305",
+      "name": "Deep bed corn drying: simulation layer by layer",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Simulates hot air drying of shelled corn in a fixed bed, a crossflow column or a concurrent flow dryer: average, lowest and highest moisture, time to a target, grain temperature, exhaust air and heat per water.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flow",
+          "description": "fixed_bed: corn at rest, or a crossflow column where time is the way down. concurrent: corn and air move the same way through the depth.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fixed_bed",
+            "concurrent"
+          ],
+          "default": {
+            "value": "fixed_bed",
+            "reason": "batch and crossflow dryers"
+          }
+        },
+        {
+          "name": "depth",
+          "description": "Thickness of corn that the air passes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "drying_time",
+          "description": "Time of the corn in the hot air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "hour",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "hour"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "initial_moisture",
+          "description": "Moisture of the corn at the start, water over wet corn, between 0.1 and 0.35.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.35,
+            "unit": "1"
+          },
+          "symbol_latex": "w_0"
+        },
+        {
+          "name": "target_moisture",
+          "description": "Average moisture wanted, on the same basis. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "w_{t}"
+        },
+        {
+          "name": "grain_temperature",
+          "description": "Temperature of the corn at the start.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_g",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{g}"
+        },
+        {
+          "name": "dry_bulk_density",
+          "description": "Dry matter per volume of the bed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_d",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1200.0,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{d}"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the hot air. The drying curves were measured from 49 to 171 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": 48.8,
+            "hard_min_exclusive": false,
+            "hard_max": 171.2,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_a"
+        },
+        {
+          "name": "air_humidity",
+          "description": "Water in the hot air, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0005,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Air flow per floor area, as if the bed were empty.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "velocity_temperature",
+          "description": "Temperature at which this air flow is measured.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_u",
+          "unit": "degC",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 171.2,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "fan before the heater",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{u}"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature of the air before the heater.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "fresh air",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "average_moisture",
+          "description": "Average moisture at the end, wet basis.",
+          "unit": "1",
+          "symbol": "w_m",
+          "symbol_latex": "w_m"
+        },
+        {
+          "name": "lowest_moisture",
+          "description": "Moisture of the driest layer, wet basis.",
+          "unit": "1",
+          "symbol": "w_min",
+          "symbol_latex": "w_{\\min}"
+        },
+        {
+          "name": "highest_moisture",
+          "description": "Moisture of the wettest layer, wet basis.",
+          "unit": "1",
+          "symbol": "w_max",
+          "symbol_latex": "w_{max}"
+        },
+        {
+          "name": "time_to_target",
+          "description": "Time when the average reaches the target.",
+          "unit": "hour",
+          "symbol": "t_t",
+          "symbol_latex": "t_{t}"
+        },
+        {
+          "name": "grain_temperature_end",
+          "description": "Average temperature of the corn at the end.",
+          "unit": "degC",
+          "symbol": "T_ge",
+          "symbol_latex": "T_{\\mathrm{ge}}"
+        },
+        {
+          "name": "hottest_grain",
+          "description": "Highest temperature of the corn during drying.",
+          "unit": "degC",
+          "symbol": "T_gmax",
+          "symbol_latex": "T_{\\mathrm{gmax}}"
+        },
+        {
+          "name": "water_removed",
+          "description": "Water removed per floor area.",
+          "unit": "kg/m**2",
+          "symbol": "m_w",
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "heat_per_water",
+          "description": "Heat of the heater per water removed.",
+          "unit": "kJ/kg",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "heat_per_area",
+          "description": "Heat of the heater per floor area.",
+          "unit": "MJ/m**2",
+          "symbol": "q_A",
+          "symbol_latex": "q_{A}"
+        },
+        {
+          "name": "exhaust_temperature",
+          "description": "Temperature of the leaving air at the end.",
+          "unit": "degC",
+          "symbol": "T_e",
+          "symbol_latex": "T_{e}"
+        },
+        {
+          "name": "exhaust_humidity",
+          "description": "Water in the leaving air at the end, kg per kg of dry air.",
+          "unit": "1",
+          "symbol": "W_e",
+          "symbol_latex": "W_e"
+        },
+        {
+          "name": "mean_exhaust_temperature",
+          "description": "Average temperature of the leaving air.",
+          "unit": "degC",
+          "symbol": "T_em",
+          "symbol_latex": "T_{\\mathrm{em}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "dry_air_flux",
+          "description": "Dry air per floor area.",
+          "unit": "kg/(s*m**2)",
+          "symbol": "G_a",
+          "symbol_latex": "G_{a}"
+        },
+        {
+          "name": "air_per_grain",
+          "description": "Dry air over dry corn for the whole time.",
+          "unit": "1",
+          "symbol": "1/R",
+          "symbol_latex": "\\mathrm{1/R}"
+        },
+        {
+          "name": "equilibrium_moisture",
+          "description": "Moisture that corn reaches in the hot air, wet basis.",
+          "unit": "1",
+          "symbol": "w_e",
+          "symbol_latex": "w_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t = A·ln(MR) + B·(ln MR)², MR = (M − M_e)/(M_0 − M_e), A = −1.862 + 0.00488·T, B = 427.4·e^(−0.033·T) (t in h, T in °F)",
+          "latex": "t = A \\ln M_R + B (\\ln M_R)^2, \\quad M_R = \\frac{M - M_e}{M_0 - M_e}"
+        },
+        {
+          "text": "1 − RH = exp(−3.82·10⁻⁵·(T + 50)·M_e²) (M_e in % dry basis, T in °F)",
+          "latex": "A = -1.862 + 0.00488\\, T, \\quad B = 427.4\\, e^{-0.033 T}"
+        },
+        {
+          "text": "L' = (1094 − 0.57·T)·(1 + 4.35·e^(−28.25·M)) (Btu/lb, T in °F)",
+          "latex": "1 - RH = e^{-3.82 \\cdot 10^{-5} (T + 50) M_e^2}"
+        },
+        {
+          "text": "c = 0.350 + 0.00851·M_w (Btu/(lb·°F), M_w in % wet basis)",
+          "latex": "L' = (1094 - 0.57\\, T)(1 + 4.35\\, e^{-28.25 M})"
+        },
+        {
+          "text": "Each layer and time step: equal temperature of corn and air, drying, balance of heat; water condenses when the air passes saturation",
+          "latex": "c = 0.350 + 0.00851\\, M_w"
+        }
+      ],
+      "assumptions": [
+        "Corn and air reach the same temperature within a time step.",
+        "The bed has 40 layers and the time 300 steps. The bed does not shrink and loses no heat to the outside.",
+        "The specific heat is taken per wet corn. Corn that is drier than its equilibrium does not take up water, except by condensation."
+      ],
+      "limitations": [
+        "Made for yellow dent corn. Other grains need their own drying curves.",
+        "Deep in the bed the air is cooler than 49 °C; the drying curves are extended there, as in the source.",
+        "It does not judge the damage to the kernels. Seed and milling corn need lower grain temperatures."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mathematical simulation of corn drying: a new model",
+          "license_status": "method_cited",
+          "publisher": "T. L. Thompson, R. M. Peart and G. H. Foster, Transactions of the ASAE 11(4), 582-586; copy of USDA ARS",
+          "year": 1968,
+          "section": "Equations 2 and 3",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/30200525/34MathematicalSimulationofCornDrying.pdf",
+          "note": "Constants read on the original pages, in °F and Btu/lb, and converted here."
+        }
+      ],
+      "related": [
+        "mechanical/D-1104",
+        "mechanical/D-4007",
+        "mechanical/D-4004",
+        "mechanical/D-1001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "deep bed drying simulation",
+        "corn dryer",
+        "grain dryer",
+        "maize drying time",
+        "crossflow grain dryer",
+        "concurrent flow grain dryer",
+        "Thompson drying model",
+        "深床干燥模拟",
+        "玉米干燥",
+        "粮食烘干机",
+        "谷物干燥时间",
+        "横流烘干",
+        "顺流烘干"
+      ],
+      "group": "drying",
+      "slug": "d-4305-corn-drying-simulation",
+      "guidance": "Use this to find the drying time of shelled corn and how unevenly a bed dries. The layer at the air inlet overdries while the last one is still wet, so look at both and not only at the average. Check the grain temperature against the limit for the use of the corn. It is part of the hosted service.",
+      "updated": "2026-12-23T23:19:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a7ddc17536afa475",
+      "featured_case": "D-4305-P1",
+      "featured_cases": [
+        {
+          "id": "D-4305-P1",
+          "title": "Crossflow dryer of the source",
+          "kind": "published",
+          "source": "Thompson, Peart and Foster, figure 3: 250 °F, 60 cfm/ft², 2 ft, 25 % wet basis; after 3 h about 9.5 % on average, 17 % in the wettest and 2 % in the driest layer (read from the curves), corn about 200 °F = 93 °C. The paper does not give bulk density, humidity and first temperature: 600 kg/m³, 0.008 and 60 °F are taken.",
+          "inputs": {
+            "depth": "2 ft",
+            "drying_time": "3 hour",
+            "initial_moisture": 0.25,
+            "grain_temperature": "60 degF",
+            "dry_bulk_density": "600 kg/m**3",
+            "air_temperature": "250 degF",
+            "air_humidity": 0.008,
+            "air_velocity": "60 ft/min"
+          },
+          "expect": {
+            "warnings": [
+              "uneven"
+            ],
+            "results": {
+              "average_moisture": {
+                "value": 0.095,
+                "unit": "1",
+                "rel_tol": 0.06
+              },
+              "highest_moisture": {
+                "value": 0.17,
+                "unit": "1",
+                "rel_tol": 0.06
+              },
+              "lowest_moisture": {
+                "value": 0.02,
+                "unit": "1",
+                "rel_tol": 0.25
+              },
+              "grain_temperature_end": {
+                "value": 93.3,
+                "unit": "degC",
+                "rel_tol": 0.1
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
