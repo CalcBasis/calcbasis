@@ -19,6 +19,17 @@ def s100(section: str, note: str = "") -> Source:
     )
 
 
+def s240(section: str) -> Source:
+    return Source(
+        title="AISI S240-20, North American Standard for Cold-Formed Steel Structural Framing",
+        publisher="American Iron and Steel Institute",
+        url="https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+        license_status="method_cited",
+        section=section,
+        note="Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced.",
+    )
+
+
 def basis_param() -> Param:
     return Param(
         "design_basis",

@@ -97,6 +97,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "k_φ": r"k_\phi",
+    "k_φc": r"k_{\phi c}",
+    "k_φfe": r"k_{\phi fe}",
+    "k_φwe": r"k_{\phi we}",
+    "k_φfg": r"k_{\phi fg}",
+    "k_φwg": r"k_{\phi wg}",
+    "EI_w": r"EI_w",
+    "w/t_s": r"(w/t)_s",
+    "w/t_u": r"(w/t)_u",
     "P_nbolt": r"P_{nbolt}",
     "φN_s": r"\phi N_{s}",
     "φN_cx": r"\phi N_{cx}",
@@ -9138,6 +9147,81 @@ STEEL = {
             r"P_{nt} = U_{sl} (W - n_b d_h) t F_u, \quad U_{sl} = 0.9 + 0.1 \frac{d n_b}{W}",
             r"P_{nbolt} = F_{nv} \frac{\pi d^2}{4}, \quad \phi = 0.75, \quad \Omega = 2.00",
             r"P_a = \min(n_b n_r \min(\text{per bolt}),\ \text{net section})",
+        ],
+    },
+    "mechanical/G-7114": {
+        "group": "steel-cold-formed",
+        "slug": "g-7114-stud-joist-selection",
+        "featured_case": "G-7114-V1",
+        "guidance": (
+            "Use this to pick a light steel stud or joist, as in a manufacturer's height or span table. Enter the available strengths of the profile, from its table or from mechanical/G-7118 and mechanical/G-7119. Without axial force it gives the greatest span and spacing. With axial force it checks the height you enter."
+        ),
+        "formulas_latex": [
+            r"M = \frac{p s L^2}{8}, \quad R = \frac{p s L}{2}",
+            r"\delta = \frac{5 p_s s L^4}{384 E I_x} \le \frac{L}{n}",
+            r"L_m = \sqrt{\frac{8 M_a}{p s}}, \quad L_v = \frac{2 V_a}{p s}, \quad L_r = \frac{2 R_a}{p s}",
+            r"L_d = \left( \frac{384 E I_x}{5 p_s s n} \right)^{1/3}",
+            r"L_{max} = \min(L_m, L_v, L_r, L_d), \quad s_{max} = \frac{s}{U}",
+            r"\frac{P}{P_a} + \frac{B_1 p_1 s L^2}{8 M_a} \le 1",
+            r"\begin{aligned} &B_1 = \frac{1}{1 - \alpha P / P_e}, \quad P_e = \frac{\pi^2 E I_x}{L^2} \\ &\alpha = 1.0\ \text{(LRFD, LSD)},\ 1.6\ \text{(ASD)} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7124": {
+        "group": "steel-cold-formed",
+        "slug": "g-7124-aisi-distortional-buckling",
+        "featured_case": "G-7124-V1",
+        "guidance": (
+            "Use this to get the distortional buckling load or moment that mechanical/G-7118 and mechanical/G-7119 ask for. Leave out the sheathing data for a free flange. With sheathing, enter its rigidity, the member spacing and the joint stiffness. Brace distance and end moments raise the result."
+        ),
+        "formulas_latex": [
+            r"F_{crd} = \beta \frac{k_{\phi fe} + k_{\phi we} + k_\phi}{k_{\phi fg} + k_{\phi wg}}",
+            r"\begin{aligned} k_{\phi fe} &= \left( \frac{\pi}{L} \right)^4 E (x - h)^2 \left( I_x - \frac{I_{xy}^2}{I_y} \right) \\ &+ \left( \frac{\pi}{L} \right)^2 G J \end{aligned}",
+            r"\begin{aligned} k_{\phi fg} &= \left( \frac{\pi}{L} \right)^2 \{ A [ (x - h)^2 c^2 - 2 y (x - h) c + h^2 + y^2 ] \\ &+ I_x + I_y \}, \quad c = \frac{I_{xy}}{I_y} \end{aligned}",
+            r"k_{\phi we} = \frac{E t^3}{6 h_o (1 - \mu^2)}, \quad k_{\phi wg} = \left( \frac{\pi}{L} \right)^2 \frac{t h_o^3}{60} \quad \text{(compression)}",
+            r"\begin{aligned} k_{\phi we} = \frac{E t^3}{12 (1 - \mu^2)} &\left[ \frac{3}{h_o} + \left( \frac{\pi}{L} \right)^2 \frac{19 h_o}{60} \right. \\ &\left. + \left( \frac{\pi}{L} \right)^4 \frac{h_o^3}{240} \right] \quad \text{(bending)} \end{aligned}",
+            r"k_{\phi wg} = \frac{h_o t \pi^2}{13440} \cdot \frac{N}{D} \quad \text{(bending)}, \quad r = \left( \frac{L}{h_o} \right)^2",
+            r"\begin{aligned} N &= [45360 (1 - \xi) + 62160] r + 448 \pi^2 \\ &+ [53 + 3 (1 - \xi)] \frac{\pi^4}{r} \end{aligned}",
+            r"D = \pi^4 + 28 \pi^2 r + 420 r^2",
+            r"\begin{aligned} L_{crd}^4 &= \frac{6 \pi^4 h_o (1 - \mu^2)}{t^3} (x - h)^2 \left( I_x - \frac{I_{xy}^2}{I_y} \right) \\ &\text{(compression)} \end{aligned}",
+            r"\begin{aligned} L_{crd}^4 &= \frac{4 \pi^4 h_o (1 - \mu^2)}{t^3} (x - h)^2 \left( I_x - \frac{I_{xy}^2}{I_y} \right) \\ &+ \frac{\pi^4 h_o^4}{720} \quad \text{(bending)} \end{aligned}",
+            r"\beta = 1 + 0.4 \left( \frac{L}{L_m} \right)^{0.7} \left( 1 + \frac{M_1}{M_2} \right)^{0.7} \le 1.3",
+            r"\frac{1}{k_\phi} = \frac{1}{k_{\phi w}} + \frac{1}{k_{\phi c}}, \quad k_{\phi w} = \frac{2 EI_w}{s}\ \text{per side}",
+        ],
+    },
+    "mechanical/G-7125": {
+        "group": "steel-cold-formed",
+        "slug": "g-7125-stud-track-connection",
+        "featured_case": "G-7125-V1",
+        "guidance": (
+            "Use this for the ends of wind-loaded studs. Choose screwed where both flanges are fixed to the track. Choose deflection track where the head must let the floor move: then enter the gap and the stud spacing. Use the strength as the end strength in mechanical/G-7114."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} P_{nst} = C t^2 F_y &\left( 1 - 0.19 \sqrt{R/t} \right) \left( 1 + 0.74 \sqrt{N/t} \right) \\ &\left( 1 - 0.019 \sqrt{h/t} \right) \end{aligned}",
+            r"C = 3.70\ \text{(single, interior)},\ 2.78\ \text{or}\ 1.85\ \text{(single, at an opening)}",
+            r"C = 7.40\ \text{(two studs)},\ 5.55\ \text{(toe to toe at an opening)}",
+            r"P_{nt} = 0.6 t_t (20 t_t + 14.2\ \text{mm}) F_{ut} \quad (\text{single interior stud},\ t_t < t)",
+            r"P_{nt} = 15.2 t^2 F_{ut} \quad (\text{back to back},\ t_t \ge t)",
+            r"P_{nt} = \frac{w_{dt} t_t^2 F_{yt}}{4 e} \quad (\text{deflection track})",
+            r"w_{dt} = 71.0 \frac{e^{0.5}}{t_t^{1.5}} + 139.7 \le S \quad (\text{mm})",
+            r"P_a = \min(\phi P_n)\ \text{or}\ \min(P_n / \Omega)",
+        ],
+    },
+    "mechanical/G-7126": {
+        "group": "steel-cold-formed",
+        "slug": "g-7126-aisi-bearing-stiffener",
+        "featured_case": "G-7126-V1",
+        "guidance": (
+            "Use this where the web of a joist or beam cripples at a support or under a wall above. Choose the stiffener: fitted, a piece of stud or track, or a clip angle at the rim. Take the web strength without stiffener from mechanical/G-7116."
+        ),
+        "formulas_latex": [
+            r"P_{n1} = \min(F_{yw}, F_{ys}) (18 t^2 + A_s)\ \text{(interior)}, \quad 10 t^2\ \text{at an end}",
+            r"P_{n2} = F_n (b_w t + A_s)",
+            r"b_w = 25 t \left( 0.0024 \frac{L_{st}}{t} + 0.72 \right) \le 25 t \quad \text{(interior)}",
+            r"b_w = 12 t \left( 0.0044 \frac{L_{st}}{t} + 0.83 \right) \le 12 t \quad \text{(end)}",
+            r"(w/t)_s = 1.28 \sqrt{\frac{E}{F_{ys}}}, \quad (w/t)_u = 0.42 \sqrt{\frac{E}{F_{ys}}}",
+            r"P_n = 0.7 (P_{wc} + A_s F_{ys}) \ge P_{wc} \quad \text{(stud or track)}",
+            r"P_n = 0.9 (P_{wc} + P_t + 0.5 A_s F_{ys}) \quad \text{(clip angle)}",
+            r"P_a = \phi P_n\ \text{or}\ P_n / \Omega",
         ],
     },
 }
