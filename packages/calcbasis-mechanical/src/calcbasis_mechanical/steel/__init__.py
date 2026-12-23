@@ -343,6 +343,8 @@ from . import (  # noqa: F401
     g7136_cold_formed_box_header,
     g7137_cold_formed_l_header,
     g7138_cold_formed_brace_force,
+    g7139_concrete_filled_deck_diaphragm,
+    g7140_deck_fastener_shear_uplift,
     g7201_gb_cold_formed_effective_width,
     g7202_gb_cold_formed_beam,
     g7203_gb_cold_formed_beam_column,

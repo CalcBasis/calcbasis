@@ -9445,4 +9445,43 @@ STEEL = {
             r"P_b = \max(|P_{L1}|, |P_{L2}|) + P_{rb}, \quad P_{anc} = n_m P_b",
         ],
     },
+    "mechanical/G-7139": {
+        "group": "steel-cold-formed",
+        "slug": "g-7139-concrete-filled-deck-diaphragm",
+        "featured_case": "G-7139-V1",
+        "guidance": (
+            "Use this for a floor slab on steel deck, or an insulating concrete roof, that carries wind or seismic shear in its plane. For insulating fill take the strength of the connections from mechanical/G-7131. Add the slip part from mechanical/G-7132 to count the stiffness of the deck."
+        ),
+        "formulas_latex": [
+            r"\text{Structural:}\ S_n = 0.266 \lambda_{LW} t_e \sqrt{f_c}, \quad t_e = t_a + \frac{E}{E_c} t \frac{d}{s}",
+            r"\lambda_{LW} = 1.0,\ 0.85\ \text{(sand-lightweight)},\ 0.75\ \text{(lightweight)}",
+            r"\begin{aligned} &\text{Insulating:}\ S_n = S_d + 0.111 d_c \sqrt{f_c} \\ &\text{with board:}\ S_n = S_d + 11.2 \sqrt{f_c} \end{aligned}",
+            r"S_a = \phi S_n\ \text{or}\ \frac{S_n}{\Omega}",
+            r"\text{Structural:}\ \phi = 0.80,\ 0.75\ \text{(LSD)},\ \Omega = 2.00",
+            r"\text{Insulating:}\ \phi = 0.50,\ 0.45\ \text{(LSD)},\ \Omega = 3.25",
+            r"G' = \frac{E t}{2.6 s / d + C} + K_3, \quad K_3 = 0.786 d_c f_c^{0.7}",
+            r"K_4 = 0.40 t_e \sqrt{f_c}",
+            r"a_s = \frac{\phi Q_n}{v}\ (\phi = 0.55,\ \text{LSD}\ 0.50)\ \text{or}\ \frac{Q_n}{3.00 v}",
+        ],
+    },
+    "mechanical/G-7140": {
+        "group": "steel-cold-formed",
+        "slug": "g-7140-deck-fastener-uplift",
+        "featured_case": "G-7140-V1",
+        "guidance": (
+            "Use this when wind lifts a steel deck roof while the deck also works as a diaphragm. Take the strengths of the single fastener from mechanical/G-7120, mechanical/G-7121 or mechanical/G-7127. Put the reduced shear strength into mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"P_{nft} = r P_{nf}, \quad r = \min(\text{shares}) \le 1",
+            r"\text{Weld:}\ r_w = 1\ \text{for}\ \left( \frac{T}{\phi_t P_{nov}} \right)^{1.5} \le 0.15",
+            r"\text{Weld:}\ r_w = \left[ 1 - \left( \frac{T}{\phi_t P_{nov}} \right)^{1.5} \right]^{1/1.5}\ \text{above}",
+            r"\text{Weld:}\ \phi_t = 0.60,\ 0.50\ \text{(LSD)},\ \Omega_t = 2.5",
+            r"\begin{aligned} &\text{Screw:}\ r_{ov} = \frac{1.10 \phi - 0.71 T / P_{nov}}{\phi_d} \\ &\phi = 0.65,\ 0.55\ \text{(LSD)},\ \Omega = 2.35 \end{aligned}",
+            r"\begin{aligned} &\text{Screw:}\ r_{ot} = \frac{1.15 \phi - T / P_{not}}{\phi_d} \\ &\phi = 0.60,\ 0.50\ \text{(LSD)},\ \Omega = 2.55 \end{aligned}",
+            r"\begin{aligned} &\text{Screw:}\ r_s = 1.3 - \frac{T}{\phi_t P_{nts}} \\ &\phi_t = 0.50,\ 0.40\ \text{(LSD)},\ \Omega_t = 3.0 \end{aligned}",
+            r"\begin{aligned} &\phi_d\ \text{wind:}\ 0.80,\ 0.75\ \text{(LSD)},\ \Omega_d = 2.00 \\ &\phi_d\ \text{other:}\ 0.70,\ 0.55\ \text{(LSD)},\ \Omega_d = 2.30 \end{aligned}",
+            r"\text{Power-actuated:}\ r_p = 1 - \frac{T}{\min(\phi_{ov} P_{nov}, P_{aot})}",
+            r"\text{Power-actuated:}\ \phi_{ov} = 0.50,\ 0.40\ \text{(LSD)},\ \Omega_{ov} = 3.00",
+        ],
+    },
 }

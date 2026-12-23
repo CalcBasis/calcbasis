@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2036,
+    "available": 2038,
     "hosted": 230,
     "planned": 0
   },
@@ -202638,6 +202638,689 @@
         }
       ],
       "featured_case": "G-7138-V1"
+    },
+    {
+      "id": "mechanical/G-7139",
+      "name": "Steel deck diaphragm with concrete fill: shear strength and stiffness (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "In-plane shear strength and stiffness of a floor or roof of steel deck with structural or insulating concrete, and the spacing of the headed studs that carry the shear to the frame.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "fill",
+          "description": "Structural concrete, insulating concrete, or insulating concrete over insulating board.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "structural",
+            "insulating",
+            "insulating_with_board"
+          ]
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Concrete over the top of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 152.4,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Specified compressive strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 70.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "concrete",
+          "description": "Weight class of structural concrete.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normalweight",
+            "sand_lightweight",
+            "lightweight"
+          ],
+          "default": {
+            "value": "normalweight",
+            "reason": "The usual slab. Not used for insulating fill."
+          }
+        },
+        {
+          "name": "average_thickness",
+          "description": "Structural fill: concrete area over one panel divided by the panel width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Structural fill: modulus of elasticity of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Base steel thickness of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.356,
+            "hard_min_exclusive": false,
+            "hard_max": 1.91,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch of the flutes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "developed_width",
+          "description": "Length of the sheet over one pitch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "deck_strength",
+          "description": "Insulating fill: nominal strength β·P_nf/L of the connections, from mechanical/G-7131.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_d",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "S_d"
+        },
+        {
+          "name": "slip_part",
+          "description": "Slip part C from mechanical/G-7132, to add the stiffness of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "shear",
+          "description": "Shear per length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "stud_strength",
+          "description": "Nominal shear strength of one headed stud after AISC 360, for the stud spacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_n",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available shear strength.",
+          "unit": "kN/m",
+          "symbol": "S_a",
+          "symbol_latex": "S_{a}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Shear over available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness of deck and fill.",
+          "unit": "kN/mm",
+          "symbol": "G'",
+          "symbol_latex": "\\mathrm{G'}"
+        },
+        {
+          "name": "reduced_fill_stiffness",
+          "description": "Stiffness of the fill fitted to tests.",
+          "unit": "kN/mm",
+          "symbol": "K_4",
+          "symbol_latex": "K_{4}"
+        },
+        {
+          "name": "stud_spacing",
+          "description": "Greatest spacing of studs that carry the shear.",
+          "unit": "mm",
+          "symbol": "a_s",
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal shear strength.",
+          "unit": "kN/m",
+          "symbol": "S_n",
+          "symbol_latex": "S_{n}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "transformed_thickness",
+          "description": "Equivalent concrete thickness.",
+          "unit": "mm",
+          "symbol": "t_e",
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "fill_share",
+          "description": "Share of the insulating fill in S_n.",
+          "unit": "kN/m",
+          "symbol": "S_c",
+          "symbol_latex": "S_c"
+        },
+        {
+          "name": "fill_stiffness",
+          "description": "Stiffness of the fill.",
+          "unit": "kN/mm",
+          "symbol": "K_3",
+          "symbol_latex": "K_3"
+        },
+        {
+          "name": "deck_stiffness",
+          "description": "Stiffness of the deck.",
+          "unit": "kN/mm",
+          "symbol": "G_d",
+          "symbol_latex": "G_{d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Structural: S_n = 0.266·λ_LW·t_e·√f_c, t_e = t_a + (E/E_c)·t·d/s",
+          "latex": "\\text{Structural:}\\ S_n = 0.266 \\lambda_{LW} t_e \\sqrt{f_c}, \\quad t_e = t_a + \\frac{E}{E_c} t \\frac{d}{s}"
+        },
+        {
+          "text": "λ_LW = 1.0, 0.85 (sand-lightweight), 0.75 (lightweight)",
+          "latex": "\\lambda_{LW} = 1.0,\\ 0.85\\ \\text{(sand-lightweight)},\\ 0.75\\ \\text{(lightweight)}"
+        },
+        {
+          "text": "Insulating: S_n = S_d + 0.111·d_c·√f_c; with board: S_n = S_d + 11.2·√f_c",
+          "latex": "\\begin{aligned} &\\text{Insulating:}\\ S_n = S_d + 0.111 d_c \\sqrt{f_c} \\\\ &\\text{with board:}\\ S_n = S_d + 11.2 \\sqrt{f_c} \\end{aligned}"
+        },
+        {
+          "text": "S_a = φ·S_n or S_n/Ω",
+          "latex": "S_a = \\phi S_n\\ \\text{or}\\ \\frac{S_n}{\\Omega}"
+        },
+        {
+          "text": "Structural: φ = 0.80 (LRFD), 0.75 (LSD), Ω = 2.00",
+          "latex": "\\text{Structural:}\\ \\phi = 0.80,\\ 0.75\\ \\text{(LSD)},\\ \\Omega = 2.00"
+        },
+        {
+          "text": "Insulating: φ = 0.50 (LRFD), 0.45 (LSD), Ω = 3.25",
+          "latex": "\\text{Insulating:}\\ \\phi = 0.50,\\ 0.45\\ \\text{(LSD)},\\ \\Omega = 3.25"
+        },
+        {
+          "text": "G' = E·t/(2.6·s/d + C) + K_3, K_3 = 0.786·d_c·f_c^0.7",
+          "latex": "G' = \\frac{E t}{2.6 s / d + C} + K_3, \\quad K_3 = 0.786 d_c f_c^{0.7}"
+        },
+        {
+          "text": "K_4 = 0.40·t_e·√f_c",
+          "latex": "K_4 = 0.40 t_e \\sqrt{f_c}"
+        },
+        {
+          "text": "a_s = φ·Q_n/v (0.55, LSD 0.50) or Q_n/(3.00·v)",
+          "latex": "a_s = \\frac{\\phi Q_n}{v}\\ (\\phi = 0.55,\\ \\text{LSD}\\ 0.50)\\ \\text{or}\\ \\frac{Q_n}{3.00 v}"
+        }
+      ],
+      "assumptions": [
+        "Lengths in mm and f_c in MPa give S in kN/m and K in kN/mm. E = 203 000 MPa.",
+        "K_4 comes from the commentary. Its SI unit is printed there as kN/m, but the US form of the same equation gives 0.40 in kN/mm, which is used here.",
+        "Without slip_part the stiffness is that of the fill alone."
+      ],
+      "limitations": [
+        "Deck 12.7 to 76.2 mm deep and 0.356 to 1.91 mm thick, F_y 230 to 550 MPa, F_u 310 to 565 MPa.",
+        "Structural fill at least 50.8 mm over the deck and 17.2 MPa; insulating fill 63.5 mm, or 50.8 mm over board.",
+        "The fasteners that bring the shear into the frame need their own check. The stud spacing also has the limits of AISC 360.",
+        "Slab reinforcement and shear on collectors and chords are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D4, D4.1.1, D4.1.2.1, D4.2.1, D5.4 and commentary to D5.4.1",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7131",
+        "mechanical/G-7132",
+        "mechanical/G-7140"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7139.yaml"
+      },
+      "name_zh": "美标带混凝土的压型钢板横隔板（AISI S310）：抗剪承载力与刚度",
+      "keywords": [
+        "concrete filled steel deck diaphragm shear strength",
+        "composite slab diaphragm in-plane shear",
+        "insulating concrete roof deck diaphragm",
+        "diaphragm stiffness G prime concrete fill",
+        "headed stud spacing collector diaphragm shear transfer",
+        "压型钢板 混凝土 楼板 横隔板 面内抗剪",
+        "组合楼板 隔板 剪切刚度",
+        "AISI S310 混凝土填充 横隔板"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7139-concrete-filled-deck-diaphragm",
+      "guidance": "Use this for a floor slab on steel deck, or an insulating concrete roof, that carries wind or seismic shear in its plane. For insulating fill take the strength of the connections from mechanical/G-7131. Add the slip part from mechanical/G-7132 to count the stiffness of the deck.",
+      "updated": "2026-12-23T01:25:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7139-V1"
+    },
+    {
+      "id": "mechanical/G-7140",
+      "name": "Steel deck fastener under shear and wind uplift (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal shear strength that a weld, screw or power-actuated fastener keeps for diaphragm action while wind lifts the deck. The result goes into the diaphragm calculation in place of the full strength.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "fastener",
+          "description": "Arc spot weld, screw into steel, or power-actuated fastener.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "arc_spot_weld",
+            "screw_into_steel",
+            "power_actuated"
+          ]
+        },
+        {
+          "name": "load_type",
+          "description": "Load on the diaphragm, for the factor of the diaphragm with screws: wind or other.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "wind",
+            "other"
+          ],
+          "default": {
+            "value": "wind",
+            "reason": "Uplift comes from wind."
+          }
+        },
+        {
+          "name": "tension",
+          "description": "Uplift on one fastener: service load for ASD, factored load for LRFD and LSD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Nominal shear strength of the fastener without uplift.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_nf",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{nf}}"
+        },
+        {
+          "name": "pullover_strength",
+          "description": "Nominal pull-over strength of the fastener. For a weld its nominal tension strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_nov",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{nov}}"
+        },
+        {
+          "name": "pullout_strength",
+          "description": "Screw: nominal pull-out strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_not",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{not}}"
+        },
+        {
+          "name": "screw_tensile_strength",
+          "description": "Screw: nominal breaking strength in tension, when breaking of the screw governs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_nts",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{nts}}"
+        },
+        {
+          "name": "pullout_available",
+          "description": "Power-actuated fastener: available pull-out strength from its tests, with their factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_aot",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{aot}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced_shear_strength",
+          "description": "Nominal shear strength together with the uplift.",
+          "unit": "kN",
+          "symbol": "P_nft",
+          "symbol_latex": "P_{\\mathrm{nft}}"
+        },
+        {
+          "name": "reduction",
+          "description": "Reduced over full strength.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "weld_share",
+          "description": "Share left in the weld.",
+          "unit": "1",
+          "symbol": "r_w",
+          "symbol_latex": "r_{w}"
+        },
+        {
+          "name": "pullover_share",
+          "description": "Share left with pull-over.",
+          "unit": "1",
+          "symbol": "r_ov",
+          "symbol_latex": "r_{\\mathrm{ov}}"
+        },
+        {
+          "name": "pullout_share",
+          "description": "Share left with pull-out.",
+          "unit": "1",
+          "symbol": "r_ot",
+          "symbol_latex": "r_{\\mathrm{ot}}"
+        },
+        {
+          "name": "screw_share",
+          "description": "Share left with breaking of the screw.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "fastener_share",
+          "description": "Share left in the power-actuated fastener.",
+          "unit": "1",
+          "symbol": "r_p",
+          "symbol_latex": "r_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_nft = r·P_nf, r = min(shares) ≤ 1. ASD: 1/Ω in place of each φ",
+          "latex": "P_{nft} = r P_{nf}, \\quad r = \\min(\\text{shares}) \\le 1"
+        },
+        {
+          "text": "Weld: r_w = 1 for (T/(φ_t·P_nov))^1.5 ≤ 0.15",
+          "latex": "\\text{Weld:}\\ r_w = 1\\ \\text{for}\\ \\left( \\frac{T}{\\phi_t P_{nov}} \\right)^{1.5} \\le 0.15"
+        },
+        {
+          "text": "Weld: r_w = (1 − (T/(φ_t·P_nov))^1.5)^(1/1.5) above",
+          "latex": "\\text{Weld:}\\ r_w = \\left[ 1 - \\left( \\frac{T}{\\phi_t P_{nov}} \\right)^{1.5} \\right]^{1/1.5}\\ \\text{above}"
+        },
+        {
+          "text": "Weld: φ_t = 0.60 (LRFD), 0.50 (LSD), Ω_t = 2.5",
+          "latex": "\\text{Weld:}\\ \\phi_t = 0.60,\\ 0.50\\ \\text{(LSD)},\\ \\Omega_t = 2.5"
+        },
+        {
+          "text": "Screw: r_ov = (1.10·φ − 0.71·T/P_nov)/φ_d, φ = 0.65, 0.55 (LSD), Ω = 2.35",
+          "latex": "\\begin{aligned} &\\text{Screw:}\\ r_{ov} = \\frac{1.10 \\phi - 0.71 T / P_{nov}}{\\phi_d} \\\\ &\\phi = 0.65,\\ 0.55\\ \\text{(LSD)},\\ \\Omega = 2.35 \\end{aligned}"
+        },
+        {
+          "text": "Screw: r_ot = (1.15·φ − T/P_not)/φ_d, φ = 0.60, 0.50 (LSD), Ω = 2.55",
+          "latex": "\\begin{aligned} &\\text{Screw:}\\ r_{ot} = \\frac{1.15 \\phi - T / P_{not}}{\\phi_d} \\\\ &\\phi = 0.60,\\ 0.50\\ \\text{(LSD)},\\ \\Omega = 2.55 \\end{aligned}"
+        },
+        {
+          "text": "Screw: r_s = 1.3 − T/(φ_t·P_nts), φ_t = 0.50, 0.40 (LSD), Ω_t = 3.0",
+          "latex": "\\begin{aligned} &\\text{Screw:}\\ r_s = 1.3 - \\frac{T}{\\phi_t P_{nts}} \\\\ &\\phi_t = 0.50,\\ 0.40\\ \\text{(LSD)},\\ \\Omega_t = 3.0 \\end{aligned}"
+        },
+        {
+          "text": "φ_d wind: 0.80, 0.75 (LSD), Ω_d = 2.00; other: 0.70, 0.55 (LSD), Ω_d = 2.30",
+          "latex": "\\begin{aligned} &\\phi_d\\ \\text{wind:}\\ 0.80,\\ 0.75\\ \\text{(LSD)},\\ \\Omega_d = 2.00 \\\\ &\\phi_d\\ \\text{other:}\\ 0.70,\\ 0.55\\ \\text{(LSD)},\\ \\Omega_d = 2.30 \\end{aligned}"
+        },
+        {
+          "text": "Power-actuated: r_p = 1 − T/min(φ_ov·P_nov, P_aot)",
+          "latex": "\\text{Power-actuated:}\\ r_p = 1 - \\frac{T}{\\min(\\phi_{ov} P_{nov}, P_{aot})}"
+        },
+        {
+          "text": "Power-actuated: φ_ov = 0.50, 0.40 (LSD), Ω_ov = 3.00",
+          "latex": "\\text{Power-actuated:}\\ \\phi_{ov} = 0.50,\\ 0.40\\ \\text{(LSD)},\\ \\Omega_{ov} = 3.00"
+        }
+      ],
+      "assumptions": [
+        "Put P_nft in place of P_nf in mechanical/G-7131 for the support fasteners. The side lap connections and the edge fasteners between supports may keep their full strength.",
+        "The three shares of a screw are the three limit states of the standard; the least counts."
+      ],
+      "limitations": [
+        "Screws no. 12 or 14 for pull-over, sheet 0.724 to 1.13 mm; support at least 2.5 times as thick as the sheet.",
+        "Support 0.754 to 1.84 mm thick for the pull-out equation. Outside these limits the standard asks for tests.",
+        "Supports of wood and insulation between deck and support are not covered.",
+        "The fastener also needs its own check for uplift alone."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D3.1.1, D3.1.2.1, D3.1.3, table B1.1-1",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7131",
+        "mechanical/G-7120",
+        "mechanical/G-7121",
+        "mechanical/G-7127"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7140.yaml"
+      },
+      "name_zh": "美标屋面板连接件：剪力与风吸力共同作用（AISI S310）",
+      "keywords": [
+        "steel deck fastener combined shear and uplift",
+        "diaphragm shear with wind uplift interaction",
+        "arc spot weld shear tension interaction deck",
+        "deck screw pull-over pull-out with diaphragm shear",
+        "屋面板 连接件 剪力 风吸力 共同作用",
+        "压型钢板 横隔板 风吸 折减",
+        "AISI S310 剪拉相关 自攻螺钉 点焊 射钉"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7140-deck-fastener-uplift",
+      "guidance": "Use this when wind lifts a steel deck roof while the deck also works as a diaphragm. Take the strengths of the single fastener from mechanical/G-7120, mechanical/G-7121 or mechanical/G-7127. Put the reduced shear strength into mechanical/G-7131.",
+      "updated": "2026-12-23T01:25:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 518,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/518"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7140-V1"
     },
     {
       "id": "mechanical/G-7201",
@@ -487511,7 +488194,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2105-liquid-re-entrainment",
       "guidance": "Use this next to the K value of mechanical/S-1003 when a horizontal separator runs with fast gas or low surface tension. If the gas is too fast, lower the liquid level or take a wider drum.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -488347,7 +489030,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2205-gas-coalescer-filter",
       "guidance": "Use this to check an offered coalescer, or to see how many elements fit a vessel. When the gas between the elements is too fast, a wider vessel helps more than extra elements.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -489066,7 +489749,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2302-compressor-suction-drum",
       "guidance": "Use this for the drums in front of each stage of a reciprocating compressor. Without the speed it sizes a drum for steady flow. The bottle next to the cylinder is in mechanical/S-7005.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -489973,7 +490656,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2305-steam-drum",
       "guidance": "Use this to check the drum of a waste heat or package boiler. If the hold-up is too short, raise the normal level or lower the trip first, then check the steam velocity again.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -490302,7 +490985,7 @@
       "group": "gas-liquid-separators",
       "slug": "s-2308-reflux-drum",
       "guidance": "Use this once the reflux ratio is known, for example from mechanical/S-4011. For other drums with a hold-up time use mechanical/S-1103.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -492372,7 +493055,7 @@
       "group": "liquid-liquid-separators",
       "slug": "s-3008-fibre-coalescer",
       "guidance": "Use this when the droplets are too small to settle in a decanter of a sensible size. Pick a medium whose smallest droplet lies below yours, then size the settling space behind it with mechanical/S-3002.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -492703,7 +493386,7 @@
       "group": "liquid-liquid-separators",
       "slug": "s-3009-vertical-oil-treater",
       "guidance": "Use this for a first size of a heated vessel for crude oil. Warmer oil is thinner, so try several temperatures and weigh the heat against the diameter.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -494843,7 +495526,7 @@
       "group": "tray-columns",
       "slug": "s-4006-sieve-tray-entrainment",
       "guidance": "Use this after the diameter from mechanical/S-4001 to confirm the tray spacing. If too much liquid is carried up, raise the spacing first, because the free height counts with a power of 3.2.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -495095,7 +495778,7 @@
       "group": "tray-columns",
       "slug": "s-4008-valve-tray-valve-number",
       "guidance": "Use this for the first layout of a valve tray at the normal load. Then enter the lowest vapour flow with the chosen number to see if the tray still holds its liquid.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -498705,7 +499388,7 @@
       "group": "packed-columns",
       "slug": "s-4110-structured-packing-pressure-drop",
       "guidance": "Use this to estimate the pressure loss of a packed bed of corrugated sheets, above all under vacuum. For random packing use mechanical/S-4102 or S-4103.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -500068,7 +500751,7 @@
       "group": "mixing-agitators",
       "slug": "s-5007-gassed-agitator-power-flooding",
       "guidance": "Use this for fermenters, hydrogenation and oxidation tanks. Keep the speed clearly above the flooding speed; when the tank grows at the same gas per volume, the distance to flooding shrinks.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -507432,7 +508115,7 @@
       "group": "particle-beds",
       "slug": "s-6305-catalyst-bed-support-balls",
       "guidance": "Use this to lay out the ball layers of a reactor, dryer or adsorber and to give the load to the designer of the grid. Take the pressure loss at the end of the run, from mechanical/S-6301 with a reserve.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -509190,7 +509873,7 @@
       "group": "surge-expansion-vessels",
       "slug": "s-7005-pulsation-bottle-volume",
       "guidance": "Use this to reserve space for the bottles before an acoustic study is made. The drum that catches liquid in front of the stage is in mechanical/S-2302.",
-      "updated": "2026-12-23T01:21:00+00:00",
+      "updated": "2026-12-23T01:14:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
