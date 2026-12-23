@@ -1,0 +1,226 @@
+calculation: mechanical/G-8213
+cases:
+- id: G-8213-V1
+  title: Rail that tilts under a light wheel
+  kind: hand_calculation
+  source: Hand calculation from the equilibrium of the rail, the clip and the stop.
+  inputs:
+    lateral_force: 30.0 kN
+    wheel_load: 60.0 kN
+    rail_height: 134.0 mm
+    rail_base: 114.0 mm
+    bolt_to_rail: 30.0 mm
+    bolt_to_heel: 45.0 mm
+    clips_in_action: 1.0
+    friction: 0.0
+    bolts_per_clip: 1.0
+  expect:
+    warnings:
+    - rail_tilts
+    results:
+      clip_side_force:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_uplift:
+        value: 5.26316
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_bolt_tension:
+        value: 8.77193
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_bolt_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_moment:
+        value: 0.157895
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wheel_load_no_tilt:
+        value: 70.5263
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8213-V2
+  title: Heavy wheel holds the rail down, friction covers the side force
+  kind: hand_calculation
+  source: Hand calculation from the equilibrium of the rail, the clip and the stop.
+  inputs:
+    lateral_force: 20.0 kN
+    wheel_load: 250.0 kN
+    rail_height: 140.0 mm
+    rail_base: 100.0 mm
+    bolt_to_rail: 35.0 mm
+    bolt_to_heel: 40.0 mm
+    clips_in_action: 1.0
+    friction: 0.1
+    bolts_per_clip: 1.0
+  expect:
+    no_warnings: true
+    results:
+      clip_side_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      clip_uplift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      clip_bolt_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      clip_bolt_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      clip_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wheel_load_no_tilt:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8213-V3
+  title: Two clips with two bolts each, and an end stop
+  kind: hand_calculation
+  source: Hand calculation from the equilibrium of the rail, the clip and the stop.
+  inputs:
+    lateral_force: 80.0 kN
+    wheel_load: 100.0 kN
+    rail_height: 150.0 mm
+    rail_base: 150.0 mm
+    bolt_to_rail: 40.0 mm
+    bolt_to_heel: 60.0 mm
+    clips_in_action: 2.0
+    friction: 0.0
+    bolts_per_clip: 2.0
+    stop_force: 120.0 kN
+    stop_height: 700.0 mm
+    stop_bolts: 8.0
+    stop_tension_bolts: 4.0
+    stop_lever: 420.0 mm
+  expect:
+    warnings:
+    - rail_tilts
+    results:
+      clip_side_force:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_uplift:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_bolt_tension:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_bolt_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_moment:
+        value: 0.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wheel_load_no_tilt:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stop_bolt_tension:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stop_bolt_shear:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stop_moment:
+        value: 84.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-8213-B1
+  title: No wheel load at all
+  kind: boundary
+  source: 'The full moment goes into the clip: U = H·h_R/b_R = 25 kN. Hand calculation from the equilibrium of the
+    rail, the clip and the stop.'
+  inputs:
+    lateral_force: 25.0 kN
+    wheel_load: 0.0 kN
+    rail_height: 120.0 mm
+    rail_base: 120.0 mm
+    bolt_to_rail: 30.0 mm
+    bolt_to_heel: 30.0 mm
+    clips_in_action: 1.0
+    friction: 0.0
+    bolts_per_clip: 1.0
+  expect:
+    warnings:
+    - rail_tilts
+    results:
+      clip_side_force:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_uplift:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_bolt_tension:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_bolt_shear:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      clip_moment:
+        value: 0.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wheel_load_no_tilt:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8213-R1
+  title: End stop without its lever
+  kind: reject
+  source: The lever is missing.
+  inputs:
+    lateral_force: 80.0 kN
+    wheel_load: 100.0 kN
+    rail_height: 150.0 mm
+    rail_base: 150.0 mm
+    bolt_to_rail: 40.0 mm
+    bolt_to_heel: 60.0 mm
+    clips_in_action: 2.0
+    friction: 0.0
+    bolts_per_clip: 2.0
+    stop_force: 120.0 kN
+    stop_height: 700.0 mm
+    stop_bolts: 8.0
+    stop_tension_bolts: 4.0
+  expect_error: missing_input
+- id: G-8213-R2
+  title: All bolts of the stop in tension
+  kind: reject
+  source: No bolt on the compression side.
+  inputs:
+    lateral_force: 80.0 kN
+    wheel_load: 100.0 kN
+    rail_height: 150.0 mm
+    rail_base: 150.0 mm
+    bolt_to_rail: 40.0 mm
+    bolt_to_heel: 60.0 mm
+    clips_in_action: 2.0
+    friction: 0.0
+    bolts_per_clip: 2.0
+    stop_force: 120.0 kN
+    stop_height: 700.0 mm
+    stop_bolts: 8.0
+    stop_tension_bolts: 8.0
+    stop_lever: 420.0 mm
+  expect_error: invalid_value

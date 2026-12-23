@@ -1,0 +1,242 @@
+calculation: mechanical/M-3116
+cases:
+- id: M-3116-H1
+  title: Thrust ball bearing 51210 at 2880 rpm
+  kind: hand_calculation
+  source: 'Equation 9.1 governs: 111 000/100·0.8² = 710.4 N, more than 111 N of equation 9.2.'
+  inputs:
+    bearing_kind: thrust_ball
+    static_load_rating:
+      value: 111
+      unit: kN
+    load:
+      value: 0.5
+      unit: kN
+    speed:
+      value: 2880
+      unit: rpm
+    limiting_speed:
+      value: 3600
+      unit: rpm
+  expect:
+    warnings:
+    - too_light
+    results:
+      minimum_load:
+        value: 710.4
+        unit: N
+        rel_tol: 1.0e-06
+      missing_load:
+        value: 210.4
+        unit: N
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.703828829
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3116-H2
+  title: Slow thrust ball bearing
+  kind: hand_calculation
+  source: 'Equation 9.2 governs: 111 000/1000 = 111 N.'
+  inputs:
+    bearing_kind: thrust_ball
+    static_load_rating:
+      value: 111
+      unit: kN
+    load:
+      value: 0.5
+      unit: kN
+    speed:
+      value: 600
+      unit: rpm
+    limiting_speed:
+      value: 3600
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      minimum_load:
+        value: 111.0
+        unit: N
+        rel_tol: 1.0e-06
+      missing_load:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      load_ratio:
+        value: 4.5045045
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3116-B1
+  title: Both equations equal
+  kind: boundary
+  source: At n/N_max = √0.1 both give C_0a/1000.
+  inputs:
+    bearing_kind: thrust_ball
+    static_load_rating:
+      value: 111
+      unit: kN
+    load:
+      value: 0.5
+      unit: kN
+    speed:
+      value: 1138.41995766
+      unit: rpm
+    limiting_speed:
+      value: 3600
+      unit: rpm
+  expect:
+    results:
+      minimum_load:
+        value: 111.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-3116-H3
+  title: Spherical thrust roller bearing
+  kind: hand_calculation
+  source: 'Equation 9.3: 1 350 000/1000 = 1350 N.'
+  inputs:
+    bearing_kind: spherical_thrust_roller
+    static_load_rating:
+      value: 1350
+      unit: kN
+    load:
+      value: 2
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      minimum_load:
+        value: 1350.0
+        unit: N
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 1.48148148
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3116-P1
+  title: Cylindrical roller bearing
+  kind: published
+  source: 'SKT130: P/C_0r above 0.0166 or C_0r/60. Rule of thumb 0.02·C.'
+  inputs:
+    bearing_kind: cylindrical_roller
+    static_load_rating:
+      value: 50
+      unit: kN
+    dynamic_load_rating:
+      value: 50.5
+      unit: kN
+    load:
+      value: 1
+      unit: kN
+  expect:
+    results:
+      minimum_load:
+        value: 830.0
+        unit: N
+        rel_tol: 0.005
+      rule_of_thumb_load:
+        value: 1010.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-3116-P2
+  title: Deep groove ball bearing
+  kind: published
+  source: 'SKT130: P/C_0r above 0.01. Rule of thumb 0.01·C.'
+  inputs:
+    bearing_kind: deep_groove_ball
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 0.1
+      unit: kN
+  expect:
+    warnings:
+    - too_light
+    results:
+      minimum_load:
+        value: 153.0
+        unit: N
+        rel_tol: 1.0e-06
+      rule_of_thumb_load:
+        value: 282.0
+        unit: N
+        rel_tol: 1.0e-06
+      missing_load:
+        value: 53.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-3116-B2
+  title: No load at all
+  kind: boundary
+  source: The preload has to carry the whole minimum load.
+  inputs:
+    bearing_kind: spherical_roller
+    static_load_rating:
+      value: 80
+      unit: kN
+    load:
+      value: 0
+      unit: kN
+  expect:
+    warnings:
+    - too_light
+    results:
+      minimum_load:
+        value: 800.0
+        unit: N
+        rel_tol: 1.0e-06
+      missing_load:
+        value: 800.0
+        unit: N
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-3116-H4
+  title: Thrust ball bearing above its limiting speed
+  kind: hand_calculation
+  source: 1110·1.25² N.
+  inputs:
+    bearing_kind: thrust_ball
+    static_load_rating:
+      value: 111
+      unit: kN
+    load:
+      value: 3
+      unit: kN
+    speed:
+      value: 4500
+      unit: rpm
+    limiting_speed:
+      value: 3600
+      unit: rpm
+  expect:
+    warnings:
+    - over_speed
+    results:
+      minimum_load:
+        value: 1734.375
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-3116-R1
+  title: Speed missing
+  kind: reject
+  source: Thrust ball bearings need the speed and the limiting speed.
+  inputs:
+    bearing_kind: thrust_ball
+    static_load_rating:
+      value: 111
+      unit: kN
+    load:
+      value: 0.5
+      unit: kN
+    limiting_speed:
+      value: 3600
+      unit: rpm
+  expect_error: missing_input

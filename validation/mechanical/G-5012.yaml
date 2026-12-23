@@ -1,0 +1,285 @@
+calculation: mechanical/G-5012
+cases:
+- id: G-5012-V1
+  title: Crane girder panel with wheel load
+  kind: hand_calculation
+  source: Bending, shear and local stress together.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1000 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    bending_stress: 140 MPa
+    shear: 500 kN
+    local_stress: 40 MPa
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.770059
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.424013
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_part:
+        value: 0.186047
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_critical_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5012-V2
+  title: Floor beam without local stress
+  kind: hand_calculation
+  source: Slenderness 100, so the spacing may reach 2.5 times the depth.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2400 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    bending_stress: 150 MPa
+    shear: 300 kN
+    local_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.559928
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.48675
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 0.0731781
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_critical_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 110.9
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5012-V3
+  title: Deep web that needs a longitudinal stiffener
+  kind: boundary
+  source: Free flange, slenderness above the limit, sum above 1.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: free
+    beam_type: simply_supported
+    bending_stress: 200 MPa
+    shear: 900 kN
+    local_stress: 30 MPa
+  expect:
+    warnings:
+    - longitudinal_stiffener_needed
+    - panel_unstable
+    results:
+      use:
+        value: 4.11136
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 2.34731
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 1.23575
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_part:
+        value: 0.528299
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_critical_stress:
+        value: 130.54
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 44.9784
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 56.786
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5012-V4
+  title: Web beyond every limit
+  kind: boundary
+  source: Slenderness 260 and spacing 2.2 times the depth.
+  inputs:
+    web_depth: 2600 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 5720 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    bending_stress: 60 MPa
+    shear: 300 kN
+    local_stress: 0 MPa
+  expect:
+    warnings:
+    - longitudinal_stiffener_needed
+    - spacing_outside_limits
+    - web_too_slender
+    results:
+      use:
+        value: 0.597119
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.299668
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 0.297451
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 11.5385
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_critical_stress:
+        value: 109.605
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 21.1563
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5012-V5
+  title: Pure shear
+  kind: cross_check
+  source: Without bending the sum is the square of the shear ratio.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1000 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    bending_stress: 0 MPa
+    shear: 700 kN
+    local_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.3136
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_part:
+        value: 0.3136
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_part:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 70.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_critical_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5012-V6
+  title: Compressed part deeper than the web
+  kind: reject
+  source: Wrong depth of the compressed part.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1000 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    bending_stress: 100 MPa
+    shear: 100 kN
+    local_stress: 0 MPa
+    compression_depth: 1100 mm
+  expect_error: invalid_value
+- id: G-5012-V7
+  title: Wheel load with far stiffeners
+  kind: reject
+  source: Local stress with a spacing of 2.4 times the depth.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2400 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    bending_stress: 100 MPa
+    shear: 100 kN
+    local_stress: 20 MPa
+  expect_error: out_of_scope

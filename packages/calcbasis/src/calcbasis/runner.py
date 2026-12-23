@@ -9,7 +9,7 @@ import math
 from collections.abc import Mapping
 from typing import Any
 
-from . import errors, units
+from . import editions, errors, units
 from ._version import DISCLAIMER, ENGINE_VERSION
 from .errors import CalcError
 from .model import MAX_LISTED_CHOICES, Calculation, Context, Param
@@ -368,8 +368,10 @@ def run(
             entry["symbol"] = out.symbol
         (intermediates if out.intermediate else results)[out.name] = entry
 
+    notice = editions.source_notice(calc.sources)
     return {
         "status": "ok",
+        **({"edition_notice": notice} if notice else {}),
         "calculation": {
             "id": calc.id,
             "name": calc.name,

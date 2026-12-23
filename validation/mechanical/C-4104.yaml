@@ -1,0 +1,292 @@
+calculation: mechanical/C-4104
+cases:
+- id: C-4104-V1
+  title: Moment of 300 kN·m on a side of 1.8 m
+  kind: hand_calculation
+  source: M/(0.9·f_y·h_0); 14 mm bars at 150 mm.
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 550.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    spread_side:
+      value: 1.8
+      unit: m
+    bar_diameter:
+      value: 14.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_steel:
+        value: 1683.50168
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_per_metre:
+        value: 935.278713
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 1620.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      provided_steel:
+        value: 1847.25648
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 91.1352431
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4104-V2
+  title: Short bars of a long footing
+  kind: hand_calculation
+  source: 'Sides 5 m and 2 m: ω = 2.5, λ = 1 − 2.5/6.'
+  inputs:
+    moment:
+      value: 700.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 550.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    spread_side:
+      value: 5.0
+      unit: m
+    bar_side:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - middle_band
+    - minimum_steel_governs
+    results:
+      side_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_share:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      band_steel:
+        value: 2625.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4104-V3
+  title: Smallest steel of a stepped footing
+  kind: hand_calculation
+  source: Width of the equal rectangle from the areas 3·0.45 and 1.4·0.4 m².
+  inputs:
+    moment:
+      value: 200.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 850.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    spread_side:
+      value: 3.0
+      unit: m
+    section: stepped
+    top_width:
+      value: 1.4
+      unit: m
+    upper_depth:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      equivalent_width:
+        value: 2.24705882
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 3033.52941
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4104-V4
+  title: Smallest steel of a sloped footing
+  kind: hand_calculation
+  source: Width of the equal rectangle from the area of a rectangle and a trapezoid.
+  inputs:
+    moment:
+      value: 900.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 650.0
+      unit: mm
+    height:
+      value: 700.0
+      unit: mm
+    spread_side:
+      value: 2.4
+      unit: m
+    section: sloped
+    top_width:
+      value: 0.7
+      unit: m
+    upper_depth:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_width:
+        value: 1.94230769
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 2039.42308
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4104-B1
+  title: Side ratio of exactly 3
+  kind: boundary
+  source: λ = 0.5.
+  inputs:
+    moment:
+      value: 900.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 550.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    spread_side:
+      value: 6.0
+      unit: m
+    bar_side:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - middle_band
+    results:
+      band_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4104-B2
+  title: Moment that needs just the smallest steel
+  kind: boundary
+  source: M = 0.9·360·550·1620 N·mm.
+  inputs:
+    moment:
+      value: 288.684
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 550.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    spread_side:
+      value: 1.8
+      unit: m
+  expect:
+    results:
+      steel_by_moment:
+        value: 1620.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      required_steel:
+        value: 1620.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4104-W1
+  title: Thin bars, wide apart
+  kind: hand_calculation
+  source: 8 mm at 250 mm give 201 mm²/m.
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 550.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    spread_side:
+      value: 1.8
+      unit: m
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    bar_spacing:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - too_little_steel
+    - bar_rules
+    results:
+      provided_steel:
+        value: 361.911474
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4104-R1
+  title: Spacing without a diameter
+  kind: reject
+  source: Both are needed.
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+    effective_depth:
+      value: 550.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    spread_side:
+      value: 1.8
+      unit: m
+    bar_spacing:
+      value: 150.0
+      unit: mm
+  expect_error: missing_input

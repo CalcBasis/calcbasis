@@ -1,0 +1,119 @@
+calculation: mechanical/D-2402
+cases:
+- id: D-2402-V1
+  title: One pass is too thin
+  kind: hand_calculation
+  source: 'The perimeter is 0.1 m per tube, 20 m in all: 10 kg/s give 0.5 at the top and 7.5 kg/s give 0.375 at the bottom.
+    10 kg/s are needed there.'
+  inputs:
+    liquid_flow: 36000 kg/h
+    evaporation: 9000 kg/h
+    tube_count: 200
+    tube_id: 31.8309886183791 mm
+    least_wetting: 0.5 kg/(m*s)
+  expect:
+    warnings:
+    - dry_tubes
+    results:
+      top_wetting:
+        value: 0.5
+        unit: kg/(m*s)
+        rel_tol: 1.0e-06
+      bottom_wetting:
+        value: 0.375
+        unit: kg/(m*s)
+        rel_tol: 1.0e-06
+      wetting_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_passes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      recirculation:
+        value: 9000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      greatest_tubes:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2402-V2
+  title: Two passes
+  kind: hand_calculation
+  source: 'Twice the flow per perimeter: 0.75 kg/(m·s), 4 x 0.75/0.002 = 1500.'
+  inputs:
+    liquid_flow: 36000 kg/h
+    evaporation: 9000 kg/h
+    tube_count: 200
+    tube_id: 31.8309886183791 mm
+    least_wetting: 0.5 kg/(m*s)
+    passes: 2
+    viscosity: 2 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      tubes_per_pass:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_wetting:
+        value: 0.75
+        unit: kg/(m*s)
+        rel_tol: 1.0e-06
+      recirculation:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      film_reynolds:
+        value: 1500.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2402-B1
+  title: Just wetted
+  kind: boundary
+  source: With 0.375 kg/(m·s) the single pass is enough.
+  inputs:
+    liquid_flow: 36000 kg/h
+    evaporation: 9000 kg/h
+    tube_count: 200
+    tube_id: 31.8309886183791 mm
+    least_wetting: 0.375 kg/(m*s)
+  expect:
+    results:
+      wetting_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_passes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      greatest_tubes:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2402-R1
+  title: More vapour than feed
+  kind: reject
+  source: Exchanged flows.
+  inputs:
+    liquid_flow: 36000 kg/h
+    evaporation: 40000 kg/h
+    tube_count: 200
+    tube_id: 31.8309886183791 mm
+    least_wetting: 0.5 kg/(m*s)
+  expect_error: invalid_value
+- id: D-2402-R2
+  title: More passes than tubes
+  kind: reject
+  source: One tube per pass is the limit.
+  inputs:
+    liquid_flow: 36000 kg/h
+    evaporation: 9000 kg/h
+    tube_count: 200
+    tube_id: 31.8309886183791 mm
+    least_wetting: 0.5 kg/(m*s)
+    passes: 300
+  expect_error: out_of_scope

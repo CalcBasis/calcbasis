@@ -1,0 +1,451 @@
+calculation: mechanical/M-3207
+cases:
+- id: M-3207-P1
+  title: Bearing 6207 with normal load
+  kind: published
+  source: 'NSK, 5.1.1: no correction for ball bearings from C/P = 13 on and up to F_a/F_r = 0.2. Factor 2.5 for
+    high speed.'
+  inputs:
+    bearing_kind: deep_groove_ball
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.5
+      unit: kN
+    axial_load:
+      value: 0.2
+      unit: kN
+    radial_load:
+      value: 1.1
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      corrected_speed:
+        value: 13000.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      load_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_speed_limit:
+        value: 32500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 0.1605
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_speed_factor:
+        value: 0.105
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3207-P2
+  title: Ball bearing at C/P = 8
+  kind: published
+  source: 'NSK, figure 5.1: the curve of ball bearings reads 0.86 at C/P = 8.'
+  inputs:
+    bearing_kind: deep_groove_ball
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 3.525
+      unit: kN
+  expect:
+    results:
+      load_correction:
+        value: 0.86
+        unit: '1'
+        rel_tol: 0.006
+      corrected_speed:
+        value: 11180.0
+        unit: rpm
+        rel_tol: 0.006
+- id: M-3207-P3
+  title: Spherical roller bearing at C/P = 8
+  kind: published
+  source: 'NSK, figure 5.1: the curve crosses 0.9 at C/P = 8.'
+  inputs:
+    bearing_kind: spherical_roller
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 3.525
+      unit: kN
+  expect:
+    results:
+      load_correction:
+        value: 0.9
+        unit: '1'
+        rel_tol: 0.002
+      high_speed_limit:
+        value: 17550.0
+        unit: rpm
+        rel_tol: 0.002
+- id: M-3207-P4
+  title: Tapered roller bearing with axial load
+  kind: published
+  source: 'NSK, figure 5.2: the curve of tapered roller bearings ends at 0.60 for F_a/F_r = 2; figure 5.1 ends at
+    1.0 for C/P = 15.'
+  inputs:
+    bearing_kind: tapered_roller
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.88
+      unit: kN
+    axial_load:
+      value: 2
+      unit: kN
+    radial_load:
+      value: 1
+      unit: kN
+  expect:
+    results:
+      axial_correction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 0.002
+      load_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_speed:
+        value: 7800.0
+        unit: rpm
+        rel_tol: 0.002
+- id: M-3207-H1
+  title: Both corrections between the points
+  kind: hand_calculation
+  source: 'C/P = 6.5: (0.698 + 0.761)/2. F_a/F_r = 0.9: (0.725 + 0.687)/2. Then the limit of the grease, 0.5 million.'
+  inputs:
+    bearing_kind: tapered_roller
+    speed:
+      value: 7000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 4.33846153846
+      unit: kN
+    axial_load:
+      value: 2.7
+      unit: kN
+    radial_load:
+      value: 3
+      unit: kN
+    speed_factor_limit:
+      value: 0.5
+      unit: '1'
+  expect:
+    warnings:
+    - too_fast
+    results:
+      load_correction:
+        value: 0.7295
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_correction:
+        value: 0.706
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_speed:
+        value: 6695.351
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 1.04550157
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_factor_utilization:
+        value: 0.749
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3207-H2
+  title: Fast, but below the limit
+  kind: hand_calculation
+  source: 11 000 of 13 000 rpm is more than 70 %.
+  inputs:
+    bearing_kind: deep_groove_ball
+    speed:
+      value: 11000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.5
+      unit: kN
+    speed_factor_limit:
+      value: 0.4
+      unit: '1'
+  expect:
+    warnings:
+    - fast
+    - factor_too_high
+    results:
+      speed_utilization:
+        value: 0.846153846
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_factor_utilization:
+        value: 1.47125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3207-H3
+  title: Above every limit
+  kind: hand_calculation
+  source: 'Angular contact bearing: 1.5·13 000 = 19 500 rpm.'
+  inputs:
+    bearing_kind: angular_contact_ball
+    speed:
+      value: 20000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.5
+      unit: kN
+    axial_load:
+      value: 1
+      unit: kN
+    radial_load:
+      value: 1
+      unit: kN
+  expect:
+    warnings:
+    - far_too_fast
+    results:
+      axial_correction:
+        value: 0.993
+        unit: '1'
+        rel_tol: 1.0e-06
+      high_speed_limit:
+        value: 19363.5
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-3207-B1
+  title: Heaviest load of the chart
+  kind: boundary
+  source: 'C/P = 5: 0.627 for a cylindrical roller bearing.'
+  inputs:
+    bearing_kind: cylindrical_roller
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 5.64
+      unit: kN
+  expect:
+    results:
+      load_correction:
+        value: 0.627
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3207-R1
+  title: Load too heavy for the chart
+  kind: reject
+  source: C/P = 4.
+  inputs:
+    bearing_kind: deep_groove_ball
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 7.05
+      unit: kN
+  expect_error: out_of_scope
+- id: M-3207-R2
+  title: Axial load on a cylindrical roller bearing
+  kind: reject
+  source: The chart has no curve for it.
+  inputs:
+    bearing_kind: cylindrical_roller
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.5
+      unit: kN
+    axial_load:
+      value: 1
+      unit: kN
+    radial_load:
+      value: 1
+      unit: kN
+  expect_error: out_of_scope
+- id: M-3207-R3
+  title: Axial load without the radial load
+  kind: reject
+  source: The ratio needs both.
+  inputs:
+    bearing_kind: deep_groove_ball
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.5
+      unit: kN
+    axial_load:
+      value: 1
+      unit: kN
+  expect_error: missing_input
+- id: M-3207-R4
+  title: Diameters mixed up
+  kind: reject
+  source: The bore is larger than the outside diameter.
+  inputs:
+    bearing_kind: deep_groove_ball
+    speed:
+      value: 3000
+      unit: rpm
+    limiting_speed:
+      value: 13000
+      unit: rpm
+    bore:
+      value: 80
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    dynamic_load_rating:
+      value: 28.2
+      unit: kN
+    load:
+      value: 1.5
+      unit: kN
+  expect_error: invalid_value

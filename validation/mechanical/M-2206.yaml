@@ -1,0 +1,354 @@
+calculation: mechanical/M-2206
+cases:
+- id: M-2206-P1
+  title: Pressure on a form A key
+  kind: published
+  source: 'Exam with solutions, Maschinenelemente 1, TU Dortmund, winter 2010/11, E-WN 1: 324 N·m, d = 30 mm, bearing
+    length 72 mm; key 8 x 7 with 3 mm in the hub: p = 100 MPa.'
+  inputs:
+    torque:
+      value: 324
+      unit: N*m
+    shaft_diameter:
+      value: 30
+      unit: mm
+    key_width:
+      value: 8
+      unit: mm
+    key_height:
+      value: 7
+      unit: mm
+    key_length:
+      value: 80
+      unit: mm
+    contact_height:
+      value: 3
+      unit: mm
+  expect:
+    warnings:
+    - long_key
+    results:
+      pressure:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2206-P2
+  title: Length of a form A key
+  kind: published
+  source: 'Exam with solutions, Maschinenelemente 1, TU Dortmund, summer 2010: 200 N·m, d = 40 mm, key 12 x 8 with
+    3 mm in the hub, 90 MPa allowed: bearing length 37.04 mm, overall 49.04 mm.'
+  inputs:
+    torque:
+      value: 200
+      unit: N*m
+    shaft_diameter:
+      value: 40
+      unit: mm
+    key_width:
+      value: 12
+      unit: mm
+    key_height:
+      value: 8
+      unit: mm
+    key_length:
+      value: 50
+      unit: mm
+    contact_height:
+      value: 3
+      unit: mm
+    hub_strength:
+      value: 135
+      unit: MPa
+  expect:
+    results:
+      hub_allowable:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_key_length:
+        value: 49.04
+        unit: mm
+        rel_tol: 0.0001
+- id: M-2206-H1
+  title: Steel shaft in a cast iron hub
+  kind: hand_calculation
+  source: '600 N·m, K_A = 1.25, key 14 x 9 x 70: h'' = 4.05 mm, l'' = 56 mm. Shaft 430/1.5, key 355/1.5, hub 250/2
+    MPa; peak torque 1000 N·m.'
+  inputs:
+    torque:
+      value: 600
+      unit: N*m
+    application_factor: 1.25
+    peak_torque:
+      value: 1000
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+    shaft_strength:
+      value: 430
+      unit: MPa
+    key_strength:
+      value: 355
+      unit: MPa
+    hub_strength:
+      value: 250
+      unit: MPa
+    hub_material: brittle
+  expect:
+    warnings:
+    - key_overloaded
+    results:
+      pressure:
+        value: 132.275132
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_allowable:
+        value: 286.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      key_allowable:
+        value: 236.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_allowable:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.05820106
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 567.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_key_length:
+        value: 73.2592593
+        unit: mm
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 176.366843
+        unit: MPa
+        rel_tol: 1.0e-06
+      peak_utilization:
+        value: 1.41093474
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_torque:
+        value: 750.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2206-H2
+  title: Two keys
+  kind: hand_calculation
+  source: Two keys count as 2·0.75 = 1.5.
+  inputs:
+    torque:
+      value: 600
+      unit: N*m
+    application_factor: 1.25
+    key_count: 2
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+    hub_strength:
+      value: 250
+      unit: MPa
+    hub_material: brittle
+  expect:
+    results:
+      pressure:
+        value: 88.1834215
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.705467372
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2206-X1
+  title: Capacity put back in
+  kind: cross_check
+  source: With the torque capacity as torque the use is exactly 1 and the length needed is the length given.
+  inputs:
+    torque:
+      value: 567.0
+      unit: N*m
+    application_factor: 1.25
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+    hub_strength:
+      value: 250
+      unit: MPa
+    hub_material: brittle
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_key_length:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2206-X2
+  title: Same key as in M-2205
+  kind: cross_check
+  source: With half the key height as contact height both calculations give p = 2·T/(d·h/2·l').
+  inputs:
+    torque:
+      value: 600
+      unit: N*m
+    contact_height:
+      value: 4.5
+      unit: mm
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+  expect:
+    results:
+      pressure:
+        value: 95.2380952
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2206-B1
+  title: Square key
+  kind: boundary
+  source: Form B bears over the whole length.
+  inputs:
+    torque:
+      value: 600
+      unit: N*m
+    key_ends: square
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+  expect:
+    results:
+      pressure:
+        value: 84.6560847
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 70.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2206-B2
+  title: Uneven load
+  kind: boundary
+  source: K_λ = 1.5 raises the pressure by half.
+  inputs:
+    torque:
+      value: 600
+      unit: N*m
+    distribution_factor: 1.5
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+  expect:
+    results:
+      pressure:
+        value: 158.730159
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2206-R1
+  title: Key with no straight part
+  kind: reject
+  source: Length equal to the width.
+  inputs:
+    torque:
+      value: 10
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 14
+      unit: mm
+  expect_error: invalid_value
+- id: M-2206-R2
+  title: Key wider than the shaft
+  kind: reject
+  source: 60 on 50 mm.
+  inputs:
+    torque:
+      value: 10
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 60
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 140
+      unit: mm
+  expect_error: out_of_scope

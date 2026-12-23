@@ -1,0 +1,137 @@
+calculation: mechanical/D-3011
+cases:
+- id: D-3011-V1
+  title: Hydrate and dry salt
+  kind: cross_check
+  source: The four points were made from two lines that meet at 32.4 °C and 0.5 kg/kg.
+  inputs:
+    temperature: 25 degC
+    first_temperature_1: 15 degC
+    first_solubility_1: 0.15275578638173162
+    first_temperature_2: 30 degC
+    first_solubility_2: 0.428010050591063
+    second_temperature_1: 40 degC
+    second_solubility_1: 0.480531900931505
+    second_temperature_2: 60 degC
+    second_solubility_2: 0.4366099193744896
+  expect:
+    no_warnings: true
+    results:
+      transition_temperature:
+        value: 32.4
+        unit: degC
+        rel_tol: 1.0e-06
+      transition_solubility:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_solubility:
+        value: 0.307117422
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_solubility:
+        value: 0.520725445
+        unit: '1'
+        rel_tol: 1.0e-06
+      stable_form:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_ratio:
+        value: 1.69552558
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3011-V2
+  title: Above the transition
+  kind: cross_check
+  source: The other form is less soluble now.
+  inputs:
+    temperature: 50 degC
+    first_temperature_1: 15 degC
+    first_solubility_1: 0.15275578638173162
+    first_temperature_2: 30 degC
+    first_solubility_2: 0.428010050591063
+    second_temperature_1: 40 degC
+    second_solubility_1: 0.480531900931505
+    second_temperature_2: 60 degC
+    second_solubility_2: 0.4366099193744896
+  expect:
+    no_warnings: true
+    results:
+      stable_form:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_ratio:
+        value: 3.18552193
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3011-B1
+  title: At the transition
+  kind: boundary
+  source: Both dissolve alike.
+  inputs:
+    temperature: 32.4 degC
+    first_temperature_1: 15 degC
+    first_solubility_1: 0.15275578638173162
+    first_temperature_2: 30 degC
+    first_solubility_2: 0.428010050591063
+    second_temperature_1: 40 degC
+    second_solubility_1: 0.480531900931505
+    second_temperature_2: 60 degC
+    second_solubility_2: 0.4366099193744896
+  expect:
+    results:
+      driving_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_solubility:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3011-R1
+  title: Same line twice
+  kind: reject
+  source: The forms cannot be told apart.
+  inputs:
+    temperature: 25 degC
+    first_temperature_1: 15 degC
+    first_solubility_1: 0.15275578638173162
+    first_temperature_2: 30 degC
+    first_solubility_2: 0.428010050591063
+    second_temperature_1: 15 degC
+    second_solubility_1: 0.15275578638173162
+    second_temperature_2: 30 degC
+    second_solubility_2: 0.428010050591063
+  expect_error: out_of_scope
+- id: D-3011-R2
+  title: One temperature twice
+  kind: reject
+  source: No line through one point.
+  inputs:
+    temperature: 25 degC
+    first_temperature_1: 15 degC
+    first_solubility_1: 0.15275578638173162
+    first_temperature_2: 15 degC
+    first_solubility_2: 0.428010050591063
+    second_temperature_1: 40 degC
+    second_solubility_1: 0.480531900931505
+    second_temperature_2: 60 degC
+    second_solubility_2: 0.4366099193744896
+  expect_error: invalid_value
+- id: D-3011-R3
+  title: No crossing
+  kind: reject
+  source: The second form is ten times as soluble at both points.
+  inputs:
+    temperature: 25 degC
+    first_temperature_1: 15 degC
+    first_solubility_1: 0.15275578638173162
+    first_temperature_2: 30 degC
+    first_solubility_2: 0.428010050591063
+    second_temperature_1: 15 degC
+    second_solubility_1: 1.5275578638173162
+    second_temperature_2: 30 degC
+    second_solubility_2: 4.322901510969737
+  expect_error: out_of_scope

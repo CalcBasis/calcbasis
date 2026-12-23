@@ -1,0 +1,397 @@
+calculation: mechanical/G-7208
+cases:
+- id: G-7208-V1
+  title: Tapered rafter end
+  kind: hand_calculation
+  source: Web 900 to 600 mm deep, 6 mm thick, bending with some compression.
+  inputs:
+    large_web_depth: 900 mm
+    web_thickness: 6 mm
+    large_stress: 250 MPa
+    small_stress: -180 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 1500 mm
+    stiffened: 'yes'
+    stress_basis: yield
+    small_web_depth: 600 mm
+    shear: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 278.451
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_width:
+        value: 111.38
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_width:
+        value: 167.07
+        unit: mm
+        rel_tol: 1.0e-05
+      lost_width:
+        value: 157.596
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 346.389
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.577385
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      width_factor:
+        value: 0.63858
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.31112
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.75537
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 0.484984
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_factor:
+        value: 0.755797
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 17.3892
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 8.05756
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7208-V2
+  title: Straight web in bending
+  kind: cross_check
+  source: Without taper the reduction factor is 1 and the buckling coefficient for pure bending is 23.9.
+  inputs:
+    large_web_depth: 800 mm
+    web_thickness: 6 mm
+    large_stress: 200 MPa
+    small_stress: -200 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 1600 mm
+    stiffened: 'yes'
+    stress_basis: yield
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 279.451
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_width:
+        value: 111.781
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_width:
+        value: 167.671
+        unit: mm
+        rel_tol: 1.0e-05
+      lost_width:
+        value: 120.549
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 406.424
+        unit: kN
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 0.698628
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.19281
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.75903
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 0.483838
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 23.9046
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 6.34
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7208-V3
+  title: Column web compressed over its full depth
+  kind: hand_calculation
+  source: Slenderness with the actual stress.
+  inputs:
+    large_web_depth: 700 mm
+    web_thickness: 6 mm
+    large_stress: 150 MPa
+    small_stress: 60 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 600 mm
+    stiffened: 'yes'
+    stress_basis: actual
+    small_web_depth: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 398.81
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_width:
+        value: 173.396
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_width:
+        value: 225.414
+        unit: mm
+        rel_tol: 1.0e-05
+      lost_width:
+        value: 151.19
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 398.203
+        unit: kN
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 0.725109
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.14641
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.1545
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 0.752616
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_factor:
+        value: 0.719853
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.6852
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 11.2683
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7208-V4
+  title: Shear above the strength
+  kind: boundary
+  source: No stiffeners and a large shear.
+  inputs:
+    large_web_depth: 1000 mm
+    web_thickness: 6 mm
+    large_stress: 220 MPa
+    small_stress: -150 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 2500 mm
+    stiffened: 'no'
+    stress_basis: yield
+    small_web_depth: 700 mm
+    shear: 600 kN
+  expect:
+    warnings:
+    - shear_too_large
+    results:
+      effective_width:
+        value: 279.289
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_width:
+        value: 111.716
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_width:
+        value: 167.574
+        unit: mm
+        rel_tol: 1.0e-05
+      lost_width:
+        value: 226.116
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 290.327
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 2.06663
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 441.638
+        unit: kN
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 0.552604
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.52155
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 2.25004
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 0.363325
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_factor:
+        value: 0.761033
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 16.5848
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 6.05446
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7208-V5
+  title: Stocky web
+  kind: boundary
+  source: The whole compressed part works.
+  inputs:
+    large_web_depth: 300 mm
+    web_thickness: 10 mm
+    large_stress: 100 MPa
+    small_stress: -80 MPa
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    panel_length: 600 mm
+    stiffened: 'yes'
+    stress_basis: yield
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 166.667
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_width:
+        value: 66.6667
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      lost_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shear_strength:
+        value: 375.0
+        unit: kN
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.243853
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 0.322014
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 19.1679
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 6.34
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7208-V6
+  title: Panel longer than three depths
+  kind: reject
+  source: Length 4 times the depth.
+  inputs:
+    large_web_depth: 500 mm
+    web_thickness: 6 mm
+    large_stress: 100 MPa
+    small_stress: -80 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 2000 mm
+    stiffened: 'yes'
+    stress_basis: yield
+    small_web_depth: 400 mm
+  expect_error: out_of_scope
+- id: G-7208-V7
+  title: Tension larger than compression
+  kind: reject
+  source: The first stress is not the largest.
+  inputs:
+    large_web_depth: 500 mm
+    web_thickness: 6 mm
+    large_stress: 100 MPa
+    small_stress: -130 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 1400 mm
+    stiffened: 'yes'
+    stress_basis: yield
+    small_web_depth: 400 mm
+  expect_error: invalid_value
+- id: G-7208-V8
+  title: Ends swapped
+  kind: reject
+  source: Small end deeper than the large end.
+  inputs:
+    large_web_depth: 500 mm
+    web_thickness: 6 mm
+    large_stress: 100 MPa
+    small_stress: -80 MPa
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    panel_length: 1400 mm
+    stiffened: 'yes'
+    stress_basis: yield
+    small_web_depth: 600 mm
+  expect_error: invalid_value

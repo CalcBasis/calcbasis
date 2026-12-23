@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import generatedJson from '../data/generated.json';
-import { calculations, groups, shortId, calcUrl, isOpen, plainSymbol } from '../lib/catalog';
+import { calculations, groups, shortId, calcUrl, isOpen, oldEdition, plainSymbol } from '../lib/catalog';
 
 /**
  * The documents behind the search box on /calculations/. The browser builds the index from them
@@ -31,6 +31,7 @@ export const GET: APIRoute = () => {
     r: [...new Set((c.sources ?? []).map((s) => s.title.split(/[,:(]| — /)[0].trim().slice(0, 80)))].join(' · '),
     u: calcUrl(c) ?? null,
     t: isOpen(c) ? 'open' : 'cloud',
+    old: oldEdition(c),
     rel: c.related,
   }));
   return new Response(JSON.stringify(docs), { headers: { 'Content-Type': 'application/json; charset=utf-8' } });

@@ -1,0 +1,86 @@
+calculation: mechanical/D-1104
+cases:
+- id: D-1104-V1
+  title: Air of 20 °C and 50 %
+  kind: hand_calculation
+  source: 'By hand: A = 380.2, K = 0.81863, K_1 = 5.961, K_2 = 2.607, K·φ = 0.40931; the two parts are 0.6930 and 1.2653
+    times 18/380.2.'
+  inputs:
+    air_temperature: 20 degC
+    relative_humidity: 0.5
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_moisture:
+        value: 0.09271
+        unit: '1'
+        rel_tol: 0.0001
+- id: D-1104-V2
+  title: Humidity for a moisture of 8 %
+  kind: cross_check
+  source: The sorbed water is y·d ln Z/dy of the function Z = (1 + K_1·y + K_1·K_2·y²)/(1 - y); the derivative is taken
+    by differences.
+  inputs:
+    air_temperature: 60 degC
+    relative_humidity: 0.8
+    wanted_moisture: 0.08
+  expect:
+    no_warnings: true
+    results:
+      equilibrium_moisture:
+        value: 0.135610873
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_humidity:
+        value: 0.52416
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: D-1104-B1
+  title: Dry air
+  kind: boundary
+  source: Air without water dries the wood fully.
+  inputs:
+    air_temperature: 100 degC
+    relative_humidity: 0
+  expect:
+    results:
+      equilibrium_moisture:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      water_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-1104-B2
+  title: Nearly saturated air
+  kind: boundary
+  source: The relation is stretched here.
+  inputs:
+    air_temperature: 20 degC
+    relative_humidity: 0.98
+  expect:
+    warnings:
+    - wet_air
+    results:
+      equilibrium_moisture:
+        value: 0.26641734
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1104-R1
+  title: More than the air can give
+  kind: reject
+  source: Wood of 50 % moisture is above the fibre saturation.
+  inputs:
+    air_temperature: 20 degC
+    relative_humidity: 0.5
+    wanted_moisture: 0.5
+  expect_error: out_of_scope
+- id: D-1104-R2
+  title: Too hot
+  kind: reject
+  source: The constants end near 115 °C.
+  inputs:
+    air_temperature: 150 degC
+    relative_humidity: 0.5
+  expect_error: out_of_scope

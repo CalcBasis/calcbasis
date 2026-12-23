@@ -1,0 +1,109 @@
+calculation: mechanical/D-3101
+cases:
+- id: D-3101-V1
+  title: Published nucleation data
+  kind: published
+  source: Radius 0.932 nm, 28.35 mJ/m², 326.02 K and 6.4e32 give a barrier of 62.1 kJ/mol and 7.12e22 nuclei per m³ and
+    s in the article; the supersaturation is set to give the radius for 200 cm³/mol.
+  inputs:
+    supersaturation_ratio: 89.00394628209504
+    temperature: 52.87 degC
+    interfacial_energy: 28.35 mJ/m**2
+    molar_volume: 200 cm**3/mol
+    rate_constant: 6.4e32 1/(m**3*s)
+  expect:
+    no_warnings: true
+    results:
+      critical_radius:
+        value: 0.932
+        unit: nm
+        rel_tol: 1.0e-06
+      barrier:
+        value: 62.1
+        unit: kJ/mol
+        rel_tol: 0.002
+      nucleation:
+        value: 7.12e+22
+        unit: 1/(m**3*s)
+        rel_tol: 0.03
+- id: D-3101-V2
+  title: Salt with two ions
+  kind: cross_check
+  source: The greatest work of a growing sphere is searched in steps of 0.0001 nm; the metastable ratio by bisection.
+  inputs:
+    supersaturation_ratio: 5
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    ion_count: 2
+    rate_constant: 1e35 1/(m**3*s)
+  expect:
+    no_warnings: true
+    results:
+      critical_radius:
+        value: 0.6015
+        unit: nm
+        rel_tol: 0.0003
+      barrier_over_kt:
+        value: 14.7287716
+        unit: '1'
+        rel_tol: 1.0e-06
+      log_rate:
+        value: 28.6033758
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_units:
+        value: 9.14945354
+        unit: '1'
+        rel_tol: 0.001
+      metastable_ratio:
+        value: 2.12947648
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3101-B1
+  title: Foreign surface with a tenth of the barrier
+  kind: boundary
+  source: Same radius, a tenth of the work.
+  inputs:
+    supersaturation_ratio: 5
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    ion_count: 2
+    rate_constant: 1e35 1/(m**3*s)
+    contact_factor: 0.1
+  expect:
+    results:
+      barrier_over_kt:
+        value: 1.47287716
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_radius:
+        value: 0.6015
+        unit: nm
+        rel_tol: 0.0003
+- id: D-3101-R1
+  title: Saturated solution
+  kind: reject
+  source: No driving force.
+  inputs:
+    supersaturation_ratio: 1
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    ion_count: 2
+    rate_constant: 1e35 1/(m**3*s)
+  expect_error: out_of_scope
+- id: D-3101-R2
+  title: No barrier
+  kind: reject
+  source: The theory ends.
+  inputs:
+    supersaturation_ratio: 5
+    temperature: 25 degC
+    interfacial_energy: 40 mJ/m**2
+    molar_volume: 60 cm**3/mol
+    ion_count: 2
+    rate_constant: 1e35 1/(m**3*s)
+    contact_factor: 0
+  expect_error: out_of_scope

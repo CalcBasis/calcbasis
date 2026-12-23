@@ -1,0 +1,15 @@
+---
+/** End of a board before and after drying. Slots: b1, b2 (width), db (change), X1, X2 (moisture). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A moist board and the narrower dry board below it.">
+  <Defs />
+
+  <rect x="60" y="50" width="300" height="48" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><rect x="60" y="146" width="262" height="42" fill="#e9dfc4" stroke="#14232b" stroke-width="2" />
+  <g fill="none" stroke="#8a7a4a" stroke-width="1"><path d="M70 98 Q100 66 150 50" /><path d="M106 98 Q136 66 180 50" /><path d="M142 98 Q172 66 210 50" /><path d="M178 98 Q208 66 240 50" /><path d="M214 98 Q244 66 270 50" /><path d="M250 98 Q280 66 300 50" /><path d="M70 188 Q96 160 140 146" /><path d="M101 188 Q127 160 166 146" /><path d="M132 188 Q158 160 192 146" /><path d="M163 188 Q189 160 218 146" /><path d="M194 188 Q220 160 244 146" /><path d="M225 188 Q251 160 270 146" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="62" y1="34" x2="358" y2="34" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="62" y1="206" x2="320" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="360" y1="100" x2="360" y2="196" stroke-dasharray="4 4" /><line x1="324" y1="168" x2="358" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b1} x={210} y={26} anchor="middle" /><Sym s={l.b2} x={190} y={228} anchor="middle" /><Sym s={l.db} x={368} y={173} /><Sym s={l.X1} x={372} y={80} /><Sym s={l.X2} x={26} y={172} /></g>
+</svg>

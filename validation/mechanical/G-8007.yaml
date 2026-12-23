@@ -1,0 +1,184 @@
+calculation: mechanical/G-8007
+cases:
+- id: G-8007-V1
+  title: Angle over a 2.4 m opening
+  kind: published
+  source: 'Technical Note 31B, Table 1: angle 6 x 3 1/2 x 3/8 in over 8 ft carries 638 lb/ft plus its own 11.7 lb/ft,
+    governed by deflection. The load at the limit here is 9.48 kN/m, 649 lb/ft.'
+  inputs:
+    clear_span: 2438.4 mm
+    load: 9.4817 kN/m
+    second_moment: 536.938 cm^4
+    elastic_modulus: 199948 MPa
+  expect:
+    warnings:
+    - deflection_exceeded
+    results:
+      use:
+        value: 1.00035
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 4.0654
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 4.064
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 537.123
+        unit: cm**4
+        rel_tol: 1.0e-05
+      load_at_limit:
+        value: 9.47843
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 11.5601
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8007-V2
+  title: Long shelf beam
+  kind: hand_calculation
+  source: Above 4.57 m the limit of 0.3 in governs.
+  inputs:
+    clear_span: 6000 mm
+    load: 8 kN/m
+    second_moment: 6500 cm^4
+    elastic_modulus: 200000.0 MPa
+    toe_movement: 1.0 mm
+  expect:
+    warnings:
+    - deflection_exceeded
+    results:
+      use:
+        value: 1.36281
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 10.3846
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 7.62
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 8858.27
+        unit: cm**4
+        rel_tol: 1.0e-05
+      load_at_limit:
+        value: 5.87022
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 0.629921
+        unit: '1'
+        rel_tol: 1.0e-05
+      reaction:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8007-V3
+  title: Lintel with bearing check
+  kind: hand_calculation
+  source: Bearing longer than the least 76 mm.
+  inputs:
+    clear_span: 1800 mm
+    load: 20 kN/m
+    second_moment: 600 cm^4
+    elastic_modulus: 200000.0 MPa
+    bearing_width: 89 mm
+    masonry_stress: 1.2 MPa
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.759375
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.27813
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 455.625
+        unit: cm**4
+        rel_tol: 1.0e-05
+      load_at_limit:
+        value: 26.3374
+        unit: kN/m
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 168.539
+        unit: mm
+        rel_tol: 1.0e-05
+      reaction:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8007-V4
+  title: Too soft and twisted
+  kind: boundary
+  source: Deflection and twist above their limits, least bearing length.
+  inputs:
+    clear_span: 3000 mm
+    load: 6 kN/m
+    second_moment: 250 cm^4
+    elastic_modulus: 200000.0 MPa
+    toe_movement: 2.5 mm
+    bearing_width: 89 mm
+    masonry_stress: 2 MPa
+  expect:
+    warnings:
+    - deflection_exceeded
+    - rotation_exceeded
+    results:
+      use:
+        value: 2.53125
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 12.6562
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 632.812
+        unit: cm**4
+        rel_tol: 1.0e-05
+      load_at_limit:
+        value: 2.37037
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 1.5748
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 76.2
+        unit: mm
+        rel_tol: 1.0e-05
+      reaction:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-8007-V5
+  title: Bearing width missing
+  kind: reject
+  source: The masonry stress needs the width of the leg.
+  inputs:
+    clear_span: 1800 mm
+    load: 20 kN/m
+    second_moment: 600 cm^4
+    elastic_modulus: 200000.0 MPa
+    masonry_stress: 1.2 MPa
+  expect_error: missing_input

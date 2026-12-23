@@ -4671,6 +4671,342 @@ _PLANNED = (
         keywords=("minimum hopper outlet size", "arching dimension Jenike", "critical outlet diameter bulk solid", "flow function flow factor intersection", "rat-hole diameter funnel flow silo", "料斗最小卸料口", "料仓防结拱", "粉体卸料口尺寸", "流动函数 流动因数",),
         related=("mechanical/T-9301", "mechanical/T-9302", "mechanical/T-9303",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1312",
+        name="Fatigue strength of a notched part by the FKM nominal stress method",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Endurance limit of a steel, cast iron or aluminium part in axial load, bending or torsion from its tensile strength, with size, roughness, stress gradient, temperature and mean stress, and the life at a given stress."
+        ),
+        methods=("Nominal stress method of the FKM guideline, after McKelvey, Lee and Barkey 2012",),
+        keywords=("FKM guideline", "nominal stress fatigue", "endurance limit estimate", "fatigue notch factor", "stress gradient", "mean stress sensitivity", "S-N curve component", "FKM-Richtlinie", "名义应力法", "疲劳极限估算", "FKM 疲劳", "零件疲劳寿命",),
+        related=("mechanical/M-1316", "mechanical/M-2012", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1316",
+        name="Fatigue strength gain by surface hardening, rolling and shot peening",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Factor by which nitriding, case hardening, carbonitriding, rolling, shot peening or induction hardening raises the fatigue limit of a smooth or notched part, by diameter (DIN 743 and FKM)."
+        ),
+        methods=("DIN 743 and FKM ranges of the surface treatment factor",),
+        keywords=("shot peening fatigue factor", "surface treatment factor", "nitriding fatigue strength", "K_V DIN 743", "deep rolling", "surface strengthening factor", "case hardening fatigue", "表面强化系数", "喷丸强化", "滚压强化", "渗氮疲劳强度", "感应淬火疲劳",),
+        related=("mechanical/M-2012", "mechanical/M-1312", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2012",
+        name="Shaft fatigue safety by DIN 743",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Safety factor of a steel shaft or axle against fatigue fracture under tension, bending and torsion, with notch, size, roughness, hardening and mean stress, for 37 steels or given strengths."
+        ),
+        methods=("DIN 743 as taught at Hochschule Anhalt",),
+        keywords=("DIN 743", "shaft fatigue safety", "shaft strength verification", "fatigue notch factor shaft", "keyway fatigue", "press fit fatigue", "Tragfähigkeitsnachweis Welle", "Dauerbruch", "轴疲劳强度校核", "轴安全系数", "DIN 743 疲劳", "键槽疲劳",),
+        related=("mechanical/M-2013", "mechanical/M-1316", "mechanical/M-2007", "mechanical/M-1312",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2013",
+        name="Shaft yield safety by DIN 743",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Safety factor of a steel shaft against permanent deformation under the largest axial force, bending moment and torque, and of a hardened layer against cracks."
+        ),
+        methods=("DIN 743 as taught at Hochschule Anhalt",),
+        keywords=("DIN 743", "shaft yield safety", "static shaft strength", "permanent deformation shaft", "overload shaft check", "bleibende Verformung Welle", "Bauteilfließgrenze", "轴静强度校核", "轴屈服安全系数", "DIN 743 屈服",),
+        related=("mechanical/M-2012", "mechanical/M-2010", "mechanical/M-2006",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2020",
+        name="Crankshaft fatigue strength by IACS UR M53",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Stress concentration factors, equivalent alternating stress, fatigue strength and acceptability factor of a crankthrow at the pin fillet, the journal fillet and the oil bore."
+        ),
+        methods=("IACS UR M53 Rev.3, sections 2 to 7",),
+        keywords=("crankshaft strength", "IACS M53", "crankshaft fatigue", "crankpin fillet stress", "crankshaft stress concentration factor", "acceptability factor crankshaft", "marine diesel crankshaft", "曲轴强度", "曲轴疲劳", "曲柄销圆角应力", "船用柴油机曲轴", "曲轴应力集中系数",),
+        related=("mechanical/M-2012", "mechanical/M-1312", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3211",
+        name="Rolling bearing fits for shaft and housing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Recommended tolerance class of the shaft or housing bore for a radial bearing by load and size, its limit deviations, the least and greatest interference, and the clearance that the fit costs."
+        ),
+        methods=("NSK catalogue E9010c with ISO 286 tolerances",),
+        keywords=("bearing fit selection", "shaft tolerance for bearing", "housing tolerance for bearing", "k6 m6 H7 bearing", "bearing interference range", "bearing seat tolerance", "Lagerpassung", "轴承配合选择", "轴承与轴配合", "轴承座孔公差带", "轴承过盈量", "k6 m6 轴承",),
+        related=("mechanical/M-3212", "mechanical/M-3008", "mechanical/M-3009", "mechanical/M-1002",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4206",
+        name="Allowable stress numbers of gear materials by ISO 6336-5",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact and tooth root stress numbers σ_Hlim, σ_Flim and σ_FE of fourteen gear materials from the surface hardness, for the material qualities ML, MQ and ME."
+        ),
+        methods=("ISO 6336-5:2016 table 1",),
+        keywords=("sigma Hlim", "sigma Flim", "ISO 6336-5", "gear material strength", "allowable stress number gear", "gear endurance limit", "MQ ME ML quality", "齿轮材料疲劳极限", "接触疲劳极限", "弯曲疲劳极限", "齿轮许用应力",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4201",),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7206',
+        name='In-plane stability of a tapered portal frame column (GB 51022)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'In-plane stability check and effective length factor of a tapered portal frame column with a pinned base, with the rotational restraint of a tapered rafter and the effect of leaning columns, by GB 51022-2015 clause 7.1.3 and appendix A.'
+        ),
+        methods=('GB 51022-2015, 7.1.3 and appendix A',),
+        keywords=('GB 51022 7.1.3', 'tapered column effective length factor', 'portal frame column in-plane stability', 'GB 51022 appendix A', 'tapered portal frame column', '变截面柱 计算长度系数', '门式刚架柱 平面内稳定', '楔形柱 计算长度', 'GB 51022 附录A', '摇摆柱 放大系数'),
+        related=('mechanical/G-7207', 'mechanical/G-7208', 'mechanical/G-2302'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7207',
+        name='Out-of-plane stability of a tapered rafter or column (GB 51022)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lateral torsional buckling of a tapered welded I-section under a linear moment, alone or with axial force, for portal frame rafters and columns between lateral supports, by GB 51022-2015 clauses 7.1.4 and 7.1.5.'
+        ),
+        methods=('GB 51022-2015, 7.1.4 and 7.1.5',),
+        keywords=('GB 51022 7.1.4', 'GB 51022 7.1.5', 'tapered beam lateral torsional buckling', 'tapered column out-of-plane stability', 'portal frame rafter stability', '变截面梁 整体稳定', '楔形梁 整体稳定系数', '门式刚架 平面外稳定', '变截面柱 平面外稳定', '楔形变截面 临界弯矩'),
+        related=('mechanical/G-7206', 'mechanical/G-7208', 'mechanical/G-3205', 'mechanical/G-2302'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7518',
+        name='Large web opening in a composite steel beam (SCI P355)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks of a composite beam at a large unstiffened circular or rectangular web opening by SCI P355: bending, shear, Vierendeel bending of the Tees with local composite action, and shear, bending and buckling of the web-post between openings.'
+        ),
+        methods=('SCI P355, section 3 and appendix A',),
+        keywords=('SCI P355 web openings', 'composite beam with web opening', 'cellular beam web post buckling', 'Vierendeel bending Tee', 'castellated beam opening check', 'rectangular opening in steel beam web', 'service opening beam web', '开孔组合梁', '腹板开洞 空腹弯矩', '蜂窝梁 孔间腹板屈曲', '组合梁 腹板开孔 SCI P355'),
+        related=('mechanical/G-7501', 'mechanical/G-7510', 'mechanical/G-5407'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8108',
+        name='Floor response factor from walking (SCI P354 simplified method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Response factor R of a steel framed floor under one walking person by the simplified method of SCI P354: modal mass, weighted rms acceleration for low and high frequency floors, and the number of crossings from the vibration dose value.'
+        ),
+        methods=('SCI P354, chapter 7 (simplified assessment)',),
+        keywords=('SCI P354 response factor', 'floor vibration response factor', 'BS 6472 multiplying factor', 'walking vibration steel floor UK', 'modal mass composite floor', 'vibration dose value floor', 'VDV crossings', '楼盖振动 响应系数', '英国法 楼板振动 SCI P354', '人行振动 模态质量'),
+        related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6104',
+        name='Extended moment end plate, four or eight tension bolts',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength of an extended end-plate moment connection by yield lines, with thick and thin plates, bolt prying and the column flange, for four bolts, four bolts with a stiffener and eight bolts with a stiffener.'
+        ),
+        methods=('Sumner (2003), extended end plates, and Borgsmiller (1995)',),
+        keywords=('end-plate moment connection', 'moment end plate', '端板连接 美标', 'AISC end plate', 'extended end plate', 'four bolt extended end plate 4E', 'eight bolt extended stiffened 8ES', 'thick plate thin plate end plate', 'bolt prying moment end plate', 'AISC Design Guide 4', 'column flange bending end plate', '外伸端板 抗弯连接', '端板厚度 屈服线', '厚板法 薄板法 端板', '八栓 外伸端板'),
+        related=('mechanical/G-6105', 'mechanical/G-6108', 'mechanical/G-6102', 'mechanical/G-6103'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6105',
+        name='Flush and multiple row extended moment end plates',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength of a flush end plate with two, four or six tension bolts, and of an extended end plate with one outer row and two or three inner rows, by yield lines with bolt prying.'
+        ),
+        methods=('Borgsmiller (1995), simplified method for moment end plates',),
+        keywords=('end-plate moment connection', 'moment end plate', '端板连接 美标', 'AISC end plate', 'flush end plate', 'flush moment end plate two bolt', 'multiple row extended end plate', 'MRE 1/3 end plate', 'AISC Design Guide 16', 'metal building end plate connection', 'end plate thickness yield line', '平齐端板 抗弯', '多排螺栓 外伸端板', '门式刚架 端板 美标', '平端板 撬力'),
+        related=('mechanical/G-6104', 'mechanical/G-6109', 'mechanical/G-6110'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6108',
+        name='Seismic moment joints: reduced beam section and WUF-W (FEMA-350)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.'
+        ),
+        methods=('FEMA-350, sections 3.2 to 3.5',),
+        keywords=('reduced beam section connection', 'RBS dogbone', 'WUF-W connection', 'prequalified seismic moment connection', 'AISC 358', 'FEMA 350', 'special moment frame joint', 'probable plastic moment at hinge', 'panel zone doubler plate seismic', 'continuity plate requirement', '狗骨式节点', '骨形连接', '抗震 梁柱刚接 预认证', '梁端塑性铰 弯矩', '翼缘削弱型节点'),
+        related=('mechanical/G-6103', 'mechanical/G-6104', 'mechanical/G-8303'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6110',
+        name='Haunched moment joint: haunch flange, sharp end and welds (SCI P398)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Forces in the haunch of a bolted eaves, apex or beam-to-column joint: compression at the column, force at the sharp end, transverse force on the beam web, stiffeners and welds, SCI P398 step 8.'
+        ),
+        methods=('SCI P398, step 8',),
+        keywords=('haunched connection', 'eaves haunch design', 'portal frame haunch', 'apex haunch', 'haunch flange force', 'SCI P398 haunch', 'SCI P399 haunch', 'haunch sharp end weld', '加腋节点', '门式刚架 檐口 加腋', '屋脊节点 加腋', '加腋 翼缘 受力', '梁端加腋'),
+        related=('mechanical/G-6106', 'mechanical/G-6105', 'mechanical/G-7207'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6202',
+        name='Bracing gusset with a moved work point or shifted beam shear',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Forces on the edges of a bracing gusset when the brace does not aim at the crossing of the beam and column axes, or when part of the vertical force is moved from the beam to the column, with the moments that the beam and the column must take.'
+        ),
+        methods=('SCNZ CON1301 (2013), uniform force method',),
+        keywords=('uniform force method special case', 'non-concentric work point', 'gusset eccentric brace', 'special case 1', 'special case 2 minimise beam shear', 'work point at gusset corner', '支撑节点板 工作点偏移', '均力法 特殊情况', '节点板 偏心支撑力 附加弯矩', '支撑 梁端剪力转移'),
+        related=('mechanical/G-6201', 'mechanical/G-6209', 'mechanical/G-6208'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6209',
+        name='Vertical bracing gusset: complete check (uniform force method, AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-16 chapter J.'
+        ),
+        methods=('AISC 360-16, chapter J, with the uniform force method',),
+        keywords=('vertical bracing connection', 'gusset plate design', 'uniform force method complete check', 'corner gusset', 'Whitmore section', 'block shear gusset', 'gusset weld', 'web crippling at gusset', 'AISC Design Guide 29', '支撑节点板 成套设计', '垂直支撑 节点设计', '节点板 焊缝 验算', '支撑连接 美标'),
+        related=('mechanical/G-6201', 'mechanical/G-6202', 'mechanical/G-6203'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8214',
+        name='Crane runway girder: complete check (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a simply supported welded crane girder: forces from the moving wheels of one or two cranes, bending with the lateral force, shear, wheel load on the web, combined stress, overall stability, deflection and fatigue, GB 50017-2017 with the loads of GB 50009-2012 and GB 55001-2021.'
+        ),
+        methods=('GB 50017-2017, GB 50009-2012 and GB 55001-2021',),
+        keywords=('crane girder design', 'crane runway beam', 'runway girder complete check', 'GB 50017 crane girder', 'crane beam deflection', 'crane beam fatigue', 'moving wheel loads girder', '吊车梁 成套校核', '吊车梁设计', '吊车梁 验算', '行车梁 计算', '吊车梁 强度 稳定 挠度 疲劳', '轮压 吊车梁'),
+        related=('mechanical/G-8205', 'mechanical/G-8211', 'mechanical/G-8207', 'mechanical/G-5206'),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1314",
+        name="Fatigue life from the local strain, FKM nonlinear",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of passes of a load sequence until the first crack at a notch, from the elastic stress there: local yielding by the extended Neuber rule, loops with material memory and the damage parameter P_RAM of the FKM nonlinear guideline."
+        ),
+        methods=("FKM nonlinear guideline as coded in pyLife",),
+        keywords=("FKM nonlinear", "local strain fatigue", "strain-life approach", "low cycle fatigue notch", "P_RAM damage parameter", "Neuber rule fatigue life", "crack initiation life", "elastic-plastic fatigue", "FKM 非线性", "局部应变法", "低周疲劳", "缺口应变疲劳", "裂纹萌生寿命", "Neuber 公式",),
+        related=("mechanical/M-1312", "mechanical/M-1307", "mechanical/M-1303", "mechanical/M-1310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4312",
+        name="High-speed gear unit rating",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable power of a high-speed helical gear set for pitting and bending after API 613 (and API 677), ANSI/AGMA 6011 or API 617, with the service factor."
+        ),
+        methods=("API 613, AGMA 6011 and API 617 ratings as given in open papers",),
+        keywords=("high-speed gear", "API 613", "API 677", "API 617", "AGMA 6011", "special purpose gear unit", "service factor", "K factor", "tooth pitting index", "turbo gearbox", "gear power rating", "高速齿轮箱", "齿轮箱额定功率", "压缩机齿轮",),
+        related=("mechanical/M-4301", "mechanical/M-4302", "mechanical/M-4304", "mechanical/M-4712",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4402",
+        name="Gear scuffing, integral temperature method",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Mean contact temperature of a spur or helical gear pair over the path of contact, the scuffing temperature of the oil from an FZG or Ryder gear test, and the safety against scuffing."
+        ),
+        methods=("Integral temperature method after Winter and Michaelis, as in DIN 3990-4",),
+        keywords=("scuffing", "scoring", "integral temperature", "mean flash temperature", "FZG test", "load stage", "Ryder test", "EP oil", "DIN 3990-4", "ISO/TS 6336-21", "welding factor", "积分温度法", "齿轮胶合", "胶合安全系数", "FZG 载荷级",),
+        related=("mechanical/M-4401", "mechanical/M-4405", "mechanical/M-4404", "mechanical/M-4209",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4409",
+        name="Gearbox oil temperature and thermal power",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Steady oil temperature of a gearbox from its losses and the housing, by the published housing model of ISO/TR 14179-2 with free and forced convection, radiation and fins, and the power it can transmit at the permissible oil temperature."
+        ),
+        methods=("ISO/TR 14179 heat balance of a gear unit as quoted in open sources",),
+        keywords=("thermal rating", "thermal power", "gearbox temperature", "oil sump temperature", "oil temperature gearbox", "heat dissipation housing", "ISO/TR 14179", "gearbox cooling", "cooling fins housing", "热功率", "油温", "齿轮箱温升", "箱体散热", "减速器散热",),
+        related=("mechanical/M-4408", "mechanical/M-4407", "mechanical/M-3203", "mechanical/M-4712",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4612",
+        name="Plastic worm wheel strength",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shear stress in the teeth of a plastic wheel at the tip of the worm, contact pressure of the point contact, forces and efficiency of a cylindrical worm with a helical plastic wheel."
+        ),
+        methods=("VDI 2736-3 formulas as quoted in an open paper",),
+        keywords=("plastic worm wheel", "polymer worm gear", "crossed helical gear", "VDI 2736", "steel worm", "tooth shear", "point contact", "actuator gear", "self-locking", "塑料蜗轮", "塑料交错轴斜齿轮", "蜗轮剪切", "蜗杆效率",),
+        related=("mechanical/M-4611", "mechanical/M-4610", "mechanical/M-4602", "mechanical/M-4801",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4801",
+        name="Plastic gear tooth temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Root and flank temperature of plastic spur and helical gears from the friction heat, the speed and the housing, and the torque at the permissible temperature."
+        ),
+        methods=("VDI 2736-2 temperature formulas as quoted in open papers",),
+        keywords=("plastic gear", "polymer gear", "tooth temperature", "flank temperature", "root temperature", "Hachmann Strickle", "VDI 2736", "POM", "PA66", "塑料齿轮", "齿面温度", "齿根温度",),
+        related=("mechanical/M-4802", "mechanical/M-4407", "mechanical/M-1419",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4802",
+        name="Plastic gear strength, wear and deflection",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Root stress, contact pressure, flank wear and tip deflection of spur and helical gears of plastic, running against plastic or steel, with the safety factors."
+        ),
+        methods=("VDI 2736-2 strength and wear formulas as quoted in open papers",),
+        keywords=("plastic gear", "polymer gear", "VDI 2736", "tooth root stress", "flank pressure", "gear wear", "tooth deflection", "tooth deformation", "POM gear", "PA66 gear", "nylon gear", "塑料齿轮", "塑料齿轮强度", "塑料齿轮磨损", "尼龙齿轮",),
+        related=("mechanical/M-4801", "mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4110",
+        name="Wind load on light portal frames (GB 51022)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind coefficients μw and characteristic wind pressures on the main frames of light gabled or monopitch portal frame buildings after GB 51022-2015 4.2: wind across and along the building, enclosed, partially enclosed and open, with end zones and the line loads of an inner frame."
+        ),
+        methods=("GB 51022-2015 Section 4.2.2, Tables 4.2.2-1 and 4.2.2-2",),
+        keywords=("GB 51022", "portal frame wind load", "light steel building wind", "gabled frame wind coefficient", "end zone 1E 2E 3E 4E", "partially enclosed building wind", "门式刚架风荷载", "门式刚架风荷载系数", "主刚架横向风荷载系数", "主刚架纵向风荷载系数", "轻型房屋风荷载", "部分封闭式",),
+        related=("mechanical/L-4111", "mechanical/L-4102", "mechanical/L-4003", "mechanical/L-5205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4111",
+        name="Wind load on purlins, girts and panels of portal frame buildings (GB 51022)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind coefficients μw and pressures on purlins, girts, roof and wall panels and their fixings of light portal frame buildings after GB 51022-2015 4.2: walls, gable, multispan gable, monopitch and sawtooth roofs and eaves overhangs, by zone and effective area, for suction and inward pressure."
+        ),
+        methods=("GB 51022-2015 Sections 4.2.2 and 4.2.3, Tables 4.2.2-3a to 4.2.2-7b",),
+        keywords=("GB 51022", "purlin wind load", "girt wind load", "roof panel wind uplift", "cladding wind coefficient", "effective wind area", "sawtooth roof wind", "檩条风荷载", "墙梁风荷载", "屋面板风吸力", "围护结构风荷载系数", "有效风荷载面积", "挑檐风荷载系数", "锯齿形屋面风荷载",),
+        related=("mechanical/L-4110", "mechanical/L-4007", "mechanical/L-4108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1313",
+        name="Fatigue check with the local elastic stress at a notch (FKM)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fatigue limit of the notch surface for the elastic stress of a finite element model, from tensile strength, size, stress gradient and roughness, and the damage, life and stress reserve for one load or a load spectrum."
+        ),
+        methods=("FKM guideline local stress method as given in an open paper",),
+        keywords=("FKM local stress", "notch stress fatigue", "finite element fatigue check", "pseudo-stress life curve", "stress gradient support factor", "load spectrum damage", "FKM örtliche Spannungen", "局部应力法", "有限元疲劳校核", "缺口应力疲劳", "FKM 局部应力", "应力梯度支撑系数",),
+        related=("mechanical/M-1312", "mechanical/M-1314", "mechanical/M-1316", "mechanical/M-1310",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

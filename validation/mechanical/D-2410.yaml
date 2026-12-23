@@ -1,0 +1,111 @@
+calculation: mechanical/D-2410
+cases:
+- id: D-2410-V1
+  title: Burner of 1000 kW in water
+  kind: cross_check
+  source: Searched with enthalpies of PsychroLib and pressures of the iapws package.
+  inputs:
+    burner_heat: 1000 kW
+    dry_gas_flow: 2000 kg/h
+    gas_humidity_ratio: 0.08
+    air_temperature: 20 degC
+    feed_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      liquid_temperature:
+        value: 83.9008321
+        unit: degC
+        rel_tol: 0.0002
+      outlet_humidity:
+        value: 0.750805376
+        unit: '1'
+        rel_tol: 0.001
+      water_evaporated:
+        value: 1341.61075
+        unit: kg/h
+        rel_tol: 0.001
+      heat_per_water:
+        value: 2683.34164
+        unit: kJ/kg
+        rel_tol: 0.001
+      heat_use:
+        value: 0.856461824
+        unit: '1'
+        rel_tol: 0.0015
+- id: D-2410-V2
+  title: Salt solution with concentrate
+  kind: cross_check
+  source: Water activity 0.8, 500 kg/h of concentrate and 5 % losses.
+  inputs:
+    burner_heat: 1000 kW
+    dry_gas_flow: 2000 kg/h
+    gas_humidity_ratio: 0.08
+    air_temperature: 20 degC
+    feed_temperature: 20 degC
+    water_activity: 0.8
+    concentrate_flow: 500 kg/h
+    specific_heat: 3500 J/(kg*K)
+    loss_share: 0.05
+  expect:
+    no_warnings: true
+    results:
+      liquid_temperature:
+        value: 88.6016179
+        unit: degC
+        rel_tol: 0.0002
+      water_evaporated:
+        value: 1216.65714
+        unit: kg/h
+        rel_tol: 0.001
+      feed_flow:
+        value: 1716.65714
+        unit: kg/h
+        rel_tol: 0.001
+      below_boiling:
+        value: 17.7471283
+        unit: delta_degC
+        rel_tol: 0.002
+- id: D-2410-B1
+  title: Very hot gas
+  kind: boundary
+  source: With endless heat the liquid comes near its boiling point.
+  inputs:
+    burner_heat: 100000 kW
+    dry_gas_flow: 2000 kg/h
+    gas_humidity_ratio: 0.08
+    air_temperature: 20 degC
+    feed_temperature: 20 degC
+  expect:
+    results:
+      liquid_temperature:
+        value: 99.7238098
+        unit: degC
+        rel_tol: 0.0002
+      below_boiling:
+        value: 0.25049022
+        unit: delta_degC
+        rel_tol: 0.02
+- id: D-2410-R1
+  title: Hardly any fire
+  kind: reject
+  source: The moist gas would lose water to the cold liquid.
+  inputs:
+    burner_heat: 1 kW
+    dry_gas_flow: 2000 kg/h
+    gas_humidity_ratio: 0.08
+    air_temperature: 20 degC
+    feed_temperature: 20 degC
+  expect_error: out_of_scope
+- id: D-2410-R2
+  title: No vapour pressure
+  kind: reject
+  source: Activity zero.
+  inputs:
+    burner_heat: 1000 kW
+    dry_gas_flow: 2000 kg/h
+    gas_humidity_ratio: 0.08
+    air_temperature: 20 degC
+    feed_temperature: 20 degC
+    water_activity: 0
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Moments of a footing: pressure and plan. Slots: b, l, at, bt, a1, pmax, pmin, p, M1, M2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 328" role="img" aria-label="Top: soil pressure below the footing. Bottom: plan with the trapezoid whose pressure bends the footing at the column face, and the two sections.">
+  <Defs />
+  <path d="M80 20 H350 V48 L80 80 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M190 20 V67" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="4 3" /><line x1="84" y1="78" x2="84" y2="24" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="120" y1="74" x2="120" y2="24" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="155" y1="70" x2="155" y2="24" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <rect x="80" y="116" width="270" height="150" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M80 116 L190 171 V211 L80 266 Z" fill="url(#hatch)" /><path d="M80 116 L190 171 M80 266 L190 211 M350 116 L240 171 M350 266 L240 211" fill="none" stroke="#56666e" stroke-width="1.2" /><rect x="80" y="116" width="270" height="150" fill="none" stroke="#14232b" stroke-width="2" /><rect x="190.0" y="171.0" width="50" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M190 104 V278" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="9 4" /><path d="M68 171 H362" stroke="#2f6f8f" stroke-width="2.5" stroke-dasharray="9 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M80 270 V308 M350 270 V308" /><line x1="82" y1="302" x2="348" y2="302" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M80 100 V92 M190 100 V92" /><line x1="82" y1="97" x2="188" y2="97" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M76 116 H38 M76 266 H38" /><line x1="46" y1="118" x2="46" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M244 211 H316 M244 171 H316" /><line x1="308" y1="173" x2="308" y2="209" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={210} y={320} /><Sym s={l.a1} x={198} y={100} /><Sym s={l.l} x={28} y={196} /><Sym s={l.at} x={316} y={198} /><Sym s={l.M2} x={368} y={176} /></g><g class="sym load"><Sym s={l.pmax} x={36} y={60} /><Sym s={l.pmin} x={358} y={40} /><Sym s={l.p} x={198} y={60} /><Sym s={l.M1} x={196} y={290} /></g>
+</svg>

@@ -114,7 +114,9 @@ jobs:
         with:
           node-version: 22
       - name: Bundle the engine packages into the Python Worker
-        run: python3 scripts/bundle_engine.py
+        run: |
+          uv sync --locked
+          uv run python scripts/bundle_engine.py
       - name: Install Worker dependencies
         run: |
           (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)

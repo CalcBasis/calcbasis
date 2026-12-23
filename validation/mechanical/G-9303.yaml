@@ -1,0 +1,337 @@
+calculation: mechanical/G-9303
+cases:
+- id: G-9303-V1
+  title: 'Test plate M7-1 of Luley (1942): 0.508 in plate, 2 in pin'
+  kind: published
+  source: 'Capacities of pin and hanger assemblies, phase 1, California Department of Transportation, tables 3-5
+    and 3-6: predicted 74.9 kip for splitting and 79.5 kip for tear-out. The clearance of 0.003 in follows from
+    the ratio of the two values.'
+  inputs:
+    plate_width: 4.984 in
+    plate_thickness: 0.508 in
+    hole_diameter: 2.0034 in
+    pin_diameter: 2.0 in
+    edge_distance: 1.02 in
+    yield_strength: 55.5 ksi
+    tensile_strength: 77.3 ksi
+    design_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 313.533
+        unit: kN
+        rel_tol: 1.0e-05
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_section_strength:
+        value: 496.371
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_strength:
+        value: 333.239
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_strength:
+        value: 353.389
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 313.533
+        unit: kN
+        rel_tol: 1.0e-05
+      dishing_ratio:
+        value: 0.463033
+        unit: '1'
+        rel_tol: 1.0e-05
+      clearance_factor:
+        value: 0.983985
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 36.6769
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_plane:
+        value: 36.7053
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9303-V2
+  title: Lug of a lifting beam with 1 in plate
+  kind: hand_calculation
+  source: Hand calculation in kips and inches with b_e/(1 + b_e/D_h) as D_h·b_e/(D_h + b_e) and the half-angle form
+    of the shear plane.
+  inputs:
+    plate_width: 6.0 in
+    plate_thickness: 1.0 in
+    hole_diameter: 2.125 in
+    pin_diameter: 2.0 in
+    edge_distance: 2.5 in
+    yield_strength: 50.0 ksi
+    tensile_strength: 65.0 ksi
+    design_factor: 3.0
+    load: 30.0 kip
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 185.343
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_section_strength:
+        value: 830.17
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_strength:
+        value: 985.435
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_strength:
+        value: 1166.24
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 556.028
+        unit: kN
+        rel_tol: 1.0e-05
+      dishing_ratio:
+        value: 0.580423
+        unit: '1'
+        rel_tol: 1.0e-05
+      clearance_factor:
+        value: 0.907073
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 40.2002
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_plane:
+        value: 73.1801
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9303-V3
+  title: 'Thin plate with a loose pin: dishing and overload'
+  kind: hand_calculation
+  source: Hand calculation in kips and inches with b_e/(1 + b_e/D_h) as D_h·b_e/(D_h + b_e) and the half-angle form
+    of the shear plane.
+  inputs:
+    plate_width: 10.0 in
+    plate_thickness: 0.5 in
+    hole_diameter: 3.5 in
+    pin_diameter: 3.0 in
+    edge_distance: 3.5 in
+    yield_strength: 50.0 ksi
+    tensile_strength: 65.0 ksi
+    design_factor: 3.0
+    load: 60.0 kip
+  expect:
+    warnings:
+    - dishing
+    - load_exceeded
+    - loose_pin
+    results:
+      allowable_load:
+        value: 139.007
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_section_strength:
+        value: 652.884
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_strength:
+        value: 683.16
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_strength:
+        value: 805.476
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 417.021
+        unit: kN
+        rel_tol: 1.0e-05
+      dishing_ratio:
+        value: 1.78452
+        unit: '1'
+        rel_tol: 1.0e-05
+      clearance_factor:
+        value: 0.858353
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 66.8196
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_plane:
+        value: 101.085
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9303-V4
+  title: 'Joint that turns often: bearing governs'
+  kind: hand_calculation
+  source: Hand calculation in kips and inches with b_e/(1 + b_e/D_h) as D_h·b_e/(D_h + b_e) and the half-angle form
+    of the shear plane.
+  inputs:
+    plate_width: 3.5 in
+    plate_thickness: 1.0 in
+    hole_diameter: 1.5 in
+    pin_diameter: 1.4375 in
+    edge_distance: 2.0 in
+    yield_strength: 36.0 ksi
+    tensile_strength: 58.0 ksi
+    design_factor: 2.0
+    load: 5.0 kip
+    rotates_often: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 71.9361
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.309179
+        unit: '1'
+        rel_tol: 1.0e-05
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_section_strength:
+        value: 475.46
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_strength:
+        value: 668.497
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_strength:
+        value: 824.71
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 143.872
+        unit: kN
+        rel_tol: 1.0e-05
+      dishing_ratio:
+        value: 0.386951
+        unit: '1'
+        rel_tol: 1.0e-05
+      clearance_factor:
+        value: 0.921446
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_plane:
+        value: 57.9953
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9303-B1
+  title: Pin without clearance
+  kind: boundary
+  source: Hand calculation in kips and inches with b_e/(1 + b_e/D_h) as D_h·b_e/(D_h + b_e) and the half-angle form
+    of the shear plane.
+  inputs:
+    plate_width: 5.0 in
+    plate_thickness: 1.0 in
+    hole_diameter: 2.0 in
+    pin_diameter: 2.0 in
+    edge_distance: 2.0 in
+    yield_strength: 100.0 ksi
+    tensile_strength: 110.0 ksi
+    design_factor: 3.0
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 370.685
+        unit: kN
+        rel_tol: 1.0e-05
+      mode:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_section_strength:
+        value: 1118.7
+        unit: kN
+        rel_tol: 1.0e-05
+      splitting_strength:
+        value: 1491.68
+        unit: kN
+        rel_tol: 1.0e-05
+      tear_out_strength:
+        value: 1662.16
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 1112.06
+        unit: kN
+        rel_tol: 1.0e-05
+      dishing_ratio:
+        value: 0.618046
+        unit: '1'
+        rel_tol: 1.0e-05
+      clearance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 29.0361
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_plane:
+        value: 61.6312
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9303-R1
+  title: Pin larger than the hole
+  kind: reject
+  source: The pin does not fit.
+  inputs:
+    plate_width: 6.0 in
+    plate_thickness: 1.0 in
+    hole_diameter: 2.125 in
+    pin_diameter: 2.2 in
+    edge_distance: 2.5 in
+    yield_strength: 50.0 ksi
+    tensile_strength: 65.0 ksi
+    design_factor: 3.0
+    load: 30.0 kip
+  expect_error: invalid_value
+- id: G-9303-R2
+  title: Hole wider than the plate
+  kind: reject
+  source: No plate is left beside the hole.
+  inputs:
+    plate_width: 2 in
+    plate_thickness: 1.0 in
+    hole_diameter: 2.125 in
+    pin_diameter: 2.0 in
+    edge_distance: 2.5 in
+    yield_strength: 50.0 ksi
+    tensile_strength: 65.0 ksi
+    design_factor: 3.0
+    load: 30.0 kip
+  expect_error: invalid_value

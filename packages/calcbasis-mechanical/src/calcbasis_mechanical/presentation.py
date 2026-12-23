@@ -15,6 +15,7 @@ from __future__ import annotations
 from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
+from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
@@ -2969,6 +2970,83 @@ PIPING = {
         "slug": "g-7116-aisi-web-crippling",
         "guidance": (
             "Use this at a support or a point load of a cold-formed C-, Z-, hat, deck or built-up section without a web stiffener. Choose the load case by the distance to the member end and to the opposite load. The result is the available strength of all webs. If a moment acts there too, check both together with mechanical/G-7111. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7206": {
+        "group": "steel-systems",
+        "slug": "g-7206-gb-tapered-column",
+        "guidance": (
+            "Use this for the column of a portal frame that gets deeper towards the rafter. Describe the rafter up to mid-span when both of its ends are rigid. The result is the effective length factor and the in-plane check. Check the column out of its plane with mechanical/G-7207. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7207": {
+        "group": "steel-systems",
+        "slug": "g-7207-gb-tapered-lateral",
+        "guidance": (
+            "Use this for a tapered rafter or column between two lateral supports. Enter the plates of the section and the moments at both ends. Without axial force the beam rule is used, with axial force the column rule. If only fly braces hold the inner flange, see mechanical/G-7719. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7518": {
+        "group": "steel-composite",
+        "slug": "g-7518-sci-web-opening",
+        "guidance": (
+            "Use this when ducts pass through the web of a composite floor beam. Enter the moment and the shear at the opening. For a row of openings also enter their spacing and the shear between them. The check that governs tells you what to change: Vierendeel bending asks for a shorter opening, the web-post for a larger spacing. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8108": {
+        "group": "steel-systems",
+        "slug": "g-8108-sci-floor-response",
+        "guidance": (
+            "Use this for a regular composite floor when the project asks for a response factor, as in the United Kingdom. Find the frequency first, for example with mechanical/G-8101. Compare R with the limit for the room. If it is above, look at the number of crossings per day. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6104": {
+        "group": "steel-joints",
+        "slug": "g-6104-extended-end-plate",
+        "guidance": (
+            "Use this for a beam bolted to a column with an end plate that extends past the tension flange. A plate from the thickness thick_plate_thickness on suits a seismic frame. For a thinner plate enter the bolt pretension. Enter the column flange to see if it needs continuity plates. For a flush plate or for more rows see mechanical/G-6105. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6105": {
+        "group": "steel-joints",
+        "slug": "g-6105-flush-end-plate",
+        "guidance": (
+            "Use this for a rafter splice or a knee joint with bolts inside the flanges, or for deep built-up beams with one row outside and two or three rows inside. Start with the plate thickness. A thick plate needs smaller bolts, a thin plate needs larger bolts and their pretension. For four or eight bolts around the flange see mechanical/G-6104. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6108": {
+        "group": "steel-joints",
+        "slug": "g-6108-prequalified-seismic-joint",
+        "guidance": (
+            "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6110": {
+        "group": "steel-joints",
+        "slug": "g-6110-haunched-joint",
+        "guidance": (
+            "Use this for the haunch below a rafter at the eaves or for a haunched floor beam. Take the moments from the frame analysis at the end plate and at the end of the haunch. The result gives the forces for the haunch flange, the welds and the web of the beam. Check the bolts with the end plate method, for example mechanical/G-6106. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6202": {
+        "group": "steel-joints",
+        "slug": "g-6202-gusset-moved-work-point",
+        "guidance": (
+            "Use this when a smaller gusset needs a brace that does not aim at the crossing of the axes, or when the end shear of the beam is too large. Move the work point first and look at the moments in the beam and the column. For the usual case see mechanical/G-6201. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6209": {
+        "group": "steel-joints",
+        "slug": "g-6209-vertical-bracing-gusset",
+        "guidance": (
+            "Use this for the corner gusset of a braced frame that is welded to the beam and the column. Start with the weld length ideal_length along the beam, so that the edge has no moment. If buckling governs, a thicker gusset helps most. For a brace that does not aim at the crossing of the axes see mechanical/G-6202. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8214": {
+        "group": "steel-beams",
+        "slug": "g-8214-crane-girder-complete-check",
+        "guidance": (
+            "Use this for a simply supported welded crane girder with a rail on its top flange. Enter the wheels of both cranes if two can stand on one span, the larger crane first. If the top flange or the stability governs, make the top flange wider or add a surge girder. For heavy duty also enter the fatigue class from mechanical/G-8211. It is part of the hosted service."
         ),
     },
     "mechanical/V-6602": {
@@ -6224,6 +6302,8 @@ SYMBOLS.update({k: v for k, v in MACHINE_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(PROCESS)
 GROUPS.update(PROCESS_GROUPS)
 SYMBOLS.update({k: v for k, v in PROCESS_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(FOUNDATIONS)
+GROUPS.update(FOUNDATION_GROUPS)
 CALCULATIONS.update(TANKS)
 GROUPS.update(TANK_GROUPS)
 CALCULATIONS.update(ALUMINIUM)
@@ -6237,6 +6317,7 @@ GROUPS.update(VESSEL_GROUPS)
 CALCULATIONS.update(VESSELS)
 SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
+SYMBOLS.update({k: v for k, v in FOUNDATION_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
