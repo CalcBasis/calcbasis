@@ -204,6 +204,24 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "u_φ": r"u_{\varphi}",
+    "Δa": r"\Delta a",
+    "Δa_1": r"\Delta a_1",
+    "Δa_2": r"\Delta a_2",
+    "Δa_p": r"\Delta a_p",
+    "θ_b": r"\theta_b",
+    "θ_b,h": r"\theta_{b,h}",
+    "θ_b,p": r"\theta_{b,p}",
+    "θ_g": r"\theta_g",
+    "θ_g,p": r"\theta_{g,p}",
+    "σ_D": r"\sigma_D",
+    "σ_D,h": r"\sigma_{D,h}",
+    "σ_D,k": r"\sigma_{D,k}",
+    "σ_p": r"\sigma_p",
+    "τ": r"\tau",
+    "τ_p": r"\tau_p",
+    "τ_p0": r"\tau_{p0}",
+    "φ_p": r"\varphi_p",
     "K_ts": r"K_{ts}",
     "T_allow": r"T_{allow}",
     "d_τ": r"d_{\tau}",
@@ -611,6 +629,22 @@ MACHINE = {
             "Use this for the factor K_V of a shaft check by mechanical/M-2012 or C_S in mechanical/M-1312. "
             "It is part of the hosted service."
         ),
+    },
+    "mechanical/M-1317": {
+        "group": "machine-fatigue",
+        "slug": "m-1317-corrosion-fatigue-factor",
+        "featured_case": "M-1317-H1",
+        "guidance": (
+            "Use this when a shaft or another steel part is wet while its load changes, for example on a "
+            "ship, a pump or a farm machine. A stronger steel hardly helps in water, so the usual rules for "
+            "dry air are far too optimistic. Take the lower value for the design and protect the surface."
+        ),
+        "formulas_latex": [
+            r"k_c = 0.80,\ 0.40,\ 0.20 \text{ (fresh water)}, \quad 0.50,\ 0.30,\ 0.15 \text{ (salt water)}",
+            r"R_m = 275,\ 550,\ 1240 \text{ MPa, linear between}",
+            r"k_p = 0.5 \ldots 0.8 \text{ (cold straightened)}, \quad 0.4 \ldots 1 \text{ (Ni or Cr plated)}",
+            r"k = k_c \, k_p, \quad \sigma_{D,k} = k \, \sigma_D",
+        ],
     },
     "mechanical/M-2012": {
         "group": "shafts",
@@ -2874,6 +2908,22 @@ MACHINE = {
             r"\sigma_{m,x} = \frac{(R_e - \sigma_D) R_m}{R_m - \sigma_D}, \quad \sigma_{a,x} = R_e - \sigma_{m,x}",
         ],
     },
+    "mechanical/M-2011": {
+        "group": "shafts",
+        "slug": "m-2011-old-asme-shaft-code",
+        "featured_case": "M-2011-P1",
+        "guidance": (
+            "Use this only to follow an old drawing or an old textbook example, or to check a machine that "
+            "was designed with the ASME code of 1927. The code was withdrawn in 1954. For a new shaft, use a "
+            "fatigue calculation with notch, size and surface."
+        ),
+        "formulas_latex": [
+            r"\tau_p = \min(0.30 \, R_e,\ 0.18 \, R_m) \cdot (0.75 \text{ with a keyway})",
+            r"D^3 = \frac{16}{\pi \tau_p (1 - B^4)} \sqrt{(K_s T)^2 + \left[ K_m M + \frac{\alpha F D (1 + B^2)}{8} \right]^2}",
+            r"\alpha = \frac{1}{1 - 0.0044 \, L/k} \text{ for } \frac{L}{k} \le 115, \quad \alpha = \frac{R_e (L/k)^2}{C \pi^2 E} \text{ above}",
+            r"k = \frac{D \sqrt{1 + B^2}}{4}, \quad C = 1 \text{ (hinged)}, \ 2.25 \text{ (fixed)}",
+        ],
+    },
     "mechanical/M-2018": {
         "group": "shafts",
         "slug": "m-2018-shaft-end-torque",
@@ -2910,6 +2960,23 @@ MACHINE = {
             r"y(x) = \int \theta\, dx + c_2, \quad y(x_A) = y(x_B) = 0",
             r"y = \sqrt{y_1^2 + y_2^2} \quad \text{(two planes)}",
             r"\sigma_{max} = \max \frac{M D_i}{2 I_i}",
+        ],
+    },
+    "mechanical/M-2102": {
+        "group": "shafts",
+        "slug": "m-2102-shaft-deflection-limits",
+        "featured_case": "M-2102-H1",
+        "guidance": (
+            "Use this after the deflection of a shaft is known, to see if gears and bearings can live with "
+            "it. Give the slope at the gears, the slope in the bearings, the change of the centre distance "
+            "and the twist, as far as you have them. The limits are rules of thumb. The catalogue of the "
+            "bearing maker comes first."
+        ),
+        "formulas_latex": [
+            r"\Delta a_p = \min\left( 0.02 \, a,\ \frac{h_w}{4} \right), \quad h_w = 2 m",
+            r"\theta_{b,p} = \frac{s}{B} \text{ (plain bearing)}",
+            r"\varphi_p = 1^\circ \cdot \frac{L}{\max(20 d,\ 3.05 \text{ m})}",
+            r"u = \max\left( \frac{\theta_g}{\theta_{g,p}},\ \frac{\theta_b}{\theta_{b,p}},\ \frac{\Delta a}{\Delta a_p},\ \frac{\varphi}{\varphi_p} \right)",
         ],
     },
     "mechanical/M-2103": {

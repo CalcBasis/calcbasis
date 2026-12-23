@@ -318,7 +318,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 383 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 386 open, more being added</summary>
 
 <br>
 
@@ -326,9 +326,9 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | --- | ---: |
 | [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 |
 | [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 11 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 32 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 34 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 29 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 |
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 14 |
 | [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 34 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 3 |
