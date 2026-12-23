@@ -106,6 +106,16 @@ PROCESS_SYMBOLS = {
 }
 
 PROCESS = {
+    "mechanical/S-4104": {
+        "group": "packed-columns",
+        "slug": "s-4104-packing-factors",
+        "guidance": (
+            "Use this to get the packing factor for the diameter of a packed column from the general "
+            "flooding correlation, or to see what a larger size of the same packing brings. The constants "
+            "for mechanical/S-4102 and the dry packing factor for mechanical/S-4103 come from the maker. It "
+            "is part of the hosted service."
+        ),
+    },
     "mechanical/S-2003": {
         "group": "gas-liquid-separators",
         "slug": "s-2003-vertical-separator-design",

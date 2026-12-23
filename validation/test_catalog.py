@@ -2306,6 +2306,7 @@ def test_published_slugs_never_change():
         "mechanical/P-306": "p-306-diameter-for-pressure-drop",
         "mechanical/P-307": "p-307-hazen-williams",
         "mechanical/P-320": "p-320-line-pressure-drop",
+        "mechanical/S-4104": "s-4104-packing-factors",
         "mechanical/S-2003": "s-2003-vertical-separator-design",
         "mechanical/S-2103": "s-2103-horizontal-separator-design",
         "mechanical/S-2307": "s-2307-slug-catcher",

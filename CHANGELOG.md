@@ -67,6 +67,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/S-4006` 1.0.0 · added · First release.
 - `mechanical/S-4008` 1.0.0 · added · First release.
 - `mechanical/S-4101` 1.0.0 · added · First release.
+- `mechanical/S-4104` 1.0.0 · added · First release.
 - `mechanical/S-4110` 1.0.0 · added · First release.
 - `mechanical/S-5007` 1.0.0 · added · First release.
 - `mechanical/S-6305` 1.0.0 · added · First release.

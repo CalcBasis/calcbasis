@@ -121566,6 +121566,256 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/S-4104",
+      "name": "Packing factors of random packings",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Packing factor of Raschig rings, Pall rings, Berl saddles, Intalox saddles and Tri-Packs from the kind, the material and the nominal size, and how much more gas the next larger size can take before the column floods.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "packing",
+          "description": "Kind and material of the packing.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "raschig_ring_ceramic",
+            "raschig_ring_metal",
+            "pall_ring_metal",
+            "pall_ring_plastic",
+            "berl_saddle_ceramic",
+            "intalox_saddle_ceramic",
+            "intalox_saddle_metal",
+            "intalox_saddle_plastic",
+            "tri_pack_plastic"
+          ]
+        },
+        {
+          "name": "nominal_size",
+          "description": "Nominal size of the packing. Sizes in inches are listed as 13, 16, 19, 25, 38, 50, 75 and 90 mm; a value within 5 % of a listed size is taken as that size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_N",
+          "unit": "mm",
+          "range": {
+            "hard_min": 5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "mm",
+            "reason": "the tables go from 13 mm to 90 mm"
+          },
+          "symbol_latex": "d_{N}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "packing_factor",
+          "description": "Packing factor, the larger one where two sources list it.",
+          "unit": "1/m",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        },
+        {
+          "name": "packing_factor_per_foot",
+          "description": "The same packing factor per foot, as in US charts.",
+          "unit": "1/ft",
+          "symbol": "F_ft",
+          "symbol_latex": "F_{\\mathrm{ft}}"
+        },
+        {
+          "name": "next_size",
+          "description": "Next larger listed size.",
+          "unit": "mm",
+          "symbol": "d_a",
+          "symbol_latex": "d_{a}"
+        },
+        {
+          "name": "capacity_gain",
+          "description": "Gas load at flooding of the next larger size over that of this size, at the same flow parameter.",
+          "unit": "1",
+          "symbol": "k_G",
+          "symbol_latex": "k_{G}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "least_factor",
+          "description": "Smallest listed packing factor.",
+          "unit": "1/m",
+          "symbol": "F_m",
+          "symbol_latex": "F_{m}"
+        },
+        {
+          "name": "listed_size",
+          "description": "Listed size that was used.",
+          "unit": "mm",
+          "symbol": "d_l",
+          "symbol_latex": "d_{l}"
+        },
+        {
+          "name": "sources",
+          "description": "Number of sources that list this size.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_p = max(F_1, F_2), F = table(packing, d_N), F_ft = 0.3048·F_p",
+          "latex": "F_p = \\max (F_1, F_2), \\quad F = f(\\text{packing}, d_N), \\quad F_{ft} = 0.3048\\, F_p"
+        },
+        {
+          "text": "k_G = √[F_p(d_N)/F_p(d_a)]",
+          "latex": "k_G = \\sqrt{\\frac{F_p(d_N)}{F_p(d_a)}}"
+        }
+      ],
+      "assumptions": [
+        "Clean packing, dumped at random in a column much wider than the packing."
+      ],
+      "limitations": [
+        "The values belong to the general pressure drop chart. They are not the dry packing factors of mechanical/S-4103.",
+        "Makers change shape and wall thickness; for an order use the data sheet of the product.",
+        "Where only one source lists a size, there is no second value to compare with; the output sources says so."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EPA Air Pollution Control Cost Manual, Section 5.2, Chapter 1: Wet scrubbers for acid gas",
+          "license_status": "public_domain",
+          "publisher": "US Environmental Protection Agency",
+          "section": "Appendix B, Table 1.9",
+          "url": "https://www.epa.gov/sites/default/files/2020-11/documents/cs5-2ch1.pdf",
+          "note": "Read for the packing factors in 1/ft. The surface areas of this table were not used, because sizes and values do not line up in the copy that was read."
+        },
+        {
+          "title": "Separation processes: packed column design (lecture slides)",
+          "license_status": "method_cited",
+          "publisher": "M. Fermeglia, University of Trieste",
+          "year": 2021,
+          "section": "Slide 18",
+          "url": "https://moodle2.units.it/pluginfile.php/396008/mod_resource/content/3/10_PackedColumnDesign.pdf",
+          "note": "Read for the packing factors in 1/m, which agree with the first table within 5 per cent except for plastic Pall rings of 38 mm."
+        }
+      ],
+      "related": [
+        "mechanical/S-4102",
+        "mechanical/S-4103",
+        "mechanical/S-4106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 7,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "packing factor table",
+        "Pall ring packing factor",
+        "Raschig ring packing factor",
+        "Berl saddle packing factor",
+        "Intalox saddle packing factor",
+        "Tri-Packs",
+        "random packing data",
+        "填料因子表",
+        "鲍尔环填料因子",
+        "拉西环填料因子",
+        "矩鞍环填料因子",
+        "弧鞍填料因子",
+        "散堆填料数据"
+      ],
+      "group": "packed-columns",
+      "slug": "s-4104-packing-factors",
+      "guidance": "Use this to get the packing factor for the diameter of a packed column from the general flooding correlation, or to see what a larger size of the same packing brings. The constants for mechanical/S-4102 and the dry packing factor for mechanical/S-4103 come from the maker. It is part of the hosted service.",
+      "updated": "2026-12-23T01:54:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a851db369478b4e4",
+      "featured_case": "S-4104-P1",
+      "featured_cases": [
+        {
+          "id": "S-4104-P1",
+          "title": "Ceramic Raschig rings of 2 in",
+          "kind": "published",
+          "source": "EPA cost manual, Table 1.9: 65 1/ft. University of Trieste, slide 18: 215 1/m, so the larger is 215 (65/0.3048 = 213.3).",
+          "inputs": {
+            "packing": "raschig_ring_ceramic",
+            "nominal_size": "50 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "packing_factor": {
+                "value": 215.0,
+                "unit": "1/m",
+                "rel_tol": 1e-06
+              },
+              "packing_factor_per_foot": {
+                "value": 65.0,
+                "unit": "1/ft",
+                "rel_tol": 0.01
+              },
+              "least_factor": {
+                "value": 213.254593,
+                "unit": "1/m",
+                "rel_tol": 1e-06
+              },
+              "sources": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "next_size": {
+                "value": 75.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "S-4104-V1",
+          "title": "Gain from 1 in to 1 1/2 in ceramic rings",
+          "kind": "hand_calculation",
+          "source": "√(160/95) = 1.2978; the larger values are 524.9 and 311.7 1/m.",
+          "inputs": {
+            "packing": "raschig_ring_ceramic",
+            "nominal_size": "25 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "capacity_gain": {
+                "value": 1.29777137,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "packing_factor": {
+                "value": 524.934383,
+                "unit": "1/m",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }
