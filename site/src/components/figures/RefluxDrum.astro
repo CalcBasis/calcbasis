@@ -1,0 +1,19 @@
+---
+/** A horizontal drum below a condenser. Slots: D (diameter), L (length), Q (condensate), Qr (reflux), Qd (distillate). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 260" role="img" aria-label="Side view of a horizontal reflux drum, half full: condensate enters at the top, reflux and distillate leave at the bottom.">
+  <Defs />
+  <path d="M100 62 H330 A24 54 0 0 1 330 170 H100 A24 54 0 0 1 100 62 Z" fill="#eef4f7" /><path d="M76 116 H354 A24 54 0 0 1 330 170 H100 A24 54 0 0 1 76 116 Z" fill="#cfe3ee" /><line x1="76" y1="116" x2="354" y2="116" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M100 62 H330 A24 54 0 0 1 330 170 H100 A24 54 0 0 1 100 62 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="124" y1="18" x2="124" y2="60" marker-end="url(#ah)" /><path d="M250 171 V206 H196" marker-end="url(#ah)" /><path d="M282 171 V206 H350" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.L && <><line x1="100" y1="58" x2="100" y2="36" /><line x1="330" y1="58" x2="330" y2="36" /><line x1="102" y1="42" x2="328" y2="42" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.D && <><line x1="330" y1="62" x2="396" y2="62" /><line x1="330" y1="170" x2="396" y2="170" /><line x1="388" y1="64" x2="388" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.Q} x={114} y={28} anchor="end" /><Sym s={l.L} x={220} y={34} anchor="middle" /><Sym s={l.D} x={396} y={122} /><Sym s={l.Qr} x={186} y={211} anchor="end" /><Sym s={l.Qd} x={358} y={211} /></g>
+  <g class="note"><text x="150" y="146">liquid</text><text x="136" y="234">to the column</text><text x="336" y="234">product</text></g>
+</svg>

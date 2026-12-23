@@ -1,0 +1,149 @@
+calculation: mechanical/S-4110
+cases:
+- id: S-4110-X1
+  title: Film from its velocity profile
+  kind: cross_check
+  source: 'The parabolic profile of a falling film was integrated and the thickness found by bisection: 0.182920 mm. The
+    rest by hand.'
+  inputs:
+    gas_flow: 4000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 10 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    column_diameter: 1 m
+    packing_area: 250 m**2/m**3
+    channel_side: 17 mm
+    void_share: 0.95
+    bed_height: 4 m
+  expect:
+    no_warnings: true
+    results:
+      film_thickness:
+        value: 0.182919945
+        unit: mm
+        rel_tol: 1.0e-06
+      holdup:
+        value: 0.0457299862
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_f_factor:
+        value: 2.54368738
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 83.733883
+        unit: Pa/m
+        rel_tol: 1.0e-06
+      bed_pressure_drop:
+        value: 0.334935532
+        unit: kPa
+        rel_tol: 1.0e-06
+      f_factor:
+        value: 1.54973782
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: S-4110-P1
+  title: Friction factor at 45 degrees
+  kind: published
+  source: 'Printed: 0.44 for the angle of 45 degrees.'
+  inputs:
+    gas_flow: 4000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 10 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    column_diameter: 1 m
+    packing_area: 250 m**2/m**3
+    channel_side: 17 mm
+    void_share: 0.95
+  expect:
+    no_warnings: true
+    results:
+      friction_factor:
+        value: 0.44
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4110-V1
+  title: Steep channels at 60 degrees
+  kind: hand_calculation
+  source: 0.44 x (sin 45/sin 60)^1.2 and the dry loss with sin 60.
+  inputs:
+    gas_flow: 4000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 10 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    column_diameter: 1 m
+    packing_area: 250 m**2/m**3
+    channel_side: 17 mm
+    void_share: 0.95
+    channel_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      friction_factor:
+        value: 0.34498318
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_pressure_drop:
+        value: 36.0020304
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: S-4110-V2
+  title: More gas
+  kind: hand_calculation
+  source: 8000 m³/h take the packing beyond 125 Pa/m; the dry loss grows by four.
+  inputs:
+    gas_flow: 8000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 10 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    column_diameter: 1 m
+    packing_area: 250 m**2/m**3
+    channel_side: 17 mm
+    void_share: 0.95
+  expect:
+    warnings:
+    - loading
+    results:
+      dry_pressure_drop:
+        value: 275.50723
+        unit: Pa/m
+        rel_tol: 1.0e-06
+- id: S-4110-B1
+  title: Hardly any liquid
+  kind: boundary
+  source: With very little liquid the loss is that of the dry packing.
+  inputs:
+    gas_flow: 4000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 0.000000001 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    column_diameter: 1 m
+    packing_area: 250 m**2/m**3
+    channel_side: 17 mm
+    void_share: 0.95
+  expect:
+    results:
+      pressure_drop:
+        value: 68.8768075
+        unit: Pa/m
+        rel_tol: 0.001
+- id: S-4110-R1
+  title: Film fills the channels
+  kind: reject
+  source: Syrup of 1000 Pa·s.
+  inputs:
+    gas_flow: 4000 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 10 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1000000 mPa*s
+    column_diameter: 1 m
+    packing_area: 250 m**2/m**3
+    channel_side: 17 mm
+    void_share: 0.95
+  expect_error: out_of_scope

@@ -1,0 +1,129 @@
+calculation: mechanical/S-4008
+cases:
+- id: S-4008-V1
+  title: 2 m³/s of vapour of 4 kg/m³
+  kind: hand_calculation
+  source: Wanted 10.5/2 = 5.25 m/s; 2/(0.00119459 x 5.25) = 318.898, so 319 valves.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    vapor_density: 4 kg/m**3
+    column_diameter: 1.6 m
+  expect:
+    no_warnings: true
+    results:
+      wanted_velocity:
+        value: 5.25
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_valves:
+        value: 319.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_factor:
+        value: 10.4966378
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      open_share:
+        value: 0.189530859
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4008-V2
+  title: A drawn tray with 400 valves
+  kind: hand_calculation
+  source: The factor falls to 8.37, below the usual range.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    vapor_density: 4 kg/m**3
+    valves: 400
+  expect:
+    warnings:
+    - many_valves
+    results:
+      actual_factor:
+        value: 8.37106867
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+      turndown:
+        value: 1.52201249
+        unit: '1'
+        rel_tol: 1.0e-06
+      weep_flow:
+        value: 4730.5788
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-4008-V3
+  title: Too few valves
+  kind: hand_calculation
+  source: 200 valves give a factor of 16.7.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    vapor_density: 4 kg/m**3
+    valves: 200
+  expect:
+    warnings:
+    - too_few_valves
+    results:
+      hole_velocity:
+        value: 8.37106867
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-4008-V4
+  title: Too many valves
+  kind: hand_calculation
+  source: 700 valves give a factor of 4.8, and the tray weeps.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    vapor_density: 4 kg/m**3
+    valves: 700
+  expect:
+    warnings:
+    - weeping
+    results:
+      actual_factor:
+        value: 4.78346781
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: S-4008-P1
+  title: Lower end of the printed range
+  kind: published
+  source: 'Printed: F1 valves with holes of 39 mm work at 9 to 12. At 9 the vapour of 1 kg/m³ flows with 9 m/s.'
+  inputs:
+    vapor_flow: 3600 m**3/h
+    vapor_density: 1 kg/m**3
+    kinetic_factor: 9 kg**0.5/(m**0.5*s)
+  expect:
+    no_warnings: true
+    results:
+      wanted_velocity:
+        value: 9.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      needed_valves:
+        value: 94.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4008-B1
+  title: Number that comes out whole
+  kind: boundary
+  source: Flow chosen for exactly 100 valves at 10.5.
+  inputs:
+    vapor_flow: 4515.552492674 m**3/h
+    vapor_density: 1 kg/m**3
+  expect:
+    results:
+      needed_valves:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      actual_factor:
+        value: 10.5
+        unit: kg**0.5/(m**0.5*s)
+        rel_tol: 1.0e-06
+- id: S-4008-R1
+  title: No vapour
+  kind: reject
+  source: Nothing lifts the valves.
+  inputs:
+    vapor_flow: 0 m**3/h
+    vapor_density: 4 kg/m**3
+  expect_error: out_of_scope

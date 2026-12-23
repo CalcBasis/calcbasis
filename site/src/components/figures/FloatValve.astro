@@ -1,0 +1,16 @@
+---
+/** A lifted valve in the hole of a tray. Slots: d0 (hole), u0 (velocity in the hole), Q (vapour). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Section through a float valve on a tray: the vapour lifts the disc and flows sideways into the liquid.">
+  <Defs />
+  <rect x="30" y="40" width="380" height="110" fill="#cfe3ee" /><line x1="30" y1="40" x2="410" y2="40" stroke="#2f6f8f" stroke-width="1.5" />
+  <g fill="#8a9ca5" stroke="#14232b" stroke-width="1.5"><rect x="30" y="150" width="130" height="10" /><rect x="280" y="150" width="130" height="10" /></g><path d="M136 118 L304 118" stroke="#14232b" stroke-width="7" /><path d="M166 120 V172 L154 176 M274 120 V172 L286 176" stroke="#14232b" stroke-width="2.5" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="200" y1="222" x2="200" y2="134" marker-end="url(#ah)" /><line x1="240" y1="222" x2="240" y2="134" marker-end="url(#ah)" /><path d="M176 136 H112" marker-end="url(#ah)" /><path d="M264 136 H328" marker-end="url(#ah)" /></g>
+  <g fill="#fff" stroke="#2f6f8f" stroke-width="1"><circle cx="98" cy="120" r="5" /><circle cx="80" cy="96" r="6" /><circle cx="104" cy="72" r="6" /><circle cx="342" cy="118" r="5" /><circle cx="360" cy="92" r="6" /><circle cx="336" cy="70" r="6" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.d0 && <><line x1="160" y1="162" x2="160" y2="204" /><line x1="280" y1="162" x2="280" y2="204" /><line x1="162" y1="196" x2="278" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.d0} x={290} y={202} /><Sym s={l.u0} x={220} y={186} anchor="middle" /></g><g class="note"><text x="40" y="58">liquid</text><text x="60" y="180">tray</text></g>
+</svg>

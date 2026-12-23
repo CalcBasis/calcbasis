@@ -1,0 +1,147 @@
+calculation: mechanical/S-2305
+cases:
+- id: S-2305-V1
+  title: Drum of 1.2 m filled to the middle
+  kind: hand_calculation
+  source: '10 kg/s are 0.5 m³/s, a quarter of it on each side of two outlets: 0.125/0.565487 m/s. Limit 0.65 ft/s x √40.
+    Water area between the levels integrated: 0.483891 m².'
+  inputs:
+    steam_flow: 36000 kg/h
+    steam_density: 20 kg/m**3
+    water_density: 820 kg/m**3
+    diameter: 1.2 m
+    length: 4 m
+    normal_level: 600 mm
+    low_level: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      steam_space_area:
+        value: 0.565486678
+        unit: m**2
+        rel_tol: 1.0e-06
+      steam_velocity:
+        value: 0.221048532
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_velocity:
+        value: 1.2530209
+        unit: m/s
+        rel_tol: 1.0e-06
+      holdup_volume:
+        value: 1.93556225
+        unit: m**3
+        rel_tol: 1.0e-06
+      holdup_time:
+        value: 2.64526841
+        unit: min
+        rel_tol: 1.0e-06
+      scrubber_area:
+        value: 0.864577226
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-2305-X1
+  title: Printed formulas in pounds and feet
+  kind: cross_check
+  source: 'W = 100000 lb/h, specific volumes 0.7 and 0.02 ft³/lb, circulation 15: area 100000 x 0.7/(1080 x √34) = 11.1155
+    ft², and 100000 x (0.7 + 0.02 x 14)/(1080 x √34) = 15.56, so 16 cyclones.'
+  inputs:
+    steam_flow: 45359.237 kg/h
+    steam_density: 22.8835191057 kg/m**3
+    water_density: 800.923168698 kg/m**3
+    diameter: 1.2192 m
+    length: 4 m
+    normal_level: 0.6096 m
+    low_level: 150 mm
+    circulation_ratio: 15
+  expect:
+    no_warnings: true
+    results:
+      scrubber_area:
+        value: 1.03267759
+        unit: m**2
+        rel_tol: 1.0e-06
+      cyclones:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      steam_space_area:
+        value: 0.583727016
+        unit: m**2
+        rel_tol: 1.0e-06
+      allowed_velocity:
+        value: 1.15522819
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-2305-P1
+  title: Net flow area of the example
+  kind: published
+  source: 'Printed: 6.28 ft² above the water in the middle of a drum of 48 in.'
+  inputs:
+    steam_flow: 36000 kg/h
+    steam_density: 20 kg/m**3
+    water_density: 820 kg/m**3
+    diameter: 1219.1999999999998 mm
+    length: 4 m
+    normal_level: 609.5999999999999 mm
+    low_level: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      steam_space_area:
+        value: 0.583431091
+        unit: m**2
+        rel_tol: 0.001
+- id: S-2305-V2
+  title: One outlet and a short drum
+  kind: hand_calculation
+  source: With one outlet each side takes half, 0.25 m³/s. A drum of 1 m holds less than two minutes.
+  inputs:
+    steam_flow: 36000 kg/h
+    steam_density: 20 kg/m**3
+    water_density: 820 kg/m**3
+    diameter: 1.2 m
+    length: 1 m
+    normal_level: 1.1 m
+    low_level: 150 mm
+    outlets: 1
+  expect:
+    warnings:
+    - steam_too_fast
+    - short_holdup
+    results:
+      steam_velocity:
+        value: 5.55363571
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: S-2305-B1
+  title: Just two minutes of water
+  kind: boundary
+  source: Length chosen for 1200 kg of water at 600 kg a minute.
+  inputs:
+    steam_flow: 36000 kg/h
+    steam_density: 20 kg/m**3
+    water_density: 820 kg/m**3
+    diameter: 1.2 m
+    length: 3.02426777722 m
+    normal_level: 600 mm
+    low_level: 150 mm
+  expect:
+    results:
+      holdup_time:
+        value: 2.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-2305-R1
+  title: Low trip above the normal level
+  kind: reject
+  source: The levels must rise.
+  inputs:
+    steam_flow: 36000 kg/h
+    steam_density: 20 kg/m**3
+    water_density: 820 kg/m**3
+    diameter: 1.2 m
+    length: 4 m
+    normal_level: 600 mm
+    low_level: 700 mm
+  expect_error: invalid_value

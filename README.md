@@ -355,31 +355,31 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 81 open, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 94 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Settling and gas velocity](https://calcbasis.com/calculations/mechanical/separation-basics/) | 10 |
-| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 12 |
-| [Liquid-liquid separators](https://calcbasis.com/calculations/mechanical/liquid-liquid-separators/) | 9 |
-| [Mixing and agitators](https://calcbasis.com/calculations/mechanical/mixing-agitators/) | 13 |
+| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 17 |
+| [Liquid-liquid separators](https://calcbasis.com/calculations/mechanical/liquid-liquid-separators/) | 11 |
+| [Mixing and agitators](https://calcbasis.com/calculations/mechanical/mixing-agitators/) | 14 |
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 |
-| [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 5 |
-| [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 7 |
-| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 6 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 5 |
+| [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 |
+| [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 |
+| [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 8 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 6 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 |
 
 Settling velocity and size distribution of droplets, the Souders-Brown gas velocity, vertical and horizontal gas-liquid
 separators with their height, nozzles, inlet devices, level settings and residence time, proportions of vessels, mist
-eliminators, flare drums, flash drums and blowdown tanks, decanters, plate and gravity oil separators, water boots and
+eliminators, filter coalescers, flare, flash, compressor suction, reflux and steam drums, blowdown tanks, decanters, oil treaters, fibre coalescers, plate and gravity oil separators, water boots and
 three-phase separators with their weirs, proportions, power, motor and shaft, pumping rate, solids suspension, blend
-time, gas transfer, drop size and scale-up of agitators, static and jet mixers, gas and water cyclones, fixed,
-fluidized and adsorber beds, carbon filters, surge drums, expansion tanks, pump suction vessels, liquid seals,
-deaerators and batch vessels. For columns: diameter, pressure loss, weeping and downcomers of trays, flooding and
+time, gas transfer, gassed power and flooding, drop size and scale-up of agitators, static and jet mixers, gas and water cyclones, fixed,
+fluidized and adsorber beds with their support, carbon filters, surge drums, pulsation bottles, expansion tanks, pump suction vessels, liquid seals,
+deaerators and batch vessels. For columns: diameter, pressure loss, weeping, entrainment and downcomers of trays, valve trays, structured packing, flooding and
 wetting of packing, plate height, liquid distributors, reflux, ideal stages and packed height. For solids: settling
 basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 

@@ -559,6 +559,155 @@ AGITATOR_CODE = Source(
     note="Read for the losses of gland and drive, the starting torque of 2.5 times the rated one and the "
     "jammed impeller at 75 per cent of the blade.",
 )
+ENTRAINMENT_INCEPTION = Source(
+    title="Review of entrainment phenomena and application to vertical two-phase countercurrent flooding",
+    publisher="Electric Power Research Institute; copy at OSTI",
+    license_status="method_cited",
+    section="Equations 2-1 to 2-12, criteria of Ishii and Grolmes",
+    url="https://www.osti.gov/servlets/purl/5378707",
+    note="Read in the scanned pages for the criteria and their regimes. A second report "
+    "(https://www.osti.gov/servlets/purl/7317608) gives the same constants 11.78 and 1.35. The paper of "
+    "Ishii and Grolmes was not read.",
+)
+GAS_COALESCER = Source(
+    title="High performance liquid/gas coalescers for compressor protection (GDS116)",
+    publisher="Pall Corporation",
+    license_status="method_cited",
+    section="Media velocity and annular velocity",
+    url="https://www.pall.com/content/dam/pall/oil-gas/literature-library/non-gated/GDS116.pdf",
+    note="Read for the two velocities, the annular area and the factor of 3.1 of the treated cartridge of this maker.",
+)
+REENTRAINMENT = Source(
+    title="Fundamentals of gas-liquid separation with a focus on gas processing",
+    publisher="FTC Filters",
+    year=2023,
+    license_status="method_cited",
+    section="Forces on a coalesced droplet",
+    url="https://ftcfilters.com/wp-content/uploads/Gas-Liquid_Technical-Report_6.23.23.pdf",
+    note="Read for the balance of drag and weight that limits the annular velocity.",
+)
+LIQUIDS_GUIDE = Source(
+    title="EFRC guidelines: how to avoid liquid problems in reciprocating compressor systems, version 3",
+    publisher="European Forum Reciprocating Compressors",
+    year=2018,
+    license_status="method_cited",
+    section="Section 4.3, table 2, section 4.4.5 and annex I",
+    url="https://www.recip.org/wp-content/uploads/2020/04/EFRC-Guidelines-for-Liquids-Version-3-August-2018.pdf",
+    note="Read for the K values, the pulsating flow, heights, hold-up times and the example of annex I with "
+    "3.04 per cent, 3.85 m/s and 7.34 m/s. The square root over the speed of sound was confirmed with "
+    "that example. API 618, which it quotes, was not read.",
+)
+PULSATION_GUIDE = Source(
+    title="Pulsation analysis fundamentals: reciprocating compressors",
+    publisher="MidstreamCalculator",
+    license_status="method_cited",
+    section="Bottle volume and allowable pulsation",
+    url="https://midstreamcalculator.com/engineering/compressors/recip-pulsation-fundamentals.html",
+    note="Read for the bottle volume as a multiple of the swept volume by service, called a rule of thumb "
+    "there, and for the limit at the cylinder flange, the lesser of 7 per cent and three times the "
+    "pressure ratio.",
+)
+STEAM_DRUM = Source(
+    title="Free HRSG design tutorial: designing the steam separation drums",
+    publisher="Esteem Projects",
+    license_status="method_cited",
+    section="Vapour velocity, hold-up, chevron scrubbers and centrifugal separators",
+    url="https://www.esteemprojects.com/library/HRSG-Design/page8_2.html",
+    note="Read for the constants 0.65 ft/s and 1080 ft/h, the hold-up of two minutes and the split of the "
+    "steam over both sides of each outlet. The page asks for a check by a specialist.",
+)
+HOLDUP_RULES = Source(
+    title="Solutions for R&D to design, June 2015",
+    publisher="PreFEED Corporation",
+    year=2015,
+    license_status="method_cited",
+    section="Heuristics for drums",
+    url="https://www.prefeed.com/common/pdf/1507E.pdf",
+    note="Read for 5 minutes in a reflux drum that is half full and for a length of 2.5 to 5 diameters, "
+    "usually 3. Course slides of the Colorado School of Mines give the same 5 minutes on product plus "
+    "reflux.",
+)
+FIBRE_COALESCER = Source(
+    title="Liquid-liquid coalescer design manual",
+    publisher="ACS Separations; copy at AMACS",
+    license_status="method_cited",
+    section="Equations 4 and 5, tables 2 and 3, case studies 1 and 3",
+    url="https://amacs.com/wp-content/uploads/2012/09/ACS-Coalescer.pdf",
+    note="Read for the target efficiency of a fibre, the media and the printed depths of 22.4 in and 14.3 in, "
+    "which are reproduced here.",
+)
+OIL_TREATER = Source(
+    title="Design guide for sizing vertical oil treaters",
+    publisher="Cheresources.com community",
+    license_status="method_cited",
+    section="Equations 1 to 7",
+    url="https://www.cheresources.com/invision/blog/4/entry-377-design-guide-for-sizing-vertical-oil-treaters/",
+    note="Read for the droplet size, the settling and retention equations and the heat. Its settling constant "
+    "agrees with Stokes' law and its two droplet equations meet at 70 mPa·s, which confirms the "
+    "exponents.",
+)
+HUNT_ENTRAINMENT = Source(
+    title="Entrainment in an air/water system inside a sieve tray column (thesis)",
+    publisher="E. C. Uys, Stellenbosch University",
+    year=2010,
+    license_status="method_cited",
+    section="Equation 2.2 and table 2.1, after Hunt, Hanson and Wilke (1955)",
+    url="https://scholar.sun.ac.za/handle/10019.1/4237",
+    note="Read for the constants 0.22, 73, 2.5 and 3.2, the tested range and the warning that measurements "
+    "differed clearly from it. A Chinese course design "
+    "(http://m.showdoc.cn/xuelitisheng/chengrenjiaoyu/521.html) gives the same relation in SI units and "
+    "the limit of 0.1. The paper of 1955 was not read.",
+)
+VALVE_TRAY = Source(
+    title="Distillation and absorption column equipment (lecture slides, in Chinese)",
+    publisher="SlideServe",
+    year=2012,
+    license_status="method_cited",
+    section="Section 3-1-3, float valve trays",
+    url="https://www.slideserve.com/nerice/364551",
+    note="Read for the kinetic factor of 9 to 12 of F1 valves, the hole of 39 mm and the lower limit of 5 to 6 "
+    "at which about 10 per cent of the liquid weeps.",
+)
+STRUCTURED_PACKING = Source(
+    title="A new pressure drop model for structured packing",
+    publisher="Distillation and Absorption 2002, paper 6-15; copy at NTNU",
+    year=2002,
+    license_status="method_cited",
+    section="Equations 1 to 9",
+    url="https://skoge.folk.ntnu.no/prost/proceedings/distillation02/dokument/6-15.pdf",
+    note="Read for the film model, the friction factor of 0.44 and its change with the angle. The equations "
+    "for loading and flooding could not be read safely and are not used.",
+)
+GASSED_POWER = Source(
+    title="Power drawn by impellers in multiple impeller systems (chapter 6 of a mixing handbook)",
+    publisher="Copy at resi.com.tw",
+    license_status="method_cited",
+    section="Equations 6.2-1 to 6.2-3, after Calderbank (1958) and Michel and Miller (1962)",
+    url="https://www.resi.com.tw/Mixing/06DOC.pdf",
+    note="Read for both correlations. The constant 0.08 for horsepower, rpm, feet and cubic feet per minute "
+    "was converted to 0.706 in SI units, which a second page prints. The constant 0.62 of Calderbank "
+    "follows a thesis (https://core.ac.uk/download/162922513.pdf), because one digit is illegible here.",
+)
+GAS_FLOODING = Source(
+    title="Gas-liquid mixing in a stirred tank at high gas rates (accepted manuscript)",
+    publisher="University of Manchester",
+    license_status="method_cited",
+    section="Regime boundaries after Nienow and others (1985)",
+    url="https://pure.manchester.ac.uk/ws/files/69639609/Manuscript_Revised.pdf",
+    note="Read for the boundaries of flooding and of complete dispersion. A review of fermentation scale-up "
+    "(https://scispace.com/pdf/the-scale-up-of-microbial-batch-and-fed-batch-fermentation-451xa1m6ls.pdf) "
+    "prints the same flooding relation and warns against the correlation of Michel and Miller at large "
+    "scale.",
+)
+BED_SUPPORT = Source(
+    title="Tailoring support media to optimize reactor reliability and performance",
+    publisher="Saint-Gobain NorPro",
+    license_status="method_cited",
+    section="Layers of support balls",
+    url="https://www.norpro.saint-gobain.com/news%20and%20articles/tailoring-support-media-optimize-reactor-reliability-and-performance",
+    note="Read for the two rules: balls at most twice as large as those of the next layer, and layers at least "
+    "100 mm deep.",
+)
 MECHANICS = Source(
     title="CalcBasis derivation from continuity, geometry and the balance of forces",
     license_status="own_derivation",

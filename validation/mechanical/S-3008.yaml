@@ -1,0 +1,130 @@
+calculation: mechanical/S-3008
+cases:
+- id: S-3008-P1
+  title: Case study 1, glass fibre
+  kind: published
+  source: 'Printed: K = 1.083, efficiency 0.00305 and a depth of 22.4 in for droplets of 4.5 µm.'
+  inputs:
+    medium: fiberglass_co_knit
+    flow: 119.24 m**3/h
+    droplet_size: 4.5 µm
+  expect:
+    no_warnings: true
+    results:
+      kuwabara_factor:
+        value: 1.083
+        unit: '1'
+        rel_tol: 0.001
+      fibre_efficiency:
+        value: 0.00305
+        unit: '1'
+        rel_tol: 0.003
+      least_depth:
+        value: 568.96
+        unit: mm
+        rel_tol: 0.005
+- id: S-3008-P2
+  title: Case study 3, Teflon
+  kind: published
+  source: 'Printed: K = 1.251, efficiency 0.0163 and a depth of 14.3 in for droplets of 15 µm.'
+  inputs:
+    medium: teflon_co_knit
+    flow: 100 m**3/h
+    droplet_size: 15 µm
+    depth: 15 in
+  expect:
+    no_warnings: true
+    results:
+      kuwabara_factor:
+        value: 1.251
+        unit: '1'
+        rel_tol: 0.001
+      fibre_efficiency:
+        value: 0.0163
+        unit: '1'
+        rel_tol: 0.005
+      least_depth:
+        value: 363.22
+        unit: mm
+        rel_tol: 0.015
+- id: S-3008-X1
+  title: Thin bed of wire wool, layer by layer
+  kind: cross_check
+  source: Droplets of 50 µm on fibres of 50 µm. The share left was followed through 20000 slices of a bed of 10 mm.
+  inputs:
+    medium: wire_wool
+    flow: 64 m**3/h
+    droplet_size: 50 µm
+    depth: 10 mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      removed_share:
+        value: 0.737699806
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      medium_volume:
+        value: 0.01
+        unit: m**3
+        rel_tol: 1.0e-06
+      face_diameter:
+        value: 1128.37917
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-3008-V1
+  title: Droplet too small, flow too high and bed too thin
+  kind: hand_calculation
+  source: 60 µm is below the 79 µm of the knitted mesh, 200 m/h above the usual range.
+  inputs:
+    medium: knitted_mesh
+    flow: 200 m**3/h
+    droplet_size: 60 µm
+    flux: 200 m/h
+    depth: 10 mm
+  expect:
+    warnings:
+    - droplet_too_small
+    - too_thin
+    - unusual_flux
+    results:
+      face_area:
+        value: 1.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      smallest_droplet:
+        value: 79.0
+        unit: µm
+        rel_tol: 1.0e-06
+- id: S-3008-B1
+  title: Droplet of just the least size
+  kind: boundary
+  source: The medium is still meant for it.
+  inputs:
+    medium: polyester_co_knit
+    flow: 64 m**3/h
+    droplet_size: 12.5 µm
+  expect:
+    results:
+      smallest_droplet:
+        value: 12.5
+        unit: µm
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 0.999
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-3008-R1
+  title: All droplets
+  kind: reject
+  source: No bed catches every droplet.
+  inputs:
+    medium: wire_wool
+    flow: 64 m**3/h
+    droplet_size: 50 µm
+    efficiency: 1.0
+  expect_error: out_of_scope
