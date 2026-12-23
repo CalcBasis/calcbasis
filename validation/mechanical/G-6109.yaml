@@ -1,0 +1,258 @@
+calculation: mechanical/G-6109
+cases:
+- id: G-6109-V1
+  title: Extended end plate with M20 bolts of grade 10.9
+  kind: hand_calculation
+  source: Tension capacity 0.8 times the preload of 155 kN.
+  inputs:
+    end_plate: extended
+    bolt_tension_capacity: 124 kN
+    bolt_diameter: 20 mm
+    bolt_preload: 155 kN
+    web_distance: 50 mm
+    flange_distance: 45 mm
+    plate_width: 200 mm
+    plate_strength: 205 MPa
+    web_strength: 215 MPa
+    second_row_tension: 0 kN
+    panel_shear_strength: 125 MPa
+    bolt_pitch: 100 mm
+    plate_thickness: 25 mm
+    web_thickness: 8 mm
+    moment: 200 kN*m
+    panel_width: 500 mm
+    panel_depth: 600 mm
+    panel_thickness: 8 mm
+  expect:
+    warnings:
+    - plate_too_thin
+    results:
+      needed_thickness:
+        value: 30.1217
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 1.45171
+        unit: '1'
+        rel_tol: 1.0e-05
+      cantilever_thickness:
+        value: 28.576
+        unit: mm
+        rel_tol: 1.0e-05
+      two_edge_thickness:
+        value: 20.9811
+        unit: mm
+        rel_tol: 1.0e-05
+      unstiffened_thickness:
+        value: 30.1217
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stress:
+        value: 155.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.72093
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_shear_stress:
+        value: 83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_use:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6109-V2
+  title: Extended end plate with ribs
+  kind: hand_calculation
+  source: Bolts between flange, web and rib.
+  inputs:
+    end_plate: extended
+    bolt_tension_capacity: 180 kN
+    bolt_diameter: 24 mm
+    bolt_preload: 225 kN
+    web_distance: 55 mm
+    flange_distance: 50 mm
+    plate_width: 250 mm
+    plate_strength: 205 MPa
+    web_strength: 215 MPa
+    second_row_tension: 120 kN
+    panel_shear_strength: 125 MPa
+    rib_width: 120 mm
+    plate_thickness: 25 mm
+    web_thickness: 10 mm
+  expect:
+    warnings:
+    - plate_too_thin
+    - web_overstressed
+    results:
+      needed_thickness:
+        value: 32.4601
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 1.68585
+        unit: '1'
+        rel_tol: 1.0e-05
+      cantilever_thickness:
+        value: 32.4601
+        unit: mm
+        rel_tol: 1.0e-05
+      two_edge_thickness:
+        value: 24.4425
+        unit: mm
+        rel_tol: 1.0e-05
+      three_edge_thickness:
+        value: 19.8013
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stress:
+        value: 218.182
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 1.0148
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6109-V3
+  title: Flush end plate
+  kind: hand_calculation
+  source: No bolts outside the flange.
+  inputs:
+    end_plate: flush
+    bolt_tension_capacity: 124 kN
+    bolt_diameter: 20 mm
+    bolt_preload: 155 kN
+    web_distance: 45 mm
+    flange_distance: 45 mm
+    plate_width: 180 mm
+    plate_strength: 205 MPa
+    web_strength: 215 MPa
+    second_row_tension: 0 kN
+    panel_shear_strength: 125 MPa
+    bolt_pitch: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 30.1217
+        unit: mm
+        rel_tol: 1.0e-05
+      two_edge_thickness:
+        value: 24.5943
+        unit: mm
+        rel_tol: 1.0e-05
+      unstiffened_thickness:
+        value: 30.1217
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6109-V4
+  title: Thin plate, thin web and weak panel zone
+  kind: boundary
+  source: Every part is overstressed.
+  inputs:
+    end_plate: extended
+    bolt_tension_capacity: 180 kN
+    bolt_diameter: 24 mm
+    bolt_preload: 225 kN
+    web_distance: 55 mm
+    flange_distance: 50 mm
+    plate_width: 200 mm
+    plate_strength: 205 MPa
+    web_strength: 215 MPa
+    second_row_tension: 0 kN
+    panel_shear_strength: 125 MPa
+    plate_thickness: 16 mm
+    web_thickness: 6 mm
+    moment: 500 kN*m
+    panel_width: 500 mm
+    panel_depth: 600 mm
+    panel_thickness: 8 mm
+  expect:
+    warnings:
+    - panel_overstressed
+    - plate_too_thin
+    - web_overstressed
+    results:
+      needed_thickness:
+        value: 36.2915
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 5.14482
+        unit: '1'
+        rel_tol: 1.0e-05
+      cantilever_thickness:
+        value: 36.2915
+        unit: mm
+        rel_tol: 1.0e-05
+      two_edge_thickness:
+        value: 25.9586
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stress:
+        value: 272.727
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_use:
+        value: 1.2685
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_shear_stress:
+        value: 208.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_use:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6109-V5
+  title: Small bolts, least thickness governs
+  kind: boundary
+  source: The formulas give less than 16 mm.
+  inputs:
+    end_plate: extended
+    bolt_tension_capacity: 40 kN
+    bolt_diameter: 16 mm
+    bolt_preload: 80 kN
+    web_distance: 40 mm
+    flange_distance: 40 mm
+    plate_width: 200 mm
+    plate_strength: 205 MPa
+    web_strength: 215 MPa
+    second_row_tension: 0 kN
+    panel_shear_strength: 125 MPa
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      cantilever_thickness:
+        value: 15.3018
+        unit: mm
+        rel_tol: 1.0e-05
+      two_edge_thickness:
+        value: 11.4053
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6109-V6
+  title: Panel zone with one size
+  kind: reject
+  source: Only the width of the panel zone.
+  inputs:
+    end_plate: extended
+    bolt_tension_capacity: 124 kN
+    bolt_diameter: 20 mm
+    bolt_preload: 155 kN
+    web_distance: 50 mm
+    flange_distance: 45 mm
+    plate_width: 200 mm
+    plate_strength: 205 MPa
+    web_strength: 215 MPa
+    second_row_tension: 0 kN
+    panel_shear_strength: 125 MPa
+    panel_width: 500 mm
+  expect_error: missing_input

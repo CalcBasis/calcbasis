@@ -47,7 +47,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/D-6001` 1.0.0 · added · First release. ([#532](https://github.com/CalcBasis/calcbasis/pull/532))
 - `mechanical/G-1315` 1.0.0 · added · First release.
 - `mechanical/G-4608` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
+- `mechanical/G-5011` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
+- `mechanical/G-5012` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
+- `mechanical/G-5013` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-5405` 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))
+- `mechanical/G-6109` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-7111` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-7114` 1.0.0 · added · First release. ([#516](https://github.com/CalcBasis/calcbasis/pull/516))
 - `mechanical/G-7115` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
@@ -135,6 +139,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7197` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
 - `mechanical/G-7198` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
 - `mechanical/G-7199` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- `mechanical/G-7208` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
+- `mechanical/G-7209` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
+- `mechanical/G-7210` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-7608` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
 - `mechanical/G-7609` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
 - `mechanical/G-7610` 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
@@ -246,6 +253,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7716` 1.0.0 · added · First release. ([#538](https://github.com/CalcBasis/calcbasis/pull/538))
 - `mechanical/G-7717` 1.0.0 · added · First release. ([#538](https://github.com/CalcBasis/calcbasis/pull/538))
 - `mechanical/G-7718` 1.0.0 · added · First release. ([#538](https://github.com/CalcBasis/calcbasis/pull/538))
+- `mechanical/G-7719` 1.0.0 · added · First release. ([#540](https://github.com/CalcBasis/calcbasis/pull/540))
 - `mechanical/G-8501` 1.0.0 · added · First release.
 - `mechanical/L-1101` 1.0.0 · added · First release.
 - `mechanical/L-1103` 1.0.0 · added · First release.

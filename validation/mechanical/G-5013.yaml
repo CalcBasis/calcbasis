@@ -1,0 +1,365 @@
+calculation: mechanical/G-5013
+cases:
+- id: G-5013-V1
+  title: Heavy crane girder with a longitudinal stiffener
+  kind: hand_calculation
+  source: Web 2400 x 12 mm, stiffener 500 mm below the compressed edge.
+  inputs:
+    web_depth: 2400 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 2400 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    stiffener_distance: 500 mm
+    bending_stress: 180 MPa
+    shear: 1500 kN
+    local_stress: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_use:
+        value: 0.708417
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_use:
+        value: 0.912453
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_longitudinal_inertia:
+        value: 850.176
+        unit: cm**4
+        rel_tol: 1.0e-05
+      needed_transverse_inertia:
+        value: 1244.16
+        unit: cm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 52.0833
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 105.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_bending_critical:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_shear_critical:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_local_critical:
+        value: 290.247
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_bending_critical:
+        value: 269.975
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_shear_critical:
+        value: 67.2784
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_local_critical:
+        value: 92.6569
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5013-V2
+  title: Short stiffeners under the rail
+  kind: hand_calculation
+  source: Short stiffeners 800 mm apart, more than 1.2 times the stiffener distance.
+  inputs:
+    web_depth: 2400 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 2400 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    stiffener_distance: 500 mm
+    bending_stress: 180 MPa
+    shear: 1500 kN
+    local_stress: 80 MPa
+    short_stiffener_spacing: 800 mm
+  expect:
+    warnings:
+    - lower_panel_unstable
+    results:
+      upper_use:
+        value: 0.748559
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_use:
+        value: 1.00959
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_longitudinal_inertia:
+        value: 850.176
+        unit: cm**4
+        rel_tol: 1.0e-05
+      needed_transverse_inertia:
+        value: 1244.16
+        unit: cm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 52.0833
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 105.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_bending_critical:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_shear_critical:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_local_critical:
+        value: 302.767
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_bending_critical:
+        value: 269.975
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_shear_critical:
+        value: 67.2784
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_local_critical:
+        value: 92.6569
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5013-V3
+  title: Short stiffeners close together, free flange
+  kind: boundary
+  source: Short stiffeners closer than 0.75 times the stiffener distance.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1600 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: free
+    beam_type: simply_supported
+    stiffener_distance: 450 mm
+    bending_stress: 150 MPa
+    shear: 900 kN
+    local_stress: 60 MPa
+    short_stiffener_spacing: 300 mm
+  expect:
+    warnings:
+    - short_stiffeners_too_close
+    results:
+      upper_use:
+        value: 0.576421
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_use:
+        value: 0.273046
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_longitudinal_inertia:
+        value: 518.4
+        unit: cm**4
+        rel_tol: 1.0e-05
+      needed_transverse_inertia:
+        value: 1036.8
+        unit: cm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 37.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 82.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_bending_critical:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_shear_critical:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_local_critical:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_bending_critical:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_shear_critical:
+        value: 117.157
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_local_critical:
+        value: 184.753
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5013-V4
+  title: Weak web far beyond its strength
+  kind: boundary
+  source: Slenderness above 250, stiffener in the wrong place, both panels fail.
+  inputs:
+    web_depth: 2600 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 5600 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: free
+    beam_type: simply_supported
+    stiffener_distance: 700 mm
+    bending_stress: 280 MPa
+    shear: 2500 kN
+    local_stress: 60 MPa
+  expect:
+    warnings:
+    - lower_panel_unstable
+    - spacing_outside_limits
+    - stiffener_position
+    - upper_panel_unstable
+    - web_too_slender
+    results:
+      upper_use:
+        value: 2.53422
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_use:
+        value: 8.50337
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_longitudinal_inertia:
+        value: 1846.34
+        unit: cm**4
+        rel_tol: 1.0e-05
+      needed_transverse_inertia:
+        value: 780.0
+        unit: cm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 96.1538
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 129.231
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_bending_critical:
+        value: 185.65
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_shear_critical:
+        value: 164.544
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_local_critical:
+        value: 72.5197
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_bending_critical:
+        value: 224.082
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_shear_critical:
+        value: 34.5362
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_local_critical:
+        value: 42.927
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5013-V5
+  title: No local stress and close stiffeners
+  kind: hand_calculation
+  source: Spacing below 0.85 times the depth.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1500 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: frame_beam_end
+    stiffener_distance: 450 mm
+    bending_stress: 170 MPa
+    shear: 800 kN
+    local_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_use:
+        value: 0.893098
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_use:
+        value: 0.466021
+        unit: '1'
+        rel_tol: 1.0e-05
+      needed_longitudinal_inertia:
+        value: 300.0
+        unit: cm**4
+        rel_tol: 1.0e-05
+      needed_transverse_inertia:
+        value: 600.0
+        unit: cm**4
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 93.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_bending_critical:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_shear_critical:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      upper_local_critical:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_bending_critical:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lower_shear_critical:
+        value: 76.0153
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5013-V6
+  title: Stiffener in the tension part
+  kind: reject
+  source: Stiffener below the neutral axis.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 2000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    stiffener_distance: 1100 mm
+    bending_stress: 100 MPa
+    shear: 500 kN
+    local_stress: 0 MPa
+  expect_error: invalid_value

@@ -12439,4 +12439,142 @@ STEEL = {
             r"k = \frac{K_F E A_c}{L_w}, \quad k_h = k \cos^2 \alpha",
         ],
     },
+    "mechanical/G-5011": {
+        "group": "steel-plates",
+        "slug": "g-5011-gb-web-stresses",
+        "featured_case": "G-5011-V1",
+        "guidance": (
+            "Use this to see which stress makes a web panel weak. Closer stiffeners raise the shear and the local critical stress, but not the bending one."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{235/f_y}",
+            r"\lambda_{n,b} = \frac{2 h_c}{177 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{2 h_c}{138 t_w \varepsilon_k} \text{ (free)}",
+            r"\sigma_{cr} = \begin{cases} f & \lambda_{n,b} \le 0.85 \\ (1 - 0.75(\lambda_{n,b} - 0.85)) f & \lambda_{n,b} \le 1.25 \\ 1.1 f/\lambda_{n,b}^2 & \lambda_{n,b} > 1.25 \end{cases}",
+            r"\lambda_{n,s} = \frac{h_0/t_w}{37 \eta \varepsilon_k \sqrt{4 + 5.34 (h_0/a)^2}}, \quad a \le h_0",
+            r"\lambda_{n,s} = \frac{h_0/t_w}{37 \eta \varepsilon_k \sqrt{5.34 + 4 (h_0/a)^2}}, \quad a > h_0",
+            r"\tau_{cr} = \begin{cases} f_v & \lambda_{n,s} \le 0.8 \\ (1 - 0.59(\lambda_{n,s} - 0.8)) f_v & \lambda_{n,s} \le 1.2 \\ 1.1 f_v/\lambda_{n,s}^2 & \lambda_{n,s} > 1.2 \end{cases}",
+            r"\lambda_{n,c} = \frac{h_0/t_w}{28 \varepsilon_k \sqrt{10.9 + 13.4 (1.83 - a/h_0)^3}}, \quad a \le 1.5 h_0",
+            r"\lambda_{n,c} = \frac{h_0/t_w}{28 \varepsilon_k \sqrt{18.9 - 5 a/h_0}}, \quad a > 1.5 h_0",
+            r"\sigma_{c,cr} = \begin{cases} f & \lambda_{n,c} \le 0.9 \\ (1 - 0.79(\lambda_{n,c} - 0.9)) f & \lambda_{n,c} \le 1.2 \\ 1.1 f/\lambda_{n,c}^2 & \lambda_{n,c} > 1.2 \end{cases}",
+        ],
+    },
+    "mechanical/G-5012": {
+        "group": "steel-plates",
+        "slug": "g-5012-gb-web-panel",
+        "featured_case": "G-5012-V1",
+        "guidance": (
+            "Check the panel with the largest moment and the panel next to the support. If the bending part is large, add a longitudinal stiffener. If the shear part is large, move the stiffeners closer."
+        ),
+        "formulas_latex": [
+            r"\eta_w = \left(\frac{\sigma}{\sigma_{cr}}\right)^2 + \left(\frac{\tau}{\tau_{cr}}\right)^2 + \frac{\sigma_c}{\sigma_{c,cr}} \le 1",
+            r"\tau = \frac{V}{h_0 t_w}",
+            r"\sigma_{cr}, \tau_{cr}, \sigma_{c,cr}: \text{see G-5011}",
+        ],
+    },
+    "mechanical/G-5013": {
+        "group": "steel-plates",
+        "slug": "g-5013-gb-longitudinal-stiffener-panels",
+        "featured_case": "G-5013-V1",
+        "guidance": (
+            "Use this for deep crane girders and plate girders. Place the longitudinal stiffener about a fifth to a quarter of the web depth below the compressed edge."
+        ),
+        "formulas_latex": [
+            r"\eta_1 = \frac{\sigma}{\sigma_{cr1}} + \left(\frac{\sigma_c}{\sigma_{c,cr1}}\right)^2 + \left(\frac{\tau}{\tau_{cr1}}\right)^2 \le 1",
+            r"\lambda_{n,b1} = \frac{h_1}{75 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{h_1}{64 t_w \varepsilon_k} \text{ (free)}",
+            r"\lambda_{n,c1} = \frac{h_1}{56 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{h_1}{40 t_w \varepsilon_k} \text{ (free)}",
+            r"\text{short stiffeners: } \lambda_{n,c1} = \frac{a_1}{87 t_w \varepsilon_k} \text{ (restrained)}, \quad \frac{a_1}{73 t_w \varepsilon_k} \text{ (free)}",
+            r"a_1 > 1.2 h_1: \ \lambda_{n,c1} \text{ divided by } \sqrt{0.4 + 0.5 a_1/h_1}",
+            r"\eta_2 = \left(\frac{\sigma_2}{\sigma_{cr2}}\right)^2 + \left(\frac{\tau}{\tau_{cr2}}\right)^2 + \frac{0.3 \sigma_c}{\sigma_{c,cr2}} \le 1",
+            r"h_2 = h_0 - h_1, \quad \sigma_2 = \sigma \frac{h_c - h_1}{h_c}, \quad \lambda_{n,b2} = \frac{h_2}{194 t_w \varepsilon_k}",
+            r"I_z = 3 h_0 t_w^3",
+            r"I_y = \begin{cases} 1.5 h_0 t_w^3 & a \le 0.85 h_0 \\ (2.5 - 0.45 a/h_0)(a/h_0)^2 h_0 t_w^3 & a > 0.85 h_0 \end{cases}",
+        ],
+    },
+    "mechanical/G-6109": {
+        "group": "steel-joints",
+        "slug": "g-6109-gb-portal-end-plate",
+        "featured_case": "G-6109-V1",
+        "guidance": (
+            "The bolts outside the flange usually set the plate thickness. Ribs or a smaller bolt distance make the plate thinner."
+        ),
+        "formulas_latex": [
+            r"t_1 = \sqrt{\frac{6 e_f N_t}{b f_p}}",
+            r"t_3 = \sqrt{\frac{3 e_w N_t}{(0.5 a + e_w) f_p}}",
+            r"\text{extended: } t_2 = \sqrt{\frac{6 e_f e_w N_t}{(e_w b + 2 e_f (e_f + e_w)) f_p}}",
+            r"\text{flush: } t_2 = \sqrt{\frac{12 e_f e_w N_t}{(e_w b + 4 e_f (e_f + e_w)) f_p}}",
+            r"t_4 = \sqrt{\frac{6 e_f e_w N_t}{(e_w (b + 2 b_s) + 4 e_f^2) f_p}}",
+            r"t_n = \max(t_1, t_2, t_3, t_4, 16 \text{ mm}, 0.8 d)",
+            r"\sigma_w = \frac{\max(0.4 P, N_{t2})}{e_w t_w}",
+            r"\tau = \frac{M}{d_b d_c t_c}",
+        ],
+    },
+    "mechanical/G-7208": {
+        "group": "steel-plates",
+        "slug": "g-7208-gb-tapered-web",
+        "featured_case": "G-7208-V1",
+        "guidance": (
+            "Use this for the thin webs of light portal frames. The effective width gives the section for the bending check, the shear strength covers tapered panels."
+        ),
+        "formulas_latex": [
+            r"h_w = \frac{h_{w1} + h_{w0}}{2}, \quad \beta = \frac{\sigma_2}{\sigma_1}, \quad h_c = h_w \ (\beta \ge 0), \ \frac{h_w}{1 - \beta} \ (\beta < 0)",
+            r"k_\sigma = \frac{16}{\sqrt{(1 + \beta)^2 + 0.112 (1 - \beta)^2} + 1 + \beta}",
+            r"\lambda_p = \frac{h_w/t_w}{28.1 \sqrt{k_\sigma} \sqrt{235/f_y}}",
+            r"\rho = \frac{1}{(0.243 + \lambda_p^{1.25})^{0.9}} \le 1, \quad h_e = \rho h_c",
+            r"h_{e1} = \frac{2 h_e}{5 - \beta} \ (\beta \ge 0), \quad 0.4 h_e \ (\beta < 0)",
+            r"\alpha = \frac{a}{h_{w1}}, \quad \gamma_p = \frac{h_{w1}}{h_{w0}} - 1, \quad \chi_{tap} = 1 - 0.35 \alpha^{0.2} \gamma_p^{2/3}",
+            r"\omega_1 = 0.41 - 0.897 \alpha + 0.363 \alpha^2 - 0.041 \alpha^3, \quad \eta_s = 1 - \omega_1 \sqrt{\gamma_p}",
+            r"k_\tau = \begin{cases} 4 + 5.34/\alpha^2 & \alpha < 1 \\ \eta_s (5.34 + 4/\alpha^2) & \alpha \ge 1 \\ 5.34 \eta_s & \text{no stiffeners} \end{cases}",
+            r"\lambda_s = \frac{h_{w1}/t_w}{37 \sqrt{k_\tau} \sqrt{235/f_y}}",
+            r"\varphi_{ps} = \frac{1}{(0.51 + \lambda_s^{3.2})^{1/2.6}} \le 1",
+            r"V_d = \chi_{tap} \varphi_{ps} h_{w1} t_w f_v \le h_{w0} t_w f_v",
+            r"\varphi_s = \frac{1}{\sqrt[3]{0.738 + \lambda_s^6}} \le 1, \quad N_s = V - 0.9 \varphi_s h_w t_w f_v",
+        ],
+    },
+    "mechanical/G-7209": {
+        "group": "steel-stability",
+        "slug": "g-7209-gb-fly-brace",
+        "featured_case": "G-7209-V1",
+        "guidance": (
+            "Use this for the diagonal braces between purlins and the inner flange of a rafter or column. Braces in pairs share the force."
+        ),
+        "formulas_latex": [
+            r"\text{single: } N = \frac{A_f f_f}{60 \cos\theta}",
+            r"\text{pair: } N = \frac{A_f f_f}{120 \cos\theta}",
+            r"N_p = N \cos\theta",
+            r"\lambda = \frac{l}{i}",
+            r"N_R = \psi \varphi A f",
+        ],
+    },
+    "mechanical/G-7210": {
+        "group": "steel-systems",
+        "slug": "g-7210-gb-portal-limits",
+        "featured_case": "G-7210-V1",
+        "guidance": (
+            "Use characteristic loads without load factors. The span of a rafter is the full span of the frame."
+        ),
+        "formulas_latex": [
+            r"[u] = \frac{h}{n_u}",
+            r"[v] = \frac{L}{n_v}",
+            r"\text{cantilever: } [v] = \frac{2L}{n_v}",
+            r"\text{girt of a masonry wall: } [v] = \min\left(\frac{L}{180}, 50 \text{ mm}\right)",
+        ],
+    },
+    "mechanical/G-7719": {
+        "group": "steel-stability",
+        "slug": "g-7719-gb-braced-rafter",
+        "featured_case": "G-7719-V1",
+        "guidance": (
+            "Use this near the columns, where the lower flange of the rafter is compressed. Stiffer purlins and closer braces raise the critical moment."
+        ),
+        "formulas_latex": [
+            r"M_{cr} = \frac{G J + 2 e \sqrt{k_b (E I_y e_1^2 + E I_\omega)}}{2 (e_1 - \beta_x)}",
+            r"\frac{1}{k_b l_{kk}} = \delta_1 + \delta_2 + \delta_3",
+            r"\delta_1 = \frac{(1 - 2\beta) l_p}{2 E A_p}",
+            r"\delta_2 = \frac{(a + h)(3 - 4\beta) \beta l_p^2 \tan\alpha}{6 E I_p}",
+            r"\delta_3 = \frac{l_k^2}{\beta l_p E A_k \cos\alpha}",
+            r"\beta_x = \frac{0.45 h (I_1 - I_2)}{I_y}",
+            r"I_\omega = \frac{I_1 I_2 h^2}{I_1 + I_2} \text{ when not entered}",
+            r"l_k = \frac{\beta l_p}{\cos\alpha} \text{ when not entered}",
+        ],
+    },
 }

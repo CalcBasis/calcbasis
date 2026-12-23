@@ -589,7 +589,7 @@
     }
   },
   "counts": {
-    "available": 2262,
+    "available": 2270,
     "hosted": 387,
     "planned": 0
   },
@@ -168506,6 +168506,1033 @@
       "featured_case": "G-5010-V1"
     },
     {
+      "id": "mechanical/G-5011",
+      "name": "Critical stresses of a beam web panel (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical stress of a beam web panel under bending, under shear and under local compression, each acting alone, GB 50017-2017 clause 6.3.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Effective depth of the web: the full web of a welded beam, the flat part between the fillets of a rolled one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the compressed part of the web. Leave out for a doubly symmetric beam, where it is half of the web depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_design_strength",
+          "description": "Shear design strength of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "compression_flange",
+          "description": "restrained: the compression flange cannot twist, for example under a slab or a rail plate welded to it. free: it can twist.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "free"
+          ]
+        },
+        {
+          "name": "beam_type",
+          "description": "simply_supported, or frame_beam_end for the region of largest stress at the end of a frame beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simply_supported",
+            "frame_beam_end"
+          ],
+          "default": {
+            "value": "simply_supported",
+            "reason": "η = 1.11"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_critical_stress",
+          "description": "Critical stress in bending.",
+          "unit": "MPa",
+          "symbol": "σ_cr",
+          "symbol_latex": "\\sigma_{cr}"
+        },
+        {
+          "name": "shear_critical_stress",
+          "description": "Critical stress in shear.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "local_critical_stress",
+          "description": "Critical stress in local compression.",
+          "unit": "MPa",
+          "symbol": "σ_c,cr",
+          "symbol_latex": "\\sigma_{c,cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bending_slenderness",
+          "description": "Normalized slenderness in bending.",
+          "unit": "1",
+          "symbol": "λ_n,b",
+          "symbol_latex": "\\lambda_{n,b}"
+        },
+        {
+          "name": "shear_slenderness",
+          "description": "Normalized slenderness in shear.",
+          "unit": "1",
+          "symbol": "λ_n,s",
+          "symbol_latex": "\\lambda_{n,s}"
+        },
+        {
+          "name": "local_slenderness",
+          "description": "Normalized slenderness in local compression.",
+          "unit": "1",
+          "symbol": "λ_n,c",
+          "symbol_latex": "λ_{n,c}"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "Steel grade factor.",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε_k = √(235/f_y)",
+          "latex": "\\varepsilon_k = \\sqrt{235/f_y}"
+        },
+        {
+          "text": "λ_n,b = 2·h_c/(177·t_w·ε_k) restrained; 2·h_c/(138·t_w·ε_k) free",
+          "latex": "\\lambda_{n,b} = \\frac{2 h_c}{177 t_w \\varepsilon_k} \\text{ (restrained)}, \\quad \\frac{2 h_c}{138 t_w \\varepsilon_k} \\text{ (free)}"
+        },
+        {
+          "text": "σ_cr = f (λ_n,b ≤ 0.85); (1 − 0.75·(λ_n,b − 0.85))·f (≤ 1.25); 1.1·f/λ_n,b²",
+          "latex": "\\sigma_{cr} = \\begin{cases} f & \\lambda_{n,b} \\le 0.85 \\\\ (1 - 0.75(\\lambda_{n,b} - 0.85)) f & \\lambda_{n,b} \\le 1.25 \\\\ 1.1 f/\\lambda_{n,b}^2 & \\lambda_{n,b} > 1.25 \\end{cases}"
+        },
+        {
+          "text": "a ≤ h_0: λ_n,s = h_0/(37·η·t_w·ε_k·√(4 + 5.34·(h_0/a)²))",
+          "latex": "\\lambda_{n,s} = \\frac{h_0/t_w}{37 \\eta \\varepsilon_k \\sqrt{4 + 5.34 (h_0/a)^2}}, \\quad a \\le h_0"
+        },
+        {
+          "text": "a > h_0: λ_n,s = h_0/(37·η·t_w·ε_k·√(5.34 + 4·(h_0/a)²))",
+          "latex": "\\lambda_{n,s} = \\frac{h_0/t_w}{37 \\eta \\varepsilon_k \\sqrt{5.34 + 4 (h_0/a)^2}}, \\quad a > h_0"
+        },
+        {
+          "text": "τ_cr = f_v (λ_n,s ≤ 0.8); (1 − 0.59·(λ_n,s − 0.8))·f_v (≤ 1.2); 1.1·f_v/λ_n,s²",
+          "latex": "\\tau_{cr} = \\begin{cases} f_v & \\lambda_{n,s} \\le 0.8 \\\\ (1 - 0.59(\\lambda_{n,s} - 0.8)) f_v & \\lambda_{n,s} \\le 1.2 \\\\ 1.1 f_v/\\lambda_{n,s}^2 & \\lambda_{n,s} > 1.2 \\end{cases}"
+        },
+        {
+          "text": "a ≤ 1.5·h_0: λ_n,c = h_0/(28·t_w·ε_k·√(10.9 + 13.4·(1.83 − a/h_0)³))",
+          "latex": "\\lambda_{n,c} = \\frac{h_0/t_w}{28 \\varepsilon_k \\sqrt{10.9 + 13.4 (1.83 - a/h_0)^3}}, \\quad a \\le 1.5 h_0"
+        },
+        {
+          "text": "a > 1.5·h_0: λ_n,c = h_0/(28·t_w·ε_k·√(18.9 − 5·a/h_0))",
+          "latex": "\\lambda_{n,c} = \\frac{h_0/t_w}{28 \\varepsilon_k \\sqrt{18.9 - 5 a/h_0}}, \\quad a > 1.5 h_0"
+        },
+        {
+          "text": "σ_c,cr = f (λ_n,c ≤ 0.9); (1 − 0.79·(λ_n,c − 0.9))·f (≤ 1.2); 1.1·f/λ_n,c²",
+          "latex": "\\sigma_{c,cr} = \\begin{cases} f & \\lambda_{n,c} \\le 0.9 \\\\ (1 - 0.79(\\lambda_{n,c} - 0.9)) f & \\lambda_{n,c} \\le 1.2 \\\\ 1.1 f/\\lambda_{n,c}^2 & \\lambda_{n,c} > 1.2 \\end{cases}"
+        }
+      ],
+      "assumptions": [
+        "Each critical stress holds for that stress alone. G-5012 combines them.",
+        "η is 1.11 for a simply supported beam and 1 at the end of a frame beam."
+      ],
+      "limitations": [
+        "The stiffener spacing must be 0.5 to 2 times the web depth.",
+        "Webs with a longitudinal stiffener are in G-5013.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.3, formulas (6.3.3-3) to (6.3.3-17)",
+          "url": "https://jncc.jinan.gov.cn/attach/0/c24799cca3194d3ba1d87c72caa1c3ef.pdf",
+          "note": "Three critical stresses from the normalized slenderness. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-5012",
+        "mechanical/G-5013",
+        "mechanical/G-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-5011.yaml"
+      },
+      "name_zh": "梁腹板区格的临界应力 σcr、τcr、σc,cr（国标）",
+      "keywords": [
+        "GB 50017 6.3.3",
+        "腹板局部稳定",
+        "web panel critical stress",
+        "GB 50017 web buckling",
+        "critical shear stress of web",
+        "local compression buckling of web",
+        "腹板临界应力",
+        "正则化宽厚比",
+        "弯曲临界应力",
+        "剪切临界应力",
+        "局部压应力临界值"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5011-gb-web-stresses",
+      "guidance": "Use this to see which stress makes a web panel weak. Closer stiffeners raise the shear and the local critical stress, but not the bending one.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5011-V1"
+    },
+    {
+      "id": "mechanical/G-5012",
+      "name": "Web panel with transverse stiffeners only (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling check of a beam web panel between transverse stiffeners under bending, shear and local compression together, GB 50017-2017 clause 6.3.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Effective depth of the web: the full web of a welded beam, the flat part between the fillets of a rolled one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Compressive bending stress at the edge of the web from the average moment in the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "shear",
+          "description": "Average shear force in the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "local_stress",
+          "description": "Local compressive stress at the edge of the web, for example under a crane wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moving or concentrated load between the stiffeners.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the compressed part of the web. Leave out for a doubly symmetric beam, where it is half of the web depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_design_strength",
+          "description": "Shear design strength of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "compression_flange",
+          "description": "restrained: the compression flange cannot twist, for example under a slab or a rail plate welded to it. free: it can twist.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "free"
+          ]
+        },
+        {
+          "name": "beam_type",
+          "description": "simply_supported, or frame_beam_end for the region of largest stress at the end of a frame beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simply_supported",
+            "frame_beam_end"
+          ],
+          "default": {
+            "value": "simply_supported",
+            "reason": "η = 1.11"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Sum of the three parts. At most 1.",
+          "unit": "1",
+          "symbol": "η_w",
+          "symbol_latex": "\\eta_w"
+        },
+        {
+          "name": "bending_part",
+          "description": "Part of the bending stress.",
+          "unit": "1",
+          "symbol": "(σ/σ_cr)²",
+          "symbol_latex": "\\mathrm{(\\sigma/\\sigma}_{\\mathrm{cr)²}}"
+        },
+        {
+          "name": "shear_part",
+          "description": "Part of the shear stress.",
+          "unit": "1",
+          "symbol": "(τ/τ_cr)²",
+          "symbol_latex": "\\mathrm{(\\tau/\\tau}_{\\mathrm{cr)²}}"
+        },
+        {
+          "name": "local_part",
+          "description": "Part of the local stress.",
+          "unit": "1",
+          "symbol": "σ_c/σ_c,cr",
+          "symbol_latex": "\\sigma_{\\mathrm{c/\\sigma_c},\\mathrm{cr}}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Average shear stress in the web.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bending_critical_stress",
+          "description": "Critical stress in bending.",
+          "unit": "MPa",
+          "symbol": "σ_cr",
+          "symbol_latex": "\\sigma_{cr}"
+        },
+        {
+          "name": "shear_critical_stress",
+          "description": "Critical stress in shear.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{cr}"
+        },
+        {
+          "name": "local_critical_stress",
+          "description": "Critical stress in local compression, when there is a local stress.",
+          "unit": "MPa",
+          "symbol": "σ_c,cr",
+          "symbol_latex": "\\sigma_{c,cr}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η_w = (σ/σ_cr)² + (τ/τ_cr)² + σ_c/σ_c,cr ≤ 1",
+          "latex": "\\eta_w = \\left(\\frac{\\sigma}{\\sigma_{cr}}\\right)^2 + \\left(\\frac{\\tau}{\\tau_{cr}}\\right)^2 + \\frac{\\sigma_c}{\\sigma_{c,cr}} \\le 1"
+        },
+        {
+          "text": "τ = V/(h_0·t_w)",
+          "latex": "\\tau = \\frac{V}{h_0 t_w}"
+        },
+        {
+          "text": "σ_cr, τ_cr, σ_c,cr: see G-5011",
+          "latex": "\\sigma_{cr}, \\tau_{cr}, \\sigma_{c,cr}: \\text{see G-5011}"
+        }
+      ],
+      "assumptions": [
+        "Welded beam, so the web depth equals the effective depth.",
+        "The bending stress and the shear come from the average moment and shear in the panel.",
+        "The local stress is found with ψ = 1."
+      ],
+      "limitations": [
+        "Beams that use the strength after buckling follow G-5105 and G-5106 instead.",
+        "The stiffeners themselves are sized in G-5306.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.2, 6.3.3 and 6.3.6, formulas (6.3.3-1) to (6.3.3-17)",
+          "url": "https://jncc.jinan.gov.cn/attach/0/c24799cca3194d3ba1d87c72caa1c3ef.pdf",
+          "note": "Interaction of three stresses, limits of the stiffener spacing and of the web slenderness. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-5011",
+        "mechanical/G-5013",
+        "mechanical/G-5306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-5012.yaml"
+      },
+      "name_zh": "仅配横向加劲肋的腹板区格稳定验算（国标）",
+      "keywords": [
+        "GB 50017 6.3.3",
+        "腹板局部稳定",
+        "web panel stability check",
+        "transverse stiffener spacing check",
+        "crane girder web buckling",
+        "web bending shear interaction GB 50017",
+        "横向加劲肋 区格稳定",
+        "腹板区格稳定",
+        "仅配置横向加劲肋的腹板",
+        "吊车梁腹板稳定"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5012-gb-web-panel",
+      "guidance": "Check the panel with the largest moment and the panel next to the support. If the bending part is large, add a longitudinal stiffener. If the shear part is large, move the stiffeners closer.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5012-V1"
+    },
+    {
+      "id": "mechanical/G-5013",
+      "name": "Web panels with a longitudinal stiffener (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling check of the two web panels above and below a longitudinal stiffener, with or without short stiffeners, and the inertia the stiffeners need, GB 50017-2017 clauses 6.3.4 to 6.3.6.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Effective depth of the web: the full web of a welded beam, the flat part between the fillets of a rolled one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "stiffener_distance",
+          "description": "Distance of the longitudinal stiffener from the compressed edge of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "short_stiffener_spacing",
+          "description": "Spacing of short stiffeners between the compression flange and the longitudinal stiffener. Leave out when there are none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_1"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Compressive bending stress at the edge of the web from the average moment in the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "shear",
+          "description": "Average shear force in the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "local_stress",
+          "description": "Local compressive stress at the edge of the web, for example under a crane wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No moving or concentrated load between the stiffeners.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the compressed part of the web. Leave out for a doubly symmetric beam, where it is half of the web depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_design_strength",
+          "description": "Shear design strength of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "compression_flange",
+          "description": "restrained: the compression flange cannot twist, for example under a slab or a rail plate welded to it. free: it can twist.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "free"
+          ]
+        },
+        {
+          "name": "beam_type",
+          "description": "simply_supported, or frame_beam_end for the region of largest stress at the end of a frame beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simply_supported",
+            "frame_beam_end"
+          ],
+          "default": {
+            "value": "simply_supported",
+            "reason": "η = 1.11"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "upper_use",
+          "description": "Sum for the panel between the compression flange and the stiffener. At most 1.",
+          "unit": "1",
+          "symbol": "η_1",
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "lower_use",
+          "description": "Sum for the panel between the stiffener and the tension flange. At most 1.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "\\eta_2"
+        },
+        {
+          "name": "needed_longitudinal_inertia",
+          "description": "Least moment of inertia of the longitudinal stiffener.",
+          "unit": "cm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "needed_transverse_inertia",
+          "description": "Least moment of inertia of the transverse stiffeners.",
+          "unit": "cm**4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_stress",
+          "description": "Average shear stress in the web.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "stiffener_stress",
+          "description": "Bending stress at the longitudinal stiffener.",
+          "unit": "MPa",
+          "symbol": "σ_2",
+          "symbol_latex": "\\sigma_2"
+        },
+        {
+          "name": "upper_bending_critical",
+          "description": "Critical bending stress of the upper panel.",
+          "unit": "MPa",
+          "symbol": "σ_cr1",
+          "symbol_latex": "\\sigma_{\\mathrm{cr1}}"
+        },
+        {
+          "name": "upper_shear_critical",
+          "description": "Critical shear stress of the upper panel.",
+          "unit": "MPa",
+          "symbol": "τ_cr1",
+          "symbol_latex": "\\tau_{\\mathrm{cr1}}"
+        },
+        {
+          "name": "upper_local_critical",
+          "description": "Critical local stress of the upper panel.",
+          "unit": "MPa",
+          "symbol": "σ_c,cr1",
+          "symbol_latex": "\\sigma_{c,\\mathrm{cr1}}"
+        },
+        {
+          "name": "lower_bending_critical",
+          "description": "Critical bending stress of the lower panel.",
+          "unit": "MPa",
+          "symbol": "σ_cr2",
+          "symbol_latex": "\\sigma_{\\mathrm{cr2}}"
+        },
+        {
+          "name": "lower_shear_critical",
+          "description": "Critical shear stress of the lower panel.",
+          "unit": "MPa",
+          "symbol": "τ_cr2",
+          "symbol_latex": "\\tau_{\\mathrm{cr2}}"
+        },
+        {
+          "name": "lower_local_critical",
+          "description": "Critical local stress of the lower panel, when there is a local stress.",
+          "unit": "MPa",
+          "symbol": "σ_c,cr2",
+          "symbol_latex": "\\sigma_{c,\\mathrm{cr2}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η_1 = σ/σ_cr1 + (σ_c/σ_c,cr1)² + (τ/τ_cr1)² ≤ 1",
+          "latex": "\\eta_1 = \\frac{\\sigma}{\\sigma_{cr1}} + \\left(\\frac{\\sigma_c}{\\sigma_{c,cr1}}\\right)^2 + \\left(\\frac{\\tau}{\\tau_{cr1}}\\right)^2 \\le 1"
+        },
+        {
+          "text": "λ_n,b1 = h_1/(75·t_w·ε_k) restrained; h_1/(64·t_w·ε_k) free",
+          "latex": "\\lambda_{n,b1} = \\frac{h_1}{75 t_w \\varepsilon_k} \\text{ (restrained)}, \\quad \\frac{h_1}{64 t_w \\varepsilon_k} \\text{ (free)}"
+        },
+        {
+          "text": "λ_n,c1 = h_1/(56·t_w·ε_k) restrained; h_1/(40·t_w·ε_k) free",
+          "latex": "\\lambda_{n,c1} = \\frac{h_1}{56 t_w \\varepsilon_k} \\text{ (restrained)}, \\quad \\frac{h_1}{40 t_w \\varepsilon_k} \\text{ (free)}"
+        },
+        {
+          "text": "with short stiffeners: λ_n,c1 = a_1/(87·t_w·ε_k) restrained; a_1/(73·t_w·ε_k) free",
+          "latex": "\\text{short stiffeners: } \\lambda_{n,c1} = \\frac{a_1}{87 t_w \\varepsilon_k} \\text{ (restrained)}, \\quad \\frac{a_1}{73 t_w \\varepsilon_k} \\text{ (free)}"
+        },
+        {
+          "text": "a_1 > 1.2·h_1: divide λ_n,c1 by √(0.4 + 0.5·a_1/h_1)",
+          "latex": "a_1 > 1.2 h_1: \\ \\lambda_{n,c1} \\text{ divided by } \\sqrt{0.4 + 0.5 a_1/h_1}"
+        },
+        {
+          "text": "η_2 = (σ_2/σ_cr2)² + (τ/τ_cr2)² + 0.3·σ_c/σ_c,cr2 ≤ 1",
+          "latex": "\\eta_2 = \\left(\\frac{\\sigma_2}{\\sigma_{cr2}}\\right)^2 + \\left(\\frac{\\tau}{\\tau_{cr2}}\\right)^2 + \\frac{0.3 \\sigma_c}{\\sigma_{c,cr2}} \\le 1"
+        },
+        {
+          "text": "h_2 = h_0 − h_1, σ_2 = σ·(h_c − h_1)/h_c, λ_n,b2 = h_2/(194·t_w·ε_k)",
+          "latex": "h_2 = h_0 - h_1, \\quad \\sigma_2 = \\sigma \\frac{h_c - h_1}{h_c}, \\quad \\lambda_{n,b2} = \\frac{h_2}{194 t_w \\varepsilon_k}"
+        },
+        {
+          "text": "I_z = 3·h_0·t_w³",
+          "latex": "I_z = 3 h_0 t_w^3"
+        },
+        {
+          "text": "I_y = 1.5·h_0·t_w³ (a ≤ 0.85·h_0); (2.5 − 0.45·a/h_0)·(a/h_0)²·h_0·t_w³",
+          "latex": "I_y = \\begin{cases} 1.5 h_0 t_w^3 & a \\le 0.85 h_0 \\\\ (2.5 - 0.45 a/h_0)(a/h_0)^2 h_0 t_w^3 & a > 0.85 h_0 \\end{cases}"
+        }
+      ],
+      "assumptions": [
+        "The critical stresses follow the rules of G-5011 with the slenderness given here.",
+        "The local critical stress of the upper panel uses the bending rule, as the standard says.",
+        "With a > 2·h_2 the local critical stress of the lower panel uses a = 2·h_2."
+      ],
+      "limitations": [
+        "One longitudinal stiffener. Moments of inertia are taken about the middle plane of the web for pairs of stiffeners.",
+        "The bearing stiffeners are in G-5303.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.4, 6.3.5 and 6.3.6, formulas (6.3.4-1) to (6.3.6-5)",
+          "url": "https://jncc.jinan.gov.cn/attach/0/c24799cca3194d3ba1d87c72caa1c3ef.pdf",
+          "note": "Panels above and below a longitudinal stiffener, short stiffeners, stiffness of the stiffeners. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-5012",
+        "mechanical/G-5307",
+        "mechanical/G-5306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-5013.yaml"
+      },
+      "name_zh": "配纵向加劲肋及短加劲肋的腹板区格稳定（国标）",
+      "keywords": [
+        "GB 50017 6.3.4",
+        "GB 50017 6.3.5",
+        "longitudinal stiffener web panel",
+        "short transverse stiffener",
+        "deep crane girder web",
+        "stiffened web panel buckling",
+        "纵向加劲肋",
+        "短加劲肋",
+        "同时配置横向和纵向加劲肋的腹板",
+        "上区格 下区格",
+        "腹板局部稳定"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5013-gb-longitudinal-stiffener-panels",
+      "guidance": "Use this for deep crane girders and plate girders. Place the longitudinal stiffener about a fifth to a quarter of the web depth below the compressed edge.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5013-V1"
+    },
+    {
       "id": "mechanical/G-5014",
       "name": "Web stiffener arrangement of a welded beam (GB 50017)",
       "version": "1.0.0",
@@ -182664,6 +183691,478 @@
         }
       ],
       "featured_case": "G-6107-V1"
+    },
+    {
+      "id": "mechanical/G-6109",
+      "name": "End-plate joint of a portal frame (GB 51022)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Thickness of the end plate of a gabled portal frame from the support of each bolt zone, with the web beside the bolts and the shear in the panel zone, GB 51022-2015 clause 10.2.7.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "end_plate",
+          "description": "extended: a bolt row outside the flange. flush: the plate ends at the flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "extended",
+            "flush"
+          ]
+        },
+        {
+          "name": "bolt_tension_capacity",
+          "description": "Design tension capacity of one high-strength bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bolt_preload",
+          "description": "Design preload of one bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "web_distance",
+          "description": "Distance from the bolt centre to the face of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{w}"
+        },
+        {
+          "name": "flange_distance",
+          "description": "Distance from the bolt centre to the face of the flange or rib.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{f}"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "plate_strength",
+          "description": "Design strength of the end plate steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_p"
+        },
+        {
+          "name": "bolt_pitch",
+          "description": "Spacing of the inner bolt rows beside a web without ribs. Leave out when there are none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rib_width",
+          "description": "Width of the ribs, for bolts between a flange and a rib. Leave out when there are none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Chosen thickness of the end plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web of the beam or column beside the bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "web_strength",
+          "description": "Design strength of the web steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 215.0,
+            "reason": "Q235 up to 16 mm; enter the value of the steel used.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "second_row_tension",
+          "description": "Tension in one bolt of the second row inside the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Below 0.4 times the preload, which then governs.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{t2}}"
+        },
+        {
+          "name": "moment",
+          "description": "Moment on the joint. At a middle column, the sum of the two beam moments with their signs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only used with the sizes of the panel zone.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "panel_width",
+          "description": "Width of the panel zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "panel_depth",
+          "description": "Depth of the beam end or panel zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "panel_thickness",
+          "description": "Thickness of the panel zone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "panel_shear_strength",
+          "description": "Shear design strength of the panel zone steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 125.0,
+            "reason": "Q235 up to 16 mm; enter the value of the steel used.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "needed_thickness",
+          "description": "Least thickness of the end plate.",
+          "unit": "mm",
+          "symbol": "t_n",
+          "symbol_latex": "t_n"
+        },
+        {
+          "name": "plate_use",
+          "description": "Needed over chosen strength of the plate.",
+          "unit": "1",
+          "symbol": "(t_n/t)²",
+          "symbol_latex": "\\mathrm{(t}_{\\mathrm{n/t)²}}"
+        },
+        {
+          "name": "cantilever_thickness",
+          "description": "Thickness for the bolts outside the flange.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "two_edge_thickness",
+          "description": "Thickness for the bolts between flange and web.",
+          "unit": "mm",
+          "symbol": "t_2",
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "unstiffened_thickness",
+          "description": "Thickness for the inner bolts beside the web.",
+          "unit": "mm",
+          "symbol": "t_3",
+          "symbol_latex": "t_{3}"
+        },
+        {
+          "name": "three_edge_thickness",
+          "description": "Thickness for bolts between flange, web and rib.",
+          "unit": "mm",
+          "symbol": "t_4",
+          "symbol_latex": "t_{4}"
+        },
+        {
+          "name": "web_stress",
+          "description": "Stress in the web beside the bolts.",
+          "unit": "MPa",
+          "symbol": "σ_w",
+          "symbol_latex": "\\sigma_{w}"
+        },
+        {
+          "name": "web_use",
+          "description": "Use of the web beside the bolts.",
+          "unit": "1",
+          "symbol": "σ_w/f_w",
+          "symbol_latex": "\\sigma_{\\mathrm{w/f_w}}"
+        },
+        {
+          "name": "panel_shear_stress",
+          "description": "Shear stress in the panel zone.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "panel_use",
+          "description": "Use of the panel zone.",
+          "unit": "1",
+          "symbol": "τ/f_v",
+          "symbol_latex": "\\mathrm{\\tau/f}_{v}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_1 = √(6·e_f·N_t/(b·f_p))",
+          "latex": "t_1 = \\sqrt{\\frac{6 e_f N_t}{b f_p}}"
+        },
+        {
+          "text": "t_3 = √(3·e_w·N_t/((0.5·a + e_w)·f_p))",
+          "latex": "t_3 = \\sqrt{\\frac{3 e_w N_t}{(0.5 a + e_w) f_p}}"
+        },
+        {
+          "text": "extended: t_2 = √(6·e_f·e_w·N_t/((e_w·b + 2·e_f·(e_f + e_w))·f_p))",
+          "latex": "\\text{extended: } t_2 = \\sqrt{\\frac{6 e_f e_w N_t}{(e_w b + 2 e_f (e_f + e_w)) f_p}}"
+        },
+        {
+          "text": "flush: t_2 = √(12·e_f·e_w·N_t/((e_w·b + 4·e_f·(e_f + e_w))·f_p))",
+          "latex": "\\text{flush: } t_2 = \\sqrt{\\frac{12 e_f e_w N_t}{(e_w b + 4 e_f (e_f + e_w)) f_p}}"
+        },
+        {
+          "text": "t_4 = √(6·e_f·e_w·N_t/((e_w·(b + 2·b_s) + 4·e_f²)·f_p))",
+          "latex": "t_4 = \\sqrt{\\frac{6 e_f e_w N_t}{(e_w (b + 2 b_s) + 4 e_f^2) f_p}}"
+        },
+        {
+          "text": "t_n = max(t_1, t_2, t_3, t_4, 16 mm, 0.8·d)",
+          "latex": "t_n = \\max(t_1, t_2, t_3, t_4, 16 \\text{ mm}, 0.8 d)"
+        },
+        {
+          "text": "σ_w = max(0.4·P, N_t2)/(e_w·t_w)",
+          "latex": "\\sigma_w = \\frac{\\max(0.4 P, N_{t2})}{e_w t_w}"
+        },
+        {
+          "text": "τ = M/(d_b·d_c·t_c)",
+          "latex": "\\tau = \\frac{M}{d_b d_c t_c}"
+        }
+      ],
+      "assumptions": [
+        "The bolts work up to their tension capacity, so the plate does not depend on the moment.",
+        "The shear of the panel zone is the couple of the flange forces over its area, from statics."
+      ],
+      "limitations": [
+        "Bolts under tension and shear are checked apart, see G-6106 and the bolt pages.",
+        "Rotational stiffness of the joint is not part of this page.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "10.2.7, formulas (10.2.7-1) to (10.2.7-5), (10.2.7-7) and (10.2.7-8)",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/45346c56.html",
+          "note": "Thickness of an end plate by bolt zone and strength of the web beside the bolts. The panel shear is derived here from statics. Method cited; text not reproduced. Text read from yuanlin8.com and the formulas from the images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-6106",
+        "mechanical/G-7208",
+        "mechanical/G-8001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6109.yaml"
+      },
+      "name_zh": "门式刚架梁柱端板节点：端板厚度、腹板与节点域",
+      "keywords": [
+        "GB 51022 10.2.7",
+        "portal frame end plate thickness",
+        "gabled frame bolted joint",
+        "end plate zone cantilever two edge three edge",
+        "knee joint panel zone shear",
+        "门式刚架端板厚度",
+        "端板连接 支承条件",
+        "伸臂类区格",
+        "两邻边支承",
+        "三边支承",
+        "节点域剪应力",
+        "刚架梁柱端板节点"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6109-gb-portal-end-plate",
+      "guidance": "The bolts outside the flange usually set the plate thickness. Ribs or a smaller bolt distance make the plate thinner.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6109-V1"
     },
     {
       "id": "mechanical/G-6201",
@@ -237082,6 +238581,983 @@
         }
       ],
       "featured_case": "G-7205-V1"
+    },
+    {
+      "id": "mechanical/G-7208",
+      "name": "Portal frame web after buckling: effective width and shear (GB 51022)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of the web of a tapered or straight portal frame member under bending and compression, and its shear strength after buckling, GB 51022-2015 clause 7.1.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "large_web_depth",
+          "description": "Web depth at the deep end of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{w1}}"
+        },
+        {
+          "name": "small_web_depth",
+          "description": "Web depth at the shallow end. Leave out for a straight member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{w0}}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "large_stress",
+          "description": "Largest compressive stress at the edge of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "small_stress",
+          "description": "Stress at the other edge. Compression positive, tension negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_2",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_2"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "shear_design_strength",
+          "description": "Shear design strength of the web steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "panel_length",
+          "description": "Spacing of the transverse stiffeners, or the length of the web panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "stiffened",
+          "description": "Whether transverse stiffeners bound the panel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "The clause asks for stiffeners when shear after buckling is used."
+          }
+        },
+        {
+          "name": "stress_basis",
+          "description": "yield: slenderness with the yield strength. actual: with the largest stress times the material factor, allowed when that stress is below the design strength.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yield",
+            "actual"
+          ],
+          "default": {
+            "value": "yield",
+            "reason": "Safe choice."
+          }
+        },
+        {
+          "name": "material_factor",
+          "description": "Material factor used with the actual stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Value of the clause for Q235 and Q345 steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{R}"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width of the compressed part of the web.",
+          "unit": "mm",
+          "symbol": "h_e",
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "edge_width",
+          "description": "Part of it at the more compressed edge.",
+          "unit": "mm",
+          "symbol": "h_e1",
+          "symbol_latex": "h_{\\mathrm{e1}}"
+        },
+        {
+          "name": "axis_width",
+          "description": "Part of it at the neutral axis or the other edge.",
+          "unit": "mm",
+          "symbol": "h_e2",
+          "symbol_latex": "h_{\\mathrm{e2}}"
+        },
+        {
+          "name": "lost_width",
+          "description": "Width that does not carry stress.",
+          "unit": "mm",
+          "symbol": "h_c − h_e",
+          "symbol_latex": "h_{\\mathrm{c − h_e}}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear strength of the panel.",
+          "unit": "kN",
+          "symbol": "V_d",
+          "symbol_latex": "V_d"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear over shear strength.",
+          "unit": "1",
+          "symbol": "V/V_d",
+          "symbol_latex": "\\mathrm{V/V}_{d}"
+        },
+        {
+          "name": "stiffener_force",
+          "description": "Compression in the middle stiffener from the tension field.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "width_factor",
+          "description": "Effective width factor.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "Slenderness for bending and compression.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "\\bar{\\lambda}_p"
+        },
+        {
+          "name": "shear_slenderness",
+          "description": "Slenderness for shear.",
+          "unit": "1",
+          "symbol": "λ_s",
+          "symbol_latex": "\\lambda_s"
+        },
+        {
+          "name": "post_buckling_factor",
+          "description": "Shear strength factor after buckling.",
+          "unit": "1",
+          "symbol": "φ_ps",
+          "symbol_latex": "\\varphi_{\\mathrm{ps}}"
+        },
+        {
+          "name": "taper_factor",
+          "description": "Reduction for the taper.",
+          "unit": "1",
+          "symbol": "χ_tap",
+          "symbol_latex": "χ_{\\mathrm{tap}}"
+        },
+        {
+          "name": "buckling_coefficient",
+          "description": "Buckling coefficient for normal stress.",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_\\sigma"
+        },
+        {
+          "name": "shear_coefficient",
+          "description": "Buckling coefficient for shear.",
+          "unit": "1",
+          "symbol": "k_τ",
+          "symbol_latex": "k_\\tau"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_w = (h_w1 + h_w0)/2, β = σ_2/σ_1, h_c = h_w (β ≥ 0) or h_w/(1 − β)",
+          "latex": "h_w = \\frac{h_{w1} + h_{w0}}{2}, \\quad \\beta = \\frac{\\sigma_2}{\\sigma_1}, \\quad h_c = h_w \\ (\\beta \\ge 0), \\ \\frac{h_w}{1 - \\beta} \\ (\\beta < 0)"
+        },
+        {
+          "text": "k_σ = 16/(√((1 + β)² + 0.112·(1 − β)²) + 1 + β)",
+          "latex": "k_\\sigma = \\frac{16}{\\sqrt{(1 + \\beta)^2 + 0.112 (1 - \\beta)^2} + 1 + \\beta}"
+        },
+        {
+          "text": "λ_p = h_w/(28.1·t_w·√(k_σ)·√(235/f_y))",
+          "latex": "\\lambda_p = \\frac{h_w/t_w}{28.1 \\sqrt{k_\\sigma} \\sqrt{235/f_y}}"
+        },
+        {
+          "text": "ρ = 1/(0.243 + λ_p^1.25)^0.9 ≤ 1, h_e = ρ·h_c",
+          "latex": "\\rho = \\frac{1}{(0.243 + \\lambda_p^{1.25})^{0.9}} \\le 1, \\quad h_e = \\rho h_c"
+        },
+        {
+          "text": "β ≥ 0: h_e1 = 2·h_e/(5 − β); β < 0: h_e1 = 0.4·h_e",
+          "latex": "h_{e1} = \\frac{2 h_e}{5 - \\beta} \\ (\\beta \\ge 0), \\quad 0.4 h_e \\ (\\beta < 0)"
+        },
+        {
+          "text": "α = a/h_w1, γ_p = h_w1/h_w0 − 1, χ_tap = 1 − 0.35·α^0.2·γ_p^(2/3)",
+          "latex": "\\alpha = \\frac{a}{h_{w1}}, \\quad \\gamma_p = \\frac{h_{w1}}{h_{w0}} - 1, \\quad \\chi_{tap} = 1 - 0.35 \\alpha^{0.2} \\gamma_p^{2/3}"
+        },
+        {
+          "text": "ω_1 = 0.41 − 0.897·α + 0.363·α² − 0.041·α³, η_s = 1 − ω_1·√(γ_p)",
+          "latex": "\\omega_1 = 0.41 - 0.897 \\alpha + 0.363 \\alpha^2 - 0.041 \\alpha^3, \\quad \\eta_s = 1 - \\omega_1 \\sqrt{\\gamma_p}"
+        },
+        {
+          "text": "k_τ = 4 + 5.34/α² (α < 1); η_s·(5.34 + 4/α²) (α ≥ 1); 5.34·η_s without stiffeners",
+          "latex": "k_\\tau = \\begin{cases} 4 + 5.34/\\alpha^2 & \\alpha < 1 \\\\ \\eta_s (5.34 + 4/\\alpha^2) & \\alpha \\ge 1 \\\\ 5.34 \\eta_s & \\text{no stiffeners} \\end{cases}"
+        },
+        {
+          "text": "λ_s = h_w1/(37·t_w·√(k_τ)·√(235/f_y))",
+          "latex": "\\lambda_s = \\frac{h_{w1}/t_w}{37 \\sqrt{k_\\tau} \\sqrt{235/f_y}}"
+        },
+        {
+          "text": "φ_ps = 1/(0.51 + λ_s^3.2)^(1/2.6) ≤ 1",
+          "latex": "\\varphi_{ps} = \\frac{1}{(0.51 + \\lambda_s^{3.2})^{1/2.6}} \\le 1"
+        },
+        {
+          "text": "V_d = χ_tap·φ_ps·h_w1·t_w·f_v ≤ h_w0·t_w·f_v",
+          "latex": "V_d = \\chi_{tap} \\varphi_{ps} h_{w1} t_w f_v \\le h_{w0} t_w f_v"
+        },
+        {
+          "text": "φ_s = 1/(0.738 + λ_s⁶)^(1/3) ≤ 1, N_s = V − 0.9·φ_s·h_w·t_w·f_v",
+          "latex": "\\varphi_s = \\frac{1}{\\sqrt[3]{0.738 + \\lambda_s^6}} \\le 1, \\quad N_s = V - 0.9 \\varphi_s h_w t_w f_v"
+        }
+      ],
+      "assumptions": [
+        "The stiffener force uses the mean depth of the web.",
+        "Without stiffeners the length of the panel still enters the taper terms."
+      ],
+      "limitations": [
+        "For portal frame members with an I-section. Members under fatigue loads do not use the strength after buckling.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.1 and 7.1.2, formulas (7.1.1-1) to (7.1.1-19), (7.1.2-8), (7.1.2-9)",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/45346c56.html",
+          "note": "Effective width, shear strength of tapered webs, force in the middle stiffener. Method cited; text not reproduced. Text read from yuanlin8.com and the formulas from the images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-5105",
+        "mechanical/G-7201",
+        "mechanical/G-6109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7208.yaml"
+      },
+      "name_zh": "门式刚架腹板屈曲后的有效宽度与受剪承载力",
+      "keywords": [
+        "GB 51022 7.1.1",
+        "tapered web shear strength",
+        "portal frame web effective width",
+        "gabled frame web post-buckling",
+        "tapered member tension field",
+        "门式刚架 腹板屈曲后强度",
+        "楔形腹板 受剪承载力",
+        "腹板有效宽度",
+        "楔率折减系数",
+        "变截面梁腹板",
+        "拉力场"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7208-gb-tapered-web",
+      "guidance": "Use this for the thin webs of light portal frames. The effective width gives the section for the bending check, the shear strength covers tapered panels.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7208-V1"
+    },
+    {
+      "id": "mechanical/G-7209",
+      "name": "Fly brace of a portal frame rafter or column (GB 51022)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compression in the diagonal fly brace that holds the inner flange of a portal frame rafter or column to a purlin or girt, with a column check of the brace, GB 51022-2015 clause 8.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_area",
+          "description": "Area of the braced flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_f",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "flange_strength",
+          "description": "Compressive design strength of the flange steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{f}"
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the brace and the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "arrangement",
+          "description": "pair: a brace on both sides of the frame. single: a brace on one side.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pair",
+            "single"
+          ]
+        },
+        {
+          "name": "brace_length",
+          "description": "Buckling length of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "brace_radius",
+          "description": "Least radius of gyration of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "brace_strength",
+          "description": "Compressive design strength of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 215.0,
+            "reason": "Q235 up to 16 mm.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "brace_yield_strength",
+          "description": "Yield strength of the brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 235.0,
+            "reason": "Q235.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "strength_factor",
+          "description": "Reduction of the strength, for example for a single angle joined by one leg.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No reduction; enter the factor of GB 50017 clause 7.6.1 for a single angle.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "section_class",
+          "description": "Column curve of the brace.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "default": {
+            "value": "b",
+            "reason": "Usual for angles."
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of GB 50017 for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "brace_force",
+          "description": "Compression in each brace.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "purlin_force",
+          "description": "Part of it along the purlin.",
+          "unit": "kN",
+          "symbol": "N_p",
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "brace_strength",
+          "description": "Strength of the brace as a column.",
+          "unit": "kN",
+          "symbol": "N_R",
+          "symbol_latex": "N_R"
+        },
+        {
+          "name": "use",
+          "description": "Force over strength.",
+          "unit": "1",
+          "symbol": "N/N_R",
+          "symbol_latex": "\\mathrm{N/N}_{R}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the brace.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor of the brace.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "single: N = A_f·f_f/(60·cos(θ))",
+          "latex": "\\text{single: } N = \\frac{A_f f_f}{60 \\cos\\theta}"
+        },
+        {
+          "text": "pair: N = A_f·f_f/(120·cos(θ))",
+          "latex": "\\text{pair: } N = \\frac{A_f f_f}{120 \\cos\\theta}"
+        },
+        {
+          "text": "N_p = N·cos(θ)",
+          "latex": "N_p = N \\cos\\theta"
+        },
+        {
+          "text": "λ = l/i",
+          "latex": "\\lambda = \\frac{l}{i}"
+        },
+        {
+          "text": "N_R = ψ·φ·A·f",
+          "latex": "N_R = \\psi \\varphi A f"
+        }
+      ],
+      "assumptions": [
+        "The brace holds a compressed flange. φ is the column factor of GB 50017 clause 7.2.1, as in G-2302."
+      ],
+      "limitations": [
+        "Check the bolts of the brace and the purlin for the same force.",
+        "The stability of the rafter that relies on the braces is in G-7719.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.4.1 and 8.4.2, formula (8.4.2)",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/45346c56.html",
+          "note": "Axial force of a fly brace, halved for braces in pairs. Method cited; text not reproduced. Text read from yuanlin8.com and the formulas from the images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302",
+        "mechanical/G-7719",
+        "mechanical/G-7208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7209.yaml"
+      },
+      "name_zh": "门式刚架隅撑的轴力与稳定",
+      "keywords": [
+        "GB 51022 8.4.2",
+        "fly brace force",
+        "flange brace purlin",
+        "knee brace inner flange",
+        "portal frame flange bracing",
+        "隅撑",
+        "隅撑轴力",
+        "隅撑设计",
+        "门式刚架隅撑",
+        "檩条 隅撑 下翼缘"
+      ],
+      "group": "steel-stability",
+      "slug": "g-7209-gb-fly-brace",
+      "guidance": "Use this for the diagonal braces between purlins and the inner flange of a rafter or column. Braces in pairs share the force.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7209-V1"
+    },
+    {
+      "id": "mechanical/G-7210",
+      "name": "Drift and deflection limits of a portal frame building (GB 51022)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Limits for the drift of the column top and for the deflection of rafters, purlins, girts and sheeting of a light gabled frame building, GB 51022-2015 clause 3.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_height",
+          "description": "Height of the frame column, or of the column at the mezzanine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "drift_case",
+          "description": "Wall and crane of the building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no_crane_light_wall",
+            "no_crane_masonry_wall",
+            "crane_with_cab",
+            "crane_floor_operated",
+            "mezzanine"
+          ],
+          "default": {
+            "value": "no_crane_light_wall",
+            "reason": "Light steel walls and no crane."
+          }
+        },
+        {
+          "name": "drift",
+          "description": "Drift of the column top under wind or frequent earthquake, characteristic values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "span",
+          "description": "Span of the member. For a rafter the full span of the frame, for a cantilever its length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "member",
+          "description": "Member and what it carries.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rafter_light_roof",
+            "rafter_with_ceiling",
+            "rafter_with_hung_crane",
+            "mezzanine_main_beam",
+            "mezzanine_joist",
+            "purlin_light_roof",
+            "purlin_with_ceiling",
+            "roof_sheet",
+            "wall_sheet",
+            "wind_column",
+            "girt_light_wall",
+            "girt_masonry_wall"
+          ],
+          "default": {
+            "value": "rafter_light_roof",
+            "reason": "Rafter under steel sheeting and cold-formed purlins."
+          }
+        },
+        {
+          "name": "cantilever",
+          "description": "yes for a cantilever.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Member supported at both ends."
+          }
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "drift_limit",
+          "description": "Largest drift of the column top.",
+          "unit": "mm",
+          "symbol": "[u]",
+          "symbol_latex": "[u]"
+        },
+        {
+          "name": "drift_use",
+          "description": "Drift over its limit.",
+          "unit": "1",
+          "symbol": "u/[u]",
+          "symbol_latex": "u/[u]"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Largest deflection.",
+          "unit": "mm",
+          "symbol": "[v]",
+          "symbol_latex": "[v]"
+        },
+        {
+          "name": "deflection_use",
+          "description": "Deflection over its limit.",
+          "unit": "1",
+          "symbol": "v/[v]",
+          "symbol_latex": "v/[v]"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "[u] = h/n_u, with n_u from the wall and crane",
+          "latex": "[u] = \\frac{h}{n_u}"
+        },
+        {
+          "text": "[v] = L/n_v, with n_v from the member",
+          "latex": "[v] = \\frac{L}{n_v}"
+        },
+        {
+          "text": "cantilever: [v] = 2·L/n_v",
+          "latex": "\\text{cantilever: } [v] = \\frac{2L}{n_v}"
+        },
+        {
+          "text": "girt of a masonry wall: [v] = min(L/180, 50 mm)",
+          "latex": "\\text{girt of a masonry wall: } [v] = \\min\\left(\\frac{L}{180}, 50 \\text{ mm}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The limits are read from the two short tables of clause 3.3."
+      ],
+      "limitations": [
+        "The change of roof slope from drift and deflection may not exceed a third of the design slope. That check is not made here.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.3.1 and 3.3.2",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/45346c56.html",
+          "note": "Drift and deflection limits of light gabled frame buildings. Method cited; text not reproduced. Text read from yuanlin8.com and the formulas from the images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-8001",
+        "mechanical/G-8002",
+        "mechanical/G-7208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 13,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7210.yaml"
+      },
+      "name_zh": "门式刚架柱顶侧移与梁、檩条、墙梁变形限值",
+      "keywords": [
+        "GB 51022 3.3",
+        "portal frame drift limit",
+        "gabled frame rafter deflection limit",
+        "purlin deflection limit",
+        "crane building column drift",
+        "门式刚架 柱顶位移限值",
+        "门式刚架 挠度限值",
+        "檩条挠度限值",
+        "墙梁挠度",
+        "斜梁挠度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7210-gb-portal-limits",
+      "guidance": "Use characteristic loads without load factors. The span of a rafter is the full span of the frame.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7210-V1"
     },
     {
       "id": "mechanical/G-7301",
@@ -291617,7 +294093,7 @@
       "group": "steel-plates",
       "slug": "g-7716-gate-skin-plate",
       "guidance": "Take the lowest panel first, where the water pressure is largest. Upper panels can keep the same plate with a wider spacing.",
-      "updated": "2026-12-23T14:02:16+00:00",
+      "updated": "2026-12-23T14:29:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -292096,7 +294572,7 @@
       "group": "steel-systems",
       "slug": "g-7717-miter-gate-girder",
       "guidance": "Move the work line towards the neutral axis to raise the moment, or towards the lower side to lower it. The thrust stays nearly the same.",
-      "updated": "2026-12-23T14:02:16+00:00",
+      "updated": "2026-12-23T14:29:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -292563,7 +295039,7 @@
       "group": "steel-systems",
       "slug": "g-7718-brb-adjusted-strength",
       "guidance": "Use the smallest core yield stress to size the core and the largest one for the forces on the rest of the frame.",
-      "updated": "2026-12-23T14:02:16+00:00",
+      "updated": "2026-12-23T14:29:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -292580,6 +295056,460 @@
         }
       ],
       "featured_case": "G-7718-V1"
+    },
+    {
+      "id": "mechanical/G-7719",
+      "name": "Critical moment of a rafter held by fly braces (GB 51022)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic critical moment of a portal frame rafter with its inner flange in compression, held by pairs of fly braces to the purlins, with the stiffness of purlins and braces, GB 51022-2015 clause 7.1.6.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weak_inertia",
+          "description": "Moment of inertia of the rafter about its weak axis, deep end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "braced_flange_inertia",
+          "description": "Weak-axis moment of inertia of the flange held by the braces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_1",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_1"
+        },
+        {
+          "name": "purlin_flange_inertia",
+          "description": "Weak-axis moment of inertia of the flange at the purlins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_2",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_2"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant of the rafter, deep end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant. Leave out to use the value of two flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_ω",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_\\omega"
+        },
+        {
+          "name": "flange_distance",
+          "description": "Distance between the middle planes of the flanges, deep end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "purlin_offset",
+          "description": "Distance from the purlin axis to the middle of the flange below it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "brace_offset",
+          "description": "Height from the lower joint of the brace to the purlin axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "shear_center_distance",
+          "description": "Distance from the shear centre of the rafter to the purlin axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_1"
+        },
+        {
+          "name": "purlin_span",
+          "description": "Span of the purlins.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_p"
+        },
+        {
+          "name": "purlin_inertia",
+          "description": "Strong-axis moment of inertia of the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_p",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_p"
+        },
+        {
+          "name": "purlin_area",
+          "description": "Area of the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_p",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "joint_ratio",
+          "description": "Distance from the rafter to the joint of brace and purlin, over the purlin span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle between brace and purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area of one brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_k",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{k}"
+        },
+        {
+          "name": "brace_length",
+          "description": "Length of the brace. Leave out to find it from the joint and the angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{k}"
+        },
+        {
+          "name": "brace_spacing",
+          "description": "Spacing of the fly braces along the rafter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_kk",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{kk}}"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment with the inner flange in compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of GB 50017 for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment of the rafter with its braces.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Moment over critical moment.",
+          "unit": "1",
+          "symbol": "M/M_cr",
+          "symbol_latex": "\\mathrm{M/M}_{\\mathrm{cr}}"
+        },
+        {
+          "name": "critical_moment_without_brace_stiffness",
+          "description": "Part from the torsional stiffness of the rafter alone.",
+          "unit": "kN*m",
+          "symbol": "M_J",
+          "symbol_latex": "M_{J}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "support_stiffness",
+          "description": "Lateral stiffness of the braces per length of rafter.",
+          "unit": "MPa",
+          "symbol": "k_b",
+          "symbol_latex": "k_b"
+        },
+        {
+          "name": "monosymmetry",
+          "description": "Shift for unequal flanges.",
+          "unit": "mm",
+          "symbol": "β_x",
+          "symbol_latex": "\\beta_x"
+        },
+        {
+          "name": "warping_used",
+          "description": "Warping constant used.",
+          "unit": "cm**6",
+          "symbol": "I_ω",
+          "symbol_latex": "I_\\omega"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_cr = (G·J + 2·e·√(k_b·(E·I_y·e_1² + E·I_ω)))/(2·(e_1 − β_x))",
+          "latex": "M_{cr} = \\frac{G J + 2 e \\sqrt{k_b (E I_y e_1^2 + E I_\\omega)}}{2 (e_1 - \\beta_x)}"
+        },
+        {
+          "text": "1/(k_b·l_kk) = δ_1 + δ_2 + δ_3",
+          "latex": "\\frac{1}{k_b l_{kk}} = \\delta_1 + \\delta_2 + \\delta_3"
+        },
+        {
+          "text": "δ_1 = (1 − 2·β)·l_p/(2·E·A_p)",
+          "latex": "\\delta_1 = \\frac{(1 - 2\\beta) l_p}{2 E A_p}"
+        },
+        {
+          "text": "δ_2 = (a + h)·(3 − 4·β)·β·l_p²·tan(α)/(6·E·I_p)",
+          "latex": "\\delta_2 = \\frac{(a + h)(3 - 4\\beta) \\beta l_p^2 \\tan\\alpha}{6 E I_p}"
+        },
+        {
+          "text": "δ_3 = l_k²/(β·l_p·E·A_k·cos(α))",
+          "latex": "\\delta_3 = \\frac{l_k^2}{\\beta l_p E A_k \\cos\\alpha}"
+        },
+        {
+          "text": "β_x = 0.45·h·(I_1 − I_2)/I_y",
+          "latex": "\\beta_x = \\frac{0.45 h (I_1 - I_2)}{I_y}"
+        },
+        {
+          "text": "I_ω = I_1·I_2·h²/(I_1 + I_2) when not entered",
+          "latex": "I_\\omega = \\frac{I_1 I_2 h^2}{I_1 + I_2} \\text{ when not entered}"
+        },
+        {
+          "text": "l_k = β·l_p/cos(α) when not entered",
+          "latex": "l_k = \\frac{\\beta l_p}{\\cos\\alpha} \\text{ when not entered}"
+        }
+      ],
+      "assumptions": [
+        "Braces on both sides of the rafter, joined to the purlin at or above its axis.",
+        "The warping constant of two flanges is standard statics of a thin-walled I-section."
+      ],
+      "limitations": [
+        "The stability factor that turns the critical moment into a design strength follows clause 7.1.4 of the code.",
+        "The braces also need the strength check of G-7209.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51022-2015, Technical code for steel structure of light-weight building with gabled frames (门式刚架轻型房屋钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.6, formulas (7.1.6-3) to (7.1.6-5)",
+          "url": "https://www.yuanlin8.com/guifan/jiegou/45346c56.html",
+          "note": "Elastic critical moment of a rafter held by fly braces. Method cited; text not reproduced. Text read from yuanlin8.com and the formulas from the images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7209",
+        "mechanical/G-7208",
+        "mechanical/G-3205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7719.yaml"
+      },
+      "name_zh": "隅撑支撑的门式刚架斜梁：弹性屈曲临界弯矩",
+      "keywords": [
+        "GB 51022 7.1.6",
+        "rafter lateral torsional buckling fly braces",
+        "fly brace stiffness",
+        "inner flange in compression rafter",
+        "purlin and fly brace restraint",
+        "隅撑支撑梁",
+        "斜梁平面外稳定",
+        "弹性屈曲临界弯矩 隅撑",
+        "下翼缘受压 斜梁",
+        "隅撑刚度"
+      ],
+      "group": "steel-stability",
+      "slug": "g-7719-gb-braced-rafter",
+      "guidance": "Use this near the columns, where the lower flange of the rafter is compressed. Stiffer purlins and closer braces raise the critical moment.",
+      "updated": "2026-12-23T15:04:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 540,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/540"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7719-V1"
     },
     {
       "id": "mechanical/G-8001",
