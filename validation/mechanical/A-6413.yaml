@@ -1,0 +1,296 @@
+calculation: mechanical/A-6413
+cases:
+- id: A-6413-V1
+  title: Two upright welds, load on the axis
+  kind: hand_calculation
+  source: '30 kN on 2·5·200 mm² along the welds: 15 MPa; combined √3·15.'
+  inputs:
+    welds:
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 0.0
+        unit: mm
+      y2:
+        value: 200.0
+        unit: mm
+      throat:
+        value: 5.0
+        unit: mm
+    - x1:
+        value: 150.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 150.0
+        unit: mm
+      y2:
+        value: 200.0
+        unit: mm
+      throat:
+        value: 5.0
+        unit: mm
+    force_y:
+      value: -30.0
+      unit: kN
+    load_x:
+      value: 75.0
+      unit: mm
+    load_y:
+      value: 0.0
+      unit: mm
+    weld_strength:
+      value: 190.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      combined_stress:
+        value: 25.9807621
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_across:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      torque:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.170926067
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6413-V2
+  title: The same welds with an offset load
+  kind: cross_check
+  source: Welds cut into 8000 small areas; stresses on the throat split by hand.
+  inputs:
+    welds:
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 0.0
+        unit: mm
+      y2:
+        value: 200.0
+        unit: mm
+      throat:
+        value: 5.0
+        unit: mm
+    - x1:
+        value: 150.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 150.0
+        unit: mm
+      y2:
+        value: 200.0
+        unit: mm
+      throat:
+        value: 5.0
+        unit: mm
+    force_y:
+      value: -20.0
+      unit: kN
+    load_x:
+      value: 300.0
+      unit: mm
+    load_y:
+      value: 100.0
+      unit: mm
+    weld_strength:
+      value: 190.0
+      unit: MPa
+    haz_strength:
+      value: 165.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      polar_moment:
+        value: 17916666.2
+        unit: mm**4
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 61.2895505
+        unit: MPa
+        rel_tol: 1.0e-05
+      torque:
+        value: -4.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      fusion_stress:
+        value: 46.8360785
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: A-6413-V3
+  title: C-shaped group with different throats
+  kind: cross_check
+  source: The same with three welds, two forces and a moment.
+  inputs:
+    welds:
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 0.0
+        unit: mm
+      y2:
+        value: 150.0
+        unit: mm
+      throat:
+        value: 4.0
+        unit: mm
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 100.0
+        unit: mm
+      y2:
+        value: 0.0
+        unit: mm
+      throat:
+        value: 4.0
+        unit: mm
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 150.0
+        unit: mm
+      x2:
+        value: 100.0
+        unit: mm
+      y2:
+        value: 150.0
+        unit: mm
+      throat:
+        value: 6.0
+        unit: mm
+    force_x:
+      value: 8.0
+      unit: kN
+    force_y:
+      value: -12.0
+      unit: kN
+    load_x:
+      value: 250.0
+      unit: mm
+    load_y:
+      value: 120.0
+      unit: mm
+    moment:
+      value: 0.5
+      unit: kN*m
+    weld_strength:
+      value: 190.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      centroid_x:
+        value: 31.25
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 84.375
+        unit: mm
+        rel_tol: 1.0e-05
+      torque:
+        value: -2.41
+        unit: kN*m
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 56.5433295
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: A-6413-B1
+  title: One weld of exactly 8 throats
+  kind: boundary
+  source: '8 kN across 40·5 mm²: 40 MPa; combined √2·40.'
+  inputs:
+    welds:
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 40.0
+        unit: mm
+      y2:
+        value: 0.0
+        unit: mm
+      throat:
+        value: 5.0
+        unit: mm
+    force_y:
+      value: 8.0
+      unit: kN
+    load_x:
+      value: 20.0
+      unit: mm
+    weld_strength:
+      value: 190.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      combined_stress:
+        value: 56.5685425
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_along:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-6413-R1
+  title: Weld too short
+  kind: reject
+  source: 30 mm with a throat of 5 mm.
+  inputs:
+    welds:
+    - x1:
+        value: 0.0
+        unit: mm
+      y1:
+        value: 0.0
+        unit: mm
+      x2:
+        value: 30.0
+        unit: mm
+      y2:
+        value: 0.0
+        unit: mm
+      throat:
+        value: 5.0
+        unit: mm
+    force_y:
+      value: 1.0
+      unit: kN
+    weld_strength:
+      value: 190.0
+      unit: MPa
+  expect_error: out_of_scope
