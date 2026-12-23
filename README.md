@@ -219,7 +219,7 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 50 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 60 open, more being added</summary>
 
 <br>
 
@@ -227,10 +227,10 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 | --- | ---: |
 | [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 7 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 12 |
-| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 8 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 8 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 7 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 14 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 11 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 11 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 9 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
@@ -242,6 +242,8 @@ Equalizer beams, gantry frames and overhangs, lattice and telescopic booms, luff
 cranes, tower crane masts, ties and tie rods, crawler ground pressure and lifts with two cranes, from statics.
 Trolley wheel loads, boom reach and clearance, sway of a tower crane mast, jibs on one tie, chords of triangular jibs,
 counterweights, ties with four rods and guyed derricks, from statics.
+Natural frequency of crane girders, corner loads of gantry cranes, sections of telescopic booms, pillar jib cranes, jibs on
+two ties, chords under trolley wheels, climbing, gin poles and shear legs, ballast and slewing ring loads, from statics.
 
 </details>
 

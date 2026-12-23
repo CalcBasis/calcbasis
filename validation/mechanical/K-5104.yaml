@@ -1,0 +1,169 @@
+calculation: mechanical/K-5104
+cases:
+- id: K-5104-V1
+  title: One wheel
+  kind: cross_check
+  source: Beam with 14 panels solved with the three moment equations in the script of this page, wheel moved in
+    2000 steps.
+  inputs:
+    panel_length:
+      value: 1.5
+      unit: m
+    wheel_load:
+      value: 10.0
+      unit: kN
+    chord_modulus:
+      value: 50.0
+      unit: cm**3
+    chord_area:
+      value: 30.0
+      unit: cm**2
+    axial_force:
+      value: 150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 2.5612977
+        unit: kN*m
+        rel_tol: 0.0001
+      joint_moment:
+        value: -1.27545838
+        unit: kN*m
+        rel_tol: 0.0001
+      single_wheel_moment:
+        value: 2.5612977
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 0.17075318
+        unit: '1'
+        rel_tol: 0.0001
+      axial_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 51.2259539
+        unit: MPa
+        rel_tol: 0.0001
+      total_stress:
+        value: 101.225954
+        unit: MPa
+        rel_tol: 0.0001
+- id: K-5104-V2
+  title: Two wheels in one panel
+  kind: cross_check
+  source: The same beam with two wheels 0.6 m apart on panels of 1.5 m.
+  inputs:
+    panel_length:
+      value: 1.5
+      unit: m
+    wheel_load:
+      value: 10.0
+      unit: kN
+    chord_modulus:
+      value: 50.0
+      unit: cm**3
+    chord_area:
+      value: 30.0
+      unit: cm**2
+    wheel_spacing:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 2.96173778
+        unit: kN*m
+        rel_tol: 0.0002
+      joint_moment:
+        value: -2.04861563
+        unit: kN*m
+        rel_tol: 0.0002
+- id: K-5104-V3
+  title: Wheels in neighbouring panels
+  kind: cross_check
+  source: The same beam with two wheels 1.8 m apart. Both sides of the joint between them are loaded.
+  inputs:
+    panel_length:
+      value: 1.5
+      unit: m
+    wheel_load:
+      value: 10.0
+      unit: kN
+    chord_modulus:
+      value: 50.0
+      unit: cm**3
+    chord_area:
+      value: 30.0
+      unit: cm**2
+    wheel_spacing:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 2.28022878
+        unit: kN*m
+        rel_tol: 0.0002
+      joint_moment:
+        value: -2.01877033
+        unit: kN*m
+        rel_tol: 0.0002
+      bending_stress:
+        value: 45.6045755
+        unit: MPa
+        rel_tol: 0.0002
+- id: K-5104-B1
+  title: Wheels far apart
+  kind: boundary
+  source: '30 panels between the wheels: the result of one wheel comes back.'
+  inputs:
+    panel_length:
+      value: 1.5
+      unit: m
+    wheel_load:
+      value: 10.0
+      unit: kN
+    chord_modulus:
+      value: 50.0
+      unit: cm**3
+    chord_area:
+      value: 30.0
+      unit: cm**2
+    wheel_spacing:
+      value: 45.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 2.5612977
+        unit: kN*m
+        rel_tol: 0.0001
+      joint_moment:
+        value: -1.27545838
+        unit: kN*m
+        rel_tol: 0.0001
+- id: K-5104-R1
+  title: No panel length
+  kind: reject
+  source: The joints need a distance.
+  inputs:
+    panel_length:
+      value: 0.0
+      unit: m
+    wheel_load:
+      value: 10.0
+      unit: kN
+    chord_modulus:
+      value: 50.0
+      unit: cm**3
+    chord_area:
+      value: 30.0
+      unit: cm**2
+  expect_error: out_of_scope
