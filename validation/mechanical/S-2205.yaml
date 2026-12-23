@@ -1,0 +1,137 @@
+calculation: mechanical/S-2205
+cases:
+- id: S-2205-V1
+  title: 20 elements in a vessel of 1.5 m
+  kind: hand_calculation
+  source: 'Free area π/4 x (2.25 - 20 x 0.01) = 1.61007 m²; 1 m³/s through 20 x 0.5 m² of media is 0.1 m/s. Falling velocity
+    of the droplet by bisection of the force balance: 0.69390 m/s.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    liquid_density: 800 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    elements: 20
+    cap_diameter: 100 mm
+    vessel_diameter: 1.5 m
+    droplet_size: 800 µm
+    media_area: 0.5 m**2
+  expect:
+    no_warnings: true
+    results:
+      annular_area:
+        value: 1.61006623
+        unit: m**2
+        rel_tol: 1.0e-06
+      annular_velocity:
+        value: 0.621092461
+        unit: m/s
+        rel_tol: 1.0e-06
+      media_velocity:
+        value: 0.1
+        unit: m/s
+        rel_tol: 1.0e-06
+      critical_velocity:
+        value: 0.693902067
+        unit: m/s
+        rel_tol: 1.0e-06
+      use:
+        value: 0.895072216
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2205-P1
+  title: Treated media
+  kind: published
+  source: 'Printed: the treated coalescer allows 3.1 times the critical velocity.'
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    liquid_density: 800 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    elements: 20
+    cap_diameter: 100 mm
+    vessel_diameter: 900 mm
+    droplet_size: 800 µm
+    drainage_factor: 3.1
+  expect:
+    no_warnings: true
+    results:
+      greatest_velocity:
+        value: 2.15109641
+        unit: m/s
+        rel_tol: 1.0e-06
+      annular_velocity:
+        value: 2.08727794
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-2205-V2
+  title: Plain media in the same small vessel
+  kind: hand_calculation
+  source: The gas is faster than the droplets fall.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    liquid_density: 800 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    elements: 20
+    cap_diameter: 100 mm
+    vessel_diameter: 900 mm
+    droplet_size: 800 µm
+  expect:
+    warnings:
+    - reentrainment
+    results:
+      use:
+        value: 3.00802958
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_vessel_diameter:
+        value: 1426.49853
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2205-B1
+  title: Vessel of the least diameter
+  kind: boundary
+  source: The velocity is just allowed.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    liquid_density: 800 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    elements: 20
+    cap_diameter: 100 mm
+    vessel_diameter: 1426.49852547 mm
+    droplet_size: 800 µm
+  expect:
+    results:
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2205-R1
+  title: Elements fill the vessel
+  kind: reject
+  source: 20 x 0.01 m² are more than 0.16 m².
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 40 kg/m**3
+    liquid_density: 800 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    elements: 20
+    cap_diameter: 100 mm
+    vessel_diameter: 400 mm
+    droplet_size: 800 µm
+  expect_error: out_of_scope
+- id: S-2205-R2
+  title: Densities swapped
+  kind: reject
+  source: The gas would be denser.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 900 kg/m**3
+    liquid_density: 800 kg/m**3
+    gas_viscosity: 0.012 mPa*s
+    elements: 20
+    cap_diameter: 100 mm
+    vessel_diameter: 1.5 m
+    droplet_size: 800 µm
+  expect_error: out_of_scope

@@ -1,0 +1,124 @@
+calculation: mechanical/S-2308
+cases:
+- id: S-2308-P1
+  title: Half full for 5 minutes, three diameters long
+  kind: published
+  source: 'Printed rules: 5 minutes, half full, length over diameter 3. 3 m³/h give 0.25 m³ of liquid and 0.5 m³ of drum.'
+  inputs:
+    distillate_flow: 1 m**3/h
+    reflux_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      total_flow:
+        value: 3.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      liquid_volume:
+        value: 0.25
+        unit: m**3
+        rel_tol: 1.0e-06
+      drum_volume:
+        value: 0.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      diameter:
+        value: 596.466819
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      reflux_time:
+        value: 7.5
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-2308-V1
+  title: Existing drum of 1 m by 3 m
+  kind: hand_calculation
+  source: Half of 2.356194 m³ lasts 1.178097/0.5 = 2.356 minutes at 30 m³/h.
+  inputs:
+    distillate_flow: 10 m**3/h
+    reflux_ratio: 2
+    diameter: 1 m
+    length: 3 m
+  expect:
+    warnings:
+    - short_time
+    results:
+      drum_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      drum_time:
+        value: 2.35619449
+        unit: min
+        rel_tol: 1.0e-06
+      reflux_time:
+        value: 3.53429174
+        unit: min
+        rel_tol: 1.0e-06
+      drum_volume:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-2308-V2
+  title: Chosen diameter
+  kind: hand_calculation
+  source: 5 m³ in a drum of 1 m would be 6.4 m long.
+  inputs:
+    distillate_flow: 10 m**3/h
+    reflux_ratio: 2
+    diameter: 1 m
+  expect:
+    warnings:
+    - unusual_shape
+    results:
+      drum_length:
+        value: 6.36619772
+        unit: m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 6.36619772
+        unit: '1'
+        rel_tol: 1.0e-06
+      drum_time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-2308-B1
+  title: Ratio of just 5
+  kind: boundary
+  source: No warning at the end of the range.
+  inputs:
+    distillate_flow: 1 m**3/h
+    reflux_ratio: 2
+    length_ratio: 5
+  expect:
+    results:
+      ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-2308-R1
+  title: Length without a diameter
+  kind: reject
+  source: The drum is not known.
+  inputs:
+    distillate_flow: 1 m**3/h
+    reflux_ratio: 2
+    length: 3 m
+  expect_error: missing_input
+- id: S-2308-R2
+  title: No reflux
+  kind: reject
+  source: A column without reflux needs no reflux drum.
+  inputs:
+    distillate_flow: 1 m**3/h
+    reflux_ratio: 0
+  expect_error: out_of_scope

@@ -1,0 +1,145 @@
+calculation: mechanical/S-7005
+cases:
+- id: S-7005-V1
+  title: Cylinder of 300 by 200 mm in process service
+  kind: hand_calculation
+  source: Swept volume 14.13717 litres, 20 to 25 times that in the bottle.
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    bottle_diameter: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      swept_volume:
+        value: 0.0141371669
+        unit: m**3
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 0.282743339
+        unit: m**3
+        rel_tol: 1.0e-06
+      greatest_volume:
+        value: 0.353429174
+        unit: m**3
+        rel_tol: 1.0e-06
+      least_length:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      greatest_length:
+        value: 1.25
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-7005-P1
+  title: Annex I of the guide of the compressor forum
+  kind: published
+  source: 'Printed: 6.25 Hz, 3.04 per cent and 0.304 bar at 375 rpm, 10 bar, 0.27 m and 340 m/s.'
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    line_pressure: 10 bar
+    pipe_diameter: 270 mm
+    speed: 375 rpm
+    sound_speed: 340 m/s
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 6.25
+        unit: Hz
+        rel_tol: 1.0e-06
+      line_pulsation:
+        value: 3.04
+        unit: percent
+        rel_tol: 0.003
+      line_pulsation_pressure:
+        value: 30.4
+        unit: kPa
+        rel_tol: 0.003
+- id: S-7005-P2
+  title: Limit at the cylinder flange
+  kind: published
+  source: 'Printed: 3 times the ratio, 6 per cent at a ratio of 2.'
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    service: pipeline
+    pressure_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      flange_pulsation:
+        value: 6.0
+        unit: percent
+        rel_tol: 1.0e-06
+      least_volume:
+        value: 0.212057504
+        unit: m**3
+        rel_tol: 1.0e-06
+      greatest_volume:
+        value: 0.282743339
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-7005-V2
+  title: Second harmonic
+  kind: hand_calculation
+  source: 400/√(16 x 100 x 25) = 2 per cent at 350 m/s.
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    line_pressure: 16 bar
+    pipe_diameter: 100 mm
+    speed: 750 rpm
+    sound_speed: 350 m/s
+    harmonic: 2
+  expect:
+    no_warnings: true
+    results:
+      frequency:
+        value: 25.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      line_pulsation:
+        value: 2.0
+        unit: percent
+        rel_tol: 1.0e-06
+      line_pulsation_pressure:
+        value: 32.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: S-7005-B1
+  title: Cap of 7 per cent
+  kind: boundary
+  source: The two rules meet at a ratio of 7/3.
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    pressure_ratio: 2.3333333333333335
+  expect:
+    results:
+      flange_pulsation:
+        value: 7.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: S-7005-R1
+  title: Line pressure alone
+  kind: reject
+  source: The other values of the line are missing.
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    line_pressure: 10 bar
+  expect_error: missing_input
+- id: S-7005-R2
+  title: Low line pressure
+  kind: reject
+  source: Below 3.5 bar another rule holds.
+  inputs:
+    cylinder_bore: 300 mm
+    stroke: 200 mm
+    line_pressure: 2 bar
+    pipe_diameter: 100 mm
+    speed: 750 rpm
+    sound_speed: 350 m/s
+  expect_error: out_of_scope

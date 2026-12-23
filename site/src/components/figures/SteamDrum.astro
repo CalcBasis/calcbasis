@@ -1,0 +1,21 @@
+---
+/** Cross-section of a horizontal steam drum. Slots: D (diameter), hn (normal level), h1 (low trip), W (steam), A (steam space), v (steam velocity). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="Cross-section of a steam drum: steam above the water, a chevron scrubber at the outlet, normal level and low trip.">
+  <Defs />
+  <clipPath id="sd-c"><circle cx="200" cy="170" r="110" /></clipPath><circle cx="200" cy="170" r="110" fill="#eef4f7" /><rect x="80" y="160" width="240" height="130" fill="#cfe3ee" clip-path="url(#sd-c)" /><rect x="80" y="242" width="240" height="50" fill="#a9cbdc" clip-path="url(#sd-c)" />
+  <circle cx="200" cy="170" r="110" fill="none" stroke="#14232b" stroke-width="2" /><line x1="91" y1="160" x2="309" y2="160" stroke="#2f6f8f" stroke-width="2" /><line x1="117" y1="242" x2="283" y2="242" stroke="#b93a0a" stroke-width="1.5" />
+  <path d="M160 92 L168 104 L176 92 L184 104 L192 92 L200 104 L208 92 L216 104 L224 92 L232 104 L240 92" stroke="#6b7c85" stroke-width="2" fill="none" /><path d="M154 86 V108 M246 86 V108" stroke="#14232b" stroke-width="2.5" fill="none" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="200" y1="84" x2="200" y2="28" marker-end="url(#ah)" /><line x1="170" y1="150" x2="170" y2="118" marker-end="url(#ah)" /><line x1="230" y1="150" x2="230" y2="118" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="200" y1="280" x2="410" y2="280" />
+    {l.hn && <><line x1="309" y1="160" x2="370" y2="160" /><line x1="362" y1="162" x2="362" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.h1 && <><line x1="283" y1="242" x2="324" y2="242" /><line x1="316" y1="244" x2="316" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.D && <><line x1="200" y1="60" x2="410" y2="60" /><line x1="402" y1="62" x2="402" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.W} x={210} y={38} /><Sym s={l.A} x={264} y={140} /><Sym s={l.hn} x={370} y={216} /><Sym s={l.h1} x={322} y={266} /><Sym s={l.D} x={394} y={120} anchor="end" /></g>
+  <g class="note"><text x="200" y="206" text-anchor="middle">water</text><text x="200" y="259" text-anchor="middle">low trip</text></g>
+</svg>

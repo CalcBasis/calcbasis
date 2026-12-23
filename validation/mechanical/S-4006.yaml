@@ -1,0 +1,107 @@
+calculation: mechanical/S-4006
+cases:
+- id: S-4006-V1
+  title: 2 m/s with a spacing of 450 mm
+  kind: hand_calculation
+  source: 'Froth 150 mm, free height 0.3 m: e = 0.000285 x (2/0.3)^3.2 = 0.123411.'
+  inputs: &id001
+    vapor_flow: 7200 m**3/h
+    vapor_density: 3 kg/m**3
+    net_area: 1 m**2
+    tray_spacing: 450 mm
+    clear_liquid: 60 mm
+    surface_tension: 20 mN/m
+  expect:
+    warnings:
+    - entrainment
+    results:
+      vapor_velocity:
+        value: 2.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      froth_height:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      entrainment:
+        value: 0.123410704
+        unit: kg/kg
+        rel_tol: 1.0e-06
+      liquid_carried:
+        value: 2665.67121
+        unit: kg/h
+        rel_tol: 1.0e-06
+      greatest_velocity:
+        value: 1.87276048
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_use:
+        value: 1.06794223
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4006-X1
+  title: Original units
+  kind: cross_check
+  source: 0.22 x (73/20) x [6.5617 ft/s/11.811 in]^3.2 = 0.122418 in dyn/cm, feet per second and inches; the constant 5.7·10⁻⁶
+    is a rounded 5.65·10⁻⁶.
+  inputs: *id001
+  expect:
+    warnings:
+    - entrainment
+    results:
+      entrainment:
+        value: 0.122417506
+        unit: kg/kg
+        rel_tol: 0.012
+- id: S-4006-V2
+  title: Slow vapour
+  kind: hand_calculation
+  source: 0.5 m/s is below the tested range.
+  inputs:
+    vapor_flow: 1800 m**3/h
+    vapor_density: 3 kg/m**3
+    net_area: 1 m**2
+    tray_spacing: 450 mm
+    clear_liquid: 60 mm
+    surface_tension: 20 mN/m
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      entrainment:
+        value: 0.00146137226
+        unit: kg/kg
+        rel_tol: 1.0e-06
+- id: S-4006-B1
+  title: Exactly the allowed amount
+  kind: boundary
+  source: With the least spacing of the first case the entrainment is 0.1.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    vapor_density: 3 kg/m**3
+    net_area: 1 m**2
+    tray_spacing: 470.382668552 mm
+    clear_liquid: 60 mm
+    surface_tension: 20 mN/m
+  expect:
+    results:
+      entrainment:
+        value: 0.1
+        unit: kg/kg
+        rel_tol: 1.0e-08
+      velocity_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: S-4006-R1
+  title: Froth reaches the next tray
+  kind: reject
+  source: 2.5 x 100 mm is as high as the spacing.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    vapor_density: 3 kg/m**3
+    net_area: 1 m**2
+    tray_spacing: 250 mm
+    clear_liquid: 100 mm
+    surface_tension: 20 mN/m
+  expect_error: out_of_scope

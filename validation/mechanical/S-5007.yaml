@@ -1,0 +1,141 @@
+calculation: mechanical/S-5007
+cases:
+- id: S-5007-V1
+  title: 36 m³/h under a turbine of 500 mm
+  kind: hand_calculation
+  source: Fl = 0.01/(2 x 0.125) = 0.04; Fr = 4 x 0.5/9.80665; P = 5 x 1000 x 8 x 0.03125 = 1250 W; Calderbank 0.62 - 0.074
+    = 0.546.
+  inputs: &id001
+    gas_flow: 36 m**3/h
+    impeller_diameter: 500 mm
+    tank_diameter: 1.5 m
+    speed: 120 rpm
+    liquid_density: 1000 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow_number:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      froude_number:
+        value: 0.203943243
+        unit: '1'
+        rel_tol: 1.0e-06
+      ungassed_power:
+        value: 1.25
+        unit: kW
+        rel_tol: 1.0e-06
+      power_calderbank:
+        value: 0.6825
+        unit: kW
+        rel_tol: 1.0e-06
+      flooding_use:
+        value: 0.305741089
+        unit: '1'
+        rel_tol: 1.0e-06
+      flooding_flow:
+        value: 117.746686
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      dispersion_flow:
+        value: 46.9317272
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: S-5007-X1
+  title: Michel and Miller in horsepower and feet
+  kind: cross_check
+  source: '0.08 x (P² N D³/Q^0.56)^0.45 with P in hp, 120 rpm, 1.6404 ft and 21.189 ft³/min: 739.959 W. The two speeds put
+    the flow number on its limit.'
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      power_michel:
+        value: 0.73995868
+        unit: kW
+        rel_tol: 0.001
+      flooding_speed:
+        value: 80.841156
+        unit: rpm
+        rel_tol: 1.0e-06
+      dispersion_speed:
+        value: 105.099156
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: S-5007-P1
+  title: Worked example of 2000 litres
+  kind: published
+  source: 'Printed for 1.77 1/s and D/T = 0.33: Fr = 0.138 and Fl = 0.071 against a flooding limit of 0.086. D follows from
+    Fr.'
+  inputs:
+    gas_flow: 36 m**3/h
+    impeller_diameter: 432 mm
+    tank_diameter: 1.309 m
+    speed: 106.2 rpm
+    liquid_density: 1000 kg/m**3
+  expect:
+    warnings:
+    - not_dispersed
+    results:
+      froude_number:
+        value: 0.138
+        unit: '1'
+        rel_tol: 0.005
+      flow_number:
+        value: 0.071
+        unit: '1'
+        rel_tol: 0.02
+      flooding_use:
+        value: 0.825581395
+        unit: '1'
+        rel_tol: 0.02
+- id: S-5007-V2
+  title: Slow impeller
+  kind: hand_calculation
+  source: At 60 rpm the flow number is 0.08 and the limit a quarter of the first.
+  inputs:
+    gas_flow: 36 m**3/h
+    impeller_diameter: 500 mm
+    tank_diameter: 1.5 m
+    speed: 60 rpm
+    liquid_density: 1000 kg/m**3
+  expect:
+    warnings:
+    - flooded
+    results:
+      flow_number:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      flooding_use:
+        value: 2.44592871
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-5007-B1
+  title: At the change of the power formula
+  kind: boundary
+  source: Fl = 0.035 takes the second line, 0.62 - 0.06475.
+  inputs:
+    gas_flow: 31.50000001 m**3/h
+    impeller_diameter: 500 mm
+    tank_diameter: 1.5 m
+    speed: 120 rpm
+    liquid_density: 1000 kg/m**3
+  expect:
+    results:
+      power_calderbank:
+        value: 0.6940625
+        unit: kW
+        rel_tol: 1.0e-06
+- id: S-5007-R1
+  title: Impeller larger than the tank
+  kind: reject
+  source: It does not fit.
+  inputs:
+    gas_flow: 36 m**3/h
+    impeller_diameter: 1.6 m
+    tank_diameter: 1.5 m
+    speed: 120 rpm
+    liquid_density: 1000 kg/m**3
+  expect_error: out_of_scope

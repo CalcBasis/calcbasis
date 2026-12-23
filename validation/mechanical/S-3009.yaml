@@ -1,0 +1,147 @@
+calculation: mechanical/S-3009
+cases:
+- id: S-3009-V1
+  title: 1 per cent of water in oil of 70 mPa·s
+  kind: hand_calculation
+  source: The droplet is 700 µm and settles with 0.572055 mm/s. The circle for the plain flow is wider than 1.22 m, so D
+    = 4 A/(π x 1.22) = 5067.69 mm.
+  inputs:
+    oil_flow: 10 m**3/h
+    oil_density: 900 kg/m**3
+    water_density: 1050 kg/m**3
+    oil_viscosity: 70 mPa*s
+    water_cut: 1 percent
+  expect:
+    no_warnings: true
+    results:
+      droplet_size:
+        value: 700.0
+        unit: µm
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 0.572054583
+        unit: mm/s
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 5067.69323
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_factor:
+        value: 4.15384691
+        unit: '1'
+        rel_tol: 1.0e-06
+      oil_height:
+        value: 686.4655
+        unit: mm
+        rel_tol: 1.0e-06
+      water_height:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: S-3009-P1
+  title: Printed metric equations
+  kind: published
+  source: 'Printed: d = 5.33·10⁸·Q·µ/(ΔSG·d_m²) above 1220 mm and d²·h = 2.12·10⁷·F·t·Q, with d_m = 1361·W^0.33·µ^0.25 in
+    Pa·s. Relative densities 0.9 and 1.05 at 999 kg/m³.'
+  inputs:
+    oil_flow: 10 m**3/h
+    oil_density: 899.1 kg/m**3
+    water_density: 1048.95 kg/m**3
+    oil_viscosity: 20 mPa*s
+    water_cut: 0.5 percent
+    oil_time: 25 min
+    diameter: 3 m
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      droplet_size:
+        value: 407.169956
+        unit: µm
+        rel_tol: 0.001
+      least_diameter:
+        value: 4286.61515
+        unit: mm
+        rel_tol: 0.004
+      oil_height:
+        value: 1448.08743
+        unit: mm
+        rel_tol: 0.002
+- id: S-3009-P2
+  title: Printed heat equation
+  kind: published
+  source: 'Printed: q = 1100·Q·Δt·[0.5·s_o + s_w·W/(100 − W)] in watts: 1100 x 10 x 30 x (0.45 + 1.05/9) with 10 per cent
+    of water.'
+  inputs:
+    oil_flow: 10 m**3/h
+    oil_density: 899.1 kg/m**3
+    water_density: 1048.95 kg/m**3
+    oil_viscosity: 20 mPa*s
+    water_cut: 0.5 percent
+    water_flow: 1.11111111111111 m**3/h
+    temperature_rise: 30 K
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 187.0
+        unit: kW
+        rel_tol: 1.0e-06
+      water_height:
+        value: 25.6635875
+        unit: mm
+        rel_tol: 0.009
+- id: S-3009-V2
+  title: Small vessel for 1 m³/h
+  kind: hand_calculation
+  source: The diameter stays below 1.22 m, so the factor is 1. A vessel of 400 mm is too narrow.
+  inputs:
+    oil_flow: 1 m**3/h
+    oil_density: 900 kg/m**3
+    water_density: 1050 kg/m**3
+    oil_viscosity: 70 mPa*s
+    water_cut: 1 percent
+    diameter: 400 mm
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      flow_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 786.294204
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_height:
+        value: 2652.58238
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-3009-B1
+  title: Oil thicker than 70 mPa·s
+  kind: boundary
+  source: The droplet no longer depends on the viscosity.
+  inputs:
+    oil_flow: 10 m**3/h
+    oil_density: 900 kg/m**3
+    water_density: 1050 kg/m**3
+    oil_viscosity: 70.0001 mPa*s
+    water_cut: 1 percent
+  expect:
+    results:
+      droplet_size:
+        value: 700.0
+        unit: µm
+        rel_tol: 1.0e-06
+- id: S-3009-R1
+  title: Oil heavier than water
+  kind: reject
+  source: It would sink.
+  inputs:
+    oil_flow: 10 m**3/h
+    oil_density: 1060 kg/m**3
+    water_density: 1050 kg/m**3
+    oil_viscosity: 70 mPa*s
+    water_cut: 1 percent
+  expect_error: out_of_scope
