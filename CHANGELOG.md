@@ -104,6 +104,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7194` 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))
 - `mechanical/G-7195` 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))
 - `mechanical/G-8501` 1.0.0 · added · First release.
+- `mechanical/L-1201` 1.0.0 · added · First release.
+- `mechanical/L-1203` 1.0.0 · added · First release.
+- `mechanical/L-2106` 1.0.0 · added · First release.
+- `mechanical/L-2110` 1.0.0 · added · First release.
+- `mechanical/L-2302` 1.0.0 · added · First release.
+- `mechanical/L-2303` 1.0.0 · added · First release.
 - `mechanical/L-3101` 1.0.0 · added · First release.
 - `mechanical/L-3103` 1.0.0 · added · First release.
 - `mechanical/L-3104` 1.0.0 · added · First release.
@@ -115,11 +121,31 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-3302` 1.0.0 · added · First release.
 - `mechanical/L-3303` 1.0.0 · added · First release.
 - `mechanical/L-3307` 1.0.0 · added · First release.
+- `mechanical/L-4101` 1.0.0 · added · First release.
+- `mechanical/L-4102` 1.0.0 · added · First release.
+- `mechanical/L-4103` 1.0.0 · added · First release.
+- `mechanical/L-4104` 1.0.0 · added · First release.
+- `mechanical/L-4105` 1.0.0 · added · First release.
 - `mechanical/L-4202` 1.0.0 · added · First release.
 - `mechanical/L-4206` 1.0.0 · added · First release.
 - `mechanical/L-4207` 1.0.0 · added · First release.
 - `mechanical/L-4211` 1.0.0 · added · First release.
+- `mechanical/L-5201` 1.0.0 · added · First release.
+- `mechanical/L-6003` 1.0.0 · added · First release.
+- `mechanical/L-6101` 1.0.0 · added · First release.
+- `mechanical/L-6112` 1.0.0 · added · First release.
+- `mechanical/L-6214` 1.0.0 · added · First release.
+- `mechanical/L-6305` 1.0.0 · added · First release.
+- `mechanical/L-6306` 1.0.0 · added · First release.
+- `mechanical/L-6401` 1.0.0 · added · First release.
+- `mechanical/L-7113` 1.0.0 · added · First release.
+- `mechanical/L-7114` 1.0.0 · added · First release.
+- `mechanical/L-7116` 1.0.0 · added · First release.
+- `mechanical/L-8001` 1.0.0 · added · First release.
+- `mechanical/L-8110` 1.0.0 · added · First release.
+- `mechanical/L-8113` 1.0.0 · added · First release.
 - `mechanical/L-8115` 1.0.0 · added · First release.
+- `mechanical/L-8116` 1.0.0 · added · First release.
 - `mechanical/L-9004` 1.0.0 · added · First release.
 - `mechanical/L-9007` 1.0.0 · added · First release.
 - `mechanical/M-1001` 1.0.0 · added · First release.
