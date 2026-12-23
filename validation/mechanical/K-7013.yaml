@@ -1,0 +1,381 @@
+calculation: mechanical/K-7013
+cases:
+- id: K-7013-V1
+  title: Least and most ballast
+  kind: hand_calculation
+  source: 'Tipping: 150·9 = 1350 kN·m. Least: (1.4·1350 − 400·2)/7.8 = 139.7 kN. Most: 400·3/1.2/2 = 500 kN.'
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 150.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tipping_moment:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_ballast:
+        value: 139.74359
+        unit: kN
+        rel_tol: 1.0e-06
+      most_ballast:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      margin:
+        value: 360.25641
+        unit: kN
+        rel_tol: 1.0e-06
+      front_safety:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7013-V2
+  title: Planned ballast with wind
+  kind: hand_calculation
+  source: 'Forward: (800 + 200·7.8)/(1350 + 100). Backward: 1200/(200·2 + 50).'
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 150.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+    ballast:
+      value: 200.0
+      unit: kN
+    front_moment:
+      value: 100.0
+      unit: kN*m
+    back_moment:
+      value: 50.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      front_safety:
+        value: 1.62758621
+        unit: '1'
+        rel_tol: 1.0e-06
+      back_safety:
+        value: 2.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_ballast:
+        value: 157.692308
+        unit: kN
+        rel_tol: 1.0e-06
+      most_ballast:
+        value: 475.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-7013-V3
+  title: Too little ballast
+  kind: hand_calculation
+  source: '(800 + 50·7.8)/1350 = 0.88: the crane tips.'
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 150.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+    ballast:
+      value: 50.0
+      unit: kN
+  expect:
+    warnings:
+    - tips_forward
+    results:
+      front_safety:
+        value: 0.881481481
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7013-V4
+  title: Too much ballast
+  kind: hand_calculation
+  source: 1200/(600·2) = 1.0 backward.
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 150.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+    ballast:
+      value: 600.0
+      unit: kN
+  expect:
+    warnings:
+    - tips_backward
+    results:
+      back_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7013-V5
+  title: No ballast fits
+  kind: hand_calculation
+  source: 400 kN of load need (1.4·3600 − 800)/7.8 = 543.6 kN, but 500 kN is the most.
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 400.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    warnings:
+    - no_ballast_fits
+    - tips_backward
+    results:
+      least_ballast:
+        value: 543.589744
+        unit: kN
+        rel_tol: 1.0e-06
+      margin:
+        value: -43.5897436
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-7013-B1
+  title: Small load
+  kind: boundary
+  source: '30 kN tip with 270 kN·m, 1.4 times is 378 kN·m, less than the 800 kN·m of the crane: no ballast is needed.'
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 30.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      least_ballast:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      front_safety:
+        value: 2.96296296
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7013-R1
+  title: Load inside the edge
+  kind: reject
+  source: A load at 3 m above the edge does not tip the crane.
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: 0.2
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 150.0
+      unit: kN
+    load_radius:
+      value: 3.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+  expect_error: out_of_scope
+- id: K-7013-R2
+  title: Center behind the rear edge
+  kind: reject
+  source: The empty crane falls without ballast.
+  inputs:
+    crane_weight:
+      value: 400.0
+      unit: kN
+    center_working:
+      value: 1.0
+      unit: m
+    center_raised:
+      value: -3.0
+      unit: m
+    front_edge:
+      value: 3.0
+      unit: m
+    rear_edge:
+      value: 2.8
+      unit: m
+    ballast_radius:
+      value: 4.8
+      unit: m
+    load:
+      value: 150.0
+      unit: kN
+    load_radius:
+      value: 12.0
+      unit: m
+    front_factor:
+      value: 1.4
+      unit: '1'
+    back_factor:
+      value: 1.2
+      unit: '1'
+  expect_error: out_of_scope
