@@ -1,0 +1,342 @@
+calculation: mechanical/G-7718
+cases:
+- id: G-7718-V1
+  title: Brace of the example in the brief
+  kind: published
+  source: 'NIST GCR 15-917-34, page 9: yielding over half the length, 45 degrees, 2 percent drift and a core of
+    40 ksi give a core strain equal to the drift, 14.5 times the yield strain.'
+  inputs:
+    required_strength: 300 kip
+    angle: 45 deg
+    story_height: 13 ft
+    design_drift: 1.56 in
+    yield_length_ratio: 0.5
+    core_yield_min: 40 ksi
+    core_yield_max: 46 ksi
+    hardening_factor: 1.5
+    compression_factor: 1.15
+    stiffness_factor: 1.5
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      needed_core_area:
+        value: 5376.33
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_strain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ductility:
+        value: 14.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      adjusted_tension:
+        value: 2557.73
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_compression:
+        value: 2941.39
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_force:
+        value: 3235.53
+        unit: kN
+        rel_tol: 1.0e-05
+      chevron_beam_force:
+        value: 271.288
+        unit: kN
+        rel_tol: 1.0e-05
+      story_shear:
+        value: 3888.46
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 287.754
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      lateral_stiffness:
+        value: 143.877
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 1334.47
+        unit: kN
+        rel_tol: 1.0e-05
+      design_strain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_deformation:
+        value: 56.0368
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 5.60368
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7718-V2
+  title: Chosen core with factors from tests
+  kind: hand_calculation
+  source: Drift large enough that twice its value governs.
+  inputs:
+    required_strength: 250 kip
+    angle: 38 deg
+    story_height: 14 ft
+    design_drift: 2.4 in
+    yield_length_ratio: 0.65
+    core_yield_min: 38 ksi
+    core_yield_max: 46 ksi
+    hardening_factor: 1.38
+    compression_factor: 1.08
+    stiffness_factor: 1.35
+    elastic_modulus: 29000 ksi
+    core_area: 8 in^2
+    tested_strain: 3.5
+  expect:
+    no_warnings: true
+    results:
+      needed_core_area:
+        value: 4716.08
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 0.913743
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_strain:
+        value: 2.13252
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ductility:
+        value: 16.2745
+        unit: '1'
+        rel_tol: 1.0e-05
+      adjusted_tension:
+        value: 2258.98
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_compression:
+        value: 2439.7
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_force:
+        value: 2683.67
+        unit: kN
+        rel_tol: 1.0e-05
+      chevron_beam_force:
+        value: 111.262
+        unit: kN
+        rel_tol: 1.0e-05
+      story_shear:
+        value: 3702.62
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 201.005
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      lateral_stiffness:
+        value: 124.816
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 1217.03
+        unit: kN
+        rel_tol: 1.0e-05
+      design_strain:
+        value: 1.06626
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_deformation:
+        value: 96.0743
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 6.93108
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7718-V3
+  title: Short yielding length
+  kind: boundary
+  source: The strain passes that of the tests.
+  inputs:
+    required_strength: 250 kip
+    angle: 45 deg
+    story_height: 13 ft
+    design_drift: 1.5 in
+    yield_length_ratio: 0.3
+    core_yield_min: 38 ksi
+    core_yield_max: 46 ksi
+    hardening_factor: 1.5
+    compression_factor: 1.15
+    stiffness_factor: 1.5
+    elastic_modulus: 29000 ksi
+    tested_strain: 2.5
+  expect:
+    warnings:
+    - strain_above_tests
+    results:
+      needed_core_area:
+        value: 4716.08
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_strain:
+        value: 3.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ductility:
+        value: 25.4386
+        unit: '1'
+        rel_tol: 1.0e-05
+      adjusted_tension:
+        value: 2243.62
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_compression:
+        value: 2580.16
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_force:
+        value: 2838.18
+        unit: kN
+        rel_tol: 1.0e-05
+      chevron_beam_force:
+        value: 237.972
+        unit: kN
+        rel_tol: 1.0e-05
+      story_shear:
+        value: 3410.93
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 252.416
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      lateral_stiffness:
+        value: 126.208
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 1112.06
+        unit: kN
+        rel_tol: 1.0e-05
+      design_strain:
+        value: 1.60256
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_deformation:
+        value: 56.0368
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 5.60368
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7718-V4
+  title: Core area too small
+  kind: boundary
+  source: The chosen core is weaker than needed.
+  inputs:
+    required_strength: 400 kip
+    angle: 50 deg
+    story_height: 12 ft
+    design_drift: 1 in
+    yield_length_ratio: 0.5
+    core_yield_min: 38 ksi
+    core_yield_max: 46 ksi
+    hardening_factor: 1.5
+    compression_factor: 1.15
+    stiffness_factor: 1.5
+    elastic_modulus: 29000 ksi
+    core_area: 9 in^2
+  expect:
+    warnings:
+    - core_too_small
+    results:
+      needed_core_area:
+        value: 7545.73
+        unit: mm^2
+        rel_tol: 1.0e-05
+      use:
+        value: 1.29955
+        unit: '1'
+        rel_tol: 1.0e-05
+      expected_strain:
+        value: 1.96962
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ductility:
+        value: 15.0313
+        unit: '1'
+        rel_tol: 1.0e-05
+      adjusted_tension:
+        value: 2762.35
+        unit: kN
+        rel_tol: 1.0e-05
+      adjusted_compression:
+        value: 3176.7
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_force:
+        value: 3494.37
+        unit: kN
+        rel_tol: 1.0e-05
+      chevron_beam_force:
+        value: 317.412
+        unit: kN
+        rel_tol: 1.0e-05
+      story_shear:
+        value: 3817.54
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 364.734
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      lateral_stiffness:
+        value: 150.699
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 1369.16
+        unit: kN
+        rel_tol: 1.0e-05
+      design_strain:
+        value: 0.683894
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_deformation:
+        value: 47.0212
+        unit: mm
+        rel_tol: 1.0e-05
+      brace_length:
+        value: 4.77466
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7718-V5
+  title: Yield range upside down
+  kind: reject
+  source: Largest yield stress below the smallest.
+  inputs:
+    required_strength: 300 kip
+    angle: 45 deg
+    story_height: 13 ft
+    design_drift: 1.5 in
+    yield_length_ratio: 0.5
+    core_yield_min: 46 ksi
+    core_yield_max: 38 ksi
+    hardening_factor: 1.5
+    compression_factor: 1.15
+    stiffness_factor: 1.5
+    elastic_modulus: 29000 ksi
+  expect_error: invalid_value
