@@ -3135,6 +3135,222 @@ _PLANNED = (
         keywords=("packing factor table", "Pall ring packing factor", "Raschig ring packing factor", "Berl saddle packing factor", "Intalox saddle packing factor", "Tri-Packs", "random packing data", "填料因子表", "鲍尔环填料因子", "拉西环填料因子", "矩鞍环填料因子", "弧鞍填料因子", "散堆填料数据",),
         related=("mechanical/S-4102", "mechanical/S-4103", "mechanical/S-4106",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-3101",
+        name="Wind pressure on the walls of a building (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients of the side walls (zones A, B, C), the windward wall (D) and the leeward wall (E) of a building with rectangular plan after EN 1991-1-4 Table 7.1, for any h/d and loaded area, with the lengths of the zones and the pressures."
+        ),
+        methods=("EN 1991-1-4 Table 7.1, zones A to E",),
+        keywords=("EN 1991-1-4 Table 7.1", "vertical walls cpe", "wall zones A B C D E", "cpe,10 cpe,1 walls", "windward leeward wall coefficient", "欧标墙面风压", "墙面外压系数", "侧墙风吸力分区",),
+        related=("mechanical/L-3102", "mechanical/L-3111", "mechanical/L-3009", "mechanical/L-3103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3103",
+        name="Wind pressure on a flat roof (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients of zones F, G, H and I of a flat roof (pitch below 5°) after EN 1991-1-4 Table 7.2, with sharp eaves, parapets, curved eaves or mansard eaves, the size of the zones and the largest suction."
+        ),
+        methods=("EN 1991-1-4 Table 7.2",),
+        keywords=("EN 1991-1-4 Table 7.2", "flat roof cpe", "roof zones F G H I", "parapet wind suction", "curved eaves", "mansard eaves", "欧标平屋面风压", "平屋面外压系数", "女儿墙屋面风吸力",),
+        related=("mechanical/L-3101", "mechanical/L-3102", "mechanical/L-3202", "mechanical/L-3105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3104",
+        name="Wind pressure on a monopitch roof (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients of all zones of a monopitch roof from 5° to 75° after EN 1991-1-4 Tables 7.3a and 7.3b, for wind on the low eave, on the high eave or along the eaves, with the size of the zones and the largest suction and pressure."
+        ),
+        methods=("EN 1991-1-4 Tables 7.3a and 7.3b",),
+        keywords=("EN 1991-1-4 Table 7.3a", "monopitch roof cpe", "single slope roof wind", "roof zones F G H", "low eave high eave", "欧标单坡屋面风压", "单坡屋面外压系数",),
+        related=("mechanical/L-3101", "mechanical/L-3103", "mechanical/L-3105", "mechanical/L-3102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3105",
+        name="Wind pressure on a duopitch roof (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients of zones F to J of a duopitch roof after EN 1991-1-4 Tables 7.4a and 7.4b, for ridge roofs from 5° to 75° and trough roofs from −5° to −45°, with wind across or along the ridge, the size of the zones and the largest suction and pressure."
+        ),
+        methods=("EN 1991-1-4 Tables 7.4a and 7.4b",),
+        keywords=("EN 1991-1-4 Table 7.4a", "duopitch roof cpe", "gable roof wind Eurocode", "trough roof", "roof zones F G H I J", "欧标双坡屋面风压", "双坡屋面外压系数", "屋脊风吸力",),
+        related=("mechanical/L-3101", "mechanical/L-3103", "mechanical/L-3106", "mechanical/L-3107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3106",
+        name="Wind pressure on a hipped roof (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients of zones F to N of a hipped roof from 5° to 75° after EN 1991-1-4 Table 7.5, for wind on the long side or on the hip end, with the size of the zones and the largest suction and pressure."
+        ),
+        methods=("EN 1991-1-4 Table 7.5",),
+        keywords=("EN 1991-1-4 Table 7.5", "hipped roof cpe", "hip roof wind Eurocode", "roof zones F to N", "欧标四坡屋面风压", "四坡屋面外压系数",),
+        related=("mechanical/L-3101", "mechanical/L-3103", "mechanical/L-3105", "mechanical/L-3102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3201",
+        name="Wind on an open canopy roof (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Overall force coefficients and net pressure coefficients of monopitch and duopitch canopies without walls after EN 1991-1-4 Tables 7.6 to 7.8, for any roof angle, blockage below the roof and bay of a multibay canopy, with the zones, the place of the resultant and the forces."
+        ),
+        methods=("EN 1991-1-4 Tables 7.6 to 7.8",),
+        keywords=("EN 1991-1-4 Table 7.6", "canopy roof wind load", "free roof Eurocode", "petrol station canopy", "blockage", "multibay canopy", "欧标雨篷风荷载", "开敞雨篷", "加油站罩棚风荷载",),
+        related=("mechanical/L-3005", "mechanical/L-3204", "mechanical/L-3105", "mechanical/L-3103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3202",
+        name="Wind on free-standing walls, fences and parapets (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net pressure coefficients of zones A to D of a free-standing wall or parapet after EN 1991-1-4 Table 7.9, by length, solidity and return corner, with the shelter factor of an upwind wall, the zone lengths, the force and the moment at the base."
+        ),
+        methods=("EN 1991-1-4 Table 7.9 with the shelter factor",),
+        keywords=("EN 1991-1-4 Table 7.9", "free-standing wall wind load", "boundary wall", "fence wind load", "parapet net pressure", "shelter factor", "欧标围墙风荷载", "独立墙净压系数", "女儿墙风荷载", "围墙遮挡系数",),
+        related=("mechanical/L-3203", "mechanical/L-3103", "mechanical/L-3005", "mechanical/L-3009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3207",
+        name="Wind force on polygonal poles and columns (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force coefficient of members with a regular polygonal section of 5 to 18 sides after EN 1991-1-4 Table 7.11, by Reynolds number, corner radius and surface, and the wind load per metre."
+        ),
+        methods=("EN 1991-1-4 Table 7.11",),
+        keywords=("EN 1991-1-4 Table 7.11", "polygonal section force coefficient", "octagonal pole wind load", "dodecagonal mast", "lighting column", "欧标多边形截面力系数", "八边形杆风荷载", "多棱锥形杆", "路灯杆",),
+        related=("mechanical/L-3208", "mechanical/L-3213", "mechanical/L-3004", "mechanical/L-3206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3302",
+        name="Structural factor c_s c_d, procedure 1 (EN 1991-1-4 Annex B)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Structural factor c_s c_d of buildings, chimneys and towers after EN 1991-1-4 6.3 with Annex B: turbulent length scale, spectrum, background and resonance response, peak factor, and the size and dynamic factors on their own."
+        ),
+        methods=("EN 1991-1-4 Annex B",),
+        keywords=("EN 1991-1-4 Annex B", "structural factor cscd", "size factor cs", "dynamic factor cd", "background response", "resonance response", "欧标结构系数cscd", "欧标风振系数", "附录B方法1",),
+        related=("mechanical/L-3303", "mechanical/L-3301", "mechanical/L-3304", "mechanical/L-3305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3303",
+        name="Structural factor c_s c_d, procedure 2 (EN 1991-1-4 Annex C)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Structural factor c_s c_d after EN 1991-1-4 6.3 with Annex C, which takes the mode shape over the height and the width into account: background and resonance response, size reduction, peak factor, and the size and dynamic factors on their own."
+        ),
+        methods=("EN 1991-1-4 Annex C",),
+        keywords=("EN 1991-1-4 Annex C", "structural factor cscd procedure 2", "size reduction function", "mode shape constants", "chimney dynamic factor", "欧标结构系数方法2", "附录C风振", "振型影响cscd",),
+        related=("mechanical/L-3302", "mechanical/L-3301", "mechanical/L-3305", "mechanical/L-3306",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3307",
+        name="Vortex-induced amplitude of chimneys and masts, approach 2 (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest cross-wind displacement of a circular or square chimney or mast in vortex resonance after the spectral approach 2 of EN 1991-1-4 E.1.5.3, with the critical velocity, the Scruton number, the peak factor and the inertia force at the top."
+        ),
+        methods=("EN 1991-1-4 E.1.5.3, approach 2",),
+        keywords=("EN 1991-1-4 E.1.5.3", "vortex shedding amplitude", "approach 2", "aerodynamic damping Ka", "Scruton number", "lock-in", "chimney cross-wind vibration", "涡激共振振幅方法2", "烟囱横风向振动", "锁定效应",),
+        related=("mechanical/L-3306", "mechanical/V-6307", "mechanical/L-3308", "mechanical/L-3305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4202",
+        name="Mode shape coefficients of towers and tall buildings (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Approximate mode shape coefficients φ(z) of modes 1 to 4 of towers and of tall buildings, and of the first mode of tapered towers, after GB 50009-2012 Tables G.0.2 to G.0.4, at any height."
+        ),
+        methods=("GB 50009-2012 Appendix G",),
+        keywords=("GB 50009 Appendix G", "mode shape coefficient", "Table G.0.3", "tapered tower mode shape", "振型系数", "附录G振型系数", "高层建筑振型系数", "高耸结构振型系数",),
+        related=("mechanical/L-4201", "mechanical/L-4204", "mechanical/L-4205", "mechanical/L-9004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4206",
+        name="Cross-wind load of rectangular tall buildings (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Equivalent static cross-wind load w_Lk of rectangular tall buildings at any height after GB 50009-2012 H.2, with the generalised force spectrum from the expressions of the commentary, the aerodynamic damping and the factors for chamfered or recessed corners."
+        ),
+        methods=("GB 50009-2012 Appendix H.2",),
+        keywords=("GB 50009 Appendix H", "cross-wind load tall building", "across-wind response", "force spectrum S_FL", "chamfered corners", "横风向风振", "矩形截面高层建筑横风向", "横风向等效风荷载", "削角凹角修正",),
+        related=("mechanical/L-4207", "mechanical/L-4208", "mechanical/L-4209", "mechanical/L-4205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4207",
+        name="Torsional wind load of rectangular tall buildings (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Equivalent static torsional wind load w_Tk of rectangular tall buildings at any height after GB 50009-2012 H.3 and the torque per metre of height, with the reduced frequency at which the energy factor is read from Figure H.3.4."
+        ),
+        methods=("GB 50009-2012 Appendix H.3",),
+        keywords=("GB 50009 Appendix H.3", "torsional wind load", "wind torque tall building", "torsional vibration", "扭转风振", "扭转风振等效风荷载", "风致扭矩", "高层建筑扭转风荷载",),
+        related=("mechanical/L-4206", "mechanical/L-4208", "mechanical/L-4201", "mechanical/L-4204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4211",
+        name="Wind loads of a whole building floor by floor (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Along-wind loads of a tall building in one run after GB 50009-2012 chapter 8: vibration factor β_z with the mode shape of Appendix G, load w_k and force at every floor, storey shear, base shear and overturning moment."
+        ),
+        methods=("GB 50009-2012 Clauses 8.1 to 8.4, floor by floor",),
+        keywords=("GB 50009 building wind load", "storey wind forces", "base shear wind China", "overturning moment wind", "整栋建筑风荷载", "楼层风力", "风荷载基底剪力", "风荷载倾覆力矩", "风荷载成套计算",),
+        related=("mechanical/L-4201", "mechanical/L-4005", "mechanical/L-4204", "mechanical/L-4206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8115",
+        name="Base shear method from site data to storey drifts (GB 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete base shear method of GB/T 50011-2010 for the frequent earthquake: α_max and T_g from the site data, period from the storey stiffnesses or given, storey forces and shears with the least shear of GB 55002, overturning moment, roof displacement and largest storey drift."
+        ),
+        methods=("GB 50011-2010 Clauses 5.1, 5.2 and 5.5",),
+        keywords=("GB 50011 base shear method", "Chinese seismic design set", "storey shear", "storey drift", "minimum shear coefficient", "底部剪力法成套计算", "底部剪力法全流程", "楼层地震剪力", "剪重比调整", "弹性层间位移角",),
+        related=("mechanical/L-8101", "mechanical/L-8103", "mechanical/L-8109", "mechanical/L-9004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-9004",
+        name="Periods and modes of a multi-storey shear building",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Natural periods, mode shapes, participation factors and effective modal masses of a building modelled as storey masses on storey springs, for up to 60 storeys, with the number of modes that collect 90 % of the mass."
+        ),
+        methods=("Eigenvalue solution of the shear building model (CalcBasis derivation)",),
+        keywords=("shear building model", "natural period multi-storey", "mode shapes eigenvalue", "modal mass participation", "storey stiffness", "多层剪切模型周期", "振型计算", "振型参与质量系数", "层刚度模型", "自振周期",),
+        related=("mechanical/L-9001", "mechanical/L-9003", "mechanical/L-9010", "mechanical/L-8115",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-9007",
+        name="Response spectrum value from an accelerogram (Newmark)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest displacement, velocity and acceleration of a damped single-mass oscillator under a recorded ground acceleration, integrated with the Newmark average acceleration method: one point of the elastic response spectrum, with the pseudo values and the amplification."
+        ),
+        methods=("Newmark average acceleration method",),
+        keywords=("elastic response spectrum", "Newmark method", "accelerogram", "time history SDOF", "spectral acceleration from record", "pseudo acceleration", "弹性反应谱", "地震波反应谱", "Newmark法", "加速度时程",),
+        related=("mechanical/L-9001", "mechanical/L-9008", "mechanical/L-8117", "mechanical/L-9004",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
