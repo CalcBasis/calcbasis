@@ -11488,4 +11488,51 @@ STEEL = {
             r"\delta_{max} = \frac{k F_y L^2}{24 E (W/2)} \quad \text{(fixed ends)}",
         ],
     },
+    "mechanical/G-7665": {
+        "group": "steel-systems",
+        "slug": "g-7665-cable-corrosion-map",
+        "featured_case": "G-7665-V1",
+        "guidance": (
+            "Group neighbouring rings with the same observations into one row. The last row ends at the center."
+        ),
+        "formulas_latex": [
+            r"X = \left\lceil \sqrt{\frac{N}{\pi}} + 0.5 \right\rceil",
+            r"n_x = \frac{2 x (N - 1)}{X (X + 1)}, \quad x = X + 1 - d",
+            r"N_{sk} = \sum n_x \frac{o_k}{o_1 + o_2 + o_3 + o_4}",
+            r"p_{sk} = \frac{N_{sk}}{N}",
+            r"n_b = \left\lceil n_{b1} \frac{d_0}{2} \right\rceil",
+        ],
+    },
+    "mechanical/G-7666": {
+        "group": "steel-systems",
+        "slug": "g-7666-cable-wire-strength",
+        "featured_case": "G-7666-V1",
+        "guidance": ("Run it once for each sample wire. Then average the lowest strengths of each group."),
+        "formulas_latex": [
+            r"\mu_s = \frac{1}{n} \sum x_i",
+            r"\sigma_s = \sqrt{\frac{\sum (x_i - \mu_s)^2}{n - 1}}",
+            r"k_L = \Phi^{-1} \left( \frac{L_0}{L} \right)",
+            r"x_1 = \mu_s + k_L \sigma_s \ge 0",
+            r"x_1 = \min(x_i) \quad \text{(cracked wire)}",
+            r"F_1 = x_1 \frac{\pi d_w^2}{4}",
+        ],
+    },
+    "mechanical/G-7667": {
+        "group": "steel-systems",
+        "slug": "g-7667-suspension-cable-strength",
+        "featured_case": "G-7667-V1",
+        "guidance": (
+            "Take the wire counts from the corrosion map and the strengths from the wire tests. Run each inspected panel."
+        ),
+        "formulas_latex": [
+            r"N_n = N_b - N_r \ge 0",
+            r"N_5 = \lceil p_{c3} N_{3s} \rceil + \lceil p_{c4} (N_{4s} - N_n) \rceil",
+            r"p_k = \frac{N_k}{N_u}, \quad \mu_s = \sum p_k \mu_k",
+            r"\sigma_s = \sqrt{\sum p_k (\sigma_k^2 + \mu_k^2) - \mu_s^2}",
+            r"R = N_u a_w \mu_s K",
+            r"K = \frac{e^{-(1 + \ln m)/m}}{\Gamma(1 + 1/m)}, \quad m \text{ from } \frac{\sigma_s}{\mu_s}",
+            r"R_b = a_w \max_s \left[ s \sum N_k (1 - F_k(s)) \right]",
+            r"SF = \frac{R}{T}",
+        ],
+    },
 }

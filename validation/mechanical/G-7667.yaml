@@ -1,0 +1,314 @@
+calculation: mechanical/G-7667
+cases:
+- id: G-7667-V1
+  title: 'Primer example: panel 77-78 of a cable with 9,990 wires'
+  kind: published
+  source: 'FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012),
+    7.4: 1,360 cracked wires, 8,618 sound wires, 236.1 ksi, deviation of 6.3 ksi, factor of 0.91 and 53,683 kip.'
+  inputs:
+    stage_12_wires: 2274
+    stage_3_wires: 5541
+    stage_4_wires: 2175
+    broken_wires: 18
+    repaired_wires: 6
+    cracked_share_3: 0.05
+    cracked_share_4: 0.5
+    wire_diameter: 0.192 in
+    mean_2: 239.0 ksi
+    deviation_2: 4.3 ksi
+    mean_3: 235.9 ksi
+    deviation_3: 5.7 ksi
+    mean_4: 231.1 ksi
+    deviation_4: 8.7 ksi
+    wire_area: 0.029 in^2
+    cable_tension: 24000 kip
+  expect:
+    warnings:
+    - many_cracked_wires
+    results:
+      cable_strength:
+        value: 239739.0
+        unit: kN
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 2.24564
+        unit: '1'
+        rel_tol: 1.0e-05
+      sound_wires:
+        value: 8618.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracked_wires:
+        value: 1360.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_broken_wires:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 1627.96
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 43.3843
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.913319
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7667-V2
+  title: The same panel with the brittle wire model
+  kind: hand_calculation
+  source: Cracked wires with a mean of 200.5 ksi and a deviation of 15 ksi.
+  inputs:
+    stage_12_wires: 2274
+    stage_3_wires: 5541
+    stage_4_wires: 2175
+    broken_wires: 18
+    repaired_wires: 6
+    cracked_share_3: 0.05
+    cracked_share_4: 0.5
+    wire_diameter: 0.192 in
+    mean_2: 239.0 ksi
+    deviation_2: 4.3 ksi
+    mean_3: 235.9 ksi
+    deviation_3: 5.7 ksi
+    mean_4: 231.1 ksi
+    deviation_4: 8.7 ksi
+    mean_5: 200.5 ksi
+    deviation_5: 15 ksi
+  expect:
+    warnings:
+    - many_cracked_wires
+    results:
+      cable_strength:
+        value: 239350.0
+        unit: kN
+        rel_tol: 1.0e-05
+      brittle_wire_strength:
+        value: 242645.0
+        unit: kN
+        rel_tol: 1.0e-05
+      sound_wires:
+        value: 8618.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracked_wires:
+        value: 1360.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_broken_wires:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 1627.96
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 43.3843
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.913319
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7667-V3
+  title: Lightly corroded cable
+  kind: hand_calculation
+  source: No cracked wire, 40 broken ones.
+  inputs:
+    stage_12_wires: 7000
+    stage_3_wires: 2500
+    stage_4_wires: 490
+    broken_wires: 40
+    repaired_wires: 0
+    cracked_share_3: 0
+    cracked_share_4: 0
+    wire_diameter: 0.192 in
+    mean_2: 239.0 ksi
+    deviation_2: 4.3 ksi
+    mean_3: 235.9 ksi
+    deviation_3: 5.7 ksi
+    mean_4: 231.1 ksi
+    deviation_4: 8.7 ksi
+    cable_tension: 26000 kip
+  expect:
+    no_warnings: true
+    results:
+      cable_strength:
+        value: 281583.0
+        unit: kN
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 2.4347
+        unit: '1'
+        rel_tol: 1.0e-05
+      sound_wires:
+        value: 9950.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracked_wires:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      net_broken_wires:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 1640.01
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 36.8342
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.923796
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7667-V4
+  title: New cable without scatter
+  kind: boundary
+  source: The factor is 1.
+  inputs:
+    stage_12_wires: 5000
+    stage_3_wires: 0
+    stage_4_wires: 0
+    broken_wires: 0
+    repaired_wires: 0
+    cracked_share_3: 0
+    cracked_share_4: 0
+    wire_diameter: 0.192 in
+    mean_2: 230 ksi
+    deviation_2: 0 ksi
+  expect:
+    no_warnings: true
+    results:
+      cable_strength:
+        value: 148107.0
+        unit: kN
+        rel_tol: 1.0e-05
+      sound_wires:
+        value: 5000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracked_wires:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      net_broken_wires:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mean_strength:
+        value: 1585.79
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7667-V5
+  title: Badly decayed cable
+  kind: boundary
+  source: Warnings overloaded and wide_scatter.
+  inputs:
+    stage_12_wires: 200
+    stage_3_wires: 600
+    stage_4_wires: 1200
+    broken_wires: 200
+    repaired_wires: 0
+    cracked_share_3: 0.05
+    cracked_share_4: 0.06
+    wire_diameter: 0.192 in
+    mean_2: 230 ksi
+    deviation_2: 20 ksi
+    mean_3: 150 ksi
+    deviation_3: 60 ksi
+    mean_4: 60 ksi
+    deviation_4: 30 ksi
+    cable_tension: 9000 kip
+  expect:
+    warnings:
+    - overloaded
+    - wide_scatter
+    results:
+      cable_strength:
+        value: 10598.7
+        unit: kN
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 0.264744
+        unit: '1'
+        rel_tol: 1.0e-05
+      sound_wires:
+        value: 1710.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cracked_wires:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_broken_wires:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 757.617
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 503.521
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.437975
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7667-V6
+  title: More broken wires than stage 4 holds
+  kind: reject
+  source: The printed steps end here.
+  inputs:
+    stage_12_wires: 7000
+    stage_3_wires: 2500
+    stage_4_wires: 490
+    broken_wires: 700
+    repaired_wires: 0
+    cracked_share_3: 0
+    cracked_share_4: 0
+    wire_diameter: 0.192 in
+    mean_2: 239.0 ksi
+    deviation_2: 4.3 ksi
+    mean_3: 235.9 ksi
+    deviation_3: 5.7 ksi
+    mean_4: 231.1 ksi
+    deviation_4: 8.7 ksi
+  expect_error: out_of_scope
+- id: G-7667-V7
+  title: Group without a strength
+  kind: reject
+  source: The tests of stage 3 are missing.
+  inputs:
+    stage_12_wires: 7000
+    stage_3_wires: 2500
+    stage_4_wires: 490
+    broken_wires: 0
+    repaired_wires: 0
+    cracked_share_3: 0
+    cracked_share_4: 0
+    wire_diameter: 0.192 in
+    mean_2: 239.0 ksi
+    deviation_2: 4.3 ksi
+    deviation_3: 5.7 ksi
+    mean_4: 231.1 ksi
+    deviation_4: 8.7 ksi
+  expect_error: missing_input

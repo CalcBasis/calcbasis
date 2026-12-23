@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2180,
+    "available": 2183,
     "hosted": 294,
     "planned": 0
   },
@@ -261034,7 +261034,7 @@
       "group": "steel-systems",
       "slug": "g-7660-impact-damage-strain",
       "guidance": "Measure the straight parts on both sides first. Then take three offsets at the sharpest point of the bend.",
-      "updated": "2026-12-23T05:26:31+00:00",
+      "updated": "2026-12-23T05:28:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -261375,7 +261375,7 @@
       "group": "steel-systems",
       "slug": "g-7661-vee-heat-rotation",
       "guidance": "Start with section plate. For a rolled shape add the modulus ratio and the three dimensions.",
-      "updated": "2026-12-23T05:26:31+00:00",
+      "updated": "2026-12-23T05:28:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -261722,7 +261722,7 @@
       "group": "steel-systems",
       "slug": "g-7662-composite-girder-jacking",
       "guidance": "Take the moment per force from an elastic analysis of the flange between its diaphragms.",
-      "updated": "2026-12-23T05:26:31+00:00",
+      "updated": "2026-12-23T05:28:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262007,7 +262007,7 @@
       "group": "steel-systems",
       "slug": "g-7663-loaded-column-jacking",
       "guidance": "Repeat the calculation after each heat with the new deflection.",
-      "updated": "2026-12-23T05:26:31+00:00",
+      "updated": "2026-12-23T05:28:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262312,7 +262312,7 @@
       "group": "steel-systems",
       "slug": "g-7664-vee-heat-layout",
       "guidance": "Enter the span to get the deflection that marks the allowed jacking force before heating.",
-      "updated": "2026-12-23T05:26:31+00:00",
+      "updated": "2026-12-23T05:28:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262329,6 +262329,1004 @@
         }
       ],
       "featured_case": "G-7664-V1"
+    },
+    {
+      "id": "mechanical/G-7665",
+      "name": "Corrosion map of a suspension bridge cable: wires per corrosion stage",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of rings, wires in each corrosion stage and broken wires of a parallel wire cable from the observations in the wedge openings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wires",
+          "description": "Number of wires in the cable.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "observations",
+          "description": "One row for each group of rings with the same observations, from the surface to the center.",
+          "kind": "table",
+          "required": true,
+          "symbol": "n_o",
+          "row_fields": [
+            {
+              "name": "last_ring",
+              "description": "Last ring of the group, counted from the surface.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "d",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "d"
+            },
+            {
+              "name": "stage_1",
+              "description": "Observed half sectors in stage 1.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "o_1",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "o_{1}"
+            },
+            {
+              "name": "stage_2",
+              "description": "Observed half sectors in stage 2.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "o_2",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "o_{2}"
+            },
+            {
+              "name": "stage_3",
+              "description": "Observed half sectors in stage 3.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "o_3",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "o_{3}"
+            },
+            {
+              "name": "stage_4",
+              "description": "Observed half sectors in stage 4.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "o_4",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "symbol_latex": "o_{4}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200,
+          "symbol_latex": "n_{o}"
+        },
+        {
+          "name": "broken_outer",
+          "description": "Broken wires found in the outer ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{\\mathrm{b1}}"
+        },
+        {
+          "name": "broken_depth",
+          "description": "First ring from the surface without broken wires.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "d_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stage_1_wires",
+          "description": "Wires in stage 1.",
+          "unit": "1",
+          "symbol": "N_s1",
+          "symbol_latex": "N_{\\mathrm{s1}}"
+        },
+        {
+          "name": "stage_2_wires",
+          "description": "Wires in stage 2.",
+          "unit": "1",
+          "symbol": "N_s2",
+          "symbol_latex": "N_{\\mathrm{s2}}"
+        },
+        {
+          "name": "stage_3_wires",
+          "description": "Wires in stage 3.",
+          "unit": "1",
+          "symbol": "N_s3",
+          "symbol_latex": "N_{\\mathrm{s3}}"
+        },
+        {
+          "name": "stage_4_wires",
+          "description": "Wires in stage 4.",
+          "unit": "1",
+          "symbol": "N_s4",
+          "symbol_latex": "N_{\\mathrm{s4}}"
+        },
+        {
+          "name": "broken_wires",
+          "description": "Broken wires in the panel, rounded up.",
+          "unit": "1",
+          "symbol": "n_b",
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "rings",
+          "description": "Rings around the center wire.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "stage_3_share",
+          "description": "Share of stage 3.",
+          "unit": "1",
+          "symbol": "p_s3",
+          "symbol_latex": "p_{\\mathrm{s3}}"
+        },
+        {
+          "name": "stage_4_share",
+          "description": "Share of stage 4.",
+          "unit": "1",
+          "symbol": "p_s4",
+          "symbol_latex": "p_{\\mathrm{s4}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "outer_ring_wires",
+          "description": "Wires in the outer ring.",
+          "unit": "1",
+          "symbol": "n_X",
+          "symbol_latex": "n_{X}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "X = √(N/π) + 0.5, rounded up",
+          "latex": "X = \\left\\lceil \\sqrt{\\frac{N}{\\pi}} + 0.5 \\right\\rceil"
+        },
+        {
+          "text": "n_x = 2·x·(N − 1)/(X·(X + 1)); x = X + 1 − d",
+          "latex": "n_x = \\frac{2 x (N - 1)}{X (X + 1)}, \\quad x = X + 1 - d"
+        },
+        {
+          "text": "N_sk = Σ n_x·o_k/(o_1 + o_2 + o_3 + o_4)",
+          "latex": "N_{sk} = \\sum n_x \\frac{o_k}{o_1 + o_2 + o_3 + o_4}"
+        },
+        {
+          "text": "p_sk = N_sk/N",
+          "latex": "p_{sk} = \\frac{N_{sk}}{N}"
+        },
+        {
+          "text": "n_b = n_b1·d_0/2, rounded up",
+          "latex": "n_b = \\left\\lceil n_{b1} \\frac{d_0}{2} \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "The wires lie in concentric rings around one center wire.",
+        "All half sectors have the same width. An observed wire stands for all wires of its half sector at that depth."
+      ],
+      "limitations": [
+        "Stages: 1 is spotty zinc oxidation, 2 is zinc oxidation on the whole surface, 3 is rust on up to 30 % of the surface, 4 is rust on more.",
+        "The count of broken wires holds for breaks near the surface. Breaks inside the cable stand for whole half sectors.",
+        "The result is as good as the number of wedge openings and panels.",
+        "The primer summarizes NCHRP Report 534 (2004). Use the full report and an experienced team for a real cable."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.1 and 7.1 to 7.2",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42928",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 4.3.1.1-1 to 4.3.3.2-1 as printed, with Tables 7-1 to 7-3."
+        }
+      ],
+      "related": [
+        "mechanical/G-7666",
+        "mechanical/G-7667",
+        "mechanical/G-9502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7665.yaml"
+      },
+      "name_zh": "悬索桥主缆腐蚀分布：钢丝圈数、各腐蚀等级根数与断丝",
+      "keywords": [
+        "suspension bridge cable inspection corrosion stage wires",
+        "number of rings in parallel wire cable",
+        "wedge opening corrosion map",
+        "broken wires in cable outer ring",
+        "悬索桥 主缆 检查 腐蚀等级",
+        "主缆 钢丝 圈数 腐蚀分布",
+        "平行钢丝 断丝 数量 估算"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7665-cable-corrosion-map",
+      "guidance": "Group neighbouring rings with the same observations into one row. The last row ends at the center.",
+      "updated": "2026-12-23T05:32:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7665-V1"
+    },
+    {
+      "id": "mechanical/G-7666",
+      "name": "Probable minimum strength of a suspension cable wire in a panel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean, standard deviation and probable lowest tensile strength of a sample wire over the length between two cable bands, from its test specimens.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "specimens",
+          "description": "Tensile strength of each specimen of one wire.",
+          "kind": "table",
+          "required": true,
+          "symbol": "x_i",
+          "row_fields": [
+            {
+              "name": "strength",
+              "description": "Tensile strength.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "x_{i}"
+            }
+          ],
+          "min_rows": 3,
+          "max_rows": 60,
+          "symbol_latex": "x_{i}"
+        },
+        {
+          "name": "panel_length",
+          "description": "Distance between the cable bands.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "test_length",
+          "description": "Free length of the specimen in the testing machine.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.3048,
+            "reason": "12 in, the length in the primer.",
+            "unit": "m"
+          },
+          "symbol_latex": "L_0"
+        },
+        {
+          "name": "cracked",
+          "description": "Whether a specimen shows a crack from before the test.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Sound wire."
+          }
+        },
+        {
+          "name": "wire_diameter",
+          "description": "Wire diameter, for the force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_strength",
+          "description": "Probable lowest strength in the panel.",
+          "unit": "MPa",
+          "symbol": "x_1",
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "mean_strength",
+          "description": "Mean strength.",
+          "unit": "MPa",
+          "symbol": "μ_s",
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "deviation",
+          "description": "Standard deviation of the sample.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "minimum_force",
+          "description": "Lowest breaking force of the wire.",
+          "unit": "kN",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "variation",
+          "description": "Coefficient of variation.",
+          "unit": "1",
+          "symbol": "c_v",
+          "symbol_latex": "c_{v}"
+        },
+        {
+          "name": "length_factor",
+          "description": "Factor for the length of the panel.",
+          "unit": "1",
+          "symbol": "k_L",
+          "symbol_latex": "k_L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_s = Σ x_i/n",
+          "latex": "\\mu_s = \\frac{1}{n} \\sum x_i"
+        },
+        {
+          "text": "σ_s = √(Σ (x_i − μ_s)²/(n − 1))",
+          "latex": "\\sigma_s = \\sqrt{\\frac{\\sum (x_i - \\mu_s)^2}{n - 1}}"
+        },
+        {
+          "text": "k_L = Φ⁻¹(L_0/L)",
+          "latex": "k_L = \\Phi^{-1} \\left( \\frac{L_0}{L} \\right)"
+        },
+        {
+          "text": "x_1 = μ_s + k_L·σ_s ≥ 0",
+          "latex": "x_1 = \\mu_s + k_L \\sigma_s \\ge 0"
+        },
+        {
+          "text": "x_1 = min(x_i) for a cracked wire",
+          "latex": "x_1 = \\min(x_i) \\quad \\text{(cracked wire)}"
+        },
+        {
+          "text": "F_1 = x_1·π·d_w²/4",
+          "latex": "F_1 = x_1 \\frac{\\pi d_w^2}{4}"
+        }
+      ],
+      "assumptions": [
+        "The strength along the wire follows a normal distribution."
+      ],
+      "limitations": [
+        "One wire says little about the cable: sample all corrosion stages.",
+        "Combine the lowest values of all wires of a group into the mean and deviation for the strength of the cable.",
+        "The primer summarizes NCHRP Report 534 (2004). Use the full report and an experienced team for a real cable."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.2.2 and 7.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42928",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 4.4.3.1-1 to 4.4.3.2-1 with the tests of wires 609 and 613."
+        }
+      ],
+      "related": [
+        "mechanical/G-7665",
+        "mechanical/G-7667"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7666.yaml"
+      },
+      "name_zh": "主缆钢丝试样统计：索夹间距内最小抗拉强度",
+      "keywords": [
+        "suspension cable wire tensile test minimum strength",
+        "weakest link wire strength panel length",
+        "inverse normal distribution L0/L",
+        "wire sample mean standard deviation tensile strength",
+        "主缆 钢丝 抗拉强度 试验 最小值",
+        "悬索桥 钢丝 试样 统计",
+        "索夹间距 钢丝 最弱强度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7666-cable-wire-strength",
+      "guidance": "Run it once for each sample wire. Then average the lowest strengths of each group.",
+      "updated": "2026-12-23T05:32:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7666-V1"
+    },
+    {
+      "id": "mechanical/G-7667",
+      "name": "Strength of a corroded suspension bridge main cable",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Estimated strength and safety factor of a parallel wire cable from the wires in each corrosion stage, the broken and cracked wires and the tested strength of each group.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stage_12_wires",
+          "description": "Wires in stages 1 and 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N_2"
+        },
+        {
+          "name": "stage_3_wires",
+          "description": "Wires in stage 3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_3s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{\\mathrm{3s}}"
+        },
+        {
+          "name": "stage_4_wires",
+          "description": "Wires in stage 4, with the broken ones.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_4s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{\\mathrm{4s}}"
+        },
+        {
+          "name": "broken_wires",
+          "description": "Broken wires in the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No broken wire.",
+            "unit": "1"
+          },
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "repaired_wires",
+          "description": "Broken wires that were spliced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No repair.",
+            "unit": "1"
+          },
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "cracked_share_3",
+          "description": "Share of the stage 3 wires that are cracked. The primer takes one third of the share in the samples when cracks are near the surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No cracked sample.",
+            "unit": "1"
+          },
+          "symbol_latex": "p_{\\mathrm{c3}}"
+        },
+        {
+          "name": "cracked_share_4",
+          "description": "Share of the stage 4 wires that are cracked, as in the samples.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c4",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No cracked sample.",
+            "unit": "1"
+          },
+          "symbol_latex": "p_{\\mathrm{c4}}"
+        },
+        {
+          "name": "mean_2",
+          "description": "Mean of the lowest strengths, stages 1 and 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mu_2"
+        },
+        {
+          "name": "deviation_2",
+          "description": "Standard deviation of these strengths, stages 1 and 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_2"
+        },
+        {
+          "name": "mean_3",
+          "description": "Mean of the lowest strengths, stage 3 without cracks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_3",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mu_3"
+        },
+        {
+          "name": "deviation_3",
+          "description": "Standard deviation of these strengths, stage 3 without cracks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_3",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{3}"
+        },
+        {
+          "name": "mean_4",
+          "description": "Mean of the lowest strengths, stage 4 without cracks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_4",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mu_{4}"
+        },
+        {
+          "name": "deviation_4",
+          "description": "Standard deviation of these strengths, stage 4 without cracks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_4",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{4}"
+        },
+        {
+          "name": "mean_5",
+          "description": "Mean strength of cracked wires. It adds the brittle wire model.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_5",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mu_{5}"
+        },
+        {
+          "name": "deviation_5",
+          "description": "Standard deviation of the strength of cracked wires.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_5",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No scatter.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{5}"
+        },
+        {
+          "name": "wire_diameter",
+          "description": "Diameter of a wire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 4.877,
+            "reason": "0.192 in, the wire of the example.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_w"
+        },
+        {
+          "name": "wire_area",
+          "description": "Nominal area of a wire, used in place of the diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_w",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "a_{w}"
+        },
+        {
+          "name": "cable_tension",
+          "description": "Tension of the cable from dead load, live load and temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cable_strength",
+          "description": "Strength of the cable, simplified model.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Strength over tension.",
+          "unit": "1",
+          "symbol": "SF",
+          "symbol_latex": "SF"
+        },
+        {
+          "name": "brittle_wire_strength",
+          "description": "Strength with the cracked wires, brittle wire model.",
+          "unit": "kN",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "sound_wires",
+          "description": "Wires that are neither broken nor cracked.",
+          "unit": "1",
+          "symbol": "N_u",
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "cracked_wires",
+          "description": "Cracked wires.",
+          "unit": "1",
+          "symbol": "N_5",
+          "symbol_latex": "N_{5}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "net_broken_wires",
+          "description": "Broken wires less the repaired ones.",
+          "unit": "1",
+          "symbol": "N_n",
+          "symbol_latex": "N_{n}"
+        },
+        {
+          "name": "mean_strength",
+          "description": "Mean strength of the sound wires.",
+          "unit": "MPa",
+          "symbol": "μ_s",
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "deviation",
+          "description": "Standard deviation of that strength.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for the scatter.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_n = N_b − N_r ≥ 0, taken from stage 4",
+          "latex": "N_n = N_b - N_r \\ge 0"
+        },
+        {
+          "text": "N_5 = p_c3·N_3s + p_c4·(N_4s − N_n), each rounded up",
+          "latex": "N_5 = \\lceil p_{c3} N_{3s} \\rceil + \\lceil p_{c4} (N_{4s} - N_n) \\rceil"
+        },
+        {
+          "text": "p_k = N_k/N_u; μ_s = Σ p_k·μ_k",
+          "latex": "p_k = \\frac{N_k}{N_u}, \\quad \\mu_s = \\sum p_k \\mu_k"
+        },
+        {
+          "text": "σ_s = √(Σ p_k·(σ_k² + μ_k²) − μ_s²)",
+          "latex": "\\sigma_s = \\sqrt{\\sum p_k (\\sigma_k^2 + \\mu_k^2) - \\mu_s^2}"
+        },
+        {
+          "text": "R = N_u·a_w·μ_s·K",
+          "latex": "R = N_u a_w \\mu_s K"
+        },
+        {
+          "text": "K = exp(−(1 + ln m)/m)/Γ(1 + 1/m), m from σ_s/μ_s",
+          "latex": "K = \\frac{e^{-(1 + \\ln m)/m}}{\\Gamma(1 + 1/m)}, \\quad m \\text{ from } \\frac{\\sigma_s}{\\mu_s}"
+        },
+        {
+          "text": "R_b = a_w·max(s·Σ N_k·(1 − F_k(s)))",
+          "latex": "R_b = a_w \\max_s \\left[ s \\sum N_k (1 - F_k(s)) \\right]"
+        },
+        {
+          "text": "SF = R/T",
+          "latex": "SF = \\frac{R}{T}"
+        }
+      ],
+      "assumptions": [
+        "One panel is judged on its own: the neighbours are sound and broken wires carry nothing in the panel.",
+        "The strength of each group follows a Weibull distribution. The factor K is solved from it and agrees with the printed curve.",
+        "All wires share the same strain and a wire drops out when it reaches its strength."
+      ],
+      "limitations": [
+        "The effective development length over several panels and the regained force of broken wires are left out.",
+        "The simplified model is meant to rank panels. It usually gives a low estimate.",
+        "Load and resistance factors for normal bridges are not calibrated for suspension cables.",
+        "The primer summarizes NCHRP Report 534 (2004). Use the full report and an experienced team for a real cable."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 4 and 7.4",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42928",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 5.3.2.3-1 to 5.3.3.1.2-1 as printed, Figure 4-1 and the example of panel 77-78."
+        }
+      ],
+      "related": [
+        "mechanical/G-7665",
+        "mechanical/G-7666",
+        "mechanical/G-9501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7667.yaml"
+      },
+      "name_zh": "悬索桥既有主缆剩余强度与安全系数（简化模型与脆性钢丝模型）",
+      "keywords": [
+        "suspension bridge main cable strength evaluation",
+        "NCHRP 534 simplified strength model",
+        "brittle wire model cable strength",
+        "cracked wires broken wires cable safety factor",
+        "悬索桥 主缆 剩余强度",
+        "主缆 安全系数 腐蚀 断丝",
+        "平行钢丝 主缆 承载力 评估"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7667-suspension-cable-strength",
+      "guidance": "Take the wire counts from the corrosion map and the strengths from the wire tests. Run each inspected panel.",
+      "updated": "2026-12-23T05:32:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7667-V1"
     },
     {
       "id": "mechanical/G-8001",

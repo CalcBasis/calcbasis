@@ -54,6 +54,10 @@ _VOLUMES = {
         42045,
         "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
     ),
+    "suspension_cables": (
+        42928,
+        "FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012)",
+    ),
     "curved_tub": (
         42896,
         "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
