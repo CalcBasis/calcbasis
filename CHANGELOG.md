@@ -120,6 +120,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-7007` 1.0.0 · added · First release.
 - `mechanical/M-8012` 1.0.0 · added · First release.
 - `mechanical/M-8201` 1.0.0 · added · First release.
+- `mechanical/S-2104` 1.0.0 · added · First release.
 - `mechanical/S-2105` 1.0.0 · added · First release.
 - `mechanical/S-2205` 1.0.0 · added · First release.
 - `mechanical/S-2302` 1.0.0 · added · First release.
@@ -129,6 +130,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/S-3009` 1.0.0 · added · First release.
 - `mechanical/S-4006` 1.0.0 · added · First release.
 - `mechanical/S-4008` 1.0.0 · added · First release.
+- `mechanical/S-4101` 1.0.0 · added · First release.
+- `mechanical/S-4104` 1.0.0 · added · First release.
 - `mechanical/S-4110` 1.0.0 · added · First release.
 - `mechanical/S-5007` 1.0.0 · added · First release.
 - `mechanical/S-6305` 1.0.0 · added · First release.

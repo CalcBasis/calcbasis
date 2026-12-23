@@ -1,0 +1,201 @@
+calculation: mechanical/S-4101
+cases:
+- id: S-4101-P1
+  title: Scrubber of the EPA manual
+  kind: published
+  source: 'Printed: 3263 lbmol/h of gas, 7572 lbmol/h of water, 2 in ceramic Raschig rings with 65 1/ft, abscissa 0.0485,
+    ordinate 0.1757, 60 ft² and 8.74 ft at 70 per cent of flooding.'
+  inputs:
+    gas_flow: 37793.2051123 m**3/h
+    gas_density: 1.13570905321 kg/m**3
+    liquid_flow: 61.8505276138 m**3/h
+    liquid_density: 999.552114535 kg/m**3
+    liquid_viscosity: 0.892561983471 mPa*s
+    packing_factor: 213.254593176 1/m
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.0485
+        unit: '1'
+        rel_tol: 0.003
+      capacity_ordinate:
+        value: 0.1757
+        unit: '1'
+        rel_tol: 0.002
+      least_diameter:
+        value: 2.663952
+        unit: m
+        rel_tol: 0.002
+- id: S-4101-P2
+  title: First pass of the same example with little water
+  kind: published
+  source: 'Printed: the abscissa of 0.000364 is replaced by 0.01, the ordinate is 0.207 and the gas load at flooding 0.681
+    lb/(s ft²).'
+  inputs:
+    gas_flow: 37793.2051123 m**3/h
+    gas_density: 1.13570905321 kg/m**3
+    liquid_flow: 0.463960640315 m**3/h
+    liquid_density: 999.552114535 kg/m**3
+    liquid_viscosity: 0.892561983471 mPa*s
+    packing_factor: 213.254593176 1/m
+  expect:
+    warnings:
+    - little_liquid
+    results:
+      capacity_ordinate:
+        value: 0.207
+        unit: '1'
+        rel_tol: 0.005
+      flooding_velocity:
+        value: 2.92762764
+        unit: m/s
+        rel_tol: 0.004
+- id: S-4101-V1
+  title: Flow parameter of 0.1
+  kind: hand_calculation
+  source: lg X = -1, so Y = 10^-0.88 and u_f = √(Y g x 998.8/(1.2 x 100)) = 3.28027 m/s; the area for 1 m³/s is 1/(0.7 u_f).
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 12.470765814496 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_factor: 100 1/m
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_ordinate:
+        value: 0.131825674
+        unit: '1'
+        rel_tol: 1.0e-06
+      flooding_velocity:
+        value: 3.28026539
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 0.744648893
+        unit: m
+        rel_tol: 1.0e-06
+      gas_velocity:
+        value: 2.29618577
+        unit: m/s
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4101-V2
+  title: Column at hand near flooding
+  kind: hand_calculation
+  source: Diameter for 90 per cent of flooding.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 12.470765814496 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_factor: 100 1/m
+    column_diameter: 0.65671859541808 m
+  expect:
+    warnings:
+    - near_flooding
+    results:
+      flooding_approach:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 0.744648893
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-4101-V3
+  title: Light and thicker liquid
+  kind: hand_calculation
+  source: Density 800 kg/m³ gives the ratio 1.25; viscosity 32 mPa·s gives 32^0.2 = 2.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 13.942740046347 m**3/h
+    liquid_density: 800 kg/m**3
+    liquid_viscosity: 32 mPa*s
+    packing_factor: 100 1/m
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      flooding_velocity:
+        value: 1.85531963
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-4101-B1
+  title: Just at flooding
+  kind: boundary
+  source: Diameter for which the gas load is the one at flooding, less a hair.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 12.470765814496 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_factor: 100 1/m
+    column_diameter: 0.62301796361534 m
+  expect:
+    warnings:
+    - near_flooding
+    results:
+      flooding_approach:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4101-V4
+  title: Too narrow
+  kind: hand_calculation
+  source: At 0.5 m the gas is faster than at flooding.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 12.470765814496 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_factor: 100 1/m
+    column_diameter: 0.5 m
+  expect:
+    warnings:
+    - floods
+    results:
+      flooding_approach:
+        value: 1.55260553
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4101-R1
+  title: Far too much liquid
+  kind: reject
+  source: The flow parameter would be 20.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1.2 kg/m**3
+    liquid_flow: 2494.1531628992 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_factor: 100 1/m
+  expect_error: out_of_scope
+- id: S-4101-R2
+  title: Densities swapped
+  kind: reject
+  source: The gas would be denser.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 1100 kg/m**3
+    liquid_flow: 12.470765814496 m**3/h
+    liquid_density: 1000 kg/m**3
+    liquid_viscosity: 1 mPa*s
+    packing_factor: 100 1/m
+  expect_error: out_of_scope
