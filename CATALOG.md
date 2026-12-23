@@ -8874,7 +8874,7 @@ Related: `mechanical/D-1101`, `mechanical/D-1105`, `mechanical/D-4006`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-1105
 
@@ -8935,7 +8935,7 @@ Related: `mechanical/D-1104`, `mechanical/D-1101`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-1201
 
@@ -9669,7 +9669,7 @@ Related: `mechanical/D-2008`, `mechanical/D-1001`, `mechanical/D-1009`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-2008
 
@@ -10807,7 +10807,7 @@ Related: `mechanical/D-2001`, `mechanical/D-2403`, `mechanical/V-9309`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-2403
 
@@ -11081,7 +11081,7 @@ Related: `mechanical/D-4107`, `mechanical/D-2001`, `mechanical/D-1204`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3001
 
@@ -11665,7 +11665,7 @@ Related: `mechanical/D-3001`, `mechanical/D-3005`, `mechanical/D-3006`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3101
 
@@ -11731,7 +11731,7 @@ Related: `mechanical/D-3006`, `mechanical/D-3104`, `mechanical/D-3107`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3104
 
@@ -11856,7 +11856,7 @@ Related: `mechanical/D-3101`, `mechanical/D-3006`, `mechanical/D-3104`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3201
 
@@ -11992,7 +11992,7 @@ Related: `mechanical/D-3201`, `mechanical/D-3206`, `mechanical/D-3101`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-3206
 
@@ -12654,7 +12654,7 @@ Related: `mechanical/D-4001`, `mechanical/D-4004`, `mechanical/D-4008`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-4006
 
@@ -12782,7 +12782,7 @@ Related: `mechanical/D-4008`, `mechanical/D-4009`, `mechanical/D-4005`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-4008
 
@@ -12849,7 +12849,7 @@ Related: `mechanical/D-4007`, `mechanical/D-4009`, `mechanical/D-4005`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-4009
 
@@ -12913,7 +12913,7 @@ Related: `mechanical/D-4006`, `mechanical/D-4008`, `mechanical/D-4007`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-4010
 
@@ -13045,7 +13045,7 @@ Related: `mechanical/D-4001`, `mechanical/D-4004`, `mechanical/D-4301`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-4012
 
@@ -14612,7 +14612,7 @@ Related: `mechanical/D-1009`, `mechanical/D-4106`, `mechanical/S-6304`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-4602
 
@@ -15569,7 +15569,7 @@ Related: `mechanical/D-5205`, `mechanical/D-5206`, `mechanical/S-5009`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-5205
 
@@ -15645,7 +15645,7 @@ Related: `mechanical/D-5201`, `mechanical/D-5206`, `mechanical/D-5106`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-5206
 
@@ -15717,7 +15717,7 @@ Related: `mechanical/D-5201`, `mechanical/S-3002`, `mechanical/S-3004`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-5305
 
@@ -15787,7 +15787,7 @@ Related: `mechanical/D-5103`, `mechanical/D-5310`, `mechanical/D-5201`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-5310
 
@@ -16187,7 +16187,7 @@ Related: `mechanical/S-6301`, `mechanical/D-6001`, `mechanical/D-6005`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-6008
 
@@ -16324,7 +16324,7 @@ Related: `mechanical/D-6103`, `mechanical/D-6001`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release.
+- 2026-12-23 · 1.0.0 · added · First release. ([#542](https://github.com/CalcBasis/calcbasis/pull/542))
 
 ## mechanical/D-6103
 
