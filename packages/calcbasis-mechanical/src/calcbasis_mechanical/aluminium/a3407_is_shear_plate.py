@@ -44,7 +44,7 @@ register(
             "IS 8147 figure 7 permissible average shear stress",
             "aluminium thin plate shear buckling working stress",
             "aluminium web d/t shear permissible",
-            "铝合金 印标 薄板 剪切屈曲",
+            "铝合金 印标 薄板 平均剪应力",
             "铝合金 IS 8147 腹板 平均剪应力",
         ),
         inputs=(
