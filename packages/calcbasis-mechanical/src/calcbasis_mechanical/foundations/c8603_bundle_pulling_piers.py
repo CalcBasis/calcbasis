@@ -50,7 +50,6 @@ register(
             "maintenance load",
             "saddle support",
             "抽芯荷载",
-            "抽芯力",
             "换热器基础",
             "冷换设备",
             "卧式设备基础",
