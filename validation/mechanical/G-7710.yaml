@@ -1,0 +1,138 @@
+calculation: mechanical/G-7710
+cases:
+- id: G-7710-V1
+  title: Single track, wall of 12 ft
+  kind: hand_calculation
+  source: Reaction of the design example of the manual, 28 psf × 6 ft × 1.33 ft. The tangent of 30 degrees is 1/√3.
+  inputs:
+    reaction: 0.224 kip
+    gap: 0.5 in
+    track_system: single
+    stud_spacing: 16 in
+    stud_flange: 1.625 in
+    overlap: 1.25 in
+    track_yield: 33000 psi
+    track_thickness: 0.0713 in
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 1.4649
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 195.254
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.654293
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_reaction:
+        value: 1.52287
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7710-V2
+  title: Double track
+  kind: hand_calculation
+  source: The whole stud spacing works.
+  inputs:
+    reaction: 0.4 kip
+    gap: 1.0 in
+    track_system: double
+    stud_spacing: 16 in
+    stud_flange: 1.625 in
+    overlap: 1.25 in
+    track_yield: 50000 psi
+    track_thickness: 0.1017 in
+    stud_thickness: 0.0566 in
+  expect:
+    no_warnings: true
+    results:
+      needed_thickness:
+        value: 1.55893
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 406.4
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.364202
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_reaction:
+        value: 4.88545
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7710-V3
+  title: Close studs, wide gap, thin track
+  kind: boundary
+  source: The stud spacing limits the width. Warning track_too_thin.
+  inputs:
+    reaction: 0.3 kip
+    gap: 1.5 in
+    track_system: single
+    stud_spacing: 8 in
+    stud_flange: 1.625 in
+    overlap: 1.25 in
+    track_yield: 33000 psi
+    track_thickness: 0.0566 in
+  expect:
+    warnings:
+    - track_too_thin
+    results:
+      needed_thickness:
+        value: 2.87836
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 203.2
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 4.00857
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_reaction:
+        value: 0.332903
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7710-V4
+  title: Stud thicker than needed
+  kind: boundary
+  source: Warning stud_governs.
+  inputs:
+    reaction: 0.1 kip
+    gap: 0.25 in
+    track_system: single
+    stud_spacing: 16 in
+    stud_flange: 1.625 in
+    overlap: 1.25 in
+    track_yield: 50000 psi
+    stud_thickness: 0.0713 in
+  expect:
+    warnings:
+    - stud_governs
+    results:
+      needed_thickness:
+        value: 1.81102
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 173.257
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7710-V5
+  title: No gap
+  kind: reject
+  source: Without a gap there is nothing to bridge.
+  inputs:
+    reaction: 0.224 kip
+    gap: 0 mm
+    track_system: single
+    stud_spacing: 16 in
+    stud_flange: 1.625 in
+    overlap: 1.25 in
+    track_yield: 33000 psi
+  expect_error: out_of_scope

@@ -1,0 +1,401 @@
+calculation: mechanical/G-7698
+cases:
+- id: G-7698-V1
+  title: Purlin W14×38 at 10 degrees, manual example 5A-8
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-8, pages 1612 to 1617: axis at 68.5°, S = 24.9 in³, stiffness
+    117.8 lb/in², T_N = 55.8 ms, movement 2.0 in and rotation 1.0°. Its Z = 56.5 in³ belongs to the upper half of
+    the section in compression and is not used here.'
+  inputs:
+    load_angle: 10 deg
+    peak_pressure: 4.5 psi
+    duration: 20 ms
+    span: 19 ft
+    spacing: 4.5 ft
+    beam_mass: 56.550229855643046 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    depth: 14.1 in
+    flange_width: 6.77 in
+    flange_thickness: 0.515 in
+    web_thickness: 0.31 in
+    strong_inertia: 385 in^4
+    weak_inertia: 26.7 in^4
+    rotation_limit: 1.0 deg
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - too_much_movement
+    results:
+      deformation_use:
+        value: 1.0123
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.237894
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.892241
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.0123
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 51.1645
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 68.5299
+        unit: deg
+        rel_tol: 1.0e-05
+      plastic_axis_angle:
+        value: 73.0935
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_inclined:
+        value: 409181.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus_inclined:
+        value: 700778.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      moment:
+        value: 195.47
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 46.6266
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 42.5558
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 55.6828
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 120.463
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 506.374
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 41.6021
+        unit: kN/m
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 57.3438
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7698-V2
+  title: Wide-flange beam at 25 degrees
+  kind: hand_calculation
+  source: The plastic axis is found from the balance of both moments, by strips across the section.
+  inputs:
+    load_angle: 25 deg
+    peak_pressure: 6 psi
+    duration: 25 ms
+    span: 15 ft
+    spacing: 4 ft
+    beam_mass: 90.77800055774279 kg/m
+    carried_mass: 24.412138181915253 kg/m^2
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    depth: 13.89 in
+    flange_width: 9.995 in
+    flange_thickness: 0.645 in
+    web_thickness: 0.375 in
+    strong_inertia: 640 in^4
+    weak_inertia: 107 in^4
+    rotation_limit: 2.0 deg
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.263174
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.283429
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.706757
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.526349
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 21.001
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 70.2755
+        unit: deg
+        rel_tol: 1.0e-05
+      plastic_axis_angle:
+        value: 70.7645
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_inclined:
+        value: 554113.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus_inclined:
+        value: 982915.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      moment:
+        value: 270.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 103.594
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 50.4365
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 31.3496
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 167.371
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 590.522
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 60.4776
+        unit: kN/m
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 29.7146
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7698-V3
+  title: Load almost in the plane of the web
+  kind: boundary
+  source: At 1 degree the neutral axis already turns by 14 degrees.
+  inputs:
+    load_angle: 1 deg
+    peak_pressure: 5 psi
+    duration: 30 ms
+    span: 19 ft
+    spacing: 4.5 ft
+    beam_mass: 56.550229855643046 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    depth: 14.1 in
+    flange_width: 6.77 in
+    flange_thickness: 0.515 in
+    web_thickness: 0.31 in
+    strong_inertia: 385 in^4
+    weak_inertia: 26.7 in^4
+    rotation_limit: 2.0 deg
+    elastic_modulus: 29000.0 ksi
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.328847
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.403324
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.955194
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.657694
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 33.2399
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 14.1275
+        unit: deg
+        rel_tol: 1.0e-05
+      plastic_axis_angle:
+        value: 64.5268
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_inclined:
+        value: 798532.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus_inclined:
+        value: 959265.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      moment:
+        value: 309.558
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 73.8406
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 47.2842
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 34.4692
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 204.233
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 506.374
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 53.6433
+        unit: kN/m
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 34.7991
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7698-V4
+  title: Steep angle and a long pulse
+  kind: boundary
+  source: Warning too_much_movement.
+  inputs:
+    load_angle: 40 deg
+    peak_pressure: 4 psi
+    duration: 60 ms
+    span: 19 ft
+    spacing: 4.5 ft
+    beam_mass: 56.550229855643046 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    depth: 14.1 in
+    flange_width: 6.77 in
+    flange_thickness: 0.515 in
+    web_thickness: 0.31 in
+    strong_inertia: 385 in^4
+    weak_inertia: 26.7 in^4
+    rotation_limit: 2.0 deg
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - too_much_movement
+    results:
+      deformation_use:
+        value: 3.56721
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.114072
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 4.27387
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 7.13443
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 362.433
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 85.2753
+        unit: deg
+        rel_tol: 1.0e-05
+      plastic_axis_angle:
+        value: 88.0896
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_inclined:
+        value: 171557.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus_inclined:
+        value: 303323.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      moment:
+        value: 83.6292
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 19.9485
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 37.8274
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 103.524
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 57.7629
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 506.374
+        unit: kN
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 19.9485
+        unit: kN/m
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 84.802
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7698-V5
+  title: Flange thinner than the web is wide
+  kind: reject
+  source: The sizes do not form an I-section.
+  inputs:
+    load_angle: 10 deg
+    peak_pressure: 4.5 psi
+    duration: 20 ms
+    span: 19 ft
+    spacing: 4.5 ft
+    beam_mass: 56.550229855643046 kg/m
+    carried_mass: 23.435652654638638 kg/m^2
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    depth: 14.1 in
+    flange_width: 0.3 in
+    flange_thickness: 0.515 in
+    web_thickness: 0.31 in
+    strong_inertia: 385 in^4
+    weak_inertia: 26.7 in^4
+    rotation_limit: 2.0 deg
+    elastic_modulus: 29000.0 ksi
+  expect_error: invalid_value

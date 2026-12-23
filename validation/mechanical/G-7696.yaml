@@ -1,0 +1,463 @@
+calculation: mechanical/G-7696
+cases:
+- id: G-7696-V1
+  title: Four bays with pinned bases, manual example 5A-6
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-6, pages 1589 to 1592: M_p = 130, 128, 128, 129, 110 and 116
+    kip·ft for the six mechanisms, R = 135 kip, girder force 67 kip, inner column shear 16.8 kip, column forces
+    63.1 and 126.2 kip.'
+  inputs:
+    bases: pinned
+    bays: 4
+    bay_width: 16.5 ft
+    height: 15.166666666666666 ft
+    roof_load: 89.31468597570293 kN/m
+    wall_load: 207.21007146363078 kN/m
+    outer_column_ratio: 3.5
+    inner_column_ratio: 2.0
+    local_factor: 1.25
+    sway_factor: 0.625
+  expect:
+    warnings:
+    - local_mechanism
+    results:
+      girder_moment:
+        value: 176.486
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_column_moment:
+        value: 617.702
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_column_moment:
+        value: 352.972
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_mechanism:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_1:
+        value: 176.486
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_2:
+        value: 172.974
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_3:
+        value: 172.974
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_4:
+        value: 174.73
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_5:
+        value: 148.264
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_6:
+        value: 156.73
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sway_resistance:
+        value: 598.682
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 299.341
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 280.738
+        unit: kN
+        rel_tol: 1.0e-05
+      blast_column_shear:
+        value: 299.341
+        unit: kN
+        rel_tol: 1.0e-05
+      other_column_shear:
+        value: 74.8352
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_column_axial:
+        value: 280.738
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_column_axial:
+        value: 561.477
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7696-V2
+  title: The same frame with fixed bases and lighter inner columns
+  kind: hand_calculation
+  source: Checked by adding up every hinge. Inner hinges form in the columns.
+  inputs:
+    bases: fixed
+    bays: 4
+    bay_width: 16.5 ft
+    height: 15.166666666666666 ft
+    roof_load: 89.31468597570293 kN/m
+    wall_load: 207.21007146363078 kN/m
+    outer_column_ratio: 2.0
+    inner_column_ratio: 1.2
+    local_factor: 1.25
+    sway_factor: 0.625
+  expect:
+    warnings:
+    - local_mechanism
+    results:
+      girder_moment:
+        value: 197.685
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_column_moment:
+        value: 395.369
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_column_moment:
+        value: 237.222
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_mechanism:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_1:
+        value: 176.486
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_2:
+        value: 197.685
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_3:
+        value: 104.833
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_4:
+        value: 118.461
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_5:
+        value: 114.049
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_6:
+        value: 117.842
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sway_resistance:
+        value: 598.682
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 199.561
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 280.738
+        unit: kN
+        rel_tol: 1.0e-05
+      blast_column_shear:
+        value: 399.121
+        unit: kN
+        rel_tol: 1.0e-05
+      other_column_shear:
+        value: 49.8901
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_column_axial:
+        value: 280.738
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_column_axial:
+        value: 561.477
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7696-V3
+  title: Two bays with braces
+  kind: hand_calculation
+  source: Braces carry a part of the sidesway.
+  inputs:
+    bases: pinned
+    bays: 2
+    bay_width: 20 ft
+    height: 14 ft
+    roof_load: 72.96951468603181 kN/m
+    wall_load: 189.7207381836827 kN/m
+    outer_column_ratio: 2.5
+    inner_column_ratio: 2.2
+    local_factor: 1.25
+    sway_factor: 0.625
+    braced_bays: 1
+    brace_area: 1.2 in^2
+    brace_strength: 47 ksi
+  expect:
+    warnings:
+    - local_mechanism
+    results:
+      girder_moment:
+        value: 211.847
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_column_moment:
+        value: 529.616
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_column_moment:
+        value: 466.062
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_mechanism:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_1:
+        value: 211.847
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_2:
+        value: 179.928
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_3:
+        value: 50.6345
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_4:
+        value: 131.241
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_5:
+        value: 92.7904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_6:
+        value: 116.602
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sway_resistance:
+        value: 505.985
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 203.347
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 278.014
+        unit: kN
+        rel_tol: 1.0e-05
+      blast_column_shear:
+        value: 302.638
+        unit: kN
+        rel_tol: 1.0e-05
+      other_column_shear:
+        value: 101.674
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_column_axial:
+        value: 421.884
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_column_axial:
+        value: 699.898
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_uplift:
+        value: 143.87
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7696-V4
+  title: Single bay with fixed bases
+  kind: boundary
+  source: No inner columns. A sidesway mechanism governs.
+  inputs:
+    bases: fixed
+    bays: 1
+    bay_width: 18 ft
+    height: 14 ft
+    roof_load: 58.37561174882545 kN/m
+    wall_load: 175.12683524647633 kN/m
+    outer_column_ratio: 1.5
+    inner_column_ratio: 2
+    local_factor: 1.25
+    sway_factor: 0.625
+  expect:
+    no_warnings: true
+    results:
+      girder_moment:
+        value: 199.305
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_column_moment:
+        value: 298.958
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_mechanism:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_1:
+        value: 137.277
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_2:
+        value: 181.187
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_3:
+        value: 199.305
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_4:
+        value: 181.583
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_5:
+        value: 175.858
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_6:
+        value: 175.858
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sway_resistance:
+        value: 467.063
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 93.4127
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 200.17
+        unit: kN
+        rel_tol: 1.0e-05
+      blast_column_shear:
+        value: 373.651
+        unit: kN
+        rel_tol: 1.0e-05
+      other_column_shear:
+        value: 93.4127
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_column_axial:
+        value: 200.17
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7696-V5
+  title: Strong braces in every bay
+  kind: boundary
+  source: The braces stop the sidesway mechanisms 3 and 5, whose moments are set to zero. Warning local_mechanism.
+  inputs:
+    bases: pinned
+    bays: 3
+    bay_width: 18 ft
+    height: 14 ft
+    roof_load: 72.96951468603181 kN/m
+    wall_load: 189.7207381836827 kN/m
+    outer_column_ratio: 2.5
+    inner_column_ratio: 2.0
+    local_factor: 1.25
+    sway_factor: 0.625
+    braced_bays: 3
+    brace_area: 3 in^2
+    brace_strength: 47 ksi
+  expect:
+    warnings:
+    - local_mechanism
+    results:
+      girder_moment:
+        value: 179.928
+        unit: kN*m
+        rel_tol: 1.0e-05
+      outer_column_moment:
+        value: 449.821
+        unit: kN*m
+        rel_tol: 1.0e-05
+      inner_column_moment:
+        value: 359.857
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_mechanism:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_1:
+        value: 171.596
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_2:
+        value: 179.928
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_3:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_4:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_5:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_6:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      sway_resistance:
+        value: 505.985
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_axial:
+        value: 210.827
+        unit: kN
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 250.212
+        unit: kN
+        rel_tol: 1.0e-05
+      blast_column_shear:
+        value: 295.158
+        unit: kN
+        rel_tol: 1.0e-05
+      other_column_shear:
+        value: 70.2757
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_column_axial:
+        value: 635.276
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_column_axial:
+        value: 885.488
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_uplift:
+        value: 385.063
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7696-V6
+  title: Fixed bases with braces
+  kind: reject
+  source: Not in the tables of the manual.
+  inputs:
+    bases: fixed
+    bays: 2
+    bay_width: 20 ft
+    height: 14 ft
+    roof_load: 72.96951468603181 kN/m
+    wall_load: 189.7207381836827 kN/m
+    outer_column_ratio: 2.5
+    inner_column_ratio: 2.2
+    local_factor: 1.25
+    sway_factor: 0.625
+    braced_bays: 1
+    brace_area: 1.2 in^2
+    brace_strength: 47 ksi
+  expect_error: out_of_scope

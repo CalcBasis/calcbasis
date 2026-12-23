@@ -1,0 +1,197 @@
+calculation: mechanical/G-7702
+cases:
+- id: G-7702-V1
+  title: Improved welded flange connection of a W24×68
+  kind: published
+  source: 'UFC 4-023-03 (14 July 2009), Tables E-2 and E-3, page 130: m = 1.8 and a load increase factor of 2.72
+    for a beam depth of 23.7 in. The moments are chosen here.'
+  inputs:
+    connection: improved_wuf_bolted_web
+    part: primary
+    depth: 23.7 in
+    expected_moment: 1099.5683560967657 kN*m
+    dead_moment: 298.2799486329081 kN*m
+    live_moment: 244.04723069965206 kN*m
+    other_moment: 0.0 kN*m
+    dead_load_factor: '1.2'
+    resistance_factor: 0.9
+    shear_strength: 260 kip
+    dead_shear: 30 kip
+    live_shear: 24 kip
+    other_shear: 5 kip
+  expect:
+    no_warnings: true
+    results:
+      moment_use:
+        value: 0.732508
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.388462
+        unit: '1'
+        rel_tol: 1.0e-05
+      demand_factor:
+        value: 1.8023
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 2.72207
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_demand:
+        value: 1306.48
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 1783.58
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_demand:
+        value: 449.27
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7702-V2
+  title: Secondary shear tab with a bolt group of 6 in
+  kind: hand_calculation
+  source: Table E-5 of the example, page 138, takes m = 7.734 for a secondary shear tab with a bolt group of 6 in
+    too.
+  inputs:
+    connection: shear_tab
+    part: secondary
+    depth: 6 in
+    expected_moment: 27.116358966628006 kN*m
+    dead_moment: 33.89544870828501 kN*m
+    live_moment: 27.116358966628006 kN*m
+    other_moment: 0.0 kN*m
+    dead_load_factor: '1.2'
+    resistance_factor: 0.9
+    least_factor: 1.79
+  expect:
+    no_warnings: true
+    results:
+      moment_use:
+        value: 0.778956
+        unit: '1'
+        rel_tol: 1.0e-05
+      demand_factor:
+        value: 7.734
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 2.711
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_demand:
+        value: 147.025
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 188.746
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7702-V3
+  title: Tee that fails by tension in the bolts
+  kind: boundary
+  source: 'Warning connection_fails: a brittle part has a small m-factor.'
+  inputs:
+    connection: split_tee_bolt_tension
+    part: primary
+    depth: 21 in
+    expected_moment: 542.3271793325601 kN*m
+    dead_moment: 271.1635896662801 kN*m
+    live_moment: 203.37269224971004 kN*m
+    other_moment: 27.116358966628006 kN*m
+    dead_load_factor: '1.2'
+    resistance_factor: 0.9
+  expect:
+    warnings:
+    - connection_fails
+    results:
+      moment_use:
+        value: 1.4662
+        unit: '1'
+        rel_tol: 1.0e-05
+      demand_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 2.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_demand:
+        value: 1073.47
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 732.142
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7702-V4
+  title: Reduced beam section with a lower beam factor
+  kind: boundary
+  source: The m-factor of the beam governs the load increase.
+  inputs:
+    connection: reduced_beam_section
+    part: primary
+    depth: 30 in
+    expected_moment: 1355.8179483314004 kN*m
+    dead_moment: 542.3271793325601 kN*m
+    live_moment: 338.9544870828501 kN*m
+    other_moment: 0.0 kN*m
+    dead_load_factor: '0.9'
+    resistance_factor: 0.9
+    least_factor: 3.0
+  expect:
+    no_warnings: true
+    results:
+      moment_use:
+        value: 0.49344
+        unit: '1'
+        rel_tol: 1.0e-05
+      demand_factor:
+        value: 4.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_increase:
+        value: 3.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_demand:
+        value: 2498.77
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 5063.98
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7702-V5
+  title: Secondary part without the primary factor
+  kind: reject
+  source: The load increase factor depends on the primary parts.
+  inputs:
+    connection: shear_tab
+    part: secondary
+    depth: 6 in
+    expected_moment: 27.116358966628006 kN*m
+    dead_moment: 33.89544870828501 kN*m
+    live_moment: 27.116358966628006 kN*m
+    other_moment: 0.0 kN*m
+    dead_load_factor: '1.2'
+    resistance_factor: 0.9
+  expect_error: missing_input
+- id: G-7702-V6
+  title: Bolt group entered as beam depth
+  kind: reject
+  source: A shear tab of 48 in is outside the table.
+  inputs:
+    connection: shear_tab
+    part: primary
+    depth: 48 in
+    expected_moment: 27.116358966628006 kN*m
+    dead_moment: 33.89544870828501 kN*m
+    live_moment: 27.116358966628006 kN*m
+    other_moment: 0.0 kN*m
+    dead_load_factor: '1.2'
+    resistance_factor: 0.9
+  expect_error: out_of_scope

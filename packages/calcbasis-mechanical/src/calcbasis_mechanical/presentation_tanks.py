@@ -129,6 +129,97 @@ TANK_GROUPS = {
 }
 
 TANKS = {
+    "mechanical/T-2002": {
+        "group": "tank-shells",
+        "slug": "t-2002-variable-design-point",
+        "guidance": (
+            "Use this for tanks wider than 61 m, where API 650 no longer allows the 1-foot method, and for "
+            "smaller ones to save steel. The bottom helps to hold the lowest course, and each course helps "
+            "the one above it, so the highest stress sits higher and the plates get thinner. Enter the "
+            "bottom plate that you buy, because a thicker one thins the second course. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/T-2105": {
+        "group": "tank-shells",
+        "slug": "t-2105-low-pressure-wall",
+        "guidance": (
+            "Use this for tanks with more gas pressure than API 650 allows, and for roofs of double "
+            "curvature under vacuum. Take the tank apart at each horizontal weld and give the vertical force "
+            "on the part above or below the cut. Run the full tank, the empty tank and the vacuum, because "
+            "the thickest plate can come from any of them. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-3105": {
+        "group": "tank-inspection",
+        "slug": "t-3105-shell-settlement-survey",
+        "guidance": (
+            "Use this with the levels from a survey around the tank. Uniform settlement is harmless for the "
+            "shell, a tilt is mostly harmless too, but bending between neighbouring points makes the shell "
+            "oval and can jam a floating roof. When R² is below 0.9, leave out the one or two points that do "
+            "not fit and run it again. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-3106": {
+        "group": "tank-inspection",
+        "slug": "t-3106-bottom-edge-settlement",
+        "guidance": (
+            "Use this inside an empty tank when the bottom has sunk along the shell or has a hollow or a "
+            "bulge. Put a straight edge on the flat part of the bottom to find where the slope starts. Lap "
+            "welds that run along the shell crack first, so they get the lower limit. Above 75 % of the "
+            "limit the welds have to be tested. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-5202": {
+        "group": "tank-vacuum",
+        "slug": "t-5202-vacuum-ring-spacing",
+        "guidance": (
+            "Use this when the page on shell buckling says that the shell is too thin for the vacuum. Rings "
+            "cut the shell into short pieces that do not buckle. Thin courses need the rings close together, "
+            "thick ones far apart. Compare the result with thicker plates: one step in thickness often saves "
+            "several rings. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-5203": {
+        "group": "tank-vacuum",
+        "slug": "t-5203-vacuum-ring-size",
+        "guidance": (
+            "Use this after the page on ring spacing. The ring must be stiff enough to stay round and strong "
+            "enough for the pressure from both sides. A strip of the shell helps it. Enter the moment of "
+            "inertia of ring and strip together to check a section. The rings at the roof and at the bottom "
+            "are often there already as a top angle or bottom plate. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-6012": {
+        "group": "tank-seismic",
+        "slug": "t-6012-complete-seismic-check",
+        "guidance": (
+            "Use this to check a whole tank for an earthquake in one run instead of passing numbers from "
+            "page to page. Start without anchors. If the anchorage ratio is too high, try a thicker annular "
+            "plate or a wider tank first, then add anchors. Look at the freeboard as well: a wave that hits "
+            "the roof is a common damage. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-9101": {
+        "group": "tank-roofs",
+        "slug": "t-9101-low-pressure-compression-ring",
+        "guidance": (
+            "Use this for the corner between a cone or dome roof and the wall of a low-pressure tank. The "
+            "roof pulls the corner inwards, and the ring of steel there must take this force. If the plates "
+            "are not enough, thicken them near the corner or add an angle or a bar. Lap-welded roof plates "
+            "do not count. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-9302": {
+        "group": "silos",
+        "slug": "t-9302-eccentric-silo-discharge",
+        "guidance": (
+            "Use this for a slender metal silo, above all when the outlet is not in the middle. A flow "
+            "channel at the wall has little pressure, and the solid beside it presses harder. This bends the "
+            "thin wall and is the most common cause of silo damage. Run three sizes of the channel for class "
+            "3 and give the pressures to a shell analysis. It is part of the hosted service."
+        ),
+    },
     "mechanical/T-1001": {
         "group": "tank-geometry",
         "slug": "t-1001-tank-capacity",

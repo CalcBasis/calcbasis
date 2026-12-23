@@ -1,0 +1,399 @@
+calculation: mechanical/G-7669
+cases:
+- id: G-7669-V1
+  title: 'Manual Example 9-3: preliminary bearing of 8.4 in'
+  kind: published
+  source: 'FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges (2014), Example 9-3: strength of 3.33 kip
+    from a lead core of 1.92 in, 11 layers, height of 7.75 in and a shear strain of 109 %. The stability checks,
+    which the example leaves open, are not met.'
+  inputs:
+    bonded_diameter: 8.4 in
+    lead_diameter: 1.92 in
+    layers: 11
+    layer_thickness: 0.5 in
+    shim_thickness: 0.125 in
+    plate_thickness: 0.5 in
+    shear_modulus: 0.1 ksi
+    service_load: 44.42 kip
+    displacement: 5.98 in
+    rotation: 0 rad
+    stability_factor: 1.5
+    lead_yield: 1.3 ksi
+  expect:
+    warnings:
+    - displaced_stability
+    - rollover
+    - service_stability
+    results:
+      characteristic_strength:
+        value: 15.0683
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_yield:
+        value: 0.183962
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      isolator_force:
+        value: 43.0106
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 0.283166
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.223033
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.583987
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_strain:
+        value: 1.08727
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stability:
+        value: 0.842436
+        unit: '1'
+        rel_tol: 1.0e-05
+      displaced_stability:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rollover_safety:
+        value: 1.10359
+        unit: '1'
+        rel_tol: 1.0e-05
+      rollover_displacement:
+        value: 167.627
+        unit: mm
+        rel_tol: 1.0e-05
+      height:
+        value: 196.85
+        unit: mm
+        rel_tol: 1.0e-05
+      vertical_stiffness:
+        value: 15.8993
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 139.7
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 3.98057
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_strain:
+        value: 2.12466
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_strain:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      buckling_load:
+        value: 166.457
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7669-V2
+  title: Wider bearing that passes every check
+  kind: hand_calculation
+  source: Diameter of 20 in with thin layers.
+  inputs:
+    bonded_diameter: 20 in
+    lead_diameter: 4 in
+    layers: 20
+    layer_thickness: 0.3 in
+    shim_thickness: 0.12 in
+    plate_thickness: 1 in
+    shear_modulus: 0.1 ksi
+    service_load: 150 kip
+    displacement: 6 in
+    rotation: 0.005 rad
+    stability_factor: 1.5
+    lead_yield: 1.3 ksi
+    seismic_load: 190 kip
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 65.4007
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_yield:
+        value: 0.968312
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      isolator_force:
+        value: 212.971
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 1.39745
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.195497
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.276215
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_strain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stability:
+        value: 12.4069
+        unit: '1'
+        rel_tol: 1.0e-05
+      displaced_stability:
+        value: 4.37846
+        unit: '1'
+        rel_tol: 1.0e-05
+      rollover_safety:
+        value: 2.46371
+        unit: '1'
+        rel_tol: 1.0e-05
+      rollover_displacement:
+        value: 375.469
+        unit: mm
+        rel_tol: 1.0e-05
+      height:
+        value: 261.112
+        unit: mm
+        rel_tol: 1.0e-05
+      vertical_stiffness:
+        value: 1352.12
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_strain:
+        value: 0.310849
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_strain:
+        value: 0.416667
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 8278.28
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7669-V3
+  title: Bearing with a bulk modulus
+  kind: hand_calculation
+  source: The rubber is a little softer in compression.
+  inputs:
+    bonded_diameter: 24 in
+    lead_diameter: 5 in
+    layers: 24
+    layer_thickness: 0.25 in
+    shim_thickness: 0.12 in
+    plate_thickness: 1 in
+    shear_modulus: 0.12 ksi
+    service_load: 220 kip
+    displacement: 7 in
+    rotation: 0.004 rad
+    stability_factor: 1.1
+    lead_yield: 1.3 ksi
+    seismic_load: 260 kip
+    bulk_modulus: 290 ksi
+  expect:
+    no_warnings: true
+    results:
+      characteristic_strength:
+        value: 102.189
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_yield:
+        value: 1.66731
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      isolator_force:
+        value: 398.637
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 2.24205
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.163194
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.298035
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_strain:
+        value: 1.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stability:
+        value: 15.1921
+        unit: '1'
+        rel_tol: 1.0e-05
+      displaced_stability:
+        value: 7.69521
+        unit: '1'
+        rel_tol: 1.0e-05
+      rollover_safety:
+        value: 2.36208
+        unit: '1'
+        rel_tol: 1.0e-05
+      rollover_displacement:
+        value: 419.978
+        unit: mm
+        rel_tol: 1.0e-05
+      height:
+        value: 273.304
+        unit: mm
+        rel_tol: 1.0e-05
+      vertical_stiffness:
+        value: 1746.39
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 22.9583
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_strain:
+        value: 0.184527
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_strain:
+        value: 0.576
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 14867.1
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7669-V4
+  title: Displacement beyond the bearing width
+  kind: boundary
+  source: No overlap is left. Warning displaced_stability.
+  inputs:
+    bonded_diameter: 10 in
+    lead_diameter: 2 in
+    layers: 14
+    layer_thickness: 0.4 in
+    shim_thickness: 0.125 in
+    plate_thickness: 0.5 in
+    shear_modulus: 0.1 ksi
+    service_load: 40 kip
+    displacement: 8 in
+    rotation: 0 rad
+    stability_factor: 1.5
+    lead_yield: 1.3 ksi
+  expect:
+    warnings:
+    - displaced_stability
+    - rollover
+    - service_stability
+    results:
+      characteristic_strength:
+        value: 16.3502
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_yield:
+        value: 0.259369
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      isolator_force:
+        value: 69.054
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 0.339833
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.150735
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.420503
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_strain:
+        value: 1.42857
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stability:
+        value: 2.33667
+        unit: '1'
+        rel_tol: 1.0e-05
+      displaced_stability:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rollover_safety:
+        value: 0.885772
+        unit: '1'
+        rel_tol: 1.0e-05
+      rollover_displacement:
+        value: 179.989
+        unit: mm
+        rel_tol: 1.0e-05
+      height:
+        value: 208.915
+        unit: mm
+        rel_tol: 1.0e-05
+      vertical_stiffness:
+        value: 50.9307
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 142.24
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_strain:
+        value: 0.884194
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation_strain:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      buckling_load:
+        value: 415.762
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7669-V5
+  title: Lead core as wide as the bearing
+  kind: reject
+  source: No rubber is left.
+  inputs:
+    bonded_diameter: 8.4 in
+    lead_diameter: 9 in
+    layers: 11
+    layer_thickness: 0.5 in
+    shim_thickness: 0.125 in
+    plate_thickness: 0.5 in
+    shear_modulus: 0.1 ksi
+    service_load: 44.42 kip
+    displacement: 5.98 in
+    rotation: 0 rad
+    stability_factor: 1.5
+    lead_yield: 1.3 ksi
+  expect_error: invalid_value

@@ -1,0 +1,372 @@
+calculation: mechanical/G-7694
+cases:
+- id: G-7694-V1
+  title: Continuous roof deck, manual example 5A-3
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-3, pages 1560 to 1563: r_u = 766 lb/ft, X_E = 0.028 ft, T_N
+    = 9.75 ms, ductility 3.5 from the chart, rotation 2.5°, rebound 0.33·r_u, shear 1896 lb and 1551 lb. The example
+    takes h/t as 30.'
+  inputs:
+    spans: continuous
+    end_anchorage: membrane
+    peak_pressure: 5 psi
+    duration: 40 ms
+    span: 4.5 ft
+    sagging_modulus: 21397.806666666667 mm^3/m
+    inertia: 460203.3806666666 mm^4/m
+    panel_mass: 14.159040145510847 kg/m^2
+    web_height: 1.404 in
+    sheet_thickness: 0.048 in
+    webs_per_metre: 13.123359580052492 1/m
+    yield_strength: 33.0 ksi
+    elastic_modulus: 30000.0 ksi
+    hogging_modulus: 20430.066666666666 mm^3/m
+    combined_shear_strength: 10.84 ksi
+    end_bearing: 2.5 in
+    inner_bearing: 5 in
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.576647
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.648146
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 0.301415
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 3.27052
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 2.30659
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 27.6236
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 36.6397
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 9.76491
+        unit: ms
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 22.6148
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inner_shear:
+        value: 27.6403
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 151.419
+        unit: MPa
+        rel_tol: 1.0e-05
+      end_crippling:
+        value: 75.0287
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inner_crippling:
+        value: 94.8964
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 11.2995
+        unit: kPa
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 302.838
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 8.44624
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7694-V2
+  title: Wall panel on one span with usual fasteners
+  kind: hand_calculation
+  source: Shear with bending does not occur at the supports.
+  inputs:
+    spans: single
+    end_anchorage: nominal
+    peak_pressure: 2.0 psi
+    duration: 20 ms
+    span: 5 ft
+    sagging_modulus: 21397.806666666667 mm^3/m
+    inertia: 460203.3806666666 mm^4/m
+    panel_mass: 14.159040145510847 kg/m^2
+    web_height: 1.404 in
+    sheet_thickness: 0.048 in
+    webs_per_metre: 13.123359580052492 1/m
+    yield_strength: 33.0 ksi
+    elastic_modulus: 30000.0 ksi
+    hogging_modulus: 20430.066666666666 mm^3/m
+    end_bearing: 2 in
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.986449
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.177172
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 0.214804
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.10828
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.23306
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 16.4015
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 20.0883
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 17.4566
+        unit: ms
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 15.3073
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 151.419
+        unit: MPa
+        rel_tol: 1.0e-05
+      end_crippling:
+        value: 71.2614
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 10.5346
+        unit: kPa
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 302.838
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 14.7991
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7694-V3
+  title: Thin deep webs over several spans
+  kind: boundary
+  source: 'The webs buckle elastically in shear. The inner support is left open: warning inner_support_open.'
+  inputs:
+    spans: continuous
+    end_anchorage: nominal
+    peak_pressure: 3.0 psi
+    duration: 15 ms
+    span: 8 ft
+    sagging_modulus: 48386.99999999999 mm^3/m
+    inertia: 2048382.9999999993 mm^4/m
+    panel_mass: 14.647282909149151 kg/m^2
+    web_height: 2.95 in
+    sheet_thickness: 0.024 in
+    webs_per_metre: 6.561679790026246 1/m
+    yield_strength: 33.0 ksi
+    elastic_modulus: 30000.0 ksi
+    hogging_modulus: 43010.666666666664 mm^3/m
+    end_bearing: 2 in
+    inner_bearing: 3 in
+  expect:
+    warnings:
+    - inner_support_open
+    - web_fails
+    results:
+      deformation_use:
+        value: 0.75068
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 1.92169
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 2.719
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.31369
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.818529
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 17.4187
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 25.6309
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 14.8783
+        unit: ms
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 28.1242
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inner_shear:
+        value: 34.3741
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 48.8294
+        unit: MPa
+        rel_tol: 1.0e-05
+      end_crippling:
+        value: 10.5602
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inner_crippling:
+        value: 12.6422
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 15.9711
+        unit: kPa
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 302.838
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 13.2594
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7694-V4
+  title: Webs of middle slenderness and a strong load
+  kind: boundary
+  source: Inelastic shear buckling. Warnings too_much_movement and web_fails.
+  inputs:
+    spans: continuous
+    end_anchorage: nominal
+    peak_pressure: 22 psi
+    duration: 15 ms
+    span: 3.5 ft
+    sagging_modulus: 37634.33333333332 mm^3/m
+    inertia: 1365588.6666666663 mm^4/m
+    panel_mass: 14.647282909149151 kg/m^2
+    web_height: 2.95 in
+    sheet_thickness: 0.042 in
+    webs_per_metre: 3.280839895013123 1/m
+    yield_strength: 50.0 ksi
+    elastic_modulus: 30000.0 ksi
+    hogging_modulus: 34946.166666666664 mm^3/m
+    combined_shear_strength: 11.0 ksi
+    end_bearing: 1 in
+    inner_bearing: 2 in
+  expect:
+    warnings:
+    - too_much_movement
+    - web_fails
+    results:
+      deformation_use:
+        value: 1.96917
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 4.71904
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 4.39036
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 3.44605
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 1.68296
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 15.6722
+        unit: mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 159.972
+        unit: kPa
+        rel_tol: 1.0e-05
+      period:
+        value: 3.48784
+        unit: ms
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 76.7961
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inner_shear:
+        value: 93.8619
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 149.54
+        unit: MPa
+        rel_tol: 1.0e-05
+      end_crippling:
+        value: 18.4073
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inner_crippling:
+        value: 21.3791
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 49.9579
+        unit: kPa
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 458.846
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 4.54786
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7694-V5
+  title: Continuous panel without the value over the support
+  kind: reject
+  source: The section modulus over the support is missing.
+  inputs:
+    spans: continuous
+    end_anchorage: membrane
+    peak_pressure: 5 psi
+    duration: 40 ms
+    span: 4.5 ft
+    sagging_modulus: 21397.806666666667 mm^3/m
+    inertia: 460203.3806666666 mm^4/m
+    panel_mass: 14.159040145510847 kg/m^2
+    web_height: 1.404 in
+    sheet_thickness: 0.048 in
+    webs_per_metre: 13.123359580052492 1/m
+    yield_strength: 33.0 ksi
+    elastic_modulus: 30000.0 ksi
+  expect_error: missing_input

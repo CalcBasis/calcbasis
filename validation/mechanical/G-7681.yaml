@@ -1,0 +1,215 @@
+calculation: mechanical/G-7681
+cases:
+- id: G-7681-V1
+  title: 'Manual Example 3: cover plated W36x150'
+  kind: published
+  source: 'FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013), Example 3 on
+    page 109: flange of 11.25 in², needed plates of 13 in², 22.3 bolts, so two rows of 12.'
+  inputs:
+    flange_width: 11.975 in
+    flange_thickness: 0.94 in
+    yield_strength: 50 ksi
+    outer_width: 10 in
+    outer_thickness: 1 in
+    bolt_diameter: 0.875 in
+    hole_diameter: 0.9375 in
+    slip_stress: 21 ksi
+    inner_width: 4 in
+    inner_thickness: 0.75 in
+  expect:
+    warnings:
+    - uneven_planes
+    results:
+      bolts_each_side:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.813688
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_area_needed:
+        value: 8399.34
+        unit: mm^2
+        rel_tol: 1.0e-05
+      plate_area:
+        value: 10322.6
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bolts_exact:
+        value: 22.2853
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 2503.57
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_slip_force:
+        value: 112.342
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_share:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7681-V2
+  title: One outer plate and four bolts in a line
+  kind: hand_calculation
+  source: Single slip plane.
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1 in
+    yield_strength: 50 ksi
+    outer_width: 16 in
+    outer_thickness: 1.375 in
+    bolt_diameter: 1 in
+    hole_diameter: 1.0625 in
+    slip_stress: 21 ksi
+    bolt_rows: 4
+  expect:
+    no_warnings: true
+    results:
+      bolts_each_side:
+        value: 52.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.920455
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_area_needed:
+        value: 13064.5
+        unit: mm^2
+        rel_tol: 1.0e-05
+      plate_area:
+        value: 14193.5
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bolts_exact:
+        value: 48.5044
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 3558.58
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_slip_force:
+        value: 73.3661
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7681-V3
+  title: Balanced plates on a flange of lower strength
+  kind: hand_calculation
+  source: Equal inner and outer areas.
+  inputs:
+    flange_width: 14 in
+    flange_thickness: 1.5 in
+    yield_strength: 36 ksi
+    outer_width: 14 in
+    outer_thickness: 0.875 in
+    bolt_diameter: 1 in
+    hole_diameter: 1.0625 in
+    slip_stress: 21 ksi
+    inner_width: 6.125 in
+    inner_thickness: 1 in
+  expect:
+    no_warnings: true
+    results:
+      bolts_each_side:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 0.987245
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_area_needed:
+        value: 15604.8
+        unit: mm^2
+        rel_tol: 1.0e-05
+      plate_area:
+        value: 15806.4
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bolts_exact:
+        value: 22.9183
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 3362.86
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_slip_force:
+        value: 146.732
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7681-V4
+  title: Plates that are too thin
+  kind: boundary
+  source: Warning plates_too_small.
+  inputs:
+    flange_width: 12 in
+    flange_thickness: 1 in
+    yield_strength: 50 ksi
+    outer_width: 12 in
+    outer_thickness: 0.5 in
+    bolt_diameter: 0.875 in
+    hole_diameter: 0.9375 in
+    slip_stress: 21 ksi
+    inner_width: 5 in
+    inner_thickness: 0.5 in
+  expect:
+    warnings:
+    - plates_too_small
+    results:
+      bolts_each_side:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_use:
+        value: 1.26136
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_area_needed:
+        value: 8951.59
+        unit: mm^2
+        rel_tol: 1.0e-05
+      plate_area:
+        value: 7096.76
+        unit: mm^2
+        rel_tol: 1.0e-05
+      bolts_exact:
+        value: 23.7572
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 2668.93
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_slip_force:
+        value: 112.342
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_share:
+        value: 0.454545
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7681-V5
+  title: Inner plates without a thickness
+  kind: reject
+  source: Both sizes are needed.
+  inputs:
+    flange_width: 12 in
+    flange_thickness: 1 in
+    yield_strength: 50 ksi
+    outer_width: 12 in
+    outer_thickness: 0.5 in
+    bolt_diameter: 0.875 in
+    hole_diameter: 0.9375 in
+    slip_stress: 21 ksi
+    inner_width: 5 in
+  expect_error: missing_input

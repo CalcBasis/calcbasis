@@ -1,0 +1,213 @@
+calculation: mechanical/G-7713
+cases:
+- id: G-7713-V1
+  title: Car on rails of 15 lb/ft
+  kind: hand_calculation
+  source: Section values of the rail from Figure F-13 of the manual. Deflection by the moment-area rule, M·L²/(12·E·I).
+  inputs:
+    moving_part: car
+    lateral_force: 2.4 kip
+    rail_share: 1.0
+    bracket_spacing: 8 ft
+    rail_inertia: 4.78 in^4
+    rail_modulus: 1.89 in^3
+    allowable_stress: 24 ksi
+    elastic_modulus: 29000.0 ksi
+    bracket_length: 8 in
+    bracket_inertia: 1.2 in^4
+    guide_distance: 12 ft
+  expect:
+    no_warnings: true
+    results:
+      stress_use:
+        value: 0.846561
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_use:
+        value: 0.425497
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracket_use:
+        value: 0.0311418
+        unit: '1'
+        rel_tol: 1.0e-05
+      roller_force:
+        value: 7.11715
+        unit: kN
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 140.084
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_deflection:
+        value: 5.40381
+        unit: mm
+        rel_tol: 1.0e-05
+      bracket_deflection:
+        value: 0.199307
+        unit: mm
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 4.33862
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7713-V2
+  title: Counterweight, both rails resist
+  kind: hand_calculation
+  source: Section values of the rail from Figure F-13 of the manual. One spreader bracket.
+  inputs:
+    moving_part: counterweight
+    lateral_force: 4 kip
+    rail_share: 0.5
+    bracket_spacing: 12 ft
+    rail_inertia: 2.67 in^4
+    rail_modulus: 1.19 in^3
+    allowable_stress: 24 ksi
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - rail_too_weak
+    results:
+      stress_use:
+        value: 1.68067
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_use:
+        value: 2.14243
+        unit: '1'
+        rel_tol: 1.0e-05
+      roller_force:
+        value: 5.93096
+        unit: kN
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 278.108
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_deflection:
+        value: 27.2088
+        unit: mm
+        rel_tol: 1.0e-05
+      spreaders:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 5.42327
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7713-V3
+  title: Light rail, brackets far apart
+  kind: boundary
+  source: Section values of the rail from Figure F-13 of the manual. Warnings rail_too_weak, brackets_too_far and
+    two_rollers_in_one_span.
+  inputs:
+    moving_part: counterweight
+    lateral_force: 3 kip
+    rail_share: 1.0
+    bracket_spacing: 17 ft
+    rail_inertia: 1.4 in^4
+    rail_modulus: 0.86 in^3
+    allowable_stress: 24 ksi
+    elastic_modulus: 29000.0 ksi
+    bracket_length: 20 in
+    bracket_inertia: 0.5 in^4
+    guide_distance: 9 ft
+  expect:
+    warnings:
+    - brackets_too_far
+    - rail_too_weak
+    - two_rollers_in_one_span
+    results:
+      stress_use:
+        value: 4.94186
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_use:
+        value: 17.4254
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracket_use:
+        value: 1.45977
+        unit: '1'
+        rel_tol: 1.0e-05
+      roller_force:
+        value: 8.89644
+        unit: kN
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 817.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_deflection:
+        value: 221.303
+        unit: mm
+        rel_tol: 1.0e-05
+      bracket_deflection:
+        value: 9.34253
+        unit: mm
+        rel_tol: 1.0e-05
+      spreaders:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 11.5245
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7713-V4
+  title: Deflection of the rail at its limit
+  kind: boundary
+  source: The force is chosen to give half an inch.
+  inputs:
+    moving_part: car
+    lateral_force: 5.640462239583334 kip
+    rail_share: 1.0
+    bracket_spacing: 8 ft
+    rail_inertia: 4.78 in^4
+    rail_modulus: 1.89 in^3
+    allowable_stress: 36 ksi
+    elastic_modulus: 29000.0 ksi
+  expect:
+    warnings:
+    - rail_too_weak
+    results:
+      stress_use:
+        value: 1.32639
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      roller_force:
+        value: 16.7267
+        unit: kN
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 329.224
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_deflection:
+        value: 12.7
+        unit: mm
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 10.1966
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7713-V5
+  title: Bracket without a length
+  kind: reject
+  source: The bracket needs both values.
+  inputs:
+    moving_part: car
+    lateral_force: 2.4 kip
+    rail_share: 1.0
+    bracket_spacing: 8 ft
+    rail_inertia: 4.78 in^4
+    rail_modulus: 1.89 in^3
+    allowable_stress: 24 ksi
+    elastic_modulus: 29000.0 ksi
+    bracket_inertia: 1 in^4
+  expect_error: missing_input

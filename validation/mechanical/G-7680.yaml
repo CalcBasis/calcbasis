@@ -1,0 +1,144 @@
+calculation: mechanical/G-7680
+cases:
+- id: G-7680-V1
+  title: Crack of 150 mm in a web
+  kind: cross_check
+  source: 'FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013), Figure 21 with
+    the square of the stress range: 50²·π·75/(55·250) = 42.8 mm. The factor of 55 is 10.5²/2 = 55.1 rounded.'
+  inputs:
+    yield_strength: 250 MPa
+    stress_range: 50 MPa
+    crack_length: 75 mm
+    hole_diameter: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 42.7428
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.854855
+        unit: '1'
+        rel_tol: 1.0e-05
+      calculated_diameter:
+        value: 42.7428
+        unit: mm
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 24.2703
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+- id: G-7680-V2
+  title: Crack from the edge of a flange
+  kind: hand_calculation
+  source: The diameter grows by a quarter.
+  inputs:
+    yield_strength: 345 MPa
+    stress_range: 60 MPa
+    crack_length: 80 mm
+    crack_type: edge
+    hole_diameter: 64 mm
+  expect:
+    no_warnings: true
+    results:
+      least_diameter:
+        value: 59.4682
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.92919
+        unit: '1'
+        rel_tol: 1.0e-05
+      calculated_diameter:
+        value: 59.4682
+        unit: mm
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 30.0795
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+- id: G-7680-V3
+  title: Intensity range from a finite element model
+  kind: hand_calculation
+  source: Warning hole_too_small.
+  inputs:
+    yield_strength: 345 MPa
+    stress_intensity_range: 40 MPa*m^0.5
+    hole_diameter: 76 mm
+  expect:
+    warnings:
+    - hole_too_small
+    results:
+      least_diameter:
+        value: 84.1303
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.10698
+        unit: '1'
+        rel_tol: 1.0e-05
+      calculated_diameter:
+        value: 84.1303
+        unit: mm
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 40.0
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+- id: G-7680-V4
+  title: Short crack under a small stress
+  kind: boundary
+  source: The least size of 25.4 mm governs. Warning fill_with_bolt.
+  inputs:
+    yield_strength: 250 MPa
+    stress_range: 20 MPa
+    crack_length: 20 mm
+  expect:
+    warnings:
+    - fill_with_bolt
+    results:
+      least_diameter:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      calculated_diameter:
+        value: 1.82369
+        unit: mm
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 5.01326
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+- id: G-7680-V5
+  title: Long crack
+  kind: boundary
+  source: Warning very_large_hole.
+  inputs:
+    yield_strength: 250 MPa
+    stress_range: 70 MPa
+    crack_length: 150 mm
+  expect:
+    warnings:
+    - very_large_hole
+    results:
+      least_diameter:
+        value: 167.552
+        unit: mm
+        rel_tol: 1.0e-05
+      calculated_diameter:
+        value: 167.552
+        unit: mm
+        rel_tol: 1.0e-05
+      intensity_range:
+        value: 48.0528
+        unit: MPa*m^0.5
+        rel_tol: 1.0e-05
+- id: G-7680-V6
+  title: Crack length without a stress
+  kind: reject
+  source: The stress range is missing.
+  inputs:
+    yield_strength: 250 MPa
+    crack_length: 75 mm
+  expect_error: missing_input

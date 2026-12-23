@@ -1,0 +1,280 @@
+calculation: mechanical/G-7707
+cases:
+- id: G-7707-V1
+  title: Barracks example, first floor, number 10 screws
+  kind: published
+  source: 'TI 809-07 in UFC 3-310-07A (2006), Appendix D, Tables D-12 and D-13, fifth row: strap force 80.7 kip,
+    screw strength 1.724 kip in bearing, pull-over 2.027 kip, design 0.621 kip, 65 screws on each face, resistance
+    factor 0.828.'
+  inputs:
+    strap_grade: grade_33
+    strap_width: 8 in
+    strap_thickness: 0.0747 in
+    strap_faces: '2'
+    connection: screws
+    column_thickness: 0.1046 in
+    column_ultimate: 65 ksi
+    screw_diameter: 0.19 in
+    screw_head: 0.402 in
+    screw_strength: 1.242 kip
+    screw_count: 65
+    net_shear_area: 0 in^2
+    net_slanted_area: 0.288 in^2
+    net_tension_area: 0.299 in^2
+  expect:
+    warnings:
+    - rupture_margin
+    results:
+      use:
+        value: 0.999331
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_force:
+        value: 358.865
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_force:
+        value: 175.445
+        unit: kN
+        rel_tol: 1.0e-05
+      screws_needed:
+        value: 65.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_design:
+        value: 2.76235
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength:
+        value: 211.94
+        unit: kN
+        rel_tol: 1.0e-05
+      needed_resistance_factor:
+        value: 0.827805
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_shear:
+        value: 7.67073
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_over:
+        value: 9.01648
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7707-V2
+  title: Barracks example, third floor
+  kind: published
+  source: 'TI 809-07 in UFC 3-310-07A (2006), Appendix D, Tables D-12 and D-13, second row: 25.8 kip, 1.103 kip,
+    1.297 kip, 0.506 kip, 0.825. The table gives 25 screws, the rule 25.5, so 26.'
+  inputs:
+    strap_grade: grade_33
+    strap_width: 4 in
+    strap_thickness: 0.0478 in
+    strap_faces: '2'
+    connection: screws
+    column_thickness: 0.0747 in
+    column_ultimate: 45 ksi
+    screw_diameter: 0.19 in
+    screw_head: 0.402 in
+    screw_strength: 1.013 kip
+    net_shear_area: 0 in^2
+    net_slanted_area: 0.044 in^2
+    net_tension_area: 0.134 in^2
+  expect:
+    warnings:
+    - rupture_margin
+    results:
+      use:
+        value: 0.828684
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_force:
+        value: 114.817
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_force:
+        value: 56.133
+        unit: kN
+        rel_tol: 1.0e-05
+      screws_needed:
+        value: 26.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_design:
+        value: 2.25302
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength:
+        value: 67.7375
+        unit: kN
+        rel_tol: 1.0e-05
+      needed_resistance_factor:
+        value: 0.828684
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_shear:
+        value: 4.90845
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_over:
+        value: 5.76958
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7707-V3
+  title: Welded connection
+  kind: published
+  source: 'TI 809-07 in UFC 3-310-07A (2006), Appendix D, Table D-13, last row: yield force 44.8 kip, welds 12.5
+    and 21.4 kip on one face, 67.9 kip together.'
+  inputs:
+    strap_grade: grade_50
+    strap_width: 6 in
+    strap_thickness: 0.0747 in
+    strap_faces: '2'
+    connection: welds
+    column_thickness: 0.1875 in
+    column_ultimate: 65 ksi
+    weld_longitudinal: 6.25 in
+    weld_transverse: 0 in
+    weld_slanted: 8.75 in
+  expect:
+    no_warnings: true
+    results:
+      use:
+        value: 0.659965
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_force:
+        value: 323.975
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_force:
+        value: 199.369
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_strength:
+        value: 302.091
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7707-V4
+  title: Column thinner than the strap
+  kind: boundary
+  source: 'Tilting governs. One strap only. Printed in the first row of Table D-12: 1.205 kip.'
+  inputs:
+    strap_grade: grade_33
+    strap_width: 4 in
+    strap_thickness: 0.0747 in
+    strap_faces: '1'
+    connection: screws
+    column_thickness: 0.0598 in
+    column_ultimate: 45 ksi
+    screw_diameter: 0.19 in
+    screw_head: 0.402 in
+    screw_count: 20
+    net_shear_area: 0.1 in^2
+    net_slanted_area: 0 in^2
+    net_tension_area: 0.1 in^2
+  expect:
+    warnings:
+    - connection_too_weak
+    results:
+      use:
+        value: 1.67415
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_force:
+        value: 89.7162
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_force:
+        value: 43.8612
+        unit: kN
+        rel_tol: 1.0e-05
+      screws_needed:
+        value: 34.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_design:
+        value: 2.67946
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_strength:
+        value: 32.0272
+        unit: kN
+        rel_tol: 1.0e-05
+      needed_resistance_factor:
+        value: 1.3695
+        unit: '1'
+        rel_tol: 1.0e-05
+      screw_shear:
+        value: 5.35891
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_over:
+        value: 9.01648
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7707-V5
+  title: Short welds
+  kind: boundary
+  source: Weld shorter than 25 thicknesses, warning connection_too_weak.
+  inputs:
+    strap_grade: grade_33
+    strap_width: 6 in
+    strap_thickness: 0.0747 in
+    strap_faces: '2'
+    connection: welds
+    column_thickness: 0.0747 in
+    column_ultimate: 45 ksi
+    weld_longitudinal: 1.5 in
+    weld_transverse: 2 in
+    weld_slanted: 0 in
+  expect:
+    warnings:
+    - connection_too_weak
+    results:
+      use:
+        value: 2.29253
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_force:
+        value: 269.149
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_force:
+        value: 131.584
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_strength:
+        value: 57.3967
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7707-V6
+  title: Screws without a diameter
+  kind: reject
+  source: The screw size is needed.
+  inputs:
+    strap_grade: grade_33
+    strap_width: 8 in
+    strap_thickness: 0.0747 in
+    strap_faces: '2'
+    connection: screws
+    column_thickness: 0.1046 in
+    column_ultimate: 65 ksi
+    screw_head: 0.402 in
+  expect_error: missing_input
+- id: G-7707-V7
+  title: Weld without a length
+  kind: reject
+  source: No weld length.
+  inputs:
+    strap_grade: grade_50
+    strap_width: 6 in
+    strap_thickness: 0.0747 in
+    strap_faces: '2'
+    connection: welds
+    column_thickness: 0.1875 in
+    column_ultimate: 65 ksi
+    weld_longitudinal: 0 mm
+    weld_transverse: 0 in
+    weld_slanted: 0 in
+  expect_error: missing_input
