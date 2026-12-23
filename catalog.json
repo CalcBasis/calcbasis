@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2211,
+    "available": 2214,
     "hosted": 294,
     "planned": 0
   },
@@ -272017,7 +272017,7 @@
       "group": "steel-beams",
       "slug": "g-7690-blast-steel-beam",
       "guidance": "Enter the pressure on the surface and the width that loads the beam. Compare the strain rate in the results with the one behind your dynamic increase factor.",
-      "updated": "2026-12-23T06:41:01+00:00",
+      "updated": "2026-12-23T06:43:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -272477,7 +272477,7 @@
       "group": "steel-plates",
       "slug": "g-7691-blast-door-plate",
       "guidance": "Enter the clear opening. The plate rests on the frame outside of it.",
-      "updated": "2026-12-23T06:41:01+00:00",
+      "updated": "2026-12-23T06:43:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -272973,7 +272973,7 @@
       "group": "steel-combined",
       "slug": "g-7692-blast-beam-column",
       "guidance": "Take the axial force and the moments from a dynamic analysis of the frame. Do not multiply them by load factors of static design.",
-      "updated": "2026-12-23T06:41:01+00:00",
+      "updated": "2026-12-23T06:43:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -273388,7 +273388,7 @@
       "group": "steel-stability",
       "slug": "g-7693-blast-beam-bracing",
       "guidance": "Take the ductility from the dynamic analysis, for example G-7690. For a ductility up to 3, enter the radius of gyration of the compression flange as well.",
-      "updated": "2026-12-23T06:41:01+00:00",
+      "updated": "2026-12-23T06:43:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -273900,7 +273900,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7694-blast-steel-panel",
       "guidance": "Take the effective section values from the table of the panel maker, per metre width.",
-      "updated": "2026-12-23T06:41:01+00:00",
+      "updated": "2026-12-23T06:43:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -274093,7 +274093,7 @@
       "group": "steel-plates",
       "slug": "g-7695-fragment-steel-plate",
       "guidance": "Enter the speed at the plate, which is lower than the speed at the explosion.",
-      "updated": "2026-12-23T06:41:01+00:00",
+      "updated": "2026-12-23T06:43:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -274110,6 +274110,1417 @@
         }
       ],
       "featured_case": "G-7695-V1"
+    },
+    {
+      "id": "mechanical/G-7696",
+      "name": "Single-storey steel frame under blast: plastic moments for a first design",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Plastic moment that the girders and columns of a single-storey rigid frame need under blast on the roof and the front wall, from six collapse mechanisms, with first values of the member forces.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bases",
+          "description": "Column bases.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pinned",
+            "fixed"
+          ]
+        },
+        {
+          "name": "bays",
+          "description": "Number of bays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bay_width",
+          "description": "Width of one bay.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "height",
+          "description": "Height of the columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "roof_load",
+          "description": "Peak blast load on the roof girder: roof pressure times the width that loads it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_v",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q_{v}"
+        },
+        {
+          "name": "wall_load",
+          "description": "Peak blast load on the front column: reflected pressure times the width that loads it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_h",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q_{h}"
+        },
+        {
+          "name": "outer_column_ratio",
+          "description": "Plastic moment of an outer column over that of the girder. The manual advises more than 1, and to start above 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "inner_column_ratio",
+          "description": "Plastic moment of an inner column over that of the girder. The manual starts with 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Start value of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "braced_bays",
+          "description": "Number of bays with tension braces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "No braces.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area of one tension brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "brace_strength",
+          "description": "Dynamic design stress of the braces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_db",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{db}}"
+        },
+        {
+          "name": "local_factor",
+          "description": "Dynamic load factor for a mechanism of one girder or column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Start value of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "sway_factor",
+          "description": "Dynamic load factor for a mechanism with sidesway.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.625,
+            "reason": "Start value of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "D_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "girder_moment",
+          "description": "Plastic moment that the girder needs.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "outer_column_moment",
+          "description": "Plastic moment that an outer column needs.",
+          "unit": "kN*m",
+          "symbol": "M_o",
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "inner_column_moment",
+          "description": "Plastic moment that an inner column needs.",
+          "unit": "kN*m",
+          "symbol": "M_i",
+          "symbol_latex": "M_i"
+        },
+        {
+          "name": "governing_mechanism",
+          "description": "Mechanism that governs, 1 to 6.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "moment_1",
+          "description": "Mechanism 1, girder alone.",
+          "unit": "kN*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "moment_2",
+          "description": "Mechanism 2, front column alone.",
+          "unit": "kN*m",
+          "symbol": "M_2",
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "moment_3",
+          "description": "Mechanism 3, sidesway.",
+          "unit": "kN*m",
+          "symbol": "M_3",
+          "symbol_latex": "M_{3}"
+        },
+        {
+          "name": "moment_4",
+          "description": "Mechanism 4, sidesway with bent girders.",
+          "unit": "kN*m",
+          "symbol": "M_4",
+          "symbol_latex": "M_{4}"
+        },
+        {
+          "name": "moment_5",
+          "description": "Mechanism 5, sidesway with a bent front column.",
+          "unit": "kN*m",
+          "symbol": "M_5",
+          "symbol_latex": "M_{5}"
+        },
+        {
+          "name": "moment_6",
+          "description": "Mechanism 6, sidesway with bent girders and front column.",
+          "unit": "kN*m",
+          "symbol": "M_6",
+          "symbol_latex": "M_{6}"
+        },
+        {
+          "name": "sway_resistance",
+          "description": "Horizontal load of the sidesway mechanisms. It is the resistance for the sidesway check.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "girder_axial",
+          "description": "Axial force in the first girder.",
+          "unit": "kN",
+          "symbol": "P_g",
+          "symbol_latex": "P_{g}"
+        },
+        {
+          "name": "girder_shear",
+          "description": "Shear in a girder.",
+          "unit": "kN",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "blast_column_shear",
+          "description": "Shear in the front column.",
+          "unit": "kN",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "other_column_shear",
+          "description": "Shear in each other column.",
+          "unit": "kN",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "outer_column_axial",
+          "description": "Axial force in an outer column.",
+          "unit": "kN",
+          "symbol": "P_o",
+          "symbol_latex": "P_{o}"
+        },
+        {
+          "name": "inner_column_axial",
+          "description": "Axial force in an inner column.",
+          "unit": "kN",
+          "symbol": "P_i",
+          "symbol_latex": "P_{i}"
+        },
+        {
+          "name": "brace_uplift",
+          "description": "Vertical part of the force in a brace.",
+          "unit": "kN",
+          "symbol": "F_v",
+          "symbol_latex": "F_v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w_1 = D_1·q_v; w_2 = D_2·q_v; α = q_h/q_v; R_u = α·w_2·H",
+          "latex": "w_1 = D_1 q_v, \\quad w_2 = D_2 q_v, \\quad \\alpha = \\frac{q_h}{q_v}, \\quad R_u = \\alpha w_2 H"
+        },
+        {
+          "text": "F = m·A_b·f_db·cos γ·H; j = (n − 1)·min(C_1; 2)",
+          "latex": "F = m A_b f_{db} H \\cos \\gamma, \\quad j = (n - 1) \\min(C_1; 2)"
+        },
+        {
+          "text": "Pinned: b = b_2 = 0; fixed: b = 2·C + (n − 1)·C_1; b_2 = b + C",
+          "latex": "b = b_2 = 0 \\text{ (pinned)}, \\quad b = 2 C + (n - 1) C_1, \\ b_2 = b + C \\text{ (fixed)}"
+        },
+        {
+          "text": "M_1 = w_1·L²/16; M_2 = α·w_1·H²/(4·(2·C + 1)); fixed base: 3·C + 1",
+          "latex": "M_1 = \\frac{w_1 L^2}{16}, \\quad M_2 = \\frac{\\alpha w_1 H^2}{4 (2 C + 1)} \\text{ (pinned)}, \\ \\frac{\\alpha w_1 H^2}{4 (3 C + 1)} \\text{ (fixed)}"
+        },
+        {
+          "text": "M_3 = (R_u·H/2 − F)/(2 + j + b)",
+          "latex": "M_3 = \\frac{R_u H / 2 - F}{2 + j + b}"
+        },
+        {
+          "text": "M_4 = (R_u·H/2 − F + n·w_2·L²/4)/(4·n + b)",
+          "latex": "M_4 = \\frac{R_u H / 2 - F + n w_2 L^2 / 4}{4 n + b}"
+        },
+        {
+          "text": "M_5 = (3·R_u·H/4 − F)/(2·C + 1 + j + b_2)",
+          "latex": "M_5 = \\frac{3 R_u H / 4 - F}{2 C + 1 + j + b_2}"
+        },
+        {
+          "text": "M_6 = (3·R_u·H/4 − F + (n − 1)·w_2·L²/4)/(2·C + 4·n − 3 + b_2)",
+          "latex": "M_6 = \\frac{3 R_u H / 4 - F + (n - 1) w_2 L^2 / 4}{2 C + 4 n - 3 + b_2}"
+        },
+        {
+          "text": "M_p = max(M_1…M_6); M_o = C·M_p; M_i = C_1·M_p",
+          "latex": "M_p = \\max(M_1, \\ldots, M_6), \\quad M_o = C M_p, \\quad M_i = C_1 M_p"
+        },
+        {
+          "text": "V_g = w_1·L/2; P_o = w_1·L/2 + F_v; P_i = w_1·L + F_v; F_v = A_b·f_db·sin γ",
+          "latex": "V_g = \\frac{w_1 L}{2}, \\quad P_o = \\frac{w_1 L}{2} + F_v, \\quad P_i = w_1 L + F_v, \\quad F_v = A_b f_{db} \\sin \\gamma"
+        }
+      ],
+      "assumptions": [
+        "All bays are equal, all girders have the same plastic moment, and girders and columns are joined rigidly.",
+        "The front wall loads the front column directly. The peaks of roof and wall load act together."
+      ],
+      "limitations": [
+        "This gives a first choice of sections. Then check the members, the sidesway with G-7697, and the frame with a dynamic analysis.",
+        "The table for braced frames in the manual prints mechanism 6 without the squares on H and L. The squares follow from the work of the loads.",
+        "The forces of girders and columns from the horizontal load are the estimates of Figures 5-24 and 5-25.",
+        "Permanent loads are left out, as in the example.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-41 and 5-42, Tables 5-13 and 5-15 and Figures 5-24 and 5-25, pages 1512 to 1524; example 5A-6, pages 1587 to 1595",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7697",
+        "mechanical/G-7692"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7696.yaml"
+      },
+      "name_zh": "抗爆单层钢框架初步设计：六种破坏机构所需塑性弯矩",
+      "keywords": [
+        "blast resistant steel frame trial design",
+        "collapse mechanism single-storey frame blast",
+        "rigid frame plastic moment horizontal and vertical blast load",
+        "UFC 3-340-02 frame design",
+        "抗爆 门式刚架 塑性弯矩",
+        "单层钢框架 爆炸荷载 破坏机构",
+        "抗爆 钢框架 初步设计"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7696-blast-frame-mechanisms",
+      "guidance": "Start with a ratio of 2 for the inner columns and more than 2 for the outer ones. Then change both until a frame mechanism governs.",
+      "updated": "2026-12-23T06:47:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7696-V1"
+    },
+    {
+      "id": "mechanical/G-7697",
+      "name": "Sidesway of a single-storey steel frame under blast",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sidesway stiffness, natural period, peak sidesway and ductility of a single-storey rigid or braced steel frame under a triangular horizontal blast pulse, with the limit of 1/25 of the height.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "frame",
+          "description": "Rigid joints with pinned or fixed column bases, or girders with hinged ends.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pinned_bases",
+            "fixed_bases",
+            "pinned_girders"
+          ]
+        },
+        {
+          "name": "bays",
+          "description": "Number of bays.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bay_width",
+          "description": "Width of one bay.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "height",
+          "description": "Height of the columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "peak_push",
+          "description": "Peak horizontal load: reflected pressure times the width times the height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "sway_resistance",
+          "description": "Horizontal resistance of the frame, from its sidesway mechanisms, for example G-7696.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "girder_inertia",
+          "description": "Moment of inertia of the girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_g",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_g"
+        },
+        {
+          "name": "column_inertia",
+          "description": "Average moment of inertia of all columns.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_c",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_c"
+        },
+        {
+          "name": "roof_mass",
+          "description": "Mass of the roof with its girders on this frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_r",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_r"
+        },
+        {
+          "name": "wall_mass",
+          "description": "Mass of the columns and of the walls that hang on them.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_w",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Roof alone.",
+            "unit": "kg"
+          },
+          "symbol_latex": "m_w"
+        },
+        {
+          "name": "braced_bays",
+          "description": "Number of bays with tension braces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0,
+            "reason": "No braces.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area of one tension brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "brace_strength",
+          "description": "Dynamic design stress of the braces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_db",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{db}}"
+        },
+        {
+          "name": "height_over_sway",
+          "description": "Height over the allowed sidesway.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "Limit of the manual to protect people. Its example takes 50 for a frame that is used again.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{\\delta}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sidesway",
+          "description": "Peak sidesway of the roof.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "use",
+          "description": "Sidesway over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak sidesway over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "period",
+          "description": "Natural period of the sidesway.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time of the peak sidesway.",
+          "unit": "ms",
+          "symbol": "t_m",
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "frame_stiffness",
+          "description": "Sidesway stiffness of the rigid frame under uniform load.",
+          "unit": "kN/mm",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "brace_stiffness",
+          "description": "Horizontal stiffness of the braces.",
+          "unit": "kN/mm",
+          "symbol": "K_b",
+          "symbol_latex": "K_{b}"
+        },
+        {
+          "name": "brace_ductility",
+          "description": "Greatest strain in a brace over its yield strain.",
+          "unit": "1",
+          "symbol": "μ_b",
+          "symbol_latex": "\\mu_{b}"
+        },
+        {
+          "name": "least_brace_radius",
+          "description": "Least radius of gyration of crossed braces that are joined where they meet.",
+          "unit": "mm",
+          "symbol": "r_b",
+          "symbol_latex": "r_{b}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stiffness_ratio",
+          "description": "Girder over column stiffness.",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "Factor of Table 5-14.",
+          "unit": "1",
+          "symbol": "C_2",
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "elastic_limit",
+          "description": "Sidesway at the elastic limit.",
+          "unit": "mm",
+          "symbol": "X_E",
+          "symbol_latex": "X_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D = (I_g/L)/(I_c·(0.75 + 0.25·β)/H); β = 0 pinned, 1 fixed bases",
+          "latex": "D = \\frac{I_g / L}{I_c (0.75 + 0.25 \\beta) / H}"
+        },
+        {
+          "text": "K = E·I_c·C_2·(1 + (0.7 − 0.1·β)·(n − 1))/H³",
+          "latex": "K = \\frac{E I_c C_2}{H^3} \\left( 1 + (0.7 - 0.1 \\beta)(n - 1) \\right)"
+        },
+        {
+          "text": "C_2 = 3.06, 4.65, 6.04 pinned; 26.7, 32.0, 37.3 fixed, for D = 0.25, 0.5, 1",
+          "latex": "C_2 = 3.06, 4.65, 6.04 \\ (\\beta = 0), \\quad 26.7, 32.0, 37.3 \\ (\\beta = 1), \\quad D = 0.25, 0.5, 1"
+        },
+        {
+          "text": "K_L = 0.55·(1 − 0.25·β); K_b = m·A_b·E·cos³γ/L",
+          "latex": "K_L = 0.55 (1 - 0.25 \\beta), \\quad K_b = \\frac{m A_b E \\cos^3 \\gamma}{L}"
+        },
+        {
+          "text": "T_N = 2·π·√((m_r + m_w/3)/(K·K_L + K_b))",
+          "latex": "T_N = 2 \\pi \\sqrt{\\frac{m_r + m_w / 3}{K K_L + K_b}}"
+        },
+        {
+          "text": "P/R_u and T/T_N give μ and t_m: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{R_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m"
+        },
+        {
+          "text": "X_E = R_u/K; with braces: X_E = R_u/(K·K_L + K_b); δ = μ·X_E",
+          "latex": "X_E = \\frac{R_u}{K} \\text{ or } \\frac{R_u}{K K_L + K_b}, \\quad \\delta = \\mu X_E"
+        },
+        {
+          "text": "μ_b = δ·cos²γ·E/(L·f_db); r_b = √(L² + H²)/600",
+          "latex": "\\mu_b = \\frac{\\delta E \\cos^2 \\gamma}{L f_{db}}, \\quad r_b = \\frac{\\sqrt{L^2 + H^2}}{600}"
+        }
+      ],
+      "assumptions": [
+        "The frame acts as an elastic-plastic system of one degree of freedom without damping. Braces work in tension only.",
+        "All bays are equal. The mass of the roof and a third of the walls and columns sits at the roof."
+      ],
+      "limitations": [
+        "C_2 is interpolated between the three lines of the table.",
+        "The manual counts the braces with the number of bays. Here the number of braced bays is used.",
+        "The second-order effect of the vertical loads and the pressure on the back wall are left out.",
+        "This is a check for a first design. Make a dynamic frame analysis for the final one.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-41.6 and 5-42 and Table 5-14, pages 1514 to 1523; example 5A-6, pages 1592 and 1593",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7696",
+        "mechanical/G-7690"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7697.yaml"
+      },
+      "name_zh": "抗爆单层钢框架侧移：抗侧刚度、自振周期与延性比",
+      "keywords": [
+        "sidesway steel frame blast load",
+        "single-storey frame lateral stiffness natural period",
+        "blast frame drift limit H/25",
+        "braced frame blast ductility of tension brace",
+        "抗爆 钢框架 侧移",
+        "单层框架 抗侧刚度 自振周期 爆炸",
+        "爆炸荷载 柱间支撑 延性比"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7697-blast-frame-sidesway",
+      "guidance": "Take the resistance from G-7696 or from a plastic analysis with the sections that you have chosen.",
+      "updated": "2026-12-23T06:47:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7697-V1"
+    },
+    {
+      "id": "mechanical/G-7698",
+      "name": "I-beam under an inclined blast load: biaxial bending, ductility and rotation",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inclined neutral axis, section moduli, peak movement, ductility and end rotation of a simply supported I-beam under a triangular blast pulse that acts at an angle to its web.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_angle",
+          "description": "Angle between the load and the plane of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak pressure of the blast on the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "span",
+          "description": "Span of the beam between simple supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Width of the surface that loads the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "beam_mass",
+          "description": "Mass of the beam per metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_b",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "carried_mass",
+          "description": "Mass of the cladding or deck that moves with the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_c",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Beam alone.",
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The manual gives A36 steel in bending 1.29 at low and 1.36 at high pressure, and A588 1.19 and 1.24.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "strong_inertia",
+          "description": "Moment of inertia about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_x",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "weak_inertia",
+          "description": "Moment of inertia about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "rotation_limit",
+          "description": "Greatest rotation at the supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Θ_m",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Limit of the manual for this kind of bending. Its example takes 1 degree for more than one blast.",
+            "unit": "deg"
+          },
+          "symbol_latex": "Θ_{m}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deformation_use",
+          "description": "Greater of rotation and ductility over their limits. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "shear_use",
+          "description": "Support shear over the shear strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak movement over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "rotation",
+          "description": "Rotation at the supports.",
+          "unit": "deg",
+          "symbol": "Θ",
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "peak_deflection",
+          "description": "Peak movement at midspan, in its own direction.",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "neutral_axis_angle",
+          "description": "Angle between the elastic neutral axis and the strong axis.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "plastic_axis_angle",
+          "description": "Angle between the plastic neutral axis and the strong axis.",
+          "unit": "deg",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "elastic_modulus_inclined",
+          "description": "Elastic section modulus for this load direction.",
+          "unit": "mm^3",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "plastic_modulus_inclined",
+          "description": "Plastic section modulus for this load direction.",
+          "unit": "mm^3",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "moment",
+          "description": "Design plastic moment.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "resistance",
+          "description": "Ultimate resistance per metre.",
+          "unit": "kN/m",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "load",
+          "description": "Peak load per metre.",
+          "unit": "kN/m",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "period",
+          "description": "Natural period.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "shear",
+          "description": "Support shear.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear strength of the web.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "rebound_resistance",
+          "description": "Resistance needed in the other direction for the rebound.",
+          "unit": "kN/m",
+          "symbol": "r_r",
+          "symbol_latex": "r_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "elastic_limit",
+          "description": "Movement at the elastic limit.",
+          "unit": "mm",
+          "symbol": "X_E",
+          "symbol_latex": "X_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "tan α = (I_x/I_y)·tan φ; S_x = 2·I_x/d; S_y = 2·I_y/b_f",
+          "latex": "\\tan \\alpha = \\frac{I_x}{I_y} \\tan \\varphi, \\quad S_x = \\frac{2 I_x}{d}, \\quad S_y = \\frac{2 I_y}{b_f}"
+        },
+        {
+          "text": "S = S_x·S_y/(S_y·cos φ + S_x·sin φ)",
+          "latex": "S = \\frac{S_x S_y}{S_y \\cos \\varphi + S_x \\sin \\varphi}"
+        },
+        {
+          "text": "Z = min over ψ of ∫|y·cos ψ − x·sin ψ| dA/cos(ψ − φ), over flanges and web",
+          "latex": "Z = \\min_{\\psi} \\frac{\\int |y \\cos \\psi - x \\sin \\psi| \\, dA}{\\cos(\\psi - \\varphi)}"
+        },
+        {
+          "text": "M_p = c·a·f_y·(S + Z)/2; r_u = 8·M_p/L²; P = p·b",
+          "latex": "M_p = \\frac{c a f_y (S + Z)}{2}, \\quad r_u = \\frac{8 M_p}{L^2}, \\quad P = p b"
+        },
+        {
+          "text": "K_E = 384·E/(5·L⁴)/√((cos φ/I_x)² + (sin φ/I_y)²)",
+          "latex": "K_E = \\frac{384 E}{5 L^4} \\left( \\left( \\frac{\\cos \\varphi}{I_x} \\right)^2 + \\left( \\frac{\\sin \\varphi}{I_y} \\right)^2 \\right)^{-1/2}"
+        },
+        {
+          "text": "T_N = 2·π·√(0.72·(m_b + m_c·b)/K_E); X_E = r_u/K_E",
+          "latex": "T_N = 2 \\pi \\sqrt{\\frac{0.72 (m_b + m_c b)}{K_E}}, \\quad X_E = \\frac{r_u}{K_E}"
+        },
+        {
+          "text": "P/r_u and T/T_N give μ, t_m and t_E: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{r_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m, t_E"
+        },
+        {
+          "text": "X_m = μ·X_E; tan Θ = 2·X_m/L",
+          "latex": "X_m = \\mu X_E, \\quad \\tan \\Theta = \\frac{2 X_m}{L}"
+        },
+        {
+          "text": "V = r_u·min(1, μ)·L/2; V_p = 0.55·f_ds·(d − 2·t_f)·t_w; f_ds = c·a·f_y",
+          "latex": "V = \\frac{r_u \\min(1, \\mu) L}{2}, \\quad V_p = 0.55 f_{ds} (d - 2 t_f) t_w, \\quad f_{ds} = c a f_y"
+        }
+      ],
+      "assumptions": [
+        "The load goes through the shear centre, so the beam does not twist, or the deck stops the twist.",
+        "The beam acts as an elastic-plastic system of one degree of freedom without damping."
+      ],
+      "limitations": [
+        "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
+        "The example of the manual finds Z = 56.5 in³ with the upper half of the section in compression, though its neutral axis is steep. That is on the unsafe side. Here the plastic axis follows from the load direction, which gives less.",
+        "Rounded corners of the section are left out.",
+        "If the beam can twist, the manual limits the ductility to 1.",
+        "Permanent loads are not taken off. Bracing and local buckling need G-7693.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Section 5-32, pages 1477 to 1479; example 5A-8, pages 1610 to 1617",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690",
+        "mechanical/G-7693"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7698.yaml"
+      },
+      "name_zh": "斜向爆炸荷载下的工字钢檩条：斜弯曲、延性比与转角",
+      "keywords": [
+        "inclined blast load steel purlin",
+        "unsymmetrical bending blast beam",
+        "inclined neutral axis plastic modulus I-section",
+        "purlin on sloped roof explosion",
+        "斜向 爆炸荷载 钢檩条 双向弯曲",
+        "工字钢 斜弯曲 塑性模量 中性轴",
+        "坡屋面 檩条 抗爆"
+      ],
+      "group": "steel-beams",
+      "slug": "g-7698-inclined-blast-beam",
+      "guidance": "For a purlin on a sloped roof, the angle is that between the normal of the roof and the web. A small angle already costs much strength.",
+      "updated": "2026-12-23T06:47:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7698-V1"
     },
     {
       "id": "mechanical/G-8001",

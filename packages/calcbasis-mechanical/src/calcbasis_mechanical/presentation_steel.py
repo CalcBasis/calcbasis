@@ -12023,4 +12023,61 @@ STEEL = {
             r"V_r = \frac{V_s \sqrt{1 - (V_x / V_s)^2}}{1 + t / d}",
         ],
     },
+    "mechanical/G-7696": {
+        "group": "steel-systems",
+        "slug": "g-7696-blast-frame-mechanisms",
+        "featured_case": "G-7696-V1",
+        "guidance": (
+            "Start with a ratio of 2 for the inner columns and more than 2 for the outer ones. Then change both until a frame mechanism governs."
+        ),
+        "formulas_latex": [
+            r"w_1 = D_1 q_v, \quad w_2 = D_2 q_v, \quad \alpha = \frac{q_h}{q_v}, \quad R_u = \alpha w_2 H",
+            r"F = m A_b f_{db} H \cos \gamma, \quad j = (n - 1) \min(C_1; 2)",
+            r"b = b_2 = 0 \text{ (pinned)}, \quad b = 2 C + (n - 1) C_1, \ b_2 = b + C \text{ (fixed)}",
+            r"M_1 = \frac{w_1 L^2}{16}, \quad M_2 = \frac{\alpha w_1 H^2}{4 (2 C + 1)} \text{ (pinned)}, \ \frac{\alpha w_1 H^2}{4 (3 C + 1)} \text{ (fixed)}",
+            r"M_3 = \frac{R_u H / 2 - F}{2 + j + b}",
+            r"M_4 = \frac{R_u H / 2 - F + n w_2 L^2 / 4}{4 n + b}",
+            r"M_5 = \frac{3 R_u H / 4 - F}{2 C + 1 + j + b_2}",
+            r"M_6 = \frac{3 R_u H / 4 - F + (n - 1) w_2 L^2 / 4}{2 C + 4 n - 3 + b_2}",
+            r"M_p = \max(M_1, \ldots, M_6), \quad M_o = C M_p, \quad M_i = C_1 M_p",
+            r"V_g = \frac{w_1 L}{2}, \quad P_o = \frac{w_1 L}{2} + F_v, \quad P_i = w_1 L + F_v, \quad F_v = A_b f_{db} \sin \gamma",
+        ],
+    },
+    "mechanical/G-7697": {
+        "group": "steel-systems",
+        "slug": "g-7697-blast-frame-sidesway",
+        "featured_case": "G-7697-V1",
+        "guidance": (
+            "Take the resistance from G-7696 or from a plastic analysis with the sections that you have chosen."
+        ),
+        "formulas_latex": [
+            r"D = \frac{I_g / L}{I_c (0.75 + 0.25 \beta) / H}",
+            r"K = \frac{E I_c C_2}{H^3} \left( 1 + (0.7 - 0.1 \beta)(n - 1) \right)",
+            r"C_2 = 3.06, 4.65, 6.04 \ (\beta = 0), \quad 26.7, 32.0, 37.3 \ (\beta = 1), \quad D = 0.25, 0.5, 1",
+            r"K_L = 0.55 (1 - 0.25 \beta), \quad K_b = \frac{m A_b E \cos^3 \gamma}{L}",
+            r"T_N = 2 \pi \sqrt{\frac{m_r + m_w / 3}{K K_L + K_b}}",
+            r"\frac{P}{R_u}, \frac{T}{T_N} \rightarrow \mu, t_m",
+            r"X_E = \frac{R_u}{K} \text{ or } \frac{R_u}{K K_L + K_b}, \quad \delta = \mu X_E",
+            r"\mu_b = \frac{\delta E \cos^2 \gamma}{L f_{db}}, \quad r_b = \frac{\sqrt{L^2 + H^2}}{600}",
+        ],
+    },
+    "mechanical/G-7698": {
+        "group": "steel-beams",
+        "slug": "g-7698-inclined-blast-beam",
+        "featured_case": "G-7698-V1",
+        "guidance": (
+            "For a purlin on a sloped roof, the angle is that between the normal of the roof and the web. A small angle already costs much strength."
+        ),
+        "formulas_latex": [
+            r"\tan \alpha = \frac{I_x}{I_y} \tan \varphi, \quad S_x = \frac{2 I_x}{d}, \quad S_y = \frac{2 I_y}{b_f}",
+            r"S = \frac{S_x S_y}{S_y \cos \varphi + S_x \sin \varphi}",
+            r"Z = \min_{\psi} \frac{\int |y \cos \psi - x \sin \psi| \, dA}{\cos(\psi - \varphi)}",
+            r"M_p = \frac{c a f_y (S + Z)}{2}, \quad r_u = \frac{8 M_p}{L^2}, \quad P = p b",
+            r"K_E = \frac{384 E}{5 L^4} \left( \left( \frac{\cos \varphi}{I_x} \right)^2 + \left( \frac{\sin \varphi}{I_y} \right)^2 \right)^{-1/2}",
+            r"T_N = 2 \pi \sqrt{\frac{0.72 (m_b + m_c b)}{K_E}}, \quad X_E = \frac{r_u}{K_E}",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \mu X_E, \quad \tan \Theta = \frac{2 X_m}{L}",
+            r"V = \frac{r_u \min(1, \mu) L}{2}, \quad V_p = 0.55 f_{ds} (d - 2 t_f) t_w, \quad f_{ds} = c a f_y",
+        ],
+    },
 }
