@@ -17,6 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-23
 
 - **Engine** · Inputs with more than 200 choices, such as the cities of a code, are described with the first 12 and the total. A name that is not in the list returns the closest ones.
+- **Engine** · Calculations that follow an old edition of a standard are marked: edition_notice in describe_calculation and in every result, old_edition in search results, and a banner and a label on the website. They are for reference only; where only part of the standards cited is old, the notice says so. First-generation Eurocodes, still in force, get a softer notice. No result changes.
 - `mechanical/A-1001` 1.0.0 · added · First release. ([#533](https://github.com/CalcBasis/calcbasis/pull/533))
 - `mechanical/A-1002` 1.0.0 · added · First release. ([#533](https://github.com/CalcBasis/calcbasis/pull/533))
 - `mechanical/A-1003` 1.0.0 · added · First release. ([#533](https://github.com/CalcBasis/calcbasis/pull/533))

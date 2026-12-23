@@ -11,7 +11,7 @@ import hashlib
 from collections.abc import Callable, Mapping
 from typing import Any
 
-from . import errors, issue_report, units
+from . import editions, errors, issue_report, units
 from ._version import DISCLAIMER, ENGINE_VERSION
 from .errors import CalcError
 from .registry import Registry, default_registry
@@ -37,7 +37,7 @@ def _safe(fn: Callable[[], dict[str, Any]]) -> dict[str, Any]:
 
 # Bump when the behaviour of the API changes without any calculation id or version changing, so that
 # the fingerprint below still tells a new build from the one it replaces.
-API_REVISION = 10
+API_REVISION = 11
 
 
 def catalog_fingerprint(registry: Registry | None = None) -> str:
@@ -130,8 +130,13 @@ def describe_calculation(
 
     def _do() -> dict[str, Any]:
         calc = reg.get(calculation_id, version)
+        # Not part of Calculation.describe(), which fills catalog.json: a new entry in EDITIONS marks many
+        # calculations at once and must not rewrite the catalog.
+        sources = getattr(calc, "sources", ())
+        notice = editions.source_notice(sources) if sources else editions.notice(getattr(calc, "methods", ()))
         return {
             "status": "ok",
+            **({"edition_notice": notice} if notice else {}),
             **calc.describe(),
             "available_versions": reg.versions(calculation_id),
             "engine_version": ENGINE_VERSION,

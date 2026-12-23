@@ -61,6 +61,8 @@ Things worth watching for in the answers:
 - Dimensioned inputs without a unit are refused, not guessed.
 - Inputs outside the range a method is valid for return `out_of_scope` with a reason and no number.
 - Assumptions the engine made, and anything unusual about the inputs, come back as warnings.
+- A calculation that follows an old edition of a standard says so: `edition_notice` in the description and in every
+  result, `old_edition` in search results. Use it for reference only, and the edition in force for design.
 - Every result names the method's sources and the calculation version.
 
 Step-by-step versions of two such sessions, with the exact inputs and results, are in

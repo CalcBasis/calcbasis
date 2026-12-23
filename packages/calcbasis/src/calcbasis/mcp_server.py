@@ -22,7 +22,8 @@ INSTRUCTIONS = (
     "CalcBasis runs auditable engineering calculations. Workflow: search_calculations, then "
     "describe_calculation, then run_calculation. Every dimensioned input must carry a unit. "
     "Requests outside a calculation's applicability limits are refused without a number. "
-    "Always pass warnings on to the user. " + DISCLAIMER
+    "Always pass warnings on to the user. When a result has an edition_notice (or a search result has old_edition), "
+    "tell the user first that it follows an old edition of the standard and is for reference only. " + DISCLAIMER
 )
 
 
@@ -120,7 +121,9 @@ def create_server():
             "defaults used, warnings, method sources, version and a result_hash. Every dimensioned input MUST carry "
             'a unit, as {"value": 12, "unit": "mm"} or "12 mm"; bare numbers are only accepted for dimensionless '
             "inputs. Inputs outside the applicability range are refused with status 'error' and a hint that says "
-            "what to change; no number is returned in that case. Always pass warnings on to the user. " + DISCLAIMER
+            "what to change; no number is returned in that case. Always pass warnings on to the user, and first of "
+            "all the edition_notice if there is one: the calculation then follows an old edition of a standard. "
+            + DISCLAIMER
         ),
         annotations=read_only,
     )
