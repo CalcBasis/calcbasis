@@ -53,7 +53,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Screws and bolts of curtain wall brackets, shear with torsion (JGJ 102)",
+        name="Screws and bolts of curtain wall brackets under an offset load (JGJ 102)",
         version="1.0.0",
         summary=(
             "Largest shear on the screws or bolts that fix a transom bracket to a mullion, or a mullion to "
@@ -61,7 +61,7 @@ register(
         ),
         keywords=(
             "curtain wall transom bracket screws",
-            "mullion anchor bolts shear torsion",
+            "mullion anchor bolts offset load",
             "eccentric bolt group facade bracket aluminum",
             "幕墙 横梁 角码 螺钉",
             "立柱 连接螺栓 抗剪 抗扭 JGJ 102",
