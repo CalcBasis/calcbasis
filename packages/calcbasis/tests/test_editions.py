@@ -41,6 +41,7 @@ def test_superseded(title, note, cited, current):
         ("ASCE/SEI 7-22, chapter 26",),
         ("ASCE 7-02, chapter 6", "ASCE/SEI 7-22, chapter 26"),  # compares the two
         ("Spring design (after GB 150.1-2011)",),  # an aside, not the method
+        ("ANSI/AISC 341-16 and 341-22, Seismic Provisions, table D1.1",),
         ("ISO 281:2007",),
         ("ISO 15:19811",),
         ("EN 1993-1-8:2024",),
@@ -50,6 +51,11 @@ def test_superseded(title, note, cited, current):
 def test_not_marked(titles):
     assert editions.source_notice(cite(*titles)) is None
     assert editions.short_notice(cite(*titles)) is None
+
+
+def test_section_that_names_the_current_edition():
+    sources = [Source("ASCE/SEI 7, Design Loads", "method_cited", section="Table 26.11-1 (editions 7-16 and 7-22)")]
+    assert editions.source_notice([*sources, *cite("SEI/ASCE 7-02, table 6-2")]) is None
 
 
 def test_a_textbook_next_to_the_old_edition_does_not_soften_the_notice():

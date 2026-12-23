@@ -80,7 +80,7 @@ EDITIONS: tuple[Edition, ...] = (
     Edition("ANSI/AISC 360-16", r"AISC 360-16\b", "ANSI/AISC 360-22", "https://www.aisc.org/standards", "2026-12-23"),
     Edition(
         "ANSI/AISC 341-05 / 341-10 / 341-16",
-        r"AISC 341-(?:05|10|16)\b",
+        r"^(?:ANSI/)?AISC 341-(?:05|10|16)\b",  # not a paper that quotes one of several editions (G-8501)
         "ANSI/AISC 341-22",
         "https://www.aisc.org/standards",
         "2026-12-23",
@@ -305,7 +305,15 @@ def _citation(title: str, note: str | None = None, year: int | None = None) -> s
     return _ASIDE.sub("", title) + (f" ({year})" if year else "") + (f" | {read.group(1)}" if read else "")
 
 
-def cited_editions(citations: Iterable[str]) -> tuple[list[Edition], bool]:
+def _covers_current(edition: Edition, text: str) -> bool:
+    """Whether the text names the edition in force, also in short: "AISC 341-16 and 341-22", "editions 7-16 and 7-22"."""
+    if not edition.current:
+        return False
+    number = re.search(r"[\d.]+-\d{2,4}$", edition.current)
+    return edition.current in text or bool(number and re.search(rf"(?<![\d-]){re.escape(number[0])}\b", text))
+
+
+def cited_editions(citations: Iterable[str], sections: str = "") -> tuple[list[Edition], bool]:
     """Listed editions among the citations, and whether no other standard is cited next to the superseded ones."""
     found: list[Edition] = []
     texts = list(citations)
@@ -315,8 +323,8 @@ def cited_editions(citations: Iterable[str]) -> tuple[list[Edition], bool]:
         others |= bool(_STANDARD.match(text)) and not any(e.status == "superseded" for e in hits)
         found.extend(e for e in hits if e not in found)
     # A calculation that also follows the edition in force (a comparison of the two) is not out of date.
-    everything = " | ".join(texts)
-    found = [e for e in found if not (e.current and e.current in everything)]
+    everything = " | ".join([*texts, sections])
+    found = [e for e in found if not _covers_current(e, everything)]
     return found, not others
 
 
@@ -324,9 +332,9 @@ def _replacement(edition: Edition) -> str:
     return f"replaced by {edition.current}" if edition.current else "withdrawn without a replacement"
 
 
-def notice(citations: Iterable[str]) -> dict[str, Any] | None:
+def notice(citations: Iterable[str], sections: str = "") -> dict[str, Any] | None:
     """What to tell the user about the editions behind a calculation; None when no listed edition is cited."""
-    found, whole = cited_editions(citations)
+    found, whole = cited_editions(citations, sections)
     if not found:
         return None
     superseded = [e for e in found if e.status == "superseded"]
@@ -356,14 +364,20 @@ def notice(citations: Iterable[str]) -> dict[str, Any] | None:
     }
 
 
+def _sections(sources: Iterable[Source]) -> str:
+    return " | ".join(s.section for s in sources if s.section)
+
+
 def source_notice(sources: Iterable[Source]) -> dict[str, Any] | None:
-    return notice(_citation(s.title, s.note, s.year) for s in sources)
+    sources = tuple(sources)
+    return notice((_citation(s.title, s.note, s.year) for s in sources), _sections(sources))
 
 
 def short_notice(sources: Iterable[Source] = (), methods: Iterable[str] = ()) -> str | None:
     """One line for a list of calculations, for superseded editions only."""
+    sources = tuple(sources)
     citations = [*(_citation(s.title, s.note, s.year) for s in sources), *(_citation(m) for m in methods)]
-    found, whole = cited_editions(citations)
+    found, whole = cited_editions(citations, _sections(sources))
     superseded = [e for e in found if e.status == "superseded"]
     if not superseded:
         return None
