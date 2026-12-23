@@ -86856,7 +86856,7 @@ Related: `mechanical/K-3305`, `mechanical/K-7101`
 
 **History**
 
-- 2026-12-23 · 1.1.0 · change · Moved from IS 3177:1999 to IS 3177:2020. Clause 13.2 keeps half of the rated speed and 5 m/s² for the stop at the end of the track. The new rules for two cranes that meet (13.3) and for 70 % of the speed on request (13.5) are described in the inputs and limits. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- 2026-12-23 · 1.1.0 · change · Moved from IS 3177:1999 to IS 3177:2020. Clause 13.2 keeps half of the rated speed and 5 m/s² for the stop at the end of the track. The new rules for two cranes that meet (13.3) and for 70 % of the speed on request (13.5) are described in the inputs and limits. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-23 · 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
 
 ## mechanical/K-1401
@@ -94413,7 +94413,7 @@ Related: `mechanical/L-4001`, `mechanical/L-4307`
 
 **History**
 
-- 2026-12-23 · 2.0.0 · change · Moved from IS 875 (Part 3):1987 to IS 875 (Part 3):2015 with amendments 1 and 2. New inputs for the cyclone factor k_4, the directionality factor K_d, the area averaging factor K_a (through the tributary area) and the combination factor K_c. design_pressure is now p_d = K_d K_a K_c p_z, at least 0.70 p_z; the pressure 0.6 V² is the new output wind_pressure. The risk coefficient k_1 was compared with the new Table 1 and has not changed. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- 2026-12-23 · 2.0.0 · change · Moved from IS 875 (Part 3):1987 to IS 875 (Part 3):2015 with amendments 1 and 2. New inputs for the cyclone factor k_4, the directionality factor K_d, the area averaging factor K_a (through the tributary area) and the combination factor K_c. design_pressure is now p_d = K_d K_a K_c p_z, at least 0.70 p_z; the pressure 0.6 V² is the new output wind_pressure. The risk coefficient k_1 was compared with the new Table 1 and has not changed. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#504](https://github.com/CalcBasis/calcbasis/pull/504))
 
 ## mechanical/L-4307
@@ -101902,7 +101902,7 @@ Related: `mechanical/L-6104`, `mechanical/L-7104`, `mechanical/L-8101`
 
 **History**
 
-- 2026-12-23 · 2.0.0 · change · Moved from IS 1893 (Part 1):2002 to IS 1893 (Part 1):2016 with amendments 1 and 2. The plateau of the spectrum starts at zero period, the base shear is not less than 0.7, 1.1, 1.6 or 2.4 % of the weight, and periods up to 6 s are accepted. Approximate periods for composite frames and for concrete walls were added. The input damping_factor was removed, because the 2016 edition sets 5 % damping for every building. The vertical coefficient uses the plateau value 2.5. A warning says when the code asks for a dynamic analysis. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- 2026-12-23 · 2.0.0 · change · Moved from IS 1893 (Part 1):2002 to IS 1893 (Part 1):2016 with amendments 1 and 2. The plateau of the spectrum starts at zero period, the base shear is not less than 0.7, 1.1, 1.6 or 2.4 % of the weight, and periods up to 6 s are accepted. Approximate periods for composite frames and for concrete walls were added. The input damping_factor was removed, because the 2016 edition sets 5 % damping for every building. The vertical coefficient uses the plateau value 2.5. A warning says when the code asks for a dynamic analysis. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#504](https://github.com/CalcBasis/calcbasis/pull/504))
 
 ## mechanical/L-8307
@@ -106485,7 +106485,7 @@ Related: `mechanical/M-7308`, `mechanical/M-1402`, `mechanical/M-6401`
 
 **History**
 
-- 2026-12-23 · 2.0.0 · change · Moved from IS 3177:1999 to IS 3177:2020. The diameter now follows from the mean load, the limiting pressure P_L of the wheel steel, the speed factor c_1 and the duty factor c_2, and from a new check of the largest load. The inputs hardness_factor and wheel_material were replaced by limiting_pressure. The standard diameters 315 mm became 320 mm and 1120 mm was added. The friction for driven wheels is 0.20 on dry and 0.15 on damp rails. ([#551](https://github.com/CalcBasis/calcbasis/pull/551))
+- 2026-12-23 · 2.0.0 · change · Moved from IS 3177:1999 to IS 3177:2020. The diameter now follows from the mean load, the limiting pressure P_L of the wheel steel, the speed factor c_1 and the duty factor c_2, and from a new check of the largest load. The inputs hardness_factor and wheel_material were replaced by limiting_pressure. The standard diameters 315 mm became 320 mm and 1120 mm was added. The friction for driven wheels is 0.20 on dry and 0.15 on damp rails. ([#552](https://github.com/CalcBasis/calcbasis/pull/552))
 - 2026-12-22 · 1.0.0 · added · First release. ([#505](https://github.com/CalcBasis/calcbasis/pull/505))
 
 ## mechanical/M-1409
