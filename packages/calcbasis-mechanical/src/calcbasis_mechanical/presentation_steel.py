@@ -11590,4 +11590,22 @@ STEEL = {
             r"v = R - \sqrt{R^2 - D^2}",
         ],
     },
+    "mechanical/G-7671": {
+        "group": "steel-systems",
+        "slug": "g-7671-steel-buckling-ductility",
+        "featured_case": "G-7671-V1",
+        "guidance": ("Check each flange, web and wall in turn. Add the member slenderness for braces and struts."),
+        "formulas_latex": [
+            r"\lambda_p = k_p \sqrt{\frac{E}{F_y}}, \quad \lambda_r = k_r \sqrt{\frac{E}{F_y}}",
+            r"\lambda_p = 3.14 \sqrt{\frac{E}{F_y}} \, (1 - 1.54 p) \quad \text{(web, } p \le 0.125 \text{)}",
+            r"\lambda_p = \max(1.12 (2.33 - p); \; 1.49) \sqrt{\frac{E}{F_y}} \quad \text{(web, } p > 0.125 \text{)}",
+            r"\lambda_r = 5.70 \sqrt{\frac{E}{F_y}} \, (1 - 0.74 p) \quad \text{(web)}",
+            r"\lambda_p = 0.44 \sqrt{\frac{k E}{F_y}}, \quad \lambda_r = 0.66 \sqrt{\frac{k E}{F_y}} \quad \text{(stiffened plate)}",
+            r"\lambda_p = \frac{0.044 E}{F_y}, \quad \lambda_r = \frac{0.09 E}{F_y} \quad \text{(round tube)}",
+            r"\mu_l = 6 - 5 \cdot \frac{b/t - \lambda_p}{\lambda_r - \lambda_p}, \quad 1 \le \mu_l \le 6",
+            r"\lambda = \frac{\lambda_m^2 F_y}{\pi^2 E}",
+            r"\mu_m = \mu_0 - (\mu_0 - 1) \cdot \frac{\lambda - 1}{1.25}, \quad 1 \le \mu_m \le \mu_0, \quad \mu_0 = 3 \text{ or } 4",
+            r"\mu_g = \min(\mu_l; \; \mu_m)",
+        ],
+    },
 }

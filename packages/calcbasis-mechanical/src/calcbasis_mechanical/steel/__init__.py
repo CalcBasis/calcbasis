@@ -505,6 +505,7 @@ from . import (  # noqa: F401
     g7668_isolated_bridge_response,
     g7669_lead_rubber_isolator,
     g7670_concave_friction_isolator,
+    g7671_steel_buckling_ductility,
     g8001_gb_deflection_limits,
     g8002_gb_drift_limits,
     g8003_en_deflection_definitions,

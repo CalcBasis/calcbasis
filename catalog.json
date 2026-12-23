@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2186,
+    "available": 2187,
     "hosted": 294,
     "planned": 0
   },
@@ -263670,7 +263670,7 @@
       "group": "steel-systems",
       "slug": "g-7668-isolated-bridge-response",
       "guidance": "Add up the isolators of each abutment or pier in one row. Enter 0 for the stiffness of a rigid support.",
-      "updated": "2026-12-23T05:38:31+00:00",
+      "updated": "2026-12-23T05:39:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -264148,7 +264148,7 @@
       "group": "steel-systems",
       "slug": "g-7669-lead-rubber-isolator",
       "guidance": "Start from the displacement of the bridge calculation. Bolt the bearing if the rollover warning shows.",
-      "updated": "2026-12-23T05:38:31+00:00",
+      "updated": "2026-12-23T05:39:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -264438,7 +264438,7 @@
       "group": "steel-systems",
       "slug": "g-7670-concave-friction-isolator",
       "guidance": "Choose the radius for the wanted period. Repeat with the lowest and highest friction.",
-      "updated": "2026-12-23T05:38:31+00:00",
+      "updated": "2026-12-23T05:39:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -264455,6 +264455,333 @@
         }
       ],
       "featured_case": "G-7670-V1"
+    },
+    {
+      "id": "mechanical/G-7671",
+      "name": "Steel bridge substructure: ductility capacity from local and member buckling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Seismic width to thickness limits of a steel pier element and the ductility that local buckling and buckling of the whole member allow.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "Element: flange of an I-section, flange of an H-pile, leg of an angle or flange of a tee, stem of a tee, wall of a rectangular tube, perforated cover plate, other element held along two edges (laced or not), web in bending, plate with longitudinal stiffeners, or round tube.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_flange",
+            "h_pile_flange",
+            "angle_or_tee_flange",
+            "tee_stem",
+            "rectangular_tube_wall",
+            "perforated_cover_plate",
+            "laced_stiffened",
+            "other_stiffened",
+            "web",
+            "longitudinally_stiffened_plate",
+            "round_tube"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width of the element as the specification defines it, or the diameter of a round tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Web only: factored axial load over φ_b times the yield load of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "buckling_coefficient",
+          "description": "Plate with longitudinal stiffeners only: plate buckling coefficient.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "member_slenderness",
+          "description": "Effective length over the radius of gyration of the member. Leave out for a member in bending only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300.0,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{m}"
+        },
+        {
+          "name": "member_role",
+          "description": "'essential' for a member that the bridge cannot do without.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ordinary",
+            "essential"
+          ],
+          "default": {
+            "value": "essential",
+            "reason": "The lower ductility."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width_ratio",
+          "description": "Width to thickness ratio.",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "ductile_limit",
+          "description": "Limit for ductile members.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "\\bar{\\lambda}_p"
+        },
+        {
+          "name": "elastic_limit",
+          "description": "Limit for essentially elastic components.",
+          "unit": "1",
+          "symbol": "λ_r",
+          "symbol_latex": "\\lambda_r"
+        },
+        {
+          "name": "limit_use",
+          "description": "Ratio over the limit for ductile members.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "greatest_width",
+          "description": "Greatest width for a ductile member.",
+          "unit": "mm",
+          "symbol": "b_max",
+          "symbol_latex": "b_{max}"
+        },
+        {
+          "name": "local_ductility",
+          "description": "Ductility that local buckling allows.",
+          "unit": "1",
+          "symbol": "μ_l",
+          "symbol_latex": "\\mu_{l}"
+        },
+        {
+          "name": "governing_ductility",
+          "description": "Lower of the two ductilities.",
+          "unit": "1",
+          "symbol": "μ_g",
+          "symbol_latex": "\\mu_{g}"
+        },
+        {
+          "name": "member_ductility",
+          "description": "Post-buckling ductility of the member.",
+          "unit": "1",
+          "symbol": "μ_m",
+          "symbol_latex": "\\mu_{m}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness_parameter",
+          "description": "Slenderness parameter of the member.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_p = k_p·√(E/F_y); λ_r = k_r·√(E/F_y)",
+          "latex": "\\lambda_p = k_p \\sqrt{\\frac{E}{F_y}}, \\quad \\lambda_r = k_r \\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "web, p ≤ 0.125: λ_p = 3.14·√(E/F_y)·(1 − 1.54·p)",
+          "latex": "\\lambda_p = 3.14 \\sqrt{\\frac{E}{F_y}} \\, (1 - 1.54 p) \\quad \\text{(web, } p \\le 0.125 \\text{)}"
+        },
+        {
+          "text": "web, p > 0.125: λ_p = max(1.12·(2.33 − p); 1.49)·√(E/F_y)",
+          "latex": "\\lambda_p = \\max(1.12 (2.33 - p); \\; 1.49) \\sqrt{\\frac{E}{F_y}} \\quad \\text{(web, } p > 0.125 \\text{)}"
+        },
+        {
+          "text": "web: λ_r = 5.70·√(E/F_y)·(1 − 0.74·p)",
+          "latex": "\\lambda_r = 5.70 \\sqrt{\\frac{E}{F_y}} \\, (1 - 0.74 p) \\quad \\text{(web)}"
+        },
+        {
+          "text": "stiffened plate: λ_p = 0.44·√(k·E/F_y); λ_r = 0.66·√(k·E/F_y)",
+          "latex": "\\lambda_p = 0.44 \\sqrt{\\frac{k E}{F_y}}, \\quad \\lambda_r = 0.66 \\sqrt{\\frac{k E}{F_y}} \\quad \\text{(stiffened plate)}"
+        },
+        {
+          "text": "round tube: λ_p = 0.044·E/F_y; λ_r = 0.09·E/F_y",
+          "latex": "\\lambda_p = \\frac{0.044 E}{F_y}, \\quad \\lambda_r = \\frac{0.09 E}{F_y} \\quad \\text{(round tube)}"
+        },
+        {
+          "text": "μ_l = 6 up to λ_p, 1 from λ_r on, linear between",
+          "latex": "\\mu_l = 6 - 5 \\cdot \\frac{b/t - \\lambda_p}{\\lambda_r - \\lambda_p}, \\quad 1 \\le \\mu_l \\le 6"
+        },
+        {
+          "text": "λ = λ_m²·F_y/(π²·E)",
+          "latex": "\\lambda = \\frac{\\lambda_m^2 F_y}{\\pi^2 E}"
+        },
+        {
+          "text": "μ_m = 3 (essential) or 4 up to λ = 1, 1 from 2.25 on, linear between",
+          "latex": "\\mu_m = \\mu_0 - (\\mu_0 - 1) \\cdot \\frac{\\lambda - 1}{1.25}, \\quad 1 \\le \\mu_m \\le \\mu_0, \\quad \\mu_0 = 3 \\text{ or } 4"
+        },
+        {
+          "text": "μ_g = min(μ_l; μ_m)",
+          "latex": "\\mu_g = \\min(\\mu_l; \\; \\mu_m)"
+        }
+      ],
+      "assumptions": [
+        "The connections are stronger than the member, so that no weld, bolt or net section breaks first.",
+        "The ductility of a section and of a member is read directly from its slenderness."
+      ],
+      "limitations": [
+        "The ductility of the member is not the displacement ductility of the pier. A pushover analysis links the two.",
+        "Effects of axial load on the flanges, lateral torsional buckling and low cycle fatigue are not covered.",
+        "The limits use the specified yield strength, without the factor for the expected strength of newer building codes.",
+        "Based on limited test results. The manual states no pushover limits for steel, so use the result for screening and preliminary design."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.5.2 and 6.5.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41377",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Table 6-5 and Equations 6-30 to 6-32, with the ductilities stated in the text."
+        }
+      ],
+      "related": [
+        "mechanical/G-1407",
+        "mechanical/G-8507",
+        "mechanical/G-7668"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7671.yaml"
+      },
+      "name_zh": "钢桥墩构件延性能力：宽厚比限值与压屈后延性",
+      "keywords": [
+        "ductility capacity steel pier local buckling",
+        "seismic width to thickness limit steel bridge column",
+        "post-buckling ductility steel brace slenderness",
+        "ductile member limit essentially elastic component",
+        "钢桥墩 延性能力 局部屈曲",
+        "桥梁抗震 钢构件 宽厚比限值 延性",
+        "钢支撑 压屈后延性"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7671-steel-buckling-ductility",
+      "guidance": "Check each flange, web and wall in turn. Add the member slenderness for braces and struts.",
+      "updated": "2026-12-23T05:41:45+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7671-V1"
     },
     {
       "id": "mechanical/G-8001",

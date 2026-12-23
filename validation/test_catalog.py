@@ -1316,6 +1316,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7671": "g-7671-steel-buckling-ductility",
         "mechanical/G-7668": "g-7668-isolated-bridge-response",
         "mechanical/G-7669": "g-7669-lead-rubber-isolator",
         "mechanical/G-7670": "g-7670-concave-friction-isolator",
