@@ -11,6 +11,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
+from . import editions
 from .units import DIMENSIONLESS
 
 Tier = Literal["open", "cloud", "enterprise"]
@@ -263,6 +264,11 @@ class Calculation:
             "summary": self.summary,
         }
 
+    @property
+    def old_edition(self) -> str | None:
+        """One line for a list of calculations when this one follows a superseded edition."""
+        return editions.short_notice(self.sources)
+
     def describe(self) -> dict[str, Any]:
         """Everything an agent needs before calling ``run`` (describe_calculation)."""
         return {
@@ -302,6 +308,7 @@ class LazyCalculation:
     methods: tuple[str, ...] = ()  # titles of the sources
     keywords: tuple[str, ...] = ()
     related: tuple[str, ...] = ()
+    old_edition: str | None = None  # Calculation.old_edition
 
     @classmethod
     def of(cls, calc: Calculation, module: str) -> LazyCalculation:
@@ -315,6 +322,7 @@ class LazyCalculation:
             methods=tuple(source.title for source in calc.sources),
             keywords=calc.keywords,
             related=calc.related,
+            old_edition=calc.old_edition,
         )
 
     def summary_dict(self) -> dict[str, Any]:
@@ -355,6 +363,10 @@ class PlannedCalculation:
     @property
     def pack(self) -> str:
         return self.id.split("/", 1)[0]
+
+    @property
+    def old_edition(self) -> str | None:
+        return editions.short_notice(methods=self.methods)
 
     def summary_dict(self) -> dict[str, Any]:
         return {

@@ -658,6 +658,8 @@ class SearchIndex:
             item = dict(doc.entry.summary_dict())
             if item.get("availability") == "hosted":
                 item["note"] = "Runs on the hosted CalcBasis service only (closed-source implementation)."
+            if doc.entry.old_edition:
+                item["old_edition"] = doc.entry.old_edition
             if doc.group:
                 item["group"] = doc.group
             if units:
