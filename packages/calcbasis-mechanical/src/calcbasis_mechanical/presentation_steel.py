@@ -12385,4 +12385,58 @@ STEEL = {
             r"\omega_d = 0.7 d \sqrt[4]{\frac{t}{h_e I_s}}",
         ],
     },
+    "mechanical/G-7716": {
+        "group": "steel-plates",
+        "slug": "g-7716-gate-skin-plate",
+        "featured_case": "G-7716-V1",
+        "guidance": (
+            "Take the lowest panel first, where the water pressure is largest. Upper panels can keep the same plate with a wider spacing."
+        ),
+        "formulas_latex": [
+            r"p_u = \gamma p + p_t, \quad \sigma_L = \alpha \phi f_y",
+            r"b = \min(S, s), \quad a = \max(S, s)",
+            r"t_n = b \sqrt{\frac{0.5 p_u}{\sigma_L \left(1 + 0.623 (b/a)^6\right)}}, \quad \eta_p = \left(\frac{t_n}{t}\right)^2",
+            r"\delta = \frac{0.0284 p b^4}{E t^3 \left(1 + 1.056 (b/a)^5\right)}, \quad \eta_d = \frac{\delta}{0.4 t}",
+            r"c = \frac{b}{2}, \quad q = 2 c p_u, \quad f = \frac{S}{2} - c, \quad V_i = q \left(\frac{c}{2} + f\right)",
+            r"M_i = \frac{V_i G}{2} - \frac{q c}{2} \left(f + \frac{c}{3}\right) - \frac{q f^2}{2}",
+            r"b_e = \min\left(s, \frac{2 t \cdot 95}{\sqrt{f_y}}\right), \quad f_y \text{ in ksi}",
+            r"M_r = \alpha \phi f_y W, \quad \eta_i = \frac{M_i}{M_r}",
+        ],
+    },
+    "mechanical/G-7717": {
+        "group": "steel-systems",
+        "slug": "g-7717-miter-gate-girder",
+        "featured_case": "G-7717-V1",
+        "guidance": (
+            "Move the work line towards the neutral axis to raise the moment, or towards the lower side to lower it. The thrust stays nearly the same."
+        ),
+        "formulas_latex": [
+            r"V = \frac{w L}{2}, \quad H = \frac{V}{m}, \quad N = H + w d_w, \quad R = \sqrt{V^2 + H^2}",
+            r"M_1 = \left| \frac{w L^2}{8} - H e - w d_w \left(e - \frac{d_w}{2}\right) \right|",
+            r"\lambda = \max\left(\frac{L}{r_x}, \frac{K_y L_b}{r_y}\right), \quad \lambda_c = \frac{\lambda}{\pi} \sqrt{\frac{f_y}{E}}",
+            r"F_c = 0.658^{\lambda_c^2} f_y \ (\lambda_c \le 1.5), \quad F_c = \frac{0.877}{\lambda_c^2} f_y \ (\lambda_c > 1.5)",
+            r"N_d = \alpha \phi_c F_c A, \quad M_d = \alpha \phi f_y Z",
+            r"N_e = \frac{\pi^2 E A}{(L/r_x)^2}, \quad B_1 = \frac{1}{1 - N/N_e}, \quad M = B_1 M_1",
+            r"\eta = \frac{N}{N_d} + \frac{8}{9} \frac{M}{M_d}, \quad \frac{N}{N_d} \ge 0.2",
+            r"\eta = \frac{N}{2 N_d} + \frac{M}{M_d}, \quad \frac{N}{N_d} < 0.2",
+            r"\eta_v = \frac{V}{\alpha \phi \cdot 0.6 f_y A_w}",
+        ],
+    },
+    "mechanical/G-7718": {
+        "group": "steel-systems",
+        "slug": "g-7718-brb-adjusted-strength",
+        "featured_case": "G-7718-V1",
+        "guidance": (
+            "Use the smallest core yield stress to size the core and the largest one for the forces on the rest of the frame."
+        ),
+        "formulas_latex": [
+            r"A_n = \frac{P_u}{\phi F_1}, \quad P_d = \phi F_1 A_c, \quad \eta = \frac{A_n}{A_c}",
+            r"\theta_d = \frac{D}{h}, \quad \theta_e = \max(0.02, 2 \theta_d)",
+            r"\varepsilon = \frac{\theta \sin 2\alpha}{2 Y}, \quad \theta = \theta_d \text{ or } \theta_e",
+            r"D_b = \theta_e h \cos \alpha, \quad L_w = \frac{h}{\sin \alpha}, \quad \mu = \frac{\varepsilon_e E}{F_1}",
+            r"T = \omega F_2 A_c, \quad C = \beta T, \quad P_c = 1.1 C",
+            r"V_b = (C - T) \sin \alpha, \quad V_s = (C + T) \cos \alpha",
+            r"k = \frac{K_F E A_c}{L_w}, \quad k_h = k \cos^2 \alpha",
+        ],
+    },
 }
