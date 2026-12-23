@@ -63,7 +63,7 @@ register(
             "aluminum net section tension",
             "tie aluminium holes weld",
             "铝合金轴心受拉构件",
-            "铝合金 净截面强度",
+            "铝合金拉杆开孔强度",
             "铝合金拉杆 强度",
         ),
         inputs=(

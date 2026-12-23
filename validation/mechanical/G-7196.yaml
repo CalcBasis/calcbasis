@@ -1,0 +1,473 @@
+calculation: mechanical/G-7196
+cases:
+- id: G-7196-V1
+  title: Straight girder, stiffener at 0.4·D_c
+  kind: hand_calculation
+  source: 'd_s/D = 0.2: k = 5.17/0.04 = 129.25. Own hand calculation after the formulas of volume 4.'
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 14 mm
+    web_compression_depth: 1500 mm
+    stiffener_position: 600 mm
+    stiffener_width: 180 mm
+    stiffener_thickness: 20 mm
+    transverse_spacing: 2400 mm
+    yield_strength: 345 MPa
+    flange_stress: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      web_buckling_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.778746
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_buckling_ratio:
+        value: 0.869565
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.778746
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.436058
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 0.413244
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.521739
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 180.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 129.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia:
+        value: 2654.28
+        unit: cm^4
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 1157.42
+        unit: cm^4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 61.0224
+        unit: mm
+        rel_tol: 1.0e-05
+      required_radius:
+        value: 25.2171
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 231.141
+        unit: mm
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7196-V2
+  title: Stiffener too close to the flange
+  kind: hand_calculation
+  source: 'd_s/D_c = 0.25: k = 11.64/((1500 − 375)/3000)² = 82.8.'
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 14 mm
+    web_compression_depth: 1500 mm
+    stiffener_position: 375 mm
+    stiffener_width: 180 mm
+    stiffener_thickness: 20 mm
+    transverse_spacing: 2400 mm
+    yield_strength: 345 MPa
+    flange_stress: 300 MPa
+  expect:
+    warnings:
+    - load_shedding
+    results:
+      web_buckling_stress:
+        value: 324.471
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.778746
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_buckling_ratio:
+        value: 0.924581
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.778746
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.436058
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 0.413244
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.652174
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 82.7733
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia:
+        value: 2654.28
+        unit: cm^4
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 1157.42
+        unit: cm^4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 61.0224
+        unit: mm
+        rel_tol: 1.0e-05
+      required_radius:
+        value: 25.2171
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 231.141
+        unit: mm
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7196-V3
+  title: Stiffener near the neutral axis
+  kind: hand_calculation
+  source: 5.17/(d_s/D)² falls below 9/(D_c/D)², which governs.
+  inputs:
+    web_depth: 2500 mm
+    web_thickness: 12 mm
+    web_compression_depth: 1000 mm
+    stiffener_position: 900 mm
+    stiffener_width: 160 mm
+    stiffener_thickness: 18 mm
+    transverse_spacing: 2000 mm
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - load_shedding
+    results:
+      web_buckling_stress:
+        value: 233.28
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.769132
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.769132
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.373439
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 0.385446
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 56.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia:
+        value: 1626.48
+        unit: cm^4
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 607.392
+        unit: cm^4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 54.5194
+        unit: mm
+        rel_tol: 1.0e-05
+      required_radius:
+        value: 21.0143
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 208.027
+        unit: mm
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7196-V4
+  title: Curved hybrid girder, stiffener outside
+  kind: hand_calculation
+  source: Z = 0.95·2000²/(200000·14) = 1.357, β = 1.226.
+  inputs:
+    web_depth: 2800 mm
+    web_thickness: 14 mm
+    web_compression_depth: 1450 mm
+    stiffener_position: 580 mm
+    stiffener_width: 200 mm
+    stiffener_thickness: 22 mm
+    transverse_spacing: 2000 mm
+    yield_strength: 485 MPa
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 485 MPa
+    flange_stress: 380 MPa
+    curve_radius: 200 m
+    stiffener_side: outer
+    hybrid_factor: 0.98
+  expect:
+    no_warnings: true
+    results:
+      web_buckling_stress:
+        value: 475.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.932657
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_buckling_ratio:
+        value: 0.799495
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.932657
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.312421
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 0.366158
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.479697
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 228.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 120.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia:
+        value: 3300.44
+        unit: cm^4
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 1031.13
+        unit: cm^4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 69.1129
+        unit: mm
+        rel_tol: 1.0e-05
+      required_radius:
+        value: 25.3062
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 214.441
+        unit: mm
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.22619
+        unit: '1'
+        rel_tol: 1.0e-05
+      curvature_parameter:
+        value: 1.35714
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7196-V5
+  title: Sharp curve, stiffener inside
+  kind: hand_calculation
+  source: Z is cut at 10, β = 10/12 + 1.
+  inputs:
+    web_depth: 2400 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1200 mm
+    stiffener_position: 480 mm
+    stiffener_width: 150 mm
+    stiffener_thickness: 16 mm
+    transverse_spacing: 2400 mm
+    yield_strength: 345 MPa
+    curve_radius: 40 m
+    stiffener_side: inner
+  expect:
+    warnings:
+    - curvature_parameter
+    results:
+      web_buckling_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.899994
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.811194
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.899994
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 0.49057
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 129.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia:
+        value: 1109.79
+        unit: cm^4
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 998.8
+        unit: cm^4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 51.4038
+        unit: mm
+        rel_tol: 1.0e-05
+      required_radius:
+        value: 25.2171
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 184.913
+        unit: mm
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.83333
+        unit: '1'
+        rel_tol: 1.0e-05
+      curvature_parameter:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7196-V6
+  title: Web slenderness at the limit of 300
+  kind: boundary
+  source: D/t_w = 300 gives no warning for it.
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1500 mm
+    stiffener_position: 600 mm
+    stiffener_width: 180 mm
+    stiffener_thickness: 20 mm
+    transverse_spacing: 1500 mm
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - load_shedding
+    results:
+      web_buckling_stress:
+        value: 258.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.778746
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.778746
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.0685631
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 0.255393
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 129.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia:
+        value: 2056.5
+        unit: cm^4
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 141.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 61.7117
+        unit: mm
+        rel_tol: 1.0e-05
+      required_radius:
+        value: 15.7607
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 231.141
+        unit: mm
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7196-V7
+  title: Stiffener in the tension part
+  kind: reject
+  source: d_s must be below D_c.
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 14 mm
+    web_compression_depth: 1500 mm
+    stiffener_position: 1600 mm
+    stiffener_width: 180 mm
+    stiffener_thickness: 20 mm
+    transverse_spacing: 2400 mm
+    yield_strength: 345 MPa
+  expect_error: invalid_value
+- id: G-7196-V8
+  title: Weak stiffener steel
+  kind: reject
+  source: 0.6·690/(1·345) = 1.2 leaves no root.
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 14 mm
+    web_compression_depth: 1500 mm
+    stiffener_position: 600 mm
+    stiffener_width: 180 mm
+    stiffener_thickness: 20 mm
+    transverse_spacing: 2400 mm
+    yield_strength: 690 MPa
+    stiffener_yield_strength: 345 MPa
+  expect_error: out_of_scope

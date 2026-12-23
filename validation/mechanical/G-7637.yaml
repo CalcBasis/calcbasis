@@ -1,0 +1,199 @@
+calculation: mechanical/G-7637
+cases:
+- id: G-7637-V1
+  title: Piece of 100 ft at a radius of 700 ft
+  kind: hand_calculation
+  source: The centre of gravity is found as the mean of 200,000 points of the arc.
+  inputs:
+    radius: 700 ft
+    length: 100 ft
+    weight: 0.35 kip/ft
+  expect:
+    no_warnings: true
+    results:
+      end_distance:
+        value: 6.44168
+        unit: m
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 0.211341
+        unit: '1'
+        rel_tol: 1.0e-05
+      pick_spacing:
+        value: 17.5917
+        unit: m
+        rel_tol: 1.0e-05
+      clamp_load:
+        value: 77.8439
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 105.976
+        unit: kN*m
+        rel_tol: 1.0e-05
+      middle_moment:
+        value: 91.7249
+        unit: kN*m
+        rel_tol: 1.0e-05
+      centroid_offset:
+        value: 0.362672
+        unit: m
+        rel_tol: 1.0e-05
+      sagitta:
+        value: 0.544054
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7637-V2
+  title: Pick points too close to the middle
+  kind: hand_calculation
+  source: 'The girder hangs out of plumb: the warning roll is given.'
+  inputs:
+    radius: 400 ft
+    length: 110 ft
+    used_end_distance: 35 ft
+    hook_height: 6 ft
+    weight: 0.4 kip/ft
+  expect:
+    warnings:
+    - roll
+    results:
+      end_distance:
+        value: 7.08733
+        unit: m
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 0.211386
+        unit: '1'
+        rel_tol: 1.0e-05
+      pick_spacing:
+        value: 19.333
+        unit: m
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: -231.444
+        unit: mm
+        rel_tol: 1.0e-05
+      roll:
+        value: -7.21272
+        unit: deg
+        rel_tol: 1.0e-05
+      clamp_load:
+        value: 97.8609
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 332.175
+        unit: kN*m
+        rel_tol: 1.0e-05
+      middle_moment:
+        value: -223.71
+        unit: kN*m
+        rel_tol: 1.0e-05
+      centroid_offset:
+        value: 0.766898
+        unit: m
+        rel_tol: 1.0e-05
+      sagitta:
+        value: 1.15071
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7637-V3
+  title: Pick points near the best place
+  kind: hand_calculation
+  source: The roll stays small.
+  inputs:
+    radius: 700 ft
+    length: 100 ft
+    used_end_distance: 21 ft
+    hook_height: 5 ft
+    weight: 0.35 kip/ft
+  expect:
+    no_warnings: true
+    results:
+      end_distance:
+        value: 6.44168
+        unit: m
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 0.211341
+        unit: '1'
+        rel_tol: 1.0e-05
+      pick_spacing:
+        value: 17.5917
+        unit: m
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 1.68923
+        unit: mm
+        rel_tol: 1.0e-05
+      roll:
+        value: 0.0635078
+        unit: deg
+        rel_tol: 1.0e-05
+      clamp_load:
+        value: 77.8439
+        unit: kN
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 104.635
+        unit: kN*m
+        rel_tol: 1.0e-05
+      middle_moment:
+        value: 94.9073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      centroid_offset:
+        value: 0.362672
+        unit: m
+        rel_tol: 1.0e-05
+      sagitta:
+        value: 0.544054
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7637-V4
+  title: Nearly straight girder
+  kind: boundary
+  source: a/L tends to (1 − 1/√3)/2 = 0.2113.
+  inputs:
+    radius: 20000 ft
+    length: 120 ft
+  expect:
+    no_warnings: true
+    results:
+      end_distance:
+        value: 7.72942
+        unit: m
+        rel_tol: 1.0e-05
+      end_ratio:
+        value: 0.211325
+        unit: '1'
+        rel_tol: 1.0e-05
+      pick_spacing:
+        value: 21.1172
+        unit: m
+        rel_tol: 1.0e-05
+      centroid_offset:
+        value: 0.018288
+        unit: m
+        rel_tol: 1.0e-05
+      sagitta:
+        value: 0.027432
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7637-V5
+  title: Pick point past the middle
+  kind: reject
+  source: a_u must be below L/2.
+  inputs:
+    radius: 700 ft
+    length: 100 ft
+    used_end_distance: 55 ft
+  expect_error: invalid_value
+- id: G-7637-V6
+  title: Half circle
+  kind: reject
+  source: L/R is above π.
+  inputs:
+    radius: 10 m
+    length: 32 m
+  expect_error: out_of_scope

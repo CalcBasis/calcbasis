@@ -1,0 +1,105 @@
+calculation: mechanical/G-7612
+cases:
+- id: G-7612-V1
+  title: 'Design example 4: three lanes on two tubs'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 24, section 7.1: 0.05 + 0.85·3/2 + 0.425/3 = 1.467 lanes.'
+  inputs:
+    design_lanes: 3
+    girders: 2
+    lane_moment: 6000 kN*m
+    lane_shear: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.46667
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      girder_moment:
+        value: 8800.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 1026.67
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 529.132
+        unit: kN
+        rel_tol: 1.0e-05
+      lane_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7612-V2
+  title: Four lanes on three tubs with vertical webs
+  kind: hand_calculation
+  source: 0.05 + 0.85·4/3 + 0.425/4 = 1.2896.
+  inputs:
+    design_lanes: 4
+    girders: 3
+    lane_moment: 5000 kN*m
+    lane_shear: 650 kN
+    web_slope: 0
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 1.28958
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_factor:
+        value: 0.758333
+        unit: '1'
+        rel_tol: 1.0e-05
+      girder_moment:
+        value: 6447.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      girder_shear:
+        value: 838.229
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 419.115
+        unit: kN
+        rel_tol: 1.0e-05
+      lane_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7612-V3
+  title: Fewest lanes for the formula
+  kind: boundary
+  source: N_L/N_b = 2/4 = 0.5.
+  inputs:
+    design_lanes: 2
+    girders: 4
+  expect:
+    no_warnings: true
+    results:
+      distribution_factor:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_factor:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      lane_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7612-V4
+  title: Too many lanes for one tub
+  kind: reject
+  source: N_L/N_b = 2.
+  inputs:
+    design_lanes: 2
+    girders: 1
+  expect_error: out_of_scope

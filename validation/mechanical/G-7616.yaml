@@ -1,0 +1,284 @@
+calculation: mechanical/G-7616
+cases:
+- id: G-7616-V1
+  title: Curved girder with lateral bending
+  kind: hand_calculation
+  source: f_b = 4000/32 + 1500/42 + 5500/46 MPa, with one third of 60 MPa.
+  inputs:
+    steel_moment: 4000 kN*m
+    long_term_moment: 1500 kN*m
+    live_moment: 5500 kN*m
+    top_modulus_steel: 26000 cm^3
+    top_modulus_long: 80000 cm^3
+    top_modulus_short: 200000 cm^3
+    bottom_modulus_steel: 32000 cm^3
+    bottom_modulus_long: 42000 cm^3
+    bottom_modulus_short: 46000 cm^3
+    top_yield_strength: 345 MPa
+    bottom_yield_strength: 345 MPa
+    lateral_stress: 60 MPa
+    plastic_axis_depth: 420 mm
+    total_depth: 2300 mm
+    deck_stress: 9 MPa
+    concrete_strength: 28 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.870375
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_ratio:
+        value: 0.579989
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_ratio:
+        value: 0.870375
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.434783
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 0.535714
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_stress:
+        value: 200.096
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_stress:
+        value: 280.28
+        unit: MPa
+        rel_tol: 1.0e-05
+      top_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7616-V2
+  title: Hybrid girder
+  kind: hand_calculation
+  source: R_h = 0.97 lowers both limits, R_b = 0.98 only that of the top flange.
+  inputs:
+    steel_moment: 5000 kN*m
+    long_term_moment: 2000 kN*m
+    live_moment: 7000 kN*m
+    top_modulus_steel: 26000 cm^3
+    top_modulus_long: 80000 cm^3
+    top_modulus_short: 200000 cm^3
+    bottom_modulus_steel: 32000 cm^3
+    bottom_modulus_long: 42000 cm^3
+    bottom_modulus_short: 46000 cm^3
+    top_yield_strength: 345 MPa
+    bottom_yield_strength: 485 MPa
+    load_shedding_factor: 0.98
+    hybrid_factor: 0.97
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.769332
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_ratio:
+        value: 0.769332
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_ratio:
+        value: 0.756814
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_stress:
+        value: 252.308
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_stress:
+        value: 356.043
+        unit: MPa
+        rel_tol: 1.0e-05
+      top_resistance:
+        value: 327.957
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_resistance:
+        value: 470.45
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7616-V3
+  title: Too much moment
+  kind: hand_calculation
+  source: 'The bottom flange governs: the warning overstressed is given.'
+  inputs:
+    steel_moment: 6000 kN*m
+    long_term_moment: 2500 kN*m
+    live_moment: 8000 kN*m
+    top_modulus_steel: 26000 cm^3
+    top_modulus_long: 80000 cm^3
+    top_modulus_short: 200000 cm^3
+    bottom_modulus_steel: 32000 cm^3
+    bottom_modulus_long: 42000 cm^3
+    bottom_modulus_short: 46000 cm^3
+    top_yield_strength: 345 MPa
+    bottom_yield_strength: 345 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      utilisation:
+        value: 1.22011
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_ratio:
+        value: 0.875418
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_ratio:
+        value: 1.22011
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_stress:
+        value: 302.019
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_stress:
+        value: 420.937
+        unit: MPa
+        rel_tol: 1.0e-05
+      top_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7616-V4
+  title: Deck too deep in compression
+  kind: hand_calculation
+  source: D_p/D_t = 0.5 is above 0.42.
+  inputs:
+    steel_moment: 2000 kN*m
+    long_term_moment: 800 kN*m
+    live_moment: 3000 kN*m
+    top_modulus_steel: 26000 cm^3
+    top_modulus_long: 80000 cm^3
+    top_modulus_short: 200000 cm^3
+    bottom_modulus_steel: 32000 cm^3
+    bottom_modulus_long: 42000 cm^3
+    bottom_modulus_short: 46000 cm^3
+    top_yield_strength: 345 MPa
+    bottom_yield_strength: 345 MPa
+    plastic_axis_depth: 1000 mm
+    total_depth: 2000 mm
+  expect:
+    warnings:
+    - ductility
+    results:
+      utilisation:
+        value: 1.19048
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_ratio:
+        value: 0.295429
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_ratio:
+        value: 0.425406
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 1.19048
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_stress:
+        value: 101.923
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_stress:
+        value: 146.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      top_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7616-V5
+  title: Ductility limit just met
+  kind: boundary
+  source: D_p = 0.42·D_t.
+  inputs:
+    steel_moment: 2000 kN*m
+    long_term_moment: 800 kN*m
+    live_moment: 3000 kN*m
+    top_modulus_steel: 26000 cm^3
+    top_modulus_long: 80000 cm^3
+    top_modulus_short: 200000 cm^3
+    bottom_modulus_steel: 32000 cm^3
+    bottom_modulus_long: 42000 cm^3
+    bottom_modulus_short: 46000 cm^3
+    top_yield_strength: 345 MPa
+    bottom_yield_strength: 345 MPa
+    plastic_axis_depth: 840 mm
+    total_depth: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_ratio:
+        value: 0.295429
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_ratio:
+        value: 0.425406
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_stress:
+        value: 101.923
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_stress:
+        value: 146.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      top_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_resistance:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7616-V6
+  title: Deck stress without concrete strength
+  kind: reject
+  source: concrete_strength is needed.
+  inputs:
+    steel_moment: 2000 kN*m
+    long_term_moment: 800 kN*m
+    live_moment: 3000 kN*m
+    top_modulus_steel: 26000 cm^3
+    top_modulus_long: 80000 cm^3
+    top_modulus_short: 200000 cm^3
+    bottom_modulus_steel: 32000 cm^3
+    bottom_modulus_long: 42000 cm^3
+    bottom_modulus_short: 46000 cm^3
+    top_yield_strength: 345 MPa
+    bottom_yield_strength: 345 MPa
+    deck_stress: 10 MPa
+  expect_error: missing_input

@@ -1,0 +1,326 @@
+calculation: mechanical/G-7610
+cases:
+- id: G-7610-V1
+  title: Web-tapered column with bending
+  kind: hand_calculation
+  source: Three sections, γ_e = 3.2 and γ_eLTB = 4.0. Own hand calculation after the formulas of volume 4.
+  inputs:
+    sections:
+    - compression: 800 kN
+      area: 9000 mm^2
+      form_factor: 1
+      moment: 0 kN*m
+      section_modulus: 900 cm^3
+      yield_strength: 345 MPa
+    - compression: 800 kN
+      area: 10000 mm^2
+      form_factor: 0.97
+      moment: 250 kN*m
+      section_modulus: 1400 cm^3
+      yield_strength: 345 MPa
+    - compression: 800 kN
+      area: 11000 mm^2
+      form_factor: 0.93
+      moment: 500 kN*m
+      section_modulus: 2000 cm^3
+      yield_strength: 345 MPa
+    axial_load_factor: 3.2
+    bending_load_factor: 4.0
+  expect:
+    warnings:
+    - overstressed
+    results:
+      utilisation:
+        value: 1.18504
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.475618
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.7981
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_yield_ratio:
+        value: 0.257649
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_buckling_ratio:
+        value: 0.824477
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_yield_ratio:
+        value: 0.724638
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_ratio:
+        value: 2.89855
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength_ratio:
+        value: 0.907954
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V2
+  title: Stepped column in compression only
+  kind: hand_calculation
+  source: The smaller section governs ρ_o, and κ_a = ρ_o·γ_e.
+  inputs:
+    sections:
+    - compression: 1500 kN
+      area: 12000 mm^2
+      form_factor: 1
+      moment: 0 kN*m
+      section_modulus: 1500 cm^3
+      yield_strength: 345 MPa
+    - compression: 2500 kN
+      area: 15000 mm^2
+      form_factor: 1
+      moment: 0 kN*m
+      section_modulus: 2000 cm^3
+      yield_strength: 345 MPa
+    axial_load_factor: 1.9
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.846887
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.846887
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_yield_ratio:
+        value: 0.483092
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_buckling_ratio:
+        value: 0.917874
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V3
+  title: 'Slender column: elastic buckling'
+  kind: hand_calculation
+  source: 'κ_a is below 0.44, so only γ_e counts: U = 1/(0.877·2·0.9).'
+  inputs:
+    sections:
+    - compression: 400 kN
+      area: 12000 mm^2
+      form_factor: 1
+      moment: 0 kN*m
+      section_modulus: 1500 cm^3
+      yield_strength: 345 MPa
+    axial_load_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.633473
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.633473
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_yield_ratio:
+        value: 0.0966184
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_buckling_ratio:
+        value: 0.193237
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V4
+  title: Hybrid tapered girder in bending
+  kind: hand_calculation
+  source: 'R_b = 0.97, R_h = 0.98 and a web of 345 MPa: κ_r = 0.7.'
+  inputs:
+    sections:
+    - compression: 0 kN
+      area: 20000 mm^2
+      form_factor: 1
+      moment: 2500 kN*m
+      section_modulus: 9000 cm^3
+      yield_strength: 485 MPa
+    - compression: 0 kN
+      area: 24000 mm^2
+      form_factor: 1
+      moment: 4200 kN*m
+      section_modulus: 12000 cm^3
+      yield_strength: 485 MPa
+    bending_load_factor: 2.6
+    web_yield_strength: 345 MPa
+    load_shedding_factor: 0.97
+    hybrid_factor: 0.98
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.876771
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.876771
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_yield_ratio:
+        value: 0.721649
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_ratio:
+        value: 1.87629
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength_ratio:
+        value: 0.823077
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V5
+  title: 'Long girder: elastic lateral torsional buckling'
+  kind: hand_calculation
+  source: κ_b is below 0.7.
+  inputs:
+    sections:
+    - compression: 0 kN
+      area: 20000 mm^2
+      form_factor: 1
+      moment: 900 kN*m
+      section_modulus: 9000 cm^3
+      yield_strength: 345 MPa
+    bending_load_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_yield_ratio:
+        value: 0.289855
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_ratio:
+        value: 0.434783
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength_ratio:
+        value: 0.434783
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V6
+  title: Buckling stress of exactly 0.7 times the yield strength
+  kind: boundary
+  source: 'ρ_b = 0.35 and γ_eLTB = 2: both rules give ν = 0.7.'
+  inputs:
+    sections:
+    - compression: 0 kN
+      area: 20000 mm^2
+      form_factor: 1
+      moment: 1225 kN*m
+      section_modulus: 10000 cm^3
+      yield_strength: 350 MPa
+    bending_load_factor: 2
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_yield_ratio:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V7
+  title: Well braced member
+  kind: hand_calculation
+  source: 'κ_b is above π²: the full resistance.'
+  inputs:
+    sections:
+    - compression: 100 kN
+      area: 20000 mm^2
+      form_factor: 1
+      moment: 2000 kN*m
+      section_modulus: 9000 cm^3
+      yield_strength: 345 MPa
+    axial_load_factor: 30
+    bending_load_factor: 40
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.665238
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0422315
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.644122
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_yield_ratio:
+        value: 0.0144928
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_buckling_ratio:
+        value: 0.434783
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_yield_ratio:
+        value: 0.644122
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_ratio:
+        value: 25.7649
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7610-V8
+  title: Compression without a buckling load factor
+  kind: reject
+  source: axial_load_factor is needed.
+  inputs:
+    sections:
+    - compression: 100 kN
+      area: 20000 mm^2
+      form_factor: 1
+      moment: 0 kN*m
+      section_modulus: 9000 cm^3
+      yield_strength: 345 MPa
+  expect_error: missing_input
+- id: G-7610-V9
+  title: No forces
+  kind: reject
+  source: All forces are zero.
+  inputs:
+    sections:
+    - compression: 0 kN
+      area: 20000 mm^2
+      form_factor: 1
+      moment: 0 kN*m
+      section_modulus: 9000 cm^3
+      yield_strength: 345 MPa
+  expect_error: missing_input
