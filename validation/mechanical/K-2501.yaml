@@ -1,0 +1,177 @@
+calculation: mechanical/K-2501
+cases:
+- id: K-2501-V1
+  title: Girder of 22 m
+  kind: hand_calculation
+  source: Unit load method, integrated in 400,000 steps.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    inertia:
+      value: 500000.0
+      unit: cm**4
+    girder_mass:
+      value: 300.0
+      unit: kg/m
+    load_mass:
+      value: 5.0
+      unit: t
+    trolley_mass:
+      value: 1.5
+      unit: t
+    trolley_base:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      dead_deflection:
+        value: 8.54637873
+        unit: mm
+        rel_tol: 1.0e-06
+      live_deflection:
+        value: 13.3051335
+        unit: mm
+        rel_tol: 1.0e-06
+      total_deflection:
+        value: 21.8515122
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 29.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.4937916
+        unit: percent
+        rel_tol: 1.0e-06
+      camber:
+        value: 15.1989455
+        unit: mm
+        rel_tol: 1.0e-06
+      quarter_camber:
+        value: 11.3992091
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_inertia:
+        value: 372468.958
+        unit: cm**4
+        rel_tol: 1.0e-06
+      span_ratio:
+        value: 1006.79531
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2501-V2
+  title: Short girder of 8 m with one point load
+  kind: hand_calculation
+  source: Limit l/600 below 12 m.
+  inputs:
+    span:
+      value: 8.0
+      unit: m
+    inertia:
+      value: 30000.0
+      unit: cm**4
+    girder_mass:
+      value: 100.0
+      unit: kg/m
+    load_mass:
+      value: 5.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 9.13211852
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_deflection:
+        value: 13.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2501-B1
+  title: Span of exactly 12 m
+  kind: boundary
+  source: The stricter limit l/750 is used.
+  inputs:
+    span:
+      value: 12.0
+      unit: m
+    inertia:
+      value: 500000.0
+      unit: cm**4
+    girder_mass:
+      value: 300.0
+      unit: kg/m
+    load_mass:
+      value: 5.0
+      unit: t
+    trolley_mass:
+      value: 1.5
+      unit: t
+    trolley_base:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_deflection:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2501-B2
+  title: Girder too weak
+  kind: boundary
+  source: A quarter of the stiffness bends four times as much.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    inertia:
+      value: 125000.0
+      unit: cm**4
+    girder_mass:
+      value: 300.0
+      unit: kg/m
+    load_mass:
+      value: 5.0
+      unit: t
+    trolley_mass:
+      value: 1.5
+      unit: t
+    trolley_base:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - deflection_too_large
+    results:
+      total_deflection:
+        value: 87.4060488
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-2501-R1
+  title: Trolley longer than the span
+  kind: reject
+  source: 25 m on 22 m.
+  inputs:
+    span:
+      value: 22.0
+      unit: m
+    inertia:
+      value: 500000.0
+      unit: cm**4
+    girder_mass:
+      value: 300.0
+      unit: kg/m
+    load_mass:
+      value: 5.0
+      unit: t
+    trolley_mass:
+      value: 1.5
+      unit: t
+    trolley_base:
+      value: 25.0
+      unit: m
+  expect_error: invalid_value

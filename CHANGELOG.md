@@ -247,6 +247,20 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7717` 1.0.0 · added · First release. ([#538](https://github.com/CalcBasis/calcbasis/pull/538))
 - `mechanical/G-7718` 1.0.0 · added · First release. ([#538](https://github.com/CalcBasis/calcbasis/pull/538))
 - `mechanical/G-8501` 1.0.0 · added · First release.
+- `mechanical/K-1001` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-1301` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-1306` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-1401` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-1402` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-1404` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-2309` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-2501` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-3305` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-6001` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-6004` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-7002` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-7003` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
+- `mechanical/K-7101` 1.0.0 · added · First release. ([#529](https://github.com/CalcBasis/calcbasis/pull/529))
 - `mechanical/L-1101` 1.0.0 · added · First release.
 - `mechanical/L-1103` 1.0.0 · added · First release.
 - `mechanical/L-1201` 1.0.0 · added · First release.
