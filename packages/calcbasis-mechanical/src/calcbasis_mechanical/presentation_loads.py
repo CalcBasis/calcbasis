@@ -945,6 +945,177 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-3101": {
+        "group": "wind-eurocode",
+        "slug": "l-3101-building-wall-pressure",
+        "guidance": (
+            "Use this for wind on the walls of a rectangular building in Eurocode countries: cladding and "
+            "fixings from the zones A to E, the frame from net_coefficient. The velocity pressure comes from "
+            "mechanical/L-3005 at the reference heights of mechanical/L-3110. For one-storey sheds do not "
+            "add the correlation factor twice, net_coefficient already has it. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-3103": {
+        "group": "wind-eurocode",
+        "slug": "l-3103-flat-roof-pressure",
+        "guidance": (
+            "Use this for flat roofs up to a pitch of 5° in Eurocode countries: roofing, ballast, fixings "
+            "and solar panels need the zones, purlins and beams the area they carry. A parapet lowers the "
+            "suction at the edges. Check zone I with suction and with pressure. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-3104": {
+        "group": "wind-eurocode",
+        "slug": "l-3104-monopitch-roof-pressure",
+        "guidance": (
+            "Use this for single-slope roofs in Eurocode countries. Run it for all three wind directions: "
+            "wind on the high eave often gives the largest suction. Below 5° take mechanical/L-3103. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/L-3105": {
+        "group": "wind-eurocode",
+        "slug": "l-3105-duopitch-roof-pressure",
+        "guidance": (
+            "Use this for gable and trough roofs in Eurocode countries, with wind across and along the "
+            "ridge. For the frame combine the suction or pressure of the windward face with that of the "
+            "leeward face, four cases in all. For rows of such roofs go on with mechanical/L-3107. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/L-3106": {
+        "group": "wind-eurocode",
+        "slug": "l-3106-hipped-roof-pressure",
+        "guidance": (
+            "Use this for hipped roofs in Eurocode countries. Run it once for wind on the long side with the "
+            "pitch of that face and once for wind on the hip end with the pitch of the hip. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-3201": {
+        "group": "wind-eurocode",
+        "slug": "l-3201-canopy-roof-wind",
+        "guidance": (
+            "Use this for roofs without walls in Eurocode countries: petrol stations, carports, platform "
+            "roofs, open barns. Take a blockage of 0 when nothing stands below and 1 for goods stacked to "
+            "the eaves; check both when the use may change. Uplift usually governs the foundations. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/L-3202": {
+        "group": "wind-eurocode",
+        "slug": "l-3202-free-standing-wall-wind",
+        "guidance": (
+            "Use this for garden walls, noise barriers, site hoardings and parapets in Eurocode countries. "
+            "The end of the wall gets much more wind than the middle, a return corner reduces this. For "
+            "signboards on posts take mechanical/L-3203. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-3207": {
+        "group": "wind-eurocode",
+        "slug": "l-3207-polygonal-pole-wind",
+        "guidance": (
+            "Use this for lighting columns, masts and poles with 5 to 18 sides in Eurocode countries. Take "
+            "the end-effect factor from mechanical/L-3213. Set smooth_rounded only for galvanised or painted "
+            "poles with rounded corners. For round poles take mechanical/L-3208. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-3302": {
+        "group": "wind-eurocode",
+        "slug": "l-3302-cscd-procedure-1",
+        "guidance": (
+            "Use this for buildings above 15 m, chimneys and towers that do not meet the simple conditions "
+            "of mechanical/L-3301. Multiply the peak pressures or the wind force by structural_factor. Take "
+            "the damping from Annex F of the code; less damping gives more resonance. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/L-3303": {
+        "group": "wind-eurocode",
+        "slug": "l-3303-cscd-procedure-2",
+        "guidance": (
+            "Use this when the National Annex asks for procedure 2, or to check mechanical/L-3302: both "
+            "differ by about 5 % at most. Choose parabolic over the height for chimneys and linear for "
+            "buildings. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-3307": {
+        "group": "wind-eurocode",
+        "slug": "l-3307-vortex-amplitude-approach-2",
+        "guidance": (
+            "Use this for steel chimneys and masts whose critical velocity is reached, above all in cold "
+            "regions with calm, layered air. A Scruton number below 4π·K_a means large movements: add a "
+            "damper or mass. Approach 1 is mechanical/V-6307. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-4202": {
+        "group": "wind-gb",
+        "slug": "l-4202-mode-shape-coefficients",
+        "guidance": (
+            "Use this to get the mode shape value for mechanical/L-4201 and L-4205 before a dynamic analysis "
+            "exists. With a finished analysis take its mode shapes instead. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4206": {
+        "group": "wind-gb",
+        "slug": "l-4206-cross-wind-tall-building",
+        "guidance": (
+            "Use this for tall rectangular buildings, about 150 m and higher or slender above 5, where the "
+            "wind load across the wind can exceed the load along it. Get the period from a dynamic analysis. "
+            "Cut corners lower the load. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-4207": {
+        "group": "wind-gb",
+        "slug": "l-4207-torsional-wind-load",
+        "guidance": (
+            "Use this for tall buildings with a deep plan, D/B of 1.5 and more. Run it first without "
+            "spectrum_energy_factor to get the reduced frequency, read F_T from Figure H.3.4 of the code and "
+            "run it again. The torque goes into load case 3 of mechanical/L-4208. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4211": {
+        "group": "wind-gb",
+        "slug": "l-4211-building-wind-loads",
+        "guidance": (
+            "Use this to get the wind forces of a whole building in China in one run, ready for the frame "
+            "model. The forces of all floors are in the message floor_forces. A plain rectangular tall "
+            "building has a shape coefficient of about 1.3 (JGJ 3). Single steps are in mechanical/L-4201 "
+            "and L-4005. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-8115": {
+        "group": "seismic-gb",
+        "slug": "l-8115-base-shear-complete",
+        "guidance": (
+            "Use this for regular buildings up to 40 m in China when you want the whole base shear method in "
+            "one run: from site data and storey table to forces, shears and drifts. The single steps are in "
+            "mechanical/L-8003, L-8004, L-8005 and L-8101. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-9004": {
+        "group": "load-dynamics",
+        "slug": "l-9004-shear-building-modes",
+        "guidance": (
+            "Use this for the periods of a frame building before a full model exists, and as input for a "
+            "modal response spectrum analysis: combine the modes with mechanical/L-9010. Take at least the "
+            "number of modes in modes_for_90_percent. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-9007": {
+        "group": "load-dynamics",
+        "slug": "l-9007-record-response-spectrum",
+        "guidance": (
+            "Use this to compare a recorded or artificial earthquake with a design spectrum at one period. "
+            "Run it at several periods for the whole curve. For rules on choosing records in China see "
+            "mechanical/L-8117. It is part of the hosted service."
+        ),
+    },
     "mechanical/L-1002": {
         "group": "load-basis",
         "slug": "l-1002-en-consequence-class",
