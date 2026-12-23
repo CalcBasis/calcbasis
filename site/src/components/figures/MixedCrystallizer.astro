@@ -1,0 +1,16 @@
+---
+/** A stirred crystallizer. Slots: F (feed), W (vapour), q (heat out), Q (slurry), V (volume), C (crystals), L (liquor or size), tP (temperature). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Section through a stirred crystallizer: solution enters, crystals of all sizes float in the vessel, slurry leaves.">
+  <Defs />
+  <path d="M140 60 V220 A70 30 0 0 0 280 220 V60" fill="#cfe3ee" /><rect x="138" y="58" width="144" height="34" fill="#fff" /><path d="M140 40 V220 A70 30 0 0 0 280 220 V40" stroke="#14232b" stroke-width="2.5" fill="none" /><line x1="140" y1="92" x2="280" y2="92" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M210 20 V196" stroke="#14232b" stroke-width="2.5" fill="none" /><path d="M180 196 L240 206 M180 206 L240 196" stroke="#14232b" stroke-width="2.5" fill="none" />
+  <g fill="#fff" stroke="#14232b" stroke-width="1">{[[156, 120, 4], [178, 108, 6], [160, 152, 8], [190, 140, 4], [174, 180, 6], [152, 206, 9], [196, 226, 7], [232, 112, 8], [258, 126, 4], [236, 150, 5], [262, 164, 9], [246, 182, 4], [262, 212, 6], [230, 232, 9], [188, 168, 3], [226, 172, 3], [268, 142, 3], [168, 230, 5]].map(([x, y, r]) => <rect x={x - r} y={y - r} width={2 * r} height={2 * r} transform={`rotate(${x * 7 % 90} ${x} ${y})`} />)}</g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="60" y1="76" x2="138" y2="76" marker-end="url(#ah)" /><path d="M282 214 H360" marker-end="url(#ah)" />{l.W && <line x1="250" y1="54" x2="250" y2="18" marker-end="url(#ah)" />}</g>
+  {l.q && <line x1="138" y1="170" x2="76" y2="170" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.F} x={66} y={68} /><Sym s={l.W} x={260} y={30} /><Sym s={l.q} x={84} y={162} /><Sym s={l.Q} x={318} y={206} /><Sym s={l.C} x={300} y={206} /><Sym s={l.L} x={334} y={206} /><Sym s={l.V} x={292} y={120} /><Sym s={l.tP} x={292} y={150} /></g>
+</svg>

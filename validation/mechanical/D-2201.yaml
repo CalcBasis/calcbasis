@@ -1,0 +1,118 @@
+calculation: mechanical/D-2201
+cases:
+- id: D-2201-V1
+  title: Condensate flash
+  kind: cross_check
+  source: 'IAPWS-IF97: 20 kPa boils at 60.0586 °C; f = 4 x drop/latent heat.'
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_temperature: 100 degC
+    absolute_pressure: 20 kPa
+    feed_heat: 4000 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      liquid_temperature:
+        value: 60.0586427
+        unit: degC
+        rel_tol: 1.0e-06
+      flashed_share:
+        value: 0.0677676334
+        unit: '1'
+        rel_tol: 1.0e-05
+      vapor_flow:
+        value: 677.676334
+        unit: kg/h
+        rel_tol: 1.0e-05
+      liquid_flow:
+        value: 9322.32367
+        unit: kg/h
+        rel_tol: 1.0e-05
+      recoverable_heat:
+        value: 443.792859
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-2201-V2
+  title: Brine with rise and approach
+  kind: cross_check
+  source: 4 °C of boiling point rise and 2 °C of approach.
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_temperature: 100 degC
+    absolute_pressure: 20 kPa
+    feed_heat: 4000 J/(kg*K)
+    boiling_point_rise: 4 delta_degC
+    approach: 2 delta_degC
+    feed_fraction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      liquid_temperature:
+        value: 66.0586427
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature:
+        value: 60.0586427
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_drop:
+        value: 33.9413573
+        unit: delta_degC
+        rel_tol: 1.0e-05
+      flashed_share:
+        value: 0.0579161381
+        unit: '1'
+        rel_tol: 1.0e-05
+      liquid_fraction:
+        value: 0.106147663
+        unit: '1'
+        rel_tol: 1.0e-05
+      concentration_ratio:
+        value: 1.06147663
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-2201-X1
+  title: Against the enthalpy balance of water
+  kind: cross_check
+  source: 'IAPWS-IF97: f = (h_100 - h'')/(h'''' - h''). The mean specific heat of water is taken between the two temperatures.'
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_temperature: 100 degC
+    absolute_pressure: 20 kPa
+    feed_heat: 4198.6409 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      flashed_share:
+        value: 0.0711329893
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-2201-B1
+  title: Just above the boiling point
+  kind: boundary
+  source: 0.001 °C flashes almost nothing.
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_temperature: 60.0596426601 degC
+    absolute_pressure: 20 kPa
+    feed_heat: 4000 J/(kg*K)
+  expect:
+    results:
+      temperature_drop:
+        value: 0.001
+        unit: delta_degC
+        rel_tol: 0.001
+      flashed_share:
+        value: 1.69667828e-06
+        unit: '1'
+        rel_tol: 0.001
+- id: D-2201-R1
+  title: Feed too cold
+  kind: reject
+  source: 60 °C is at the boiling point of 20 kPa.
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_temperature: 60 degC
+    absolute_pressure: 20 kPa
+    feed_heat: 4000 J/(kg*K)
+  expect_error: out_of_scope

@@ -1,0 +1,154 @@
+calculation: mechanical/D-3201
+cases:
+- id: D-3201-P1
+  title: Growth of 0.1 µm/s and 1000 s
+  kind: published
+  source: 'Abbott, MSMPR page: the median size is 3.67 x 100 µm.'
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    population_density: 1e14 1/m**4
+  expect:
+    no_warnings: true
+    results:
+      median_size:
+        value: 367.0
+        unit: um
+        rel_tol: 0.001
+- id: D-3201-V1
+  title: Moments by integration
+  kind: hand_calculation
+  source: G τ = 0.1 mm, n_0 = 1e14 per m⁴; Simpson's rule over n(L) for number, area and volume.
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    population_density: 1e14 1/m**4
+    size: 250 um
+  expect:
+    no_warnings: true
+    results:
+      crystal_number:
+        value: 10000000000.0
+        unit: 1/m**3
+        rel_tol: 1.0e-06
+      crystal_area:
+        value: 628.318531
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      magma_density_result:
+        value: 62.8318531
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      nucleation:
+        value: 10000000.0
+        unit: 1/(m**3*s)
+        rel_tol: 1.0e-06
+      mean_size:
+        value: 400.0
+        unit: um
+        rel_tol: 1.0e-06
+      dominant_size:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-06
+      mass_below_size:
+        value: 0.242423867
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3201-V2
+  title: Volume for a production
+  kind: hand_calculation
+  source: Magma 62.8319 kg/m³ from the nucleation rate; 1000 kg/h take V = 1000/M_T x τ.
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    nucleation_rate: 1e7 1/(m**3*s)
+    production: 1000 kg/h
+  expect:
+    no_warnings: true
+    results:
+      nuclei_density:
+        value: 100000000000000.0
+        unit: 1/m**4
+        rel_tol: 1.0e-06
+      slurry_flow:
+        value: 15.9154943
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      crystallizer_volume:
+        value: 4.42097064
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: D-3201-V3
+  title: Cubes from the magma density
+  kind: hand_calculation
+  source: n_0 = M_T/(6 ρ (Gτ)⁴), A = 12 n_0 (Gτ)³.
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    magma_density: 300 kg/m**3
+    volume_factor: 1
+    area_factor: 6
+  expect:
+    no_warnings: true
+    results:
+      nuclei_density:
+        value: 250000000000000.0
+        unit: 1/m**4
+        rel_tol: 1.0e-06
+      crystal_area:
+        value: 3000.0
+        unit: m**2/m**3
+        rel_tol: 1.0e-06
+      volume_share:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3201-V4
+  title: Too dense
+  kind: hand_calculation
+  source: 900/2000 = 0.45.
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    magma_density: 900 kg/m**3
+  expect:
+    warnings:
+    - dense_slurry
+    results:
+      volume_share:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3201-B1
+  title: Very small size
+  kind: boundary
+  source: 'Series: x⁴/24 at x = 0.001.'
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    population_density: 1e14 1/m**4
+    size: 0.1 um
+  expect:
+    results:
+      mass_below_size:
+        value: 4.16666667e-14
+        unit: '1'
+        rel_tol: 0.001
+- id: D-3201-R1
+  title: Two rates
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    growth_rate: 360 um/h
+    residence_time: 0.277777777778 h
+    crystal_density: 2000 kg/m**3
+    population_density: 1e14 1/m**4
+    magma_density: 300 kg/m**3
+  expect_error: invalid_value

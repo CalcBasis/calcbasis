@@ -1,0 +1,182 @@
+calculation: mechanical/D-2101
+cases:
+- id: D-2101-V1
+  title: Three effects without a rise
+  kind: hand_calculation
+  source: Σ1/U = 1.66667/1000, so 13.8, 20.7 and 34.5 °C.
+  inputs:
+    steam_temperature: 121 degC
+    condenser_temperature: 52 degC
+    coefficient_1: 3000 W/(m**2*K)
+    coefficient_2: 2000 W/(m**2*K)
+    coefficient_3: 1200 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      difference_1:
+        value: 13.8
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      difference_2:
+        value: 20.7
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      difference_3:
+        value: 34.5
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      solution_temperature_1:
+        value: 107.2
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_temperature_2:
+        value: 86.5
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_temperature_3:
+        value: 52.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 41.4
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+      effects:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2101-V2
+  title: With boiling point rises
+  kind: hand_calculation
+  source: '9 °C of rises leave 60 °C: 12, 18 and 30 °C.'
+  inputs:
+    steam_temperature: 121 degC
+    condenser_temperature: 52 degC
+    coefficient_1: 3000 W/(m**2*K)
+    coefficient_2: 2000 W/(m**2*K)
+    coefficient_3: 1200 W/(m**2*K)
+    boiling_point_rise_1: 1 delta_degC
+    boiling_point_rise_2: 2 delta_degC
+    boiling_point_rise_3: 6 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      useful_difference:
+        value: 60.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      difference_1:
+        value: 12.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      solution_temperature_1:
+        value: 109.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature_1:
+        value: 108.0
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_temperature_2:
+        value: 90.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature_2:
+        value: 88.0
+        unit: degC
+        rel_tol: 1.0e-06
+      solution_temperature_3:
+        value: 58.0
+        unit: degC
+        rel_tol: 1.0e-06
+      vapor_temperature_3:
+        value: 52.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-2101-V3
+  title: Five effects
+  kind: hand_calculation
+  source: '30 °C over five equal effects: 6 °C each.'
+  inputs:
+    steam_temperature: 90 degC
+    condenser_temperature: 60 degC
+    coefficient_1: 1500 W/(m**2*K)
+    coefficient_2: 1500 W/(m**2*K)
+    coefficient_3: 1500 W/(m**2*K)
+    coefficient_4: 1500 W/(m**2*K)
+    coefficient_5: 1500 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      difference_5:
+        value: 6.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      vapor_temperature_4:
+        value: 66.0
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 9.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: D-2101-B1
+  title: One effect
+  kind: boundary
+  source: It takes the whole difference.
+  inputs:
+    steam_temperature: 121 degC
+    condenser_temperature: 52 degC
+    coefficient_1: 3000 W/(m**2*K)
+  expect:
+    results:
+      difference_1:
+        value: 69.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 207.0
+        unit: kW/m**2
+        rel_tol: 1.0e-06
+- id: D-2101-V4
+  title: Little left
+  kind: hand_calculation
+  source: 12 °C over three equal effects.
+  inputs:
+    steam_temperature: 64 degC
+    condenser_temperature: 52 degC
+    coefficient_1: 1500 W/(m**2*K)
+    coefficient_2: 1500 W/(m**2*K)
+    coefficient_3: 1500 W/(m**2*K)
+  expect:
+    warnings:
+    - small_difference
+    results:
+      difference_2:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: D-2101-R1
+  title: Rises eat the difference
+  kind: reject
+  source: Three times 25 °C are more than 69 °C.
+  inputs:
+    steam_temperature: 121 degC
+    condenser_temperature: 52 degC
+    coefficient_1: 3000 W/(m**2*K)
+    coefficient_2: 2000 W/(m**2*K)
+    coefficient_3: 1200 W/(m**2*K)
+    boiling_point_rise_1: 25 delta_degC
+    boiling_point_rise_2: 25 delta_degC
+    boiling_point_rise_3: 25 delta_degC
+  expect_error: out_of_scope
+- id: D-2101-R2
+  title: Gap between effects
+  kind: reject
+  source: Effect 2 is missing.
+  inputs:
+    steam_temperature: 121 degC
+    condenser_temperature: 52 degC
+    coefficient_1: 3000 W/(m**2*K)
+    coefficient_3: 1200 W/(m**2*K)
+  expect_error: missing_input

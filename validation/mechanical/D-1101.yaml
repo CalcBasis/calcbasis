@@ -1,0 +1,104 @@
+calculation: mechanical/D-1101
+cases:
+- id: D-1101-P1
+  title: Potatoes from 80 to 10 %
+  kind: published
+  source: 'INFLIBNET, module 16, dryer example: 100 kg lose 77.8 kg of water; 22.2 kg are left.'
+  inputs:
+    basis: wet
+    moisture: 80 percent
+    final_moisture: 10 percent
+    wet_mass: 100 kg
+  expect:
+    no_warnings: true
+    results:
+      water_removed:
+        value: 77.8
+        unit: kg
+        rel_tol: 0.0005
+      final_mass:
+        value: 22.2
+        unit: kg
+        rel_tol: 0.002
+      dry_solid:
+        value: 20.0
+        unit: kg
+        rel_tol: 1.0e-06
+      dry_basis:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_dry_basis:
+        value: 0.111111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_loss:
+        value: 0.777777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1101-V1
+  title: Dry basis
+  kind: hand_calculation
+  source: X = 0.5 is 1/3 on wet basis; 150 kg hold 100 kg of dry solid.
+  inputs:
+    basis: dry
+    moisture: 0.5
+    final_moisture: 0.1
+    wet_mass: 150 kg
+  expect:
+    no_warnings: true
+    results:
+      wet_basis:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_wet_basis:
+        value: 0.0909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_removed:
+        value: 40.0
+        unit: kg
+        rel_tol: 1.0e-06
+      final_mass:
+        value: 110.0
+        unit: kg
+        rel_tol: 1.0e-06
+      removed_per_solid:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1101-B1
+  title: Only a conversion
+  kind: boundary
+  source: 150 % on dry basis is 60 % on wet basis.
+  inputs:
+    basis: dry
+    moisture: 150 percent
+  expect:
+    results:
+      wet_basis:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      dry_basis:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1101-R1
+  title: Moisture rises
+  kind: reject
+  source: The two values are swapped.
+  inputs:
+    basis: wet
+    moisture: 0.1
+    final_moisture: 0.2
+  expect_error: invalid_value
+- id: D-1101-R2
+  title: 150 % on wet basis
+  kind: reject
+  source: Not possible.
+  inputs:
+    basis: wet
+    moisture: 1.5
+  expect_error: out_of_scope

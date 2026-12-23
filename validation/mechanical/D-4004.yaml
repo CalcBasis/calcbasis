@@ -1,0 +1,139 @@
+calculation: mechanical/D-4004
+cases:
+- id: D-4004-P1
+  title: Constant rate only
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.6-2: 21.5 kg/m², from 0.38 to 0.25 at 1.51 kg/(m² h): 1.85 h. The critical
+    moisture is below 0.25.'
+  inputs:
+    dry_solid: 21.5 kg
+    area: 1 m**2
+    constant_rate: 1.51 kg/(m**2*h)
+    initial_moisture: 0.38
+    final_moisture: 0.25
+    critical_moisture: 0.195
+  expect:
+    no_warnings: true
+    results:
+      total_time:
+        value: 1.85
+        unit: h
+        rel_tol: 0.002
+      falling_time:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+- id: D-4004-P2
+  title: Falling rate only
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.7-2: 399 kg, 18.58 m², from the critical moisture 0.195 to 0.040 at
+    1.51 kg/(m² h): 4.39 h.'
+  inputs:
+    dry_solid: 399 kg
+    area: 18.58 m**2
+    constant_rate: 1.51 kg/(m**2*h)
+    initial_moisture: 0.195
+    final_moisture: 0.04
+    critical_moisture: 0.195
+  expect:
+    warnings:
+    - no_constant_period
+    results:
+      total_time:
+        value: 4.39
+        unit: h
+        rel_tol: 0.002
+- id: D-4004-P3
+  title: Both periods
+  kind: published
+  source: 'INFLIBNET, module 16, example 16.2: 40 to 4 % with a critical moisture of 15 % and an equilibrium of 2 %, all
+    on dry basis; 3.15 h. The load over the rate is 6.39 h.'
+  inputs:
+    dry_solid: 6.39 kg
+    area: 1 m**2
+    constant_rate: 1 kg/(m**2*h)
+    initial_moisture: 0.4
+    final_moisture: 0.04
+    critical_moisture: 0.15
+    equilibrium_moisture: 0.02
+  expect:
+    no_warnings: true
+    results:
+      total_time:
+        value: 3.15
+        unit: h
+        rel_tol: 0.003
+- id: D-4004-V1
+  title: By integration over the drying curve
+  kind: hand_calculation
+  source: '100 kg on 10 m² at 2 kg/(m² h), 0.5 to 0.1, critical 0.2, equilibrium 0.05: Simpson''s rule for dX/R.'
+  inputs:
+    dry_solid: 100 kg
+    area: 10 m**2
+    constant_rate: 2 kg/(m**2*h)
+    initial_moisture: 0.5
+    final_moisture: 0.1
+    critical_moisture: 0.2
+    equilibrium_moisture: 0.05
+  expect:
+    no_warnings: true
+    results:
+      total_time:
+        value: 2.32395922
+        unit: h
+        rel_tol: 1.0e-06
+      constant_time:
+        value: 1.5
+        unit: h
+        rel_tol: 1.0e-06
+      final_rate:
+        value: 0.666666667
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      mean_rate:
+        value: 1.7212006
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      water_removed:
+        value: 40.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-4004-B1
+  title: Ends at the critical moisture
+  kind: boundary
+  source: No falling rate.
+  inputs:
+    dry_solid: 100 kg
+    area: 10 m**2
+    constant_rate: 2 kg/(m**2*h)
+    initial_moisture: 0.5
+    final_moisture: 0.2
+    critical_moisture: 0.2
+    equilibrium_moisture: 0.05
+  expect:
+    results:
+      falling_time:
+        value: 0.0
+        unit: h
+        abs_tol: 1.0e-09
+      total_time:
+        value: 1.5
+        unit: h
+        rel_tol: 1.0e-06
+      final_rate:
+        value: 2.0
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+- id: D-4004-R1
+  title: Drier than equilibrium
+  kind: reject
+  source: Not possible in this air.
+  inputs:
+    dry_solid: 100 kg
+    area: 10 m**2
+    constant_rate: 2 kg/(m**2*h)
+    initial_moisture: 0.5
+    final_moisture: 0.04
+    critical_moisture: 0.2
+    equilibrium_moisture: 0.05
+  expect_error: invalid_value

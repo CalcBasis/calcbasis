@@ -13,6 +13,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     steel,
     tanks,
     threaded,
+    unitops,
     vessels,
     welds,
 )
