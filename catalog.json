@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2175,
+    "available": 2180,
     "hosted": 294,
     "planned": 0
   },
@@ -260735,6 +260735,1600 @@
         }
       ],
       "featured_case": "G-7659-V1"
+    },
+    {
+      "id": "mechanical/G-7660",
+      "name": "Impact damage of a steel bridge member: damage angle, curvature and strain limit",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Damage angle, radius of curvature and largest strain of a bent steel member from field offsets, compared with the limit of 100 yield strains for heat straightening.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Depth of the element in the plane of the bend, such as the flange width for a sideways bend.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rise_left",
+          "description": "Change of the offset over the straight part to the left of the damage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_1"
+        },
+        {
+          "name": "run_left",
+          "description": "Length over which the left change is measured.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_1"
+        },
+        {
+          "name": "rise_right",
+          "description": "Change of the offset over the straight part to the right of the damage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_2"
+        },
+        {
+          "name": "run_right",
+          "description": "Length over which the right change is measured.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_2"
+        },
+        {
+          "name": "offset_before",
+          "description": "Offset one step before the sharpest point of the bend.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_a",
+          "unit": "mm",
+          "symbol_latex": "y_{a}"
+        },
+        {
+          "name": "offset_middle",
+          "description": "Offset at the sharpest point of the bend.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_b",
+          "unit": "mm",
+          "symbol_latex": "y_{b}"
+        },
+        {
+          "name": "offset_after",
+          "description": "Offset one step after the sharpest point of the bend.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_c",
+          "unit": "mm",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "spacing",
+          "description": "Step between the three offsets.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "zone_chord",
+          "description": "Chord length of the bent zone. It gives an average radius when the three offsets are missing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{d}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "damage_angle",
+          "description": "Angle between the straight parts on both sides of the damage.",
+          "unit": "deg",
+          "symbol": "φ_d",
+          "symbol_latex": "\\varphi_{d}"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of curvature.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Largest strain over the yield strain.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "utilization",
+          "description": "Strain ratio over the limit of 100.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "shortening",
+          "description": "Expected shortening of the member after straightening, for damage up to 24 degrees.",
+          "unit": "mm",
+          "symbol": "S",
+          "symbol_latex": "S"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_strain",
+          "description": "Largest strain at the edge of the element.",
+          "unit": "1",
+          "symbol": "ε_max",
+          "symbol_latex": "\\varepsilon_{max}"
+        },
+        {
+          "name": "yield_radius",
+          "description": "Radius at which the edge starts to yield.",
+          "unit": "mm",
+          "symbol": "R_y",
+          "symbol_latex": "R_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ_d = atan(r_1/L_1) + atan(r_2/L_2)",
+          "latex": "\\varphi_d = \\arctan \\frac{r_1}{L_1} + \\arctan \\frac{r_2}{L_2}"
+        },
+        {
+          "text": "1/R = |y_a − 2·y_b + y_c|/s²",
+          "latex": "\\frac{1}{R} = \\frac{\\left| y_a - 2 y_b + y_c \\right|}{s^2}"
+        },
+        {
+          "text": "R = c_d/(2·sin(φ_d/2)), average radius",
+          "latex": "R = \\frac{c_d}{2 \\sin(\\varphi_d / 2)} \\quad \\text{(average)}"
+        },
+        {
+          "text": "ε_max = D/(2·R); R_y = E·D/(2·F_y)",
+          "latex": "\\varepsilon_{max} = \\frac{D}{2R}, \\quad R_y = \\frac{E D}{2 F_y}"
+        },
+        {
+          "text": "μ = R_y/R; η = μ/100",
+          "latex": "\\mu = \\frac{R_y}{R}, \\quad \\eta = \\frac{\\mu}{100}"
+        },
+        {
+          "text": "S = 0.005·D·φ_d, with φ_d in degrees, up to 24°",
+          "latex": "S = 0.005 D \\varphi_d \\quad (\\varphi_d \\text{ in degrees},\\ \\le 24°)"
+        }
+      ],
+      "assumptions": [
+        "The section is symmetric about the bending axis, so the edge lies at half the depth.",
+        "Plane sections. The offsets are measured from a straight line along the member."
+      ],
+      "limitations": [
+        "The average radius hides a sharper bend. Use the three offsets at the sharpest point where possible.",
+        "Cracks, gouges, local bulges and twisting need their own inspection.",
+        "The manual advises against straightening the same place more than twice.",
+        "The manual is from 1998. Check the current rules of the bridge owner and of AASHTO for heat straightening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 3 and Eq. 4.2",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42045",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 3.1 to 3.9 with Example 3.1, and the shortening of straightened plates."
+        }
+      ],
+      "related": [
+        "mechanical/G-7661",
+        "mechanical/G-7664"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7660.yaml"
+      },
+      "name_zh": "钢梁撞击损伤评估：损伤角、曲率半径与热矫正应变限值",
+      "keywords": [
+        "heat straightening damage assessment",
+        "impact damaged steel girder degree of damage",
+        "strain ratio 100 times yield strain repair limit",
+        "radius of curvature from offsets bent flange",
+        "钢梁 撞击 损伤 评估",
+        "热矫正 应变 限值 100倍屈服应变",
+        "弯曲 损伤角 曲率半径 测量"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7660-impact-damage-strain",
+      "guidance": "Measure the straight parts on both sides first. Then take three offsets at the sharpest point of the bend.",
+      "updated": "2026-12-23T05:26:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7660-V1"
+    },
+    {
+      "id": "mechanical/G-7661",
+      "name": "Plastic rotation per vee heat and number of heats (heat straightening)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Expected straightening angle of one vee heat in a plate, beam, channel or angle from the vee angle, the jacking ratio and the temperature, and the number of heats for a given damage.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vee_angle",
+          "description": "Angle of the vee heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "jacking_ratio",
+          "description": "Moment from the jacks over the plastic moment of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Largest ratio of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "temperature",
+          "description": "Heating temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "degC",
+          "range": {
+            "hard_min": 390.0,
+            "hard_min_exclusive": false,
+            "hard_max": 650.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 650.0,
+            "reason": "Limit for carbon and low alloy steel.",
+            "unit": "degC"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "section",
+          "description": "'plate' for a flat plate, 'beam_or_channel' for these shapes, 'angle' for an angle bent about the axis of one leg without sideways restraint.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "plate",
+            "beam_or_channel",
+            "angle"
+          ],
+          "default": {
+            "value": "plate",
+            "reason": "Basic case."
+          }
+        },
+        {
+          "name": "modulus_ratio",
+          "description": "Plastic over elastic section modulus about the bending axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the element with the vee heat: flange width for sideways bending of a beam, web depth for bending about the strong axis, leg length of an angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Width of the element that stands across the heated one: the beam depth for sideways bending, the flange width for strong axis bending, the other leg of an angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "stiffener_distance",
+          "description": "Distance from the tip of the vee to that element: half the flange width for sideways bending of a beam, the depth for strong axis bending, zero for an angle with the tip at the heel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial compressive stress over the allowable compressive stress of a loaded column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.9,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No axial load.",
+            "unit": "1"
+          },
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "damage_angle",
+          "description": "Damage angle to remove at this place.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_d",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rotation",
+          "description": "Expected rotation of one heat.",
+          "unit": "deg",
+          "symbol": "φ_p",
+          "symbol_latex": "\\varphi_{p}"
+        },
+        {
+          "name": "rotation_mrad",
+          "description": "Expected rotation of one heat in milliradians.",
+          "unit": "1",
+          "symbol": "φ_m",
+          "symbol_latex": "\\varphi_{m}"
+        },
+        {
+          "name": "heats",
+          "description": "Number of heats, rounded up.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "heats_exact",
+          "description": "Number of heats before rounding.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "basic_rotation",
+          "description": "Basic rotation of a plate in milliradians.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\phi_b"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor for the jacking force.",
+          "unit": "1",
+          "symbol": "F_l",
+          "symbol_latex": "F_l"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Factor for the shape.",
+          "unit": "1",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "stress_factor",
+          "description": "Factor for the stress distribution and the axial load.",
+          "unit": "1",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Factor for the temperature.",
+          "unit": "1",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ_p = F_l·F_s·F_a·F_t·φ_b; φ_b = 0.0147·sin(θ/3)",
+          "latex": "\\varphi_p = F_l F_s F_a F_t \\varphi_b, \\quad \\varphi_b = 0.0147 \\sin \\frac{\\theta}{3}"
+        },
+        {
+          "text": "F_l = 0.6 + 2·k",
+          "latex": "F_l = 0.6 + 2k"
+        },
+        {
+          "text": "F_s = 1 + b_s·d_s/(2·d²)",
+          "latex": "F_s = 1 + \\frac{b_s d_s}{2 d^2}"
+        },
+        {
+          "text": "F_a = (1 − 2·(1 − 2·Z_r/3)·k)·(1 − f_r)",
+          "latex": "F_a = \\left[ 1 - 2 \\left( 1 - \\frac{2}{3} Z_r \\right) k \\right] (1 - f_r)"
+        },
+        {
+          "text": "Z_r = 1.5 (plate), z (beam or channel), F_s·z (angle)",
+          "latex": "Z_r = 1.5 \\text{ (plate)}, \\quad z \\text{ (beam, channel)}, \\quad F_s z \\text{ (angle)}"
+        },
+        {
+          "text": "F_t = 0.5 + 0.00225·(C − 427) ≤ 1, with C in °C",
+          "latex": "F_t = 0.5 + 0.00225 (C - 427) \\le 1"
+        },
+        {
+          "text": "n = φ_d/φ_p, rounded up",
+          "latex": "n = \\left\\lceil \\frac{\\varphi_d}{\\varphi_p} \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "The vee covers at least three quarters of the width and the full thickness is heated.",
+        "Carbon steel with a yield strength of 230 to 345 MPa.",
+        "Every heat gives the same rotation."
+      ],
+      "limitations": [
+        "Single heats scatter widely: the manual shows variation coefficients of 0.16 to 0.39. The number of heats is an estimate.",
+        "The reduction for axial load rests on four tests.",
+        "Quenched and tempered steels must stay below 590 °C, and A709 grade 70W below 565 °C.",
+        "During the first two heats the manual halves the jacking force, unless the residual moments are known.",
+        "The manual advises against straightening the same place more than twice.",
+        "The manual is from 1998. Check the current rules of the bridge owner and of AASHTO for heat straightening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapters 5, 6 and 8",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42045",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 5.15 to 5.21, 6.1 to 6.14 and the stress factor for axial load, with Examples 5.1 and 6.1."
+        }
+      ],
+      "related": [
+        "mechanical/G-7660",
+        "mechanical/G-7662",
+        "mechanical/G-7664"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7661.yaml"
+      },
+      "name_zh": "钢构件 V 形热矫正：每次加热转角与加热次数",
+      "keywords": [
+        "heat straightening plastic rotation per heat",
+        "number of vee heats to straighten beam",
+        "vee angle jacking ratio temperature",
+        "flame straightening steel estimate",
+        "热矫正 V形加热 每次转角",
+        "火焰矫正 加热次数",
+        "钢梁 弯曲 修复 加热"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7661-vee-heat-rotation",
+      "guidance": "Start with section plate. For a rolled shape add the modulus ratio and the three dimensions.",
+      "updated": "2026-12-23T05:26:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7661-V1"
+    },
+    {
+      "id": "mechanical/G-7662",
+      "name": "Jacking force limit for heat straightening a composite girder flange",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest jacking force on the bent lower flange of a composite girder, with the part that the web carries to the deck, and the rotation of one heat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Depth of the girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the lower flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the lower flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "vee_angle",
+          "description": "Angle of the vee heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Largest moment in the flange over its plastic moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.3333333333333333,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3333333333333333,
+            "reason": "Limit of the manual for composite girders.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_f"
+        },
+        {
+          "name": "residual_moment",
+          "description": "Residual moment in the flange at the damage, counted positive when it adds to the jacking moment. Leave empty when unknown.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "moment_per_force",
+          "description": "Moment at the damage per unit of jacking force, from an elastic analysis of the flange between its diaphragms.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "j"
+        },
+        {
+          "name": "span",
+          "description": "Span of the flange as a simple beam with the jack in the middle. Used without moment_per_force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "damage_angle",
+          "description": "Damage angle to remove at this place.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_d",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "jacking_force",
+          "description": "Largest jacking force.",
+          "unit": "kN",
+          "symbol": "P_j",
+          "symbol_latex": "P_{j}"
+        },
+        {
+          "name": "first_heats_force",
+          "description": "Jacking force for the first two heats when the residual moment is unknown.",
+          "unit": "kN",
+          "symbol": "P_1",
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "rotation",
+          "description": "Expected rotation of one heat at the largest force.",
+          "unit": "deg",
+          "symbol": "φ_c",
+          "symbol_latex": "\\varphi_{c}"
+        },
+        {
+          "name": "rotation_mrad",
+          "description": "Expected rotation of one heat in milliradians.",
+          "unit": "1",
+          "symbol": "φ_m",
+          "symbol_latex": "\\varphi_{m}"
+        },
+        {
+          "name": "heats",
+          "description": "Number of heats at the largest force, rounded up.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "jacking_moment",
+          "description": "Moment of the jacking force as if the flange stood alone.",
+          "unit": "kN*m",
+          "symbol": "M_j",
+          "symbol_latex": "M_j"
+        },
+        {
+          "name": "flange_moment",
+          "description": "Part of the moment that acts in the flange.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment of the flange about its strong axis.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "distribution_factor",
+          "description": "Share of the jacking moment that acts in the flange.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "Factor for the stiffness of the web.",
+          "unit": "1",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_p = F_y·b_f²·t_f/4",
+          "latex": "M_p = \\frac{F_y b_f^2 t_f}{4}"
+        },
+        {
+          "text": "γ = (d/t_w)·(15 + 2.75·d/t_w)/10000 ≤ 1",
+          "latex": "\\gamma = \\frac{d/t_w}{10000} \\left( 15 + 2.75 \\frac{d}{t_w} \\right) \\le 1"
+        },
+        {
+          "text": "M_f = k_f·M_p − M_r; M_j = M_f/γ",
+          "latex": "M_f = k_f M_p - M_r, \\quad M_j = \\frac{M_f}{\\gamma}"
+        },
+        {
+          "text": "P_j = M_j/j; j = L/4 without an analysis",
+          "latex": "P_j = \\frac{M_j}{j}, \\quad j = \\frac{L}{4} \\text{ without an analysis}"
+        },
+        {
+          "text": "P_1 = P_j/2 (first two heats, residual moment unknown)",
+          "latex": "P_1 = \\frac{P_j}{2} \\quad \\text{(first two heats)}"
+        },
+        {
+          "text": "φ_c = (d/(46·t_w))²·(0.6 + 2·M_f/M_p)·0.0147·sin(θ/3)",
+          "latex": "\\varphi_c = \\left( \\frac{d}{46 t_w} \\right)^2 \\left( 0.6 + 2 \\frac{M_f}{M_p} \\right) 0.0147 \\sin \\frac{\\theta}{3}"
+        },
+        {
+          "text": "n = φ_d/φ_c, rounded up",
+          "latex": "n = \\left\\lceil \\frac{\\varphi_d}{\\varphi_c} \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "The deck holds the upper flange. The web gets a line heat together with each vee heat in the flange.",
+        "Heating at 650 °C. The flange never takes more than the whole jacking moment."
+      ],
+      "limitations": [
+        "The web factors are curve fits to three girders and are rough outside them.",
+        "Diaphragms next to the damage must be loosened or modelled in the elastic analysis.",
+        "Too much jacking can crack the heated flange. Use jacks with a gauge.",
+        "The manual advises against straightening the same place more than twice.",
+        "The manual is from 1998. Check the current rules of the bridge owner and of AASHTO for heat straightening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 7",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42045",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 7.1 to 7.25 with Example 7.1."
+        }
+      ],
+      "related": [
+        "mechanical/G-7661",
+        "mechanical/G-7663",
+        "mechanical/G-7660"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7662.yaml"
+      },
+      "name_zh": "组合梁下翼缘热矫正顶推力限值",
+      "keywords": [
+        "heat straightening composite girder jacking force",
+        "impact damaged bottom flange repair jacking limit",
+        "web stiffness reduction factor lower flange",
+        "residual moment impact girder one third plastic moment",
+        "组合梁 下翼缘 撞击 热矫正 顶推力",
+        "车辆撞击 钢梁 修复 千斤顶",
+        "热矫正 顶推力 限值"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7662-composite-girder-jacking",
+      "guidance": "Take the moment per force from an elastic analysis of the flange between its diaphragms.",
+      "updated": "2026-12-23T05:26:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7662-V1"
+    },
+    {
+      "id": "mechanical/G-7663",
+      "name": "Jacking force to heat straighten a steel column under axial load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Jacking force that cancels the moment of the axial load on the bent column and adds the wanted straightening moment, with the stresses at the vee heat.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length of the column between its pinned ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from one end to the damage, where the jack acts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment of the column about the bending axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_p",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "jacking_ratio",
+          "description": "Wanted moment at the damage over the plastic moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Largest ratio of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial compression during the work.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "deflection",
+          "description": "Present sideways deflection at the damage.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "area",
+          "description": "Cross section area, for the stresses.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus about the bending axis, for the stresses.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "cm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^3"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "jacking_force",
+          "description": "Jacking force to apply.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "straightening_force",
+          "description": "Part that makes the straightening moment.",
+          "unit": "kN",
+          "symbol": "P_j",
+          "symbol_latex": "P_{j}"
+        },
+        {
+          "name": "balancing_force",
+          "description": "Part that cancels the moment of the axial load.",
+          "unit": "kN",
+          "symbol": "P_ec",
+          "symbol_latex": "P_{\\mathrm{ec}}"
+        },
+        {
+          "name": "open_end_stress",
+          "description": "Stress at the open end of the vee with the jack, compression positive.",
+          "unit": "MPa",
+          "symbol": "σ_o",
+          "symbol_latex": "\\sigma_o"
+        },
+        {
+          "name": "tip_stress",
+          "description": "Stress at the tip of the vee with the jack, compression positive.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "idle_stress",
+          "description": "Stress at the open end of the vee without the jack, compression positive.",
+          "unit": "MPa",
+          "symbol": "σ_i",
+          "symbol_latex": "\\sigma_i"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "eccentric_moment",
+          "description": "Moment of the axial load at the damage.",
+          "unit": "kN*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "That moment over the plastic moment.",
+          "unit": "1",
+          "symbol": "k_e",
+          "symbol_latex": "k_{e}"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_a = P_j + P_ec",
+          "latex": "P_a = P_j + P_{ec}"
+        },
+        {
+          "text": "P_j = k·M_p·L/(a·b); b = L − a",
+          "latex": "P_j = \\frac{k M_p L}{a b}, \\quad b = L - a"
+        },
+        {
+          "text": "P_ec = P·e·L/(a·b)",
+          "latex": "P_{ec} = \\frac{P e L}{a b}"
+        },
+        {
+          "text": "σ_a = P/A; σ_o, σ_t = σ_a ± k·M_p/W",
+          "latex": "\\sigma_a = \\frac{P}{A}, \\quad \\sigma_{o,t} = \\sigma_a \\pm \\frac{k M_p}{W}"
+        },
+        {
+          "text": "σ_i = σ_a − P·e/W",
+          "latex": "\\sigma_i = \\sigma_a - \\frac{P e}{W}"
+        }
+      ],
+      "assumptions": [
+        "The column has pinned ends and bends in one plane. The axial force stays constant."
+      ],
+      "limitations": [
+        "Lower the jacking force after each heat, because the deflection becomes smaller.",
+        "The heated steel loses strength. Check the column for its load during heating, or shore it.",
+        "Buckling of the column between its supports is not checked.",
+        "The manual is from 1998. Check the current rules of the bridge owner and of AASHTO for heat straightening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 8",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42045",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 8.1 to 8.3, figure 8.4 and the worked case of the HP 12x53 column."
+        }
+      ],
+      "related": [
+        "mechanical/G-7661",
+        "mechanical/G-7660"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7663.yaml"
+      },
+      "name_zh": "带轴力钢柱热矫正顶推力",
+      "keywords": [
+        "heat straightening loaded column jacking force",
+        "P-delta moment damaged column repair",
+        "bent steel column under axial load straightening",
+        "beam column impact damage jacking",
+        "受压柱 热矫正 顶推力",
+        "弯曲 钢柱 带载 矫正",
+        "二阶弯矩 损伤柱 修复"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7663-loaded-column-jacking",
+      "guidance": "Repeat the calculation after each heat with the new deflection.",
+      "updated": "2026-12-23T05:26:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7663-V1"
+    },
+    {
+      "id": "mechanical/G-7664",
+      "name": "Vee heat layout and jacking deflection for heat straightening",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Opening of a vee heat, the largest vee angle for the plate width, the number of vees heated together, and the cold jacking deflection that marks the allowed jacking force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the plate or flange in the plane of the bend.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "vee_angle",
+          "description": "Angle of the vee heat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "Height of the vee over the plate width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.75,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Vee over the full width.",
+            "unit": "1"
+          },
+          "symbol_latex": "d_r"
+        },
+        {
+          "name": "yield_zone",
+          "description": "Length of the bent zone, for the number of vees.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_z"
+        },
+        {
+          "name": "span",
+          "description": "Distance between the supports of the element, with the jack in the middle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "support",
+          "description": "'simple' for free ends, 'fixed' for ends held against rotation.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simple",
+            "fixed"
+          ],
+          "default": {
+            "value": "simple",
+            "reason": "Simple span."
+          }
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Bending stress from the jack over the yield strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Limit of the manual.",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vee_opening",
+          "description": "Width of the vee at its open end.",
+          "unit": "mm",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "largest_angle",
+          "description": "Largest vee angle for this plate.",
+          "unit": "deg",
+          "symbol": "θ_max",
+          "symbol_latex": "\\theta_{max}"
+        },
+        {
+          "name": "jacking_deflection",
+          "description": "Deflection under the jack, measured cold, at the allowed stress.",
+          "unit": "mm",
+          "symbol": "δ_max",
+          "symbol_latex": "\\delta_{max}"
+        },
+        {
+          "name": "vees_at_once",
+          "description": "Largest number of vees heated at the same time.",
+          "unit": "1",
+          "symbol": "n_v",
+          "symbol_latex": "n_{v}"
+        },
+        {
+          "name": "opening_ratio",
+          "description": "Opening over the plate width.",
+          "unit": "1",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_opening",
+          "description": "Largest opening of the vee.",
+          "unit": "mm",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "vee_height",
+          "description": "Height of the vee.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "jacking_stress",
+          "description": "Bending stress from the jack.",
+          "unit": "MPa",
+          "symbol": "f_j",
+          "symbol_latex": "f_j"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h = d_r·W; V = 2·h·tan(θ/2)",
+          "latex": "h = d_r W, \\quad V = 2 h \\tan \\frac{\\theta}{2}"
+        },
+        {
+          "text": "V_max = min(W/2, 254 mm); θ_max = 2·atan(V_max/(2·h))",
+          "latex": "V_{max} = \\min \\left( \\frac{W}{2},\\ 254\\ \\text{mm} \\right), \\quad \\theta_{max} = 2 \\arctan \\frac{V_{max}}{2h}"
+        },
+        {
+          "text": "n_v = floor(L_z/W) + 1",
+          "latex": "n_v = \\left\\lfloor \\frac{L_z}{W} \\right\\rfloor + 1"
+        },
+        {
+          "text": "δ_max = k·F_y·L²/(12·E·W/2), simple ends",
+          "latex": "\\delta_{max} = \\frac{k F_y L^2}{12 E (W/2)} \\quad \\text{(simple ends)}"
+        },
+        {
+          "text": "δ_max = k·F_y·L²/(24·E·W/2), fixed ends",
+          "latex": "\\delta_{max} = \\frac{k F_y L^2}{24 E (W/2)} \\quad \\text{(fixed ends)}"
+        }
+      ],
+      "assumptions": [
+        "Elastic deflection of a uniform element that is symmetric about the bending axis, with one force in the middle.",
+        "Vees that are heated together stay at least one plate width apart."
+      ],
+      "limitations": [
+        "The deflection method leaves residual moments out. Use half the value for the first two heats.",
+        "A composite girder flange is held by its web: use the calculation for composite girders.",
+        "The opening limits are good practice from the manual, which gives 20 to 30 degrees as the usual angles.",
+        "The manual is from 1998. Check the current rules of the bridge owner and of AASHTO for heat straightening."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42045",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 3.10 and 3.13 to 3.16 with Example 3.2. The deflection is derived without the rounding of the manual."
+        }
+      ],
+      "related": [
+        "mechanical/G-7661",
+        "mechanical/G-7662"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7664.yaml"
+      },
+      "name_zh": "V 形热矫正加热区布置与顶推挠度控制",
+      "keywords": [
+        "vee heat geometry heat straightening",
+        "vee angle open end width plate",
+        "jacking deflection 50 percent of yield",
+        "spacing of simultaneous vee heats",
+        "V形加热 尺寸 角度",
+        "热矫正 顶推 挠度 控制",
+        "火焰矫正 三角形加热 宽度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7664-vee-heat-layout",
+      "guidance": "Enter the span to get the deflection that marks the allowed jacking force before heating.",
+      "updated": "2026-12-23T05:26:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7664-V1"
     },
     {
       "id": "mechanical/G-8001",
@@ -558695,7 +560289,7 @@
       "group": "tank-geometry",
       "slug": "t-1007-economic-proportions",
       "guidance": "Use this at the start of a project, when only the volume is known. A wide tank needs much bottom and roof, a high tank needs a thick shell. Give the prices of bottom, roof and ground as kilograms of finished shell steel for the same money. The price hardly changes near the best point, so choose a diameter that suits the plates and the site.",
-      "updated": "2026-12-23T05:19:21+00:00",
+      "updated": "2026-12-23T05:18:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -564460,7 +566054,7 @@
       "group": "tank-bottoms",
       "slug": "t-3008-hot-bottom-cycles",
       "guidance": "Use this for tanks that are heated again and again, for example for asphalt, sulfur or heavy fuel oil. The hot shell wants to grow and the bottom holds it back, so the corner bends each time the tank is filled and heated. If too few cycles come out, use butt-welded annular plates, a thinner annular plate or keep hot liquid in the tank.",
-      "updated": "2026-12-23T05:19:21+00:00",
+      "updated": "2026-12-23T05:18:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -571121,7 +572715,7 @@
       "group": "tank-floating-roofs",
       "slug": "t-4208-bleeder-vents",
       "guidance": "Use this for a floating roof that can come to rest on its legs. Below that level the space under the roof must breathe: air comes in while the tank empties, and air and vapour leave while it fills. Vents that are too small bend the deck or lift it. Enter the free area of the open vent from the drawing of the maker.",
-      "updated": "2026-12-23T05:19:21+00:00",
+      "updated": "2026-12-23T05:18:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -584053,7 +585647,7 @@
       "group": "tank-heat",
       "slug": "t-9103-cold-tank-boil-off",
       "guidance": "Use this for a first size of the insulation of a tank for LNG, ammonia, ethylene or liquid nitrogen, and for the gas that the compressor must take away. Heat always leaks in, and all of it boils liquid. Compare the three parts: a wide tank gets most heat through roof and bottom. Add heat from pumps and cold bridges as extra heat.",
-      "updated": "2026-12-23T05:19:21+00:00",
+      "updated": "2026-12-23T05:18:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -585012,7 +586606,7 @@
       "group": "silos",
       "slug": "t-9303-hopper-pressure",
       "guidance": "Use this for the cone or pyramid below a silo. Take the vertical pressure at the top of the hopper from the page on silo walls. Filling loads the bottom of the hopper most, emptying loads its top edge most, so check both. Smooth and steep walls carry the whole friction; a shallow hopper mobilizes only a part of it.",
-      "updated": "2026-12-23T05:19:21+00:00",
+      "updated": "2026-12-23T05:18:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
