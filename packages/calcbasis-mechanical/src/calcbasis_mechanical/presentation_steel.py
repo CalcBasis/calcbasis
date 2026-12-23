@@ -10742,4 +10742,73 @@ STEEL = {
             r"WS_v = 0.958\ \text{kPa} \cdot w \ \text{(0.020 kip/ft}^2\text{)}",
         ],
     },
+    "mechanical/G-7620": {
+        "group": "steel-plates",
+        "slug": "g-7620-tub-girder-distortion",
+        "featured_case": "G-7620-V1",
+        "guidance": (
+            "Run it once without the chart factors to get β·L_b and q, read C_t and C_w from the charts, then run it again. The stress from pure torsion comes from mechanical/G-5405."
+        ),
+        "formulas_latex": [
+            r"D_a = \frac{E_c t_a^3}{12 (1 - 0.2^2)}, \quad D_b = \frac{E t_b^3}{12 (1 - 0.3^2)}",
+            r"D_c = \frac{E I_s}{d}, \quad \text{or } \frac{E t_w^3}{12 (1 - 0.3^2)} \text{ without stiffeners}",
+            r"d_o = \frac{d \tanh (5.6 d / c)}{5.6 (d / c)(1 - 0.3^2)}",
+            r"v = \frac{\dfrac{(2a + b) a b c}{D_c} + \dfrac{b a^3}{D_a}}{(a + b) \left[ \dfrac{a^3}{D_a} + \dfrac{2c (a^2 + a b + b^2)}{D_c} + \dfrac{b^3}{D_b} \right]}",
+            r"\begin{aligned} \delta_1 = \frac{a b}{24 (a + b)} \Big\{ &\frac{c}{D_c} \left[ \frac{2 a b}{a + b} - v (2a + b) \right] \\ &+ \frac{a^2}{D_a} \left[ \frac{b}{a + b} - v \right] \Big\} \end{aligned}",
+            r"\beta = \left( \frac{1}{E I \delta_1} \right)^{1/4}",
+            r"\delta_b = \frac{2 (1 + a/b)}{\sqrt{1 + \left( \frac{a + b}{2h} \right)^2}} \, \delta_1",
+            r"q = \frac{E A_b \delta_b^2}{L_d L_b \delta_1}",
+            r"F_{db} = \frac{b v}{2S}, \quad F_{dt} = \frac{a}{2S} \left( \frac{b}{a + b} - v \right)",
+            r"\sigma_t = C_t \max(F_{db}, F_{dt}) \, \beta \, \frac{T_r}{2a}",
+            r"\sigma_{dw} = \frac{C_w y}{I \beta a} \, T_r",
+        ],
+    },
+    "mechanical/G-7621": {
+        "group": "steel-systems",
+        "slug": "g-7621-curved-single-girder",
+        "featured_case": "G-7621-V1",
+        "guidance": (
+            "Use this for a ramp or an erection stage with one box or tub girder in a curve. For several I-girders use mechanical/G-7615."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{L}{2R}, \quad m = q e_q, \quad T_0 = P e_P",
+            r"M_{max} = (q R^2 + m R) \left( \frac{1}{\cos \alpha} - 1 \right) + \frac{(P R + T_0) \tan \alpha}{2}",
+            r"\begin{aligned} T_{end} = \ &(q R^2 + m R) \tan \alpha - q R^2 \alpha \\ &+ \frac{P R + T_0}{2 \cos \alpha} - \frac{P R}{2} \end{aligned}",
+            r"R_v = \frac{q L + P}{2}",
+            r"R_o = \frac{R_v}{2} + \frac{T_{end}}{s}, \quad R_i = \frac{R_v}{2} - \frac{T_{end}}{s}",
+            r"M_0 = \frac{q L^2}{8} + \frac{P L}{4}",
+            r"T_{MR} = \frac{q L^3}{24 R} + \frac{P L^2}{16 R} + \frac{m L + T_0}{2}",
+        ],
+    },
+    "mechanical/G-7622": {
+        "group": "steel-systems",
+        "slug": "g-7622-bridge-live-load-deflection",
+        "featured_case": "G-7622-V1",
+        "guidance": (
+            "Use this for the optional deflection check of a finished bridge. The inertia is that of the short-term composite cross-section, shared by all girders."
+        ),
+        "formulas_latex": [
+            r"DF = \frac{m N_L}{N_b}, \quad m = 1.2,\ 1.0,\ 0.85,\ 0.65 \ \text{for 1, 2, 3, more lanes}",
+            r"\Delta_1 = DF (1 + IM) \sum \frac{P_i a_i (3 L^2 - 4 a_i^2)}{48 E I}, \ \text{largest for any truck position}",
+            r"a_i = \text{distance from axle } i \text{ to the nearer support}",
+            r"\Delta_2 = DF \, \frac{5 w L^4}{384 E I} + 0.25 \Delta_1",
+            r"\Delta = \max(\Delta_1, \Delta_2) \le \Delta_{lim} = \frac{L}{800}",
+        ],
+    },
+    "mechanical/G-7623": {
+        "group": "steel-composite",
+        "slug": "g-7623-curved-deck-radial-force",
+        "featured_case": "G-7623-V1",
+        "guidance": (
+            "Use this for curved girders before the stud design. Put the results into mechanical/G-7189 as radial_range and radial_force."
+        ),
+        "formulas_latex": [
+            r"F_{fat1} = \frac{A_{bot} \Delta\sigma \, l}{w R}, \quad F_{fat2} = \frac{F_{rc}}{w}",
+            r"F_{fat} = \max(F_{fat1}, F_{fat2})",
+            r"P_p = \min(0.85 f'_c b_s t_s, P_{2p}), \quad F_p = \frac{P_p L_p}{R}",
+            r"P_e = \sqrt{P_p^2 + F_p^2}",
+            r"P_n = \min(0.45 f'_c b_s t_s, P_{1n}), \quad P_T = P_p + P_n",
+            r"F_T = \frac{P_T L_n}{R}, \quad P_i = \sqrt{P_T^2 + F_T^2}",
+        ],
+    },
 }

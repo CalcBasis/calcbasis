@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2130,
+    "available": 2134,
     "hosted": 259,
     "planned": 0
   },
@@ -225319,7 +225319,7 @@
       "group": "steel-joints",
       "slug": "g-7197-bridge-tension-member",
       "guidance": "Use this for truss diagonals, cross-frame members and tie plates of bridges. Check fatigue with mechanical/G-7195 as well, because it often decides the size.",
-      "updated": "2026-12-23T04:02:47+00:00",
+      "updated": "2026-12-23T04:03:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -245841,6 +245841,1470 @@
         }
       ],
       "featured_case": "G-7619-V1"
+    },
+    {
+      "id": "mechanical/G-7620",
+      "name": "Distortion stresses of a steel tub or box girder: transverse bending and warping (BEF analogy)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stiffness of the cross-section of a composite tub girder against distortion, the two parameters for reading the design charts, and the transverse bending and warping stress ranges from a torque range.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_width",
+          "description": "Distance between the webs at the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "bottom_width",
+          "description": "Distance between the webs at the bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_depth",
+          "description": "Vertical depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "bottom_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Thickness of the concrete deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_a"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Modulus of elasticity of the deck concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the short-term composite section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "fibre_distance",
+          "description": "Distance from the neutral axis to the point checked, normally the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "torque_range",
+          "description": "Range of concentrated torque at mid-panel, with the fatigue load factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "frame_spacing",
+          "description": "Spacing of the internal cross-frames.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area of one diagonal of the internal cross-frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "brace_length",
+          "description": "Length of that diagonal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{d}"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse web stiffeners. Left out: web without stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Width of the one-sided stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Thickness of the stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "stiffener_attached",
+          "description": "Are the stiffeners attached to both flanges? no: the bare web bends at the corners.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Safe side, as in the example."
+          }
+        },
+        {
+          "name": "bending_factor",
+          "description": "Chart factor for transverse bending, from β·L_b and q.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        },
+        {
+          "name": "warping_factor",
+          "description": "Chart factor for warping, from β·L_b and q.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "foundation_length",
+          "description": "Chart parameter: β times the cross-frame spacing.",
+          "unit": "1",
+          "symbol": "β·L_b",
+          "symbol_latex": "\\mathrm{\\beta·L}_{b}"
+        },
+        {
+          "name": "brace_stiffness_ratio",
+          "description": "Chart parameter: cross-frame stiffness over box stiffness.",
+          "unit": "1",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "transverse_stress",
+          "description": "Range of transverse bending stress at the corner.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "warping_stress",
+          "description": "Range of longitudinal warping stress.",
+          "unit": "MPa",
+          "symbol": "σ_dw",
+          "symbol_latex": "\\sigma_{\\mathrm{dw}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "foundation_parameter",
+          "description": "Stiffness parameter of the analogy.",
+          "unit": "1/m",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "compatibility_shear",
+          "description": "Shear at the middle of the bottom flange for unit loads.",
+          "unit": "1",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "box_distortion",
+          "description": "Distortion of the box for a unit load, without cross-frames.",
+          "unit": "mm^2/kN",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "brace_distortion",
+          "description": "Deformation along the diagonal for a unit load.",
+          "unit": "mm^2/kN",
+          "symbol": "δ_b",
+          "symbol_latex": "\\delta_b"
+        },
+        {
+          "name": "bottom_corner_factor",
+          "description": "Stress factor of the bottom corner.",
+          "unit": "1/mm",
+          "symbol": "F_db",
+          "symbol_latex": "F_{\\mathrm{db}}"
+        },
+        {
+          "name": "top_corner_factor",
+          "description": "Stress factor of the top corner.",
+          "unit": "1/mm",
+          "symbol": "F_dt",
+          "symbol_latex": "F_{\\mathrm{dt}}"
+        },
+        {
+          "name": "web_rigidity",
+          "description": "Transverse bending rigidity of the web, per length.",
+          "unit": "kN*m",
+          "symbol": "D_c",
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "effective_web_width",
+          "description": "Web width that acts with a stiffener.",
+          "unit": "mm",
+          "symbol": "d_o",
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "Moment of inertia of the stiffener with that web strip.",
+          "unit": "cm^4",
+          "symbol": "I_s",
+          "symbol_latex": "I_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_a = E_c·t_a³/[12·(1 − 0.2²)], D_b = E·t_b³/[12·(1 − 0.3²)]",
+          "latex": "D_a = \\frac{E_c t_a^3}{12 (1 - 0.2^2)}, \\quad D_b = \\frac{E t_b^3}{12 (1 - 0.3^2)}"
+        },
+        {
+          "text": "D_c = E·I_s/d, or E·t_w³/[12·(1 − 0.3²)] without stiffeners",
+          "latex": "D_c = \\frac{E I_s}{d}, \\quad \\text{or } \\frac{E t_w^3}{12 (1 - 0.3^2)} \\text{ without stiffeners}"
+        },
+        {
+          "text": "d_o = d·tanh(5.6·d/c)/[5.6·(d/c)·(1 − 0.3²)]",
+          "latex": "d_o = \\frac{d \\tanh (5.6 d / c)}{5.6 (d / c)(1 - 0.3^2)}"
+        },
+        {
+          "text": "v = [(2a + b)·a·b·c/D_c + b·a³/D_a]/{(a + b)·[a³/D_a + 2c·(a² + a·b + b²)/D_c + b³/D_b]}",
+          "latex": "v = \\frac{\\dfrac{(2a + b) a b c}{D_c} + \\dfrac{b a^3}{D_a}}{(a + b) \\left[ \\dfrac{a^3}{D_a} + \\dfrac{2c (a^2 + a b + b^2)}{D_c} + \\dfrac{b^3}{D_b} \\right]}"
+        },
+        {
+          "text": "δ_1 = a·b/[24·(a + b)]·{c/D_c·[2a·b/(a + b) − v·(2a + b)] + a²/D_a·[b/(a + b) − v]}",
+          "latex": "\\begin{aligned} \\delta_1 = \\frac{a b}{24 (a + b)} \\Big\\{ &\\frac{c}{D_c} \\left[ \\frac{2 a b}{a + b} - v (2a + b) \\right] \\\\ &+ \\frac{a^2}{D_a} \\left[ \\frac{b}{a + b} - v \\right] \\Big\\} \\end{aligned}"
+        },
+        {
+          "text": "β = [1/(E·I·δ_1)]^(1/4)",
+          "latex": "\\beta = \\left( \\frac{1}{E I \\delta_1} \\right)^{1/4}"
+        },
+        {
+          "text": "δ_b = 2·(1 + a/b)·δ_1/√{1 + [(a + b)/(2h)]²}",
+          "latex": "\\delta_b = \\frac{2 (1 + a/b)}{\\sqrt{1 + \\left( \\frac{a + b}{2h} \\right)^2}} \\, \\delta_1"
+        },
+        {
+          "text": "q = E·A_b·δ_b²/(L_d·L_b·δ_1)",
+          "latex": "q = \\frac{E A_b \\delta_b^2}{L_d L_b \\delta_1}"
+        },
+        {
+          "text": "F_db = b·v/(2S), F_dt = a/(2S)·[b/(a + b) − v]",
+          "latex": "F_{db} = \\frac{b v}{2S}, \\quad F_{dt} = \\frac{a}{2S} \\left( \\frac{b}{a + b} - v \\right)"
+        },
+        {
+          "text": "σ_t = C_t·max(F_db, F_dt)·β·T_r/(2a)",
+          "latex": "\\sigma_t = C_t \\max(F_{db}, F_{dt}) \\, \\beta \\, \\frac{T_r}{2a}"
+        },
+        {
+          "text": "σ_dw = C_w·y·T_r/(I·β·a)",
+          "latex": "\\sigma_{dw} = \\frac{C_w y}{I \\beta a} \\, T_r"
+        }
+      ],
+      "assumptions": [
+        "c is the length of the inclined web, √{h² + [(a − b)/2]²}.",
+        "S is the section modulus per length at the corner: t_w²/6 for the bare web, or the stiffened web when the stiffeners reach both flanges.",
+        "The torque acts between two cross-frames of a continuous girder with equal spacing."
+      ],
+      "limitations": [
+        "C_t and C_w must be read from the charts (DGBGB Figures A6 and A9, reprinted as Figures 15 and 16 of the example). They are not built in.",
+        "Add the warping stress to the stress from vertical bending where the flange is in tension. Check the transverse stress on its own, as detail category E.",
+        "Taking the torque range from two truck positions at once is on the safe side. Later editions give a more realistic range.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.9.1 (pages 86 to 94)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42896",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives v = 0.22, δ_1 = 0.36 in²/kip, β = 0.00327 1/in, q = 28.3 and stresses of 2.98 and 0.89 ksi. It rounds v to 0.22 on the way. Without rounding δ_1 = 0.349 in²/kip and q = 27.2."
+        }
+      ],
+      "related": [
+        "mechanical/G-5405",
+        "mechanical/G-7618",
+        "mechanical/G-7612"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7620.yaml"
+      },
+      "name_zh": "钢箱梁、槽形梁畸变应力：横向弯曲与翘曲（弹性地基梁比拟）",
+      "keywords": [
+        "box girder distortion stress beam on elastic foundation",
+        "tub girder transverse bending stress fatigue",
+        "longitudinal warping stress distortion box girder",
+        "Wright Abdel-Samad BEF analogy",
+        "internal cross frame spacing distortion",
+        "箱梁 畸变 应力 弹性地基梁比拟",
+        "槽形梁 横向弯曲应力 疲劳",
+        "畸变翘曲应力 箱形梁"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7620-tub-girder-distortion",
+      "guidance": "Run it once without the chart factors to get β·L_b and q, read C_t and C_w from the charts, then run it again. The stress from pure torsion comes from mechanical/G-5405.",
+      "updated": "2026-12-23T04:08:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7620-V1"
+    },
+    {
+      "id": "mechanical/G-7621",
+      "name": "Curved single girder: moment, torque and bearing reactions by statics, with the M/R method",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest bending moment, end torque and reactions of the inner and outer bearing of one curved box or tub girder with torsionally fixed ends, under a line load and a load at mid-span, exact and by the M/R approximation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Radius of the girder axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "arc_length",
+          "description": "Span along the arc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "line_load",
+          "description": "Uniform load per length of arc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "line_eccentricity",
+          "description": "Offset of the line load from the girder axis, positive outwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_q",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "Load on the girder axis.",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{q}"
+        },
+        {
+          "name": "point_load",
+          "description": "Load at mid-span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No point load.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_eccentricity",
+          "description": "Offset of that load, positive outwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_P",
+          "unit": "m",
+          "default": {
+            "value": 0.0,
+            "reason": "Load on the girder axis.",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{P}"
+        },
+        {
+          "name": "bearing_spacing",
+          "description": "Distance between the two bearings at each end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment",
+          "description": "Bending moment at mid-span.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "torque",
+          "description": "Torque at each end, positive when it loads the outer bearing.",
+          "unit": "kN*m",
+          "symbol": "T_end",
+          "symbol_latex": "T_{\\mathrm{end}}"
+        },
+        {
+          "name": "reaction",
+          "description": "Vertical reaction at each end.",
+          "unit": "kN",
+          "symbol": "R_v",
+          "symbol_latex": "R_{v}"
+        },
+        {
+          "name": "outer_bearing",
+          "description": "Reaction of the outer bearing.",
+          "unit": "kN",
+          "symbol": "R_o",
+          "symbol_latex": "R_o"
+        },
+        {
+          "name": "inner_bearing",
+          "description": "Reaction of the inner bearing. Negative: uplift.",
+          "unit": "kN",
+          "symbol": "R_i",
+          "symbol_latex": "R_i"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "straight_moment",
+          "description": "Moment of a straight girder of the same length.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "approximate_torque",
+          "description": "End torque by the M/R method.",
+          "unit": "kN*m",
+          "symbol": "T_MR",
+          "symbol_latex": "T_{\\mathrm{MR}}"
+        },
+        {
+          "name": "central_angle",
+          "description": "Angle between the two ends.",
+          "unit": "deg",
+          "symbol": "2α",
+          "symbol_latex": "2 \\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α = L/(2R), m = q·e_q, T_0 = P·e_P",
+          "latex": "\\alpha = \\frac{L}{2R}, \\quad m = q e_q, \\quad T_0 = P e_P"
+        },
+        {
+          "text": "M_max = (q·R² + m·R)·(1/cos α − 1) + (P·R + T_0)·tan α/2",
+          "latex": "M_{max} = (q R^2 + m R) \\left( \\frac{1}{\\cos \\alpha} - 1 \\right) + \\frac{(P R + T_0) \\tan \\alpha}{2}"
+        },
+        {
+          "text": "T_end = (q·R² + m·R)·tan α − q·R²·α + (P·R + T_0)/(2·cos α) − P·R/2",
+          "latex": "\\begin{aligned} T_{end} = \\ &(q R^2 + m R) \\tan \\alpha - q R^2 \\alpha \\\\ &+ \\frac{P R + T_0}{2 \\cos \\alpha} - \\frac{P R}{2} \\end{aligned}"
+        },
+        {
+          "text": "R_v = (q·L + P)/2",
+          "latex": "R_v = \\frac{q L + P}{2}"
+        },
+        {
+          "text": "R_o = R_v/2 + T_end/s, R_i = R_v/2 − T_end/s",
+          "latex": "R_o = \\frac{R_v}{2} + \\frac{T_{end}}{s}, \\quad R_i = \\frac{R_v}{2} - \\frac{T_{end}}{s}"
+        },
+        {
+          "text": "M_0 = q·L²/8 + P·L/4",
+          "latex": "M_0 = \\frac{q L^2}{8} + \\frac{P L}{4}"
+        },
+        {
+          "text": "T_MR = q·L³/(24R) + P·L²/(16R) + (m·L + T_0)/2",
+          "latex": "T_{MR} = \\frac{q L^3}{24 R} + \\frac{P L^2}{16 R} + \\frac{m L + T_0}{2}"
+        }
+      ],
+      "assumptions": [
+        "The ends are simply supported in bending and fixed against twist by two bearings, set at right angles to the girder.",
+        "The bearings of each end lie at the same distance from the girder axis.",
+        "The line load is given per length of the girder axis."
+      ],
+      "limitations": [
+        "One span only. Continuous and multi-girder bridges need a grid model. For I-girders use the V-load method, mechanical/G-7615.",
+        "Warping, distortion and second-order effects are not included.",
+        "Moving loads must be placed by hand. The load at mid-span does not give the largest reaction.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: curved girder on two torsionally fixed ends",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "url": "https://calcbasis.com",
+          "note": "Equilibrium of a circular arc with angle θ from mid-span: dV/dθ = −q·R, dM/dθ = R·V + T, dT/dθ = −(M + m·R), with M = 0 at θ = ±α. The structure is statically determinate for this symmetric loading, so no stiffness is needed."
+        },
+        {
+          "title": "FHWA-IF-12-052 Vol. 8, Steel Bridge Design Handbook: Structural Analysis (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "4.7 (page 35)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49747",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Names the M/R method of Tung and Fountain for curved box girders. The formulas here are derived from equilibrium."
+        }
+      ],
+      "related": [
+        "mechanical/G-7615",
+        "mechanical/G-7617",
+        "mechanical/G-7618"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7621.yaml"
+      },
+      "name_zh": "单根弯梁的弯矩、扭矩与内外支座反力（静力平衡与 M/R 法）",
+      "keywords": [
+        "curved box girder torque M/R method",
+        "horizontally curved girder bending and torsion",
+        "curved beam in plan simply supported torsion fixed",
+        "bearing uplift curved bridge",
+        "ramp bridge single tub girder torsion",
+        "曲线箱梁 扭矩 M/R 法",
+        "弯梁桥 单箱 支座反力 脱空",
+        "平面曲梁 弯扭 静力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7621-curved-single-girder",
+      "guidance": "Use this for a ramp or an erection stage with one box or tub girder in a curve. For several I-girders use mechanical/G-7615.",
+      "updated": "2026-12-23T04:08:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7621-V1"
+    },
+    {
+      "id": "mechanical/G-7622",
+      "name": "Live load deflection of a steel girder bridge: truck, or lane plus 25 % truck (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Live load deflection of a girder bridge for the optional check against span/800: the design truck alone, or the lane load with a quarter of the truck. Simple spans from the stiffness, continuous spans from given deflections.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "girder_inertia",
+          "description": "Short-term composite moment of inertia per girder: that of the whole cross-section over the number of girders. Simple span only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "lanes",
+          "description": "Number of design lanes. Simple span only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{L}"
+        },
+        {
+          "name": "girders",
+          "description": "Number of girders. Simple span only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "truck_deflection",
+          "description": "Deflection of a girder by the truck with impact, from an analysis with the distribution factor below.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{t}"
+        },
+        {
+          "name": "lane_deflection",
+          "description": "Deflection of the same girder by the lane load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_l"
+        },
+        {
+          "name": "presence_factor",
+          "description": "Multiple presence factor. Left out: 1.2, 1.0, 0.85 or 0.65 for one, two, three or more lanes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "dynamic_allowance",
+          "description": "Dynamic load allowance on the truck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IM",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.33,
+            "reason": "AASHTO value for this check.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{IM}"
+        },
+        {
+          "name": "limit_divisor",
+          "description": "Divisor of the deflection limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_Δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 800.0,
+            "reason": "Suggested limit for vehicular load.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{\\Delta}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Governing live load deflection.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Suggested limit.",
+          "unit": "mm",
+          "symbol": "Δ_lim",
+          "symbol_latex": "\\Delta_{\\mathrm{lim}}"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection over the limit.",
+          "unit": "1",
+          "symbol": "Δ/Δ_lim",
+          "symbol_latex": "\\mathrm{\\Delta/\\Delta}_{\\mathrm{lim}}"
+        },
+        {
+          "name": "truck_only",
+          "description": "Deflection by the truck alone.",
+          "unit": "mm",
+          "symbol": "Δ_1",
+          "symbol_latex": "\\Delta_{1}"
+        },
+        {
+          "name": "lane_and_truck",
+          "description": "Deflection by the lane load and a quarter of the truck.",
+          "unit": "mm",
+          "symbol": "Δ_2",
+          "symbol_latex": "\\Delta_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lane_only",
+          "description": "Deflection by the lane load alone.",
+          "unit": "mm",
+          "symbol": "Δ_L",
+          "symbol_latex": "\\Delta_L"
+        },
+        {
+          "name": "distribution_factor",
+          "description": "Share of a lane carried by one girder.",
+          "unit": "1",
+          "symbol": "DF",
+          "symbol_latex": "DF"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "DF = m·N_L/N_b, m = 1.2, 1.0, 0.85, 0.65 for 1, 2, 3, more lanes",
+          "latex": "DF = \\frac{m N_L}{N_b}, \\quad m = 1.2,\\ 1.0,\\ 0.85,\\ 0.65 \\ \\text{for 1, 2, 3, more lanes}"
+        },
+        {
+          "text": "Δ_1 = DF·(1 + IM)·ΣP_i·a_i·(3L² − 4a_i²)/(48·E·I), largest for any truck position",
+          "latex": "\\Delta_1 = DF (1 + IM) \\sum \\frac{P_i a_i (3 L^2 - 4 a_i^2)}{48 E I}, \\ \\text{largest for any truck position}"
+        },
+        {
+          "text": "a_i = distance from axle i to the nearer support",
+          "latex": "a_i = \\text{distance from axle } i \\text{ to the nearer support}"
+        },
+        {
+          "text": "Δ_2 = DF·5·w·L⁴/(384·E·I) + 0.25·Δ_1",
+          "latex": "\\Delta_2 = DF \\, \\frac{5 w L^4}{384 E I} + 0.25 \\Delta_1"
+        },
+        {
+          "text": "Δ = max(Δ_1, Δ_2) ≤ Δ_lim = L/800",
+          "latex": "\\Delta = \\max(\\Delta_1, \\Delta_2) \\le \\Delta_{lim} = \\frac{L}{800}"
+        }
+      ],
+      "assumptions": [
+        "Load factor 1.0 (Service I). The truck has axles of 35.6, 142.3 and 142.3 kN at 4.27 m, and the lane load is 9.34 kN/m.",
+        "All lanes are loaded and all girders deflect equally, so the bridge is straight or nearly so.",
+        "The deflection is taken at mid-span of a simple span with constant stiffness."
+      ],
+      "limitations": [
+        "The check is optional in AASHTO LRFD. The owner decides on the limit, and a stricter one may apply with sidewalks.",
+        "For continuous spans take both deflections from an analysis, with the factor DF in them.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.2.2, 7.2.1.4, 8.2 and 10.2.2.1",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 0.91 in for the truck and 0.60 in for the lane load in the end span, 0.83 in for the second case, and a limit of 2.10 in."
+        },
+        {
+          "title": "FHWA-IF-12-052 Vol. 8, Steel Bridge Design Handbook: Structural Analysis (2012)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "2.4",
+          "url": "https://rosap.ntl.bts.gov/view/dot/49747",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Presence factors."
+        }
+      ],
+      "related": [
+        "mechanical/G-7613",
+        "mechanical/G-7611",
+        "mechanical/G-7194"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7622.yaml"
+      },
+      "name_zh": "钢桥主梁活载挠度验算：L/800（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO 2.5.2.6.2 live load deflection L/800",
+        "bridge girder deflection HL-93 truck",
+        "25 percent truck plus lane load deflection",
+        "deflection distribution factor lanes over girders",
+        "optional deflection criteria highway bridge",
+        "桥梁 活载挠度 L/800 AASHTO",
+        "钢桥 主梁 活载 挠度 验算",
+        "车道荷载 25% 卡车 挠度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7622-bridge-live-load-deflection",
+      "guidance": "Use this for the optional deflection check of a finished bridge. The inertia is that of the short-term composite cross-section, shared by all girders.",
+      "updated": "2026-12-23T04:08:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7622-V1"
+    },
+    {
+      "id": "mechanical/G-7623",
+      "name": "Radial forces on the shear studs of a curved composite girder (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Radial fatigue shear range and radial deck forces that the shear studs of a horizontally curved composite girder carry on top of the longitudinal shear, for the end region and the region next to a pier.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius",
+          "description": "Smallest radius of the girder in the region.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "flange_area",
+          "description": "Area of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_bot",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{bot}}"
+        },
+        {
+          "name": "flange_stress_range",
+          "description": "Range of the longitudinal stress in the bottom flange with the Fatigue I load factor, without lateral bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta\\sigma"
+        },
+        {
+          "name": "brace_spacing",
+          "description": "Distance between the cross-frames.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Thickness of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the deck concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "steel_force",
+          "description": "Yield force of the steel section at the largest positive moment, ΣF_y·A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_2p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{2p}}"
+        },
+        {
+          "name": "end_length",
+          "description": "Arc length from the end of the girder to the largest positive live load moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "pier_length",
+          "description": "Arc length from that point to the inner support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_n",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_n"
+        },
+        {
+          "name": "pier_steel_force",
+          "description": "Yield force of the steel section at the inner support. Left out: as in the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_1n",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{1n}}"
+        },
+        {
+          "name": "frame_force_range",
+          "description": "Range of the net cross-frame force at the top flange, with the load factor. Needed for a skew above 20 degrees.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_rc",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{rc}}"
+        },
+        {
+          "name": "deck_length",
+          "description": "Length of deck that takes the force of one brace point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 1219.2,
+            "reason": "48 in, the value in the example.",
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "radial_range",
+          "description": "Radial fatigue shear range per length.",
+          "unit": "kN/mm",
+          "symbol": "F_fat",
+          "symbol_latex": "F_{\\mathrm{fat}}"
+        },
+        {
+          "name": "end_radial_force",
+          "description": "Radial deck force, end region.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "end_shear_force",
+          "description": "Total force for the studs, end region.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "pier_radial_force",
+          "description": "Radial deck force, region next to the pier.",
+          "unit": "kN",
+          "symbol": "F_T",
+          "symbol_latex": "F_{T}"
+        },
+        {
+          "name": "pier_shear_force",
+          "description": "Total force for the studs, region next to the pier.",
+          "unit": "kN",
+          "symbol": "P_i",
+          "symbol_latex": "P_{i}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bending_radial_range",
+          "description": "Radial range from curvature alone.",
+          "unit": "kN/mm",
+          "symbol": "F_fat1",
+          "symbol_latex": "F_{\\mathrm{fat1}}"
+        },
+        {
+          "name": "deck_force",
+          "description": "Longitudinal deck force at the largest positive moment.",
+          "unit": "kN",
+          "symbol": "P_p",
+          "symbol_latex": "P_p"
+        },
+        {
+          "name": "pier_deck_force",
+          "description": "Longitudinal force to anchor in the region next to the pier.",
+          "unit": "kN",
+          "symbol": "P_T",
+          "symbol_latex": "P_{T}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_fat1 = A_bot·Δσ·l/(w·R), F_fat2 = F_rc/w",
+          "latex": "F_{fat1} = \\frac{A_{bot} \\Delta\\sigma \\, l}{w R}, \\quad F_{fat2} = \\frac{F_{rc}}{w}"
+        },
+        {
+          "text": "F_fat = max(F_fat1, F_fat2)",
+          "latex": "F_{fat} = \\max(F_{fat1}, F_{fat2})"
+        },
+        {
+          "text": "P_p = min(0.85·f'_c·b_s·t_s, P_2p), F_p = P_p·L_p/R",
+          "latex": "P_p = \\min(0.85 f'_c b_s t_s, P_{2p}), \\quad F_p = \\frac{P_p L_p}{R}"
+        },
+        {
+          "text": "P_e = √(P_p² + F_p²)",
+          "latex": "P_e = \\sqrt{P_p^2 + F_p^2}"
+        },
+        {
+          "text": "P_n = min(0.45·f'_c·b_s·t_s, P_1n), P_T = P_p + P_n",
+          "latex": "P_n = \\min(0.45 f'_c b_s t_s, P_{1n}), \\quad P_T = P_p + P_n"
+        },
+        {
+          "text": "F_T = P_T·L_n/R, P_i = √(P_T² + F_T²)",
+          "latex": "F_T = \\frac{P_T L_n}{R}, \\quad P_i = \\sqrt{P_T^2 + F_T^2}"
+        }
+      ],
+      "assumptions": [
+        "The bridge has a skew of at most 20 degrees when no cross-frame force is given.",
+        "The girder is composite over its full length."
+      ],
+      "limitations": [
+        "This gives the radial parts only. Put radial_range and the radial forces into mechanical/G-7189 for the pitch and the number of studs.",
+        "At end diaphragms a shorter deck length than 48 in may apply. Check the specification.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 23, Steel Bridge Design Handbook, Design Example 3: Curved I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.14 (pages 132 to 142)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42903",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives F_fat = 0.17 kip/in, F_p = 346.1 kip, F_T = 658 kip and totals of 3,415 and 5,237 kip."
+        }
+      ],
+      "related": [
+        "mechanical/G-7189",
+        "mechanical/G-7615",
+        "mechanical/G-7183"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1
+        },
+        "file": "validation/mechanical/G-7623.yaml"
+      },
+      "name_zh": "弯桥组合梁桥面板径向力与径向疲劳剪力（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO 6.10.10.1.2 radial fatigue shear range",
+        "curved girder shear connector radial force",
+        "horizontally curved composite girder studs",
+        "total radial force concrete deck curved bridge",
+        "曲线组合梁 径向力 剪力连接件",
+        "弯桥 栓钉 径向剪力 疲劳",
+        "曲线梁桥 桥面板 径向力"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7623-curved-deck-radial-force",
+      "guidance": "Use this for curved girders before the stud design. Put the results into mechanical/G-7189 as radial_range and radial_force.",
+      "updated": "2026-12-23T04:08:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7623-V1"
     },
     {
       "id": "mechanical/G-8001",

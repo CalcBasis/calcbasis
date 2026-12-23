@@ -1,0 +1,218 @@
+calculation: mechanical/G-7623
+cases:
+- id: G-7623-V1
+  title: 'Design example 3: girder G4, span 1'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 23, section 7.14: F_fat = 0.17 kip/in, P_p = 3,397 kip, F_p = 346.1 kip, P = 3,415
+    kip, P_T = 5,195 kip, F_T = 658 kip and P = 5,237 kip.'
+  inputs:
+    radius: 716.5 ft
+    flange_area: 31.5 in^2
+    flange_stress_range: 9.48 ksi
+    brace_spacing: 20 ft
+    effective_width: 111 in
+    slab_thickness: 9 in
+    concrete_strength: 4 ksi
+    steel_force: 4938 kip
+    end_length: 73 ft
+    pier_length: 90.8 ft
+    pier_steel_force: 10175 kip
+  expect:
+    no_warnings: true
+    results:
+      radial_range:
+        value: 0.0304119
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      end_radial_force:
+        value: 1539.35
+        unit: kN
+        rel_tol: 1.0e-05
+      end_shear_force:
+        value: 15187.0
+        unit: kN
+        rel_tol: 1.0e-05
+      pier_radial_force:
+        value: 2928.36
+        unit: kN
+        rel_tol: 1.0e-05
+      pier_shear_force:
+        value: 23292.4
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_radial_range:
+        value: 0.0304119
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_force:
+        value: 15108.8
+        unit: kN
+        rel_tol: 1.0e-05
+      pier_deck_force:
+        value: 23107.6
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7623-V2
+  title: Skewed bridge with a cross-frame force
+  kind: hand_calculation
+  source: F_rc/w is larger than the part from curvature.
+  inputs:
+    radius: 900 ft
+    flange_area: 30 in^2
+    flange_stress_range: 6 ksi
+    brace_spacing: 22 ft
+    effective_width: 100 in
+    slab_thickness: 8.5 in
+    concrete_strength: 4 ksi
+    steel_force: 3500 kip
+    end_length: 60 ft
+    frame_force_range: 15 kip
+  expect:
+    no_warnings: true
+    results:
+      radial_range:
+        value: 0.0547271
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      end_radial_force:
+        value: 857.024
+        unit: kN
+        rel_tol: 1.0e-05
+      end_shear_force:
+        value: 12883.9
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_radial_range:
+        value: 0.0160533
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_force:
+        value: 12855.4
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7623-V3
+  title: 'Light steel section: its yield force governs'
+  kind: hand_calculation
+  source: P_p = P_n = ΣF_y·A.
+  inputs:
+    radius: 500 ft
+    flange_area: 20 in^2
+    flange_stress_range: 8 ksi
+    brace_spacing: 18 ft
+    effective_width: 110 in
+    slab_thickness: 9 in
+    concrete_strength: 5 ksi
+    steel_force: 1500 kip
+    end_length: 50 ft
+    deck_length: 24.0 in
+    pier_length: 65 ft
+  expect:
+    no_warnings: true
+    results:
+      radial_range:
+        value: 0.0420304
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      end_radial_force:
+        value: 667.233
+        unit: kN
+        rel_tol: 1.0e-05
+      end_shear_force:
+        value: 6705.61
+        unit: kN
+        rel_tol: 1.0e-05
+      pier_radial_force:
+        value: 1734.81
+        unit: kN
+        rel_tol: 1.0e-05
+      pier_shear_force:
+        value: 13457.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_radial_range:
+        value: 0.0420304
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_force:
+        value: 6672.33
+        unit: kN
+        rel_tol: 1.0e-05
+      pier_deck_force:
+        value: 13344.7
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7623-V4
+  title: No fatigue stress range
+  kind: boundary
+  source: Δσ = 0 gives no radial range.
+  inputs:
+    radius: 600 ft
+    flange_area: 25 in^2
+    flange_stress_range: 0 ksi
+    brace_spacing: 20 ft
+    effective_width: 96 in
+    slab_thickness: 8 in
+    concrete_strength: 4 ksi
+    steel_force: 2500 kip
+    end_length: 55 ft
+  expect:
+    no_warnings: true
+    results:
+      radial_range:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+      end_radial_force:
+        value: 1019.38
+        unit: kN
+        rel_tol: 1.0e-05
+      end_shear_force:
+        value: 11167.2
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_radial_range:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+      deck_force:
+        value: 11120.6
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7623-V5
+  title: Tight curve
+  kind: hand_calculation
+  source: 'L_p/R is above 0.5: the warning tight_curve is given.'
+  inputs:
+    radius: 110 ft
+    flange_area: 25 in^2
+    flange_stress_range: 7 ksi
+    brace_spacing: 12 ft
+    effective_width: 96 in
+    slab_thickness: 8 in
+    concrete_strength: 4 ksi
+    steel_force: 2500 kip
+    end_length: 60 ft
+  expect:
+    warnings:
+    - tight_curve
+    results:
+      radial_range:
+        value: 0.0696527
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      end_radial_force:
+        value: 6065.76
+        unit: kN
+        rel_tol: 1.0e-05
+      end_shear_force:
+        value: 12667.3
+        unit: kN
+        rel_tol: 1.0e-05
+      bending_radial_range:
+        value: 0.0696527
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_force:
+        value: 11120.6
+        unit: kN
+        rel_tol: 1.0e-05
