@@ -1244,6 +1244,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/D-1106": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 549},
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "verification", "summary": "Source note: the derivation from the relation of Clausius and Clapeyron is cited; a note on solubility stood there by mistake. No change to results.", "pr": 555},
     ],
     "mechanical/D-1107": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 549},
