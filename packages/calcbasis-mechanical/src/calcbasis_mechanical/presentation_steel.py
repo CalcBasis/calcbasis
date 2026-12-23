@@ -9536,4 +9536,44 @@ STEEL = {
             r"\phi = 0.75\ \text{(LRFD)},\ 0.70\ \text{(LSD)}",
         ],
     },
+    "mechanical/G-7144": {
+        "group": "steel-cold-formed",
+        "slug": "g-7144-deck-sidelap-weld",
+        "featured_case": "G-7144-V1",
+        "guidance": (
+            "Use this for the connections between two deck sheets, away from the supports. Put the nominal strength into mechanical/G-7131 and the flexibility into mechanical/G-7132. Side lap screws come from mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"\text{Arc spot:}\ P_{ns} = 1.65 t d_a F_u, \quad d_a = d - t, \quad s_{min} = 2.75 d",
+            r"\text{Other welds:}\ P_{ns} = \kappa L_w t F_u",
+            r"\begin{aligned} &\text{Fillet:}\ \kappa = 1 - 0.01 \frac{L_w}{t}\ \left( \frac{L_w}{t} < 25 \right),\ 0.75\ \text{above} \\ &s_{min} = 1.4 L_w \end{aligned}",
+            r"\text{Flare groove:}\ \kappa = 0.75, \quad s_{min} = 1.15 L_w",
+            r"\text{Top arc seam:}\ \kappa = \left( 4 \frac{F_u}{F_y} - 1.52 \right) \left( \frac{t}{L_w} \right)^{0.33}",
+            r"\text{Top arc seam:}\ s_{min} = \left( 6.67 \frac{F_u}{F_y} - 2.53 \right) L_w \left( \frac{t}{L_w} \right)^{0.33}",
+            r"\text{Button punch:}\ P_{ns} = 0.45\ \text{kN}\ (D_d \le 76.2\ \text{mm}),\ \text{else}\ 0",
+            r"\begin{aligned} &S_s = \frac{28.8 k}{1000 \sqrt{t}} \\ &k = 1.25\ \text{(arc spot)},\ 30\ \text{(button punch)} \end{aligned}",
+            r"\text{Top arc seam:}\ k = 1.12 \left( \frac{L_w}{38} \right)^{0.25}",
+        ],
+    },
+    "mechanical/G-7145": {
+        "group": "steel-cold-formed",
+        "slug": "g-7145-special-bolted-moment-frame",
+        "featured_case": "G-7145-V1",
+        "guidance": (
+            "Use this for one-storey platforms and mezzanines with hollow section columns and C-beams, joined by eight snug-tight bolts. It gives the moment that beam and column must carry elastically in an earthquake. The storey drift comes from the building code."
+        ),
+        "formulas_latex": [
+            r"V_e = V_S + V_B, \quad M_e = h V_e",
+            r"V_S = 0.33 G_S N T, \quad \Delta_S = \frac{2 h_{os} h}{d_{max}}",
+            r"V_{B,max} = G_B N R_0, \quad R_0 = \min(d t R_t F_u)",
+            r"\Delta_{B,max} = C_{DB} \cdot 8.636\ \text{mm} \cdot \frac{h}{d_{max}}",
+            r"C_{DB} = 1 - 0.588 \ln \left( 1 - 0.817 RBS^{1.82} \right)",
+            r"RBS = \frac{(t F_u)_{weaker}}{(t F_u)_{stronger}}, \quad t = t_w + t_p\ \text{(beam)}",
+            r"\left( \frac{V_B}{V_{B,max}} \right)^2 + \left( 1 - \frac{\Delta_B}{\Delta_{B,max}} \right)^{1.43} = 1",
+            r"\Delta_B = \Delta - \Delta_S - \frac{n V_e}{K}",
+            r"G_S = \frac{\Sigma d_i}{h + y_0}, \quad G_B = \frac{\Sigma d_i R_i / R_0}{h + y_0}",
+            r"R_i = 2.1 R_0 (1 - e^{-5 \delta_i})^{0.55}\ (\delta_i\ \text{in inches})",
+            r"V_{bp} = \frac{V_e}{N} \frac{t_p}{t_w + t_p}",
+        ],
+    },
 }

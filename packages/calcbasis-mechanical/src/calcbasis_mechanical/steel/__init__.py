@@ -348,6 +348,8 @@ from . import (  # noqa: F401
     g7141_purlin_uplift_bending,
     g7142_purlin_sheathed_compression,
     g7143_purlin_roof_anchorage,
+    g7144_deck_sidelap_weld,
+    g7145_special_bolted_moment_frame,
     g7201_gb_cold_formed_effective_width,
     g7202_gb_cold_formed_beam,
     g7203_gb_cold_formed_beam_column,

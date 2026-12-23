@@ -1288,6 +1288,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7144": "g-7144-deck-sidelap-weld",
+        "mechanical/G-7145": "g-7145-special-bolted-moment-frame",
         "mechanical/G-7141": "g-7141-purlin-uplift-bending",
         "mechanical/G-7142": "g-7142-purlin-sheathed-compression",
         "mechanical/G-7143": "g-7143-purlin-roof-anchorage",

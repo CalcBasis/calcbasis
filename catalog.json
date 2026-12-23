@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2041,
+    "available": 2043,
     "hosted": 230,
     "planned": 0
   },
@@ -203663,7 +203663,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7141-purlin-uplift-bending",
       "guidance": "Use this for roof purlins and wall girts under wind suction, with the panel on the tension flange. Take the local buckling strength from mechanical/G-7119 with full bracing. For axial force in the same purlin use mechanical/G-7142.",
-      "updated": "2026-12-23T01:35:13+00:00",
+      "updated": "2026-12-23T01:36:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -204042,7 +204042,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7142-purlin-sheathed-compression",
       "guidance": "Use this for a purlin or girt that also carries wind or seismic compression along the building. The strong axis strength comes from mechanical/G-7118 with the weak axis braced. With bending at the same time go on to mechanical/G-7128.",
-      "updated": "2026-12-23T01:35:13+00:00",
+      "updated": "2026-12-23T01:36:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -204544,7 +204544,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7143-purlin-roof-anchorage",
       "guidance": "Use this for a C- or Z-purlin roof under gravity load, to size the anti-roll clips or other anchors that stop the purlins from rolling. The six coefficients come from tables I6.4.1-1 to I6.4.1-3 of AISI S100. Without a panel on the purlins use mechanical/G-7138.",
-      "updated": "2026-12-23T01:35:13+00:00",
+      "updated": "2026-12-23T01:36:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -204561,6 +204561,791 @@
         }
       ],
       "featured_case": "G-7143-V1"
+    },
+    {
+      "id": "mechanical/G-7144",
+      "name": "Side lap welds and button punches of steel deck: nominal strength and flexibility (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal shear strength, least spacing and flexibility of one side lap connection between two deck sheets: arc spot, fillet, flare groove or top arc seam weld, or a button punch. For the diaphragm strength and stiffness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "Kind of side lap connection.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "arc_spot",
+            "fillet",
+            "flare_groove",
+            "top_arc_seam",
+            "button_punch"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Base steel thickness of one sheet: the one with the lesser product t·F_u.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.35,
+            "hard_min_exclusive": false,
+            "hard_max": 1.91,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of that sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Top arc seam: yield stress of that sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "weld_diameter",
+          "description": "Arc spot weld: visible diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "weld_length",
+          "description": "Other welds: length of the weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_w"
+        },
+        {
+          "name": "deck_depth",
+          "description": "Button punch: depth of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{d}"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the connections along the side lap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nominal_strength",
+          "description": "Nominal shear strength of one connection.",
+          "unit": "kN",
+          "symbol": "P_ns",
+          "symbol_latex": "P_{\\mathrm{ns}}"
+        },
+        {
+          "name": "flexibility",
+          "description": "Flexibility of one connection, where the standard gives it.",
+          "unit": "mm/kN",
+          "symbol": "S_s",
+          "symbol_latex": "S_{s}"
+        },
+        {
+          "name": "least_spacing",
+          "description": "Least spacing, centre to centre.",
+          "unit": "mm",
+          "symbol": "s_min",
+          "symbol_latex": "s_{min}"
+        },
+        {
+          "name": "strength_per_length",
+          "description": "Nominal strength per metre of side lap.",
+          "unit": "kN/m",
+          "symbol": "P_ns/s",
+          "symbol_latex": "P_{\\mathrm{ns/s}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_size",
+          "description": "Average diameter of the spot, or length of the weld.",
+          "unit": "mm",
+          "symbol": "d_a, L_w",
+          "symbol_latex": "d_{a,\\mathrm{ L_w}}"
+        },
+        {
+          "name": "strength_factor",
+          "description": "Share of L_w·t·F_u.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Arc spot: P_ns = 1.65·t·d_a·F_u, d_a = d − t, s_min = 2.75·d",
+          "latex": "\\text{Arc spot:}\\ P_{ns} = 1.65 t d_a F_u, \\quad d_a = d - t, \\quad s_{min} = 2.75 d"
+        },
+        {
+          "text": "Other welds: P_ns = κ·L_w·t·F_u",
+          "latex": "\\text{Other welds:}\\ P_{ns} = \\kappa L_w t F_u"
+        },
+        {
+          "text": "Fillet: κ = 1 − 0.01·L_w/t (L_w/t < 25), 0.75 above, s_min = 1.4·L_w",
+          "latex": "\\begin{aligned} &\\text{Fillet:}\\ \\kappa = 1 - 0.01 \\frac{L_w}{t}\\ \\left( \\frac{L_w}{t} < 25 \\right),\\ 0.75\\ \\text{above} \\\\ &s_{min} = 1.4 L_w \\end{aligned}"
+        },
+        {
+          "text": "Flare groove: κ = 0.75, s_min = 1.15·L_w",
+          "latex": "\\text{Flare groove:}\\ \\kappa = 0.75, \\quad s_{min} = 1.15 L_w"
+        },
+        {
+          "text": "Top arc seam: κ = (4·F_u/F_y − 1.52)·(t/L_w)^0.33",
+          "latex": "\\text{Top arc seam:}\\ \\kappa = \\left( 4 \\frac{F_u}{F_y} - 1.52 \\right) \\left( \\frac{t}{L_w} \\right)^{0.33}"
+        },
+        {
+          "text": "Top arc seam: s_min = (6.67·F_u/F_y − 2.53)·L_w·(t/L_w)^0.33",
+          "latex": "\\text{Top arc seam:}\\ s_{min} = \\left( 6.67 \\frac{F_u}{F_y} - 2.53 \\right) L_w \\left( \\frac{t}{L_w} \\right)^{0.33}"
+        },
+        {
+          "text": "Button punch: P_ns = 0.45 kN for decks up to 76.2 mm deep, else 0",
+          "latex": "\\text{Button punch:}\\ P_{ns} = 0.45\\ \\text{kN}\\ (D_d \\le 76.2\\ \\text{mm}),\\ \\text{else}\\ 0"
+        },
+        {
+          "text": "S_s = 28.8·k/(1000·√t), k = 1.25 (arc spot), 30 (button punch) (t in mm)",
+          "latex": "\\begin{aligned} &S_s = \\frac{28.8 k}{1000 \\sqrt{t}} \\\\ &k = 1.25\\ \\text{(arc spot)},\\ 30\\ \\text{(button punch)} \\end{aligned}"
+        },
+        {
+          "text": "Top arc seam: k = 1.12·(L_w/38)^0.25",
+          "latex": "\\text{Top arc seam:}\\ k = 1.12 \\left( \\frac{L_w}{38} \\right)^{0.25}"
+        }
+      ],
+      "assumptions": [
+        "The electrode is stronger than the sheet. For a top arc seam weld it has at least 415 MPa.",
+        "Top arc seam weld: seam not higher than 31.8 mm, hem crimped onto the vertical leg over more than the weld length.",
+        "Arc spot weld between two single sheets of the same thickness, without weld washers."
+      ],
+      "limitations": [
+        "Nominal values. The diaphragm factors of AISI S310 are applied to the whole diaphragm, see mechanical/G-7131.",
+        "The standard gives no flexibility for fillet and flare groove welds: use tests for the stiffness.",
+        "Strength of steels with little elongation has to be reduced first (AISI S100 A3.1). For screws see mechanical/G-7120."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D1.2.1 to D1.2.6, D5.2.1, D5.2.5",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7131",
+        "mechanical/G-7132",
+        "mechanical/G-7120",
+        "mechanical/G-7140"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7144.yaml"
+      },
+      "name_zh": "美标压型钢板侧边搭接：焊缝与按扣的名义抗剪承载力和柔度（AISI S310）",
+      "keywords": [
+        "deck sidelap weld strength",
+        "top arc seam sidelap weld",
+        "button punch side lap strength",
+        "sidelap connection flexibility",
+        "arc spot weld sheet to sheet sidelap",
+        "AISI S310 D1.2",
+        "压型钢板 侧边搭接 焊缝 承载力",
+        "屋面板 侧边 搭接焊 点焊 抗剪",
+        "压型钢板 咬口 按扣 连接 柔度"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7144-deck-sidelap-weld",
+      "guidance": "Use this for the connections between two deck sheets, away from the supports. Put the nominal strength into mechanical/G-7131 and the flexibility into mechanical/G-7132. Side lap screws come from mechanical/G-7120.",
+      "updated": "2026-12-23T01:40:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7144-V1"
+    },
+    {
+      "id": "mechanical/G-7145",
+      "name": "Cold-formed steel special bolted moment frame: expected shear and moment at the connection (AISI S400)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Column shear and moment that the bolted beam-to-column connection of a one-storey frame of C-beams and hollow section columns develops at the design storey drift, from bolt slip and bearing. Beams and columns are designed for it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height from the column base to the centre line of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.7,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "channels",
+          "description": "C-beams at the column: one side (1) or both sides (2).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "spacing_a",
+          "description": "Outer vertical spacing of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "spacing_b",
+          "description": "Middle vertical spacing of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "spacing_c",
+          "description": "Horizontal spacing of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the beam web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the bearing plate welded to the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No bearing plate.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "beam_tensile_strength",
+          "description": "Tensile strength of the beam web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ub",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ub}}"
+        },
+        {
+          "name": "beam_ratio",
+          "description": "Expected over specified tensile strength of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_tb",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{tb}}"
+        },
+        {
+          "name": "column_thickness",
+          "description": "Wall thickness of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "column_tensile_strength",
+          "description": "Tensile strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_uc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{uc}}"
+        },
+        {
+          "name": "column_ratio",
+          "description": "Expected over specified tensile strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_tc",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{tc}}"
+        },
+        {
+          "name": "story_drift",
+          "description": "Design storey drift.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "frame_stiffness",
+          "description": "Elastic lateral stiffness of the frame line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "column_count",
+          "description": "Columns in the frame line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "hole_oversize",
+          "description": "Hole diameter less bolt diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_os",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 1.5875,
+            "reason": "Standard hole, 1/16 in over the bolt.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{os}}"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Bolt diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 25.4,
+            "reason": "The standard asks for bolts of 1 in.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bolt_tension",
+          "description": "Tension in a snug-tight bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 44.5,
+            "reason": "Value of the standard for bolts of 1 in.",
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "expected_shear",
+          "description": "Expected shear of one column.",
+          "unit": "kN",
+          "symbol": "V_e",
+          "symbol_latex": "V_{e}"
+        },
+        {
+          "name": "expected_moment",
+          "description": "Expected moment at the bolt group.",
+          "unit": "kN*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "plate_shear",
+          "description": "Required shear strength of one bearing plate.",
+          "unit": "kN",
+          "symbol": "V_bp",
+          "symbol_latex": "V_{\\mathrm{bp}}"
+        },
+        {
+          "name": "slip_shear",
+          "description": "Part from bolt slip.",
+          "unit": "kN",
+          "symbol": "V_S",
+          "symbol_latex": "V_{S}"
+        },
+        {
+          "name": "bearing_shear",
+          "description": "Part from bolt bearing.",
+          "unit": "kN",
+          "symbol": "V_B",
+          "symbol_latex": "V_B"
+        },
+        {
+          "name": "slip_drift",
+          "description": "Drift from bolt slip.",
+          "unit": "mm",
+          "symbol": "Δ_S",
+          "symbol_latex": "\\Delta_{S}"
+        },
+        {
+          "name": "bearing_drift",
+          "description": "Drift from bolt bearing.",
+          "unit": "mm",
+          "symbol": "Δ_B",
+          "symbol_latex": "\\Delta_{B}"
+        },
+        {
+          "name": "elastic_drift",
+          "description": "Drift from the elastic frame.",
+          "unit": "mm",
+          "symbol": "Δ_el",
+          "symbol_latex": "\\Delta_{\\mathrm{el}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bearing_shear_limit",
+          "description": "Shear at the bearing strength of the group.",
+          "unit": "kN",
+          "symbol": "V_B,max",
+          "symbol_latex": "V_{B,\\max}"
+        },
+        {
+          "name": "bearing_drift_limit",
+          "description": "Drift at the bearing strength of the group.",
+          "unit": "mm",
+          "symbol": "Δ_B,max",
+          "symbol_latex": "\\Delta_{B,\\max}"
+        },
+        {
+          "name": "slip_factor",
+          "description": "Shear over slip force of one bolt.",
+          "unit": "1",
+          "symbol": "G_S",
+          "symbol_latex": "G_{S}"
+        },
+        {
+          "name": "bearing_factor",
+          "description": "Shear over R_0.",
+          "unit": "1",
+          "symbol": "G_B",
+          "symbol_latex": "G_B"
+        },
+        {
+          "name": "bearing_ratio",
+          "description": "Weaker over stronger part in bearing.",
+          "unit": "1",
+          "symbol": "RBS",
+          "symbol_latex": "\\mathrm{RBS}"
+        },
+        {
+          "name": "deformation_factor",
+          "description": "Factor for bearing in both parts.",
+          "unit": "1",
+          "symbol": "C_DB",
+          "symbol_latex": "C_{\\mathrm{DB}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_e = V_S + V_B, M_e = h·V_e",
+          "latex": "V_e = V_S + V_B, \\quad M_e = h V_e"
+        },
+        {
+          "text": "V_S = G_S·N·0.33·T, Δ_S = 2·h_os·h/d_max",
+          "latex": "V_S = 0.33 G_S N T, \\quad \\Delta_S = \\frac{2 h_{os} h}{d_{max}}"
+        },
+        {
+          "text": "V_B,max = G_B·N·R_0, R_0 = min(d·t·R_t·F_u)",
+          "latex": "V_{B,max} = G_B N R_0, \\quad R_0 = \\min(d t R_t F_u)"
+        },
+        {
+          "text": "Δ_B,max = C_DB·8.636 mm·h/d_max",
+          "latex": "\\Delta_{B,max} = C_{DB} \\cdot 8.636\\ \\text{mm} \\cdot \\frac{h}{d_{max}}"
+        },
+        {
+          "text": "C_DB = 1 − 0.588·ln(1 − 0.817·RBS^1.82)",
+          "latex": "C_{DB} = 1 - 0.588 \\ln \\left( 1 - 0.817 RBS^{1.82} \\right)"
+        },
+        {
+          "text": "RBS = (t·F_u) weaker/(t·F_u) stronger, beam with t = t_w + t_p",
+          "latex": "RBS = \\frac{(t F_u)_{weaker}}{(t F_u)_{stronger}}, \\quad t = t_w + t_p\\ \\text{(beam)}"
+        },
+        {
+          "text": "(V_B/V_B,max)² + (1 − Δ_B/Δ_B,max)^1.43 = 1",
+          "latex": "\\left( \\frac{V_B}{V_{B,max}} \\right)^2 + \\left( 1 - \\frac{\\Delta_B}{\\Delta_{B,max}} \\right)^{1.43} = 1"
+        },
+        {
+          "text": "Δ_B = Δ − Δ_S − n·V_e/K",
+          "latex": "\\Delta_B = \\Delta - \\Delta_S - \\frac{n V_e}{K}"
+        },
+        {
+          "text": "G_S = Σd_i/(h + y_0), G_B = Σ(d_i·R_i/R_0)/(h + y_0), bolts turning about a centre y_0 above the group",
+          "latex": "G_S = \\frac{\\Sigma d_i}{h + y_0}, \\quad G_B = \\frac{\\Sigma d_i R_i / R_0}{h + y_0}"
+        },
+        {
+          "text": "R_i = 2.1·R_0·(1 − e^(−5·δ_i))^0.55, δ_i in inches",
+          "latex": "R_i = 2.1 R_0 (1 - e^{-5 \\delta_i})^{0.55}\\ (\\delta_i\\ \\text{in inches})"
+        },
+        {
+          "text": "V_bp = V_e/N·t_p/(t_w + t_p)",
+          "latex": "V_{bp} = \\frac{V_e}{N} \\frac{t_p}{t_w + t_p}"
+        }
+      ],
+      "assumptions": [
+        "All columns of the line are alike, pinned at the base and joined to the beam in the same way.",
+        "G_S, G_B and the arm d_max are worked out for the bolts entered, instead of read from the tables of the standard. They agree with the commentary tables within 1 %, and within 2 % for the drift limit.",
+        "The factor 2.1 on the bearing force is found from the same tables. It is not printed in the standard.",
+        "P-Δ effects are in the design drift."
+      ],
+      "limitations": [
+        "For the United States and Mexico, one storey up to 10.7 m high, with the member limits of AISI S400 E4.4.",
+        "The horizontal load effect need not be taken above Ω_o·E_h.",
+        "The beam, the column and the bolts still have to be checked for these forces after AISI S100."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S400-20, North American Standard for Seismic Design of Cold-Formed Steel Structural Systems",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "E4.3, E4.4 and commentary C-E4.3.3 with tables C-E4.3.3-1 and C-E4.3.3-2",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7135",
+        "mechanical/G-7133",
+        "mechanical/G-7123",
+        "mechanical/G-7119"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7145.yaml"
+      },
+      "name_zh": "冷弯型钢特殊螺栓抗弯框架：节点预期剪力与弯矩（AISI S400）",
+      "keywords": [
+        "special bolted moment frame cold-formed",
+        "CFS-SBMF expected strength",
+        "AISI S400 E4 moment connection slip bearing",
+        "mezzanine frame HSS column channel beam seismic",
+        "eccentric bolt group instantaneous centre slip",
+        "冷弯型钢 特殊螺栓连接 抗弯框架 抗震",
+        "钢平台 方管柱 槽形梁 螺栓 抗弯节点 预期承载力",
+        "AISI S400 螺栓 滑移 承压 层间变形"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7145-special-bolted-moment-frame",
+      "guidance": "Use this for one-storey platforms and mezzanines with hollow section columns and C-beams, joined by eight snug-tight bolts. It gives the moment that beam and column must carry elastically in an earthquake. The storey drift comes from the building code.",
+      "updated": "2026-12-23T01:40:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7145-V1"
     },
     {
       "id": "mechanical/G-7201",
