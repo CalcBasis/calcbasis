@@ -218,7 +218,7 @@ register(
             Output("present_class", "Section class, limits of EN 1993-1-1:2005.", "1", "class,2005"),
             Output("bending_resistance", "Bending resistance with the interpolated modulus.", "kN*m", "M_ep,Rd"),
             Output("section_modulus", "Interpolated section modulus.", "cm**3", "W_ep"),
-            Output("gain", "Change of the bending resistance against the present rule.", "1", "ΔM"),
+            Output("gain", "Change of the bending resistance against the present rule.", "1", "g_M"),
             Output("bow_y", "Equivalent bow imperfection about the strong axis.", "mm", "e_0,y"),
             Output("bow_z", "Equivalent bow imperfection about the weak axis.", "mm", "e_0,z"),
             Output("bow_twist", "Sideways bow for lateral-torsional buckling.", "mm", "e_0,LT"),
