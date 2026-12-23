@@ -1039,7 +1039,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-4302': {
     figure: 'tooth-root-bending', title: 'Gear tooth as a short beam',
-    labels: { w: 'W_t', s: 'σ_P', m: 'root' },
+    labels: { w: 'W_t', s: 'σ_P' },
     caption: 'The force bends the tooth like a short beam. The root on the loaded side is pulled (red), and a crack would start there.',
   },
   'mechanical/M-4303': {
@@ -3119,7 +3119,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-1109': {
     figure: 'hardened-depth', title: 'Thin test bar and thick part after quenching',
-    labels: { d: 'd_N', D: 'd_eff', s: 'R_mN', k: 'R_m' },
+    labels: { D: 'd_eff', s: 'R_mN', k: 'R_m' },
     caption: 'The thin bar is hardened through. In the thick bar only a ring becomes fully hard (red), so its strength is lower.',
   },
   'mechanical/M-1111': {
@@ -3164,12 +3164,12 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-1209': {
     figure: 'gradient-at-notch', title: 'Stress below the root of a notch',
-    labels: { r: 'r', s: 'σ_max', g: '1/G' },
+    labels: { r: 'r' },
     caption: 'The stress (red) falls quickly away from the root of the notch. The dashed line shows how steeply it starts to fall.',
   },
   'mechanical/M-1210': {
     figure: 'rough-profile', title: 'Magnified profile of a machined surface',
-    labels: { z: 'Rz', s: 'σ_a', k: 'crack' },
+    labels: { z: 'Rz' },
     caption: 'A changing stress opens a crack at the deepest groove first. The height of the ridges is drawn much too large.',
   },
   'mechanical/M-1211': {
@@ -3444,7 +3444,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-2206': {
     figure: 'key-flanks', title: 'Key between shaft and hub',
-    labels: { d: 'd', b: 'b', h: 'h', c: 'h\'', p: 'p', t: 'T' },
+    labels: { d: 'd', b: 'b', h: 'h', c: 'h\'', p: 'p', t: 'T_n' },
     caption: 'The shaft pushes the lower part of the key, and the upper part pushes the hub. Only part of the height bears.',
   },
   'mechanical/M-2208': {
