@@ -14,6 +14,44 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-23
+
+- `mechanical/M-1001` 1.0.0 · added · First release.
+- `mechanical/M-1002` 1.0.0 · added · First release.
+- `mechanical/M-1007` 1.0.0 · added · First release.
+- `mechanical/M-1008` 1.0.0 · added · First release.
+- `mechanical/M-1207` 1.0.0 · added · First release.
+- `mechanical/M-2019` 1.0.0 · added · First release.
+- `mechanical/M-2201` 1.0.0 · added · First release.
+- `mechanical/M-2203` 1.0.0 · added · First release.
+- `mechanical/M-2304` 1.0.0 · added · First release.
+- `mechanical/M-2305` 1.0.0 · added · First release.
+- `mechanical/M-2501` 1.0.0 · added · First release.
+- `mechanical/M-2505` 1.0.0 · added · First release.
+- `mechanical/M-3002` 1.0.0 · added · First release.
+- `mechanical/M-3008` 1.0.0 · added · First release.
+- `mechanical/M-3009` 1.0.0 · added · First release.
+- `mechanical/M-3213` 1.0.0 · added · First release.
+- `mechanical/M-4208` 1.0.0 · added · First release.
+- `mechanical/M-4209` 1.0.0 · added · First release.
+- `mechanical/M-4210` 1.0.0 · added · First release.
+- `mechanical/M-4211` 1.0.0 · added · First release.
+- `mechanical/M-4212` 1.0.0 · added · First release.
+- `mechanical/M-4213` 1.0.0 · added · First release.
+- `mechanical/M-4214` 1.0.0 · added · First release.
+- `mechanical/M-5002` 1.0.0 · added · First release.
+- `mechanical/M-5003` 1.0.0 · added · First release.
+- `mechanical/M-5111` 1.0.0 · added · First release.
+- `mechanical/M-5205` 1.0.0 · added · First release.
+- `mechanical/M-5402` 1.0.0 · added · First release.
+- `mechanical/M-6101` 1.0.0 · added · First release.
+- `mechanical/M-6102` 1.0.0 · added · First release.
+- `mechanical/M-6106` 1.0.0 · added · First release.
+- `mechanical/M-6201` 1.0.0 · added · First release.
+- `mechanical/M-6205` 1.0.0 · added · First release.
+- `mechanical/M-6301` 1.0.0 · added · First release.
+- `mechanical/M-8201` 1.0.0 · added · First release.
+
 ## 2026-12-22
 
 - **Engine** · A rotational speed given in 1/min, 1/s or Hz is read as revolutions per that time, and r/min and rev/min are accepted. Affects inputs in rpm (P-339, P-340, P-345, V-9603 and V-9605 so far); speeds given in rpm or rad/s were always right. Reason: The unit library takes a plain 1/min as radians, so 1500 1/min was read as 239 rpm without an error. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
