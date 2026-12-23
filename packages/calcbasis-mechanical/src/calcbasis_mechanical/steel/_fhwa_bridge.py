@@ -66,6 +66,10 @@ _VOLUMES = {
         833,
         "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
     ),
+    "fatigue_repair": (
+        38780,
+        "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",
+    ),
     "temporary_works": (68121, "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)"),
     "curved_tub": (
         42896,
@@ -81,6 +85,18 @@ def fhwa(volume: str, section: str, note: str = "") -> Source:
         publisher="US Federal Highway Administration",
         url=f"https://rosap.ntl.bts.gov/view/dot/{number}",
         license_status="public_domain",
+        section=section,
+        note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
+    )
+
+
+def txdot_connectors(section: str, note: str = "") -> Source:
+    """Texas report on strengthening girders with post-installed connectors: not a federal work, so only the method is cited."""
+    return Source(
+        title="FHWA/TX-16/5-6719-01-1, Strengthening a Continuous Steel Girder Bridge in Lakeport, Texas with Post-Installed Shear Connectors: Phase 1 (2017)",
+        publisher="Center for Transportation Research, The University of Texas at Austin",
+        url="https://rosap.ntl.bts.gov/view/dot/31994",
+        license_status="method_cited",
         section=section,
         note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
     )

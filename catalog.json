@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2193,
+    "available": 2198,
     "hosted": 294,
     "planned": 0
   },
@@ -266233,7 +266233,7 @@
       "group": "steel-systems",
       "slug": "g-7675-bridge-joint-restrainers",
       "guidance": "Take the seat width after the joint gap and cover on both faces. For simple spans, each span is one frame.",
-      "updated": "2026-12-23T05:55:30+00:00",
+      "updated": "2026-12-23T05:56:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -266650,7 +266650,7 @@
       "group": "steel-systems",
       "slug": "g-7676-column-steel-jacket",
       "guidance": "Start with the simplified thickness. Enter the strain demand of a push-over analysis to check a thinner jacket.",
-      "updated": "2026-12-23T05:55:30+00:00",
+      "updated": "2026-12-23T05:56:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -266944,7 +266944,7 @@
       "group": "steel-systems",
       "slug": "g-7677-ductile-end-diaphragm",
       "guidance": "Include the girders in the stiffness of the diaphragm. Add the flange data to size the lateral bracing.",
-      "updated": "2026-12-23T05:55:30+00:00",
+      "updated": "2026-12-23T05:56:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -266961,6 +266961,1539 @@
         }
       ],
       "featured_case": "G-7677-V1"
+    },
+    {
+      "id": "mechanical/G-7678",
+      "name": "Steel bridge girder strengthened with post-installed shear connectors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment strength, overload stress and rating factors of an old girder without shear connectors after bonded threaded rods make it partially composite.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Depth of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "steel_inertia",
+          "description": "Moment of inertia of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "deck_width",
+          "description": "Effective width of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Thickness of the deck. It rests on the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Elastic modulus of the deck concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "connectors",
+          "description": "Number of connectors between the points of zero and greatest moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Nominal diameter of the threaded rods.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_sc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 22.225,
+            "reason": "Rod of 7/8 in, the recommended size.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{sc}}"
+        },
+        {
+          "name": "rod_strength",
+          "description": "Tensile strength of the rods.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 862.0,
+            "reason": "ASTM A193 B7, 125 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "dead_moment_before",
+          "description": "Moment of the dead load that acts before the connectors are installed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_D1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{D1}}"
+        },
+        {
+          "name": "dead_moment_after",
+          "description": "Moment of the dead load added later, such as an overlay.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_D2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No later dead load.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{D2}}"
+        },
+        {
+          "name": "live_moment",
+          "description": "Moment of the live load with impact.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_L",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_L"
+        },
+        {
+          "name": "redistribution_moment",
+          "description": "Moment moved here from the piers at the Maximum Load limit state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No redistribution.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{rd}}"
+        },
+        {
+          "name": "overload_live_factor",
+          "description": "Live load factor of the Overload limit state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_LO",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.67,
+            "reason": "Inventory level.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{LO}}"
+        },
+        {
+          "name": "maximum_dead_factor",
+          "description": "Dead load factor of the Maximum Load limit state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "Load Factor Design.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{D}"
+        },
+        {
+          "name": "maximum_live_factor",
+          "description": "Live load factor of the Maximum Load limit state.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_LM",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.17,
+            "reason": "Inventory level.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{LM}}"
+        },
+        {
+          "name": "steel_modulus",
+          "description": "Elastic modulus of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "plastic_moment",
+          "description": "Moment strength with the chosen connectors.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "maximum_load_use",
+          "description": "Factored moment over the strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_M",
+          "symbol_latex": "\\eta_M"
+        },
+        {
+          "name": "overload_use",
+          "description": "Overload stress over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_O",
+          "symbol_latex": "η_{O}"
+        },
+        {
+          "name": "maximum_load_rating",
+          "description": "Rating factor of the Maximum Load limit state.",
+          "unit": "1",
+          "symbol": "RF_M",
+          "symbol_latex": "\\mathrm{RF}_{M}"
+        },
+        {
+          "name": "overload_rating",
+          "description": "Rating factor of the Overload limit state.",
+          "unit": "1",
+          "symbol": "RF_O",
+          "symbol_latex": "\\mathrm{RF}_{O}"
+        },
+        {
+          "name": "maximum_load_moment",
+          "description": "Factored moment.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "overload_stress",
+          "description": "Stress in the bottom flange at overload.",
+          "unit": "MPa",
+          "symbol": "f_O",
+          "symbol_latex": "f_{O}"
+        },
+        {
+          "name": "overload_limit",
+          "description": "Greatest stress at overload.",
+          "unit": "MPa",
+          "symbol": "f_lim",
+          "symbol_latex": "f_{lim}"
+        },
+        {
+          "name": "connector_strength",
+          "description": "Strength of one connector.",
+          "unit": "kN",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_n"
+        },
+        {
+          "name": "full_connectors",
+          "description": "Connectors for full composite action, not rounded.",
+          "unit": "1",
+          "symbol": "N_full",
+          "symbol_latex": "N_{\\mathrm{full}}"
+        },
+        {
+          "name": "composite_ratio",
+          "description": "Composite ratio, at most 1.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "full_plastic_moment",
+          "description": "Moment strength with full composite action.",
+          "unit": "kN*m",
+          "symbol": "M_pf",
+          "symbol_latex": "M_{\\mathrm{pf}}"
+        },
+        {
+          "name": "bare_plastic_moment",
+          "description": "Plastic moment of the steel section alone.",
+          "unit": "kN*m",
+          "symbol": "M_ps",
+          "symbol_latex": "M_{\\mathrm{ps}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "short_term_modulus",
+          "description": "Effective section modulus for live load.",
+          "unit": "mm^3",
+          "symbol": "S_ST",
+          "symbol_latex": "S_{\\mathrm{ST}}"
+        },
+        {
+          "name": "long_term_modulus",
+          "description": "Effective section modulus for later dead load.",
+          "unit": "mm^3",
+          "symbol": "S_LT",
+          "symbol_latex": "S_{\\mathrm{LT}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q_n = 0.5·(0.8·π·d_sc²/4)·F_u",
+          "latex": "Q_n = 0.5 \\cdot 0.8 \\cdot \\frac{\\pi d_{sc}^2}{4} F_u"
+        },
+        {
+          "text": "C_full = min(0.85·f_c·b_eff·t_d; A_s·F_y); N_full = C_full/Q_n; η = N/N_full ≤ 1",
+          "latex": "\\begin{aligned} C_{full} &= \\min( 0.85 f_c b_{eff} t_d; \\; A_s F_y ) \\\\ N_{full} &= \\frac{C_{full}}{Q_n}, \\quad \\eta = \\frac{N}{N_{full}} \\le 1 \\end{aligned}"
+        },
+        {
+          "text": "C_f = min(C_full; N·Q_n); a = C_f/(0.85·f_c·b_eff)",
+          "latex": "C_f = \\min( C_{full}; \\; N Q_n ), \\quad a = \\frac{C_f}{0.85 f_c b_{eff}}"
+        },
+        {
+          "text": "Axis in the web: z = C_f/(2·F_y·t_w); M_p = Z_x·F_y + C_f·(d − z)/2 + C_f·(t_d − a/2)",
+          "latex": "\\begin{aligned} z &= \\frac{C_f}{2 F_y t_w} \\\\ M_p &= Z_x F_y + C_f \\frac{d - z}{2} + C_f \\left( t_d - \\frac{a}{2} \\right) \\end{aligned}"
+        },
+        {
+          "text": "Axis in the flange: y = (A_s·F_y − C_f)/(2·F_y·b_f)",
+          "latex": "y = \\frac{A_s F_y - C_f}{2 F_y b_f}"
+        },
+        {
+          "text": "M_p = A_s·F_y·d/2 − (A_s·F_y − C_f)·y/2 + C_f·(t_d − a/2)",
+          "latex": "M_p = A_s F_y \\frac{d}{2} - (A_s F_y - C_f) \\frac{y}{2} + C_f \\left( t_d - \\frac{a}{2} \\right)"
+        },
+        {
+          "text": "S_eff = S_x + √η·(S_tr − S_x), with n = E_s/E_c for live load and 3·n for later dead load",
+          "latex": "S_{eff} = S_x + \\sqrt{\\eta} (S_{tr} - S_x), \\quad n = \\frac{E_s}{E_c}"
+        },
+        {
+          "text": "f_O = M_D1/S_x + M_D2/S_LT + γ_LO·M_L/S_ST ≤ 0.95·F_y",
+          "latex": "f_O = \\frac{M_{D1}}{S_x} + \\frac{M_{D2}}{S_{LT}} + \\gamma_{LO} \\frac{M_L}{S_{ST}} \\le 0.95 F_y"
+        },
+        {
+          "text": "M_u = γ_D·(M_D1 + M_D2) + γ_LM·M_L + M_rd ≤ M_p",
+          "latex": "M_u = \\gamma_D (M_{D1} + M_{D2}) + \\gamma_{LM} M_L + M_{rd} \\le M_p"
+        },
+        {
+          "text": "RF_O = (0.95·F_y − f_D)/(γ_LO·f_L)",
+          "latex": "RF_O = \\frac{0.95 F_y - f_D}{\\gamma_{LO} f_L}"
+        },
+        {
+          "text": "RF_M = (M_p − γ_D·(M_D1 + M_D2) − M_rd)/(γ_LM·M_L)",
+          "latex": "RF_M = \\frac{M_p - \\gamma_D (M_{D1} + M_{D2}) - M_{rd}}{\\gamma_{LM} M_L}"
+        }
+      ],
+      "assumptions": [
+        "The steel section has two equal flanges. The deck braces the top flange and lies directly on it.",
+        "The section is compact and reaches its plastic moment.",
+        "The earlier dead load stays on the bare steel section."
+      ],
+      "limitations": [
+        "Positive moment regions only. The regions at the piers, shear, bracing and bearing stiffeners need their own checks.",
+        "The AASHTO bridge specifications do not cover partially composite girders. The stress limit of 95 % of yield is a recommendation of the research.",
+        "A redistribution moment at overload is not covered.",
+        "Check the fatigue of the connectors with mechanical/G-7679.",
+        "The report dates from 2016 and follows Load Factor Design of the AASHTO Standard Specifications of 2002. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA/TX-16/5-6719-01-1, Strengthening a Continuous Steel Girder Bridge in Lakeport, Texas with Post-Installed Shear Connectors: Phase 1 (2017)",
+          "license_status": "method_cited",
+          "publisher": "Center for Transportation Research, The University of Texas at Austin",
+          "section": "2.2, 2.5, 3.1.5 and Appendix A",
+          "url": "https://rosap.ntl.bts.gov/view/dot/31994",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 2.1 to 2.4 and 3.1 with the design of Girder B."
+        }
+      ],
+      "related": [
+        "mechanical/G-7679",
+        "mechanical/G-7192",
+        "mechanical/G-7508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7678.yaml"
+      },
+      "name_zh": "后装抗剪连接件加固钢梁桥：部分组合承载力与评级",
+      "keywords": [
+        "post-installed shear connectors bridge girder strengthening",
+        "adhesive anchor shear connector partially composite",
+        "strengthen non-composite steel girder bridge",
+        "partial composite ratio load rating",
+        "后装抗剪连接件 加固 钢梁桥",
+        "非组合梁 改造 部分组合 承载力",
+        "植筋式 螺杆 抗剪连接件"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7678-post-installed-connectors",
+      "guidance": "Count the connectors between the point of zero moment and the point of greatest moment. Enter unfactored moments.",
+      "updated": "2026-12-23T06:05:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7678-V1"
+    },
+    {
+      "id": "mechanical/G-7679",
+      "name": "Fatigue of post-installed adhesive anchor shear connectors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue resistance, use and remaining life of bonded threaded rods that act as shear connectors under truck traffic.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_range",
+          "description": "Shear stress range in the critical connector.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta f"
+        },
+        {
+          "name": "trucks",
+          "description": "Trucks per day in one lane, averaged over the remaining life.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ADTT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{ADTT}"
+        },
+        {
+          "name": "years",
+          "description": "Remaining life that is wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "cycles_per_truck",
+          "description": "Stress cycles per truck: 1.0, or 1.5 within a tenth of the span from an interior support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Continuous spans above 12 m (40 ft), away from the interior supports.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Stress range over the resistance. At most 1.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "fatigue_resistance",
+          "description": "Fatigue resistance.",
+          "unit": "MPa",
+          "symbol": "f_n",
+          "symbol_latex": "f_n"
+        },
+        {
+          "name": "life",
+          "description": "Life in years at this stress range. Only for finite life design.",
+          "unit": "1",
+          "symbol": "Y_a",
+          "symbol_latex": "Y_{a}"
+        },
+        {
+          "name": "cycles",
+          "description": "Stress cycles in the wanted life.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "traffic_limit",
+          "description": "Traffic above which infinite life is needed, in trucks per day.",
+          "unit": "1",
+          "symbol": "ADTT_lim",
+          "symbol_latex": "\\mathrm{ADTT}_{\\mathrm{lim}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ADTT_lim = 8 700 000/(Y·n)",
+          "latex": "ADTT_{lim} = \\frac{8\\,700\\,000}{Y n}"
+        },
+        {
+          "text": "N = 365·Y·n·ADTT",
+          "latex": "N = 365 Y n ADTT"
+        },
+        {
+          "text": "ADTT ≤ ADTT_lim: f_n = (4.24·10^15/N)^(1/7) in ksi",
+          "latex": "f_n = \\left( \\frac{4.24 \\times 10^{15}}{N} \\right)^{1/7} \\text{ ksi}, \\quad ADTT \\le ADTT_{lim}"
+        },
+        {
+          "text": "ADTT > ADTT_lim: f_n = 15 ksi = 103.4 MPa",
+          "latex": "f_n = 15 \\text{ ksi} = 103.4 \\text{ MPa}, \\quad ADTT > ADTT_{lim}"
+        },
+        {
+          "text": "Y_a = 4.24·10^15/(Δf^7·365·n·ADTT), with Δf in ksi",
+          "latex": "Y_a = \\frac{4.24 \\times 10^{15}}{365 n ADTT (\\Delta f)^7}"
+        }
+      ],
+      "assumptions": [
+        "The connectors are ASTM A193 B7 threaded rods in a structural adhesive."
+      ],
+      "limitations": [
+        "The rules rest on tests of rods with a diameter of 19 and 22 mm (3/4 and 7/8 in).",
+        "Find the stress range with a model that lets the deck slip. The report uses a spring of 900 kip/in (158 kN/mm) for each connector. A model without slip gives far too much.",
+        "Fatigue of the girder itself is not covered.",
+        "The report dates from 2016 and follows Load Factor Design of the AASHTO Standard Specifications of 2002. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA/TX-16/5-6719-01-1, Strengthening a Continuous Steel Girder Bridge in Lakeport, Texas with Post-Installed Shear Connectors: Phase 1 (2017)",
+          "license_status": "method_cited",
+          "publisher": "Center for Transportation Research, The University of Texas at Austin",
+          "section": "3.1.7 and Appendix A",
+          "url": "https://rosap.ntl.bts.gov/view/dot/31994",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 3.2 to 3.5 with the fatigue check of Girder B."
+        }
+      ],
+      "related": [
+        "mechanical/G-7678"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7679.yaml"
+      },
+      "name_zh": "后装粘结螺杆抗剪连接件疲劳：强度与剩余寿命",
+      "keywords": [
+        "post-installed shear connector fatigue life",
+        "adhesive anchor connector fatigue resistance",
+        "threaded rod shear connector stress range",
+        "remaining fatigue life strengthened bridge connectors",
+        "后装抗剪连接件 疲劳 寿命",
+        "植筋式 螺杆 连接件 疲劳强度",
+        "加固桥梁 连接件 应力幅"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7679-post-installed-connector-fatigue",
+      "guidance": "Use the critical connector, which is often the one nearest to an interior support.",
+      "updated": "2026-12-23T06:05:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7679-V1"
+    },
+    {
+      "id": "mechanical/G-7680",
+      "name": "Stop hole for a fatigue crack in a steel girder",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least diameter of the hole that is drilled at the tip of a fatigue crack so that the crack does not grow on.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_y"
+        },
+        {
+          "name": "stress_range",
+          "description": "Nominal stress range at the crack tip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{r}"
+        },
+        {
+          "name": "crack_length",
+          "description": "Half the length between the tips of a crack inside the plate, or the full length of a crack from an edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "crack_type",
+          "description": "Crack inside the plate with two tips, or crack from a free edge.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "center",
+            "edge"
+          ],
+          "default": {
+            "value": "center",
+            "reason": "Crack with two tips."
+          }
+        },
+        {
+          "name": "stress_intensity_range",
+          "description": "Range of the stress intensity factor from your own analysis. It replaces the stress range, crack length and crack type.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_u",
+          "unit": "MPa*m^0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa*m^0.5"
+          },
+          "symbol_latex": "K_{u}"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the planned hole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{h}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_diameter",
+          "description": "Least diameter of the hole.",
+          "unit": "mm",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Least diameter over the planned one. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "calculated_diameter",
+          "description": "Diameter by the formula, before the least size of 25.4 mm.",
+          "unit": "mm",
+          "symbol": "D_c",
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "intensity_range",
+          "description": "Range of the stress intensity factor.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_r",
+          "symbol_latex": "K_{r}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "K_r = S_r·√(π·a)",
+          "latex": "K_r = S_r \\sqrt{\\pi a}"
+        },
+        {
+          "text": "K_r/√ρ ≤ 10.5·√σ_y, with K_r in MPa·√m, ρ in m and σ_y in MPa",
+          "latex": "\\frac{K_r}{\\sqrt{\\rho}} \\le 10.5 \\sqrt{\\sigma_y}"
+        },
+        {
+          "text": "D_c = 2·ρ = 2·(K_r/10.5)²/σ_y",
+          "latex": "D_c = 2 \\rho = \\frac{2}{\\sigma_y} \\left( \\frac{K_r}{10.5} \\right)^2"
+        },
+        {
+          "text": "Crack from an edge: D_c is increased by 25 %",
+          "latex": "D_c = 1.25 \\cdot \\frac{2}{\\sigma_y} \\left( \\frac{K_r}{10.5} \\right)^2 \\text{ (edge)}"
+        },
+        {
+          "text": "D_min = max(D_c; 25.4 mm)",
+          "latex": "D_{min} = \\max( D_c; \\; 25.4 \\text{ mm} )"
+        }
+      ],
+      "assumptions": [
+        "The hole removes the whole crack tip, and its edge is smooth.",
+        "The stress at the crack is a uniform membrane stress."
+      ],
+      "limitations": [
+        "Figures 20 and 21 of the manual print S_r without its square. Figures 18 and 19, which they are derived from, give the square, and it is used here.",
+        "Holes alone do not stop cracks from distortion. Remove the cause of the movement first.",
+        "Check the strength of the section with the crack and the holes, and find the tips with dye or ultrasonic tests.",
+        "Do not cut the holes with a flame.",
+        "The manual dates from 2013 and serves steel highway bridges in service. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 3, Hole Drilling",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38780",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Figures 18 to 21 on pages 27 and 28."
+        }
+      ],
+      "related": [
+        "mechanical/G-7681",
+        "mechanical/G-7654"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7680.yaml"
+      },
+      "name_zh": "疲劳裂纹止裂孔：最小直径",
+      "keywords": [
+        "crack stop hole diameter",
+        "drill hole at fatigue crack tip",
+        "crack arrest hole steel bridge repair",
+        "stop hole size stress intensity range",
+        "止裂孔 直径 疲劳裂纹",
+        "钢桥 裂纹 钻孔止裂",
+        "裂纹尖端 钻孔 修复"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7680-crack-stop-hole",
+      "guidance": "For a crack inside a plate, enter half of its length. For a crack from an edge, enter its full length.",
+      "updated": "2026-12-23T06:05:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7680-V1"
+    },
+    {
+      "id": "mechanical/G-7681",
+      "name": "Bolted splice plates over a cracked bridge flange",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Area of the splice plates and number of slip-critical bolts that carry the full force of a flange as if a fatigue crack had cut it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_width",
+          "description": "Width of the cracked flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the cracked flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the flange. The plates must be at least as strong.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "outer_width",
+          "description": "Width of the outer plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "outer_thickness",
+          "description": "Thickness of the outer plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "inner_width",
+          "description": "Width of each of the two inner plates beside the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No inner plates.",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_i"
+        },
+        {
+          "name": "inner_thickness",
+          "description": "Thickness of the inner plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No inner plates.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Diameter of the bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the bolt holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "bolt_rows",
+          "description": "Bolts across the flange in one line.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 12,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "One bolt on each side of the web.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "slip_stress",
+          "description": "Slip resistance of a bolt as a stress on its nominal area, for one plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 144.8,
+            "reason": "21 ksi for A490 bolts, from the example of the manual.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bolts_each_side",
+          "description": "Bolts on each side of the crack, in full lines.",
+          "unit": "1",
+          "symbol": "n_b",
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "plate_use",
+          "description": "Needed over provided plate area. At most 1.",
+          "unit": "1",
+          "symbol": "η_A",
+          "symbol_latex": "\\eta_A"
+        },
+        {
+          "name": "plate_area_needed",
+          "description": "Needed area of the splice plates.",
+          "unit": "mm^2",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        },
+        {
+          "name": "plate_area",
+          "description": "Provided gross area of the splice plates.",
+          "unit": "mm^2",
+          "symbol": "A_pl",
+          "symbol_latex": "A_{\\mathrm{pl}}"
+        },
+        {
+          "name": "bolts_exact",
+          "description": "Number of bolts before rounding.",
+          "unit": "1",
+          "symbol": "n_0",
+          "symbol_latex": "n_0"
+        },
+        {
+          "name": "flange_force",
+          "description": "Force of the whole flange.",
+          "unit": "kN",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bolt_slip_force",
+          "description": "Slip resistance of one bolt.",
+          "unit": "kN",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "inner_share",
+          "description": "Share of the inner plates in the area.",
+          "unit": "1",
+          "symbol": "k_i",
+          "symbol_latex": "k_i"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_f = b_f·t_f; A_req = A_f + n_r·d_h·t_f",
+          "latex": "A_f = b_f t_f, \\quad A_{req} = A_f + n_r d_h t_f"
+        },
+        {
+          "text": "A_pl = b_o·t_o + 2·b_i·t_i ≥ A_req",
+          "latex": "A_{pl} = b_o t_o + 2 b_i t_i \\ge A_{req}"
+        },
+        {
+          "text": "P_f = A_f·F_y",
+          "latex": "P_f = A_f F_y"
+        },
+        {
+          "text": "R_s = n_s·π·d_b²/4·F_v; n_s = 2 with inner plates, otherwise 1",
+          "latex": "R_s = n_s \\frac{\\pi d_b^2}{4} F_v"
+        },
+        {
+          "text": "n_b = P_f/R_s, rounded up to full lines of n_r bolts",
+          "latex": "n_b = \\left\\lceil \\frac{P_f}{R_s} \\right\\rceil"
+        }
+      ],
+      "assumptions": [
+        "The flange is taken as cut through. The plates carry its whole force.",
+        "The bolts are fully tensioned and the faces are prepared for the slip resistance that is entered."
+      ],
+      "limitations": [
+        "The example of the manual counts its plates as 13.0 in². The sizes that it prints add up to 16 in².",
+        "Drill a stop hole of at least 25 mm in the web next to the flange, so that the crack cannot run into the web.",
+        "Bearing, tear-out, net section, bolt spacing and the shear of the bolts at the strength limit state are not covered.",
+        "The slip resistance depends on the bolt grade and on the faces. Take it from the rules of your project.",
+        "The manual dates from 2013 and serves steel highway bridges in service. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 3, Adding Doubler/Splice Plates, and Chapter 6, Example 3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38780",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Pages 34 and 109."
+        }
+      ],
+      "related": [
+        "mechanical/G-7680",
+        "mechanical/G-7181"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7681.yaml"
+      },
+      "name_zh": "开裂翼缘栓接拼接板修复：板面积与螺栓数",
+      "keywords": [
+        "cracked flange splice plate repair bolts",
+        "doubler plates fatigue crack girder flange",
+        "cover plate end crack bolted splice retrofit",
+        "slip-critical bolts severed flange",
+        "开裂翼缘 拼接板 加固 螺栓",
+        "盖板端部 疲劳裂纹 栓接 修复",
+        "钢梁翼缘 断裂 补强板"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7681-cracked-flange-splice",
+      "guidance": "Enter the slip resistance for your bolt grade and faces. Place the same number of bolts on both sides of the crack.",
+      "updated": "2026-12-23T06:05:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7681-V1"
+    },
+    {
+      "id": "mechanical/G-7682",
+      "name": "Greatest thickness of connection angles against fatigue cracks",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Greatest thickness and least bolt gauge of the angles at the end of a stringer or floor beam, so that they bend without fatigue cracks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gauge",
+          "description": "Distance from the back of the angle to the bolt line in the outstanding leg.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "span",
+          "description": "Distance between the girders that the beam spans.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "angle_thickness",
+          "description": "Thickness of the angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stress_range",
+          "description": "Measured bending stress range in the angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "greatest_thickness",
+          "description": "Greatest thickness of the angle.",
+          "unit": "mm",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "thickness_use",
+          "description": "Thickness over the greatest one. At most 1.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "least_gauge",
+          "description": "Least bolt gauge for this thickness.",
+          "unit": "mm",
+          "symbol": "g_min",
+          "symbol_latex": "g_{\\min}"
+        },
+        {
+          "name": "stress_use",
+          "description": "Measured stress range over 165 MPa. Must be below 1.",
+          "unit": "1",
+          "symbol": "η_S",
+          "symbol_latex": "η_{S}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t ≤ 12·g²/L",
+          "latex": "t \\le \\frac{12 g^2}{L}"
+        },
+        {
+          "text": "g_min = √(t·L/12)",
+          "latex": "g_{min} = \\sqrt{\\frac{t L}{12}}"
+        },
+        {
+          "text": "S_m < 165 MPa (24 ksi)",
+          "latex": "S_m < 165 \\text{ MPa}"
+        }
+      ],
+      "assumptions": [
+        "The gauge, span and thickness are in the same unit.",
+        "The beam is designed as simply supported, and the angles only follow its end rotation."
+      ],
+      "limitations": [
+        "The angles must still carry the shear. This rule only limits their stiffness.",
+        "Prying, the bolts or rivets, and coped beam ends are not covered.",
+        "The manual dates from 2013 and serves steel highway bridges in service. Check the rules that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Chapter 4, Connection Angles",
+          "url": "https://rosap.ntl.bts.gov/view/dot/38780",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Figure 67 on page 85."
+        }
+      ],
+      "related": [
+        "mechanical/G-7680",
+        "mechanical/G-6304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7682.yaml"
+      },
+      "name_zh": "连接角钢防疲劳开裂：最大厚度与线距",
+      "keywords": [
+        "connection angle thickness fatigue cracking",
+        "stringer end connection angle flexibility",
+        "clip angle bolt gauge fatigue bridge",
+        "double angle connection secondary bending cracks",
+        "连接角钢 厚度 疲劳开裂",
+        "纵梁 端部 角钢 柔性 螺栓线距",
+        "铁路桥 连接角钢 裂纹"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7682-connection-angle-thickness",
+      "guidance": "Measure the gauge from the back of the angle to the bolts or rivets in the leg on the girder web.",
+      "updated": "2026-12-23T06:05:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7682-V1"
     },
     {
       "id": "mechanical/G-8001",

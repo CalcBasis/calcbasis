@@ -11711,4 +11711,81 @@ STEEL = {
             r"L_b = \frac{200 b_f}{\sqrt{f_y}}",
         ],
     },
+    "mechanical/G-7678": {
+        "group": "steel-composite",
+        "slug": "g-7678-post-installed-connectors",
+        "featured_case": "G-7678-V1",
+        "guidance": (
+            "Count the connectors between the point of zero moment and the point of greatest moment. Enter unfactored moments."
+        ),
+        "formulas_latex": [
+            r"Q_n = 0.5 \cdot 0.8 \cdot \frac{\pi d_{sc}^2}{4} F_u",
+            r"\begin{aligned} C_{full} &= \min( 0.85 f_c b_{eff} t_d; \; A_s F_y ) \\ N_{full} &= \frac{C_{full}}{Q_n}, \quad \eta = \frac{N}{N_{full}} \le 1 \end{aligned}",
+            r"C_f = \min( C_{full}; \; N Q_n ), \quad a = \frac{C_f}{0.85 f_c b_{eff}}",
+            r"\begin{aligned} z &= \frac{C_f}{2 F_y t_w} \\ M_p &= Z_x F_y + C_f \frac{d - z}{2} + C_f \left( t_d - \frac{a}{2} \right) \end{aligned}",
+            r"y = \frac{A_s F_y - C_f}{2 F_y b_f}",
+            r"M_p = A_s F_y \frac{d}{2} - (A_s F_y - C_f) \frac{y}{2} + C_f \left( t_d - \frac{a}{2} \right)",
+            r"S_{eff} = S_x + \sqrt{\eta} (S_{tr} - S_x), \quad n = \frac{E_s}{E_c}",
+            r"f_O = \frac{M_{D1}}{S_x} + \frac{M_{D2}}{S_{LT}} + \gamma_{LO} \frac{M_L}{S_{ST}} \le 0.95 F_y",
+            r"M_u = \gamma_D (M_{D1} + M_{D2}) + \gamma_{LM} M_L + M_{rd} \le M_p",
+            r"RF_O = \frac{0.95 F_y - f_D}{\gamma_{LO} f_L}",
+            r"RF_M = \frac{M_p - \gamma_D (M_{D1} + M_{D2}) - M_{rd}}{\gamma_{LM} M_L}",
+        ],
+    },
+    "mechanical/G-7679": {
+        "group": "steel-composite",
+        "slug": "g-7679-post-installed-connector-fatigue",
+        "featured_case": "G-7679-V1",
+        "guidance": ("Use the critical connector, which is often the one nearest to an interior support."),
+        "formulas_latex": [
+            r"ADTT_{lim} = \frac{8\,700\,000}{Y n}",
+            r"N = 365 Y n ADTT",
+            r"f_n = \left( \frac{4.24 \times 10^{15}}{N} \right)^{1/7} \text{ ksi}, \quad ADTT \le ADTT_{lim}",
+            r"f_n = 15 \text{ ksi} = 103.4 \text{ MPa}, \quad ADTT > ADTT_{lim}",
+            r"Y_a = \frac{4.24 \times 10^{15}}{365 n ADTT (\Delta f)^7}",
+        ],
+    },
+    "mechanical/G-7680": {
+        "group": "steel-systems",
+        "slug": "g-7680-crack-stop-hole",
+        "featured_case": "G-7680-V1",
+        "guidance": (
+            "For a crack inside a plate, enter half of its length. For a crack from an edge, enter its full length."
+        ),
+        "formulas_latex": [
+            r"K_r = S_r \sqrt{\pi a}",
+            r"\frac{K_r}{\sqrt{\rho}} \le 10.5 \sqrt{\sigma_y}",
+            r"D_c = 2 \rho = \frac{2}{\sigma_y} \left( \frac{K_r}{10.5} \right)^2",
+            r"D_c = 1.25 \cdot \frac{2}{\sigma_y} \left( \frac{K_r}{10.5} \right)^2 \text{ (edge)}",
+            r"D_{min} = \max( D_c; \; 25.4 \text{ mm} )",
+        ],
+    },
+    "mechanical/G-7681": {
+        "group": "steel-joints",
+        "slug": "g-7681-cracked-flange-splice",
+        "featured_case": "G-7681-V1",
+        "guidance": (
+            "Enter the slip resistance for your bolt grade and faces. Place the same number of bolts on both sides of the crack."
+        ),
+        "formulas_latex": [
+            r"A_f = b_f t_f, \quad A_{req} = A_f + n_r d_h t_f",
+            r"A_{pl} = b_o t_o + 2 b_i t_i \ge A_{req}",
+            r"P_f = A_f F_y",
+            r"R_s = n_s \frac{\pi d_b^2}{4} F_v",
+            r"n_b = \left\lceil \frac{P_f}{R_s} \right\rceil",
+        ],
+    },
+    "mechanical/G-7682": {
+        "group": "steel-joints",
+        "slug": "g-7682-connection-angle-thickness",
+        "featured_case": "G-7682-V1",
+        "guidance": (
+            "Measure the gauge from the back of the angle to the bolts or rivets in the leg on the girder web."
+        ),
+        "formulas_latex": [
+            r"t \le \frac{12 g^2}{L}",
+            r"g_{min} = \sqrt{\frac{t L}{12}}",
+            r"S_m < 165 \text{ MPa}",
+        ],
+    },
 }
