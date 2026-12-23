@@ -1,0 +1,127 @@
+calculation: mechanical/A-3004
+cases:
+- id: A-3004-V1
+  title: 6061-T6, load on the top flange
+  kind: published
+  source: 'GB 50429-2007, table 6.2.1: 7.8 for f_02 = 240 MPa.'
+  inputs:
+    case: top_flange
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    free_length:
+      value: 0.6
+      unit: m
+    flange_width:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 7.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_length:
+        value: 0.78
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.769230769
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3004-V2
+  title: Load on the bottom flange, 180 MPa
+  kind: hand_calculation
+  source: 12·√(240/180) = 13.86.
+  inputs:
+    case: bottom_flange
+    proof_strength:
+      value: 180.0
+      unit: MPa
+    free_length:
+      value: 1.2
+      unit: m
+    flange_width:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      ratio_limit:
+        value: 13.8564065
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 86.6025404
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3004-V3
+  title: Side supports too far apart
+  kind: hand_calculation
+  source: 15 is above 9.5.
+  inputs:
+    case: side_supports
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    free_length:
+      value: 1.5
+      unit: m
+    flange_width:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - check_needed
+    results:
+      ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio_limit:
+        value: 9.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3004-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 950/100 = 9.5.
+  inputs:
+    case: side_supports
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    free_length:
+      value: 0.95
+      unit: m
+    flange_width:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3004-R1
+  title: Flange without width
+  kind: reject
+  source: b = 0.
+  inputs:
+    case: side_supports
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    free_length:
+      value: 0.95
+      unit: m
+    flange_width:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope

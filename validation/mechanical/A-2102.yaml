@@ -1,0 +1,359 @@
+calculation: mechanical/A-2102
+cases:
+- id: A-2102-V1
+  title: 6061-T6 post without welds
+  kind: published
+  source: 'GB 50429-2007, table B-1: φ = 0.820 at 40 and 0.583 at 60; N_R = 0.583·2000·200.'
+  inputs:
+    axial_force:
+      value: 150.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: none
+  expect:
+    no_warnings: true
+    results:
+      slenderness_x:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_y:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor_x:
+        value: 0.82
+        unit: '1'
+        rel_tol: 0.0007
+      column_factor_y:
+        value: 0.583
+        unit: '1'
+        rel_tol: 0.001
+      resistance:
+        value: 233.2
+        unit: kN
+        rel_tol: 0.001
+      weld_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2102-V2
+  title: The same post welded along its length
+  kind: hand_calculation
+  source: 'A_haz = 600 mm² with ρ_haz = 0.5: A_1/A = 0.85.'
+  inputs:
+    axial_force:
+      value: 150.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: longitudinal
+    haz_factor: 0.5
+    haz_area:
+      value: 600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      weld_factor_y:
+        value: 0.855878161
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_y:
+        value: 0.499032032
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 199.612813
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.751454768
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2102-V3
+  title: 5083 welded along its length
+  kind: hand_calculation
+  source: 'Strong hardening: the weld factor does not need the size of the zone.'
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    hardening: strong
+    proof_strength:
+      value: 110.0
+      unit: MPa
+    design_strength:
+      value: 90.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: longitudinal
+    haz_factor: 1.0
+  expect:
+    results:
+      weld_factor_y:
+        value: 0.829948918
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_y:
+        value: 0.596594554
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2102-V4
+  title: Weld across the post
+  kind: hand_calculation
+  source: Half of the resistance is left.
+  inputs:
+    axial_force:
+      value: 150.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: transverse
+    haz_factor: 0.5
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      weld_factor_x:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_y:
+        value: 0.291532168
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2102-V5
+  title: Local buckling and a lengthwise weld
+  kind: hand_calculation
+  source: 'A_e = 1600 mm²: η_e = 0.8 and λ_e = λ_r·√0.8 in the weld factor.'
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: longitudinal
+    haz_factor: 0.5
+    haz_area:
+      value: 600.0
+      unit: mm**2
+    effective_area:
+      value: 1600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      weld_factor_y:
+        value: 0.850008198
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_factor_y:
+        value: 0.396487573
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2102-B1
+  title: Very short post
+  kind: boundary
+  source: 'λ = 8: φ = 1, N_R = 400 kN.'
+  inputs:
+    axial_force:
+      value: 400.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 50.0
+      unit: mm
+    effective_length_x:
+      value: 0.4
+      unit: m
+    effective_length_y:
+      value: 0.4
+      unit: m
+    welding: none
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2102-R1
+  title: Weld without its factor
+  kind: reject
+  source: haz_factor is missing.
+  inputs:
+    axial_force:
+      value: 150.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: transverse
+  expect_error: missing_input
+- id: A-2102-R2
+  title: Design strength above the proof strength
+  kind: reject
+  source: 250 against 240 MPa.
+  inputs:
+    axial_force:
+      value: 150.0
+      unit: kN
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 250.0
+      unit: MPa
+    area:
+      value: 2000.0
+      unit: mm**2
+    radius_x:
+      value: 50.0
+      unit: mm
+    radius_y:
+      value: 30.0
+      unit: mm
+    effective_length_x:
+      value: 2.0
+      unit: m
+    effective_length_y:
+      value: 1.8
+      unit: m
+    welding: none
+  expect_error: invalid_value

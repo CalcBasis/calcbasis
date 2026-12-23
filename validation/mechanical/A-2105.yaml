@@ -1,0 +1,185 @@
+calculation: mechanical/A-2105
+cases:
+- id: A-2105-V1
+  title: Slender box with holes
+  kind: hand_calculation
+  source: 2400 − 200 = 2200 mm², 330 kN give 150 MPa.
+  inputs:
+    axial_force:
+      value: 330.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    effective_area:
+      value: 2400.0
+      unit: mm**2
+    hole_area:
+      value: 200.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 2200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      gross_stress:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 440.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2105-V2
+  title: Compact section
+  kind: hand_calculation
+  source: 450 kN on 3000 mm².
+  inputs:
+    axial_force:
+      value: 450.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    effective_area:
+      value: 3000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      net_stress:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2105-V3
+  title: Friction-type splice
+  kind: hand_calculation
+  source: 1 − 0.5·3/6 = 0.75.
+  inputs:
+    axial_force:
+      value: 330.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    effective_area:
+      value: 2400.0
+      unit: mm**2
+    hole_area:
+      value: 300.0
+      unit: mm**2
+    connection: friction
+    bolt_count: 6
+    row_bolts: 3
+  expect:
+    no_warnings: true
+    results:
+      force_share:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_stress:
+        value: 117.857143
+        unit: MPa
+        rel_tol: 1.0e-06
+      resistance:
+        value: 560.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2105-B1
+  title: Just above full use
+  kind: boundary
+  source: 601 kN against 600 kN.
+  inputs:
+    axial_force:
+      value: 601.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    effective_area:
+      value: 3000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.00166667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2105-R1
+  title: Effective area above the gross area
+  kind: reject
+  source: 3100 against 3000 mm².
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    effective_area:
+      value: 3100.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+  expect_error: invalid_value
+- id: A-2105-R2
+  title: Friction joint without bolt numbers
+  kind: reject
+  source: bolt_count is missing.
+  inputs:
+    axial_force:
+      value: 100.0
+      unit: kN
+    design_strength:
+      value: 200.0
+      unit: MPa
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    effective_area:
+      value: 3000.0
+      unit: mm**2
+    hole_area:
+      value: 0.0
+      unit: mm**2
+    connection: friction
+  expect_error: missing_input

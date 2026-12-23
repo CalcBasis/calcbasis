@@ -1,0 +1,18 @@
+---
+/** Channel with centroid O and shear centre S. Slots: y0 (between them), far and near (from the centroid to the edges). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A channel section lying with its web on the left. The centroid lies between the flanges near the web, the shear centre lies outside the web on the axis of symmetry.">
+  <Defs />
+  <path d="M160 40 H320 V56 H176 V174 H320 V190 H160 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <line x1="60" y1="115" x2="380" y2="115" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <line x1="214" y1="24" x2="214" y2="206" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" />
+  <circle cx="214" cy="115" r="4" fill="#14232b" /><circle cx="106" cy="115" r="4" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M106 120 V170 M214 208 V240 M160 194 V240 M320 194 V240" />
+    <line x1="108" y1="146" x2="212" y2="146" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="162" y1="222" x2="212" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="216" y1="222" x2="318" y2="222" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.y0} x={132} y={138} anchor="middle" /><Sym s={l.near} x={187} y={241} anchor="middle" /><Sym s={l.far} x={267} y={241} anchor="middle" /></g>
+  <g class="note"><text x="222" y="108">O</text><text x="96" y="104">S</text><text x="222" y="32">x</text><text x="386" y="119">y</text></g>
+</svg>
