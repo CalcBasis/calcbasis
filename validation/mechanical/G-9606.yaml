@@ -1,0 +1,176 @@
+calculation: mechanical/G-9606
+cases:
+- id: G-9606-V1
+  title: Flange 300 mm wide bent sideways, offset 20 mm on 1 m
+  kind: hand_calculation
+  source: R = 1000²/160 + 10 = 6260 mm; ε = 150/6260.
+  inputs:
+    yield_strength: 250 MPa
+    extreme_fibre_distance: 150 mm
+    chord: 1000 mm
+    offset: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      least_radius:
+        value: 1199.69
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 119969.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bend_radius:
+        value: 6260.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strain:
+        value: 0.0239617
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 19.1643
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strain:
+        value: 0.00125033
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9606-V2
+  title: Plate of 20 mm bent to 5 m
+  kind: hand_calculation
+  source: ε = 10/5000 = 0.2 %.
+  inputs:
+    yield_strength: 355 MPa
+    extreme_fibre_distance: 10 mm
+    radius: 5000 mm
+  expect:
+    no_warnings: true
+    results:
+      least_radius:
+        value: 56.3234
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 5632.34
+        unit: mm
+        rel_tol: 1.0e-05
+      bend_radius:
+        value: 5000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strain:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 1.12647
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strain:
+        value: 0.00177546
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9606-V3
+  title: Radius equal to the limit
+  kind: boundary
+  source: 'F_y = 199.94796 MPa: ε_y = 0.001, R_min = 10·y.'
+  inputs:
+    yield_strength: 199.94796 MPa
+    extreme_fibre_distance: 100 mm
+    radius: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      least_radius:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 100000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bend_radius:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strain:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strain:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9606-V4
+  title: Too sharp
+  kind: hand_calculation
+  source: ε = 100/700.
+  inputs:
+    yield_strength: 250 MPa
+    extreme_fibre_distance: 100 mm
+    radius: 700 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      least_radius:
+        value: 799.792
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 79979.2
+        unit: mm
+        rel_tol: 1.0e-05
+      bend_radius:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strain:
+        value: 0.142857
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 114.256
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_strain:
+        value: 0.00125033
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9606-V5
+  title: Only the limits
+  kind: hand_calculation
+  source: No bend entered.
+  inputs:
+    yield_strength: 345 MPa
+    extreme_fibre_distance: 150 mm
+  expect:
+    warnings:
+    - no_bend_given
+    results:
+      least_radius:
+        value: 869.339
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 86933.9
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_strain:
+        value: 0.00172545
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9606-V6
+  title: Radius inside the member
+  kind: reject
+  source: R below y_max.
+  inputs:
+    yield_strength: 250 MPa
+    extreme_fibre_distance: 150 mm
+    radius: 100 mm
+  expect_error: invalid_value

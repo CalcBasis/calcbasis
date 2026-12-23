@@ -1,0 +1,227 @@
+calculation: mechanical/G-6208
+cases:
+- id: G-6208-V1
+  title: Square gusset, circle of 540 mm
+  kind: hand_calculation
+  source: 'a = b, so the ellipse is a circle: l = √(540² − 100²).'
+  inputs:
+    gusset_length: 700 mm
+    gusset_height: 700 mm
+    gusset_thickness: 20 mm
+    brace_angle: 45 deg
+    brace_width: 200 mm
+    brace_lap: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      lap_ellipse:
+        value: 530.66
+        unit: mm
+        rel_tol: 1.0e-05
+      lap_straight:
+        value: 454.975
+        unit: mm
+        rel_tol: 1.0e-05
+      ellipse_clearance:
+        value: 14.3845
+        unit: '1'
+        rel_tol: 1.0e-05
+      straight_clearance:
+        value: 4.74874
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_distance_ellipse:
+        value: 459.29
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_straight:
+        value: 534.975
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_a:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_b:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6208-V2
+  title: Gusset 800 × 600, brace at 40 degrees
+  kind: cross_check
+  source: Longest lap found by halving the interval instead of the quadratic.
+  inputs:
+    gusset_length: 800 mm
+    gusset_height: 600 mm
+    gusset_thickness: 16 mm
+    brace_angle: 40 deg
+    brace_width: 219.1 mm
+  expect:
+    no_warnings: true
+    results:
+      lap_ellipse:
+        value: 513.426
+        unit: mm
+        rel_tol: 1.0e-05
+      lap_straight:
+        value: 353.673
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_ellipse:
+        value: 485.082
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_straight:
+        value: 644.836
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_a:
+        value: 672.0
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_b:
+        value: 472.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6208-V3
+  title: Brace axis off the corner
+  kind: cross_check
+  source: As V2 with an offset of 40 mm.
+  inputs:
+    gusset_length: 800 mm
+    gusset_height: 600 mm
+    gusset_thickness: 16 mm
+    brace_angle: 40 deg
+    brace_width: 219.1 mm
+    axis_offset: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      lap_ellipse:
+        value: 534.07
+        unit: mm
+        rel_tol: 1.0e-05
+      lap_straight:
+        value: 353.673
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_ellipse:
+        value: 464.438
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_straight:
+        value: 644.836
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_a:
+        value: 672.0
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_b:
+        value: 472.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6208-V4
+  title: Lap exactly at the straight limit
+  kind: boundary
+  source: l = 700/√2 − 2·20 gives a clearance of 2 thicknesses.
+  inputs:
+    gusset_length: 700 mm
+    gusset_height: 700 mm
+    gusset_thickness: 20 mm
+    brace_angle: 45 deg
+    brace_width: 200 mm
+    brace_lap: 454.97474683058323 mm
+  expect:
+    no_warnings: true
+    results:
+      lap_ellipse:
+        value: 530.66
+        unit: mm
+        rel_tol: 1.0e-05
+      lap_straight:
+        value: 454.975
+        unit: mm
+        rel_tol: 1.0e-05
+      ellipse_clearance:
+        value: 11.7083
+        unit: '1'
+        rel_tol: 1.0e-05
+      straight_clearance:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_distance_ellipse:
+        value: 459.29
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_straight:
+        value: 534.975
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_a:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_b:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6208-V5
+  title: Brace lapped too far
+  kind: hand_calculation
+  source: 'l = 600 mm: √(600² + 100²) = 608.3 mm, clearance (700 − 608.3)/20 = 4.59.'
+  inputs:
+    gusset_length: 700 mm
+    gusset_height: 700 mm
+    gusset_thickness: 20 mm
+    brace_angle: 45 deg
+    brace_width: 200 mm
+    brace_lap: 600 mm
+  expect:
+    warnings:
+    - cannot_fold
+    results:
+      lap_ellipse:
+        value: 530.66
+        unit: mm
+        rel_tol: 1.0e-05
+      lap_straight:
+        value: 454.975
+        unit: mm
+        rel_tol: 1.0e-05
+      ellipse_clearance:
+        value: 4.58619
+        unit: '1'
+        rel_tol: 1.0e-05
+      straight_clearance:
+        value: -5.25126
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_distance_ellipse:
+        value: 459.29
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_straight:
+        value: 534.975
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_a:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+      half_axis_b:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6208-V6
+  title: Gusset too small
+  kind: reject
+  source: The half axis is 40 mm and the brace 200 mm wide.
+  inputs:
+    gusset_length: 200 mm
+    gusset_height: 200 mm
+    gusset_thickness: 20 mm
+    brace_angle: 45 deg
+    brace_width: 200 mm
+  expect_error: out_of_scope

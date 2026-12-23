@@ -2032,6 +2032,306 @@ _PLANNED = (
         related=("mechanical/S-4001", "mechanical/S-4003", "mechanical/S-4004", "mechanical/S-4005",),
     ),
     PlannedCalculation(
+        id='mechanical/G-1101',
+        name='American structural steel strengths: A36, A992, A572, A500 and others',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Least yield and tensile strength of 59 ASTM and API structural steels by table 3.1 of AWS D1.1:2000, with the steel group, the matching weld metal and the tension strength of a member.'
+        ),
+        methods=('AWS D1.1:2000 table 3.1; AISC 360-16 D2',),
+        keywords=('ASTM A36 yield strength', 'ASTM A992 Fy Fu', 'A572 grade 50 yield strength', 'A500 grade B strength', 'structural steel Fy Fu table', 'matching filler metal group', '美标 钢材强度', 'A36 A992 屈服强度', 'A572 抗拉强度'),
+        related=('mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106', 'mechanical/G-1111'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6102',
+        name='Bolted flange plate moment connection to a column (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a moment connection with flange plates bolted to the beam and welded to the column by AISC 360-16, LRFD or ASD: bolts, plates, block shear, beam holes, weld, column stiffeners and panel zone.'
+        ),
+        methods=('AISC 360-16 J2, J3, J4, J10 and F13.1',),
+        keywords=('flange plate moment connection', 'bolted flange plate connection AISC', 'BFP moment connection', 'beam to column flange plate', 'block shear flange plate', 'moment connection bolts beam flange', '美标 翼缘板 抗弯连接', '栓接 翼缘盖板 梁柱刚接', '翼缘板 块状撕裂'),
+        related=('mechanical/G-6103', 'mechanical/G-6101', 'mechanical/G-3012', 'mechanical/G-6001', 'mechanical/G-6006'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6103',
+        name='Welded flange moment connection to a column (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a moment connection with beam flanges welded to the column flange by AISC 360-16, LRFD or ASD: flange force, flange and web welds, column flange and web, stiffeners and panel zone.'
+        ),
+        methods=('AISC 360-16 J2, J4 and J10',),
+        keywords=('directly welded flange moment connection', 'welded beam to column moment connection AISC', 'continuity plates', 'column stiffener moment connection', 'panel zone doubler plate', 'CJP flange weld', '美标 梁柱刚接', '翼缘 焊接 抗弯连接', '节点域 加劲肋'),
+        related=('mechanical/G-6102', 'mechanical/G-6101', 'mechanical/G-6001', 'mechanical/G-6006', 'mechanical/G-6009'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8107',
+        name='Floor vibration under sensitive equipment (GB 50868)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks a floor under microscopes, lithography, metrology or nano equipment against the root mean square limits of GB 50868-2013, from measured one-third octave velocities or from people walking.'
+        ),
+        methods=('GB 50868-2013',),
+        keywords=('vibration sensitive equipment floor', 'vibration criterion curve', 'electron microscope floor vibration', 'laboratory floor vibration', 'cleanroom floor vibration', 'one-third octave velocity limit', '精密设备 容许振动', '电子显微镜 楼盖振动', '微振动 楼板'),
+        related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1301',
+        name='American wide flange shapes W and HP: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 287 W shapes from W4X13 to W44X408 and nine HP shapes, calculated from the metric nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; AISC 360-16 G2.1',),
+        keywords=('W shape properties', 'wide flange beam dimensions', 'W12X26 section properties', 'AISC W shapes table', 'HP bearing pile dimensions', '美标 H 型钢', 'W 型钢 截面特性', 'W12x26 惯性矩', '宽翼缘 型钢表'),
+        related=('mechanical/G-1201', 'mechanical/G-1308', 'mechanical/G-1312', 'mechanical/G-3001'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1307',
+        name='European I beams IPE and IPN: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of IPE 80 to IPE 600 and IPN 80 to IPN 600, calculated from the nominal dimensions with the fillets and the sloped flanges of IPN.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('IPE dimensions', 'IPE 300 section properties', 'IPN beam table', 'INP profile', 'European I beam', '欧标 工字钢 IPE', 'IPE 型钢 截面特性', 'IPE300 惯性矩', 'IPN 尺寸'),
+        related=('mechanical/G-1201', 'mechanical/G-1308', 'mechanical/G-1309', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1308',
+        name='European wide flange sections HEA, HEB, HEM and HD: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of HEA, HEB and HEM 100 to 1000 and of 38 HD columns, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('HEA dimensions', 'HEB 200 section properties', 'HEM column table', 'HD column section', 'wide flange column H section', '欧标 H 型钢 HEA HEB', 'HEB 截面特性', 'HEB300 惯性矩', 'HEM HD 柱 型钢表'),
+        related=('mechanical/G-1201', 'mechanical/G-1307', 'mechanical/G-1301', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1309',
+        name='European channels UPE and UPN: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid and section properties of UPE 80 to UPE 400 with parallel flanges and UPN 50 to UPN 400 with sloped flanges.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('UPN dimensions', 'UPE 200 section properties', 'European channel table', 'UNP profile', 'C channel steel dimensions', '欧标 槽钢 UPN UPE', 'UPN 截面特性', '槽钢 尺寸表'),
+        related=('mechanical/G-1204', 'mechanical/G-1212', 'mechanical/G-1307', 'mechanical/G-1312'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1310',
+        name='European equal and unequal angles: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid, principal axes and section properties of 125 hot-rolled angles from L20x20x3 to L250x250x35, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('angle section properties', 'L100x100x10 dimensions', 'equal angle table', 'unequal angle L150x100x12', 'minor principal axis radius of gyration angle', 'EN 10056', '欧标 角钢', '等边角钢 截面特性', '不等边角钢 尺寸表'),
+        related=('mechanical/G-1204', 'mechanical/G-1205', 'mechanical/G-1214', 'mechanical/G-1309'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1312',
+        name='British sections UB, UC and PFC: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 110 universal beams, 62 universal columns and 12 parallel flange channels, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('universal beam dimensions', 'UB 457x191x67 section properties', 'universal column table', 'UC 203x203x46', 'PFC channel dimensions', '英标 型钢 UB UC', 'UB 截面特性', 'UC PFC 尺寸表'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1308', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1318',
+        name='Lightest rolled I or H section for a required section modulus or inertia',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the lightest W, HP, IPE, HE, HD, UB or UC shape with at least the required plastic or elastic modulus, second moment, area or radius of gyration, within a limit on depth and width.'
+        ),
+        methods=('search over nominal shape tables',),
+        keywords=('lightest beam selection', 'select steel section by section modulus', 'beam size for required inertia', 'most economical W shape', 'steel beam selection table', '选型钢 最轻', '按截面模量选梁', '型钢 选型 惯性矩'),
+        related=('mechanical/G-1301', 'mechanical/G-1307', 'mechanical/G-1308', 'mechanical/G-1312', 'mechanical/G-1319'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1319',
+        name='Equivalent steel section of another standard: W, IPE, HEA, HEB, UB and UC',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the nearest shape of another series for a rolled I or H shape, for example a European section for a W shape, and gives the ratios of area, second moments, plastic modulus and shear area.'
+        ),
+        methods=('search over nominal shape tables',),
+        keywords=('equivalent steel section', 'W shape to HEB equivalent', 'convert UB to IPE', 'substitute steel profile', 'metric equivalent of W beam', '型钢 替换', '等效 型钢 代换', '买不到 用哪个 型钢 代替', '美标 欧标 H 型钢 对照'),
+        related=('mechanical/G-1318', 'mechanical/G-1301', 'mechanical/G-1307', 'mechanical/G-1308', 'mechanical/G-1312'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-2107',
+        name='Lightest W-shape column for an axial force and effective length (AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the lightest W or HP shape whose available compressive strength by AISC 360-16 is at least the required axial force at the given effective lengths. It also gives the strength of one named shape.'
+        ),
+        methods=('AISC 360-16 E3, E4, E7',),
+        keywords=('lightest W shape column selection', 'select steel column by axial load', 'available strength in axial compression W shape', 'column load table AISC', 'KL effective length column', '美标 选柱 最轻 W 型钢', '按轴力选钢柱', '受压承载力表 W 型钢', '计算长度 选型'),
+        related=('mechanical/G-2101', 'mechanical/G-2105', 'mechanical/G-3015', 'mechanical/G-4005', 'mechanical/G-1301'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-3015',
+        name='Lightest W-shape beam for a moment and unbraced length (AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the lightest W or HP shape whose available flexural strength by AISC 360-16, with its unbraced length, is at least the required moment. Shear, inertia and depth can be limited too. It also checks one named shape.'
+        ),
+        methods=('AISC 360-16 F2 to F5, G2.1',),
+        keywords=('lightest W shape beam selection', 'select W beam by required moment', 'beam design AISC unbraced length', 'Zx table beam selection', 'available flexural strength W shape', '美标 选梁 最轻 W 型钢', '按弯矩选钢梁', '按 Zx 选梁', '无支撑长度 受弯承载力'),
+        related=('mechanical/G-3001', 'mechanical/G-3013', 'mechanical/G-1318', 'mechanical/G-2107'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1108',
+        name='Comparable structural steel grades: Q355, S355, A572 Gr. 50, A992, SN490',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Finds the steel grades of the European, Chinese, American and Japanese standards whose yield strength is nearest to a given grade at the same thickness.'
+        ),
+        methods=('Least yield strengths of EN, GB, ASTM and JIS grades',),
+        keywords=('equivalent steel grade', 'Q355 equivalent S355', 'A572 grade 50 equivalent', 'S275 equivalent ASTM', 'steel grade comparison chart', 'SN490 equivalent', '钢材牌号 对照', 'Q355 对应 国外 牌号', 'S355 相当于 国标', '各国钢材 近似牌号'),
+        related=('mechanical/G-1101', 'mechanical/G-1102', 'mechanical/G-1104', 'mechanical/G-1106'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1316',
+        name='Japanese H sections (JIS): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 63 Japanese H sections, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('JIS H beam dimensions', 'H400x200x8x13 section properties', 'JIS G 3192 H section table', 'H-300x300x10x15', 'Japanese wide flange shapes', '日标 H 型钢', '日本 H 型钢 截面特性', 'JIS H 型钢 尺寸表'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1317',
+        name='Australian sections UB, UC and PFC: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 28 Australian universal beams, 13 universal columns and 10 parallel flange channels, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('Australian universal beam dimensions', '310UB40.4 section properties', 'Australian universal column table', '200UC46.2', 'AS/NZS 3679.1 sections', '澳标 型钢 UB UC', '澳大利亚 工字钢 截面特性', '澳标 槽钢 PFC'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7406',
+        name='Continuous strength method (CSM): cross-section strength with strain hardening',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Compression and bending strength of I-sections and square or rectangular hollow sections from the strain that local buckling allows, with strain hardening. For carbon steel, stainless steel and aluminium.'
+        ),
+        methods=('Continuous strength method, Gardner and others',),
+        keywords=('continuous strength method', 'CSM cross-section resistance', 'strain hardening bending resistance', 'deformation based design steel', 'stainless steel CSM moment', 'base curve local slenderness strain', '连续强度法', '应变硬化 截面承载力', '不锈钢 连续强度法 受弯'),
+        related=('mechanical/G-7108', 'mechanical/G-7401'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1302',
+        name='American S shapes (standard I-beams): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 28 American S shapes with sloped flanges, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('S shape dimensions', 'S12X31.8 section properties', 'American standard beam table', 'S beam tapered flange', 'monorail beam S shape properties', '美标 工字钢 S 型钢', 'S 型钢 截面特性', '美标 斜翼缘 工字钢'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1303',
+        name='American C shapes (standard channels): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 29 American standard channels with sloped flanges, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('C shape dimensions', 'C10X15.3 section properties', 'American standard channel table', 'C channel centroid', 'steel channel tapered flange', '美标 槽钢 C 型', '美标 槽钢 截面特性', '美标 槽钢 形心'),
+        related=('mechanical/G-1201', 'mechanical/G-1204', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1304',
+        name='American angles L and double angles 2L: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid and section properties of 131 American angles from L2X2 to L8X8, with the radii of gyration of a pair of angles back to back at a given gap.'
+        ),
+        methods=('section properties of two rectangular legs',),
+        keywords=('American angle section properties', 'L6X4X1/2 dimensions', 'L4X4X1/4 radius of gyration rz', 'double angle 2L properties', '2L back to back gusset gap', 'steel angle table inch', '美标 角钢', '美标 双角钢 2L', '角钢 最小回转半径 rz'),
+        related=('mechanical/G-1310', 'mechanical/G-1205', 'mechanical/G-2103', 'mechanical/G-2106'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1305',
+        name='American WT tees cut from W shapes: dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 287 structural tees split from American W shapes, with the centroid, both moduli of the strong axis and the constants for flexural-torsional buckling.'
+        ),
+        methods=('section properties from the outline of the shape; AISC 360-16 E4',),
+        keywords=('WT shape section properties', 'structural tee table', 'WT9X17.5', 'tee cut from W shape', 'split tee centroid', 'WT flexural constant H', '美标 T 型钢 WT', '剖分 T 型钢 截面特性', 'T 型钢 形心'),
+        related=('mechanical/G-1301', 'mechanical/G-1201', 'mechanical/G-2103'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1313',
+        name='Chinese hot-rolled H sections (HW, HM, HN, HT): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 115 Chinese hot-rolled H sections of the wide, middle, narrow and thin-wall series, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape; EN 1993-1-1 6.2.6(3)',),
+        keywords=('Chinese H beam dimensions', 'HN400x200x8x13 section properties', 'GB/T 11263 H section table', 'HW300x300x10x15', 'HW HM HN HT series', '国标 热轧 H 型钢', 'H 型钢 HW HM HN 截面特性', 'H 型钢 规格表 理论重量'),
+        related=('mechanical/G-1201', 'mechanical/G-1316', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1314',
+        name='Chinese I-beams and channels (GB/T 706): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions and section properties of 45 Chinese I-beams from I10 to I63c and 41 channels from C5 to C40c, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('Chinese I-beam dimensions', 'I20a section properties', 'GB/T 706 I-beam table', 'Chinese channel steel C20a', 'GB 706 channel dimensions', '国标 工字钢', '国标 槽钢 截面特性', '工字钢 槽钢 规格表'),
+        related=('mechanical/G-1201', 'mechanical/G-1313', 'mechanical/G-1312', 'mechanical/G-1215'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1321',
+        name='Chinese equal and unequal angles (GB/T 706): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Dimensions, centroid, principal axes and section properties of 186 Chinese hot-rolled angles from L20x20x3 to L250x250x35, calculated from the nominal dimensions with the fillets.'
+        ),
+        methods=('section properties from the outline of the shape',),
+        keywords=('Chinese angle steel dimensions', 'GB/T 706 angle table', 'L100x100x10 GB section properties', 'L125x80x10 unequal angle GB', '国标 角钢', '国标 等边角钢 截面特性', '国标 不等边角钢 规格表'),
+        related=('mechanical/G-1310', 'mechanical/G-1204', 'mechanical/G-1214', 'mechanical/G-1314'),
+    ),
+    PlannedCalculation(
         id="mechanical/M-1001",
         name="Standard tolerance IT01 to IT18 of a nominal size (ISO 286-1)",
         tier="cloud",
@@ -2450,6 +2750,30 @@ _PLANNED = (
         methods=("ISO 3601 metric sizes and groove dimensions",),
         keywords=("O-ring size chart", "O-ring selection", "O-ring groove dimensions", "ISO 3601", "IS 9975", "o ring for piston", "o ring for rod", "face seal o ring groove", "O 形圈尺寸", "O 形圈选型", "O 形圈沟槽尺寸", "密封圈规格", "GB/T 3452.1", "GB/T 3452.3",),
         related=("mechanical/M-8204", "mechanical/M-8207",),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1315',
+        name='Chinese square and rectangular steel tubes (cold formed): dimensions and section properties',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Section properties and weight of 287 Chinese cold-formed square and rectangular hollow sections, calculated from the nominal size with rounded corners.'
+        ),
+        methods=('section properties of a rounded rectangular tube',),
+        keywords=('Chinese square tube section properties', 'Chinese rectangular hollow section', 'GB/T 6728 hollow section table', 'square tube 200x200x8 weight', 'cold formed square tube China', '国标 方管 截面特性', '国标 矩形管 规格表', '方矩管 理论重量', '冷弯空心型钢 惯性矩'),
+        related=('mechanical/G-1202', 'mechanical/G-1203', 'mechanical/G-1201', 'mechanical/G-1313'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8501',
+        name='Expected steel strength for seismic design, Ry and Rt (AISC 341)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'R_y and R_t of American structural steels in four editions of AISC 341, with the expected yield and tensile strength, the expected yield force and the expected plastic moment.'
+        ),
+        methods=('ANSI/AISC 341, R_y and R_t as quoted in published tables',),
+        keywords=('Ry Rt AISC 341', 'expected yield stress RyFy', 'expected tensile strength RtFu', 'Ry for A992', 'Ry for A500 HSS brace', 'expected plastic moment RyMp', 'AISC 341 table A3.2', '预期强度系数 Ry Rt', '美标 抗震 预期屈服强度'),
+        related=('mechanical/G-8503', 'mechanical/G-1101', 'mechanical/G-1407'),
     ),
 )  # fmt: skip
 

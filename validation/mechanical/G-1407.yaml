@@ -1,0 +1,306 @@
+calculation: mechanical/G-1407
+cases:
+- id: G-1407-V1
+  title: Column web of A992 steel at C_a = 0.25, 2016
+  kind: published
+  source: 'Highly Ductile Limits for Deep Steel Columns: λ_hd = 49.1.'
+  inputs:
+    edition: '2016'
+    element: web_moment_frame
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    axial_ratio: 0.25
+    slenderness: 45
+  expect:
+    warnings:
+    - axial_ratio_definition
+    results:
+      limit_highly_ductile:
+        value: 49.1092
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 55.3995
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_highly_ductile:
+        value: 0.916325
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_moderately_ductile:
+        value: 0.812282
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V2
+  title: Flange of A992 steel, 2016
+  kind: published
+  source: 'Modern Steel Construction, November 2022: 7.35.'
+  inputs:
+    edition: '2016'
+    element: flange
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    slenderness: 7.0
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 7.34893
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 9.18616
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_highly_ductile:
+        value: 0.95252
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_moderately_ductile:
+        value: 0.762016
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V3
+  title: Flange of A992 steel, 2022
+  kind: published
+  source: 'Modern Steel Construction, November 2022: 6.89. A ratio of 7.0 passes in 2016 and fails here.'
+  inputs:
+    edition: '2022'
+    element: flange
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    slenderness: 7.0
+  expect:
+    warnings:
+    - not_highly_ductile
+    results:
+      limit_highly_ductile:
+        value: 6.88962
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 8.72685
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_highly_ductile:
+        value: 1.01602
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_moderately_ductile:
+        value: 0.802122
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V4
+  title: Flange of A36 steel, 2016
+  kind: published
+  source: 'Modern Steel Construction, November 2022: 7.42.'
+  inputs:
+    edition: '2016'
+    element: flange
+    yield_strength: 36 ksi
+    expected_yield_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 7.41666
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 9.27083
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 537.177
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V5
+  title: Moment frame column web, 2022
+  kind: hand_calculation
+  source: 2.5·(1 − 0.2)^2.3·√q and 5.4·(1 − 0.2)^2.3·√q.
+  inputs:
+    edition: '2022'
+    element: web_moment_frame
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    axial_ratio: 0.2
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 34.3654
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 74.2292
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V6
+  title: Web without axial force, 2016
+  kind: boundary
+  source: C_a = 0 leaves 2.57·√q and 3.96·√q.
+  inputs:
+    edition: '2016'
+    element: web_other_frame
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    axial_ratio: 0.0
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 59.0211
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 90.943
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V7
+  title: Web at high axial force, 2022
+  kind: boundary
+  source: 2.26·(1 − 0.38·0.9) = 1.487 and 2.61·(1 − 0.49·0.9) = 1.459 are below the floor of 1.56.
+  inputs:
+    edition: '2022'
+    element: web_other_frame
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    axial_ratio: 0.9
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 35.826
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 35.826
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V8
+  title: Web at low axial force, 2022
+  kind: hand_calculation
+  source: 2.45·(1 − 1.04·0.1) and 3.76·(1 − 3.05·0.1).
+  inputs:
+    edition: '2022'
+    element: web_other_frame
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+    axial_ratio: 0.1
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 50.4137
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 60.0132
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 527.41
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V9
+  title: Square HSS brace, too slender
+  kind: hand_calculation
+  source: 0.65·√q and 0.76·√q with F_y = 50 ksi and R_y = 1.3.
+  inputs:
+    edition: '2022'
+    element: hss_wall_brace
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.3
+    slenderness: 18
+  expect:
+    warnings:
+    - not_moderately_ductile
+    results:
+      limit_highly_ductile:
+        value: 13.7313
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 16.0551
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_highly_ductile:
+        value: 1.31087
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation_moderately_ductile:
+        value: 1.12114
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 446.27
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V10
+  title: Round HSS column, 2022
+  kind: hand_calculation
+  source: 0.038·q and 0.070·q.
+  inputs:
+    edition: '2022'
+    element: round_hss_column
+    yield_strength: 46 ksi
+    expected_yield_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      limit_highly_ductile:
+        value: 18.4329
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_moderately_ductile:
+        value: 33.9553
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 485.076
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1407-V11
+  title: Web without the axial force ratio
+  kind: reject
+  source: The web limit needs C_a.
+  inputs:
+    edition: '2016'
+    element: web_moment_frame
+    yield_strength: 50 ksi
+    expected_yield_factor: 1.1
+  expect_error: missing_input
+- id: G-1407-V12
+  title: R_y below 1
+  kind: reject
+  source: The expected yield stress is never below the specified one.
+  inputs:
+    edition: '2016'
+    element: flange
+    yield_strength: 50 ksi
+    expected_yield_factor: 0.9
+  expect_error: out_of_scope

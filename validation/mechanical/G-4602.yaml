@@ -1,0 +1,501 @@
+calculation: mechanical/G-4602
+cases:
+- id: G-4602-V1
+  title: W-shape column, 4 m about the minor axis
+  kind: hand_calculation
+  source: C_r = φ·A·F_y·(1 + λ^2.68)^(−1/1.34) with λ from the two slendernesses.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 6000 mm
+    minor_effective_length: 4000 mm
+    unbraced_length: 4000 mm
+    axial_compression: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.721647
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.439174
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilisation:
+        value: 0.721647
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_utilisation:
+        value: 0.721647
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance_x:
+        value: 2864.12
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_resistance_y:
+        value: 2078.58
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance_x:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment_resistance:
+        value: 428.274
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_resistance_y:
+        value: 143.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.610172
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 0.979289
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_moment:
+        value: 672.619
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplification_x:
+        value: 1.17255
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification_y:
+        value: 1.61045
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4602-V2
+  title: Beam, 5 m unbraced, ω_2 = 1.13
+  kind: hand_calculation
+  source: M_u is above 0.67·M_p, so M_r = 1.15·φ·M_p·(1 − 0.28·M_p/M_u).
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 5000 mm
+    minor_effective_length: 5000 mm
+    unbraced_length: 5000 mm
+    major_moment: 350 kN*m
+    moment_gradient_factor: 1.13
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.882376
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.731957
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilisation:
+        value: 0.731957
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_utilisation:
+        value: 0.882376
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance_x:
+        value: 3051.05
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_resistance_y:
+        value: 1618.93
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance_x:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment_resistance:
+        value: 396.656
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_resistance_y:
+        value: 143.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.508477
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 1.22411
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_moment:
+        value: 533.836
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplification_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4602-V3
+  title: Long beam, 14 m unbraced
+  kind: hand_calculation
+  source: M_u is below 0.67·M_p, so M_r = φ·M_u.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 14000 mm
+    minor_effective_length: 14000 mm
+    unbraced_length: 14000 mm
+    major_moment: 100 kN*m
+  expect:
+    warnings:
+    - slender_member
+    results:
+      utilisation:
+        value: 0.897167
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.209131
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilisation:
+        value: 0.209131
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_utilisation:
+        value: 0.897167
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance_x:
+        value: 1319.29
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_resistance_y:
+        value: 282.991
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance_x:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment_resistance:
+        value: 111.462
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_resistance_y:
+        value: 143.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 1.42374
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 3.42751
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_moment:
+        value: 123.847
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplification_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4602-V4
+  title: Beam-column with end moments about both axes
+  kind: hand_calculation
+  source: Three sums of 13.8.3 with U_1 = ω_1/(1 − C_f/C_e), not below 1 in the first and third.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 6000 mm
+    minor_effective_length: 4000 mm
+    unbraced_length: 4000 mm
+    axial_compression: 1000 kN
+    major_moment: 250 kN*m
+    minor_moment: 40 kN*m
+    major_moment_factor: 0.6
+    minor_moment_factor: 0.4
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilisation:
+        value: 1.34307
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 1.09385
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilisation:
+        value: 0.977847
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_utilisation:
+        value: 1.34307
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance_x:
+        value: 2864.12
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_resistance_y:
+        value: 2078.58
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance_x:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment_resistance:
+        value: 428.274
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_resistance_y:
+        value: 143.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.610172
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 0.979289
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_moment:
+        value: 672.619
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplification_x:
+        value: 0.665266
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification_y:
+        value: 0.535262
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4602-V5
+  title: Welded wide-flange column
+  kind: hand_calculation
+  source: Same column with n = 2.24.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 6000 mm
+    minor_effective_length: 4000 mm
+    unbraced_length: 4000 mm
+    axial_compression: 1500 kN
+    column_curve: n_2_24
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.58634
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.439174
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilisation:
+        value: 0.58634
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_utilisation:
+        value: 0.58634
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance_x:
+        value: 3260.87
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_resistance_y:
+        value: 2558.24
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance_x:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment_resistance:
+        value: 428.274
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_resistance_y:
+        value: 143.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.610172
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 0.979289
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_moment:
+        value: 672.619
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplification_x:
+        value: 1.17255
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification_y:
+        value: 1.61045
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4602-V6
+  title: Short beam
+  kind: boundary
+  source: 1.15·(1 − 0.28·M_p/M_u) is above 1, so M_r = φ·M_p.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 1000 mm
+    minor_effective_length: 1000 mm
+    unbraced_length: 1000 mm
+    major_moment: 400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.836523
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_utilisation:
+        value: 0.836523
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_utilisation:
+        value: 0.836523
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_utilisation:
+        value: 0.836523
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance_x:
+        value: 3409.94
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_resistance_y:
+        value: 3357.98
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance_x:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lateral_moment_resistance:
+        value: 478.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_resistance_y:
+        value: 143.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 0.101695
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 0.244822
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_moment:
+        value: 8738.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      amplification_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4602-V7
+  title: Axial force above the elastic load
+  kind: reject
+  source: C_f is above C_ey.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    minor_modulus: 463000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 12000 mm
+    minor_effective_length: 12000 mm
+    unbraced_length: 4000 mm
+    axial_compression: 2000 kN
+  expect_error: out_of_scope
+- id: G-4602-V8
+  title: Minor moment without its modulus
+  kind: reject
+  source: Z_y is missing.
+  inputs:
+    yield_strength: 345 MPa
+    area: 11000 mm^2
+    major_modulus: 1540000 mm^3
+    major_gyration_radius: 130 mm
+    minor_gyration_radius: 54 mm
+    torsion_constant: 540000 mm^4
+    warping_constant: 590000000000.0 mm^6
+    major_effective_length: 4000 mm
+    minor_effective_length: 4000 mm
+    unbraced_length: 4000 mm
+    minor_moment: 20 kN*m
+  expect_error: missing_input

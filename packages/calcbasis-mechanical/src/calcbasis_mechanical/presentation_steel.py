@@ -97,6 +97,21 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "φN_s": r"\phi N_{s}",
+    "φN_cx": r"\phi N_{cx}",
+    "φN_cy": r"\phi N_{cy}",
+    "φM_sx": r"\phi M_{sx}",
+    "φM_bx": r"\phi M_{bx}",
+    "φM_sy": r"\phi M_{sy}",
+    "φM_rx": r"\phi M_{rx}",
+    "φM_ix": r"\phi M_{ix}",
+    "φM_ox": r"\phi M_{ox}",
+    "N*": r"N^*",
+    "M_x*": r"M_x^*",
+    "M_y*": r"M_y^*",
+    "EXC_C": r"\mathrm{EXC}_C",
+    "EXC_B": r"\mathrm{EXC}_B",
+    "F_EXX": r"F_{EXX}",
     "p_0": r"p_0",
     "w_a": r"w_a",
     "B_max": r"B_{max}",
@@ -8484,6 +8499,502 @@ STEEL = {
             r"T = \frac{s}{r}",
             r"s_r = r\, T_r",
             r"W_z = m A",
+        ],
+    },
+    "mechanical/G-6304": {
+        "group": "steel-joints",
+        "slug": "g-6304-seated-beam-connection",
+        "featured_case": "G-6304-V1",
+        "guidance": (
+            "Use this for a beam end that rests on a welded angle or on a bracket with a vertical stiffener. Enter the reaction, the beam and the seat. It first finds how much bearing the beam web needs, then puts the reaction there and checks the seat and its weld. The column or girder behind the seat needs its own check. For the beam end alone use mechanical/G-5209."
+        ),
+        "formulas_latex": [
+            r"l_b = \max\left(k,\ \frac{R}{\phi F_{yb} t_w} - 2.5 k,\ l_{b,crippling}\right)",
+            r"e = c + \frac{l_b}{2} \text{ (angle)}, \quad e = W - \frac{l_b}{2} \text{ (stiffened)}",
+            r"U_m = \frac{R (e - k_a)}{\phi F_y L t^2 / 4}",
+            r"f_s = \frac{R}{W t_s} \left(1 + \frac{6 |e - W/2|}{W}\right)",
+            r"q = \sqrt{\left(\frac{R}{L_w}\right)^2 + \left(\frac{R e y}{I_w}\right)^2}",
+        ],
+    },
+    "mechanical/G-6307": {
+        "group": "steel-joints",
+        "slug": "g-6307-base-plate-shear-lug",
+        "featured_case": "G-6307-V1",
+        "guidance": (
+            "Use this for a plate welded under a base plate to carry the shear that friction and anchor bolts do not take; mechanical/G-6306 gives that part. Enter the lug, the grout and the bearing stress that your concrete code allows. It returns how far the concrete, the plate and the welds are used, and the depth and thickness needed. Near a concrete edge, breakout may govern and must be checked apart."
+        ),
+        "formulas_latex": [
+            r"V_l = V - V_f",
+            r"p = \frac{V_l}{b (h_l - g)}",
+            r"M = V_l \left(g + \frac{h_l - g}{2}\right)",
+            r"t_r = \sqrt{\frac{4 M}{\phi F_y b}}",
+            r"q = \sqrt{\left(\frac{M}{(t + w) b}\right)^2 + \left(\frac{V_l}{2 b}\right)^2}",
+        ],
+    },
+    "mechanical/G-4313": {
+        "group": "steel-stability",
+        "slug": "g-4313-portal-frame-sway-stability",
+        "featured_case": "G-4313-V1",
+        "guidance": (
+            "Use this for a quick check of a single-span portal frame, flat or pitched. Enter the span, heights, the two second moments of area and the vertical load. It returns the critical load factor, the buckling length of the columns and, with a horizontal force, the sway. The rafter counts as free of axial force; for a long low pitched roof or a frame with several spans use mechanical/G-4314."
+        ),
+        "formulas_latex": [
+            r"s = \sqrt{(L/2)^2 + f^2}, \quad \rho = \frac{3 I_r h}{I_c s}",
+            r"\varphi \tan \varphi = \rho \text{ (pinned)}, \quad \tan \varphi = -\frac{\varphi}{\rho} \text{ (fixed)}",
+            r"\alpha_{cr} = \frac{2 \varphi^2 E I_c}{h^2 V}",
+            r"\delta = \frac{H h^3}{6 E I_c} \left(1 + \frac{3}{\rho}\right) \text{ (pinned)}",
+            r"\delta = \frac{H h^3}{24 E I_c} \cdot \frac{\rho + 4}{\rho + 1} \text{ (fixed)}",
+            r"\alpha_s = \frac{H h}{V \delta}",
+        ],
+    },
+    "mechanical/G-1311": {
+        "group": "steel-sections",
+        "slug": "g-1311-european-hollow-sections",
+        "featured_case": "G-1311-V1",
+        "guidance": (
+            "Use this for the section properties of a European square, rectangular or circular hollow section. Choose hot finished or cold formed and enter the outside size and the wall. The corner radii are set for you; for other radii use mechanical/G-1202. It returns area, mass, second moments, elastic and plastic moduli, torsion and shear area."
+        ),
+        "formulas_latex": [
+            r"r_o = 1.5 t, \quad r_i = 1.0 t \text{ (hot finished)}",
+            r"\begin{aligned} r_o &= 2.0 t,\ 2.5 t,\ 3.0 t \text{ for } t \le 6,\ t \le 10,\ t > 10 \text{ mm} \\ r_i &= r_o - t \text{ (cold formed)} \end{aligned}",
+            r"A = 2 t (b + h - 2 t) - (4 - \pi)(r_o^2 - r_i^2)",
+            r"I_t = \frac{4 A_m^2 t}{p} + \frac{p t^3}{3}",
+            r"W_t = \frac{I_t}{t + 2 A_m / p}",
+            r"A_v = \frac{A h}{b + h} \text{ (square, rectangular)}, \quad A_v = \frac{2 A}{\pi} \text{ (circular)}",
+            r"A = \frac{\pi (d^2 - d_i^2)}{4}, \quad I = \frac{\pi (d^4 - d_i^4)}{64}, \quad W_{pl} = \frac{d^3 - d_i^3}{6} \text{ (circular)}",
+        ],
+    },
+    "mechanical/G-1320": {
+        "group": "steel-sections",
+        "slug": "g-1320-plate-grating-mass",
+        "featured_case": "G-1320-V1",
+        "guidance": (
+            "Use this for the mass of steel plate, chequered plate, perforated plate or bar grating, per square metre and per piece. For a chequered plate, enter the mass of the pattern from the product table. For the strength of a grating use mechanical/G-9201, and for a floor plate mechanical/G-9202."
+        ),
+        "formulas_latex": [
+            r"m_A = \rho t \text{ (flat)}, \quad \rho t + m_p \text{ (ribbed)}, \quad \rho t (1 - \varphi_o) \text{ (perforated)}",
+            r"m_A = \rho \left(\frac{d_b t_b}{s_b} + \frac{A_c}{s_c}\right) \text{ (grating)}",
+            r"m_1 = m_A L B + 2 \rho d_b t_b B \text{ (second term only for a banded grating)}",
+            r"m_n = n m_1",
+        ],
+    },
+    "mechanical/G-3014": {
+        "group": "steel-beams",
+        "slug": "g-3014-moment-length-curve",
+        "featured_case": "G-3014-V1",
+        "guidance": (
+            "Use this to see how the moment strength of a compact I shape falls with the distance between lateral braces, and to find the greatest brace spacing for a given moment. For the strength at one length use mechanical/G-3001, and for C_b mechanical/G-3013."
+        ),
+        "formulas_latex": [
+            r"M_n = F_y Z_x \text{ for } L_b \le L_p",
+            r"M_n = C_b \left(M_p - (M_p - 0.7 F_y S_x) \frac{L_b - L_p}{L_r - L_p}\right) \le M_p \text{ for } L_p < L_b \le L_r",
+            r"M_n = S_x C_b \pi^2 E \left(\frac{r_{ts}}{L_b}\right)^2 \sqrt{1 + \frac{0.078 J}{S_x h_o} \left(\frac{L_b}{r_{ts}}\right)^2} \le M_p \text{ above } L_r",
+            r"M_n(L_{b,max}) = \frac{M_r}{0.90} \text{ (LRFD)}, \quad 1.67 M_r \text{ (ASD)}",
+            r"BF = \frac{0.90 (M_p - 0.7 F_y S_x)}{L_r - L_p} \text{ (LRFD, } 1/1.67 \text{ for ASD)}",
+        ],
+    },
+    "mechanical/G-3108": {
+        "group": "steel-beams",
+        "slug": "g-3108-semi-compact-moment-capacity",
+        "featured_case": "G-3108-V1",
+        "guidance": (
+            "Use this for the class and the moment capacity of an I section or a tube by the Hong Kong steel code. A class 3 section gets more than its elastic capacity, through the effective plastic modulus. Shear must be low, and the beam must be restrained against lateral-torsional buckling."
+        ),
+        "formulas_latex": [
+            r"M_c = p_y S \le 1.2 p_y Z \text{ (class 1, 2)}",
+            r"M_c = p_y S_{eff}, \quad S_{eff} = Z + k (S - Z) \text{ (class 3)}",
+            r"k = \min\left(\frac{(\beta_{3w}/(d/t))^2 - 1}{(\beta_{3w}/\beta_{2w})^2 - 1}, \frac{\beta_{3f}/(b/T) - 1}{\beta_{3f}/\beta_{2f} - 1}\right) \text{ (I, major axis)}",
+            r"k = \min\left(\frac{\beta_{3w}/(d/t) - 1}{\beta_{3w}/\beta_{2w} - 1}, \frac{\beta_{3f}/(b/t) - 1}{\beta_{3f}/\beta_{2f} - 1}\right) \text{ (rectangular tube)}",
+            r"k = 1.45 \left(\varepsilon \sqrt{\frac{140}{D/t}} - 1\right) \text{ (circular tube)}",
+            r"M_c = \left(\frac{\beta_3}{\beta}\right)^2 p_y Z \text{ (class 4)}",
+        ],
+    },
+    "mechanical/G-8005": {
+        "group": "steel-systems",
+        "slug": "g-8005-hk-drift-limits",
+        "featured_case": "G-8005-V1",
+        "guidance": (
+            "Use this for the drift limit of a building or a storey under wind, or the deflection limit of a beam, truss, crane girder, composite slab, deck or cladding, by the Hong Kong steel code. Enter your deflection to get the ratio to the limit. For the Chinese limits use mechanical/G-8001 and G-8002, for the US limits mechanical/G-8004."
+        ),
+        "formulas_latex": [
+            r"\delta_{lim} = \min\left(\frac{L}{n}, \delta_{max}\right)",
+            r"U = \frac{\delta - \delta_0}{\delta_{lim}}",
+        ],
+    },
+    "mechanical/G-7105": {
+        "group": "steel-cold-formed",
+        "slug": "g-7105-dsm-column-strength",
+        "featured_case": "G-7105-V1",
+        "guidance": (
+            "Use this when a finite strip program gave you the elastic buckling loads of a cold-formed column. No effective widths are needed. For bending use mechanical/G-7106."
+        ),
+        "formulas_latex": [
+            r"P_y = A_g F_y",
+            r"\lambda_c = \sqrt{\frac{P_y}{P_{cre}}}, \quad \lambda_l = \sqrt{\frac{P_{ne}}{P_{crl}}}, \quad \lambda_d = \sqrt{\frac{P_y}{P_{crd}}}",
+            r"P_{ne} = \begin{cases} 0.658^{\lambda_c^2} P_y & \lambda_c \le 1.5 \\ \dfrac{0.877}{\lambda_c^2} P_y & \lambda_c > 1.5 \end{cases}",
+            r"P_{nl} = \left[1 - 0.15 \left(\frac{P_{crl}}{P_{ne}}\right)^{0.4}\right] \left(\frac{P_{crl}}{P_{ne}}\right)^{0.4} P_{ne} \quad (\lambda_l > 0.776)",
+            r"P_{nd} = \left[1 - 0.25 \left(\frac{P_{crd}}{P_y}\right)^{0.6}\right] \left(\frac{P_{crd}}{P_y}\right)^{0.6} P_y \quad (\lambda_d > 0.561)",
+            r"P_n = \min(P_{ne}, P_{nl}, P_{nd})",
+        ],
+    },
+    "mechanical/G-7106": {
+        "group": "steel-cold-formed",
+        "slug": "g-7106-dsm-beam-strength",
+        "featured_case": "G-7106-V1",
+        "guidance": (
+            "Use this when a finite strip program gave you the elastic buckling moments of a cold-formed beam, purlin or joist. No effective widths are needed. For compression use mechanical/G-7105."
+        ),
+        "formulas_latex": [
+            r"M_y = S_f F_y",
+            r"\lambda_e = \sqrt{\frac{M_y}{M_{cre}}}, \quad \lambda_l = \sqrt{\frac{M_{ne}}{M_{crl}}}, \quad \lambda_d = \sqrt{\frac{M_y}{M_{crd}}}",
+            r"M_{ne} = \frac{10}{9} M_y \left(1 - \frac{10 M_y}{36 M_{cre}}\right) \quad (0.60 < \lambda_e \le 1.336)",
+            r"M_{ne} = M_{cre} \quad (\lambda_e > 1.336)",
+            r"M_{nl} = \left[1 - 0.15 \left(\frac{M_{crl}}{M_{ne}}\right)^{0.4}\right] \left(\frac{M_{crl}}{M_{ne}}\right)^{0.4} M_{ne} \quad (\lambda_l > 0.776)",
+            r"M_{nd} = \left[1 - 0.22 \left(\frac{M_{crd}}{M_y}\right)^{0.5}\right] \left(\frac{M_{crd}}{M_y}\right)^{0.5} M_y \quad (\lambda_d > 0.673)",
+            r"M_n = \min(M_{ne}, M_{nl}, M_{nd})",
+        ],
+    },
+    "mechanical/G-8503": {
+        "group": "steel-systems",
+        "slug": "g-8503-expected-brace-strength",
+        "featured_case": "G-8503-V1",
+        "guidance": (
+            "Use this for the forces that a yielding and buckling brace puts on beams, columns and connections. Take R_y from AISC 341 for the brace material. The result is a demand, not the design strength of the brace; that is in mechanical/G-2101."
+        ),
+        "formulas_latex": [
+            r"F_{ye} = R_y F_y",
+            r"F_e = \frac{\pi^2 E}{(KL/r)^2}",
+            r"F_{cre} = \begin{cases} 0.658^{F_{ye}/F_e} F_{ye} & F_{ye}/F_e \le 2.25 \\ 0.877 F_e & F_{ye}/F_e > 2.25 \end{cases}",
+            r"P_{ut} = F_{ye} A_g",
+            r"P_{uc} = \min(F_{ye} A_g, 1.14 F_{cre} A_g)",
+            r"P_{pb} = 0.3 P_{uc}",
+            r"Q_v = (P_{ut} - P_{pb}) \sin\theta",
+            r"V_1 = (P_{ut} + P_{uc}) \cos\theta, \quad V_2 = (P_{ut} + P_{pb}) \cos\theta",
+        ],
+    },
+    "mechanical/G-9609": {
+        "group": "steel-systems",
+        "slug": "g-9609-execution-class",
+        "featured_case": "G-9609-V1",
+        "guidance": (
+            "Use this to choose the execution class that goes on drawings and in the specification. The consequence class comes from EN 1990. Annex C of EN 1993-1-1 is the normative choice; the older matrix of EN 1090-2 is shown when you enter how the structure is made."
+        ),
+        "formulas_latex": [
+            r"\mathrm{EXC}_C = f(CC, \text{loading})",
+            r"\mathrm{EXC}_B = f(CC, SC, PC)",
+        ],
+    },
+    "mechanical/G-7113": {
+        "group": "steel-cold-formed",
+        "slug": "g-7113-ssma-stud-properties",
+        "featured_case": "G-7113-V1",
+        "guidance": (
+            "Use this when a drawing gives a stud, joist or track by its SSMA designation and you need the gross properties. The torsion values go into mechanical/G-7103. Effective properties are not given."
+        ),
+        "formulas_latex": [
+            r"D = d \text{ (stud)}, \quad D = d + 2t + R \text{ (track)}",
+            r"A = t L",
+            r"I_x = t \int y^2 \, ds, \quad I_y = t \int (x - x_c)^2 \, ds",
+            r"J = \frac{A t^2}{3}",
+            r"C_w = t \int \omega^2 \, ds",
+            r"x_o = x_c + m",
+            r"r_o = \sqrt{r_x^2 + r_y^2 + x_o^2}, \quad \beta = 1 - \left(\frac{x_o}{r_o}\right)^2",
+        ],
+    },
+    "mechanical/G-8604": {
+        "group": "steel-systems",
+        "slug": "g-8604-weathering-steel-loss",
+        "featured_case": "G-8604-V1",
+        "guidance": (
+            "Use this for the extra thickness of unpainted weathering steel. The first-year loss and the exponent come from exposure data of the region. If the steady rate is above 6 µm a year, paint the steel."
+        ),
+        "formulas_latex": [
+            r"D = A T^n \quad (T \le 20)",
+            r"D = A \left[20^n + n \, 20^{n-1} (T - 20)\right] \quad (T > 20)",
+            r"v_s = A n \, 20^{n-1}",
+            r"\Delta T = k D, \quad t_r = t_0 - \Delta T, \quad s = \frac{\Delta T}{t_0}",
+        ],
+    },
+    "mechanical/G-7107": {
+        "group": "steel-cold-formed",
+        "slug": "g-7107-channel-elastic-buckling",
+        "featured_case": "G-7107-V1",
+        "guidance": (
+            "Use this for the elastic buckling loads that mechanical/G-7105 and G-7106 need. It analyses the whole channel, so flange, web and lip help each other. For sizes from an SSMA designation use mechanical/G-7113."
+        ),
+        "formulas_latex": [
+            r"\det\left(K(L) - \alpha K_g(L)\right) = 0",
+            r"\alpha_l = \min \alpha(L) \text{ (first minimum)}, \quad \alpha_d = \min \alpha(L) \text{ (last minimum)}",
+            r"P_y = A F_y, \quad M_y = S F_y",
+            r"P_{cr} = \alpha P_y, \quad M_{cr} = \alpha M_y",
+        ],
+    },
+    "mechanical/G-8508": {
+        "group": "steel-systems",
+        "slug": "g-8508-smf-beam-bracing",
+        "featured_case": "G-8508-V1",
+        "guidance": (
+            "Use this for beams of special moment frames in the United States. Take R_y from AISC 341 for the beam material. For beams without seismic detailing use mechanical/G-3014 for the spacing and G-4402 for the brace."
+        ),
+        "formulas_latex": [
+            r"L_{b,max} = \frac{0.095 r_y E}{R_y F_y} \text{ (341-16)}",
+            r"L_{b,max} = \frac{0.086 r_y E}{F_y} \text{ (341-05)}",
+            r"N = \left\lceil \frac{L}{L_{b,max}} \right\rceil, \quad s = \frac{L}{N}",
+            r"P_f = \frac{R_y F_y Z_x}{h_o}",
+            r"P_{rb} = 0.06 P_f",
+        ],
+    },
+    "mechanical/G-7305": {
+        "group": "steel-cold-formed",
+        "slug": "g-7305-sag-rod-forces",
+        "featured_case": "G-7305-V1",
+        "guidance": (
+            "Use this for the rods between purlins of a sloping roof and for the diagonal rods that end them. The bending of the purlin itself is in mechanical/G-7301."
+        ),
+        "formulas_latex": [
+            r"q_p = q \sin\alpha",
+            r"N_1 = 0.625 q_p L \text{ (one line)}, \quad N_1 = 0.367 q_p L \text{ (two lines)}",
+            r"N_s = n N_1",
+            r"\tan\beta = \frac{s}{L/2} \text{ (one line)}, \quad \tan\beta = \frac{s}{L/3} \text{ (two lines)}",
+            r"N_d = \frac{N_s}{2 \sin\beta}, \quad N_c = 0 \text{ (one line)}",
+            r"N_d = \frac{N_s}{\sin\beta}, \quad N_c = \frac{N_s}{\tan\beta} \text{ (two lines)}",
+            r"A_s = \frac{N_s}{f}, \quad A_d = \frac{N_d}{f}",
+        ],
+    },
+    "mechanical/G-9301": {
+        "group": "steel-systems",
+        "slug": "g-9301-spreader-beam",
+        "featured_case": "G-9301-V1",
+        "guidance": (
+            "Use this to size a lifting beam or a spreader beam. The design factor is yours to choose from the rule for your lifting device. Lugs and pins are in mechanical/B-705."
+        ),
+        "formulas_latex": [
+            r"V = \varphi \left(\frac{W}{2} + \frac{g L}{2}\right)",
+            r"T = \frac{V}{\sin\theta}, \quad C = \frac{V}{\tan\theta}, \quad M = C e + \frac{\varphi g L^2}{8} \text{ (spreader)}",
+            r"C = 0, \quad M = \varphi \left(\frac{W L}{4} + \frac{g L^2}{8}\right) \text{ (lifting beam)}",
+            r"f_a = \frac{C}{A}, \quad f_b = \frac{M}{S_x}",
+            r"F_a = \frac{F_{cr}(F_y, F_e)}{N_d}, \quad F_b = \frac{F_{cr}(F_y, M_{cr}/S_x)}{N_d}",
+            r"F_{cr}(F_y, F) = \begin{cases} 0.658^{F_y/F} F_y & F_y/F \le 2.25 \\ 0.877 F & F_y/F > 2.25 \end{cases}",
+            r"U = \frac{f_a}{F_a} + \frac{f_b}{F_b (1 - N_d f_a / F_e)}",
+        ],
+    },
+    "mechanical/G-9606": {
+        "group": "steel-systems",
+        "slug": "g-9606-bending-radius-strain",
+        "featured_case": "G-9606-V1",
+        "guidance": (
+            "Use this to judge a bent flange or a member that shall be curved cold. Enter the radius, or a chord and its offset measured on the member. For the inside radius of cold-formed sheet use mechanical/G-9605."
+        ),
+        "formulas_latex": [
+            r"R_y = \frac{E y_{max}}{F_y}",
+            r"R_b = \frac{c^2}{8 d} + \frac{d}{2}",
+            r"\varepsilon_{max} = \frac{y_{max}}{R_b}, \quad \varepsilon_y = \frac{F_y}{E}",
+            r"\mu = \frac{\varepsilon_{max}}{\varepsilon_y}",
+            r"R_{min} = \frac{E y_{max}}{\mu_{lim} F_y}",
+        ],
+    },
+    "mechanical/G-6408": {
+        "group": "steel-joints",
+        "slug": "g-6408-round-tube-end-plate",
+        "featured_case": "G-6408-V1",
+        "guidance": (
+            "Use this for a round tube in tension with a plain round plate welded to its end. For a slotted tube end use mechanical/G-6207, and for flanges to GB 50135 use mechanical/G-6316."
+        ),
+        "formulas_latex": [
+            r"r_1 = \frac{D}{2} + b + a, \quad r_2 = \frac{D}{2} + b, \quad r_3 = \frac{D - t}{2}",
+            r"k_1 = \ln\frac{r_2}{r_3}, \quad k_3 = k_1 + 2",
+            r"f_3 = \frac{k_3 + \sqrt{k_3^2 - 4 k_1}}{2 k_1}",
+            r"P_u \le 0.38 F_{up} t_p^2 \pi f_3",
+            r"q = 1 - \frac{1}{f_3} + \frac{1}{f_3 \ln(r_1/r_2)}",
+            r"n \ge \frac{P_u q}{B_c}",
+            r"s = 2 r_2 \sin\frac{\pi}{n}",
+        ],
+    },
+    "mechanical/G-6208": {
+        "group": "steel-joints",
+        "slug": "g-6208-gusset-fold-clearance",
+        "featured_case": "G-6208-V1",
+        "guidance": (
+            "Use this to place the end of a brace on a corner gusset in a frame that must absorb earthquake energy. The strength of the gusset itself is in mechanical/G-6203."
+        ),
+        "formulas_latex": [
+            r"l_{2t} = \min(a \cos\alpha, b \sin\alpha) - 2 t",
+            r"a_e = a - 8 t, \quad b_e = b - 8 t",
+            r"\eta = o \pm \frac{w}{2}",
+            r"x = l \cos\alpha + \eta \sin\alpha, \quad y = l \sin\alpha - \eta \cos\alpha",
+            r"\left(\frac{x}{a_e}\right)^2 + \left(\frac{y}{b_e}\right)^2 = 1",
+            r"d = a \cos\alpha + b \sin\alpha - l",
+            r"N_s = \frac{\min(a \cos\alpha, b \sin\alpha) - l}{t}",
+        ],
+    },
+    "mechanical/G-1306": {
+        "group": "steel-sections",
+        "slug": "g-1306-american-hss-properties",
+        "featured_case": "G-1306-V1",
+        "guidance": (
+            "Use this for the section properties of an American square, rectangular or round HSS, or of steel pipe. Enter the outside size and the nominal wall in inches or millimetres. The design wall of AISC 360 is applied for you. For European tubes use mechanical/G-1311."
+        ),
+        "formulas_latex": [
+            r"t = 0.93 t_{nom} \text{ (A500, A53)}, \quad t = t_{nom} \text{ (A1085, A1065)}",
+            r"r_o = 2 t, \quad r_i = t",
+            r"A = 2 t (B + H - 2 t) - (4 - \pi)(r_o^2 - r_i^2)",
+            r"J = \frac{4 A_m^2 t}{p} + \frac{p t^3}{3}",
+            r"C = 2 (B - t)(H - t) t - 4.5 (4 - \pi) t^3",
+            r"b = B - 3 t, \quad h = H - 3 t, \quad A_w = 2 h t",
+            r"A = \frac{\pi (H^2 - H_i^2)}{4}, \quad J = 2 I, \quad C = \frac{2 J}{H}, \quad A_w = \frac{A}{2} \text{ (round)}",
+        ],
+    },
+    "mechanical/G-1407": {
+        "group": "steel-sections",
+        "slug": "g-1407-aisc-seismic-slenderness",
+        "featured_case": "G-1407-V1",
+        "guidance": (
+            "Use this to see whether a flange, a web or an HSS wall meets the highly ductile or moderately ductile limit of AISC 341. Choose the edition of your building code, the element, F_y and R_y. Webs of beams and columns also need the axial force ratio C_a. For the ordinary limits of AISC 360 use mechanical/G-1401 and mechanical/G-1402."
+        ),
+        "formulas_latex": [
+            r"q = \frac{E}{R_y F_y}",
+            r"\lambda = c \sqrt{q} \text{ (flat)}, \quad \lambda = c q \text{ (round HSS)}",
+            r"c_{hd} = 2.57 (1 - 1.04 C_a), \quad c_{md} = 3.96 (1 - 3.04 C_a)",
+            r"c_{hd} = 0.88 (2.68 - C_a), \quad c_{md} = 1.29 (2.12 - C_a), \quad c \ge 1.57",
+            r"c_{hd} = 2.5 (1 - C_a)^{2.3}, \quad c_{md} = 5.4 (1 - C_a)^{2.3}",
+            r"c_{hd} = 2.45 (1 - 1.04 C_a), \quad c_{md} = 3.76 (1 - 3.05 C_a)",
+            r"c_{hd} = 2.26 (1 - 0.38 C_a), \quad c_{md} = 2.61 (1 - 0.49 C_a), \quad c \ge 1.56",
+        ],
+    },
+    "mechanical/G-4603": {
+        "group": "steel-combined",
+        "slug": "g-4603-as-member-capacity",
+        "featured_case": "G-4603-V1",
+        "guidance": (
+            "Use this to check a doubly symmetric steel beam, column or beam-column to AS 4100. Take the section properties, k_f and Z_e from a section table such as mechanical/G-1317. The result gives the section and member capacities and one utilisation for compression with bending about one or both axes. For the Indian standard use mechanical/G-4606."
+        ),
+        "formulas_latex": [
+            r"N_s = k_f A_n f_y, \quad N_c = \alpha_c N_s",
+            r"\lambda_n = \frac{l_e}{r} \sqrt{\frac{k_f f_y}{250}}, \quad \lambda = \lambda_n + \alpha_a \alpha_b",
+            r"\alpha_a = \frac{2100 (\lambda_n - 13.5)}{\lambda_n^2 - 15.3 \lambda_n + 2050}",
+            r"\alpha_c = \xi \left[ 1 - \sqrt{1 - \left( \frac{90}{\xi \lambda} \right)^2} \right]",
+            r"\xi = \frac{(\lambda / 90)^2 + 1 + \eta}{2 (\lambda / 90)^2}, \quad \eta = 0.00326 (\lambda - 13.5) \ge 0",
+            r"M_s = Z_e f_y, \quad M_b = \alpha_m \alpha_s M_s \le M_s",
+            r"\alpha_s = 0.6 \left[ \sqrt{\left( \frac{M_s}{M_o} \right)^2 + 3} - \frac{M_s}{M_o} \right] \le 1",
+            r"M_o = \sqrt{\frac{\pi^2 E I_y}{l_e^2} \left( G J + \frac{\pi^2 E I_w}{l_e^2} \right)}",
+            r"\begin{aligned} M_{rx} &= M_{sx} \left( 1 - \frac{N^*}{\phi N_s} \right) \ \text{compact: } M_{rx} &= 1.18 M_{sx} \left( 1 - \frac{N^*}{\phi N_s} \right) \le M_{sx} \end{aligned}",
+            r"\begin{aligned} M_{ix} &= M_{sx} \left( 1 - \frac{N^*}{\phi N_{cx}} \right) \ M_{ox} &= M_{bx} \left( 1 - \frac{N^*}{\phi N_{cy}} \right) \end{aligned}",
+            r"\frac{N^*}{\phi N_s} + \frac{M_x^*}{\phi M_{sx}} + \frac{M_y^*}{\phi M_{sy}} \le 1",
+            r"\left( \frac{M_x^*}{\phi M_{cx}} \right)^{1.4} + \left( \frac{M_y^*}{\phi M_{iy}} \right)^{1.4} \le 1, \quad M_{cx} = \min(M_{ix}, M_{ox})",
+        ],
+    },
+    "mechanical/G-4605": {
+        "group": "steel-combined",
+        "slug": "g-4605-bs-member-design",
+        "featured_case": "G-4605-V1",
+        "guidance": (
+            "Use this to check a rolled universal beam or column in an existing building that was designed to BS 5950-1:2000. Take the moduli, u and x from a section table and choose the class of the section yourself. The result gives P_c, M_c, M_b and the simplified checks for compression with bending. For new design in the UK use the Eurocode calculations, for example mechanical/G-2101."
+        ),
+        "formulas_latex": [
+            r"p = \frac{p_E p_y}{\phi + \sqrt{\phi^2 - p_E p_y}}",
+            r"\phi = \frac{p_y + (\eta + 1) p_E}{2}, \quad p_E = \frac{\pi^2 E}{\lambda^2}",
+            r"p_c: \quad \eta = \frac{a (\lambda - \lambda_0)}{1000} \ge 0, \quad \lambda_0 = 0.2 \sqrt{\frac{\pi^2 E}{p_y}}",
+            r"p_b: \quad \eta_{LT} = \frac{7 (\lambda_{LT} - \lambda_{L0})}{1000} \ge 0, \quad \lambda_{L0} = 0.4 \sqrt{\frac{\pi^2 E}{p_y}}",
+            r"\lambda_{LT} = u v \lambda \sqrt{\beta_W}, \quad v = \left[ 1 + 0.05 \left( \frac{\lambda}{x} \right)^2 \right]^{-0.25}, \quad \lambda = \frac{L_E}{r_y}",
+            r"P_c = A_g p_c, \quad M_b = p_b S_x \le M_{cx}",
+            r"M_c = p_y S \le 1.2 p_y Z \text{ (simple) or } 1.5 p_y Z",
+            r"\frac{F_c}{A_g p_y} + \frac{M_x}{M_{cx}} + \frac{M_y}{M_{cy}} \le 1",
+            r"\frac{F_c}{P_c} + \frac{m_x M_x}{p_y Z_x} + \frac{m_y M_y}{p_y Z_y} \le 1",
+            r"\frac{F_c}{P_{cy}} + \frac{m_{LT} M_x}{M_b} + \frac{m_y M_y}{p_y Z_y} \le 1",
+        ],
+    },
+    "mechanical/G-4602": {
+        "group": "steel-combined",
+        "slug": "g-4602-csa-beam-column",
+        "featured_case": "G-4602-V1",
+        "guidance": (
+            "Use this to check a rolled W-shape or a welded wide-flange member of a braced frame to CSA S16. Enter Z_x and Z_y for class 1 and 2, or S_x and S_y for class 3. The result gives C_r, M_r with lateral torsional buckling and the three strength checks. For the American specification use mechanical/G-4005."
+        ),
+        "formulas_latex": [
+            r"C_r = \phi A F_y \left( 1 + \lambda^{2n} \right)^{-1/n}, \quad \lambda = \frac{KL}{r} \sqrt{\frac{F_y}{\pi^2 E}}",
+            r"M_p = Z F_y, \quad M_{rx} = \phi M_p",
+            r"M_u > 0.67 M_p: \quad M_{rL} = 1.15 \phi M_p \left( 1 - \frac{0.28 M_p}{M_u} \right) \le \phi M_p",
+            r"M_u \le 0.67 M_p: \quad M_{rL} = \phi M_u",
+            r"M_u = \frac{\omega_2 \pi}{L} \sqrt{E I_y G J + \left( \frac{\pi E}{L} \right)^2 I_y C_w}",
+            r"U_1 = \frac{\omega_1}{1 - C_f / C_e}, \quad C_e = \frac{\pi^2 E I}{(KL)^2}",
+            r"\frac{C_f}{C_r} + \frac{U_{1x} M_{fx}}{M_{rx}} + \frac{U_{1y} M_{fy}}{M_{ry}} \le 1",
+        ],
+    },
+    "mechanical/G-4607": {
+        "group": "steel-combined",
+        "slug": "g-4607-aij-allowable-stress",
+        "featured_case": "G-4607-V1",
+        "guidance": (
+            "Use this to check a Japanese H-section by allowable stress design. Enter F, the section properties, for example from mechanical/G-1316, the buckling lengths and whether the loads are long-term or short-term. The result gives the allowable stresses f_c, f_b, f_t and f_s and the stress ratios."
+        ),
+        "formulas_latex": [
+            r"f_t = \frac{F}{1.5}, \quad f_s = \frac{F}{1.5 \sqrt{3}}",
+            r"\lambda \le \Lambda: \quad f_c = \frac{F}{\nu} \left[ 1 - 0.4 \left( \frac{\lambda}{\Lambda} \right)^2 \right], \quad \nu = \frac{3}{2} + \frac{2}{3} \left( \frac{\lambda}{\Lambda} \right)^2",
+            r"\lambda > \Lambda: \quad f_c = \frac{18}{65} \cdot \frac{F}{(\lambda / \Lambda)^2}",
+            r"\Lambda = \sqrt{\frac{\pi^2 E}{0.6 F}}",
+            r"\begin{aligned} \lambda_b \le \lambda_p: \quad f_b &= \frac{F}{\nu_b} \\ \nu_b &= \frac{3}{2} + \frac{2}{3} \left( \frac{\lambda_b}{\lambda_e} \right)^2, \quad \lambda_e = \frac{1}{\sqrt{0.6}} \end{aligned}",
+            r"\lambda_p < \lambda_b \le \lambda_e: \quad f_b = \frac{F}{\nu_b} \left[ 1 - 0.4 \frac{\lambda_b - \lambda_p}{\lambda_e - \lambda_p} \right]",
+            r"\lambda_b > \lambda_e: \quad f_b = \frac{F}{2.17 \lambda_b^2}",
+            r"\lambda_b = \sqrt{\frac{F Z_x}{M_e}}",
+            r"M_e = C \sqrt{\frac{\pi^4 E I_y E I_w}{l_b^4} + \frac{\pi^2 E I_y G J}{l_b^2}}",
+            r"\begin{aligned} C &= 1.75 + 1.05 \frac{M_2}{M_1} + 0.3 \left( \frac{M_2}{M_1} \right)^2 \le 2.3 \\ \lambda_p &= 0.6 + 0.3 \frac{M_2}{M_1} \end{aligned}",
+            r"\frac{N}{A f_c} + \frac{M_x}{Z_x f_b} + \frac{M_y}{Z_y f_t} \le 1",
+            r"\frac{M_x / Z_x + M_y / Z_y - N / A}{f_t} \le 1, \quad \frac{Q}{A_w f_s} \le 1",
+        ],
+    },
+    "mechanical/G-4608": {
+        "group": "steel-combined",
+        "slug": "g-4608-sp-member-design",
+        "featured_case": "G-4608-V1",
+        "guidance": (
+            "Use this to check a rolled I-section by the Russian steel code SP 16.13330, the update of SNiP II-23-81. Enter the design resistance R_y of the steel, the section properties and the effective lengths. The result gives the buckling factor φ, the lateral buckling factor φ_b and the capacities. Compression with bending at the same time is not covered."
+        ),
+        "formulas_latex": [
+            r"\bar\lambda = \frac{l}{i} \sqrt{\frac{R_y}{E}}",
+            r"\varphi = \frac{0.5 \left( \delta - \sqrt{\delta^2 - 39.48 \bar\lambda^2} \right)}{\bar\lambda^2}",
+            r"\delta = 9.87 (1 - a + b \bar\lambda) + \bar\lambda^2",
+            r"\begin{aligned} \text{type a:} &\ a = 0.03,\ b = 0.06 \\ \text{type b:} &\ a = 0.04,\ b = 0.09 \\ \text{type c:} &\ a = 0.04,\ b = 0.14 \end{aligned}",
+            r"N_b = \varphi A R_y \gamma_c, \quad N_t = A_n R_y \gamma_c",
+            r"\alpha = 1.54 \frac{I_t}{I_y} \left( \frac{l_{ef}}{h} \right)^2",
+            r"\varphi_1 = \psi \frac{I_y}{I_x} \left( \frac{h}{l_{ef}} \right)^2 \frac{E}{R_y}",
+            r"\varphi_b = \begin{cases} \varphi_1 & \varphi_1 \le 0.85 \\ 0.68 + 0.21 \varphi_1 \le 1 & \varphi_1 > 0.85 \end{cases}",
+            r"M_b = \varphi_b W_x R_y \gamma_c",
+            r"\psi = 1.60 + 0.08 \alpha \quad (\text{uniform load, compression flange},\ \alpha \le 40)",
+        ],
+    },
+    "mechanical/G-7111": {
+        "group": "steel-cold-formed",
+        "slug": "g-7111-aisi-bending-web-crippling",
+        "featured_case": "G-7111-V1",
+        "guidance": (
+            "Use this at a support or a point load of a cold-formed beam, where a moment and a concentrated load act on the same web. Enter the nominal web crippling strength and the nominal moment strength. Choose nested_z for purlins that overlap at the support. The available moment can come from mechanical/G-7106."
+        ),
+        "formulas_latex": [
+            r"0.91 \frac{P}{P_n} + \frac{M}{M_{no}} \le 1.33 \phi \quad (\text{single web})",
+            r"0.88 \frac{P}{P_n} + \frac{M}{M_{no}} \le 1.46 \phi \quad (\text{back to back})",
+            r"0.86 \frac{P}{P_n} + \frac{M}{M_{no}} \le 1.65 \phi \quad (\text{nested Z})",
+            r"\phi = 0.90\ \text{(LRFD)}, \quad \frac{1}{\Omega} = \frac{1}{1.70}\ \text{(ASD)}",
+            r"M \le M_{ao} = \phi_b M_{no},\ \phi_b = 0.90\ \text{or}\ \tfrac{1}{1.67}; \quad P \le P_a",
+        ],
+    },
+    "mechanical/G-7115": {
+        "group": "steel-cold-formed",
+        "slug": "g-7115-aisi-web-shear",
+        "featured_case": "G-7115-V1",
+        "guidance": (
+            "Use this for the shear strength of the web of a cold-formed C-, Z- or built-up beam by AISI S100-16. Add a hole depth for studs with punchouts, or the spacing of transverse stiffeners. Add a moment and the nominal moment strength to check shear and bending together."
+        ),
+        "formulas_latex": [
+            r"V_y = 0.6 h t F_y",
+            r"V_{cr} = h t \frac{\pi^2 E k_v}{12 (1 - \mu^2) (h/t)^2}",
+            r"k_v = \begin{cases} 5.34 & \text{no stiffeners} \\ 4.00 + 5.34 / (a/h)^2 & a/h \le 1 \\ 5.34 + 4.00 / (a/h)^2 & a/h > 1 \end{cases}",
+            r"V_n = \begin{cases} V_y & \lambda_v \le 0.815 \\ 0.815 \sqrt{V_{cr} V_y} & 0.815 < \lambda_v \le 1.227 \\ V_{cr} & \lambda_v > 1.227 \end{cases}",
+            r"\begin{aligned} V_n &= \left[ 1 - 0.15 \left( \frac{V_{cr}}{V_y} \right)^{0.4} \right] \left( \frac{V_{cr}}{V_y} \right)^{0.4} V_y \\ &\quad (\text{stiffeners},\ a/h \le 2,\ \lambda_v > 0.776) \end{aligned}",
+            r"q_s = \frac{c}{54 t} \quad (5 \le c/t < 54)",
+            r"c = \frac{h}{2} - \frac{d_h}{2.83}\ \text{(circular)}, \quad \frac{h}{2} - \frac{d_h}{2}\ \text{(noncircular)}",
+            r"\begin{aligned} V_a &= \phi_v V_n\ \text{or}\ \frac{V_n}{\Omega_v} \\ \phi_v &= 0.95\ \text{(LRFD)},\ 0.80\ \text{(LSD)}, \quad \Omega_v = 1.60 \end{aligned}",
+            r"\left( \frac{M}{M_{ao}} \right)^2 + \left( \frac{V}{V_a} \right)^2 \le 1 \quad (\text{no stiffeners})",
+            r"\begin{aligned} &0.6 \frac{M}{M_{ao}} + \frac{V}{V_a} \le 1.3 \\ &(\text{stiffeners},\ M/M_{ao} > 0.5,\ V/V_a > 0.7) \end{aligned}",
         ],
     },
 }

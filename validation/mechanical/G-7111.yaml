@@ -1,0 +1,275 @@
+calculation: mechanical/G-7111
+cases:
+- id: G-7111-V1
+  title: C-section over a support, LRFD
+  kind: hand_calculation
+  source: 0.91·6/12 + 5/10 = 0.955 against 1.33·0.90 = 1.197.
+  inputs:
+    shape: single_web
+    design_basis: LRFD
+    concentrated_load: 6 kN
+    bending_moment: 5 kN*m
+    nominal_web_strength: 12 kN
+    nominal_moment: 10 kN*m
+    available_web_strength: 10.8 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.797828
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_utilisation:
+        value: 0.797828
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_sum:
+        value: 0.955
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_limit:
+        value: 1.197
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.555556
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_utilisation:
+        value: 0.555556
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_with_moment:
+        value: 9.19121
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7111-V2
+  title: I-section of two C-sections, ASD
+  kind: hand_calculation
+  source: 0.88·10/40 + 8/18 against 1.46/1.70.
+  inputs:
+    shape: back_to_back
+    design_basis: ASD
+    concentrated_load: 10 kN
+    bending_moment: 8 kN*m
+    nominal_web_strength: 40 kN
+    nominal_moment: 18 kN*m
+  expect:
+    warnings:
+    - web_alone_not_checked
+    results:
+      utilisation:
+        value: 0.773668
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_utilisation:
+        value: 0.773668
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_sum:
+        value: 0.664444
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_limit:
+        value: 0.858824
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.742222
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 10.7784
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_with_moment:
+        value: 18.8354
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.444444
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7111-V3
+  title: Nested Z purlins, LSD
+  kind: hand_calculation
+  source: 0.86·14/25 + 9/12 against 1.65·0.80 = 1.32.
+  inputs:
+    shape: nested_z
+    design_basis: LSD
+    concentrated_load: 14 kN
+    bending_moment: 9 kN*m
+    nominal_web_strength: 25 kN
+    nominal_moment: 12 kN*m
+  expect:
+    warnings:
+    - nested_z_limits
+    - web_alone_not_checked
+    results:
+      utilisation:
+        value: 0.93303
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_utilisation:
+        value: 0.93303
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_sum:
+        value: 1.2316
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_limit:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 10.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_with_moment:
+        value: 16.5698
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.56
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7111-V4
+  title: Load that just fits
+  kind: boundary
+  source: P = (1.197 − 0.6)/0.91·12 kN gives a utilisation of 1.
+  inputs:
+    shape: single_web
+    design_basis: LRFD
+    concentrated_load: 7.872527473 kN
+    bending_moment: 6 kN*m
+    nominal_web_strength: 12 kN
+    nominal_moment: 10 kN*m
+  expect:
+    warnings:
+    - web_alone_not_checked
+    results:
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_sum:
+        value: 1.197
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_limit:
+        value: 1.197
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_with_moment:
+        value: 7.87253
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.656044
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7111-V5
+  title: Load without moment
+  kind: boundary
+  source: 'M = 0: 0.91·P/P_n alone.'
+  inputs:
+    shape: single_web
+    design_basis: ASD
+    concentrated_load: 4 kN
+    bending_moment: 0 kN*m
+    nominal_web_strength: 12 kN
+    nominal_moment: 10 kN*m
+  expect:
+    warnings:
+    - web_alone_not_checked
+    results:
+      utilisation:
+        value: 0.387719
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_utilisation:
+        value: 0.387719
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_sum:
+        value: 0.303333
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_limit:
+        value: 0.782353
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      available_moment:
+        value: 5.98802
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_with_moment:
+        value: 10.3167
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7111-V6
+  title: Available web strength above the nominal one
+  kind: reject
+  source: Impossible input.
+  inputs:
+    shape: single_web
+    design_basis: LRFD
+    concentrated_load: 4 kN
+    bending_moment: 1 kN*m
+    nominal_web_strength: 12 kN
+    nominal_moment: 10 kN*m
+    available_web_strength: 13 kN
+  expect_error: invalid_value

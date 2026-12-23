@@ -1,0 +1,240 @@
+calculation: mechanical/G-6408
+cases:
+- id: G-6408-V1
+  title: Steel Tube Institute example, HSS 6.625 with 150 kip
+  kind: published
+  source: 'Example of the article: f_3 = 5.23, t_p ≥ 0.608 in, 5.59 bolts, so 6 bolts.'
+  inputs:
+    diameter: 6.625 in
+    wall_thickness: 0.349 in
+    bolt_offset: 1.5 in
+    edge_distance: 1.5 in
+    axial_force: 150 kip
+    plate_tensile_strength: 65 ksi
+    bolt_design_strength: 40.6 kip
+  expect:
+    no_warnings: true
+    results:
+      plate_thickness_needed:
+        value: 15.4424
+        unit: mm
+        rel_tol: 1.0e-05
+      bolts_needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_count_calculated:
+        value: 5.59193
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_force:
+        value: 168.315
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_circle:
+        value: 244.475
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_diameter:
+        value: 320.675
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_spacing:
+        value: 122.237
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 5.22979
+        unit: '1'
+        rel_tol: 1.0e-05
+      prying_factor:
+        value: 1.51355
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6408-V2
+  title: CHS 219.1 × 8 with 800 kN and 10 bolts
+  kind: hand_calculation
+  source: Equations by hand with r_1 = 199.55, r_2 = 154.55, r_3 = 105.55 mm.
+  inputs:
+    diameter: 219.1 mm
+    wall_thickness: 8 mm
+    edge_distance: 45 mm
+    bolt_offset: 45 mm
+    axial_force: 800 kN
+    plate_tensile_strength: 470 MPa
+    bolt_design_strength: 141 kN
+    bolts: 10
+    plate_thickness: 22 mm
+    bolt_diameter: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      plate_thickness_needed:
+        value: 15.6897
+        unit: mm
+        rel_tol: 1.0e-05
+      bolts_needed:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_count_calculated:
+        value: 8.52746
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.852746
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_force:
+        value: 120.237
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_circle:
+        value: 309.1
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_diameter:
+        value: 399.1
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_spacing:
+        value: 95.5172
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 5.792
+        unit: '1'
+        rel_tol: 1.0e-05
+      prying_factor:
+        value: 1.50296
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6408-V3
+  title: Plate of exactly the needed thickness
+  kind: boundary
+  source: P_u = 0.38·F_up·20²·π·f_3.
+  inputs:
+    diameter: 219.1 mm
+    wall_thickness: 8 mm
+    edge_distance: 45 mm
+    bolt_offset: 45 mm
+    axial_force: 1299.9302504908223 kN
+    plate_tensile_strength: 470 MPa
+    bolt_design_strength: 1000 kN
+    plate_thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      plate_thickness_needed:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bolts_needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_count_calculated:
+        value: 1.95375
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_force:
+        value: 488.437
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_circle:
+        value: 309.1
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_diameter:
+        value: 399.1
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_spacing:
+        value: 218.567
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 5.792
+        unit: '1'
+        rel_tol: 1.0e-05
+      prying_factor:
+        value: 1.50296
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6408-V4
+  title: Too few bolts, too close
+  kind: hand_calculation
+  source: Many bolts of a large diameter on a small circle.
+  inputs:
+    diameter: 114.3 mm
+    wall_thickness: 5 mm
+    edge_distance: 30 mm
+    bolt_offset: 40 mm
+    axial_force: 900 kN
+    plate_tensile_strength: 470 MPa
+    bolt_design_strength: 60 kN
+    bolts: 12
+    bolt_diameter: 24 mm
+  expect:
+    warnings:
+    - bolts_too_close
+    - small_edge
+    - strength_exceeded
+    results:
+      plate_thickness_needed:
+        value: 19.9088
+        unit: mm
+        rel_tol: 1.0e-05
+      bolts_needed:
+        value: 26.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_count_calculated:
+        value: 25.0667
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 2.0889
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_force:
+        value: 125.334
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_circle:
+        value: 194.3
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_diameter:
+        value: 254.3
+        unit: mm
+        rel_tol: 1.0e-05
+      bolt_spacing:
+        value: 50.2885
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 4.04689
+        unit: '1'
+        rel_tol: 1.0e-05
+      prying_factor:
+        value: 1.67112
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6408-V5
+  title: Wall thicker than the radius
+  kind: reject
+  source: No tube.
+  inputs:
+    diameter: 50 mm
+    wall_thickness: 30 mm
+    edge_distance: 30 mm
+    bolt_offset: 30 mm
+    axial_force: 10 kN
+    plate_tensile_strength: 470 MPa
+    bolt_design_strength: 50 kN
+  expect_error: invalid_value
