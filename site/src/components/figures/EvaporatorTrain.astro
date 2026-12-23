@@ -1,0 +1,14 @@
+---
+/** Three evaporators in a row. Slots: tS (live steam), t1, t2, t3 (boiling temperatures), tC (last vapour), F (feed), S (steam), L (concentrate), B1 (vapour bled from the first effect). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Three evaporators in a row: the vapour of each one heats the next.">
+  <Defs />
+  <path d="M60 100 A34 18 0 0 1 128 100 V190 L104 212 H84 L60 190 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M61 128 H127 V189 L104 211 H84 L61 189 Z" fill="#cfe3ee" /><rect x="72" y="142" width="44" height="34" fill="#f3d9cf" stroke="#14232b" stroke-width="1.5" /><path d="M180 100 A34 18 0 0 1 248 100 V190 L224 212 H204 L180 190 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M181 128 H247 V189 L224 211 H204 L181 189 Z" fill="#cfe3ee" /><rect x="192" y="142" width="44" height="34" fill="#f3d9cf" stroke="#14232b" stroke-width="1.5" /><path d="M300 100 A34 18 0 0 1 368 100 V190 L344 212 H324 L300 190 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M301 128 H367 V189 L344 211 H324 L301 189 Z" fill="#cfe3ee" /><rect x="312" y="142" width="44" height="34" fill="#f3d9cf" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="14" y1="159" x2="70" y2="159" marker-end="url(#af)" /><path d="M94 81 V56 H152 V159 H190" marker-end="url(#af)" /><path d="M214 81 V56 H272 V159 H310" marker-end="url(#af)" /><path d="M334 81 V56 H410" marker-end="url(#af)" />{l.B1 && <path d="M124 56 V16" marker-end="url(#af)" />}</g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M94 213 V236 H166 V200 H178" marker-end="url(#ah)" /><path d="M214 213 V236 H286 V200 H298" marker-end="url(#ah)" /><path d="M334 213 V236 H400" marker-end="url(#ah)" />{l.F && <line x1="14" y1="112" x2="58" y2="112" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.tS} x={14} y={178} /><Sym s={l.S} x={16} y={152} /><Sym s={l.F} x={16} y={105} /><Sym s={l.t1} x={94} y={122} anchor="middle" /><Sym s={l.t2} x={214} y={122} anchor="middle" /><Sym s={l.t3} x={334} y={122} anchor="middle" /><Sym s={l.B1} x={134} y={28} /><Sym s={l.tC} x={418} y={61} /><Sym s={l.L} x={408} y={241} /></g>
+</svg>

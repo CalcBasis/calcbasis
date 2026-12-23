@@ -1,0 +1,173 @@
+calculation: mechanical/K-6004
+cases:
+- id: K-6004-V1
+  title: Foot of 400 kN on ground of 200 kPa
+  kind: hand_calculation
+  source: 2 m²; side √2 m; overhang (1.414 − 0.5)/2.
+  inputs:
+    foot_load:
+      value: 400.0
+      unit: kN
+    ground_pressure:
+      value: 200.0
+      unit: kPa
+    foot_size:
+      value: 500.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      needed_area:
+        value: 2.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_side:
+        value: 1.41421356
+        unit: m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      overhang:
+        value: 0.457106781
+        unit: m
+        rel_tol: 1.0e-06
+      moment:
+        value: 29.5495129
+        unit: kN*m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 27.9919593
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-6004-V2
+  title: Steel plate of 1.5 m and 50 mm
+  kind: hand_calculation
+  source: 'Strip of 1 m: M = q·e²/2 with q = 177.8 kPa, W = t²/6. Own weight adds 3.85 kPa to the ground.'
+  inputs:
+    foot_load:
+      value: 400.0
+      unit: kN
+    ground_pressure:
+      value: 200.0
+      unit: kPa
+    foot_size:
+      value: 500.0
+      unit: mm
+    pad_side:
+      value: 1.5
+      unit: m
+    thickness:
+      value: 50.0
+      unit: mm
+    density:
+      value: 7850.0
+      unit: kg/m**3
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 181.626888
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 2.03924642
+        unit: m**2
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 53.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_utilization:
+        value: 33.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      pad_mass:
+        value: 883.125
+        unit: kg
+        rel_tol: 1.0e-06
+- id: K-6004-B1
+  title: Pad of exactly the needed size
+  kind: boundary
+  source: 400 kN on 2 × 2 m at 100 kPa.
+  inputs:
+    foot_load:
+      value: 400.0
+      unit: kN
+    ground_pressure:
+      value: 100.0
+      unit: kPa
+    foot_size:
+      value: 500.0
+      unit: mm
+    pad_side:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ground_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6004-B2
+  title: Pad too small and too thin
+  kind: boundary
+  source: '1 m side: 400 kPa.'
+  inputs:
+    foot_load:
+      value: 400.0
+      unit: kN
+    ground_pressure:
+      value: 200.0
+      unit: kPa
+    foot_size:
+      value: 500.0
+      unit: mm
+    pad_side:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 10.0
+      unit: mm
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - ground_overloaded
+    - pad_too_thin
+    results:
+      pressure:
+        value: 400.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 750.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-6004-R1
+  title: Foot larger than the pad
+  kind: reject
+  source: 500 mm on 0.3 m.
+  inputs:
+    foot_load:
+      value: 400.0
+      unit: kN
+    ground_pressure:
+      value: 200.0
+      unit: kPa
+    foot_size:
+      value: 500.0
+      unit: mm
+    pad_side:
+      value: 0.3
+      unit: m
+  expect_error: invalid_value

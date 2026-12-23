@@ -1,0 +1,16 @@
+---
+/** A bubbling bed on a gas distributor. Slots: F, x1 (feed), x2 (product), G, t1 (air), tb (bed), u (velocity), Q2, W2 (exhaust), D (diameter), dpb (pressure drop). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 320" role="img" aria-label="Hot air bubbles through a bed of solid; the feed enters on the left, the dry product leaves on the right.">
+  <Defs />
+
+  <path d="M170 70 H330 V230 H170 Z" fill="#eef4f7" /><path d="M170 150 q14 -8 27 0 t27 0 t27 0 t27 0 t27 0 t25 0 V230 H170 Z" fill="#e9dfc4" /><path d="M170 230 H330 L270 268 H230 Z" fill="#f3d9cf" /><path d="M170 230 L230 268 V290 M330 230 L270 268 V290 M170 230 V70 L230 44 M330 230 V70 L270 44" stroke="#14232b" stroke-width="2" fill="none" /><line x1="170" y1="230" x2="330" y2="230" stroke="#14232b" stroke-width="3" stroke-dasharray="6 4" />
+  <g fill="#fff" stroke="#8a7a4a" stroke-width="1.2"><ellipse cx="200" cy="208" rx="6" ry="5" /><ellipse cx="226" cy="186" rx="8" ry="7" /><ellipse cx="264" cy="204" rx="6" ry="5" /><ellipse cx="296" cy="182" rx="9" ry="8" /><ellipse cx="262" cy="164" rx="9" ry="8" /><ellipse cx="190" cy="170" rx="7" ry="6" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="250" y1="316" x2="250" y2="274" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="250" y1="58" x2="250" y2="14" marker-end="url(#ah)" /><line x1="100" y1="120" x2="168" y2="146" marker-end="url(#ah)" /><line x1="332" y1="160" x2="400" y2="186" marker-end="url(#ah)" />{[208, 292].map((x) => <line x1={x} y1="138" x2={x} y2="98" marker-end="url(#ah)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="172" y1="84" x2="328" y2="84" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.F} x={90} y={112} /><Sym s={l.x1} x={118} y={112} /><Sym s={l.x2} x={390} y={176} /><Sym s={l.G} x={262} y={312} /><Sym s={l.t1} x={288} y={312} /><Sym s={l.tb} x={244} y={214} anchor="middle" /><Sym s={l.u} x={250} y={122} anchor="middle" /><Sym s={l.Q2} x={262} y={26} /><Sym s={l.W2} x={290} y={26} /><Sym s={l.D} x={250} y={78} anchor="middle" /><Sym s={l.dpb} x={160} y={204} anchor="end" /></g>
+</svg>

@@ -1,0 +1,108 @@
+calculation: mechanical/D-3005
+cases:
+- id: D-3005-V1
+  title: Solubility at 40 °C
+  kind: cross_check
+  source: The second point belongs to 20 kJ/mol; the solubility comes from integrating H/(R T^2) over the temperature.
+  inputs:
+    temperature_1: 20 degC
+    solubility_1: 0.3
+    temperature_2: 60 degC
+    solubility_2: 0.803507280798
+    temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      solubility:
+        value: 0.506662673
+        unit: '1'
+        rel_tol: 1.0e-08
+      enthalpy_of_solution:
+        value: 20.0
+        unit: kJ/mol
+        rel_tol: 1.0e-08
+      solubility_slope:
+        value: 0.0124282468
+        unit: 1/K
+        rel_tol: 1.0e-06
+- id: D-3005-V2
+  title: Temperature for 0.5 kg/kg
+  kind: cross_check
+  source: Found by bisection.
+  inputs:
+    temperature_1: 20 degC
+    solubility_1: 0.3
+    temperature_2: 60 degC
+    solubility_2: 0.803507280798
+    wanted_solubility: 0.5
+  expect:
+    no_warnings: true
+    results:
+      solution_temperature:
+        value: 39.4612812
+        unit: degC
+        rel_tol: 1.0e-08
+      solubility:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3005-B1
+  title: Outside the points
+  kind: boundary
+  source: 0 °C lies below both.
+  inputs:
+    temperature_1: 20 degC
+    solubility_1: 0.3
+    temperature_2: 60 degC
+    solubility_2: 0.803507280798
+    temperature: 0 degC
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      solubility:
+        value: 0.164510746
+        unit: '1'
+        rel_tol: 1.0e-08
+- id: D-3005-B2
+  title: Solubility does not change
+  kind: boundary
+  source: 'Table salt nearly behaves so: the heat of solution is zero.'
+  inputs:
+    temperature_1: 20 degC
+    solubility_1: 0.3
+    temperature_2: 60 degC
+    solubility_2: 0.3
+    temperature: 50 degC
+  expect:
+    results:
+      solubility:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      enthalpy_of_solution:
+        value: 0.0
+        unit: kJ/mol
+        abs_tol: 1.0e-09
+- id: D-3005-R1
+  title: One temperature twice
+  kind: reject
+  source: No line through one point.
+  inputs:
+    temperature_1: 20 degC
+    solubility_1: 0.3
+    temperature_2: 20.5 degC
+    solubility_2: 0.803507280798
+    temperature: 40 degC
+  expect_error: invalid_value
+- id: D-3005-R2
+  title: Never reached
+  kind: reject
+  source: 100 kg/kg would need far more than 400 °C.
+  inputs:
+    temperature_1: 20 degC
+    solubility_1: 0.3
+    temperature_2: 60 degC
+    solubility_2: 0.803507280798
+    wanted_solubility: 100
+  expect_error: out_of_scope

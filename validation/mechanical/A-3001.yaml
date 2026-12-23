@@ -1,0 +1,240 @@
+calculation: mechanical/A-3001
+cases:
+- id: A-3001-V1
+  title: I-section about both axes
+  kind: hand_calculation
+  source: 15e6/1e5 + 0.84e6/(1.05·2e4) = 150 + 40.
+  inputs:
+    section: i_section
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 15.0
+      unit: kN*m
+    moment_y:
+      value: 0.84
+      unit: kN*m
+    modulus_x:
+      value: 100000.0
+      unit: mm**3
+    modulus_y:
+      value: 20000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      stress_x:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_y:
+        value: 40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 190.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_x:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3001-V2
+  title: The same with strong hardening
+  kind: hand_calculation
+  source: 'γ_y = 1: 150 + 42.'
+  inputs:
+    section: i_section
+    hardening: strong
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 15.0
+      unit: kN*m
+    moment_y:
+      value: 0.84
+      unit: kN*m
+    modulus_x:
+      value: 100000.0
+      unit: mm**3
+    modulus_y:
+      value: 20000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 192.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3001-V3
+  title: 'Tee: the tip of the web decides'
+  kind: hand_calculation
+  source: 4.2e6/(1.05·2.5e4) = 160 MPa.
+  inputs:
+    section: tee
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 4.2
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    modulus_x:
+      value: 60000.0
+      unit: mm**3
+    modulus_x_tip:
+      value: 25000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shape_factor_tip:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_x:
+        value: 5.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3001-V4
+  title: Solid round bar
+  kind: hand_calculation
+  source: 1.1·W·f = 1.1·5000·200.
+  inputs:
+    section: solid_round
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 1.0
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    modulus_x:
+      value: 5000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      resistance_x:
+        value: 1.1
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3001-V5
+  title: Round bar, strong hardening
+  kind: hand_calculation
+  source: 1.05·5000·200.
+  inputs:
+    section: solid_round
+    hardening: strong
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 1.2
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    modulus_x:
+      value: 5000.0
+      unit: mm**3
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      resistance_x:
+        value: 1.05
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3001-B1
+  title: Box fully used
+  kind: boundary
+  source: 20 kN·m on 1e5 mm³.
+  inputs:
+    section: box
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 20.0
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    modulus_x:
+      value: 100000.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3001-R1
+  title: Channel without the modulus at the tips
+  kind: reject
+  source: modulus_x_tip is missing.
+  inputs:
+    section: channel
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 2.0
+      unit: kN*m
+    moment_y:
+      value: 0.0
+      unit: kN*m
+    modulus_x:
+      value: 60000.0
+      unit: mm**3
+  expect_error: missing_input
+- id: A-3001-R2
+  title: Moment about y without its modulus
+  kind: reject
+  source: modulus_y is missing.
+  inputs:
+    section: box
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    moment_x:
+      value: 2.0
+      unit: kN*m
+    moment_y:
+      value: 1.0
+      unit: kN*m
+    modulus_x:
+      value: 60000.0
+      unit: mm**3
+  expect_error: missing_input

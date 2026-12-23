@@ -1,0 +1,264 @@
+calculation: mechanical/A-6001
+cases:
+- id: A-6001-V1
+  title: M12 A2-70 in 6061-T6, two shear planes in the shank
+  kind: hand_calculation
+  source: 2·113.1·265 = 59.9 kN in shear, 12·8·305 = 29.3 kN in bearing.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 20.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    shear_planes: 2
+    bearing_thickness:
+      value: 8.0
+      unit: mm
+    fastener_shear_strength:
+      value: 265.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    shear_plane: shank
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 59.9415878
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 29.28
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 29.28
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.683060109
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6001-V2
+  title: Shear and tension, thread in the plane
+  kind: hand_calculation
+  source: d_e = 10.36 mm; the two shares add as squares.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 10.0
+      unit: kN
+    tension:
+      value: 8.0
+      unit: kN
+    shear_planes: 1
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    fastener_shear_strength:
+      value: 265.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+    stress_diameter:
+      value: 10.36
+      unit: mm
+    fastener_tension_strength:
+      value: 280.0
+      unit: MPa
+    punching_resistance:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 22.3385647
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 23.6030118
+        unit: kN
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.561494772
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.561494772
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6001-V3
+  title: Rivet 2A10-T4 in a hole of 6.2 mm
+  kind: hand_calculation
+  source: π·6.2²/4·135 = 4.076 kN; 6.2·4·185 = 4.588 kN.
+  inputs:
+    fastener: rivet
+    shear:
+      value: 3.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    shear_planes: 1
+    bearing_thickness:
+      value: 4.0
+      unit: mm
+    fastener_shear_strength:
+      value: 135.0
+      unit: MPa
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    hole_diameter:
+      value: 6.2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 4.07574523
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 4.588
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.736061709
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6001-V4
+  title: Tension without a punching check
+  kind: hand_calculation
+  source: The result points to A-6002.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 0.0
+      unit: kN
+    tension:
+      value: 8.0
+      unit: kN
+    shear_planes: 1
+    bearing_thickness:
+      value: 10.0
+      unit: mm
+    fastener_shear_strength:
+      value: 265.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+    stress_diameter:
+      value: 10.36
+      unit: mm
+    fastener_tension_strength:
+      value: 280.0
+      unit: MPa
+  expect:
+    warnings:
+    - punching_not_checked
+    results:
+      utilization:
+        value: 0.338939796
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6001-B1
+  title: Bearing exactly used up
+  kind: boundary
+  source: 29.28 kN.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 29.28
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    shear_planes: 2
+    bearing_thickness:
+      value: 8.0
+      unit: mm
+    fastener_shear_strength:
+      value: 265.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    shear_plane: shank
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6001-R1
+  title: Rivet in tension
+  kind: reject
+  source: The code does not allow it.
+  inputs:
+    fastener: rivet
+    shear:
+      value: 3.0
+      unit: kN
+    tension:
+      value: 1.0
+      unit: kN
+    shear_planes: 1
+    bearing_thickness:
+      value: 4.0
+      unit: mm
+    fastener_shear_strength:
+      value: 135.0
+      unit: MPa
+    bearing_strength:
+      value: 185.0
+      unit: MPa
+    hole_diameter:
+      value: 6.2
+      unit: mm
+  expect_error: invalid_value
+- id: A-6001-R2
+  title: Thread in the plane without its diameter
+  kind: reject
+  source: stress_diameter is missing.
+  inputs:
+    fastener: bolt
+    shear:
+      value: 3.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    shear_planes: 1
+    bearing_thickness:
+      value: 4.0
+      unit: mm
+    fastener_shear_strength:
+      value: 265.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+  expect_error: missing_input

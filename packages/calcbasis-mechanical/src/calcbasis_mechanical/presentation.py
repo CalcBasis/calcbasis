@@ -12,6 +12,8 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 
 from __future__ import annotations
 
+from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBOLS
+from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
@@ -19,6 +21,7 @@ from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_tanks import TANK_GROUPS, TANK_SYMBOLS, TANKS
+from .presentation_unitops import UNITOPS, UNITOPS_GROUPS, UNITOPS_SYMBOLS
 from .presentation_vessels import VESSEL_GROUPS, VESSEL_SYMBOLS, VESSELS
 
 GROUPS = {
@@ -6226,13 +6229,22 @@ CALCULATIONS.update(FOUNDATIONS)
 GROUPS.update(FOUNDATION_GROUPS)
 CALCULATIONS.update(TANKS)
 GROUPS.update(TANK_GROUPS)
+CALCULATIONS.update(ALUMINIUM)
+GROUPS.update(ALUMINIUM_GROUPS)
+CALCULATIONS.update(CRANES)
+GROUPS.update(CRANE_GROUPS)
 GROUPS.update(STEEL_GROUPS)
 SYMBOLS.update(STEEL_SYMBOLS)
 SYMBOLS.update(VESSEL_SYMBOLS)
 GROUPS.update(VESSEL_GROUPS)
 CALCULATIONS.update(VESSELS)
+SYMBOLS.update({k: v for k, v in CRANE_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in TANK_SYMBOLS.items() if k not in SYMBOLS})
 SYMBOLS.update({k: v for k, v in FOUNDATION_SYMBOLS.items() if k not in SYMBOLS})
+SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(UNITOPS)
+GROUPS.update(UNITOPS_GROUPS)
+SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS

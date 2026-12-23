@@ -1,0 +1,132 @@
+calculation: mechanical/D-4302
+cases:
+- id: D-4302-V1
+  title: Counterflow
+  kind: cross_check
+  source: The goods are followed in 200 000 steps of moisture; wet bulb from PsychroLib.
+  inputs:
+    air_temperature: 90 degC
+    air_humidity_ratio: 0.015
+    dry_air_flow: 20000 kg/h
+    dry_solid_flow: 300 kg/h
+    initial_moisture: 1.0
+    critical_moisture: 0.4
+    final_moisture: 0.05
+    solid_per_area: 8 kg/m**2
+    coefficient: 30 W/(m**2*K)
+    solid_per_length: 60 kg/m
+  expect:
+    no_warnings: true
+    results:
+      drying_time:
+        value: 6.53397027
+        unit: hour
+        rel_tol: 0.001
+      tunnel_length:
+        value: 32.6698514
+        unit: m
+        rel_tol: 0.001
+      conveying_speed:
+        value: 5.0
+        unit: m/h
+        rel_tol: 1.0e-06
+      evaporation:
+        value: 285.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      air_outlet_humidity:
+        value: 0.02925
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_outlet_temperature:
+        value: 56.6985328
+        unit: degC
+        rel_tol: 0.0003
+      outlet_relative_humidity:
+        value: 0.266346711
+        unit: '1'
+        rel_tol: 0.004
+- id: D-4302-V2
+  title: Parallel flow
+  kind: cross_check
+  source: 'The same goods with the air: the end takes longer.'
+  inputs:
+    air_temperature: 90 degC
+    air_humidity_ratio: 0.015
+    dry_air_flow: 20000 kg/h
+    dry_solid_flow: 300 kg/h
+    initial_moisture: 1.0
+    critical_moisture: 0.4
+    final_moisture: 0.05
+    solid_per_area: 8 kg/m**2
+    coefficient: 30 W/(m**2*K)
+    solid_per_length: 60 kg/m
+    arrangement: parallel
+  expect:
+    no_warnings: true
+    results:
+      drying_time:
+        value: 8.53832254
+        unit: hour
+        rel_tol: 0.001
+      air_outlet_temperature:
+        value: 56.6985328
+        unit: degC
+        rel_tol: 0.0003
+- id: D-4302-B1
+  title: Endless air
+  kind: boundary
+  source: 'The air keeps its temperature: the formula of a batch dryer with X_c ln(X_c/X_2).'
+  inputs:
+    air_temperature: 90 degC
+    air_humidity_ratio: 0.015
+    dry_air_flow: 1e9 kg/h
+    dry_solid_flow: 300 kg/h
+    initial_moisture: 1.0
+    critical_moisture: 0.4
+    final_moisture: 0.05
+    solid_per_area: 8 kg/m**2
+    coefficient: 30 W/(m**2*K)
+    solid_per_length: 60 kg/m
+  expect:
+    results:
+      constant_time:
+        value: 1.97920986
+        unit: hour
+        rel_tol: 0.0005
+      falling_time:
+        value: 2.74376747
+        unit: hour
+        rel_tol: 0.0005
+- id: D-4302-R1
+  title: Too little air
+  kind: reject
+  source: It would be saturated.
+  inputs:
+    air_temperature: 90 degC
+    air_humidity_ratio: 0.015
+    dry_air_flow: 5000 kg/h
+    dry_solid_flow: 300 kg/h
+    initial_moisture: 1.0
+    critical_moisture: 0.4
+    final_moisture: 0.05
+    solid_per_area: 8 kg/m**2
+    coefficient: 30 W/(m**2*K)
+    solid_per_length: 60 kg/m
+  expect_error: out_of_scope
+- id: D-4302-R2
+  title: Wetter at the end
+  kind: reject
+  source: Exchanged moistures.
+  inputs:
+    air_temperature: 90 degC
+    air_humidity_ratio: 0.015
+    dry_air_flow: 20000 kg/h
+    dry_solid_flow: 300 kg/h
+    initial_moisture: 1.0
+    critical_moisture: 0.4
+    final_moisture: 1.2
+    solid_per_area: 8 kg/m**2
+    coefficient: 30 W/(m**2*K)
+    solid_per_length: 60 kg/m
+  expect_error: invalid_value

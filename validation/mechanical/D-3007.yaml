@@ -1,0 +1,132 @@
+calculation: mechanical/D-3007
+cases:
+- id: D-3007-V1
+  title: Equal mass of antisolvent
+  kind: cross_check
+  source: The best amount is found by search over the solute left in solution.
+  inputs:
+    solvent_mass: 100 kg
+    solute_ratio: 0.3
+    antisolvent_ratio: 1
+    pure_solubility: 0.35
+    solubility_exponent: 5
+  expect:
+    no_warnings: true
+    results:
+      mixture_solubility_used:
+        value: 0.0287297495
+        unit: '1'
+        rel_tol: 1.0e-06
+      crystal_mass:
+        value: 24.2540501
+        unit: kg
+        rel_tol: 1.0e-06
+      yield:
+        value: 0.808468337
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_ratio:
+        value: 4.00000015
+        unit: '1'
+        rel_tol: 0.0001
+      best_yield:
+        value: 0.893158773
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3007-V2
+  title: Solubility measured in the mixture
+  kind: hand_calculation
+  source: 200 kg of solvents hold 200 x 0.02 = 4 kg; 26 of 30 kg crystallize.
+  inputs:
+    solvent_mass: 100 kg
+    solute_ratio: 0.3
+    antisolvent_ratio: 1
+    mixture_solubility: 0.02
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 26.0
+        unit: kg
+        rel_tol: 1.0e-06
+      yield:
+        value: 0.866666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      solute_left:
+        value: 4.0
+        unit: kg
+        rel_tol: 1.0e-06
+      supersaturation_ratio:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      antisolvent_per_crystals:
+        value: 3.84615385
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3007-B1
+  title: At the best ratio
+  kind: boundary
+  source: 'R = k - 1 = 1 for k = 2: the yield equals the greatest yield 1 - 2/e.'
+  inputs:
+    solvent_mass: 1 kg
+    solute_ratio: 0.4
+    antisolvent_ratio: 1
+    pure_solubility: 0.4
+    solubility_exponent: 2
+  expect:
+    results:
+      yield:
+        value: 0.264241118
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_yield:
+        value: 0.264241118
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3007-B2
+  title: More than the best ratio
+  kind: boundary
+  source: R = 6 lies above k - 1 = 4.
+  inputs:
+    solvent_mass: 100 kg
+    solute_ratio: 0.3
+    antisolvent_ratio: 6
+    pure_solubility: 0.35
+    solubility_exponent: 5
+  expect:
+    warnings:
+    - too_much_antisolvent
+    results:
+      yield:
+        value: 0.887595742
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3007-R1
+  title: Dilution dissolves everything
+  kind: reject
+  source: The solubility hardly falls.
+  inputs:
+    solvent_mass: 100 kg
+    solute_ratio: 0.3
+    antisolvent_ratio: 1
+    pure_solubility: 0.35
+    solubility_exponent: 0.5
+  expect_error: out_of_scope
+- id: D-3007-R2
+  title: Two solubilities
+  kind: reject
+  source: Only one route.
+  inputs:
+    solvent_mass: 100 kg
+    solute_ratio: 0.3
+    antisolvent_ratio: 1
+    pure_solubility: 0.35
+    solubility_exponent: 5
+    mixture_solubility: 0.02
+  expect_error: invalid_value

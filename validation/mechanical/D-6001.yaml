@@ -1,0 +1,142 @@
+calculation: mechanical/D-6001
+cases:
+- id: D-6001-P1
+  title: Soybean flakes and hexane
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.9-1: 80 kg of solid, 20 kg of oil and 100 kg of hexane, N = 1.5 kg
+    solid per kg of solution: 53.3 and 66.7 kg, content 0.1667.'
+  inputs:
+    solids_mass: 100 kg
+    solute_fraction: 0.2
+    solvent_mass: 100 kg
+    retained_solution: '0.666666666667'
+  expect:
+    no_warnings: true
+    results:
+      underflow_solution:
+        value: 53.3
+        unit: kg
+        rel_tol: 0.001
+      extract_mass:
+        value: 66.7
+        unit: kg
+        rel_tol: 0.001
+      extract_content:
+        value: 0.1667
+        unit: '1'
+        rel_tol: 0.0003
+      inert_solid:
+        value: 80.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-6001-V1
+  title: Three washes
+  kind: hand_calculation
+  source: Balance of each stage in turn.
+  inputs:
+    solids_mass: 100 kg
+    solute_fraction: 0.2
+    solvent_mass: 200 kg
+    retained_solution: 1.5
+    stages: 3
+  expect:
+    no_warnings: true
+    results:
+      extract_mass:
+        value: 500.0
+        unit: kg
+        rel_tol: 1.0e-06
+      extract_content:
+        value: 0.0369318182
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_extract_content:
+        value: 0.0909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      underflow_content:
+        value: 0.0127840909
+        unit: '1'
+        rel_tol: 1.0e-06
+      solute_left:
+        value: 1.53409091
+        unit: kg
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.923295455
+        unit: '1'
+        rel_tol: 1.0e-06
+      solvent_used:
+        value: 600.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-6001-V2
+  title: Wet solid and used solvent
+  kind: hand_calculation
+  source: '100 kg with 10 % of solute and 40 % of water, 150 kg of solvent with 2 %: 13 kg in 200 kg; 50 kg stay.'
+  inputs:
+    solids_mass: 100 kg
+    solute_fraction: 0.1
+    liquid_fraction: 0.4
+    solvent_mass: 150 kg
+    solvent_content: 0.02
+    retained_solution: 1
+  expect:
+    no_warnings: true
+    results:
+      extract_content:
+        value: 0.065
+        unit: '1'
+        rel_tol: 1.0e-06
+      solute_left:
+        value: 3.25
+        unit: kg
+        rel_tol: 1.0e-06
+      extract_mass:
+        value: 150.0
+        unit: kg
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.675
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6001-B1
+  title: Almost dry solids
+  kind: boundary
+  source: With nearly no solution held back all of the solute is recovered.
+  inputs:
+    solids_mass: 100 kg
+    solute_fraction: 0.2
+    solvent_mass: 200 kg
+    retained_solution: 1.0e-09
+  expect:
+    results:
+      recovery:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extract_mass:
+        value: 220.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-6001-R1
+  title: No insoluble solid
+  kind: reject
+  source: 0.6 and 0.4 leave nothing.
+  inputs:
+    solids_mass: 100 kg
+    solute_fraction: 0.6
+    solvent_mass: 200 kg
+    retained_solution: 1.5
+    liquid_fraction: 0.4
+  expect_error: invalid_value
+- id: D-6001-R2
+  title: All solution held back
+  kind: reject
+  source: '80 x 1.5 = 120 kg of solution are held: nothing runs off.'
+  inputs:
+    solids_mass: 100 kg
+    solute_fraction: 0.2
+    solvent_mass: 100 kg
+    retained_solution: 1.5
+  expect_error: out_of_scope

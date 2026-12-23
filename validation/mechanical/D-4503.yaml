@@ -1,0 +1,131 @@
+calculation: mechanical/D-4503
+cases:
+- id: D-4503-V1
+  title: Half full
+  kind: cross_check
+  source: 2.5 m3; half of the wall is wetted. Boiling point and latent heat of the iapws package.
+  inputs:
+    charge_mass: 1000 kg
+    bulk_density: 800 kg/m**3
+    initial_moisture: 0.3
+    final_moisture: 0.02
+    fill_share: 0.5
+    length_ratio: 2
+    vacuum_pressure: 10 kPa
+    wall_temperature: 100 degC
+    coefficient: 100 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      vessel_volume:
+        value: 2.5
+        unit: m**3
+        rel_tol: 1.0e-06
+      vessel_diameter:
+        value: 1167.54432
+        unit: mm
+        rel_tol: 1.0e-06
+      vessel_length:
+        value: 2335.08865
+        unit: mm
+        rel_tol: 1.0e-06
+      wetted_area:
+        value: 4.28249266
+        unit: m**2
+        rel_tol: 1.0e-06
+      bed_depth:
+        value: 583.772162
+        unit: mm
+        rel_tol: 1.0e-06
+      water_removed:
+        value: 285.714286
+        unit: kg
+        rel_tol: 1.0e-06
+      boiling_temperature:
+        value: 45.8075482
+        unit: degC
+        rel_tol: 0.0001
+      drying_time:
+        value: 8.18029103
+        unit: hour
+        rel_tol: 0.0001
+      mean_evaporation:
+        value: 34.9271541
+        unit: kg/h
+        rel_tol: 0.0001
+- id: D-4503-V2
+  title: 30 % full, with heated paddles
+  kind: cross_check
+  source: The depth is found by integrating the strips of the circle.
+  inputs:
+    charge_mass: 1000 kg
+    bulk_density: 800 kg/m**3
+    initial_moisture: 0.3
+    final_moisture: 0.02
+    fill_share: 0.3
+    length_ratio: 2
+    vacuum_pressure: 10 kPa
+    wall_temperature: 100 degC
+    coefficient: 100 W/(m**2*K)
+    extra_area: 2 m**2
+  expect:
+    no_warnings: true
+    results:
+      bed_depth:
+        value: 470.867838
+        unit: mm
+        rel_tol: 0.0001
+      wetted_area:
+        value: 6.77289893
+        unit: m**2
+        rel_tol: 0.0001
+- id: D-4503-B1
+  title: Atmospheric pressure
+  kind: boundary
+  source: Water boils at 100 °C.
+  inputs:
+    charge_mass: 1000 kg
+    bulk_density: 800 kg/m**3
+    initial_moisture: 0.3
+    final_moisture: 0.02
+    fill_share: 0.5
+    length_ratio: 2
+    vacuum_pressure: 101.41797792 kPa
+    wall_temperature: 150 degC
+    coefficient: 100 W/(m**2*K)
+  expect:
+    results:
+      boiling_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 0.0001
+- id: D-4503-R1
+  title: Wall too cold
+  kind: reject
+  source: Water boils at 45.8 °C at 10 kPa.
+  inputs:
+    charge_mass: 1000 kg
+    bulk_density: 800 kg/m**3
+    initial_moisture: 0.3
+    final_moisture: 0.02
+    fill_share: 0.5
+    length_ratio: 2
+    vacuum_pressure: 10 kPa
+    wall_temperature: 40 degC
+    coefficient: 100 W/(m**2*K)
+  expect_error: out_of_scope
+- id: D-4503-R2
+  title: Wetter at the end
+  kind: reject
+  source: Exchanged moistures.
+  inputs:
+    charge_mass: 1000 kg
+    bulk_density: 800 kg/m**3
+    initial_moisture: 0.3
+    final_moisture: 0.4
+    fill_share: 0.5
+    length_ratio: 2
+    vacuum_pressure: 10 kPa
+    wall_temperature: 100 degC
+    coefficient: 100 W/(m**2*K)
+  expect_error: invalid_value

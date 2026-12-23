@@ -1,0 +1,15 @@
+---
+/** A solar air heater in front of a drying chamber. Slots: Hd (radiation), A (collector), t0, t1 (air), G (air flow), m1 (product), mw (water). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 270" role="img" aria-label="Air is warmed under a sloping collector and rises through trays in a chamber.">
+  <Defs />
+
+  <circle cx="66" cy="44" r="16" fill="#f3d9cf" stroke="#b93a0a" stroke-width="1.5" /><path d="M40 226 L250 146 L256 162 L46 242 Z" fill="#14232b" /><path d="M36 214 L246 134" stroke="#2f6f8f" stroke-width="2" /><path d="M248 134 V240 H368 V74 L308 44 L248 74 V134" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  {[96, 122, 148].map((y) => <path d={`M256 ${y} H360`} stroke="#8a7a4a" stroke-width="7" />)}
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="86" y1="62" x2="126" y2="166" marker-end="url(#af)" /><line x1="96" y1="50" x2="176" y2="146" marker-end="url(#af)" /><line x1="190" y1="168" x2="244" y2="148" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="8" y1="236" x2="44" y2="222" marker-end="url(#ah)" /><line x1="308" y1="42" x2="308" y2="10" marker-end="url(#ah)" />{[284, 332].map((x) => <line x1={x} y1="210" x2={x} y2="162" marker-end="url(#ah)" />)}</g>
+  <g class="sym"><Sym s={l.Hd} x={146} y={82} /><Sym s={l.A} x={168} y={224} /><Sym s={l.t0} x={10} y={212} /><Sym s={l.t1} x={308} y={196} anchor="middle" /><Sym s={l.m1} x={376} y={126} /><Sym s={l.mw} x={318} y={26} /></g>
+</svg>

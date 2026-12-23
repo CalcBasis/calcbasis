@@ -3,6 +3,8 @@
 from calcbasis.registry import default_registry as _registry
 
 from . import (  # noqa: F401  (import registers the calculations)
+    aluminium,
+    cranes,
     fluidpower,
     foundations,
     loads,
@@ -13,6 +15,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     steel,
     tanks,
     threaded,
+    unitops,
     vessels,
     welds,
 )

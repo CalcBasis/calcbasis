@@ -1,0 +1,14 @@
+---
+/** Thickeners in a row. Slots: mA (solute with the feed), B (solids), V (product), S (wash), L (underflow), y1, yN (concentrations), N (stages). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 230" role="img" aria-label="Three thickeners in a row: the solids move to the right, the wash liquid to the left.">
+  <Defs />
+  <path d="M70 96 H154 V120 L118 146 H106 L70 120 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M86 130 L106 145 H118 L138 130 Z" fill="#a87d1a" /><path d="M190 96 H274 V120 L238 146 H226 L190 120 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M206 130 L226 145 H238 L258 130 Z" fill="#a87d1a" /><path d="M310 96 H394 V120 L358 146 H346 L310 120 Z" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M326 130 L346 145 H358 L378 130 Z" fill="#a87d1a" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M310 104 C296 70 280 70 262 92" marker-end="url(#ah)" /><path d="M190 104 C176 70 160 70 142 92" marker-end="url(#ah)" /><path d="M70 104 H24" marker-end="url(#ah)" /><path d="M440 60 H366 V92" marker-end="url(#ah)" /></g>
+  <g stroke="#a87d1a" stroke-width="1.5" fill="none"><path d="M112 147 V176 H178 V114 H188" marker-end="url(#ah)" /><path d="M232 147 V176 H298 V114 H308" marker-end="url(#ah)" /><path d="M352 147 V176 H440" marker-end="url(#ah)" /><path d="M24 50 H100 V92" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.mA} x={28} y={42} /><Sym s={l.B} x={70} y={42} /><Sym s={l.V} x={24} y={124} /><Sym s={l.S} x={420} y={52} /><Sym s={l.L} x={420} y={196} /><Sym s={l.y1} x={112} y={118} anchor="middle" /><Sym s={l.yN} x={352} y={118} anchor="middle" /></g><g class="note"><text x="140" y="196">solids</text><text x="226" y="66" text-anchor="middle">wash liquid</text></g>
+</svg>

@@ -1,0 +1,242 @@
+calculation: mechanical/K-7003
+cases:
+- id: K-7003-V1
+  title: Crane of 40 t on outriggers
+  kind: hand_calculation
+  source: Tipping load 40·3.5/8 = 17.5 t; (17.5 − 0.1)/1.25 against 17.5/1.1.
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    load_mass:
+      value: 12.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      tipping_load:
+        value: 17.5
+        unit: t
+        rel_tol: 1.0e-06
+      static_load:
+        value: 13.92
+        unit: t
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 15.9090909
+        unit: t
+        rel_tol: 1.0e-06
+      rated_load:
+        value: 13.92
+        unit: t
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_share:
+        value: 79.5428571
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 86.2857143
+        unit: percent
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 1372.931
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-7003-V2
+  title: Strong wind governs
+  kind: hand_calculation
+  source: 400 kN·m of wind and inertia at 8 m take 5.1 t.
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    wind_moment:
+      value: 300.0
+      unit: kN*m
+    inertia_moment:
+      value: 100.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      rated_load:
+        value: 11.2740172
+        unit: t
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-7003-V3
+  title: Travelling fast with the load
+  kind: hand_calculation
+  source: 'Factor 1.5: 17.4/1.5.'
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    support: travel_fast
+  expect:
+    no_warnings: true
+    results:
+      static_load:
+        value: 11.6
+        unit: t
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 13.1578947
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-7003-V4
+  title: Standing on wheels
+  kind: hand_calculation
+  source: Factor 1.33.
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    support: wheels
+  expect:
+    no_warnings: true
+    results:
+      static_load:
+        value: 13.0827068
+        unit: t
+        rel_tol: 1.0e-06
+      wind_load:
+        value: 14.957265
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-7003-B1
+  title: Exactly 15 % on the light side, load at the limit
+  kind: boundary
+  source: 0.9 m of 6 m.
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    load_mass:
+      value: 13.92
+      unit: t
+    support_distance:
+      value: 6.0
+      unit: m
+    backward_arm:
+      value: 0.9
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      light_side_share:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7003-B2
+  title: Overloaded and unstable backward
+  kind: boundary
+  source: 15 t is above 13.92 t; 0.5 m of 6 m is 8.3 %.
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    load_mass:
+      value: 15.0
+      unit: t
+    support_distance:
+      value: 6.0
+      unit: m
+    backward_arm:
+      value: 0.5
+      unit: m
+  expect:
+    warnings:
+    - not_stable
+    - backward_unstable
+    results:
+      light_side_share:
+        value: 8.33333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7003-R1
+  title: No stable load
+  kind: reject
+  source: The wind moment alone tips the crane.
+  inputs:
+    crane_mass:
+      value: 40.0
+      unit: t
+    mass_arm:
+      value: 3.5
+      unit: m
+    load_arm:
+      value: 8.0
+      unit: m
+    jib_head_mass:
+      value: 1.0
+      unit: t
+    wind_moment:
+      value: 2000.0
+      unit: kN*m
+  expect_error: out_of_scope

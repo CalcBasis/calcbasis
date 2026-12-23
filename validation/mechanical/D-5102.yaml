@@ -1,0 +1,134 @@
+calculation: mechanical/D-5102
+cases:
+- id: D-5102-V1
+  title: Three washes with E = 1
+  kind: hand_calculation
+  source: 'Each wash halves the content: 0.25/8.'
+  inputs:
+    carrier_mass: 100 kg
+    solvent_per_stage: 50 kg
+    feed_ratio: 0.25
+    distribution: 2
+    stages: 3
+  expect:
+    no_warnings: true
+    results:
+      raffinate:
+        value: 0.03125
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_extract:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      mixed_extract:
+        value: 0.145833333
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_stage_raffinate:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-06
+      endless_raffinate:
+        value: 0.0124467671
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_solvent:
+        value: 150.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-5102-V2
+  title: Solvent that is not clean
+  kind: hand_calculation
+  source: 'Balance of each stage in turn: X = (F X + S Y_S)/(F + K S).'
+  inputs:
+    carrier_mass: 100 kg
+    solvent_per_stage: 80 kg
+    feed_ratio: 0.2
+    distribution: 1.5
+    solvent_ratio: 0.01
+    stages: 4
+  expect:
+    no_warnings: true
+    results:
+      raffinate:
+        value: 0.0149197459
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_extract:
+        value: 0.141818182
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5102-V3
+  title: Stages for a target
+  kind: hand_calculation
+  source: 'Halving from 0.25: 0.03125 after three, so 0.04 needs three.'
+  inputs:
+    carrier_mass: 100 kg
+    solvent_per_stage: 50 kg
+    feed_ratio: 0.25
+    distribution: 2
+    raffinate_ratio: 0.04
+  expect:
+    no_warnings: true
+    results:
+      stages_result:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      exact_stages:
+        value: 2.64385619
+        unit: '1'
+        rel_tol: 1.0e-06
+      raffinate:
+        value: 0.03125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5102-B1
+  title: One stage
+  kind: boundary
+  source: Crosscurrent and single stage are the same.
+  inputs:
+    carrier_mass: 100 kg
+    solvent_per_stage: 50 kg
+    feed_ratio: 0.25
+    distribution: 2
+    stages: 1
+  expect:
+    results:
+      raffinate:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_stage_raffinate:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5102-R1
+  title: Below the limit of the solvent
+  kind: reject
+  source: Solvent with 0.02 cannot reach 0.005 at K = 2.
+  inputs:
+    carrier_mass: 100 kg
+    solvent_per_stage: 50 kg
+    feed_ratio: 0.25
+    distribution: 2
+    solvent_ratio: 0.02
+    raffinate_ratio: 0.005
+  expect_error: invalid_value
+- id: D-5102-R2
+  title: Stages and target
+  kind: reject
+  source: One fixes the other.
+  inputs:
+    carrier_mass: 100 kg
+    solvent_per_stage: 50 kg
+    feed_ratio: 0.25
+    distribution: 2
+    stages: 2
+    raffinate_ratio: 0.05
+  expect_error: invalid_value
