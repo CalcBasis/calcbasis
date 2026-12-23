@@ -1,8 +1,10 @@
 """Cloudflare Python Worker entrypoint for the CalcBasis engine.
 
 Everything imported at module level is captured in the memory snapshot Cloudflare takes at deploy
-time, so the expensive work (importing pint, building the unit registry, registering the
-calculations) happens once per deployment instead of on every cold start.
+time, so the expensive work (importing pint, building the unit registry, indexing the calculations)
+happens once per deployment instead of on every cold start. The snapshot has to stay well below the
+128 MB of a Worker, so the modules of the calculations are not part of it: ``calculation_index``
+lists them, and the engine imports a module the first time its calculation is described or run.
 
 This file is the only Cloudflare-specific Python code. The engine itself (``calcbasis``,
 ``calcbasis_mechanical``) is a plain Python package copied in by scripts/bundle_engine.py.
@@ -11,7 +13,7 @@ This file is the only Cloudflare-specific Python code. The engine itself (``calc
 import importlib
 import json
 
-import calcbasis_mechanical  # noqa: F401  (importing registers the calculations)
+import calcbasis_mechanical  # noqa: F401  (search terms; the modules of the calculations are loaded on demand)
 from calcbasis import api, units
 from extra_packs import EXTRA_PACKS
 
@@ -20,6 +22,7 @@ from workers import Response, WorkerEntrypoint
 # Packs bundled from outside this repository (see scripts/bundle_engine.py --extra-src).
 for _pack in EXTRA_PACKS:
     importlib.import_module(_pack)
+importlib.import_module("calculation_index")  # registers the calculations of all packs
 
 units.warm_up()
 
