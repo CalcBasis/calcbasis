@@ -1,0 +1,23 @@
+---
+/** An upright vessel with coalescer elements. Slots: D (vessel), dc (end cap), Q (gas), va (velocity between the elements), d (droplet). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 350" role="img" aria-label="Section through an upright filter coalescer: gas enters the elements from below, flows outwards and rises between them while droplets run down.">
+  <Defs />
+  <path d="M130 60 A80 30 0 0 1 290 60 V290 A80 30 0 0 1 130 290 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><line x1="130" y1="236" x2="290" y2="236" stroke="#14232b" stroke-width="3" />
+  <g fill="#c9d3d8" stroke="#14232b" stroke-width="1.5"><rect x="148" y="100" width="26" height="136" /><rect x="197" y="100" width="26" height="136" /><rect x="246" y="100" width="26" height="136" /></g>
+  <g fill="#14232b"><rect x="144" y="94" width="34" height="7" /><rect x="193" y="94" width="34" height="7" /><rect x="242" y="94" width="34" height="7" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="70" y1="270" x2="128" y2="270" marker-end="url(#ah)" /><g><line x1="161" y1="228" x2="161" y2="190" marker-end="url(#ah)" /><line x1="210" y1="228" x2="210" y2="190" marker-end="url(#ah)" /><line x1="259" y1="228" x2="259" y2="190" marker-end="url(#ah)" /><line x1="185" y1="150" x2="185" y2="84" marker-end="url(#ah)" /><line x1="234" y1="150" x2="234" y2="84" marker-end="url(#ah)" /></g><line x1="210" y1="28" x2="210" y2="6" marker-end="url(#ah)" /></g>
+  <g fill="#2f6f8f"><circle cx="180" cy="180" r="3.5" /><circle cx="180" cy="204" r="3.5" /><circle cx="229" cy="170" r="3.5" /><circle cx="229" cy="198" r="3.5" /><circle cx="277" cy="188" r="3.5" /><circle cx="277" cy="214" r="3.5" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.D && <><line x1="130" y1="320" x2="130" y2="342" /><line x1="290" y1="320" x2="290" y2="342" /><line x1="132" y1="336" x2="288" y2="336" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.dc && <><line x1="276" y1="97" x2="330" y2="97" /></>}
+    {l.d && <line x1="281" y1="188" x2="330" y2="188" />}
+    {l.va && <line x1="236" y1="124" x2="330" y2="140" />}
+  </g>
+  <g class="sym"><Sym s={l.D} x={298} y={341} /><Sym s={l.dc} x={336} y={102} /><Sym s={l.va} x={336} y={145} /><Sym s={l.d} x={336} y={193} /><Sym s={l.Q} x={80} y={260} /></g>
+  <g class="note"><text x="222" y="14">dry gas</text></g>
+</svg>

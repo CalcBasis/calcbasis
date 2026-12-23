@@ -1,0 +1,161 @@
+calculation: mechanical/S-6305
+cases:
+- id: S-6305-V1
+  title: From 2 mm to 16 mm
+  kind: hand_calculation
+  source: 'Three doublings: balls of 4, 8 and 16 mm in 300 mm. Bed 4000 kg/m² and balls 420 kg/m² weigh 43.3454 kPa, the
+    flow adds 50 kPa.'
+  inputs:
+    particle_size: 2 mm
+    bottom_ball: 16 mm
+    vessel_diameter: 2 m
+    bed_height: 5 m
+    bed_density: 800 kg/m**3
+    ball_density: 1400 kg/m**3
+    pressure_drop: 50 kPa
+  expect:
+    no_warnings: true
+    results:
+      layers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_step:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_ball:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      support_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bed_mass:
+        value: 12566.3706
+        unit: kg
+        rel_tol: 1.0e-06
+      ball_mass:
+        value: 1319.46891
+        unit: kg
+        rel_tol: 1.0e-06
+      flow_force:
+        value: 157.079633
+        unit: kN
+        rel_tol: 1.0e-06
+      grid_load:
+        value: 293.253201
+        unit: kN
+        rel_tol: 1.0e-06
+      grid_pressure:
+        value: 93.345393
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: S-6305-P1
+  title: Least depth and greatest ratio
+  kind: published
+  source: 'Printed: layers of at least 100 mm, balls at most twice as large as the next. 1.6 to 19 mm needs four layers
+    with a ratio of 1.856.'
+  inputs:
+    particle_size: 1.6 mm
+    bottom_ball: 19 mm
+    vessel_diameter: 2 m
+    bed_height: 5 m
+    bed_density: 800 kg/m**3
+    ball_density: 1400 kg/m**3
+    pressure_drop: 50 kPa
+  expect:
+    no_warnings: true
+    results:
+      layers:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_step:
+        value: 1.85634377
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6305-V2
+  title: Upward flow lifts the bed
+  kind: hand_calculation
+  source: 43.3454 - 50 kPa is negative. The grid with 20 mm is too open, 50 mm layers are thin.
+  inputs:
+    particle_size: 2 mm
+    bottom_ball: 16 mm
+    vessel_diameter: 2 m
+    bed_height: 5 m
+    bed_density: 800 kg/m**3
+    ball_density: 1400 kg/m**3
+    pressure_drop: 50 kPa
+    flow_direction: up
+    grid_opening: 20 mm
+  expect:
+    warnings:
+    - balls_fall_through
+    - bed_lifts
+    results:
+      grid_pressure:
+        value: -6.654607
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: S-6305-V3
+  title: Thin layers
+  kind: hand_calculation
+  source: 3 x 50 mm.
+  inputs:
+    particle_size: 2 mm
+    bottom_ball: 16 mm
+    vessel_diameter: 2 m
+    bed_height: 5 m
+    bed_density: 800 kg/m**3
+    ball_density: 1400 kg/m**3
+    pressure_drop: 50 kPa
+    layer_depth: 50 mm
+  expect:
+    warnings:
+    - thin_layer
+    results:
+      support_depth:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6305-B1
+  title: One layer is enough
+  kind: boundary
+  source: Exactly twice the particle.
+  inputs:
+    particle_size: 2 mm
+    bottom_ball: 4 mm
+    vessel_diameter: 2 m
+    bed_height: 5 m
+    bed_density: 800 kg/m**3
+    ball_density: 1400 kg/m**3
+    pressure_drop: 50 kPa
+  expect:
+    results:
+      layers:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_ball:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6305-R1
+  title: Balls smaller than the particles
+  kind: reject
+  source: No support is needed.
+  inputs:
+    particle_size: 2 mm
+    bottom_ball: 1 mm
+    vessel_diameter: 2 m
+    bed_height: 5 m
+    bed_density: 800 kg/m**3
+    ball_density: 1400 kg/m**3
+    pressure_drop: 50 kPa
+  expect_error: out_of_scope

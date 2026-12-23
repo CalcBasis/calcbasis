@@ -1,0 +1,194 @@
+calculation: mechanical/S-2302
+cases:
+- id: S-2302-P1
+  title: Annex I of the guide, air at 10 bar
+  kind: published
+  source: 'Printed: 3.04 per cent, 3.85 m/s and a greatest flow of 0.42 m³/s. The speed is 375 rpm in a pipe of 0.27 m.'
+  inputs:
+    gas_flow: 720 m**3/h
+    gas_density: 11.6 kg/m**3
+    liquid_density: 999.2 kg/m**3
+    pressure: 10 bar
+    liquid_flow: 1.2 m**3/h
+    pipe_diameter: 270 mm
+    speed: 375 rpm
+    sound_speed: 340 m/s
+  expect:
+    no_warnings: true
+    results:
+      pulsation:
+        value: 3.04
+        unit: percent
+        rel_tol: 0.003
+      pulsation_velocity:
+        value: 3.85
+        unit: m/s
+        rel_tol: 0.002
+      greatest_gas_flow:
+        value: 1512.0
+        unit: m**3/h
+        rel_tol: 0.003
+- id: S-2302-V1
+  title: The same drum with 1.2 m³/h of liquid
+  kind: hand_calculation
+  source: K = 0.074344 m/s and v = 0.68597 m/s. 15 and 20 minutes at 0.02 m³/min are 0.3 and 0.4 m³.
+  inputs:
+    gas_flow: 720 m**3/h
+    gas_density: 11.6 kg/m**3
+    liquid_density: 999.2 kg/m**3
+    pressure: 10 bar
+    liquid_flow: 1.2 m**3/h
+    pipe_diameter: 270 mm
+    speed: 375 rpm
+    sound_speed: 340 m/s
+    diameter: 1 m
+  expect:
+    no_warnings: true
+    results:
+      k_value:
+        value: 0.07434371
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_velocity:
+        value: 0.685971032
+        unit: m/s
+        rel_tol: 1.0e-06
+      least_diameter:
+        value: 883.235479
+        unit: mm
+        rel_tol: 1.0e-06
+      velocity_use:
+        value: 0.780104912
+        unit: '1'
+        rel_tol: 1.0e-06
+      alarm_volume:
+        value: 0.3
+        unit: m**3
+        rel_tol: 1.0e-06
+      trip_volume:
+        value: 0.4
+        unit: m**3
+        rel_tol: 1.0e-06
+      liquid_height:
+        value: 509.295818
+        unit: mm
+        rel_tol: 1.0e-06
+      top_height:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      height:
+        value: 2009.29582
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2302-V2
+  title: Steady flow, empty drum and a slug
+  kind: hand_calculation
+  source: Half of 0.075 m/s times √160 = 0.474342 m/s. 5 minutes and the slug of 0.5 m³ are 0.6 m³, more than 15 minutes.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 5 kg/m**3
+    liquid_density: 805 kg/m**3
+    pressure: 5 bar
+    liquid_flow: 1.2 m**3/h
+    internals: none
+    slug_volume: 0.5 m**3
+    diameter: 1.6 m
+  expect:
+    warnings:
+    - too_narrow
+    results:
+      greatest_gas_flow:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      k_value:
+        value: 0.0375
+        unit: m/s
+        rel_tol: 1.0e-06
+      allowed_velocity:
+        value: 0.474341649
+        unit: m/s
+        rel_tol: 1.0e-06
+      alarm_volume:
+        value: 0.6
+        unit: m**3
+        rel_tol: 1.0e-06
+      trip_volume:
+        value: 0.7
+        unit: m**3
+        rel_tol: 1.0e-06
+      top_height:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-2302-V3
+  title: Vacuum
+  kind: hand_calculation
+  source: K = 0.06 m/s below atmospheric pressure.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 5 kg/m**3
+    liquid_density: 805 kg/m**3
+    pressure: 0.5 bar
+    liquid_flow: 1.2 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      k_value:
+        value: 0.06
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-2302-B1
+  title: At 7 bar gauge
+  kind: boundary
+  source: The constant value still holds.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 5 kg/m**3
+    liquid_density: 805 kg/m**3
+    pressure: 8.01325 bar
+    liquid_flow: 1.2 m**3/h
+  expect:
+    results:
+      k_value:
+        value: 0.075
+        unit: m/s
+        rel_tol: 0.002
+- id: S-2302-R1
+  title: Speed without the pipe
+  kind: reject
+  source: The pulsation needs its diameter.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 5 kg/m**3
+    liquid_density: 805 kg/m**3
+    pressure: 5 bar
+    liquid_flow: 1.2 m**3/h
+    speed: 375 rpm
+  expect_error: missing_input
+- id: S-2302-R2
+  title: Pulsation at low pressure
+  kind: reject
+  source: Below 3.5 bar absolute the limit follows another rule.
+  inputs:
+    gas_flow: 720 m**3/h
+    gas_density: 11.6 kg/m**3
+    liquid_density: 999.2 kg/m**3
+    pressure: 2 bar
+    liquid_flow: 1.2 m**3/h
+    pipe_diameter: 270 mm
+    speed: 375 rpm
+    sound_speed: 340 m/s
+  expect_error: out_of_scope
+- id: S-2302-R3
+  title: Very high pressure
+  kind: reject
+  source: The guide stops at 105 bar gauge.
+  inputs:
+    gas_flow: 3600 m**3/h
+    gas_density: 5 kg/m**3
+    liquid_density: 805 kg/m**3
+    pressure: 150 bar
+    liquid_flow: 1.2 m**3/h
+  expect_error: out_of_scope
