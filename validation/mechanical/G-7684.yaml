@@ -1,0 +1,407 @@
+calculation: mechanical/G-7684
+cases:
+- id: G-7684-V1
+  title: Bridge stringer of 12 m with one post
+  kind: hand_calculation
+  source: Two rods of 25 mm. Checked by the force method with integrals summed by Simpson's rule.
+  inputs:
+    span: 12 m
+    sag: 600 mm
+    beam_area: 11800 mm^2
+    beam_inertia: 415000000.0 mm^4
+    section_modulus: 1650000.0 mm^3
+    tie_area: 982 mm^2
+    tie_tension: 60 kN
+    dead_load: 8 N/mm
+    added_load: 3 N/mm
+    point_load: 40 kN
+    beam_allowable: 165 MPa
+    tie_allowable: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      beam_use:
+        value: 0.958622
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 0.634002
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_force:
+        value: 124.518
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_force_growth:
+        value: 64.5181
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_stress:
+        value: 126.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      greatest_moment:
+        value: 243.66
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_without_tie:
+        value: 318.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.766226
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_compression:
+        value: 123.9
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 158.173
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_force:
+        value: 24.78
+        unit: kN
+        rel_tol: 1.0e-05
+      stress_before:
+        value: 87.2727
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_after_tensioning:
+        value: 71.9725
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7684-V2
+  title: Two posts at the third points
+  kind: hand_calculation
+  source: Later uniform load only.
+  inputs:
+    span: 15 m
+    sag: 800 mm
+    beam_area: 11800 mm^2
+    beam_inertia: 415000000.0 mm^4
+    section_modulus: 1650000.0 mm^3
+    tie_area: 1600 mm^2
+    tie_tension: 100 kN
+    dead_load: 7 N/mm
+    added_load: 8 N/mm
+    point_load: 0 kN
+    beam_allowable: 165 MPa
+    tie_allowable: 250 MPa
+    post_position: 5 m
+  expect:
+    no_warnings: true
+    results:
+      beam_use:
+        value: 0.949147
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 0.626919
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_force:
+        value: 250.767
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_force_growth:
+        value: 150.767
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_stress:
+        value: 156.73
+        unit: MPa
+        rel_tol: 1.0e-05
+      greatest_moment:
+        value: 223.781
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_without_tie:
+        value: 421.875
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.530443
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_compression:
+        value: 247.618
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 156.609
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_force:
+        value: 39.6189
+        unit: kN
+        rel_tol: 1.0e-05
+      stress_before:
+        value: 119.318
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_after_tensioning:
+        value: 79.8104
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7684-V3
+  title: Strands of lower stiffness and a high tension
+  kind: hand_calculation
+  source: Warning hogging.
+  inputs:
+    span: 14 m
+    sag: 700 mm
+    beam_area: 11800 mm^2
+    beam_inertia: 415000000.0 mm^4
+    section_modulus: 1650000.0 mm^3
+    tie_area: 1100 mm^2
+    tie_tension: 350 kN
+    dead_load: 3 N/mm
+    added_load: 10 N/mm
+    point_load: 80 kN
+    beam_allowable: 200 MPa
+    tie_allowable: 700 MPa
+    post_position: 4.5 m
+    tie_modulus: 195000.0 MPa
+  expect:
+    warnings:
+    - hogging
+    results:
+      beam_use:
+        value: 0.799329
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 0.785353
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_force:
+        value: 604.722
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_force_growth:
+        value: 254.722
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_stress:
+        value: 549.747
+        unit: MPa
+        rel_tol: 1.0e-05
+      greatest_moment:
+        value: 180.225
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_moment:
+        value: -177.964
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_without_tie:
+        value: 598.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.301128
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_compression:
+        value: 597.536
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 159.866
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_force:
+        value: 92.95
+        unit: kN
+        rel_tol: 1.0e-05
+      stress_before:
+        value: 44.5455
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_after_tensioning:
+        value: 137.165
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7684-V4
+  title: Snug tie without any later load
+  kind: boundary
+  source: The tie stays without force, so the moment does not change.
+  inputs:
+    span: 10 m
+    sag: 500 mm
+    beam_area: 11800 mm^2
+    beam_inertia: 415000000.0 mm^4
+    section_modulus: 1650000.0 mm^3
+    tie_area: 982 mm^2
+    tie_tension: 0 kN
+    dead_load: 10 N/mm
+    added_load: 0 N/mm
+    point_load: 0 kN
+    beam_allowable: 165 MPa
+    tie_allowable: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      beam_use:
+        value: 0.459137
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tie_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tie_force_growth:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tie_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      greatest_moment:
+        value: 125.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_without_tie:
+        value: 125.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_compression:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      beam_stress:
+        value: 75.7576
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      stress_before:
+        value: 75.7576
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_after_tensioning:
+        value: 75.7576
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7684-V5
+  title: Heavy load on a small tie
+  kind: boundary
+  source: Warning overstressed.
+  inputs:
+    span: 12 m
+    sag: 500 mm
+    beam_area: 11800 mm^2
+    beam_inertia: 415000000.0 mm^4
+    section_modulus: 1650000.0 mm^3
+    tie_area: 400 mm^2
+    tie_tension: 40 kN
+    dead_load: 10 N/mm
+    added_load: 15 N/mm
+    point_load: 150 kN
+    beam_allowable: 165 MPa
+    tie_allowable: 200 MPa
+    post_position: 4 m
+  expect:
+    warnings:
+    - overstressed
+    results:
+      beam_use:
+        value: 3.07101
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_use:
+        value: 2.23561
+        unit: '1'
+        rel_tol: 1.0e-05
+      tie_force:
+        value: 178.849
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_force_growth:
+        value: 138.849
+        unit: kN
+        rel_tol: 1.0e-05
+      tie_stress:
+        value: 447.122
+        unit: MPa
+        rel_tol: 1.0e-05
+      greatest_moment:
+        value: 811.266
+        unit: kN*m
+        rel_tol: 1.0e-05
+      least_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_without_tie:
+        value: 900.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.901407
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_compression:
+        value: 177.468
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 506.716
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_force:
+        value: 22.1835
+        unit: kN
+        rel_tol: 1.0e-05
+      stress_before:
+        value: 109.091
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_after_tensioning:
+        value: 100.427
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7684-V6
+  title: Post beyond midspan
+  kind: reject
+  source: The distance counts from the nearer support.
+  inputs:
+    span: 12 m
+    sag: 500 mm
+    beam_area: 11800 mm^2
+    beam_inertia: 415000000.0 mm^4
+    section_modulus: 1650000.0 mm^3
+    tie_area: 400 mm^2
+    tie_tension: 40 kN
+    dead_load: 10 N/mm
+    added_load: 15 N/mm
+    point_load: 150 kN
+    beam_allowable: 165 MPa
+    tie_allowable: 200 MPa
+    post_position: 8 m
+  expect_error: invalid_value

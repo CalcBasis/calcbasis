@@ -11788,4 +11788,43 @@ STEEL = {
             r"S_m < 165 \text{ MPa}",
         ],
     },
+    "mechanical/G-7683": {
+        "group": "steel-systems",
+        "slug": "g-7683-corrugated-steel-culvert",
+        "featured_case": "G-7683-V1",
+        "guidance": (
+            "Take the wall properties and the seam strength from the pipe maker. Enter the pressure at the crown."
+        ),
+        "formulas_latex": [
+            r"T = \frac{P S}{2}",
+            r"K = \frac{0.22 S_b}{r}, \quad S_b = S \text{ or } 2 r_t",
+            r"\begin{aligned} f_{cr} &= f_u - \frac{f_u^2 K^2}{48 E}, & K &< \sqrt{24 E / f_u} \\ f_{cr} &= \frac{12 E}{K^2}, & K &\ge \sqrt{24 E / f_u} \end{aligned}",
+            r"f_a = \frac{\min(f_y; f_{cr})}{2}, \quad S_{req} = 3 T",
+            r"f_a = \varphi_m \min(f_y; f_{cr}), \quad S_{req} = \frac{T}{\varphi_m}",
+            r"A_{req} = \frac{T}{f_a}",
+            r"F_F = \frac{S_b^2}{E I}",
+            r"H_{min} = \max\left( \frac{S}{8}; \; 0.305 \text{ m} \right)",
+            r"a_{min} = \min\left( \frac{S}{2}; \; 0.914 \text{ m} \right), \quad S > 1.219 \text{ m}",
+            r"P_c = \frac{T}{r_c}",
+        ],
+    },
+    "mechanical/G-7684": {
+        "group": "steel-beams",
+        "slug": "g-7684-king-post-strengthened-beam",
+        "featured_case": "G-7684-V1",
+        "guidance": (
+            "Enter the load that the bare beam carries before the rods are tightened as dead load. All other loads act on the beam with its tie."
+        ),
+        "formulas_latex": [
+            r"l = \sqrt{a^2 + h^2}, \quad s = \frac{h}{l}, \quad c = \frac{a}{l}",
+            r"D_b = \frac{s^2}{E I} \left( \frac{2 a^3}{3} + a^2 (L - 2 a) \right)",
+            r"D_a = \frac{c^2 L}{E A}",
+            r"D_t = \frac{2 l + c^2 (L - 2 a)}{E_t A_t}",
+            r"B = \frac{w_2 a (L^3 - 2 a^2 L + a^3)}{12} + \frac{P a (3 L^2 - 4 a^2)}{24}",
+            r"X = \frac{s B}{E I (D_b + D_a + D_t)}, \quad T = T_0 + X",
+            r"M(x) = \frac{(w_1 + w_2) x (L - x)}{2} + \frac{P x}{2} - T s \min(x; a)",
+            r"N_b = T c, \quad f_B = \frac{N_b}{A} + \frac{\max |M|}{S}",
+            r"V_p = 2 T s \text{ (one post)}, \quad T s \text{ (two posts)}",
+        ],
+    },
 }

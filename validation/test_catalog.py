@@ -1316,6 +1316,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7684": "g-7684-king-post-strengthened-beam",
+        "mechanical/G-7683": "g-7683-corrugated-steel-culvert",
         "mechanical/G-7678": "g-7678-post-installed-connectors",
         "mechanical/G-7679": "g-7679-post-installed-connector-fatigue",
         "mechanical/G-7680": "g-7680-crack-stop-hole",

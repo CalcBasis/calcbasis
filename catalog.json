@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2198,
+    "available": 2200,
     "hosted": 294,
     "planned": 0
   },
@@ -265772,7 +265772,7 @@
       "group": "steel-systems",
       "slug": "g-7674-falsework-overturning",
       "guidance": "Run it for both directions of the bent. A ratio below 1.2 means external bracing.",
-      "updated": "2026-12-23T06:06:54+00:00",
+      "updated": "2026-12-23T06:07:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -267544,7 +267544,7 @@
       "group": "steel-composite",
       "slug": "g-7678-post-installed-connectors",
       "guidance": "Count the connectors between the point of zero moment and the point of greatest moment. Enter unfactored moments.",
-      "updated": "2026-12-23T06:06:54+00:00",
+      "updated": "2026-12-23T06:07:39+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -268494,6 +268494,904 @@
         }
       ],
       "featured_case": "G-7682-V1"
+    },
+    {
+      "id": "mechanical/G-7683",
+      "name": "Buried corrugated steel pipe or culvert: wall, buckling, seam and flexibility",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wall thrust of a buried corrugated steel pipe under soil and traffic, with the wall area, buckling, seam and handling checks and the least cover.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "Service load design with unfactored pressure, or load factor design with factored pressure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "service_load",
+            "load_factor"
+          ],
+          "default": {
+            "value": "service_load",
+            "reason": "Method of the example in the manual."
+          }
+        },
+        {
+          "name": "pressure",
+          "description": "Vertical design pressure at the crown: soil and live load. Factored for load factor design.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "span",
+          "description": "Diameter or span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10.0,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "wall_area",
+          "description": "Wall area per metre of pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2/m"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "wall_inertia",
+          "description": "Moment of inertia of the wall per millimetre of pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "gyration_radius",
+          "description": "Radius of gyration of the corrugation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "corrugation",
+          "description": "Pipe with corrugations of 6 to 13 mm or of 25 mm depth, or structural plate with 152 by 51 mm corrugations as a pipe or as an arch or pipe arch.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pipe_13mm",
+            "pipe_25mm",
+            "plate_pipe",
+            "plate_arch"
+          ]
+        },
+        {
+          "name": "seam",
+          "description": "Helical pipe with a lock seam or a full weld, or a riveted, spot welded or bolted longitudinal seam.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "helical",
+            "longitudinal"
+          ]
+        },
+        {
+          "name": "seam_strength",
+          "description": "Tested strength of the longitudinal seam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_s",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "S_{s}"
+        },
+        {
+          "name": "top_radius",
+          "description": "Radius of the crown of a pipe that is not round. Twice this value replaces the span for buckling and flexibility.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "r_{t}"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Radius at the corner of a pipe arch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "cover",
+          "description": "Cover from the top of the pipe to the bottom of a flexible or the top of a rigid pavement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 227.5,
+            "reason": "33 ksi, corrugated steel pipe.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 310.3,
+            "reason": "45 ksi, corrugated steel pipe.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thrust",
+          "description": "Thrust in the wall.",
+          "unit": "kN/m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "area_use",
+          "description": "Needed over provided wall area. At most 1.",
+          "unit": "1",
+          "symbol": "η_A",
+          "symbol_latex": "\\eta_A"
+        },
+        {
+          "name": "area_needed",
+          "description": "Needed wall area.",
+          "unit": "mm^2/m",
+          "symbol": "A_req",
+          "symbol_latex": "A_{req}"
+        },
+        {
+          "name": "wall_stress",
+          "description": "Stress in the wall.",
+          "unit": "MPa",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Greatest stress, from yield or buckling.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "buckling_stress",
+          "description": "Critical buckling stress.",
+          "unit": "MPa",
+          "symbol": "f_cr",
+          "symbol_latex": "f_{\\mathrm{cr}}"
+        },
+        {
+          "name": "flexibility_factor",
+          "description": "Flexibility factor.",
+          "unit": "mm/N",
+          "symbol": "F_F",
+          "symbol_latex": "F_{F}"
+        },
+        {
+          "name": "flexibility_use",
+          "description": "Flexibility factor over its limit. At most 1.",
+          "unit": "1",
+          "symbol": "η_F",
+          "symbol_latex": "η_{F}"
+        },
+        {
+          "name": "seam_strength_needed",
+          "description": "Needed strength of a longitudinal seam.",
+          "unit": "kN/m",
+          "symbol": "S_req",
+          "symbol_latex": "S_{\\mathrm{req}}"
+        },
+        {
+          "name": "seam_use",
+          "description": "Needed over tested seam strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "least_cover",
+          "description": "Least cover.",
+          "unit": "m",
+          "symbol": "H_min",
+          "symbol_latex": "H_{\\min}"
+        },
+        {
+          "name": "least_spacing",
+          "description": "Least clear distance between parallel pipes.",
+          "unit": "m",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "corner_pressure",
+          "description": "Pressure on the soil at the corner of a pipe arch.",
+          "unit": "kPa",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T = P·S/2",
+          "latex": "T = \\frac{P S}{2}"
+        },
+        {
+          "text": "K = 0.22·S_b/r; S_b = S, or 2·r_t for a pipe that is not round",
+          "latex": "K = \\frac{0.22 S_b}{r}, \\quad S_b = S \\text{ or } 2 r_t"
+        },
+        {
+          "text": "K < √(24·E/f_u): f_cr = f_u − f_u²·K²/(48·E); otherwise f_cr = 12·E/K²",
+          "latex": "\\begin{aligned} f_{cr} &= f_u - \\frac{f_u^2 K^2}{48 E}, & K &< \\sqrt{24 E / f_u} \\\\ f_{cr} &= \\frac{12 E}{K^2}, & K &\\ge \\sqrt{24 E / f_u} \\end{aligned}"
+        },
+        {
+          "text": "Service load: f_a = min(f_y; f_cr)/2; S_req = 3·T",
+          "latex": "f_a = \\frac{\\min(f_y; f_{cr})}{2}, \\quad S_{req} = 3 T"
+        },
+        {
+          "text": "Load factor: f_a = φ_m·min(f_y; f_cr); S_req = T/φ_m; φ_m = 1.0 helical, 0.67 other",
+          "latex": "f_a = \\varphi_m \\min(f_y; f_{cr}), \\quad S_{req} = \\frac{T}{\\varphi_m}"
+        },
+        {
+          "text": "A_req = T/f_a",
+          "latex": "A_{req} = \\frac{T}{f_a}"
+        },
+        {
+          "text": "F_F = S_b²/(E·I) ≤ limit of the corrugation",
+          "latex": "F_F = \\frac{S_b^2}{E I}"
+        },
+        {
+          "text": "H_min = max(S/8; 0.305 m)",
+          "latex": "H_{min} = \\max\\left( \\frac{S}{8}; \\; 0.305 \\text{ m} \\right)"
+        },
+        {
+          "text": "a_min = 0.61 m up to S = 1.219 m; above, min(S/2; 0.914 m)",
+          "latex": "a_{min} = \\min\\left( \\frac{S}{2}; \\; 0.914 \\text{ m} \\right), \\quad S > 1.219 \\text{ m}"
+        },
+        {
+          "text": "P_c = T/r_c",
+          "latex": "P_c = \\frac{T}{r_c}"
+        }
+      ],
+      "assumptions": [
+        "Compacted granular backfill, at least 90 % of standard density, surrounds the pipe. The soil stiffness factor is 0.22.",
+        "The soil and the wall act together, so the wall carries thrust without bending."
+      ],
+      "limitations": [
+        "Limits of the flexibility factor: 0.043 in/lb (13 mm corrugations), 0.033 (25 mm), 0.020 (plate pipe) and 0.030 (plate arch and pipe arch).",
+        "Steel only. The manual has other limits for aluminium.",
+        "Find the pressure from soil and wheels first. Some tests show up to 1.3 times the weight of the soil above.",
+        "Long spans with special features, corrosion loss, footings of arches, joints, uplift and end walls are not covered.",
+        "The method is the AASHTO one of 1981 for buried metal pipes, printed in the manual. Later AASHTO LRFD editions use other load and resistance factors."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-IP-83-6, Structural Design Manual for Improved Inlets and Culverts (1983)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Appendix A, 1.9.1 to 1.9.5, and Example D.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/50527",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Reprint of the AASHTO rules of 1981, and the side tapered corrugated inlet."
+        }
+      ],
+      "related": [
+        "mechanical/G-7674"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7683.yaml"
+      },
+      "name_zh": "埋地波纹钢管涵洞：管壁轴力、屈曲、接缝与柔度",
+      "keywords": [
+        "corrugated steel pipe culvert design",
+        "corrugated metal culvert wall thrust",
+        "flexibility factor handling buried steel pipe",
+        "structural plate pipe seam strength",
+        "culvert minimum cover ring compression",
+        "波纹钢管 涵洞 设计",
+        "埋地波纹钢管 管壁 压力 屈曲",
+        "波纹钢板 涵 接缝强度 柔度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7683-corrugated-steel-culvert",
+      "guidance": "Take the wall properties and the seam strength from the pipe maker. Enter the pressure at the crown.",
+      "updated": "2026-12-23T06:12:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7683-V1"
+    },
+    {
+      "id": "mechanical/G-7684",
+      "name": "Beam strengthened with a king post or queen post tie",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tie force, moments and stresses of a simply supported steel beam after a tensioned rod and one or two posts are added below it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the beam between supports. The tie is anchored there.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "post_position",
+          "description": "Distance from each support to its post. Left out: one post at midspan.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "sag",
+          "description": "Height from the axis of the beam at the supports down to the tie at the posts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "beam_area",
+          "description": "Area of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "beam_inertia",
+          "description": "Moment of inertia of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Smaller section modulus of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tie_area",
+          "description": "Area of all tie rods together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_t",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "tie_tension",
+          "description": "Tension given to the tie when it is installed, in the sloping part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Tie made snug only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "dead_load",
+          "description": "Uniform load on the beam before the tie is tensioned.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_1",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "w_1"
+        },
+        {
+          "name": "added_load",
+          "description": "Uniform load that comes later, such as live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_2",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Point load only.",
+            "unit": "N/mm"
+          },
+          "symbol_latex": "w_2"
+        },
+        {
+          "name": "point_load",
+          "description": "Later point load at midspan.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Uniform load only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "beam_allowable",
+          "description": "Allowable stress of the beam for compression with bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "tie_allowable",
+          "description": "Allowable stress of the tie.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "tie_modulus",
+          "description": "Elastic modulus of the tie.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel rods. Strands are softer.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "beam_use",
+          "description": "Greatest beam stress over the allowable one. At most 1.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "tie_use",
+          "description": "Tie stress over the allowable one. At most 1.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "tie_force",
+          "description": "Tie force under all loads.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "tie_force_growth",
+          "description": "Part of the tie force from the later loads.",
+          "unit": "kN",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "tie_stress",
+          "description": "Tie stress.",
+          "unit": "MPa",
+          "symbol": "f_T",
+          "symbol_latex": "f_T"
+        },
+        {
+          "name": "greatest_moment",
+          "description": "Greatest sagging moment under all loads.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "least_moment",
+          "description": "Least moment after tensioning or under all loads. Negative means hogging.",
+          "unit": "kN*m",
+          "symbol": "M_min",
+          "symbol_latex": "M_{\\min}"
+        },
+        {
+          "name": "moment_without_tie",
+          "description": "Midspan moment without the tie.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Greatest sagging moment over the one without the tie.",
+          "unit": "1",
+          "symbol": "k_M",
+          "symbol_latex": "k_M"
+        },
+        {
+          "name": "beam_compression",
+          "description": "Compression in the beam from the tie.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "beam_stress",
+          "description": "Greatest stress in the beam, all stages after tensioning.",
+          "unit": "MPa",
+          "symbol": "f_B",
+          "symbol_latex": "f_{B}"
+        },
+        {
+          "name": "post_force",
+          "description": "Force in each post.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_before",
+          "description": "Beam stress before the tie is tensioned.",
+          "unit": "MPa",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "stress_after_tensioning",
+          "description": "Beam stress right after the tie is tensioned.",
+          "unit": "MPa",
+          "symbol": "f_2",
+          "symbol_latex": "f_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l = √(a² + h²); s = h/l; c = a/l; a = L/2 for one post",
+          "latex": "l = \\sqrt{a^2 + h^2}, \\quad s = \\frac{h}{l}, \\quad c = \\frac{a}{l}"
+        },
+        {
+          "text": "D_b = s²·(2·a³/3 + a²·(L − 2·a))/(E·I)",
+          "latex": "D_b = \\frac{s^2}{E I} \\left( \\frac{2 a^3}{3} + a^2 (L - 2 a) \\right)"
+        },
+        {
+          "text": "D_a = c²·L/(E·A)",
+          "latex": "D_a = \\frac{c^2 L}{E A}"
+        },
+        {
+          "text": "D_t = (2·l + c²·(L − 2·a))/(E_t·A_t)",
+          "latex": "D_t = \\frac{2 l + c^2 (L - 2 a)}{E_t A_t}"
+        },
+        {
+          "text": "B = w_2·a·(L³ − 2·a²·L + a³)/12 + P·a·(3·L² − 4·a²)/24",
+          "latex": "B = \\frac{w_2 a (L^3 - 2 a^2 L + a^3)}{12} + \\frac{P a (3 L^2 - 4 a^2)}{24}"
+        },
+        {
+          "text": "X = s·B/(E·I·(D_b + D_a + D_t)); T = T_0 + X",
+          "latex": "X = \\frac{s B}{E I (D_b + D_a + D_t)}, \\quad T = T_0 + X"
+        },
+        {
+          "text": "M(x) = (w_1 + w_2)·x·(L − x)/2 + P·x/2 − T·s·min(x; a) for x ≤ L/2",
+          "latex": "M(x) = \\frac{(w_1 + w_2) x (L - x)}{2} + \\frac{P x}{2} - T s \\min(x; a)"
+        },
+        {
+          "text": "N_b = T·c; f_B = N_b/A + max|M|/S",
+          "latex": "N_b = T c, \\quad f_B = \\frac{N_b}{A} + \\frac{\\max |M|}{S}"
+        },
+        {
+          "text": "V_p = 2·T·s for one post; T·s for each of two posts",
+          "latex": "V_p = 2 T s \\text{ (one post)}, \\quad T s \\text{ (two posts)}"
+        }
+      ],
+      "assumptions": [
+        "Beam, tie and posts stay elastic. The posts do not shorten, and they are pinned to the beam and the tie.",
+        "The tie is anchored on the axis of the beam above the supports. It is held at the foot of each post, so its flat part carries T·c.",
+        "The later loads are symmetric about midspan."
+      ],
+      "limitations": [
+        "Buckling of the beam under compression with bending is only covered by the allowable stress that you enter.",
+        "The growth of the moments from the compression and the deflection is not counted.",
+        "Wheel loads away from midspan, anchorages, posts, their bracing and fatigue of the threads need their own checks.",
+        "Measure the tension while the rods are tightened, because a small error in the turns changes it a lot.",
+        "The report dates from 1978 and gives only the concept. Take the strengths and load factors from the rules of your project."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Force method for a beam with a posted tie: one redundant force, bending of the beam, shortening of the beam and stretch of the tie",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Unit force in the sloping tie: moment −s·x up to the post and −s·a between the posts, compression c in the beam, tension c in the flat part of the tie."
+        },
+        {
+          "title": "FHWA-RD-78-133, Extending the Service Life of Existing Bridges by Increasing Their Load Carrying Capacity (1978)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "Steel structures, page 28, and Kingpost Truss, page 59",
+          "url": "https://rosap.ntl.bts.gov/view/dot/30241",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Concept only. The report prints no formulas."
+        }
+      ],
+      "related": [
+        "mechanical/G-7678",
+        "mechanical/G-7681"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7684.yaml"
+      },
+      "name_zh": "下撑式拉杆加固钢梁：单撑杆或双撑杆的拉杆力与弯矩",
+      "keywords": [
+        "king post truss beam strengthening",
+        "queen post tie rod under beam",
+        "trussed beam external tie rod",
+        "strengthen bridge stringer tension rod posts",
+        "下撑式 拉杆 加固梁",
+        "张弦 撑杆 加固 钢梁",
+        "体外拉杆 撑杆 钢梁加固"
+      ],
+      "group": "steel-beams",
+      "slug": "g-7684-king-post-strengthened-beam",
+      "guidance": "Enter the load that the bare beam carries before the rods are tightened as dead load. All other loads act on the beam with its tie.",
+      "updated": "2026-12-23T06:12:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7684-V1"
     },
     {
       "id": "mechanical/G-8001",

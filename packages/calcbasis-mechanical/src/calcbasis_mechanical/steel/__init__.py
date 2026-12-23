@@ -517,6 +517,8 @@ from . import (  # noqa: F401
     g7680_crack_stop_hole,
     g7681_cracked_flange_splice,
     g7682_connection_angle_fatigue_thickness,
+    g7683_corrugated_steel_culvert,
+    g7684_king_post_strengthened_beam,
     g8001_gb_deflection_limits,
     g8002_gb_drift_limits,
     g8003_en_deflection_definitions,

@@ -66,6 +66,11 @@ _VOLUMES = {
         833,
         "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
     ),
+    "culverts": (50527, "FHWA-IP-83-6, Structural Design Manual for Improved Inlets and Culverts (1983)"),
+    "extending_life": (
+        30241,
+        "FHWA-RD-78-133, Extending the Service Life of Existing Bridges by Increasing Their Load Carrying Capacity (1978)",
+    ),
     "fatigue_repair": (
         38780,
         "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",
