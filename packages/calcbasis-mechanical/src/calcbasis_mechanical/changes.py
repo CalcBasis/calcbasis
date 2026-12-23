@@ -4544,6 +4544,18 @@ CATALOG_CHANGES = {
     "mechanical/G-9405": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 314},
     ],
+    "mechanical/G-7651": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 522},
+    ],
+    "mechanical/G-7652": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 522},
+    ],
+    "mechanical/G-7653": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 522},
+    ],
+    "mechanical/G-7654": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 522},
+    ],
     "mechanical/G-7647": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 522},
     ],

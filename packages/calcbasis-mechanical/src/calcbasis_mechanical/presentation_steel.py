@@ -11273,4 +11273,67 @@ STEEL = {
             r"R_u = S + 0.5 (R_{TG} + R_{TU}) - R_d",
         ],
     },
+    "mechanical/G-7651": {
+        "group": "steel-plates",
+        "slug": "g-7651-bridge-girder-proportions",
+        "featured_case": "G-7651-V1",
+        "guidance": ("Start with the span alone. Then enter round plate sizes and look for ratios above 1."),
+        "formulas_latex": [
+            r"\text{Straight: } D_{min} = 0.033 L \text{ (simple)}, \quad 0.027 L \text{ (continuous)}",
+            r"\text{With deck: } h_{min} = 0.040 L \text{ (simple)}, \quad 0.032 L \text{ (continuous)}",
+            r"\text{Curved: } D_{min} = 0.04 L_{as} \sqrt{\frac{F_{yt}}{345}}, \quad F_{yt} \ge 345\ \text{MPa}",
+            r"L_{as} = L \text{ (simple)}, \quad 0.9 L \text{ (end span)}, \quad 0.8 L \text{ (interior span)}",
+            r"\frac{D_w}{t_w} \le 150, \quad 300 \text{ with a longitudinal stiffener}",
+            r"b_f \ge \max\left(\frac{D_w}{6},\ 305\ \text{mm}\right), \quad b_c \ge \frac{L_p}{85}",
+            r"\frac{b_f}{2 t_f} \le 12, \quad t_f \ge \max(1.1 t_w,\ 19\ \text{mm})",
+            r"0.1 \le \frac{I_{yc}}{I_{yt}} \le 10, \quad I_y = \frac{t_f b_f^3}{12}",
+        ],
+    },
+    "mechanical/G-7652": {
+        "group": "steel-plates",
+        "slug": "g-7652-curved-flange-cutting",
+        "featured_case": "G-7652-V1",
+        "guidance": (
+            "Compare one row with several rows, then with two pieces per flange. The scrap shows the best layout at once."
+        ),
+        "formulas_latex": [
+            r"H = R - \sqrt{R^2 - \left( \frac{L}{2 n_p} \right)^2}",
+            r"w = \max(H + n_r b_f + c_w,\ w_{min})",
+            r"N_p = \left\lceil \frac{N}{n_r} \right\rceil",
+            r"m_p = N_p \rho t_f w (L + c_L)",
+            r"m_w = m_p - N \rho t_f b_f L",
+            r"m_1 = \frac{m_p|_{n_p = 1} - m_p}{N (n_p - 1)}",
+        ],
+    },
+    "mechanical/G-7653": {
+        "group": "steel-beams",
+        "slug": "g-7653-tub-girder-torsion-shear",
+        "featured_case": "G-7653-V1",
+        "guidance": (
+            "Enter the torque before the deck hardens and the torque after it apart. They act on different enclosed areas."
+        ),
+        "formulas_latex": [
+            r"A_s = h_s \frac{b_t + b_b}{2}, \quad A_c = h_c \frac{b_t + b_b}{2}",
+            r"f = \frac{T_s}{2 A_s} + \frac{T_c}{2 A_c}",
+            r"f_v = \frac{f}{t_b} \le F_{vr} = 0.75 \varphi_v \frac{F_{yf}}{\sqrt{3}}",
+            r"D_w = \sqrt{h_s^2 + \left( \frac{b_t - b_b}{2} \right)^2}, \quad \cos\theta = \frac{h_s}{D_w}",
+            r"V_{ui} = \frac{V}{2 \cos\theta} + f D_w, \quad V_{uo} = \frac{V}{2 \cos\theta} - f D_w",
+            r"\tau_w = \frac{V_{ui}}{D_w t_w}",
+            r"J = \frac{4 A_s^2}{\dfrac{b_t}{t_{eq}} + \dfrac{b_b}{t_b} + \dfrac{2 D_w}{t_w}}",
+            r"\vartheta = \frac{T_s}{G J}",
+        ],
+    },
+    "mechanical/G-7654": {
+        "group": "steel-beams",
+        "slug": "g-7654-tension-flange-holes",
+        "featured_case": "G-7654-V1",
+        "guidance": ("Look at the harmless hole width first. It shows how many bolts fit in a line without a loss."),
+        "formulas_latex": [
+            r"A_g = b_f t_f, \quad A_n = (b_f - n_h d_h) t_f",
+            r"\text{Bolt holes: } F_{lim} = 0.84 \frac{A_n}{A_g} F_u \le F_{yt}, \quad f_t = f_o",
+            r"\text{Access hole: } F_{lim} = 0.33 F_{yt}, \quad f_t = f_o \frac{A_g}{A_n}",
+            r"\Sigma d_0 = b_f \left( 1 - \frac{F_{yt}}{0.84 F_u} \right)",
+            r"\eta = \frac{f_t}{F_{lim}}, \quad P_f = F_{lim} A_w",
+        ],
+    },
 }
