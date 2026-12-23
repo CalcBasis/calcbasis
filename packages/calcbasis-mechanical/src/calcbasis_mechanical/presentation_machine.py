@@ -204,6 +204,9 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "ν_1": r"\nu_1",
+    "ν_100": r"\nu_{100}",
+    "ν_n": r"\nu_n",
     "ΔG": r"\Delta G",
     "ΔR": r"\Delta R",
     "C_0a": r"C_{0a}",
@@ -745,6 +748,23 @@ MACHINE = {
             "cooler. Find the losses with mechanical/M-4407 and mechanical/M-4408 first. Still air gives the "
             "safe value; a fan or fins raise the thermal power. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4410": {
+        "group": "cylindrical-gears",
+        "slug": "m-4410-gear-oil-viscosity",
+        "featured_case": "M-4410-H1",
+        "guidance": (
+            "Use this for a first choice of the oil of a gear drive, or to check if an oil is much too thin. "
+            "Take the operating pitch diameter and the speed of the pinion. Add the temperature around the "
+            "drive, or the oil temperature if there is a cooler. The oil on the name plate always goes first."
+        ),
+        "formulas_latex": [
+            r"v = \frac{\pi d n}{60000}",
+            r"\nu_{40} = \frac{7000}{\sqrt{V}}, \quad V = \frac{v}{0.00508} \text{ ft/min}",
+            r"z = 1 \text{ for } T_a > 35^\circ\text{C}, \quad z = 2 \text{ for } T_a > 50^\circ\text{C}",
+            r"z = 1 \text{ for } T_o > 65^\circ\text{C}, \quad z = 2 \text{ for } T_o > 85^\circ\text{C}",
+            r"T_p = T_s - 5 \text{ K}",
+        ],
     },
     "mechanical/M-4612": {
         "group": "bevel-worm-gears",
@@ -2888,6 +2908,23 @@ MACHINE = {
             r"\Delta t_f = \frac{X Q}{(B_1 \sqrt{|v_1|} + B_2 \sqrt{|v_2|}) \sqrt{2 b}}, \quad X = 1.112 \text{ (Hertz)}, \; \frac{2}{\sqrt{\pi}} \text{ (even)}",
             r"t_c = t_M + \Delta t_f, \quad q_1 = \frac{B_1 \sqrt{|v_1|}}{B_1 \sqrt{|v_1|} + B_2 \sqrt{|v_2|}}",
             r"S = \frac{t_{lim} - t_M}{\Delta t_f}, \quad Pe = \min \frac{|v| b \rho c}{k}",
+        ],
+    },
+    "mechanical/M-1420": {
+        "group": "contact-lubrication",
+        "slug": "m-1420-bearing-grease-selection",
+        "featured_case": "M-1420-H1",
+        "guidance": (
+            "Use this when you choose a grease for a rolling bearing or want to check the one you have. First "
+            "take the grade from the speed and the temperature. Then look up the base oil in the data sheet "
+            "of the grease and see if the viscosity ratio is above 1. For most machines indoors the answer is "
+            "grade 2."
+        ),
+        "formulas_latex": [
+            r"DN = d \, n, \quad G = 1, 2, 2 \text{ (cold)}; \ 2, 2, 3 \text{ (normal)}; \ 2, 3, 3 \text{ (hot)}",
+            r"\nu_1 = \frac{45000}{n^{0.83} \sqrt{d_m}} \ (n < 1000), \quad \nu_1 = \frac{4500}{\sqrt{n \, d_m}} \ (n \ge 1000), \quad d_m = \frac{d + D}{2}",
+            r"\log \log (\nu + 0.7) = A - B \log (T + 273.15), \quad \kappa = \frac{\nu}{\nu_1}",
+            r"\log \log (\nu_n + 0.7) = \log \log (\nu_1 + 0.7) + B \log \frac{T + 273.15}{313.15}",
         ],
     },
     "mechanical/M-1421": {

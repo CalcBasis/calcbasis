@@ -654,7 +654,7 @@
     }
   },
   "counts": {
-    "available": 2488,
+    "available": 2490,
     "hosted": 430,
     "planned": 0
   },
@@ -63425,7 +63425,7 @@
           "description": "Middle of the neighbouring grade on the side of the oil.",
           "unit": "mm**2/s",
           "symbol": "ν_n",
-          "symbol_latex": "\\nu_{n}"
+          "symbol_latex": "\\nu_n"
         }
       ],
       "intermediates": [],
@@ -461914,6 +461914,316 @@
       "featured_case": "M-1419-V1"
     },
     {
+      "id": "mechanical/M-1420",
+      "name": "Grease for a rolling bearing: grade and base oil",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "NLGI grade of a bearing grease from the speed and the temperature, the viscosity its base oil must have at work, and a check of the oil of a grease that you have in mind.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore",
+          "description": "Bore of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "temperature_range",
+          "description": "Range of the working temperature: cold −34 to 38 °C, normal −18 to 66 °C, hot 38 to 135 °C.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cold",
+            "normal",
+            "hot"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "most machines indoors"
+          }
+        },
+        {
+          "name": "temperature",
+          "description": "Working temperature of the bearing, for the check of the base oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "oil_viscosity_40",
+          "description": "Viscosity of the base oil at 40 °C, from the grease data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_40",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu_{40}"
+        },
+        {
+          "name": "oil_viscosity_100",
+          "description": "Viscosity of the base oil at 100 °C, from the grease data sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν_100",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu_{100}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nlgi_grade",
+          "description": "NLGI grade: a higher number is a stiffer grease.",
+          "unit": "1",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "lowest_penetration",
+          "description": "Smallest worked penetration of this grade.",
+          "unit": "mm",
+          "symbol": "p_min",
+          "symbol_latex": "p_{min}"
+        },
+        {
+          "name": "highest_penetration",
+          "description": "Largest worked penetration of this grade.",
+          "unit": "mm",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "needed_viscosity",
+          "description": "Viscosity that the base oil needs at the working temperature.",
+          "unit": "mm**2/s",
+          "symbol": "ν_1",
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "viscosity_ratio",
+          "description": "Viscosity of the base oil over the needed one.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "needed_viscosity_40",
+          "description": "Viscosity at 40 °C that a base oil of the same kind needs.",
+          "unit": "mm**2/s",
+          "symbol": "ν_n",
+          "symbol_latex": "\\nu_n"
+        },
+        {
+          "name": "viscosity_grade",
+          "description": "Thinnest ISO VG of the base oil that is enough.",
+          "unit": "1",
+          "symbol": "VG",
+          "symbol_latex": "\\mathrm{VG}"
+        },
+        {
+          "name": "speed_factor",
+          "description": "Bore times speed, in mm·rpm.",
+          "unit": "1",
+          "symbol": "DN",
+          "symbol_latex": "DN"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "viscosity_at_work",
+          "description": "Viscosity of the base oil at the working temperature.",
+          "unit": "mm**2/s",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "mean_speed_factor",
+          "description": "Mean diameter times speed, in mm·rpm.",
+          "unit": "1",
+          "symbol": "n·d_m",
+          "symbol_latex": "\\mathrm{n·d}_{m}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "DN = d·n; grade 1, 2, 2 (cold), 2, 2, 3 (normal) or 2, 3, 3 (hot) for DN up to 75,000, 150,000 and 300,000 mm·rpm",
+          "latex": "DN = d \\, n, \\quad G = 1, 2, 2 \\text{ (cold)}; \\ 2, 2, 3 \\text{ (normal)}; \\ 2, 3, 3 \\text{ (hot)}"
+        },
+        {
+          "text": "d_m = (d + D)/2; ν_1 = 45000·n^−0.83·d_m^−0.5 below 1000 rpm, 4500·n^−0.5·d_m^−0.5 from 1000 rpm",
+          "latex": "\\nu_1 = \\frac{45000}{n^{0.83} \\sqrt{d_m}} \\ (n < 1000), \\quad \\nu_1 = \\frac{4500}{\\sqrt{n \\, d_m}} \\ (n \\ge 1000), \\quad d_m = \\frac{d + D}{2}"
+        },
+        {
+          "text": "log log(ν + 0.7) = A − B·log(T + 273.15) through ν_40 and ν_100; κ = ν/ν_1",
+          "latex": "\\log \\log (\\nu + 0.7) = A - B \\log (T + 273.15), \\quad \\kappa = \\frac{\\nu}{\\nu_1}"
+        },
+        {
+          "text": "log log(ν_n + 0.7) = log log(ν_1 + 0.7) + B·log((T + 273.15)/313.15)",
+          "latex": "\\log \\log (\\nu_n + 0.7) = \\log \\log (\\nu_1 + 0.7) + B \\log \\frac{T + 273.15}{313.15}"
+        }
+      ],
+      "assumptions": [
+        "Rolling bearing with a normal load. The base oil alone makes the film; the thickener is not counted.",
+        "The oil of another grade thins out with temperature at the same slope as the oil that is given."
+      ],
+      "limitations": [
+        "The grade also depends on the kind of bearing, the thickener and the base oil. Large, vertical or shaking bearings often take a stiffer grease, and long feed lines a softer one.",
+        "The thickener, additives, dropping point and water resistance are not checked.",
+        "Mixing two greases can make both fail. Ask the maker before you change."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Step-by-Step Grease Selection",
+          "license_status": "method_cited",
+          "publisher": "Machinery Lubrication (Noria)",
+          "section": "Consistency, table 1",
+          "url": "https://www.machinerylubrication.com/Articles/Print/798",
+          "note": "Read on 2026-12-23: NLGI grade by the speed factor DN and the operating temperature."
+        },
+        {
+          "title": "Bearing Reliability Pocket Guide, EN25661",
+          "license_status": "method_cited",
+          "publisher": "A. W. Chesterton Company",
+          "section": "Grease selection guide",
+          "url": "https://chesterton.com/Files/Product%20Assets/Lubricants/EN25661_Bearing_Reliability_Pocket_Guide.pdf",
+          "note": "Read on 2026-12-23: the same grades with the speed factor in mm·rpm, −34 to 37 °C and 37 to 135 °C."
+        },
+        {
+          "title": "NLGI grades and the consistency of a grease",
+          "license_status": "method_cited",
+          "publisher": "FUCHS",
+          "url": "https://fuchs.com/es/en/products/product-program/lubricating-greases/ngli-ratings",
+          "note": "Read on 2026-12-23: worked penetration of the grades in tenths of a millimetre. DIN 51818 itself was not read."
+        },
+        {
+          "title": "NTN: Ball and Roller Bearings, catalogue 2203/E",
+          "license_status": "cite_only",
+          "publisher": "NTN Corporation",
+          "section": "3.3, equations 3.9 to 3.11 (page A-25)",
+          "url": "https://ntnamericas.com/wp-content/uploads/2020/12/2203E_Web.pdf",
+          "note": "Reference viscosity of ISO 281:2007; the same formulas stand in the brochure The element that rolls the bearing of Klüber Lubrication. ISO 281:2007 itself was not read."
+        },
+        {
+          "title": "Viscosity-temperature equation of Walther with the constant 0.7",
+          "license_status": "cite_only",
+          "publisher": "as given in Seeton, C. J.: Viscosity-temperature correlation for liquids, Tribology Letters 22 (2006)",
+          "section": "Equation of Walther and MacCoull",
+          "url": "https://doi.org/10.1007/s11249-006-9071-2",
+          "note": "log log(ν + 0.7) = A − B·log T, ν in mm²/s and T in kelvin. This is the line behind the charts of ASTM D341, which itself was not read. The constant 0.7 is good above about 2 mm²/s."
+        },
+        {
+          "title": "ISO viscosity classification",
+          "license_status": "method_cited",
+          "publisher": "Anton Paar Wiki",
+          "url": "https://wiki.anton-paar.com/en/iso-viscosity-classification/",
+          "note": "Read for the rule: each grade is named after its viscosity at 40 °C and is about 50 % above the one before, with six grades in each power of ten. ISO 3448 itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-3103",
+        "mechanical/F-1103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 4
+        },
+        "file": "validation/mechanical/M-1420.yaml"
+      },
+      "name_zh": "润滑脂稠度等级与基础油粘度选择",
+      "keywords": [
+        "grease selection",
+        "NLGI grade",
+        "grease consistency",
+        "base oil viscosity grease",
+        "bearing grease speed factor DN",
+        "worked penetration",
+        "DIN 51818",
+        "润滑脂选择",
+        "润滑脂稠度等级",
+        "NLGI 等级",
+        "锥入度",
+        "基础油粘度",
+        "轴承润滑脂",
+        "how stiff should bearing grease be",
+        "轴承用二号脂还是三号脂"
+      ],
+      "group": "contact-lubrication",
+      "slug": "m-1420-bearing-grease-selection",
+      "guidance": "Use this when you choose a grease for a rolling bearing or want to check the one you have. First take the grade from the speed and the temperature. Then look up the base oil in the data sheet of the grease and see if the viscosity ratio is above 1. For most machines indoors the answer is grade 2.",
+      "updated": "2026-12-23T21:28:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1420-H1"
+    },
+    {
       "id": "mechanical/M-1421",
       "name": "Oil flow to carry away heat",
       "version": "1.0.0",
@@ -485756,7 +486066,7 @@
             "unit": "mm**2/s",
             "reason": "the constant 0.7 of the viscosity line does not hold for thinner liquids"
           },
-          "symbol_latex": "\\nu_{\\mathrm{100}}"
+          "symbol_latex": "\\nu_{100}"
         },
         {
           "name": "temperature",
@@ -495165,7 +495475,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2/s"
           },
-          "symbol_latex": "\\nu_{\\mathrm{100}}"
+          "symbol_latex": "\\nu_{100}"
         },
         {
           "name": "density",
@@ -515995,6 +516305,268 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/M-4410",
+      "name": "Oil viscosity for a gear drive",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Viscosity at 40 °C and ISO VG grade that the oil of an enclosed gear drive needs, from the pitch line speed, with a thicker grade for a hot place and the pour point for a cold start.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pitch_diameter",
+          "description": "Operating pitch diameter of the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "pinion_speed",
+          "description": "Speed of the pinion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pitch_line_speed",
+          "description": "Pitch line speed, if you have it already.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Highest temperature around the drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "normal room",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "cooled_oil_temperature",
+          "description": "Oil temperature, only for a drive with an oil cooler. It then replaces the ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{o}"
+        },
+        {
+          "name": "start_temperature",
+          "description": "Lowest temperature at a start, for the pour point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 80.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "viscosity_grade",
+          "description": "Viscosity grade of the oil (ISO VG).",
+          "unit": "1",
+          "symbol": "VG",
+          "symbol_latex": "\\mathrm{VG}"
+        },
+        {
+          "name": "viscosity_40",
+          "description": "Viscosity at 40 °C from the pitch line speed.",
+          "unit": "mm**2/s",
+          "symbol": "ν_40",
+          "symbol_latex": "\\nu_{40}"
+        },
+        {
+          "name": "base_grade",
+          "description": "Grade nearest to this viscosity, before the steps for heat.",
+          "unit": "1",
+          "symbol": "VG_0",
+          "symbol_latex": "\\mathrm{VG}_{0}"
+        },
+        {
+          "name": "pour_point",
+          "description": "Highest pour point that the oil may have.",
+          "unit": "degC",
+          "symbol": "T_p",
+          "symbol_latex": "T_{p}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "grade_steps",
+          "description": "Number of grades added for heat.",
+          "unit": "1",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "pitch_line_speed_result",
+          "description": "Pitch line speed.",
+          "unit": "m/s",
+          "symbol": "v_t",
+          "symbol_latex": "v_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v = π·d·n/60000",
+          "latex": "v = \\frac{\\pi d n}{60000}"
+        },
+        {
+          "text": "ν_40 = 7000/√V, V in ft/min, 1 ft/min = 0.00508 m/s; VG_0 is the ISO VG nearest in ratio",
+          "latex": "\\nu_{40} = \\frac{7000}{\\sqrt{V}}, \\quad V = \\frac{v}{0.00508} \\text{ ft/min}"
+        },
+        {
+          "text": "without cooler: one grade more above 35 °C around the drive, two above 50 °C",
+          "latex": "z = 1 \\text{ for } T_a > 35^\\circ\\text{C}, \\quad z = 2 \\text{ for } T_a > 50^\\circ\\text{C}"
+        },
+        {
+          "text": "with cooler: one grade more above 65 °C oil temperature, two above 85 °C",
+          "latex": "z = 1 \\text{ for } T_o > 65^\\circ\\text{C}, \\quad z = 2 \\text{ for } T_o > 85^\\circ\\text{C}"
+        },
+        {
+          "text": "T_p = T_s − 5 K",
+          "latex": "T_p = T_s - 5 \\text{ K}"
+        }
+      ],
+      "assumptions": [
+        "Enclosed spur, helical or bevel gears with a mineral oil in a bath or a spray.",
+        "In a drive with more stages, run it for each stage. The slowest one asks for the thickest oil."
+      ],
+      "limitations": [
+        "The equation is empirical and knows only the speed. For heavy loads or a critical drive check the oil film with M-4404.",
+        "Worm gears have much more sliding. They usually need VG 460 or 680 with fatty additives.",
+        "Hypoid gears and slow, heavily loaded gears need anti-scuff (EP) additives as well.",
+        "The oil on the name plate of the drive always goes first."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "R. Errichello, The Lubrication of Gears, Part III, Gear Technology, July/August 1991",
+          "license_status": "method_cited",
+          "publisher": "Randall Publishing",
+          "section": "Selecting gear lubricant viscosity, equations 1 to 3, pages 15 to 19",
+          "url": "https://ik.imagekit.io/agmamedia/gt/issues/0791x/errichello.pdf",
+          "note": "Read on 2026-12-23: the empirical viscosity equation, the pour point rule and the two case histories."
+        },
+        {
+          "title": "Lubrication Selection for Enclosed Gear Drives",
+          "license_status": "method_cited",
+          "publisher": "Machinery Lubrication (Noria)",
+          "url": "https://machinerylubrication.com/Articles/Print/707?id=707",
+          "note": "Read on 2026-12-23: one or two grades more for a hot place or hot oil, and the limit of 90 °C."
+        },
+        {
+          "title": "ISO viscosity classification",
+          "license_status": "method_cited",
+          "publisher": "Anton Paar Wiki",
+          "url": "https://wiki.anton-paar.com/en/iso-viscosity-classification/",
+          "note": "Read for the rule: each grade is named after its viscosity at 40 °C and is about 50 % above the one before, with six grades in each power of ten. ISO 3448 itself was not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-4404",
+        "mechanical/M-4411",
+        "mechanical/F-1103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-4410.yaml"
+      },
+      "name_zh": "齿轮润滑油粘度与牌号选择",
+      "keywords": [
+        "gear oil viscosity",
+        "gear lubricant selection",
+        "ISO VG gearbox",
+        "gear oil grade",
+        "pitch line velocity viscosity",
+        "gearbox oil pour point",
+        "DIN 51509",
+        "AGMA 9005",
+        "齿轮油粘度",
+        "齿轮油牌号选择",
+        "齿轮箱润滑油",
+        "节圆线速度 粘度",
+        "倾点",
+        "how thick should gearbox oil be",
+        "减速机用什么粘度的油"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4410-gear-oil-viscosity",
+      "guidance": "Use this for a first choice of the oil of a gear drive, or to check if an oil is much too thin. Take the operating pitch diameter and the speed of the pinion. Add the temperature around the drive, or the oil temperature if there is a cooler. The oil on the name plate always goes first.",
+      "updated": "2026-12-23T21:28:33+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4410-H1"
     },
     {
       "id": "mechanical/M-4411",
