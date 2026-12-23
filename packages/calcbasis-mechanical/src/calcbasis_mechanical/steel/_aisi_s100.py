@@ -5,6 +5,7 @@ from __future__ import annotations
 from calcbasis import Param, Source
 
 E_STEEL = 203_000.0  # MPa, 29,500 ksi
+G_STEEL = 78_000.0  # MPa, 11,300 ksi
 
 
 def s100(section: str, note: str = "") -> Source:

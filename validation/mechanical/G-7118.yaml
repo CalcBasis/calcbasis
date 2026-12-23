@@ -1,0 +1,347 @@
+calculation: mechanical/G-7118
+cases:
+- id: G-7118-V1
+  title: Lipped channel, effective width method
+  kind: hand_calculation
+  source: F_ft is the smaller root of β·F² − (σ_ex + σ_t)·F + σ_ex·σ_t = 0, found by bisection.
+  inputs:
+    design_basis: LRFD
+    symmetry: singly_symmetric
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 1000 mm
+    shear_centre_distance: 30.0 mm
+    effective_area: 280 mm^2
+    axial_force: 30 kN
+    effective_length_t: 1000 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    warnings:
+    - distortional_not_checked
+    results:
+      available_strength:
+        value: 54.8793
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 64.5639
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.546654
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 85.3165
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 64.5639
+        unit: kN
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 230.585
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 358.38
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 801.412
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 450.794
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 413.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 358.38
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_slenderness:
+        value: 0.981155
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7118-V2
+  title: The same, direct strength method
+  kind: hand_calculation
+  source: Local and distortional curves worked by hand.
+  inputs:
+    design_basis: ASD
+    symmetry: singly_symmetric
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 1000 mm
+    shear_centre_distance: 30.0 mm
+    local_buckling_load: 50000 N
+    distortional_buckling_load: 80000 N
+    effective_length_t: 1000 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 33.6402
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 60.5523
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 85.3165
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 60.5523
+        unit: kN
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 78.2255
+        unit: kN
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 230.585
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 358.38
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 801.412
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 450.794
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 413.6
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 358.38
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_slenderness:
+        value: 0.981155
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.30627
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.26318
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7118-V3
+  title: Z-section, point-symmetric
+  kind: hand_calculation
+  source: The least of flexural buckling and σ_t with x_o = 0.
+  inputs:
+    design_basis: LSD
+    symmetry: point_symmetric
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 1000 mm
+    effective_length_t: 1000 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    warnings:
+    - distortional_not_checked
+    - local_not_checked
+    results:
+      available_strength:
+        value: 74.1304
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 92.663
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 92.663
+        unit: kN
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 250.44
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 450.794
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 801.412
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 450.794
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 510.917
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_slenderness:
+        value: 0.874823
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7118-V4
+  title: Slender tube
+  kind: hand_calculation
+  source: F_n = 0.877·F_cre for λ_c above 1.5.
+  inputs:
+    design_basis: LRFD
+    symmetry: no_torsion
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 2000 mm
+    effective_area: 370.0 mm^2
+  expect:
+    warnings:
+    - distortional_not_checked
+    results:
+      available_strength:
+        value: 31.0841
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 36.5696
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 36.5696
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 36.5696
+        unit: kN
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 98.8366
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 112.699
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 801.412
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 112.699
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_slenderness:
+        value: 1.74965
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7118-V5
+  title: Very short column
+  kind: boundary
+  source: F_n goes to F_y and P_n to A·F_y.
+  inputs:
+    design_basis: LRFD
+    symmetry: no_torsion
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 1 mm
+    effective_length_y: 1 mm
+    effective_area: 370.0 mm^2
+  expect:
+    warnings:
+    - distortional_not_checked
+    results:
+      available_strength:
+        value: 108.502
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 127.65
+        unit: kN
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 127.65
+        unit: kN
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 127.65
+        unit: kN
+        rel_tol: 1.0e-05
+      column_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 450794000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 7212710000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 450794000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      column_slenderness:
+        value: 0.000874823
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7118-V6
+  title: Two methods at once
+  kind: reject
+  source: effective_area with local_buckling_load.
+  inputs:
+    design_basis: LRFD
+    symmetry: no_torsion
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 1000 mm
+    effective_area: 280 mm^2
+    local_buckling_load: 50000 N
+  expect_error: invalid_value
+- id: G-7118-V7
+  title: Channel without torsion data
+  kind: reject
+  source: J, C_w and KL_t are needed.
+  inputs:
+    design_basis: LRFD
+    symmetry: singly_symmetric
+    area: 370.0 mm^2
+    yield_strength: 345.0 MPa
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 1000 mm
+    shear_centre_distance: 30.0 mm
+  expect_error: missing_input
