@@ -1,0 +1,380 @@
+calculation: mechanical/T-9103
+cases:
+- id: T-9103-V1
+  title: LNG tank of 176 000 m³
+  kind: hand_calculation
+  source: Wall as thin cylinders in series, added up numerically; heat balance by hand.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 38.0
+      unit: m
+    liquid_height:
+      value: 35.0
+      unit: m
+    specific_gravity: 0.45
+    latent_heat:
+      value: 510.0
+      unit: kJ/kg
+    liquid_temperature:
+      value: -162.0
+      unit: degC
+    wall_temperature:
+      value: 35.0
+      unit: degC
+    roof_temperature:
+      value: 50.0
+      unit: degC
+    bottom_temperature:
+      value: 5.0
+      unit: degC
+    wall_insulation:
+      value: 1000.0
+      unit: mm
+    wall_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    roof_insulation:
+      value: 1000.0
+      unit: mm
+    roof_conductivity:
+      value: 0.045
+      unit: W/(m*K)
+    bottom_insulation:
+      value: 500.0
+      unit: mm
+    bottom_conductivity:
+      value: 0.05
+      unit: W/(m*K)
+    extra_heat:
+      value: 10.0
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      wall_heat:
+        value: 76.1943274
+        unit: kW
+        rel_tol: 1.0e-06
+      roof_heat:
+        value: 47.9532703
+        unit: kW
+        rel_tol: 1.0e-06
+      bottom_heat:
+        value: 83.9433557
+        unit: kW
+        rel_tol: 1.0e-06
+      total_heat:
+        value: 218.090953
+        unit: kW
+        rel_tol: 1.0e-06
+      boiloff_rate:
+        value: 0.0466692481
+        unit: percent
+        rel_tol: 1.0e-06
+      boiloff_mass:
+        value: 1539.46555
+        unit: kg/hour
+        rel_tol: 1.0e-06
+      liquid_mass:
+        value: 79168.1349
+        unit: t
+        rel_tol: 1.0e-06
+      daily_loss:
+        value: 36.9471733
+        unit: t
+        rel_tol: 1.0e-06
+- id: T-9103-V2
+  title: Insulation for a target of 0.04 % each day
+  kind: hand_calculation
+  source: Factor found by bisection on the added-up resistances.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 38.0
+      unit: m
+    liquid_height:
+      value: 35.0
+      unit: m
+    specific_gravity: 0.45
+    latent_heat:
+      value: 510.0
+      unit: kJ/kg
+    liquid_temperature:
+      value: -162.0
+      unit: degC
+    wall_temperature:
+      value: 35.0
+      unit: degC
+    roof_temperature:
+      value: 50.0
+      unit: degC
+    bottom_temperature:
+      value: 5.0
+      unit: degC
+    wall_insulation:
+      value: 1000.0
+      unit: mm
+    wall_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    roof_insulation:
+      value: 1000.0
+      unit: mm
+    roof_conductivity:
+      value: 0.045
+      unit: W/(m*K)
+    bottom_insulation:
+      value: 500.0
+      unit: mm
+    bottom_conductivity:
+      value: 0.05
+      unit: W/(m*K)
+    extra_heat:
+      value: 10.0
+      unit: kW
+    target_rate:
+      value: 0.04
+      unit: percent
+  expect:
+    warnings:
+    - boils_too_fast
+    results:
+      insulation_factor:
+        value: 1.17708827
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9103-B1
+  title: Target equal to the present rate
+  kind: boundary
+  source: The factor is 1.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 38.0
+      unit: m
+    liquid_height:
+      value: 35.0
+      unit: m
+    specific_gravity: 0.45
+    latent_heat:
+      value: 510.0
+      unit: kJ/kg
+    liquid_temperature:
+      value: -162.0
+      unit: degC
+    wall_temperature:
+      value: 35.0
+      unit: degC
+    roof_temperature:
+      value: 50.0
+      unit: degC
+    bottom_temperature:
+      value: 5.0
+      unit: degC
+    wall_insulation:
+      value: 1000.0
+      unit: mm
+    wall_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    roof_insulation:
+      value: 1000.0
+      unit: mm
+    roof_conductivity:
+      value: 0.045
+      unit: W/(m*K)
+    bottom_insulation:
+      value: 500.0
+      unit: mm
+    bottom_conductivity:
+      value: 0.05
+      unit: W/(m*K)
+    extra_heat:
+      value: 10.0
+      unit: kW
+    target_rate:
+      value: 0.0466692480997
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      insulation_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9103-B2
+  title: Outside as cold as the liquid
+  kind: boundary
+  source: Only the extra heat boils liquid.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 38.0
+      unit: m
+    liquid_height:
+      value: 35.0
+      unit: m
+    specific_gravity: 0.45
+    latent_heat:
+      value: 510.0
+      unit: kJ/kg
+    liquid_temperature:
+      value: -162.0
+      unit: degC
+    wall_temperature:
+      value: -162.0
+      unit: degC
+    roof_temperature:
+      value: -162.0
+      unit: degC
+    bottom_temperature:
+      value: -162.0
+      unit: degC
+    wall_insulation:
+      value: 1000.0
+      unit: mm
+    wall_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    roof_insulation:
+      value: 1000.0
+      unit: mm
+    roof_conductivity:
+      value: 0.045
+      unit: W/(m*K)
+    bottom_insulation:
+      value: 500.0
+      unit: mm
+    bottom_conductivity:
+      value: 0.05
+      unit: W/(m*K)
+    extra_heat:
+      value: 10.0
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      total_heat:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      wall_heat:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: T-9103-R1
+  title: Liquid warmer than the air
+  kind: reject
+  source: +60 °C inside.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 38.0
+      unit: m
+    liquid_height:
+      value: 35.0
+      unit: m
+    specific_gravity: 0.45
+    latent_heat:
+      value: 510.0
+      unit: kJ/kg
+    liquid_temperature:
+      value: 60.0
+      unit: degC
+    wall_temperature:
+      value: 35.0
+      unit: degC
+    roof_temperature:
+      value: 50.0
+      unit: degC
+    bottom_temperature:
+      value: 5.0
+      unit: degC
+    wall_insulation:
+      value: 1000.0
+      unit: mm
+    wall_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    roof_insulation:
+      value: 1000.0
+      unit: mm
+    roof_conductivity:
+      value: 0.045
+      unit: W/(m*K)
+    bottom_insulation:
+      value: 500.0
+      unit: mm
+    bottom_conductivity:
+      value: 0.05
+      unit: W/(m*K)
+    extra_heat:
+      value: 10.0
+      unit: kW
+  expect_error: invalid_value
+- id: T-9103-R2
+  title: Extra heat alone is above the target
+  kind: reject
+  source: 0.0001 % a day.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_height:
+      value: 38.0
+      unit: m
+    liquid_height:
+      value: 35.0
+      unit: m
+    specific_gravity: 0.45
+    latent_heat:
+      value: 510.0
+      unit: kJ/kg
+    liquid_temperature:
+      value: -162.0
+      unit: degC
+    wall_temperature:
+      value: 35.0
+      unit: degC
+    roof_temperature:
+      value: 50.0
+      unit: degC
+    bottom_temperature:
+      value: 5.0
+      unit: degC
+    wall_insulation:
+      value: 1000.0
+      unit: mm
+    wall_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    roof_insulation:
+      value: 1000.0
+      unit: mm
+    roof_conductivity:
+      value: 0.045
+      unit: W/(m*K)
+    bottom_insulation:
+      value: 500.0
+      unit: mm
+    bottom_conductivity:
+      value: 0.05
+      unit: W/(m*K)
+    extra_heat:
+      value: 10.0
+      unit: kW
+    target_rate:
+      value: 0.0001
+      unit: percent
+  expect_error: invalid_value
