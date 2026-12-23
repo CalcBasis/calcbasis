@@ -96,9 +96,9 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           if [ -n "$WITH_CLOSED_PACK" ]; then
-            python3 scripts/bundle_engine.py --extra-src calcbasis-pro/src/calcbasis_pro
+            uv run python scripts/bundle_engine.py --extra-src calcbasis-pro/src/calcbasis_pro
           else
-            python3 scripts/bundle_engine.py
+            uv run python scripts/bundle_engine.py
           fi
       - name: Deploy the engine (Python Worker)
         if: steps.secrets.outputs.ready == 'true'

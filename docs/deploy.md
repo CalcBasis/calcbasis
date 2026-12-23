@@ -49,6 +49,9 @@ Never put the token in an issue, a chat or a file in the repository.
 
 1. Runs the unit tests and all verification cases. A failure stops the deployment.
 2. Copies the engine packages into the Python Worker (`scripts/bundle_engine.py`).
+   The script also writes `calculation_index.py`: the Worker registers the calculations from that list and
+   imports the module of a calculation when it is first described or run. Importing all of them at start-up
+   made the memory snapshot of the Worker too large for Cloudflare (`Invalid typed array length`, code 10021).
 3. Deploys the engine, then the gateway. Cloudflare creates the DNS record and certificate for the
    custom domain on the first deployment.
 4. Runs the MCP smoke test against the deployed URL and writes latency numbers to the run summary.
@@ -68,7 +71,7 @@ claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp
 ## Running the Workers locally
 
 ```bash
-python3 scripts/bundle_engine.py
+uv run python scripts/bundle_engine.py
 (cd workers/engine && npm ci && uv sync && uv run pywrangler sync)
 (cd workers/gateway && npm ci && npx wrangler dev -c wrangler.jsonc -c ../engine/wrangler.jsonc)
 node scripts/mcp_smoke.mjs http://127.0.0.1:8787
@@ -120,7 +123,7 @@ private repository). Nothing in this repository imports such a pack by name.
 - Locally and in the stdio server, a pack is found through the `calcbasis.packs` entry point group once it
   is installed in the same environment.
 - For the Python Worker, pass the pack's package directory to the bundling script before deploying:
-  `python3 scripts/bundle_engine.py --extra-src /path/to/src/some_pack`. The directory is copied next to the
+  `uv run python scripts/bundle_engine.py --extra-src /path/to/src/some_pack`. The directory is copied next to the
   open packages and listed in `workers/engine/src/extra_packs.py`, which the Worker imports at start-up.
   Do not commit the copied directory or the changed `extra_packs.py`.
 - A calculation registered by such a pack takes the place of the catalog-only ("planned") entry with the

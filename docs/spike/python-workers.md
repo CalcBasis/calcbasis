@@ -56,6 +56,8 @@ pays the full import.
   memory after the top level of the entry module has run and restores that snapshot on cold start.
   `workers/engine/src/entry.py` therefore does all imports, registration and unit-registry warm-up
   at module level. Whether the restored cold start is fast enough is the open measurement.
+  Since December 2026 the modules of the calculations are the exception: with 2,800 of them the snapshot no
+  longer fitted, so they are imported on first use (see [deploy.md](../deploy.md)).
 - **Hot-path cost is tiny** because pint is only used at the boundary. Formulas run on plain floats
   in canonical units, so a calculation is a few unit conversions plus arithmetic.
 - **numpy and scipy are not needed** for the current calculations and are not bundled. Iterative

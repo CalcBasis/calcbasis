@@ -11,12 +11,22 @@ resolves local path dependencies.
 ``--extra-src`` (repeatable) adds a pack that lives outside this repository: the directory is
 copied next to the open packages and its name is written to ``extra_packs.py``, which the Worker
 imports at start-up. Without it, ``extra_packs.py`` lists nothing.
+
+The Worker does not import the calculation modules at start-up: thousands of them do not fit into the
+memory snapshot that Cloudflare takes of it. The script imports the bundled packs once (so it has to run
+in an environment with the engine's dependencies), writes what search needs to know about every
+calculation to ``calculation_index.py``, and takes the imports of the calculation modules out of the
+copied ``__init__.py`` files. The engine then imports a module when its calculation is described or run.
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
+import json
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +47,77 @@ def _copy(name: str, source: Path) -> None:
     shutil.copytree(source, destination, ignore=EXCLUDE)
     files = sum(1 for _ in destination.rglob("*.py"))
     print(f"bundled {name}: {files} files -> {destination.relative_to(ROOT)}")
+
+
+# Runs in a new interpreter, with the bundled source tree first on the path.
+_LIST_CALCULATIONS = """
+import importlib, json, sys
+from dataclasses import asdict
+
+from calcbasis import registry
+from calcbasis.model import LazyCalculation
+
+modules = {}
+register = registry.Registry.register
+
+
+def note_module(self, calc):
+    frame = sys._getframe(1)
+    while frame.f_globals["__name__"].split(".")[0] == "calcbasis" or frame.f_globals["__name__"].endswith("._registry"):
+        frame = frame.f_back
+    modules[calc.id, calc.version] = frame.f_globals["__name__"]
+    return register(self, calc)
+
+
+registry.Registry.register = note_module
+for pack in sys.argv[1:]:
+    importlib.import_module(pack)
+reg = registry.default_registry
+json.dump([asdict(LazyCalculation.of(reg.get(*key), module)) for key, module in sorted(modules.items())], sys.stdout)
+"""
+
+
+def _write_index(packs: list[str]) -> None:
+    listing = subprocess.run(
+        [sys.executable, "-B", "-c", _LIST_CALCULATIONS, *packs],
+        cwd=TARGET,
+        stdout=subprocess.PIPE,
+        check=True,
+        text=True,
+    ).stdout
+    entries = json.loads(listing)
+    (TARGET / "calculation_index.py").write_text(
+        '"""The calculations of the bundled packs. Written by scripts/bundle_engine.py."""\n\n'
+        "import json\n\n"
+        "from calcbasis import default_registry\n"
+        "from calcbasis.model import LazyCalculation\n\n"
+        f"for _entry in json.loads({listing.strip()!r}):\n"
+        "    default_registry.register_lazy(\n"
+        "        LazyCalculation(**{k: tuple(v) if isinstance(v, list) else v for k, v in _entry.items()})\n"
+        "    )\n",
+        encoding="utf-8",
+    )
+    modules = {entry["module"] for entry in entries}
+    for name in packs:
+        for init in (TARGET / name).rglob("__init__.py"):
+            _drop_imports(init, ".".join(init.parent.relative_to(TARGET).parts), modules)
+    print(f"calculation index: {len(entries)} calculations in {len(modules)} modules")
+
+
+def _drop_imports(init: Path, package: str, modules: set[str]) -> None:
+    """Remove ``from . import x`` for every x that is, or only contains, calculation modules."""
+    lines = init.read_text(encoding="utf-8").splitlines(keepends=True)
+    for node in reversed(ast.parse("".join(lines)).body):
+        if not (isinstance(node, ast.ImportFrom) and node.level == 1 and node.module is None):
+            continue
+        keep = [
+            alias.name
+            for alias in node.names
+            if not any(m == f"{package}.{alias.name}" or m.startswith(f"{package}.{alias.name}.") for m in modules)
+        ]
+        new = [f"from . import {', '.join(keep)}  # noqa: F401\n"] if keep else []
+        lines[node.lineno - 1 : node.end_lineno] = new
+    init.write_text("".join(lines), encoding="utf-8")
 
 
 def main() -> None:
@@ -69,6 +150,7 @@ def main() -> None:
         encoding="utf-8",
     )
     print(f"extra packs: {', '.join(extra) or 'none'}")
+    _write_index([name for name in PACKAGES if name != "calcbasis"] + extra)
 
 
 if __name__ == "__main__":
