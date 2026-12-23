@@ -12,7 +12,7 @@ from typing import Any
 from . import errors, units
 from ._version import DISCLAIMER, ENGINE_VERSION
 from .errors import CalcError
-from .model import Calculation, Context, Param
+from .model import MAX_LISTED_CHOICES, Calculation, Context, Param
 from .registry import Registry, default_registry
 
 
@@ -133,9 +133,30 @@ def _combined(calc: Calculation, problems: list[CalcError]) -> CalcError:
     )
 
 
+def _close_choices(raw: str, choices: tuple[str, ...], limit: int = 20) -> list[str]:
+    """Choices that contain the text, or all its words, then similar ones."""
+    text = raw.strip()
+    if not text:
+        return []
+    words = text.split()
+    inside = sorted((c for c in choices if all(w in c for w in words)), key=lambda c: (len(c), c))
+    similar = [c for c in difflib.get_close_matches(text, choices, n=8, cutoff=0.5) if c not in inside]
+    return (inside + similar)[:limit]
+
+
 def _parse_one(calc: Calculation, param: Param, raw: Any, values: dict[str, Any], echo: dict[str, Any]) -> None:
     """Parse one given input into values and echo."""
     if param.kind == "choice":
+        if len(param.choices) > MAX_LISTED_CHOICES and raw not in param.choices:
+            close = _close_choices(raw, param.choices) if isinstance(raw, str) else []
+            raise CalcError(
+                errors.INVALID_VALUE,
+                f'Input "{param.name}" is not one of its {len(param.choices)} choices. '
+                + (f"Closest: {', '.join(close)}." if close else f"Examples: {', '.join(param.choices[:5])}."),
+                hint="Pass one of the choices as text, in quotes, exactly as written. "
+                + ("" if close else "Try a shorter part of the name to get the choices that contain it."),
+                details={"param": param.name, "closest": close},
+            )
         if not isinstance(raw, str) or raw not in param.choices:
             raise CalcError(
                 errors.INVALID_VALUE,

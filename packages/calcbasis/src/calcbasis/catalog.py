@@ -313,7 +313,8 @@ def _cell(text: Any) -> str:
 
 def _limits(param: dict) -> str:
     if param["kind"] == "choice":
-        return "one of: " + ", ".join(f"`{c}`" for c in param["choices"])
+        more = param.get("choices_total", 0) - len(param["choices"])
+        return "one of: " + ", ".join(f"`{c}`" for c in param["choices"]) + (f" and {more} more" if more > 0 else "")
     if param["kind"] == "table":
         return f"{param['min_rows']} to {param['max_rows']} rows of: " + ", ".join(
             f"`{f['name']}` ({f['unit']})" for f in param["row_fields"]

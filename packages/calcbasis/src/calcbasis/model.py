@@ -36,6 +36,11 @@ class Source:
         return {k: v for k, v in self.__dict__.items() if v is not None}
 
 
+# A longer list of choices (for example the cities of a code) is not sent in full with every description.
+MAX_LISTED_CHOICES = 200
+EXAMPLE_CHOICES = 12
+
+
 @dataclass(frozen=True)
 class Param:
     """One input.
@@ -99,7 +104,15 @@ class Param:
         if self.symbol:
             out["symbol"] = self.symbol
         if self.kind == "choice":
-            out["choices"] = list(self.choices)
+            if len(self.choices) > MAX_LISTED_CHOICES:
+                out["choices"] = list(self.choices[:EXAMPLE_CHOICES])
+                out["choices_total"] = len(self.choices)
+                out["choices_note"] = (
+                    f"The first {EXAMPLE_CHOICES} of {len(self.choices)} choices. Pass the name you need: when it is not "
+                    "in the list, the error gives the closest names."
+                )
+            else:
+                out["choices"] = list(self.choices)
         elif self.kind == "table":
             out["row_fields"] = [f.to_dict() for f in self.fields]
             out["min_rows"] = self.min_rows
