@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2138,
+    "available": 2142,
     "hosted": 259,
     "planned": 0
   },
@@ -247944,7 +247944,7 @@
       "group": "steel-joints",
       "slug": "g-7624-bridge-truss-gusset-plate",
       "guidance": "Run it once for each member of the joint. Where the chord is spliced inside the gusset, add mechanical/G-7625. For existing bridges see mechanical/G-7626.",
-      "updated": "2026-12-23T04:14:03+00:00",
+      "updated": "2026-12-23T04:14:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -248248,7 +248248,7 @@
       "group": "steel-joints",
       "slug": "g-7625-gusset-chord-splice",
       "guidance": "Use this where two chord members end inside the gusset, so that gusset and splice plates carry the chord force. The rest of the gusset is checked with mechanical/G-7624.",
-      "updated": "2026-12-23T04:14:03+00:00",
+      "updated": "2026-12-23T04:14:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -248886,7 +248886,7 @@
       "group": "steel-joints",
       "slug": "g-7626-gusset-plate-load-rating",
       "guidance": "Use this for old riveted or bolted truss bridges. Run it for each member of the joint, then rate the shear planes with mechanical/G-7627. The smallest factor governs.",
-      "updated": "2026-12-23T04:14:03+00:00",
+      "updated": "2026-12-23T04:14:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -249221,7 +249221,7 @@
       "group": "steel-joints",
       "slug": "g-7627-gusset-shear-rating",
       "guidance": "Use this together with mechanical/G-7626. For the horizontal plane above the chord add the horizontal parts of both diagonals.",
-      "updated": "2026-12-23T04:14:03+00:00",
+      "updated": "2026-12-23T04:14:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -249238,6 +249238,1348 @@
         }
       ],
       "featured_case": "G-7627-V1"
+    },
+    {
+      "id": "mechanical/G-7628",
+      "name": "Steel-reinforced elastomeric bridge bearing: stress, shear, stability, plates (AASHTO LRFD Method A)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of a rectangular elastomeric bearing with steel plates under a bridge girder: shape factor, compressive stress, shear movement, stability, thickness of the plates and deflection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pad_length",
+          "description": "Length of the pad along the bridge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "pad_width",
+          "description": "Width of the pad.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "layer_thickness",
+          "description": "Thickness of one inner rubber layer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_ri",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{ri}}"
+        },
+        {
+          "name": "layers",
+          "description": "Number of inner rubber layers. There is one steel plate more.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_{i}"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Thickness of the top and bottom rubber layer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_rc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{rc}}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of one steel plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "total_load",
+          "description": "Service load on the bearing, with dynamic allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "live_load",
+          "description": "Live load part of it, with dynamic allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_L",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_L"
+        },
+        {
+          "name": "movement",
+          "description": "Largest service movement of the girder against the pier.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{s}"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the rubber, lowest value of the range.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "plate_yield_strength",
+          "description": "Yield strength of the steel plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "fatigue_threshold",
+          "description": "Fatigue threshold of the plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔF_TH",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 165.5,
+            "reason": "24 ksi, detail category A.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta F_{TH}"
+        },
+        {
+          "name": "shear_deformation",
+          "description": "Can the bearing deform in shear? prevented: the stress limit rises by 10 %.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free",
+            "prevented"
+          ],
+          "default": {
+            "value": "free",
+            "reason": "Expansion bearing."
+          }
+        },
+        {
+          "name": "dead_strain",
+          "description": "Compressive strain under dead load, from the stress and strain chart of the rubber.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_d"
+        },
+        {
+          "name": "live_strain",
+          "description": "Compressive strain under live load without dynamic allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "ε_{L}"
+        },
+        {
+          "name": "creep_ratio",
+          "description": "Creep over the first deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_cr",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "Value for hardness 50 in the example.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{cr}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_ratio",
+          "description": "Compressive stress over its limit.",
+          "unit": "1",
+          "symbol": "σ_s/σ_lim",
+          "symbol_latex": "\\sigma_{\\mathrm{s/\\sigma_lim}}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Twice the movement over the rubber thickness.",
+          "unit": "1",
+          "symbol": "2Δ_s/h_rt",
+          "symbol_latex": "\\mathrm{2\\Delta}_{\\mathrm{s/h_rt}}"
+        },
+        {
+          "name": "stability_ratio",
+          "description": "Three times the height over the smaller side.",
+          "unit": "1",
+          "symbol": "3h/B",
+          "symbol_latex": "\\mathrm{3h/B}"
+        },
+        {
+          "name": "plate_ratio",
+          "description": "Needed over chosen plate thickness.",
+          "unit": "1",
+          "symbol": "h_req/h_s",
+          "symbol_latex": "h_{\\mathrm{req/h_s}}"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Strain of an inner layer over 9 %.",
+          "unit": "1",
+          "symbol": "ε/0.09",
+          "symbol_latex": "\\mathrm{ε/0.09}"
+        },
+        {
+          "name": "live_deflection",
+          "description": "Deflection under live load.",
+          "unit": "mm",
+          "symbol": "δ_L",
+          "symbol_latex": "\\delta_L"
+        },
+        {
+          "name": "long_term_deflection",
+          "description": "Deflection under dead load with creep.",
+          "unit": "mm",
+          "symbol": "δ_lt",
+          "symbol_latex": "\\delta_{\\mathrm{lt}}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Horizontal force from the movement.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "compressive_stress",
+          "description": "Average compressive stress.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "stress_limit",
+          "description": "Limit of that stress.",
+          "unit": "MPa",
+          "symbol": "σ_lim",
+          "symbol_latex": "\\sigma_{lim}"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Shape factor of an inner layer.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "method_parameter",
+          "description": "Parameter that must stay below 22.",
+          "unit": "1",
+          "symbol": "S²/n",
+          "symbol_latex": "\\mathrm{S²/n}"
+        },
+        {
+          "name": "rubber_thickness",
+          "description": "Total rubber thickness.",
+          "unit": "mm",
+          "symbol": "h_rt",
+          "symbol_latex": "h_{\\mathrm{rt}}"
+        },
+        {
+          "name": "total_height",
+          "description": "Height of the bearing.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "required_plate_thickness",
+          "description": "Smallest plate thickness.",
+          "unit": "mm",
+          "symbol": "h_req",
+          "symbol_latex": "h_{req}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S = L·W/[2·h_ri·(L + W)], S²/n < 22, n = n_i + 1 for h_rc ≥ h_ri/2, else n_i",
+          "latex": "\\begin{aligned} S &= \\frac{L W}{2 h_{ri} (L + W)}, \\quad \\frac{S^2}{n} < 22, \\\\ n &= n_i + 1 \\text{ for } h_{rc} \\ge h_{ri}/2, \\text{ else } n_i \\end{aligned}"
+        },
+        {
+          "text": "σ_s = P_s/(L·W) ≤ σ_lim = min(1.25·G·S, 8.62 MPa), times 1.1 without shear",
+          "latex": "\\begin{aligned} \\sigma_s &= \\frac{P_s}{L W} \\le \\sigma_{lim} = \\min(1.25 G S, 8.62\\ \\text{MPa}), \\\\ &\\text{times 1.1 without shear} \\end{aligned}"
+        },
+        {
+          "text": "h_rt = n_i·h_ri + 2·h_rc ≥ 2·Δ_s",
+          "latex": "h_{rt} = n_i h_{ri} + 2 h_{rc} \\ge 2 \\Delta_s"
+        },
+        {
+          "text": "h = h_rt + (n_i + 1)·h_s ≤ min(L, W)/3",
+          "latex": "h = h_{rt} + (n_i + 1) h_s \\le \\frac{\\min(L, W)}{3}"
+        },
+        {
+          "text": "h_req = max(3·h_ri·σ_s/F_y, 2·h_ri·σ_L/ΔF_TH, 1.59 mm), σ_L = P_L/(L·W)",
+          "latex": "h_{req} = \\max \\left( \\frac{3 h_{ri} \\sigma_s}{F_y}, \\frac{2 h_{ri} \\sigma_L}{\\Delta F_{TH}}, 1.59\\ \\text{mm} \\right), \\ \\sigma_L = \\frac{P_L}{L W}"
+        },
+        {
+          "text": "ε_d + ε_L ≤ 0.09",
+          "latex": "\\varepsilon_d + \\varepsilon_L \\le 0.09"
+        },
+        {
+          "text": "δ_L = ε_L·h_rt, δ_lt = (1 + α_cr)·ε_d·h_rt",
+          "latex": "\\delta_L = \\varepsilon_L h_{rt}, \\quad \\delta_{lt} = (1 + \\alpha_{cr}) \\varepsilon_d h_{rt}"
+        },
+        {
+          "text": "H = G·L·W·Δ_s/h_rt",
+          "latex": "H = \\frac{G L W \\Delta_s}{h_{rt}}"
+        }
+      ],
+      "assumptions": [
+        "Rectangular pad without holes, equal inner layers, main rotation about the transverse axis.",
+        "The strain of the inner layers is used for the cover layers too, which is on the safe side.",
+        "H follows from elastic shear of the rubber. It is not in the example."
+      ],
+      "limitations": [
+        "Method A only. Method B allows higher stresses but needs more tests.",
+        "Anchorage, seismic forces and the taper of the sole plate are not covered.",
+        "Take the strains from the chart of the specification or from tests. They are not built in.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.4.1.2 (pages 8.23 to 8.31)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives S = 9.66, S²/n = 10.4, σ_s = 0.90 ksi, a limit of 1.15 ksi, h_rt = 3.50 in and a height of 4.58 in."
+        }
+      ],
+      "related": [
+        "mechanical/G-7629",
+        "mechanical/G-7630"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7628.yaml"
+      },
+      "name_zh": "桥梁板式橡胶支座（加劲钢板）验算（AASHTO LRFD 方法 A）",
+      "keywords": [
+        "elastomeric bearing design AASHTO 14.7.6 Method A",
+        "laminated rubber bearing bridge shape factor",
+        "neoprene bearing pad compressive stress",
+        "bearing pad shear deformation movement",
+        "板式橡胶支座 设计 AASHTO",
+        "加劲橡胶支座 形状系数 压应力",
+        "桥梁 橡胶支座 剪切变形 稳定"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7628-elastomeric-bridge-bearing",
+      "guidance": "Use this for the usual rubber bearing under a beam. Enter the strains if you have the chart. For larger loads or rotations see mechanical/G-7629.",
+      "updated": "2026-12-23T04:18:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7628-V1"
+    },
+    {
+      "id": "mechanical/G-7629",
+      "name": "Pot bearing of a bridge: rubber disc, pot wall and base, piston, sealing rings (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure on the rubber disc of a pot bearing and the smallest dimensions of disc, pot wall, pot base, piston, rim, clearance and sealing rings, with the check of the concrete below.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pot_diameter",
+          "description": "Inner diameter of the pot.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_p"
+        },
+        {
+          "name": "service_load",
+          "description": "Largest vertical service load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "horizontal_load",
+          "description": "Largest horizontal load, strength or extreme event.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{u}"
+        },
+        {
+          "name": "rotation",
+          "description": "Largest design rotation for strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_u",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.1,
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta_u"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "support",
+          "description": "What lies under the pot base: concrete or grout, or a steel plate or girder.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "concrete",
+            "steel"
+          ]
+        },
+        {
+          "name": "minimum_load",
+          "description": "Smallest vertical service load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_min",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{min}"
+        },
+        {
+          "name": "strength_load",
+          "description": "Largest vertical load for strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "plate_area",
+          "description": "Area of the masonry plate on the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "confinement_factor",
+          "description": "Factor m for concrete around the loaded area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Safe side, as in the example.",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_ratio",
+          "description": "Pressure on the disc over 24.1 MPa.",
+          "unit": "1",
+          "symbol": "σ_s/σ_lim",
+          "symbol_latex": "\\sigma_{\\mathrm{s/\\sigma_lim}}"
+        },
+        {
+          "name": "disc_thickness",
+          "description": "Smallest thickness of the rubber disc.",
+          "unit": "mm",
+          "symbol": "h_r",
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Smallest pot wall.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "base_thickness",
+          "description": "Smallest pot base.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "piston_thickness",
+          "description": "Smallest piston thickness.",
+          "unit": "mm",
+          "symbol": "t_p",
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "rim_height",
+          "description": "Smallest height from the pot rim to the underside of the piston.",
+          "unit": "mm",
+          "symbol": "h_w",
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "clearance",
+          "description": "Smallest gap between pot and piston.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "ring_width",
+          "description": "Smallest width of three flat rings. Depth: 0.2 times the width.",
+          "unit": "mm",
+          "symbol": "b_r",
+          "symbol_latex": "b_r"
+        },
+        {
+          "name": "round_ring_diameter",
+          "description": "Smallest diameter of one round ring instead.",
+          "unit": "mm",
+          "symbol": "d_r",
+          "symbol_latex": "d_r"
+        },
+        {
+          "name": "concrete_ratio",
+          "description": "Load over the concrete resistance.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "disc_stress",
+          "description": "Pressure on the disc.",
+          "unit": "MPa",
+          "symbol": "σ_s",
+          "symbol_latex": "\\sigma_s"
+        },
+        {
+          "name": "minimum_diameter",
+          "description": "Pot diameter at the pressure limit.",
+          "unit": "mm",
+          "symbol": "D_min",
+          "symbol_latex": "D_{\\min}"
+        },
+        {
+          "name": "concrete_resistance",
+          "description": "Resistance of the concrete.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_s = 4·P_s/(π·D_p²) ≤ 24.1 MPa (3.5 ksi)",
+          "latex": "\\sigma_s = \\frac{4 P_s}{\\pi D_p^2} \\le 24.1\\ \\text{MPa (3.5 ksi)}"
+        },
+        {
+          "text": "h_r = 3.33·D_p·θ_u",
+          "latex": "h_r = 3.33 D_p \\theta_u"
+        },
+        {
+          "text": "t_w = max[D_p·σ_s/(1.25·F_y), 19.05 mm, √(25·H_u·θ_u/F_y)]",
+          "latex": "t_w = \\max \\left( \\frac{D_p \\sigma_s}{1.25 F_y}, 19.05\\ \\text{mm}, \\sqrt{\\frac{25 H_u \\theta_u}{F_y}} \\right)"
+        },
+        {
+          "text": "Concrete: t_b = max[√(25·H_u·θ_u/F_y), 0.06·D_p, 19.05 mm]",
+          "latex": "\\text{Concrete: } t_b = \\max \\left( \\sqrt{\\frac{25 H_u \\theta_u}{F_y}}, 0.06 D_p, 19.05\\ \\text{mm} \\right)"
+        },
+        {
+          "text": "Steel: t_b = max[√(25·H_u·θ_u/F_y), 0.04·D_p, 12.7 mm]",
+          "latex": "\\text{Steel: } t_b = \\max \\left( \\sqrt{\\frac{25 H_u \\theta_u}{F_y}}, 0.04 D_p, 12.7\\ \\text{mm} \\right)"
+        },
+        {
+          "text": "t_p = 0.06·D_p",
+          "latex": "t_p = 0.06 D_p"
+        },
+        {
+          "text": "h_w = max[1.5·H_u/(D_p·F_y), 3.175 mm, 0.03·D_p]",
+          "latex": "h_w = \\max \\left( \\frac{1.5 H_u}{D_p F_y}, 3.175\\ \\text{mm}, 0.03 D_p \\right)"
+        },
+        {
+          "text": "c = max[θ_u·(h_w − D_p·θ_u/2), 0.508 mm]",
+          "latex": "c = \\max \\left[ \\theta_u \\left( h_w - \\frac{D_p \\theta_u}{2} \\right), 0.508\\ \\text{mm} \\right]"
+        },
+        {
+          "text": "b_r = max(0.02·D_p, 6.35 mm), d_r = max(0.0175·D_p, 3.97 mm)",
+          "latex": "b_r = \\max(0.02 D_p, 6.35\\ \\text{mm}), \\quad d_r = \\max(0.0175 D_p, 3.97\\ \\text{mm})"
+        },
+        {
+          "text": "P_r = 0.7·0.85·f'_c·A_1·m",
+          "latex": "P_r = 0.7 \\cdot 0.85 f'_c A_1 m"
+        }
+      ],
+      "assumptions": [
+        "The surfaces of the disc are lubricated.",
+        "The clearance is found with the smallest rim height."
+      ],
+      "limitations": [
+        "Sliding surface, guide bars, top plate and anchorage are not covered.",
+        "The masonry plate itself needs a bending check.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.4.2.1 (pages 8.33 to 8.40)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 3.26 ksi, 0.84 in, 0.94 in, 0.72 in, 1.08 in, 0.54 in, 0.02 in and 1,866 kip."
+        }
+      ],
+      "related": [
+        "mechanical/G-7628",
+        "mechanical/G-7630"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7629.yaml"
+      },
+      "name_zh": "桥梁盆式橡胶支座设计（AASHTO LRFD）",
+      "keywords": [
+        "pot bearing design AASHTO 14.7.4",
+        "high load multi-rotational bearing",
+        "pot wall thickness lateral load",
+        "elastomeric disc pot bearing 3.5 ksi",
+        "sealing ring piston clearance pot bearing",
+        "盆式橡胶支座 设计 AASHTO",
+        "盆式支座 盆环 壁厚 底板",
+        "桥梁 盆式支座 橡胶板 压应力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7629-pot-bearing",
+      "guidance": "Start with the pot diameter at the pressure limit, round it up and read the smallest dimensions. The sliding surface and the guides are separate checks.",
+      "updated": "2026-12-23T04:18:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7629-V1"
+    },
+    {
+      "id": "mechanical/G-7630",
+      "name": "Spherical or cylindrical sliding bridge bearing: contact stress and horizontal load (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical resistance of a bridge bearing with a curved low-friction surface, and the horizontal load that the curved surface can take without an outer restraint.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the sliding surface.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "spherical",
+            "cylindrical"
+          ]
+        },
+        {
+          "name": "surface_radius",
+          "description": "Radius of the curved surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "projected_length",
+          "description": "Projected length of the surface across the axis of rotation. Spherical: its projected diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "cylinder_length",
+          "description": "Length of the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "contact_stress_limit",
+          "description": "Average contact stress that the sliding material may take in service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_ss",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{ss}}"
+        },
+        {
+          "name": "service_load",
+          "description": "Largest vertical service load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "permanent_load",
+          "description": "Vertical load from permanent loads, service.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_D",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{D}"
+        },
+        {
+          "name": "horizontal_load",
+          "description": "Horizontal service load on the curved surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Taken by an outer restraint.",
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{s}"
+        },
+        {
+          "name": "rotation",
+          "description": "Largest design rotation for strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_u",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "rad"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No rotation entered.",
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta_u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vertical_ratio",
+          "description": "Vertical load over the resistance.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "horizontal_ratio",
+          "description": "Horizontal load over the resistance.",
+          "unit": "1",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "vertical_resistance",
+          "description": "Vertical load at the contact stress limit.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "horizontal_resistance",
+          "description": "Horizontal load that the surface can take.",
+          "unit": "kN",
+          "symbol": "H_r",
+          "symbol_latex": "H_{r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "half_angle",
+          "description": "Half angle of the curved surface.",
+          "unit": "deg",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "load_angle",
+          "description": "Angle of the resultant from the vertical.",
+          "unit": "deg",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Spherical: P_r = π·L²·σ_ss/4",
+          "latex": "\\text{Spherical: } P_r = \\frac{\\pi L^2}{4} \\sigma_{ss}"
+        },
+        {
+          "text": "Cylindrical: P_r = L·W·σ_ss",
+          "latex": "\\text{Cylindrical: } P_r = L W \\sigma_{ss}"
+        },
+        {
+          "text": "ψ = asin[L/(2R)], β = atan(H_s/P_D), γ = ψ − β − θ_u",
+          "latex": "\\begin{aligned} \\psi &= \\arcsin \\frac{L}{2R}, \\quad \\beta = \\arctan \\frac{H_s}{P_D}, \\\\ \\gamma &= \\psi - \\beta - \\theta_u \\end{aligned}"
+        },
+        {
+          "text": "Spherical: H_r = π·R²·σ_ss·sin²γ·sin β",
+          "latex": "\\text{Spherical: } H_r = \\pi R^2 \\sigma_{ss} \\sin^2 \\gamma \\sin \\beta"
+        },
+        {
+          "text": "Cylindrical: H_r = 2·R·W·σ_ss·sin γ·sin β",
+          "latex": "\\text{Cylindrical: } H_r = 2 R W \\sigma_{ss} \\sin \\gamma \\sin \\beta"
+        }
+      ],
+      "assumptions": [
+        "Both halves have the same nominal radius.",
+        "The surface that stays in contact is centred on the resultant and has the half angle γ. Its projected area times σ_ss gives the resultant."
+      ],
+      "limitations": [
+        "Take the contact stress limit from the specification or from the maker of the sliding material.",
+        "Friction, uplift and the metal parts are not checked. For large horizontal loads an outer restraint is more reliable.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.4.2.3 (pages 8.41 to 8.43)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The manual prints sin γ without the square for the spherical bearing. The projected area of a cap is π·(R·sin γ)², so the square is used here. It gives the lower value."
+        }
+      ],
+      "related": [
+        "mechanical/G-7629",
+        "mechanical/G-7631"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7630.yaml"
+      },
+      "name_zh": "桥梁球面、柱面滑动支座：接触应力与水平承载力（AASHTO LRFD）",
+      "keywords": [
+        "spherical bearing bridge PTFE contact stress",
+        "cylindrical sliding bearing AASHTO 14.7.3",
+        "curved sliding surface horizontal load resistance",
+        "bridge bearing lateral load spherical surface",
+        "球型支座 接触应力 AASHTO",
+        "柱面 滑动支座 水平力 承载力",
+        "桥梁 球形支座 聚四氟乙烯 水平荷载"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7630-curved-sliding-bearing",
+      "guidance": "Use this for spherical and cylindrical bearings with PTFE. If the horizontal ratio is above 1, take the horizontal load with an outer restraint.",
+      "updated": "2026-12-23T04:18:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7630-V1"
+    },
+    {
+      "id": "mechanical/G-7631",
+      "name": "Metal rocker or roller bearing of a bridge: contact load (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Service load that a cylindrical or spherical metal rocker or roller of a bridge bearing can pass through its line or point of contact, on a flat, concave or convex surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the rocker or roller.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylindrical",
+            "spherical"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the rocker or roller surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "width",
+          "description": "Length of the line of contact of a cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "mating_surface",
+          "description": "Surface that it bears on.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flat",
+            "concave",
+            "convex"
+          ],
+          "default": {
+            "value": "flat",
+            "reason": "Flat plate."
+          }
+        },
+        {
+          "name": "mating_diameter",
+          "description": "Diameter of a curved mating surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the weaker steel at the contact.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "service_load",
+          "description": "Service load on this contact.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "load_ratio",
+          "description": "Load over the limit.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "contact_resistance",
+          "description": "Largest service load.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_diameter",
+          "description": "Diameter of a roller on a flat plate with the same contact.",
+          "unit": "mm",
+          "symbol": "D_eq",
+          "symbol_latex": "D_{\\mathrm{eq}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_eq = D_1/(1 − D_1/D_2), flat: D_eq = D_1, convex: D_2 negative",
+          "latex": "\\begin{aligned} D_{eq} &= \\frac{D_1}{1 - D_1 / D_2}, \\\\ &\\text{flat: } D_{eq} = D_1, \\ \\text{convex: } D_2 \\text{ negative} \\end{aligned}"
+        },
+        {
+          "text": "Cylindrical: P_r = 8·W·D_eq·F_y²/E",
+          "latex": "\\text{Cylindrical: } P_r = 8 W D_{eq} \\frac{F_y^2}{E}"
+        },
+        {
+          "text": "Spherical: P_r = 40·D_eq²·F_y³/E²",
+          "latex": "\\text{Spherical: } P_r = 40 D_{eq}^2 \\frac{F_y^3}{E^2}"
+        }
+      ],
+      "assumptions": [
+        "Both parts are steel with the same modulus of elasticity.",
+        "The load is shared evenly along the line of contact."
+      ],
+      "limitations": [
+        "The bearing must be lined up with the axis of the largest rotation.",
+        "Several rollers in one nest share the load unevenly. Divide the load with care.",
+        "Friction, web thickness of rockers and pintles are not checked.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.2.4.3 (page 8.43)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7630",
+        "mechanical/G-7628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7631.yaml"
+      },
+      "name_zh": "桥梁钢辊轴、摇轴支座接触承载力（AASHTO LRFD）",
+      "keywords": [
+        "rocker bearing bridge contact load AASHTO 14.7.1",
+        "steel roller bearing expansion bridge",
+        "Hertz contact rocker 8 W D Fy^2/E",
+        "mechanical bridge bearing",
+        "桥梁 辊轴支座 接触承载力",
+        "钢摇轴支座 弧形支座 AASHTO",
+        "滚轴支座 线接触 桥梁"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7631-rocker-roller-bearing",
+      "guidance": "Use this for old bridges with steel rockers or rollers, and for new line rockers. The service load is compared, without load factors.",
+      "updated": "2026-12-23T04:18:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7631-V1"
     },
     {
       "id": "mechanical/G-8001",

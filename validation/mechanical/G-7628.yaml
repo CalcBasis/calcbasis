@@ -1,0 +1,343 @@
+calculation: mechanical/G-7628
+cases:
+- id: G-7628-V1
+  title: 'Manual example: pad of 14 by 15 in at an abutment'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 8.2.4.1.2: S = 9.66, S²/n = 10.4, σ_s = 0.90 ksi, limit 1.15 ksi, h_rt = 3.50
+    in, height 4.5764 in. With 2.0 % and 1.8 % strain in all layers the deflections are 0.070 and 0.079 in, against
+    0.069 and 0.078 in.'
+  inputs:
+    pad_length: 14 in
+    pad_width: 15 in
+    layer_thickness: 0.375 in
+    layers: 8
+    cover_thickness: 0.25 in
+    plate_thickness: 0.1196 in
+    total_load: 188.8 kip
+    live_load: 110.4 kip
+    movement: 0.76 in
+    shear_modulus: 0.095 ksi
+    plate_yield_strength: 50 ksi
+    fatigue_threshold: 24 ksi
+    dead_strain: 0.018
+    live_strain: 0.02
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.784132
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.434286
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.980657
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_ratio:
+        value: 0.522575
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.422222
+        unit: '1'
+        rel_tol: 1.0e-05
+      live_deflection:
+        value: 1.778
+        unit: mm
+        rel_tol: 1.0e-05
+      long_term_deflection:
+        value: 2.00025
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 19.2697
+        unit: kN
+        rel_tol: 1.0e-05
+      compressive_stress:
+        value: 6.19872
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 7.9052
+        unit: MPa
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 9.65517
+        unit: '1'
+        rel_tol: 1.0e-05
+      method_parameter:
+        value: 10.358
+        unit: '1'
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 88.9
+        unit: mm
+        rel_tol: 1.0e-05
+      total_height:
+        value: 116.241
+        unit: mm
+        rel_tol: 1.0e-05
+      required_plate_thickness:
+        value: 1.5875
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7628-V2
+  title: Wide pad at a fixed pier
+  kind: hand_calculation
+  source: Shear is prevented, so the limit rises by 10 %.
+  inputs:
+    pad_length: 16 in
+    pad_width: 24 in
+    layer_thickness: 0.5 in
+    layers: 5
+    cover_thickness: 0.25 in
+    plate_thickness: 0.125 in
+    total_load: 380 kip
+    live_load: 180 kip
+    movement: 0 in
+    shear_modulus: 0.11 ksi
+    plate_yield_strength: 36 ksi
+    fatigue_threshold: 24 ksi
+    shear_deformation: prevented
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.719697
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stability_ratio:
+        value: 0.703125
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      compressive_stress:
+        value: 6.82294
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 9.48029
+        unit: MPa
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 9.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      method_parameter:
+        value: 15.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 76.2
+        unit: mm
+        rel_tol: 1.0e-05
+      total_height:
+        value: 95.25
+        unit: mm
+        rel_tol: 1.0e-05
+      required_plate_thickness:
+        value: 1.5875
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7628-V3
+  title: Too much movement for a thin pad
+  kind: hand_calculation
+  source: '2·Δ_s is above h_rt: the warning not_satisfied is given.'
+  inputs:
+    pad_length: 12 in
+    pad_width: 14 in
+    layer_thickness: 0.5 in
+    layers: 3
+    cover_thickness: 0.25 in
+    plate_thickness: 0.125 in
+    total_load: 120 kip
+    live_load: 60 kip
+    movement: 1.4 in
+    shear_modulus: 0.1 ksi
+    plate_yield_strength: 50 ksi
+    fatigue_threshold: 24 ksi
+    dead_strain: 0.02
+    live_strain: 0.02
+    creep_ratio: 0.35
+  expect:
+    warnings:
+    - not_satisfied
+    results:
+      stress_ratio:
+        value: 0.884354
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.444444
+        unit: '1'
+        rel_tol: 1.0e-05
+      live_deflection:
+        value: 1.016
+        unit: mm
+        rel_tol: 1.0e-05
+      long_term_deflection:
+        value: 1.3716
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 52.3111
+        unit: kN
+        rel_tol: 1.0e-05
+      compressive_stress:
+        value: 4.92483
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 5.56884
+        unit: MPa
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 6.46154
+        unit: '1'
+        rel_tol: 1.0e-05
+      method_parameter:
+        value: 10.4379
+        unit: '1'
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 50.8
+        unit: mm
+        rel_tol: 1.0e-05
+      total_height:
+        value: 63.5
+        unit: mm
+        rel_tol: 1.0e-05
+      required_plate_thickness:
+        value: 1.5875
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7628-V4
+  title: Thin cover layers
+  kind: boundary
+  source: h_rc is below half an inner layer, so n is not raised.
+  inputs:
+    pad_length: 12 in
+    pad_width: 18 in
+    layer_thickness: 0.5 in
+    layers: 4
+    cover_thickness: 0.2 in
+    plate_thickness: 0.125 in
+    total_load: 150 kip
+    live_load: 80 kip
+    movement: 0.5 in
+    shear_modulus: 0.1 ksi
+    plate_yield_strength: 50 ksi
+    fatigue_threshold: 24 ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_ratio:
+        value: 0.771605
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.416667
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.75625
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_force:
+        value: 20.017
+        unit: kN
+        rel_tol: 1.0e-05
+      compressive_stress:
+        value: 4.78803
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 6.20528
+        unit: MPa
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 7.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      method_parameter:
+        value: 12.96
+        unit: '1'
+        rel_tol: 1.0e-05
+      rubber_thickness:
+        value: 60.96
+        unit: mm
+        rel_tol: 1.0e-05
+      total_height:
+        value: 76.835
+        unit: mm
+        rel_tol: 1.0e-05
+      required_plate_thickness:
+        value: 1.5875
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7628-V5
+  title: Cover layer too thick
+  kind: reject
+  source: 0.4 in is above 0.7·0.5 in.
+  inputs:
+    pad_length: 12 in
+    pad_width: 18 in
+    layer_thickness: 0.5 in
+    layers: 4
+    cover_thickness: 0.4 in
+    plate_thickness: 0.125 in
+    total_load: 150 kip
+    live_load: 80 kip
+    movement: 0.5 in
+    shear_modulus: 0.1 ksi
+    plate_yield_strength: 50 ksi
+    fatigue_threshold: 24 ksi
+  expect_error: invalid_value
+- id: G-7628-V6
+  title: Large pad with thin layers
+  kind: reject
+  source: 'S²/n is above 22: Method B is needed.'
+  inputs:
+    pad_length: 24 in
+    pad_width: 24 in
+    layer_thickness: 0.3 in
+    layers: 5
+    cover_thickness: 0.2 in
+    plate_thickness: 0.125 in
+    total_load: 500 kip
+    live_load: 200 kip
+    movement: 0.5 in
+    shear_modulus: 0.1 ksi
+    plate_yield_strength: 50 ksi
+    fatigue_threshold: 24 ksi
+  expect_error: out_of_scope

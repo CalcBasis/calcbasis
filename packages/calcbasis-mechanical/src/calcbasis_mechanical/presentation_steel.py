@@ -10881,4 +10881,70 @@ STEEL = {
             r"RF_o = \frac{\varphi_c \varphi_s V_r - 1.25 DC - 1.5 DW}{1.35 LL}",
         ],
     },
+    "mechanical/G-7628": {
+        "group": "steel-joints",
+        "slug": "g-7628-elastomeric-bridge-bearing",
+        "featured_case": "G-7628-V1",
+        "guidance": (
+            "Use this for the usual rubber bearing under a beam. Enter the strains if you have the chart. For larger loads or rotations see mechanical/G-7629."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} S &= \frac{L W}{2 h_{ri} (L + W)}, \quad \frac{S^2}{n} < 22, \\ n &= n_i + 1 \text{ for } h_{rc} \ge h_{ri}/2, \text{ else } n_i \end{aligned}",
+            r"\begin{aligned} \sigma_s &= \frac{P_s}{L W} \le \sigma_{lim} = \min(1.25 G S, 8.62\ \text{MPa}), \\ &\text{times 1.1 without shear} \end{aligned}",
+            r"h_{rt} = n_i h_{ri} + 2 h_{rc} \ge 2 \Delta_s",
+            r"h = h_{rt} + (n_i + 1) h_s \le \frac{\min(L, W)}{3}",
+            r"h_{req} = \max \left( \frac{3 h_{ri} \sigma_s}{F_y}, \frac{2 h_{ri} \sigma_L}{\Delta F_{TH}}, 1.59\ \text{mm} \right), \ \sigma_L = \frac{P_L}{L W}",
+            r"\varepsilon_d + \varepsilon_L \le 0.09",
+            r"\delta_L = \varepsilon_L h_{rt}, \quad \delta_{lt} = (1 + \alpha_{cr}) \varepsilon_d h_{rt}",
+            r"H = \frac{G L W \Delta_s}{h_{rt}}",
+        ],
+    },
+    "mechanical/G-7629": {
+        "group": "steel-joints",
+        "slug": "g-7629-pot-bearing",
+        "featured_case": "G-7629-V1",
+        "guidance": (
+            "Start with the pot diameter at the pressure limit, round it up and read the smallest dimensions. The sliding surface and the guides are separate checks."
+        ),
+        "formulas_latex": [
+            r"\sigma_s = \frac{4 P_s}{\pi D_p^2} \le 24.1\ \text{MPa (3.5 ksi)}",
+            r"h_r = 3.33 D_p \theta_u",
+            r"t_w = \max \left( \frac{D_p \sigma_s}{1.25 F_y}, 19.05\ \text{mm}, \sqrt{\frac{25 H_u \theta_u}{F_y}} \right)",
+            r"\text{Concrete: } t_b = \max \left( \sqrt{\frac{25 H_u \theta_u}{F_y}}, 0.06 D_p, 19.05\ \text{mm} \right)",
+            r"\text{Steel: } t_b = \max \left( \sqrt{\frac{25 H_u \theta_u}{F_y}}, 0.04 D_p, 12.7\ \text{mm} \right)",
+            r"t_p = 0.06 D_p",
+            r"h_w = \max \left( \frac{1.5 H_u}{D_p F_y}, 3.175\ \text{mm}, 0.03 D_p \right)",
+            r"c = \max \left[ \theta_u \left( h_w - \frac{D_p \theta_u}{2} \right), 0.508\ \text{mm} \right]",
+            r"b_r = \max(0.02 D_p, 6.35\ \text{mm}), \quad d_r = \max(0.0175 D_p, 3.97\ \text{mm})",
+            r"P_r = 0.7 \cdot 0.85 f'_c A_1 m",
+        ],
+    },
+    "mechanical/G-7630": {
+        "group": "steel-joints",
+        "slug": "g-7630-curved-sliding-bearing",
+        "featured_case": "G-7630-V1",
+        "guidance": (
+            "Use this for spherical and cylindrical bearings with PTFE. If the horizontal ratio is above 1, take the horizontal load with an outer restraint."
+        ),
+        "formulas_latex": [
+            r"\text{Spherical: } P_r = \frac{\pi L^2}{4} \sigma_{ss}",
+            r"\text{Cylindrical: } P_r = L W \sigma_{ss}",
+            r"\begin{aligned} \psi &= \arcsin \frac{L}{2R}, \quad \beta = \arctan \frac{H_s}{P_D}, \\ \gamma &= \psi - \beta - \theta_u \end{aligned}",
+            r"\text{Spherical: } H_r = \pi R^2 \sigma_{ss} \sin^2 \gamma \sin \beta",
+            r"\text{Cylindrical: } H_r = 2 R W \sigma_{ss} \sin \gamma \sin \beta",
+        ],
+    },
+    "mechanical/G-7631": {
+        "group": "steel-joints",
+        "slug": "g-7631-rocker-roller-bearing",
+        "featured_case": "G-7631-V1",
+        "guidance": (
+            "Use this for old bridges with steel rockers or rollers, and for new line rockers. The service load is compared, without load factors."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} D_{eq} &= \frac{D_1}{1 - D_1 / D_2}, \\ &\text{flat: } D_{eq} = D_1, \ \text{convex: } D_2 \text{ negative} \end{aligned}",
+            r"\text{Cylindrical: } P_r = 8 W D_{eq} \frac{F_y^2}{E}",
+            r"\text{Spherical: } P_r = 40 D_{eq}^2 \frac{F_y^3}{E^2}",
+        ],
+    },
 }
