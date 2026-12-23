@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,315** in total: 2,057 open source, 258 closed source in the hosted service |
-| **Verification cases** | **13,877**: 1,019 from published literature, 6,213 hand calculations, 488 cross-checks, 2,647 boundary and 3,510 reject cases |
+| **Calculations** | **2,318** in total: 2,059 open source, 259 closed source in the hosted service |
+| **Verification cases** | **13,894**: 1,021 from published literature, 6,221 hand calculations, 489 cross-checks, 2,649 boundary and 3,514 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -361,31 +361,31 @@ complete circuits follow.
 </details>
 
 <details>
-<summary><b>🧪 Process vessel sizing</b> · 94 open, more being added</summary>
+<summary><b>🧪 Process vessel sizing</b> · 96 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Settling and gas velocity](https://calcbasis.com/calculations/mechanical/separation-basics/) | 10 |
-| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 17 |
+| [Gas-liquid separators](https://calcbasis.com/calculations/mechanical/gas-liquid-separators/) | 18 |
 | [Liquid-liquid separators](https://calcbasis.com/calculations/mechanical/liquid-liquid-separators/) | 11 |
 | [Mixing and agitators](https://calcbasis.com/calculations/mechanical/mixing-agitators/) | 14 |
 | [Cyclones](https://calcbasis.com/calculations/mechanical/cyclones/) | 4 |
 | [Fixed and fluidized beds](https://calcbasis.com/calculations/mechanical/particle-beds/) | 6 |
 | [Surge and expansion vessels](https://calcbasis.com/calculations/mechanical/surge-expansion-vessels/) | 8 |
 | [Tray columns](https://calcbasis.com/calculations/mechanical/tray-columns/) | 8 |
-| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 6 |
+| [Packed columns](https://calcbasis.com/calculations/mechanical/packed-columns/) | 7 |
 | [Distillation and absorption stages](https://calcbasis.com/calculations/mechanical/distillation-absorption/) | 4 |
 | [Settling, centrifuges and filters](https://calcbasis.com/calculations/mechanical/settling-filtration/) | 6 |
 
-Settling velocity and size distribution of droplets, the Souders-Brown gas velocity, vertical and horizontal gas-liquid
+Settling velocity and size distribution of droplets, the Souders-Brown gas velocity, vertical, horizontal and double-barrel gas-liquid
 separators with their height, nozzles, inlet devices, level settings and residence time, proportions of vessels, mist
 eliminators, filter coalescers, flare, flash, compressor suction, reflux and steam drums, blowdown tanks, decanters, oil treaters, fibre coalescers, plate and gravity oil separators, water boots and
 three-phase separators with their weirs, proportions, power, motor and shaft, pumping rate, solids suspension, blend
 time, gas transfer, gassed power and flooding, drop size and scale-up of agitators, static and jet mixers, gas and water cyclones, fixed,
 fluidized and adsorber beds with their support, carbon filters, surge drums, pulsation bottles, expansion tanks, pump suction vessels, liquid seals,
-deaerators and batch vessels. For columns: diameter, pressure loss, weeping, entrainment and downcomers of trays, valve trays, structured packing, flooding and
+deaerators and batch vessels. For columns: diameter, pressure loss, weeping, entrainment and downcomers of trays, valve trays, structured packing, diameter, flooding and
 wetting of packing, plate height, liquid distributors, reflux, ideal stages and packed height. For solids: settling
 basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 
@@ -522,7 +522,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,057 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,059 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
