@@ -5,6 +5,15 @@ from __future__ import annotations
 from calcbasis import Source
 
 _VOLUMES = {
+    "behavior": (42892, "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)"),
+    "i_girder": (
+        42904,
+        "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+    ),
+    "two_span": (
+        42891,
+        "FHWA-HIF-16-002 Vol. 21, Steel Bridge Design Handbook, Design Example 2A: Two-Span Straight I-Girder Bridge (2015)",
+    ),
     "bracing": (49752, "FHWA-IF-12-052 Vol. 13, Steel Bridge Design Handbook: Bracing System Design (2012)"),
     "splice": (49753, "FHWA-IF-12-052 Vol. 14, Steel Bridge Design Handbook: Splice Design (2012)"),
     "straight_tub": (

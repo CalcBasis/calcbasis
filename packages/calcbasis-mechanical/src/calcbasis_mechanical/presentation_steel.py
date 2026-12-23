@@ -10199,4 +10199,147 @@ STEEL = {
             r"x = \frac{(m - 1) g}{2}, \quad y = \frac{(n - 1) s}{2}",
         ],
     },
+    "mechanical/G-7182": {
+        "group": "steel-plates",
+        "slug": "g-7182-bridge-web-shear",
+        "featured_case": "G-7182-V1",
+        "guidance": (
+            "Use this for the web of a bridge girder. Start with an unstiffened web. If it is not enough, add transverse stiffeners and check the end panel and the first interior panel."
+        ),
+        "formulas_latex": [
+            r"V_p = 0.58 F_{yw} D t_w, \quad V_{cr} = C V_p, \quad V_{ui} = \frac{V_u}{\cos \theta}",
+            r"\begin{aligned} &k = 5\ \text{(unstiffened or } d_o > 3 D), \\ &k = 5 + \frac{5}{(d_o / D)^2}\ \text{(stiffened)} \end{aligned}",
+            r"\frac{D}{t_w} \le 1.12 \sqrt{\frac{E k}{F_{yw}}}: \quad C = 1",
+            r"\frac{D}{t_w} \le 1.40 \sqrt{\frac{E k}{F_{yw}}}: \quad C = \frac{1.12}{D / t_w} \sqrt{\frac{E k}{F_{yw}}}",
+            r"\frac{D}{t_w} > 1.40 \sqrt{\frac{E k}{F_{yw}}}: \quad C = \frac{1.57}{(D / t_w)^2} \frac{E k}{F_{yw}}",
+            r"\text{Unstiffened and end panels: } V_n = C V_p",
+            r"\text{Interior, } r_A \le 2.5: \quad V_n = V_p \left[ C + \frac{0.87 (1 - C)}{\sqrt{1 + (d_o / D)^2}} \right]",
+            r"\text{Interior, } r_A > 2.5: \quad V_n = V_p \left[ C + \frac{0.87 (1 - C)}{\sqrt{1 + (d_o / D)^2} + d_o / D} \right]",
+            r"r_A = \frac{2 D t_w}{\sum A_f}",
+        ],
+    },
+    "mechanical/G-7183": {
+        "group": "steel-stability",
+        "slug": "g-7183-flange-lateral-bending",
+        "featured_case": "G-7183-V1",
+        "guidance": (
+            "Use this for the outer girder during deck casting, for wind on the bottom flange and for curved girders. Then enter the stress as the lateral stress in mechanical/G-7184, which adds the second-order effect."
+        ),
+        "formulas_latex": [
+            r"F_{l,tot} = F_l + p_v \frac{a}{h}, \quad P_{l,tot} = P_l + P_v \frac{a}{h}",
+            r"M_1 = \frac{F_{l,tot} L_b^2}{12}, \quad M_2 = \frac{P_{l,tot} L_b}{8}",
+            r"M_w = \frac{W L_b^2}{10}",
+            r"M_{LAT} = \frac{M L_b^2}{N R D}",
+            r"M_l = M_1 + M_2 + M_w + M_{LAT}",
+            r"f_l = \frac{AF \cdot M_l}{S_f} \le 0.6 F_{yf}, \quad S_f = \frac{t_f b_f^2}{6}",
+        ],
+    },
+    "mechanical/G-7184": {
+        "group": "steel-stability",
+        "slug": "g-7184-girder-compression-flange",
+        "featured_case": "G-7184-V1",
+        "guidance": (
+            "Use this for the top flange during construction and for the bottom flange at the piers. Take the lateral bending stress from mechanical/G-7183 and the factors R_b and R_h from mechanical/G-7185. Keep R_b = 1 during construction."
+        ),
+        "formulas_latex": [
+            r"\lambda_f = \frac{b_{fc}}{2 t_{fc}}, \quad \lambda_{pf} = 0.38 \sqrt{\frac{E}{F_{yc}}}, \quad \lambda_{rf} = 0.56 \sqrt{\frac{E}{F_{yr}}}",
+            r"F_{yr} = \min(0.7 F_{yc}, F_{yw}) \ge 0.5 F_{yc}",
+            r"\text{FLB: } F_{nc} = R_b R_h F_{yc} \left[ 1 - \left( 1 - \frac{F_{yr}}{R_h F_{yc}} \right) \frac{\lambda_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}} \right]",
+            r"r_t = \frac{b_{fc}}{\sqrt{12 \left( 1 + \frac{D_c t_w}{3 b_{fc} t_{fc}} \right)}}",
+            r"L_p = r_t \sqrt{\frac{E}{F_{yc}}}, \quad L_r = \pi r_t \sqrt{\frac{E}{F_{yr}}}",
+            r"C_b = 1.75 - 1.05 \frac{f_1}{f_2} + 0.3 \left( \frac{f_1}{f_2} \right)^2 \le 2.3",
+            r"\begin{aligned} &\text{LTB: } F_{nc} = C_b R_b R_h F_{yc} \\ &\quad \times \left[ 1 - \left( 1 - \frac{F_{yr}}{R_h F_{yc}} \right) \frac{L_b - L_p}{L_r - L_p} \right] \end{aligned}",
+            r"\begin{aligned} &L_b > L_r: \quad F_{nc} = F_{cr} = \frac{C_b R_b \pi^2 E}{(L_b / r_t)^2}, \\ &\text{all } F_{nc} \le R_b R_h F_{yc} \end{aligned}",
+            r"\begin{aligned} &AF = \frac{0.85}{1 - f_{bu} / F_{cr}} \ge 1\ \text{for}\ L_b > L_1, \\ &L_1 = 1.2 L_p \sqrt{\frac{C_b R_b F_{yc}}{f_{bu}}} \end{aligned}",
+            r"\begin{aligned} &F_{crw} = \frac{0.9 E k}{(D / t_w)^2} \le R_h F_{yc}\ \text{and}\ \frac{F_{yw}}{0.7}, \\ &k = \frac{9}{(D_c / D)^2} \end{aligned}",
+            r"U_1 = \frac{f_{bu} + f_l / 3}{\phi_f F_{nc}}, \quad f_l = AF \cdot f_{l1}",
+            r"U_2 = \frac{f_{bu} + f_l}{\phi_f R_h F_{yc}}, \quad U_3 = \frac{f_{bu}}{\phi_f F_{crw}}",
+        ],
+    },
+    "mechanical/G-7185": {
+        "group": "steel-plates",
+        "slug": "g-7185-hybrid-load-shedding",
+        "featured_case": "G-7185-V1",
+        "guidance": (
+            "Use this before mechanical/G-7184 when the web is of lower strength than the flanges, or slender. For the European rule on hybrid girders use mechanical/G-5404."
+        ),
+        "formulas_latex": [
+            r"R_h = \frac{12 + \beta (3 \rho - \rho^3)}{12 + 2 \beta}",
+            r"\beta = \frac{2 D_n t_w}{A_{fn}}, \quad \rho = \frac{F_{yw}}{f_n} \le 1",
+            r"R_b = 1 - \frac{a_{wc}}{1200 + 300 a_{wc}} \left( \frac{2 D_c}{t_w} - \lambda_{rw} \right) \le 1",
+            r"a_{wc} = \frac{2 D_c t_w}{b_{fc} t_{fc}}, \quad \lambda_{rw} = 5.7 \sqrt{\frac{E}{F_{yc}}}",
+        ],
+    },
+    "mechanical/G-7186": {
+        "group": "steel-plates",
+        "slug": "g-7186-bridge-transverse-stiffener",
+        "featured_case": "G-7186-V1",
+        "guidance": (
+            "Use this after mechanical/G-7182. Enter the shear, V_cr and V_n of the panel when it uses the tension field. Leave them out for unstiffened strength or end panels."
+        ),
+        "formulas_latex": [
+            r"b_t \ge 50.8\ \text{mm} + \frac{D}{30}\ \text{and}\ \frac{b_f}{4}, \quad t_p \ge \frac{b_t}{16}",
+            r"I_{t1} = \min(d_o, D)\, t_w^3 J, \quad J = \frac{2.5}{(d_o / D)^2} - 2 \ge 0.5",
+            r"I_{t2} = \frac{D^4 \rho_t^{1.3}}{40} \left( \frac{F_{yw}}{E} \right)^{1.5}",
+            r"\rho_t = \frac{F_{yw}}{F_{crs}} \ge 1, \quad F_{crs} = \frac{0.31 E}{(b_t / t_p)^2} \le F_{ys}",
+            r"\text{Without tension field: } I_{t,req} = \min(I_{t1}, I_{t2})",
+            r"\begin{aligned} &\text{With tension field, } I_{t2} > I_{t1}: \\ &I_{t,req} = I_{t1} + (I_{t2} - I_{t1}) \rho_w, \quad \text{otherwise } I_{t2} \end{aligned}",
+            r"\rho_w = \frac{V_u - \phi_v V_{cr}}{\phi_v V_n - \phi_v V_{cr}}",
+            r"\text{Single: } I_t = \frac{t_p b_t^3}{3}",
+            r"\text{Pair: } I_t = \frac{t_p \left[ (2 b_t + t_w)^3 - t_w^3 \right]}{12}",
+        ],
+    },
+    "mechanical/G-7187": {
+        "group": "steel-plates",
+        "slug": "g-7187-bridge-bearing-stiffener",
+        "featured_case": "G-7187-V1",
+        "guidance": (
+            "Use this at every bearing of a bridge girder. Start with one pair of plates as wide as the flange allows. Add a second pair when the bearing on the flange governs."
+        ),
+        "formulas_latex": [
+            r"b_t \le 0.48 t_p \sqrt{\frac{E}{F_{ys}}}",
+            r"R_{sb} = 1.4 A_{pn} F_{ys}, \quad A_{pn} = 2 n (b_t - c) t_p",
+            r"A_s = 2 n b_t t_p + t_w \left[ 18 t_w + (n - 1) s \right]",
+            r"I_s = \frac{n t_p (2 b_t + t_w)^3}{12}, \quad r_s = \sqrt{\frac{I_s}{A_s}}, \quad K l = 0.75 D",
+            r"P_e = \frac{\pi^2 E A_s}{(K l / r_s)^2}, \quad P_o = F_{ys} A_s",
+            r"\begin{aligned} &P_e \ge 0.44 P_o: \quad P_n = 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_n = 0.877 P_e \end{aligned}",
+            r"R_r = \min(\phi_b R_{sb}, \phi_c P_n)",
+        ],
+    },
+    "mechanical/G-7188": {
+        "group": "steel-composite",
+        "slug": "g-7188-composite-positive-bending",
+        "featured_case": "G-7188-V1",
+        "guidance": (
+            "Use this at midspan of a composite bridge girder. For a tub girder enter both top flanges together and 2/cos θ webs. In a continuous span also enter the section moduli and the moments before the live load."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_s = 0.85 f'_c b_{eff} t_s, \quad P_c = F_{yc} b_c t_c, \\ &P_w = F_{yw} n_w D t_w, \quad P_t = F_{yt} b_t t_t \end{aligned}",
+            r"D_p\ \text{from equal compression and tension}, \quad M_p = \sum P_i d_i",
+            r"\begin{aligned} &D_p \le 0.1 D_t: \quad M_n = M_p, \\ &\text{otherwise } M_n = M_p \left( 1.07 - 0.7 \frac{D_p}{D_t} \right) \end{aligned}",
+            r"\begin{aligned} &F_{yt} = \frac{M_{D1}}{S_{NC}} + \frac{M_{D2}}{S_{LT}} + \frac{M_{AD}}{S_{ST}}, \\ &M_y = M_{D1} + M_{D2} + M_{AD} \end{aligned}",
+            r"\text{Continuous: } M_n \le 1.3 R_h M_y",
+            r"D_p \le 0.42 D_t",
+            r"\frac{2 D_{cp}}{t_w} \le 3.76 \sqrt{\frac{E}{F_{yc}}}",
+            r"U = \frac{M_u + f_l S_{xt} / 3}{\phi_f M_n}, \quad S_{xt} = \frac{M_y}{F_{yt}}",
+        ],
+    },
+    "mechanical/G-7189": {
+        "group": "steel-composite",
+        "slug": "g-7189-bridge-shear-studs",
+        "featured_case": "G-7189-V1",
+        "guidance": (
+            "Use this once for each region between the largest positive moment and a support. Fatigue often governs near the supports. Take the shear range from the fatigue truck with its impact and load factor."
+        ),
+        "formulas_latex": [
+            r"Z_r = 5.5 d^2\ \text{(kip, inches)} = 37.92\ \text{MPa} \cdot d^2",
+            r"V_{sr} = \sqrt{\left( \frac{V_f Q}{I} \right)^2 + F_{fat}^2}, \quad p_f = \frac{n Z_r}{V_{sr}}",
+            r"\begin{aligned} &Q_r = 0.5 \phi_{sc} A_{sc} \sqrt{f'_c E_c} \le \phi_{sc} A_{sc} F_u, \\ &A_{sc} = \frac{\pi d^2}{4} \end{aligned}",
+            r"P_p = \min(0.85 f'_c b_s t_s, P_{2p})",
+            r"\begin{aligned} &P_n = \min(0.45 f'_c b_s t_s, P_{1n})\ \text{(to pier)}, \\ &P_n = 0\ \text{(to end)} \end{aligned}",
+            r"P = \sqrt{(P_p + P_n)^2 + F^2}, \quad N = \frac{P}{Q_r}",
+            r"n_r = \left\lceil \frac{N}{n} \right\rceil, \quad p_s = \frac{L}{n_r - 1}",
+            r"p = \min(p_f, p_s, 610\ \text{mm}) \ge 6 d",
+        ],
+    },
 }

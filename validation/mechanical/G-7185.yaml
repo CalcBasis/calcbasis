@@ -1,0 +1,315 @@
+calculation: mechanical/G-7185
+cases:
+- id: G-7185-P1
+  title: Hybrid girder at the pier (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.3.1: β = 1.040, ρ = 0.714, R_h = 0.984, 131.4 against 116.0, R_b =
+    0.989. Printed values are rounded.'
+  inputs:
+    web_thickness: 14.2875 mm
+    web_yield_strength: 344.73786465841806 MPa
+    hybrid_web_depth: 938.784 mm
+    hybrid_flange_area: 25806.399999999998 mm^2
+    flange_stress: 482.63301052178525 MPa
+    compression_flange_width: 508.0 mm
+    compression_flange_thickness: 50.8 mm
+    web_compression_depth: 938.784 mm
+    compression_yield_strength: 482.63301052178525 MPa
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      hybrid_factor:
+        value: 0.98364
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_shedding_factor:
+        value: 0.989415
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_factor:
+        value: 0.973228
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 1.0395
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 1.0395
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 131.413
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 116.018
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7185-P2
+  title: The same girder at the flange transition (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.3.1: R_h = 0.970 and R_b = 0.974 with 2·D_c/t_w = 138.1. Printed values
+    are rounded.'
+  inputs:
+    web_thickness: 14.2875 mm
+    web_yield_strength: 344.73786465841806 MPa
+    hybrid_web_depth: 986.5360000000001 mm
+    hybrid_flange_area: 12903.199999999999 mm^2
+    flange_stress: 482.63301052178525 MPa
+    compression_flange_width: 508.0 mm
+    compression_flange_thickness: 25.4 mm
+    web_compression_depth: 986.5360000000001 mm
+    compression_yield_strength: 482.63301052178525 MPa
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      hybrid_factor:
+        value: 0.970428
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_shedding_factor:
+        value: 0.974001
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_factor:
+        value: 0.945198
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 2.18475
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 2.18475
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 138.098
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 116.018
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7185-V1
+  title: Same steel, stocky web
+  kind: hand_calculation
+  source: Both factors are 1.
+  inputs:
+    web_thickness: 16 mm
+    web_yield_strength: 345 MPa
+    hybrid_web_depth: 700 mm
+    hybrid_flange_area: 12000 mm^2
+    flange_stress: 345 MPa
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 30 mm
+    web_compression_depth: 700 mm
+    compression_yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      hybrid_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_shedding_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 1.86667
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 1.86667
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 87.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 137.24
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7185-V2
+  title: Hybrid girder with a very slender web
+  kind: hand_calculation
+  source: β = 2·1200·12/15000 = 1.92, ρ = 345/485.
+  inputs:
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    hybrid_web_depth: 1200 mm
+    hybrid_flange_area: 15000 mm^2
+    flange_stress: 485 MPa
+    compression_flange_width: 500 mm
+    compression_flange_thickness: 30 mm
+    web_compression_depth: 1200 mm
+    compression_yield_strength: 485 MPa
+  expect:
+    no_warnings: true
+    results:
+      hybrid_factor:
+        value: 0.972616
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_shedding_factor:
+        value: 0.908918
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_factor:
+        value: 0.884028
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 1.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.71134
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 1.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 115.749
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7185-V3
+  title: Web exactly as strong as the flange stress
+  kind: boundary
+  source: ρ = 1, so R_h = 1 although the flange steel is stronger.
+  inputs:
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    hybrid_web_depth: 900 mm
+    hybrid_flange_area: 12000 mm^2
+    flange_stress: 345 MPa
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 30 mm
+    web_compression_depth: 1100 mm
+    compression_yield_strength: 460 MPa
+  expect:
+    no_warnings: true
+    results:
+      hybrid_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_shedding_factor:
+        value: 0.923733
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_factor:
+        value: 0.923733
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 183.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 118.853
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7185-V4
+  title: Large web and small flange
+  kind: hand_calculation
+  source: a_wc = 2·1500·12/(200·16) = 11.25.
+  inputs:
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    hybrid_web_depth: 1500 mm
+    hybrid_flange_area: 4000 mm^2
+    flange_stress: 345 MPa
+    compression_flange_width: 200 mm
+    compression_flange_thickness: 16 mm
+    web_compression_depth: 1500 mm
+    compression_yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      hybrid_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_shedding_factor:
+        value: 0.722721
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_factor:
+        value: 0.722721
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 11.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 137.24
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7185-V5
+  title: Web far too slender
+  kind: reject
+  source: The load-shedding factor would be negative.
+  inputs:
+    web_thickness: 3 mm
+    web_yield_strength: 345 MPa
+    hybrid_web_depth: 2500 mm
+    hybrid_flange_area: 3000 mm^2
+    flange_stress: 345 MPa
+    compression_flange_width: 200 mm
+    compression_flange_thickness: 5 mm
+    web_compression_depth: 2500 mm
+    compression_yield_strength: 345 MPa
+  expect_error: out_of_scope
