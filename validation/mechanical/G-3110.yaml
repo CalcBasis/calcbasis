@@ -1,0 +1,373 @@
+calculation: mechanical/G-3110
+cases:
+- id: G-3110-V1
+  title: 533 x 210 x 82 beam in S355, 6 m, uniform load
+  kind: published
+  source: 'D. Brown, Proposed revisions to lateral torsional buckling, New Steel Construction, June 2021, table
+    2: χ_LT 0.444 and 325 kN·m.'
+  inputs:
+    section_modulus: 2060.0 cm^3
+    yield_strength: 355.0 MPa
+    critical_moment: 419.0 kN*m
+    area: 10500.0 mm^2
+    inertia_z: 2010.0 cm^4
+    buckling_length_z: 6000.0 mm
+    elastic_modulus_y: 1800.0 cm^3
+    elastic_modulus_z: 192.0 cm^3
+    beam_depth: 528.3 mm
+    flange_width: 208.8 mm
+    flange_thickness: 13.2 mm
+    moment_shape: uniform_load
+    moment: 300.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 324.432
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.924693
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.443637
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.32112
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_slenderness:
+        value: 1.79474
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_used:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_used:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      auxiliary_factor:
+        value: 1.57055
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_critical_force:
+        value: 1157.21
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3110-V2
+  title: 305 x 165 x 40 beam in S355, 6 m, uniform load
+  kind: published
+  source: 'D. Brown, Proposed revisions to lateral torsional buckling, New Steel Construction, June 2021, table
+    3: α_LT 0.295, χ_LT 0.407 and 90 kN·m, worked with the slenderness rounded to 1.42.'
+  inputs:
+    section_modulus: 623.0 cm^3
+    yield_strength: 355.0 MPa
+    critical_moment: 110.4 kN*m
+    area: 5130.0 mm^2
+    inertia_z: 764.0 cm^4
+    buckling_length_z: 6000.0 mm
+    elastic_modulus_y: 560.0 cm^3
+    elastic_modulus_z: 92.6 cm^3
+    beam_depth: 303.4 mm
+    flange_width: 165.0 mm
+    flange_thickness: 10.2 mm
+    moment_shape: uniform_load
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 90.8754
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.410894
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.41538
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_slenderness:
+        value: 2.03478
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_used:
+        value: 0.2951
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_used:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      auxiliary_factor:
+        value: 1.68927
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_critical_force:
+        value: 439.855
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3110-V3
+  title: One end fixed with equal moments
+  kind: published
+  source: 'D. Brown, Proposed revisions to lateral torsional buckling, New Steel Construction, June 2021, page 29:
+    the article rounds f_M = 1.25 + 0.5 − 0.275 to 1.5. The unrounded 1.475 is used here.'
+  inputs:
+    section_modulus: 2060.0 cm^3
+    yield_strength: 355.0 MPa
+    critical_moment: 419.0 kN*m
+    area: 10500.0 mm^2
+    inertia_z: 2010.0 cm^4
+    buckling_length_z: 6000.0 mm
+    elastic_modulus_y: 1800.0 cm^3
+    elastic_modulus_z: 192.0 cm^3
+    beam_depth: 528.3 mm
+    flange_width: 208.8 mm
+    flange_thickness: 13.2 mm
+    moment_shape: one_end_fixed
+    moment_ratio: 1.0
+    moment: 600.0 kN*m
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      bending_resistance:
+        value: 336.629
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 1.78238
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.460315
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.32112
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_slenderness:
+        value: 1.79474
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_used:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_used:
+        value: 1.475
+        unit: '1'
+        rel_tol: 1.0e-05
+      auxiliary_factor:
+        value: 2.00387
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_critical_force:
+        value: 1157.21
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3110-V4
+  title: H-section with entered factors
+  kind: hand_calculation
+  source: Hand calculation with the reduction factor as the smaller root of its quadratic equation.
+  inputs:
+    section_modulus: 1290.0 cm^3
+    yield_strength: 275.0 MPa
+    critical_moment: 1500.0 kN*m
+    area: 14900.0 mm^2
+    inertia_z: 5010.0 cm^4
+    buckling_length_z: 3000.0 mm
+    elastic_modulus_y: 1160.0 cm^3
+    elastic_modulus_z: 393.0 cm^3
+    beam_depth: 260.0 mm
+    flange_width: 256.0 mm
+    flange_thickness: 17.3 mm
+    moment_shape: given
+    moment_factor: 1.2
+    imperfection_factor: 0.2
+    gamma_m1: 1.1
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 322.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.486313
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_slenderness:
+        value: 0.59594
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_used:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_used:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      auxiliary_factor:
+        value: 0.67354
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_critical_force:
+        value: 11537.6
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3110-V5
+  title: Short beam inside the plateau of 0.4
+  kind: hand_calculation
+  source: Hand calculation with the reduction factor as the smaller root of its quadratic equation.
+  inputs:
+    section_modulus: 623.0 cm^3
+    yield_strength: 355.0 MPa
+    critical_moment: 1300.0 kN*m
+    area: 5130.0 mm^2
+    inertia_z: 764.0 cm^4
+    buckling_length_z: 1500.0 mm
+    elastic_modulus_y: 560.0 cm^3
+    elastic_modulus_z: 92.6 cm^3
+    beam_depth: 303.4 mm
+    flange_width: 165.0 mm
+    flange_thickness: 10.2 mm
+    moment_shape: point_load
+    plateau: 0.4
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 221.165
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.412464
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_slenderness:
+        value: 0.508696
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_used:
+        value: 0.2951
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_used:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      auxiliary_factor:
+        value: 0.62651
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_critical_force:
+        value: 7037.69
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3110-B1
+  title: Moment ratio at the change of the f_M formula
+  kind: boundary
+  source: Hand calculation with the reduction factor as the smaller root of its quadratic equation.
+  inputs:
+    section_modulus: 2060.0 cm^3
+    yield_strength: 355.0 MPa
+    critical_moment: 900.0 kN*m
+    area: 10500.0 mm^2
+    inertia_z: 2010.0 cm^4
+    buckling_length_z: 4000.0 mm
+    elastic_modulus_y: 1800.0 cm^3
+    elastic_modulus_z: 192.0 cm^3
+    beam_depth: 528.3 mm
+    flange_width: 208.8 mm
+    flange_thickness: 13.2 mm
+    moment_shape: one_end_fixed
+    moment_ratio: 1.47
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 519.619
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.710541
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.901419
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_slenderness:
+        value: 1.1965
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_used:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_used:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      auxiliary_factor:
+        value: 1.02755
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_critical_force:
+        value: 2603.73
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3110-R1
+  title: Square H-section without its imperfection factor
+  kind: reject
+  source: The built-in factor holds for h/b above 1.2.
+  inputs:
+    section_modulus: 1290.0 cm^3
+    yield_strength: 275.0 MPa
+    critical_moment: 1500.0 kN*m
+    area: 14900.0 mm^2
+    inertia_z: 5010.0 cm^4
+    buckling_length_z: 3000.0 mm
+    elastic_modulus_y: 1160.0 cm^3
+    elastic_modulus_z: 393.0 cm^3
+    beam_depth: 260.0 mm
+    flange_width: 256.0 mm
+    flange_thickness: 17.3 mm
+    moment_shape: given
+    moment_factor: 1.2
+    gamma_m1: 1.1
+  expect_error: missing_input
+- id: G-3110-R2
+  title: Fixed end without the moment ratio
+  kind: reject
+  source: The ratio is missing.
+  inputs:
+    section_modulus: 2060.0 cm^3
+    yield_strength: 355.0 MPa
+    critical_moment: 419.0 kN*m
+    area: 10500.0 mm^2
+    inertia_z: 2010.0 cm^4
+    buckling_length_z: 6000.0 mm
+    elastic_modulus_y: 1800.0 cm^3
+    elastic_modulus_z: 192.0 cm^3
+    beam_depth: 528.3 mm
+    flange_width: 208.8 mm
+    flange_thickness: 13.2 mm
+    moment_shape: one_end_fixed
+    moment: 600.0 kN*m
+  expect_error: missing_input

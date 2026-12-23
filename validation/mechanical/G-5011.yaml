@@ -1,0 +1,238 @@
+calculation: mechanical/G-5011
+cases:
+- id: G-5011-V1
+  title: Welded crane girder in Q235
+  kind: hand_calculation
+  source: 'Web 1000 x 10 mm, stiffeners 1000 mm apart: all three slenderness values are low or middling.'
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1000 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+  expect:
+    no_warnings: true
+    results:
+      bending_critical_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 0.564972
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 0.796713
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.828954
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5011-V2
+  title: Deep web in Q355, flange free to twist
+  kind: hand_calculation
+  source: Bending slenderness above 1.25, shear above 1.2.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: free
+    beam_type: simply_supported
+  expect:
+    no_warnings: true
+    results:
+      bending_critical_stress:
+        value: 130.54
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 44.9784
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 56.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.60315
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 2.06877
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 2.43067
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5011-V3
+  title: Close stiffeners at the end of a frame beam
+  kind: hand_calculation
+  source: Spacing below the web depth, factor 1 for the frame beam.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 8 mm
+    stiffener_spacing: 800 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    shear_design_strength: 175 MPa
+    compression_flange: restrained
+    beam_type: frame_beam_end
+  expect:
+    no_warnings: true
+    results:
+      bending_critical_stress:
+        value: 261.173
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 124.17
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 241.385
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.04159
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.24511
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.16402
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5011-V4
+  title: Web above the slenderness limit
+  kind: boundary
+  source: Depth 260 times the thickness.
+  inputs:
+    web_depth: 2600 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2600 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+  expect:
+    warnings:
+    - web_too_slender
+    results:
+      bending_critical_stress:
+        value: 109.605
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 32.0444
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 50.9125
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.46893
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 2.07145
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 2.15528
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5011-V5
+  title: Singly symmetric beam
+  kind: hand_calculation
+  source: Compressed part deeper than half of the web.
+  inputs:
+    web_depth: 1400 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2000 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+    compression_depth: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_critical_stress:
+        value: 206.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_critical_stress:
+        value: 86.3811
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 111.314
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 0.903955
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.26166
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.45761
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5011-V6
+  title: Stiffeners too far apart
+  kind: reject
+  source: Spacing 2.5 times the depth is outside the rule for local compression.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2500 mm
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    shear_design_strength: 125 MPa
+    compression_flange: restrained
+    beam_type: simply_supported
+  expect_error: out_of_scope

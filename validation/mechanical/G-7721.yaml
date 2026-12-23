@@ -1,0 +1,362 @@
+calculation: mechanical/G-7721
+cases:
+- id: G-7721-V1
+  title: Braced beam
+  kind: hand_calculation
+  source: 'Short unbraced length: plastic moment.'
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: i_shape
+    plastic_modulus: 1307 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 1000 mm
+    moment_factor: 1.0
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+    moment: 200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 243.494
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 162.005
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.821375
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 1.2885
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.9231
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 12.051
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 46.8866
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7721-V2
+  title: Between the plastic and the yield length
+  kind: hand_calculation
+  source: Straight line between plastic and yield moment.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    shape: i_shape
+    plastic_modulus: 1307 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 1150 mm
+    moment_factor: 1.0
+    beta_lt: 0.86
+    beta_p: 1.1
+    beta_y: 0.5
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 521.339
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 346.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 579.265
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 588.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 1.0873
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.5668
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 6.87365
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 46.8866
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7721-V3
+  title: Inelastic buckling with a moment factor
+  kind: hand_calculation
+  source: Curve between the yield length and the elastic length.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: i_shape
+    plastic_modulus: 1307 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 4500 mm
+    moment_factor: 1.14
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 158.614
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 105.532
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 176.238
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 1.2885
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.9231
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 12.051
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 46.8866
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7721-V4
+  title: Elastic buckling
+  kind: hand_calculation
+  source: Long unbraced length.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: i_shape
+    plastic_modulus: 1307 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 14000 mm
+    moment_factor: 1.0
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+    moment: 40 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 54.5237
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 36.2765
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 0.733627
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 60.5818
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 1.2885
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.9231
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 12.051
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 46.8866
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7721-V5
+  title: Moment factor capped by the plastic moment
+  kind: boundary
+  source: A large factor cannot pass the plastic moment. The load is too high.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: i_shape
+    plastic_modulus: 1307 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 2600 mm
+    moment_factor: 2.0
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+    moment: 300 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 243.494
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 162.005
+        unit: kN*m
+        rel_tol: 1.0e-05
+      use:
+        value: 1.23206
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 270.549
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 1.2885
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.9231
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 12.051
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 46.8866
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7721-V6
+  title: Channel
+  kind: hand_calculation
+  source: Torsion term with the factor for channels.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: channel
+    plastic_modulus: 420 cm^3
+    section_modulus: 360 cm^3
+    weak_inertia: 300 cm^4
+    warping_constant: 20000 cm^6
+    torsion_constant: 20 cm^4
+    flange_distance: 230 mm
+    unbraced_length: 3000 mm
+    moment_factor: 1.0
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 48.8354
+        unit: kN*m
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 32.4919
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 54.2615
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 86.94
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_length:
+        value: 0.716841
+        unit: m
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 1.40967
+        unit: m
+        rel_tol: 1.0e-05
+      elastic_length:
+        value: 10.8097
+        unit: m
+        rel_tol: 1.0e-05
+      torsion_radius:
+        value: 26.0847
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7721-V7
+  title: Moduli exchanged
+  kind: reject
+  source: The plastic modulus must be the larger one.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    shape: i_shape
+    plastic_modulus: 1000 cm^3
+    section_modulus: 1156 cm^3
+    weak_inertia: 1318 cm^4
+    warping_constant: 490000 cm^6
+    torsion_constant: 51 cm^4
+    flange_distance: 386 mm
+    unbraced_length: 3000 mm
+    moment_factor: 1.0
+    beta_lt: 0.82
+    beta_p: 0.9
+    beta_y: 0.4
+  expect_error: invalid_value

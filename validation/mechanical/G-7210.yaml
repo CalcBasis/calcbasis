@@ -1,0 +1,258 @@
+calculation: mechanical/G-7210
+cases:
+- id: G-7210-V1
+  title: Frame 24 m wide without a crane
+  kind: hand_calculation
+  source: Light walls and purlins.
+  inputs:
+    column_height: 7.5 m
+    drift_case: no_crane_light_wall
+    drift: 90 mm
+    span: 24 m
+    member: rafter_light_roof
+    deflection: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      drift_limit:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 133.333
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7210-V2
+  title: Crane building beyond its limits
+  kind: boundary
+  source: Crane with a cab, rafter with a hung crane.
+  inputs:
+    column_height: 9 m
+    drift_case: crane_with_cab
+    drift: 30 mm
+    span: 24 m
+    member: rafter_with_hung_crane
+    deflection: 70 mm
+  expect:
+    warnings:
+    - deflection_too_large
+    - drift_too_large
+    results:
+      drift_limit:
+        value: 22.5
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_use:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 1.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7210-V3
+  title: Girt of a masonry wall
+  kind: boundary
+  source: The fixed limit of 50 mm governs.
+  inputs:
+    span: 10 m
+    member: girt_masonry_wall
+    deflection: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7210-V4
+  title: Cantilever canopy
+  kind: hand_calculation
+  source: Twice the length counts as the span.
+  inputs:
+    span: 3 m
+    member: purlin_light_roof
+    cantilever: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V5
+  title: Limit for rafter with ceiling
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: rafter_with_ceiling
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V6
+  title: Limit for mezzanine main beam
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: mezzanine_main_beam
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V7
+  title: Limit for mezzanine joist
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: mezzanine_joist
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V8
+  title: Limit for purlin with ceiling
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: purlin_with_ceiling
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V9
+  title: Limit for roof sheet
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: roof_sheet
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V10
+  title: Limit for wall sheet
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: wall_sheet
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V11
+  title: Limit for wind column
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: wind_column
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V12
+  title: Limit for girt light wall
+  kind: hand_calculation
+  source: Table of clause 3.3.2.
+  inputs:
+    span: 6 m
+    member: girt_light_wall
+  expect:
+    no_warnings: true
+    results:
+      deflection_limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V13
+  title: Drift for no crane masonry wall
+  kind: hand_calculation
+  source: Table of clause 3.3.1.
+  inputs:
+    column_height: 6 m
+    drift_case: no_crane_masonry_wall
+  expect:
+    no_warnings: true
+    results:
+      drift_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V14
+  title: Drift for crane floor operated
+  kind: hand_calculation
+  source: Table of clause 3.3.1.
+  inputs:
+    column_height: 6 m
+    drift_case: crane_floor_operated
+  expect:
+    no_warnings: true
+    results:
+      drift_limit:
+        value: 33.3333
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V15
+  title: Drift for mezzanine
+  kind: hand_calculation
+  source: Table of clause 3.3.1.
+  inputs:
+    column_height: 6 m
+    drift_case: mezzanine
+  expect:
+    no_warnings: true
+    results:
+      drift_limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7210-V16
+  title: Nothing to check
+  kind: reject
+  source: Neither height nor span.
+  inputs: {}
+  expect_error: missing_input
