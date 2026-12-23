@@ -1,0 +1,216 @@
+calculation: mechanical/A-6005
+cases:
+- id: A-6005-V1
+  title: M16 8.8 in shear
+  kind: hand_calculation
+  source: 'Thread in the plane: 156.6 mm²·250 = 39.1 kN; bearing 16·8·305 = 39.04 kN.'
+  inputs:
+    shear:
+      value: 30.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    shear_planes: 1
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    stress_diameter:
+      value: 14.12
+      unit: mm
+    bearing_thickness:
+      value: 8.0
+      unit: mm
+    bolt_shear_strength:
+      value: 250.0
+      unit: MPa
+    bolt_tension_strength:
+      value: 400.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 39.1470719
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 39.04
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 39.04
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.768442623
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6005-V2
+  title: Shear and tension
+  kind: hand_calculation
+  source: The shares add as squares.
+  inputs:
+    shear:
+      value: 20.0
+      unit: kN
+    tension:
+      value: 40.0
+      unit: kN
+    shear_planes: 1
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    stress_diameter:
+      value: 14.12
+      unit: mm
+    bearing_thickness:
+      value: 12.0
+      unit: mm
+    bolt_shear_strength:
+      value: 250.0
+      unit: MPa
+    bolt_tension_strength:
+      value: 400.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    punching_resistance:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      tension_resistance:
+        value: 62.635315
+        unit: kN
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.817829269
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_utilization:
+        value: 0.409836066
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6005-V3
+  title: Bearing governs once there is tension
+  kind: hand_calculation
+  source: 16·6·305 = 29.28 kN, over 1.2 = 24.4 kN.
+  inputs:
+    shear:
+      value: 23.0
+      unit: kN
+    tension:
+      value: 5.0
+      unit: kN
+    shear_planes: 1
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    stress_diameter:
+      value: 14.12
+      unit: mm
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    bolt_shear_strength:
+      value: 250.0
+      unit: MPa
+    bolt_tension_strength:
+      value: 400.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    punching_resistance:
+      value: 60.0
+      unit: kN
+    shear_plane: shank
+  expect:
+    no_warnings: true
+    results:
+      bearing_utilization:
+        value: 0.942622951
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.942622951
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6005-B1
+  title: Bearing just used up
+  kind: boundary
+  source: 24.4 kN with a little tension.
+  inputs:
+    shear:
+      value: 24.4
+      unit: kN
+    tension:
+      value: 1.0
+      unit: kN
+    shear_planes: 1
+    bolt_diameter:
+      value: 16.0
+      unit: mm
+    stress_diameter:
+      value: 14.12
+      unit: mm
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    bolt_shear_strength:
+      value: 250.0
+      unit: MPa
+    bolt_tension_strength:
+      value: 400.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+    punching_resistance:
+      value: 60.0
+      unit: kN
+    shear_plane: shank
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6005-R1
+  title: Diameters swapped
+  kind: reject
+  source: d_e above d.
+  inputs:
+    shear:
+      value: 20.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    shear_planes: 1
+    bolt_diameter:
+      value: 14.12
+      unit: mm
+    stress_diameter:
+      value: 16.0
+      unit: mm
+    bearing_thickness:
+      value: 6.0
+      unit: mm
+    bolt_shear_strength:
+      value: 250.0
+      unit: MPa
+    bolt_tension_strength:
+      value: 400.0
+      unit: MPa
+    bearing_strength:
+      value: 305.0
+      unit: MPa
+  expect_error: invalid_value

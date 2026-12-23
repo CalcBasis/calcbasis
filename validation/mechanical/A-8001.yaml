@@ -1,0 +1,137 @@
+calculation: mechanical/A-8001
+cases:
+- id: A-8001-V1
+  title: 6082-T6 at 200 °C
+  kind: published
+  source: 'EN 1999-1-2:2007, table 1a: 0.65; 250·0.65 = 162.5.'
+  inputs:
+    alloy: 6082_T6
+    temperature:
+      value: 200.0
+      unit: degC
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_strength:
+        value: 162.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-8001-V2
+  title: Between two columns of the table
+  kind: hand_calculation
+  source: '6061-T6 at 225 °C: (0.79 + 0.55)/2 = 0.67; 240·0.67/1.1.'
+  inputs:
+    alloy: 6061_T6
+    temperature:
+      value: 225.0
+      unit: degC
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    gamma_m_fi:
+      value: 1.1
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_strength:
+        value: 160.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 146.181818
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-8001-V3
+  title: Alloy without its own values
+  kind: published
+  source: 'EN 1999-1-2:2007, table 1b, lower limit at 250 °C: 0.23.'
+  inputs:
+    alloy: other
+    temperature:
+      value: 250.0
+      unit: degC
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    warnings:
+    - lower_limit
+    results:
+      strength_factor:
+        value: 0.23
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_strength:
+        value: 46.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-8001-B1
+  title: End of the table
+  kind: boundary
+  source: EN 1999-1-2:2007, no strength at 550 °C.
+  inputs:
+    alloy: 5083_O
+    temperature:
+      value: 550.0
+      unit: degC
+    proof_strength:
+      value: 125.0
+      unit: MPa
+  expect:
+    results:
+      strength_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hot_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-8001-B2
+  title: Room temperature
+  kind: boundary
+  source: The full strength.
+  inputs:
+    alloy: 5083_O
+    temperature:
+      value: 20.0
+      unit: degC
+    proof_strength:
+      value: 125.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hot_strength:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-8001-R1
+  title: Above 550 °C
+  kind: reject
+  source: No values there.
+  inputs:
+    alloy: 6082_T6
+    temperature:
+      value: 600.0
+      unit: degC
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope

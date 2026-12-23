@@ -1,0 +1,203 @@
+calculation: mechanical/A-6103
+cases:
+- id: A-6103-V1
+  title: Usual layout of 14 mm holes
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.2: 1.2, 2.2 and 2.4 times d_0; 4·8 + 40; 14·8.'
+  inputs:
+    hole_diameter:
+      value: 14.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    end_distance:
+      value: 28.0
+      unit: mm
+    edge_distance:
+      value: 21.0
+      unit: mm
+    member: tension
+    pitch:
+      value: 35.0
+      unit: mm
+    row_spacing:
+      value: 42.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      min_end:
+        value: 16.8
+        unit: mm
+        rel_tol: 1.0e-06
+      min_pitch:
+        value: 30.8
+        unit: mm
+        rel_tol: 1.0e-06
+      min_row:
+        value: 33.6
+        unit: mm
+        rel_tol: 1.0e-06
+      max_end:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_pitch:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_row:
+        value: 112.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6103-V2
+  title: Inner line, protected
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.2: 1.5·28·8 = 336 mm; larger of 96 and 150 mm.'
+  inputs:
+    hole_diameter:
+      value: 14.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    end_distance:
+      value: 28.0
+      unit: mm
+    edge_distance:
+      value: 21.0
+      unit: mm
+    member: tension
+    pitch:
+      value: 35.0
+      unit: mm
+    row_spacing:
+      value: 42.0
+      unit: mm
+    line: inner
+    exposure: protected
+  expect:
+    no_warnings: true
+    results:
+      max_pitch:
+        value: 336.0
+        unit: mm
+        rel_tol: 1.0e-06
+      max_end:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6103-V3
+  title: Staggered holes
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 8.2, note 5: 1.2 and 2.4 times d_0.'
+  inputs:
+    hole_diameter:
+      value: 14.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    end_distance:
+      value: 28.0
+      unit: mm
+    edge_distance:
+      value: 21.0
+      unit: mm
+    member: compression
+    pitch:
+      value: 35.0
+      unit: mm
+    row_spacing:
+      value: 20.0
+      unit: mm
+    pattern: staggered
+  expect:
+    no_warnings: true
+    results:
+      min_row:
+        value: 16.8
+        unit: mm
+        rel_tol: 1.0e-06
+      min_pitch:
+        value: 33.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6103-V4
+  title: Pitch too large in a strut
+  kind: hand_calculation
+  source: 150 mm against 14·8 = 112 mm.
+  inputs:
+    hole_diameter:
+      value: 14.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    end_distance:
+      value: 28.0
+      unit: mm
+    edge_distance:
+      value: 21.0
+      unit: mm
+    member: compression
+    pitch:
+      value: 150.0
+      unit: mm
+  expect:
+    warnings:
+    - above_maximum
+    results:
+      utilization:
+        value: 1.33928571
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6103-B1
+  title: Smallest end distance
+  kind: boundary
+  source: 12 = 1.2·10 mm.
+  inputs:
+    hole_diameter:
+      value: 10.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    end_distance:
+      value: 12.0
+      unit: mm
+    edge_distance:
+      value: 15.0
+      unit: mm
+    member: tension
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6103-R1
+  title: No hole
+  kind: reject
+  source: 0 mm.
+  inputs:
+    hole_diameter:
+      value: 0.0
+      unit: mm
+    plate_thickness:
+      value: 8.0
+      unit: mm
+    end_distance:
+      value: 12.0
+      unit: mm
+    edge_distance:
+      value: 15.0
+      unit: mm
+    member: tension
+  expect_error: out_of_scope

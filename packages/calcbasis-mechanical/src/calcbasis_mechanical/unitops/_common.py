@@ -436,6 +436,70 @@ SETTLER_SIZE = _own(
     "Dimensions of a settler",
     "Derived from the area, the shape and the depths of the layers.",
 )
+ROTARY_DRYER = Source(
+    title="NPTEL course 103103027, Module 4: process design of dryers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Table 2.1, section 8, examples 2.1 to 2.3",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+    note="Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in "
+    "kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). "
+    "Some results of the examples are rounded or slightly wrong; the cases say where.",
+)
+DRUM_DRYER = Source(
+    title="NPTEL course 103103027, Module 4: process design of dryers",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Section 4.2.2 and exercise 1, double drum dryer",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+    note="Read for the evaporation into air that blows over the film. The units of the relation, kg/(m²·s) with "
+    "mm of mercury, follow from the answer of the exercise.",
+)
+CALANDRIA = Source(
+    title="NPTEL course 103103027, Module 3: process design of evaporators",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Section 7.2, tube details, and lecture 5, evaporator drum diameter",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod3.pdf",
+    note="Read on the original pages. The example gives each tube only half of the area that a triangular pitch "
+    "needs, 0.433 instead of 0.866 times the square of the pitch; the correct area is used here.",
+)
+EFFECT_COST = Source(
+    title="NPTEL course 103107096, Module 4, Lecture 2: multiple effect evaporator system",
+    publisher="NPTEL (Indian Institutes of Technology)",
+    license_status="method_cited",
+    section="Optimum number of effects",
+    url="https://archive.nptel.ac.in/content/storage2/courses/103107096/module4/lecture2/lecture2.pdf",
+    note="Read for the fixed cost that grows with the power 0.75 of the number of effects and for the steam "
+    "economy as a geometric series.",
+)
+CORN_DRYING = Source(
+    title="Mathematical simulation of corn drying: a new model",
+    publisher="T. L. Thompson, R. M. Peart and G. H. Foster, Transactions of the ASAE 11(4), 582-586; copy of USDA ARS",
+    year=1968,
+    license_status="method_cited",
+    section="Equations 2 and 3",
+    url="https://www.ars.usda.gov/ARSUserFiles/30200525/34MathematicalSimulationofCornDrying.pdf",
+    note="Constants read on the original pages, in °F and Btu/lb, and converted here.",
+)
+CORN_SENSORS = Source(
+    title="Development of equilibrium moisture relationships for storage moisture monitoring of corn",
+    publisher="P. R. Armstrong and others, Applied Engineering in Agriculture 28(5), 677-683; copy of USDA ARS",
+    year=2012,
+    license_status="method_cited",
+    section="Equation 1 and table 1",
+    url="https://www.ars.usda.gov/ARSUserFiles/30200525/466%20Development%20equilibrium%20moisture%20relationships"
+    "%20for%20storage%20moisture%20monitoring%20of%20corn.pdf",
+    note="Read for the modified Chung-Pfost equation. The constants of a grain are an input here.",
+)
+FAN_WORK = _own(
+    "Volume flow of humid air and the work to raise its pressure",
+    "The ideal power is the volume flow times the pressure rise; the losses of the fan heat the air.",
+)
+MOIST_SOLID = _own(
+    "Heat content of a moist solid as that of its dry mass and its water",
+    "Both parts are counted from liquid water and dry solid at 0 °C.",
+)
 DIFFUSION = _own(
     "Diffusion in a slab, a long cylinder and a sphere",
     "Solution of Fick's second law by separation of variables for a constant diffusivity, an even content at the "

@@ -1,0 +1,12 @@
+---
+/** Trolley that starts on its rail. Slots: m, v, H, Rd. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Trolley with a hanging load that starts to move. The inertia force points against the motion, and one wheel is driven.">
+  <Defs />
+  <path d="M20 214 H420" stroke="#14232b" stroke-width="2.5" /><rect x="20" y="214" width="400" height="10" fill="url(#hatch)" /><rect x="110" y="136" width="200" height="44" fill="#dfe5e7" stroke="#14232b" stroke-width="3" /><circle cx="150" cy="197" r="17" fill="#ffffff" stroke="#14232b" stroke-width="2.5" /><circle cx="270" cy="197" r="17" fill="#b93a0a" stroke="#14232b" stroke-width="2.5" /><rect x="150" y="96" width="70" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><line x1="106" y1="150" x2="40" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="270" y1="274" x2="270" y2="236" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M150 74 H260" marker-end="url(#ah)" /><path d="M296 186 A28 28 0 0 1 290 216" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.m} x={214} y={164} /><Sym s={l.v} x={196} y={66} /></g><g class="sym load"><Sym s={l.H} x={62} y={138} /><Sym s={l.Rd} x={282} y={268} /></g><g class="note"><text x="322" y="196" text-anchor="start">driven</text><text x="20" y="244" text-anchor="start">rail</text></g>
+</svg>

@@ -1,0 +1,121 @@
+calculation: mechanical/A-8202
+cases:
+- id: A-8202-V1
+  title: Yielding at 200 °C
+  kind: hand_calculation
+  source: '6082-T6: 0.65·200·1.1/1.0 = 143 kN.'
+  inputs:
+    alloy: 6082_T6
+    force:
+      value: 71.5
+      unit: kN
+    temperature:
+      value: 200.0
+      unit: degC
+    yield_resistance:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 143.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8202-V2
+  title: Fracture decides
+  kind: hand_calculation
+  source: min(200·1.1; 160·1.25) = 200; 0.65·200 = 130 kN.
+  inputs:
+    alloy: 6082_T6
+    temperature:
+      value: 200.0
+      unit: degC
+    yield_resistance:
+      value: 200.0
+      unit: kN
+    fracture_resistance:
+      value: 160.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 130.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-8202-V3
+  title: Two temperatures
+  kind: hand_calculation
+  source: '6082-T6: (600·0.90 + 400·0.65)·250 = 200 kN.'
+  inputs:
+    alloy: 6082_T6
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    zones:
+    - zone_area:
+        value: 600.0
+        unit: mm**2
+      zone_temperature:
+        value: 100.0
+        unit: degC
+    - zone_area:
+        value: 400.0
+        unit: mm**2
+      zone_temperature:
+        value: 200.0
+        unit: degC
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8202-B1
+  title: Force equal to the resistance
+  kind: boundary
+  source: 143 kN.
+  inputs:
+    alloy: 6082_T6
+    force:
+      value: 143.0
+      unit: kN
+    temperature:
+      value: 200.0
+      unit: degC
+    yield_resistance:
+      value: 200.0
+      unit: kN
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8202-R1
+  title: No cold resistance
+  kind: reject
+  source: Nothing to reduce.
+  inputs:
+    alloy: 6082_T6
+    force:
+      value: 143.0
+      unit: kN
+    temperature:
+      value: 200.0
+      unit: degC
+  expect_error: missing_input

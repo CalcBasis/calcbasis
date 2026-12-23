@@ -1,0 +1,137 @@
+calculation: mechanical/A-6004
+cases:
+- id: A-6004-V1
+  title: M20 10.9, two faces
+  kind: hand_calculation
+  source: 'P = 155 kN: 0.8·2·0.3·155 = 74.4 kN.'
+  inputs:
+    size: M20
+    grade: '10.9'
+    shear:
+      value: 50.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    friction_faces: 2
+    slip_factor: 0.3
+  expect:
+    no_warnings: true
+    results:
+      preload:
+        value: 155.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_resistance:
+        value: 74.4
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 124.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.672043011
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6004-V2
+  title: M16 8.8 with tension
+  kind: hand_calculation
+  source: '0.8·0.3·80 = 19.2 kN and 64 kN: 9.6/19.2 + 16/64 = 0.75.'
+  inputs:
+    size: M16
+    grade: '8.8'
+    shear:
+      value: 9.6
+      unit: kN
+    tension:
+      value: 16.0
+      unit: kN
+    friction_faces: 1
+    slip_factor: 0.3
+    punching_resistance:
+      value: 70.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 19.2
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_resistance:
+        value: 64.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6004-V3
+  title: Thin flange under the head
+  kind: hand_calculation
+  source: 'Punching at 40 kN takes the place of 64 kN: 0.5 + 0.4.'
+  inputs:
+    size: M16
+    grade: '8.8'
+    shear:
+      value: 9.6
+      unit: kN
+    tension:
+      value: 16.0
+      unit: kN
+    friction_faces: 1
+    slip_factor: 0.3
+    punching_resistance:
+      value: 40.0
+      unit: kN
+  expect:
+    warnings:
+    - punching_governs
+    results:
+      tension_resistance:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6004-B1
+  title: Bolt fully used
+  kind: boundary
+  source: 'M24 8.8: 0.8·0.25·175 = 35 kN.'
+  inputs:
+    size: M24
+    grade: '8.8'
+    shear:
+      value: 35.0
+      unit: kN
+    tension:
+      value: 0.0
+      unit: kN
+    friction_faces: 1
+    slip_factor: 0.25
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6004-R1
+  title: Tension without the punching check
+  kind: reject
+  source: punching_resistance is missing.
+  inputs:
+    size: M16
+    grade: '8.8'
+    shear:
+      value: 9.6
+      unit: kN
+    tension:
+      value: 16.0
+      unit: kN
+    friction_faces: 1
+    slip_factor: 0.3
+  expect_error: missing_input

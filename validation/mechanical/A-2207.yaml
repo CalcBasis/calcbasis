@@ -1,0 +1,375 @@
+calculation: mechanical/A-2207
+cases:
+- id: A-2207-V1
+  title: Equal angle 50 × 5
+  kind: cross_check
+  source: λ_0 = 5·10 = 50, X = 0.6. k is the lowest root of (1 − N/N_b)(1 − N/N_t) = (1 − X)·N²/(N_b·N_t), solved
+    by bisection.
+  inputs:
+    section: equal_angle
+    flange_width:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    flexural_slenderness:
+      value: 60.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.41781164
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.34852702
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.475318718
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-V2
+  title: Tee with fillets
+  kind: cross_check
+  source: 'h/b = 1, h/t = 12, ρ = 2: λ_0 = 4·12 − 2^1.5·√12 = 38.2, X = 0.7. k is the lowest root of (1 − N/N_b)(1
+    − N/N_t) = (1 − X)·N²/(N_b·N_t), solved by bisection.'
+  inputs:
+    section: tee
+    flange_width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    flexural_slenderness:
+      value: 40.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 60.0
+      unit: mm
+    root_ratio:
+      value: 2.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 38.202041
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.2742419
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 0.925996958
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.819949411
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-V3
+  title: Unequal angle 80 × 56 × 4
+  kind: cross_check
+  source: 'b/h = 0.7: λ_0 = 20·4.592, s with 1 + 6·0.09, X = 0.564. k is the lowest root of (1 − N/N_b)(1 − N/N_t)
+    = (1 − X)·N²/(N_b·N_t), solved by bisection.'
+  inputs:
+    section: unequal_angle
+    flange_width:
+      value: 56.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    flexural_slenderness:
+      value: 70.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 80.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 91.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.40947304
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 2.46240656
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.153760832
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-V4
+  title: Two angles back to back
+  kind: cross_check
+  source: 'h/b = 1.25: λ_0 = (4.4 + 1.1·0.64)·10, X = 0.725. k is the lowest root of (1 − N/N_b)(1 − N/N_t) = (1
+    − X)·N²/(N_b·N_t), solved by bisection.'
+  inputs:
+    section: double_angle
+    flange_width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    flexural_slenderness:
+      value: 45.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 51.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.1680013
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.13403146
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.633829321
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-V5
+  title: Channel 100 × 50, flanges 6, web 4
+  kind: cross_check
+  source: λ_0 = 8.333·(7 + 1.5·2·1.5), Y = 0.14 − 0.04 − 0.03 = 0.07, X = 0.6. k is the lowest root of (1 − N/N_b)(1
+    − N/N_t) = (1 − X)·N²/(N_b·N_t), solved by bisection.
+  inputs:
+    section: channel
+    flange_width:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    flexural_slenderness:
+      value: 50.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 100.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 85.4717438
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.07987833
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.75577356
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.268023645
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-V6
+  title: Channel with lips in
+  kind: cross_check
+  source: 'c/b = 0.3: X = 0.6 − 0.075. k is the lowest root of (1 − N/N_b)(1 − N/N_t) = (1 − X)·N²/(N_b·N_t), solved
+    by bisection.'
+  inputs:
+    section: channel_lips_in
+    flange_width:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    flexural_slenderness:
+      value: 50.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 100.0
+      unit: mm
+    lip_depth:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 116.546339
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.04684248
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 2.32087144
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.161594499
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-V7
+  title: Channel with lips out
+  kind: cross_check
+  source: Y = 0.12 − 0.04 − 0.01 = 0.07. k is the lowest root of (1 − N/N_b)(1 − N/N_t) = (1 − X)·N²/(N_b·N_t),
+    solved by bisection.
+  inputs:
+    section: channel_lips_out
+    flange_width:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    flexural_slenderness:
+      value: 50.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 100.0
+      unit: mm
+    lip_depth:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      twist_slenderness:
+        value: 134.569671
+        unit: '1'
+        rel_tol: 1.0e-06
+      interaction_factor:
+        value: 1.0295157
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 2.63542873
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.127514697
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-B1
+  title: Cruciform
+  kind: boundary
+  source: 'X = 1: bending and twisting do not mix, λ_T = λ_0 = 51.'
+  inputs:
+    section: cruciform
+    flange_width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    flexural_slenderness:
+      value: 51.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      interaction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      twist_slenderness:
+        value: 51.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 0.970155361
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2207-R1
+  title: Heavy root
+  kind: reject
+  source: ρ above 5.
+  inputs:
+    section: equal_angle
+    flange_width:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    flexural_slenderness:
+      value: 60.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    root_ratio:
+      value: 6.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: A-2207-R2
+  title: Flat tee
+  kind: reject
+  source: h/b = 0.3.
+  inputs:
+    section: tee
+    flange_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    flexural_slenderness:
+      value: 40.0
+      unit: '1'
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    height:
+      value: 30.0
+      unit: mm
+  expect_error: out_of_scope

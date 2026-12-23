@@ -19,10 +19,10 @@ UNITOPS_GROUPS = {
         "name_zh": "蒸发",
         "description": (
             "Properties of seawater and salt brine, boiling points and heat of dilution, single effect "
-            "and batch evaporators, plant data and end point, several effects with vapour bleeding, flash "
-            "and multistage flash evaporation, vapour recompression, forced circulation, falling film, "
-            "submerged combustion, cleaning, product losses, blowdown, the condenser, ponds and open "
-            "water surfaces."
+            "and batch evaporators, plant data and end point, several effects with vapour bleeding and "
+            "their best number, flash and multistage flash evaporation, vapour recompression, forced "
+            "circulation, falling film, calandria and vapour space, submerged combustion, cleaning, "
+            "product losses, blowdown, the condenser, ponds and open water surfaces."
         ),
     },
     "crystallization": {
@@ -40,12 +40,13 @@ UNITOPS_GROUPS = {
         "name": "Drying",
         "name_zh": "干燥",
         "description": (
-            "Moisture on wet and dry basis, wood in balance with air and its shrinkage, drying rate, "
-            "curve and time, air film coefficient, thin layer models and their fit, diffusivity, scale-up "
-            "of tests, air flow, heat and leak air of dryers with recirculation, reheating, heat "
-            "recovery, a heat pump, a desiccant, direct firing or superheated steam, tray, belt, tunnel, "
-            "bin, fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, and "
-            "solvent recovery."
+            "Moisture on wet and dry basis, grain and wood in balance with air, shrinkage of wood, heat "
+            "of bound water, drying rate, curve and time, air film coefficient, thin layer models and "
+            "their fit, diffusivity, scale-up of tests, air flow, heat, fans and leak air of dryers with "
+            "recirculation, reheating, heat recovery, a heat pump, a desiccant, direct firing or "
+            "superheated steam, rotary dryers with diameter, length, residence time and drive, drum, "
+            "tray, belt, tunnel, bin, fluidized bed, flash, steam tube, vacuum paddle, microwave and "
+            "solar dryers, and solvent recovery."
         ),
     },
     "extraction-leaching": {
@@ -62,6 +63,14 @@ UNITOPS_GROUPS = {
 }
 
 UNITOPS_SYMBOLS = {
+    "Δr": r"\Delta r",
+    "ΔC_a": r"\Delta C_a",
+    "ΔC_b": r"\Delta C_b",
+    "ΔC_1": r"\Delta C_1",
+    "t_S1": r"t_{S1}",
+    "t_S2": r"t_{S2}",
+    "t_G2": r"t_{G2}",
+    "t_G1": r"t_{G1}",
     "Δb_1": r"\Delta b_1",
     "t_a1": r"t_{a1}",
     "s_a1": r"s_{a1}",
@@ -279,6 +288,21 @@ UNITOPS = {
             r"m_v = m_s\, \Delta X, \quad m_2 = m_s (1 + X_2)",
         ],
     },
+    "mechanical/D-1103": {
+        "group": "drying",
+        "slug": "d-1103-grain-equilibrium-moisture",
+        "featured_case": "D-1103-V1",
+        "guidance": (
+            "Use this to see how far air can dry grain and which moisture is safe in a store. The "
+            "constants for shelled corn are built in; for other grain give its own. Wood is in "
+            "mechanical/D-1104."
+        ),
+        "formulas_latex": [
+            r"1 - \varphi_e = \exp \left[ -K_H (t + C_H) (100 X_e)^{N_H} \right]",
+            r"\varphi_e = \exp \left[ - \frac{A_P}{t + C_P} \exp (-100 B_P X_e) \right]",
+            r"x_e = \frac{X_e}{1 + X_e}",
+        ],
+    },
     "mechanical/D-1104": {
         "group": "drying",
         "slug": "d-1104-wood-equilibrium-moisture",
@@ -311,6 +335,36 @@ UNITOPS = {
             r"b_2 = b_0 (1 - S_2)",
             r"\Delta b = b_2 - b_1, \quad y_b = \frac{b_2}{b_1} - 1",
             r"\Delta b_1 = - \frac{b_0 S_0}{100 X_f}",
+        ],
+    },
+    "mechanical/D-1106": {
+        "group": "drying",
+        "slug": "d-1106-bound-water-heat",
+        "featured_case": "D-1106-V1",
+        "guidance": (
+            "Use this for the heat of a dryer that takes grain or another solid to a low moisture. The "
+            "latent heat of free water alone is too low there. The isotherm itself is in "
+            "mechanical/D-1103."
+        ),
+        "formulas_latex": [
+            r"r_0 = 2.326 \left[ 1094 - 0.57 (1.8 t + 32) \right], \quad R_r = 1 + 4.35 e^{-28.25 X}",
+            r"y = K_H (t + C_H) (100 X)^{N_H}, \quad R_r = 1 + \frac{\partial \ln \varphi / \partial t}{\mathrm{d} \ln p_s / \mathrm{d} t}",
+            r"\frac{\partial \ln \varphi}{\partial t} = \frac{y / (t + C_H)}{e^y - 1}",
+            r"r_b = r_0 R_r, \quad \Delta r = r_b - r_0",
+        ],
+    },
+    "mechanical/D-1107": {
+        "group": "drying",
+        "slug": "d-1107-moist-solid-enthalpy",
+        "featured_case": "D-1107-V1",
+        "guidance": (
+            "Use this for the sensible heat of feed and product in the heat balance of a dryer. Convert a "
+            "moisture on wet basis with mechanical/D-1101 first."
+        ),
+        "formulas_latex": [
+            r"c_d = \frac{c_s}{1000} + 4.186 X, \quad c_m = \frac{c_d}{1 + X}",
+            r"h_1 = c_d t_1, \quad h_m = \frac{h_1}{1 + X}",
+            r"q_s = c_d (t_2 - t_1), \quad Q_s = \frac{L_s q_s}{3600}",
         ],
     },
     "mechanical/D-1201": {
@@ -579,6 +633,22 @@ UNITOPS = {
             r"q_A = \frac{\Delta t_u}{1000 \sum 1 / U_j}",
         ],
     },
+    "mechanical/D-2105": {
+        "group": "evaporators",
+        "slug": "d-2105-optimum-effects",
+        "featured_case": "D-2105-V1",
+        "guidance": (
+            "Use this in the first study of an evaporation plant. The steam economy of a given train "
+            "follows from mechanical/D-2106, the temperatures of the effects from mechanical/D-2101."
+        ),
+        "formulas_latex": [
+            r"C_f(n) = \frac{C_1}{n_y} n^{n_C}",
+            r"S_e(n) = S_1 (1 + S_2 + S_2^2 + \dots + S_2^{n - 1})",
+            r"C_s(n) = \frac{H_y V P_s}{1000\, S_e(n)}",
+            r"C_y = C_f + C_s \rightarrow \min \quad \text{at } n = n_e",
+            r"\begin{gathered} D_1 = \frac{V}{S_e}, \quad \Delta C_1 = C_y(1) - C_y(n_e) \\ \Delta C_a = C_y(n_e - 1) - C_y(n_e) \\ \Delta C_b = C_y(n_e + 1) - C_y(n_e) \end{gathered}",
+        ],
+    },
     "mechanical/D-2106": {
         "group": "evaporators",
         "slug": "d-2106-multiple-effect-estimate",
@@ -832,6 +902,39 @@ UNITOPS = {
             r"h_f = \lambda \frac{L_t}{d_i / 1000} \cdot \frac{u^2}{2 \cdot 9.80665}",
             r"h_p = h_f + \zeta \frac{u^2}{2 \cdot 9.80665}",
             r"P_p = \frac{9.80665\, \rho\, Q_c h_p}{3600 \cdot 1000\, \eta_p}",
+        ],
+    },
+    "mechanical/D-2405": {
+        "group": "evaporators",
+        "slug": "d-2405-calandria-layout",
+        "featured_case": "D-2405-V1",
+        "guidance": (
+            "Use this after mechanical/D-2001 has given the heating surface. The vapour space above the "
+            "tubes is in mechanical/D-2408."
+        ),
+        "formulas_latex": [
+            r"n_t = \left\lceil \frac{A (1 + y_A)}{\pi \frac{d_o}{1000} l} \right\rceil",
+            r"p_t = R_p d_o",
+            r"A_t = \frac{n_t \frac{\sqrt 3}{2} \left( \frac{p_t}{1000} \right)^2}{z_f}",
+            r"A_d = y_d n_t \frac{\pi}{4} \left( \frac{d_o}{1000} \right)^2",
+            r"D_d = 1000 \sqrt{\frac{4 A_d}{\pi}}, \quad D_s = 1000 \sqrt{\frac{4 (A_t + A_d)}{\pi}}",
+            r"A_i = n_t \pi \frac{d_o}{1000} l",
+        ],
+    },
+    "mechanical/D-2408": {
+        "group": "evaporators",
+        "slug": "d-2408-evaporator-vapor-space",
+        "featured_case": "D-2408-V1",
+        "guidance": (
+            "Use this for the body of an evaporator or a flash chamber. The product lost with the "
+            "remaining drops is in mechanical/D-2409, gas separators are in mechanical/S-1003 and "
+            "mechanical/S-2201."
+        ),
+        "formulas_latex": [
+            r"u_a = 0.0172\, R_d \sqrt{\frac{\rho_l - \rho_s}{\rho_s}}",
+            r"Q_v = \frac{V}{3600 \rho_s}, \quad A = \frac{Q_v}{u_a}, \quad D = 1000 \sqrt{\frac{4 A}{\pi}}",
+            r"h_v = \frac{R_h D_s}{1000}",
+            r"u_c = \frac{Q_v}{\frac{\pi}{4} (D_c / 1000)^2}, \quad R_c = \frac{u_c}{0.0172 \sqrt{(\rho_l - \rho_s) / \rho_s}}",
         ],
     },
     "mechanical/D-2409": {
@@ -1554,6 +1657,23 @@ UNITOPS = {
             r"Q_1 = G_1 v(t_1, p), \quad Q_2 = (G_1 + m_v) v(t_2, p)",
         ],
     },
+    "mechanical/D-4109": {
+        "group": "drying",
+        "slug": "d-4109-dryer-fan",
+        "featured_case": "D-4109-V1",
+        "guidance": (
+            "Use this once for the blower and once for the exhaust fan, each with the state of the air at "
+            "its place. The dry air flow comes from mechanical/D-4101. Fans of air coolers are in "
+            "mechanical/V-9406."
+        ),
+        "formulas_latex": [
+            r"Q_1 = G_1 v, \quad v = \frac{0.287042 (t + 273.15)(1 + 1.607858 W)}{p}",
+            r"P_0 = \frac{Q_1}{3600} \frac{\Delta p}{1000}",
+            r"P_f = \frac{P_0}{\eta_f}, \quad P_e = \frac{P_f}{\eta_d}",
+            r"\Delta t_f = \frac{3600\, P_f}{G_1 (1.006 + 1.86 W)}",
+            r"\rho_a = \frac{1 + W}{v}",
+        ],
+    },
     "mechanical/D-4110": {
         "group": "drying",
         "slug": "d-4110-dryer-leak-air",
@@ -1569,6 +1689,115 @@ UNITOPS = {
             r"\begin{gathered} q_l = q_1 - \frac{G_2 [h(t_2, W_2) - h(t_0, W_0)] - 4.186\, m_v t_m}{3600} - q_p \\ y_q = \frac{q_l}{q_1} \end{gathered}",
             r"q_a = \frac{G_l [h(t_2, W_0) - h(t_0, W_0)]}{3600}",
             r"e_w = \frac{3600\, q_1}{m_v}",
+        ],
+    },
+    "mechanical/D-4201": {
+        "group": "drying",
+        "slug": "d-4201-rotary-dryer-diameter",
+        "featured_case": "D-4201-V1",
+        "guidance": (
+            "Start here for a direct rotary dryer: take the gas flow from mechanical/D-4101, then go on "
+            "to the coefficient in mechanical/D-4202 and the length in mechanical/D-4203."
+        ),
+        "formulas_latex": [
+            r"Q_G = G v, \quad v = \frac{0.287042 (t_G + 273.15)(1 + 1.607858 W)}{p}",
+            r"A = \frac{Q_G}{3600\, z_u u_m} \quad \text{or} \quad A = \frac{G (1 + W)}{z_u G_m}",
+            r"D = \sqrt{\frac{4 A}{\pi z_f}}",
+            r"\begin{gathered} A_c = \frac{\pi}{4} D_1^2, \quad D_1 = D_c \text{ or } D \\ u_G = \frac{Q_G}{3600\, A_c z_f}, \quad G_c = \frac{G (1 + W)}{A_c} \end{gathered}",
+        ],
+    },
+    "mechanical/D-4202": {
+        "group": "drying",
+        "slug": "d-4202-rotary-dryer-coefficient",
+        "featured_case": "D-4202-V1",
+        "guidance": (
+            "Use this with the mass velocity from mechanical/D-4201. The length of a transfer unit goes "
+            "into mechanical/D-4203. Compare both relations: their distance shows how unsure the length "
+            "is."
+        ),
+        "formulas_latex": [
+            r"U_a = 18.6295 \cdot 0.5\, \frac{g^{0.67}}{\delta}",
+            r"U_a = 18.6295 \cdot 15\, \frac{g^{0.16}}{\delta}",
+            r"g = \frac{G_c}{4.88243}, \quad \delta = \frac{D}{0.3048}",
+            r"c_H = 1.005 + 1.88 W_m, \quad L_T = \frac{G_c}{3600} \frac{1000\, c_H}{U_a}",
+            r"L = \frac{1000\, Q}{U_a \frac{\pi}{4} D^2 \Delta t_m}, \quad R_L = \frac{L}{D}, \quad n_T = \frac{L}{L_T}",
+        ],
+    },
+    "mechanical/D-4203": {
+        "group": "drying",
+        "slug": "d-4203-rotary-dryer-length",
+        "featured_case": "D-4203-V1",
+        "guidance": (
+            "Use this for a counter flow shell and unbound water. The gas flow must close the heat "
+            "balance; mechanical/D-4101 gives it. Take the drying temperature near the wet bulb "
+            "temperature from mechanical/D-1001."
+        ),
+        "formulas_latex": [
+            r"m_v = L_s (X_1 - X_2), \quad W_1 = W_2 + \frac{m_v}{G}",
+            r"\begin{gathered} h_S(X, t) = \left( \frac{c_s}{1000} + 4.186 X \right) t \\ h_G(t, W) = 1.006 t + W (2501 + 1.86 t) \end{gathered}",
+            r"\begin{gathered} h_G(t_B, W_2) = h_G(t_{G2}, W_2) \\ - \frac{L_s}{G} \left[ h_S(X_2, t_{S2}) - h_S(X_2, t_w) \right] \end{gathered}",
+            r"\begin{gathered} h_G(t_A, W_1) = h_G(t_B, W_2) \\ - \frac{L_s}{G} \left[ h_S(X_2, t_w) - h_S(X_1, t_w) \right] \end{gathered}",
+            r"\begin{gathered} h_G(t_{G1}, W_1) = h_G(t_A, W_1) \\ - \frac{L_s}{G} \left[ h_S(X_1, t_w) - h_S(X_1, t_{S1}) \right] \end{gathered}",
+            r"n_3 = \frac{t_{G2} - t_B}{\Delta t_3}, \quad n_2 = \frac{t_B - t_A}{\Delta t_2}, \quad n_1 = \frac{t_A - t_{G1}}{\Delta t_1}",
+            r"n_T = n_1 + n_2 + n_3, \quad L = L_T n_T, \quad R_L = \frac{L}{D}",
+        ],
+    },
+    "mechanical/D-4204": {
+        "group": "drying",
+        "slug": "d-4204-rotary-dryer-residence-time",
+        "featured_case": "D-4204-V1",
+        "guidance": (
+            "Use this to choose slope and speed so that the material stays as long as the drying test "
+            "needs. The filling that follows is in mechanical/D-4205."
+        ),
+        "formulas_latex": [
+            r"\theta_0 = \frac{0.23 L}{S N^{0.9} D}",
+            r"\Delta \theta = \pm 1.97 \frac{5}{\sqrt{d_p}} \frac{L G_c}{F_1}",
+            r"\theta = \theta_0 + \Delta \theta, \quad u_s = \frac{L}{\theta}",
+            r"F_1 = F \quad \text{or} \quad F_1 = \frac{L_s}{\frac{\pi}{4} D^2}",
+        ],
+    },
+    "mechanical/D-4205": {
+        "group": "drying",
+        "slug": "d-4205-rotary-dryer-holdup",
+        "featured_case": "D-4205-V1",
+        "guidance": (
+            "Use this after mechanical/D-4204. The live load goes into the power in mechanical/D-4207. "
+            "With a wanted filling it gives the residence time to aim for."
+        ),
+        "formulas_latex": [
+            r"V_D = \frac{\pi}{4} D^2 L",
+            r"V_h = \frac{L_s \theta_1}{60 \rho_b}, \quad y_f = \frac{V_h}{V_D}",
+            r"m_s = V_h \rho_b, \quad m_l = m_s (1 + X_m)",
+        ],
+    },
+    "mechanical/D-4206": {
+        "group": "drying",
+        "slug": "d-4206-rotary-dryer-flights",
+        "featured_case": "D-4206-V1",
+        "guidance": (
+            "Use this for the first layout of the shell. The speed goes into mechanical/D-4204 and mechanical/D-4207."
+        ),
+        "formulas_latex": [
+            r"n_f = \mathrm{round} \left( \frac{k_f D}{0.3048} \right)",
+            r"h_f = \frac{1000 D}{k_h}, \quad s_f = \frac{1000 \pi D}{n_f}",
+            r"N = \frac{u_r}{\pi D}",
+        ],
+    },
+    "mechanical/D-4207": {
+        "group": "drying",
+        "slug": "d-4207-rotary-dryer-power",
+        "featured_case": "D-4207-V1",
+        "guidance": (
+            "Use this with the live load from mechanical/D-4205 and the speed from mechanical/D-4206. The "
+            "power of the fans is in mechanical/D-4109."
+        ),
+        "formulas_latex": [
+            r"P_l = 0.7457\, \frac{N \cdot 4.75\, \delta w_l}{100\,000}",
+            r"P_r = 0.7457\, \frac{N (0.1925\, \delta_r + 0.33) w_g}{100\,000}",
+            r"\begin{gathered} \delta = \frac{D}{0.3048}, \quad \delta_r = \frac{D_g}{0.3048} \\ w_l = \frac{m_l}{0.45359}, \quad w_g = \frac{m_g}{0.45359} \end{gathered}",
+            r"m_g = m_l + m_t, \quad D_g = D_r \text{ or } D + 0.6096",
+            r"P = P_l + P_r, \quad P_e = \frac{P}{\eta_d}, \quad T = \frac{60 P}{2 \pi N}",
         ],
     },
     "mechanical/D-4210": {
@@ -1728,6 +1957,24 @@ UNITOPS = {
             r"m_v = \frac{m_c (x_1 - x_2)}{1 - x_2}",
             r"t_d = \frac{1000\, m_v r(t_v)}{3600\, U A (t_W - t_v)}, \quad t_v = t_s(p)",
             r"G_v = \frac{m_v}{t_d}",
+        ],
+    },
+    "mechanical/D-4505": {
+        "group": "drying",
+        "slug": "d-4505-drum-dryer",
+        "featured_case": "D-4505-V1",
+        "guidance": (
+            "Use this for liquids and pastes that dry as a film on steam heated drums. Give the air data "
+            "only when the film stays below its boiling point. Steam tubes in a turning shell are in "
+            "mechanical/D-4210."
+        ),
+        "formulas_latex": [
+            r"m_v = F \frac{x_1 - x_2}{1 - x_2}",
+            r"\begin{gathered} Q = \frac{1}{3600} \Big\{ F \left[ (1 - x_1) \frac{c_s}{1000} + 4.186 x_1 \right] \\ \cdot (t_v - t_F) + m_v r(t_v) \Big\} \end{gathered}",
+            r"A_h = \frac{1000\, Q}{U (t_s - t_v)}",
+            r"A_v = \frac{m_v}{3600 \cdot 1.14 \cdot 10^{-5} u_a^{0.8} \Delta p_v / 0.133322}, \quad A = \max (A_h, A_v)",
+            r"A_d = \frac{A}{y_d}, \quad D = 1000 \sqrt{\frac{A_d}{n_d \pi R_L}}, \quad L = \frac{R_L D}{1000}",
+            r"N = \frac{F}{60 A_d \rho_F \delta_f / 1000}, \quad t_c = \frac{60 y_d}{N}, \quad m_A = \frac{m_v}{A}",
         ],
     },
     "mechanical/D-4508": {

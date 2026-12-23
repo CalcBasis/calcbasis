@@ -1,0 +1,170 @@
+calculation: mechanical/K-2002
+cases:
+- id: K-2002-V1
+  title: Steel with 250/410 MPa, load case I
+  kind: hand_calculation
+  source: 250/1.5 = 166.7 is below 410/1.8 = 227.8.
+  inputs:
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    tensile_strength:
+      value: 410.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 166.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression:
+        value: 144.927536
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear:
+        value: 96.2250449
+        unit: MPa
+        rel_tol: 1.0e-06
+      weld_shear:
+        value: 117.85113
+        unit: MPa
+        rel_tol: 1.0e-06
+      bearing:
+        value: 233.333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_bearing:
+        value: 116.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_bolt_shear:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_tension:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchor_shear:
+        value: 58.3333333
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2002-V2
+  title: Factors of table 15 for load case II
+  kind: published
+  source: 'IS 807:2006, table 15: 1.3 and 1.5.'
+  inputs:
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    tensile_strength:
+      value: 410.0
+      unit: MPa
+    load_case: II
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_stress:
+        value: 192.307692
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2002-V3
+  title: Factors of table 15 for load case III
+  kind: published
+  source: 'IS 807:2006, table 15: 1.15 and 1.4.'
+  inputs:
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    tensile_strength:
+      value: 410.0
+      unit: MPa
+    load_case: III
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_stress:
+        value: 217.391304
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2002-V4
+  title: High strength bolt 10.9
+  kind: hand_calculation
+  source: 'The tensile strength counts: 1000/1.8 is below 900/1.5.'
+  inputs:
+    yield_strength:
+      value: 900.0
+      unit: MPa
+    tensile_strength:
+      value: 1000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 555.555556
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_bolt_shear:
+        value: 116.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2002-B1
+  title: Both strengths give the same stress
+  kind: boundary
+  source: 300/1.5 = 360/1.8 = 200.
+  inputs:
+    yield_strength:
+      value: 300.0
+      unit: MPa
+    tensile_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      basic_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2002-R1
+  title: Strengths swapped
+  kind: reject
+  source: Tensile strength below yield strength.
+  inputs:
+    yield_strength:
+      value: 410.0
+      unit: MPa
+    tensile_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value

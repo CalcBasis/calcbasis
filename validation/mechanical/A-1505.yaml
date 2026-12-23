@@ -1,0 +1,119 @@
+calculation: mechanical/A-1505
+cases:
+- id: A-1505-V1
+  title: Stout tube
+  kind: hand_calculation
+  source: 'D/t = 9: β = 9, class 1; area π·45·5.'
+  inputs:
+    member: beam
+    outer_diameter:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_parameter:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 706.858347
+        unit: mm**2
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 53.7777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1505-V2
+  title: Thin tube
+  kind: hand_calculation
+  source: 'D/t = 100: β = 30; 32/30 − 220/900 = 0.8222.'
+  inputs:
+    member: strut
+    outer_diameter:
+      value: 202.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_share:
+        value: 0.822222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 1.64444444
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1505-B1
+  title: At the limit of class 3
+  kind: boundary
+  source: β = 18 for D/t = 36, class B with 18·ε.
+  inputs:
+    member: beam
+    outer_diameter:
+      value: 185.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    buckling_class: B
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_parameter:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1505-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: 30 mm in a 50 mm tube.
+  inputs:
+    member: beam
+    outer_diameter:
+      value: 50.0
+      unit: mm
+    thickness:
+      value: 30.0
+      unit: mm
+    buckling_class: A
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value

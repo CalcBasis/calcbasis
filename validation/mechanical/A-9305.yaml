@@ -1,0 +1,121 @@
+calculation: mechanical/A-9305
+cases:
+- id: A-9305-V1
+  title: Dome member of 2.5 m
+  kind: published
+  source: 'GB 50429-2007, table 4.5.3-2: 0.9·l and 1.6·l.'
+  inputs:
+    structure: single_layer_shell
+    length:
+      value: 2.5
+      unit: m
+    radius_in_surface:
+      value: 25.0
+      unit: mm
+    radius_out_of_surface:
+      value: 80.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      in_surface_length:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_surface_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_in_surface:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_out_of_surface:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9305-V2
+  title: Rod of a space frame
+  kind: published
+  source: 'GB 50429-2007, table 4.5.3-1: l.'
+  inputs:
+    structure: space_frame
+    length:
+      value: 2.0
+      unit: m
+    radius_in_surface:
+      value: 20.0
+      unit: mm
+    radius_out_of_surface:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      in_surface_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_surface_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness_in_surface:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9305-V3
+  title: Thin dome member
+  kind: hand_calculation
+  source: 4000/20 = 200.
+  inputs:
+    structure: single_layer_shell
+    length:
+      value: 2.5
+      unit: m
+    radius_in_surface:
+      value: 25.0
+      unit: mm
+    radius_out_of_surface:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - too_slender
+    results:
+      slenderness_out_of_surface:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9305-B1
+  title: Slenderness of 150
+  kind: boundary
+  source: 3000/20.
+  inputs:
+    structure: space_frame
+    length:
+      value: 3.0
+      unit: m
+    radius_in_surface:
+      value: 20.0
+      unit: mm
+    radius_out_of_surface:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness_in_surface:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9305-R1
+  title: Length of zero
+  kind: reject
+  source: 0 m.
+  inputs:
+    structure: space_frame
+    length:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

@@ -1,0 +1,125 @@
+calculation: mechanical/A-5003
+cases:
+- id: A-5003-V1
+  title: Panel 1000 × 500 × 10
+  kind: hand_calculation
+  source: β = 50; k_τ = 5.34 + 4/4 = 6.34; v_1 = 17·√6.34/50 = 0.856.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    length:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_coefficient:
+        value: 6.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 0.856098125
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 561.668731
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 656.079851
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5003-V2
+  title: Very slender panel
+  kind: cross_check
+  source: 'β = 200: the elastic limit counts. The elastic buckling stress k_τ·π²·E/(12·0.91·β²) is within 1 % of
+    it.'
+  inputs:
+    shear:
+      value: 5.0
+      unit: kN
+    length:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 2.5
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 0.068155
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 11.3951945
+        unit: kN
+        rel_tol: 0.02
+- id: A-5003-B1
+  title: Limit of a stocky plate
+  kind: boundary
+  source: 'β = 39·ε: yielding only.'
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    length:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 390.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_resistance:
+        value: 511.742284
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 511.742284
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5003-R1
+  title: Width above length
+  kind: reject
+  source: Sides swapped.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    length:
+      value: 300.0
+      unit: mm
+    width:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: invalid_value
