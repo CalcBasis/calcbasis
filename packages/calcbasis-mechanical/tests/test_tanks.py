@@ -309,3 +309,50 @@ def test_the_needed_reinforcing_plate_just_replaces_the_hole():
     }
     needed = out("T-2201", plate_thickness=q(5.0, "mm"), **nozzle)["required_plate_thickness"]
     assert out("T-2201", plate_thickness=q(needed, "mm"), **nozzle)["utilization"] == pytest.approx(100.0)
+
+
+def test_rafters_carry_the_whole_ring_of_the_roof():
+    beam = {
+        "plastic_modulus": q(800.0, "cm**3"),
+        "elastic_section_modulus": q(700.0, "cm**3"),
+        "radius_of_gyration_y": q(35.0, "mm"),
+        "rts": q(41.0, "mm"),
+        "torsion_constant": q(20.0, "cm**4"),
+        "flange_centre_distance": q(300.0, "mm"),
+        "unbraced_length": q(2.0, "m"),
+        "yield_strength": q(250.0, "MPa"),
+    }
+    rafter = out(
+        "T-4102",
+        inner_radius=q(7.0, "m"),
+        outer_radius=q(15.0, "m"),
+        rafters=48,
+        plate_pressure=q(0.5, "kPa"),
+        added_pressure=q(1.0, "kPa"),
+        beam_mass=q(1e-6, "kg/m"),
+        **beam,
+    )
+    area = 3.141592653589793 * (15.0**2 - 7.0**2)
+    assert 48 * (rafter["inner_reaction"] + rafter["outer_reaction"]) == pytest.approx(1.5 * area)
+
+
+@pytest.mark.parametrize(("diameter", "level"), [(30.0, 12.0), (20.0, 14.0), (60.0, 10.0)])
+def test_the_heights_of_housner_agree_with_the_code(diameter, level):
+    tank = {"diameter": q(diameter, "m"), "liquid_level": q(level, "m"), "specific_gravity": 1.0}
+    paper = out("T-6104", impulsive_acceleration=0.2, **tank)
+    code = out("T-6003", **tank)
+    assert paper["impulsive_mass"] * 9.80665 == pytest.approx(code["impulsive_weight"], rel=0.05)
+    assert paper["convective_height"] == pytest.approx(code["convective_arm"], rel=0.01)
+
+
+def test_a_nozzle_far_above_the_bottom_moves_with_the_free_shell():
+    tank = {"diameter": q(60.0, "m"), "liquid_level": q(16.0, "m"), "specific_gravity": 0.9}
+    nozzle = out(
+        "T-2207",
+        shell_thickness=q(20.0, "mm"),
+        opening_height=q(8000.0, "mm"),
+        elastic_modulus=q(200000.0, "MPa"),
+        **tank,
+    )
+    wall = out("T-2107", thickness=q(20.0, "mm"), elevation=q(8.0, "m"), elastic_modulus=q(200000.0, "MPa"), **tank)
+    assert nozzle["pressure_growth"] == pytest.approx(wall["radial_growth"], rel=0.01)

@@ -1,0 +1,254 @@
+calculation: mechanical/T-2204
+cases:
+- id: T-2204-P1
+  title: Treatment at 570 °C
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), 5.7.4.5: 2 h for each 25 mm.'
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 24.0
+    shell_thickness:
+      value: 25.0
+      unit: mm
+    temperature:
+      value: 570.0
+      unit: degC
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      holding_time:
+        value: 2.0
+        unit: hour
+        rel_tol: 1.0e-06
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2204-P2
+  title: Treatment at 540 °C
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), 5.7.4.5: 4 h for each 25 mm.'
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 24.0
+    shell_thickness:
+      value: 25.0
+      unit: mm
+    temperature:
+      value: 540.0
+      unit: degC
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      holding_time:
+        value: 4.0
+        unit: hour
+        rel_tol: 1.0e-06
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2204-P3
+  title: Treatment at 510 °C
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), 5.7.4.5: 10 h for each 25 mm.'
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 24.0
+    shell_thickness:
+      value: 25.0
+      unit: mm
+    temperature:
+      value: 510.0
+      unit: degC
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      holding_time:
+        value: 10.0
+        unit: hour
+        rel_tol: 1.0e-06
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2204-P4
+  title: Treatment at 480 °C
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), 5.7.4.5: 20 h for each 25 mm.'
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 24.0
+    shell_thickness:
+      value: 25.0
+      unit: mm
+    temperature:
+      value: 480.0
+      unit: degC
+  expect:
+    warnings:
+    - low_temperature
+    results:
+      holding_time:
+        value: 20.0
+        unit: hour
+        rel_tol: 1.0e-06
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-2204-V1
+  title: 20 in nozzle in a 20 mm plate, group VI
+  kind: hand_calculation
+  source: 20 mm is above 13 mm; 1 h·20/25.
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 20.0
+    shell_thickness:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thickness_limit:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-06
+      holding_rate:
+        value: 1.0
+        unit: hour
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 0.8
+        unit: hour
+        rel_tol: 1.0e-06
+- id: T-2204-V2
+  title: Between two temperatures, tempered plate
+  kind: hand_calculation
+  source: '555 °C lies halfway between 4 h and 2 h: 3 h·30/25.'
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 24.0
+    shell_thickness:
+      value: 30.0
+      unit: mm
+    temperature:
+      value: 555.0
+      unit: degC
+    quenched_and_tempered: 'yes'
+  expect:
+    warnings:
+    - low_temperature
+    - tempering_limit
+    results:
+      holding_rate:
+        value: 3.0
+        unit: hour
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 3.6
+        unit: hour
+        rel_tol: 1.0e-06
+- id: T-2204-V3
+  title: Flush-type cleanout in thin plate
+  kind: hand_calculation
+  source: 'Always treated: 1 h·10/25.'
+  inputs:
+    material_group: I_to_IIIA
+    nominal_size: 24.0
+    shell_thickness:
+      value: 10.0
+      unit: mm
+    flush_type: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 0.4
+        unit: hour
+        rel_tol: 1.0e-06
+- id: T-2204-B1
+  title: Mild steel, exactly 25 mm
+  kind: boundary
+  source: The rule starts above 25 mm.
+  inputs:
+    material_group: I_to_IIIA
+    nominal_size: 24.0
+    shell_thickness:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      thickness_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2204-B2
+  title: Mild steel, 26 mm, NPS 12
+  kind: boundary
+  source: NPS 12 and more than 25 mm.
+  inputs:
+    material_group: I_to_IIIA
+    nominal_size: 12.0
+    shell_thickness:
+      value: 26.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 1.04
+        unit: hour
+        rel_tol: 1.0e-06
+- id: T-2204-B3
+  title: Mild steel, NPS 10
+  kind: boundary
+  source: Below NPS 12.
+  inputs:
+    material_group: I_to_IIIA
+    nominal_size: 10.0
+    shell_thickness:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-2204-R1
+  title: Too cold for A 537 Class 2
+  kind: reject
+  source: 510 °C is not allowed for this plate.
+  inputs:
+    material_group: IV_to_VI
+    nominal_size: 24.0
+    shell_thickness:
+      value: 25.0
+      unit: mm
+    temperature:
+      value: 510.0
+      unit: degC
+    quenched_and_tempered: 'yes'
+  expect_error: out_of_scope
