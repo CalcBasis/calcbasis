@@ -1,0 +1,518 @@
+calculation: mechanical/C-4303
+cases:
+- id: C-4303-V1
+  title: Rectangular footing with bars of 16 mm
+  kind: cross_check
+  source: Moments by summing strips, steel by bisection.
+  inputs:
+    load:
+      value: 2400.0
+      unit: kN
+    width:
+      value: 2.6
+      unit: m
+    length:
+      value: 3.4
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moment_l:
+        value: 794.117647
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 558.461538
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 3166.77208
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 2203.35928
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 2310.45472
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 3166.77208
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 3021.36386
+        unit: mm**2
+        rel_tol: 1.0e-06
+      available_length:
+        value: 275.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 250.759912
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 603.772017
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_reaction:
+        value: 229.411765
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_arm:
+        value: 1397.5
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 190.658501
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_utilization:
+        value: 91.1854224
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4303-V2
+  title: Footing with a moment
+  kind: cross_check
+  source: The edge with the higher pressure counts.
+  inputs:
+    load:
+      value: 1600.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 3.4
+      unit: m
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moment:
+      value: 240.0
+      unit: kN*m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    results:
+      moment_l:
+        value: 549.741502
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 367.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 2389.37393
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 1580.05816
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 1951.98782
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 2389.37393
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 2765.31608
+        unit: mm**2
+        rel_tol: 1.0e-06
+      available_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 199.482129
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 483.197765
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_reaction:
+        value: 175.249338
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_arm:
+        value: 1340.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 202.227771
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_utilization:
+        value: 79.7928514
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4303-V3
+  title: Thick bars in a thin footing
+  kind: cross_check
+  source: Straight bars are too short at the edge.
+  inputs:
+    load:
+      value: 2500.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - bend_bars_up
+    results:
+      moment_l:
+        value: 704.166667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 704.166667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 3922.00495
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 3922.00495
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 1720.5778
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 3922.00495
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 3922.00495
+        unit: mm**2
+        rel_tol: 1.0e-06
+      available_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 393.383442
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 664.836348
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_reaction:
+        value: 208.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_arm:
+        value: 1235.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 169.514408
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_utilization:
+        value: 196.691721
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4303-B1
+  title: Small load
+  kind: boundary
+  source: The smallest steel and the least anchorage of 10·φ decide.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      moment_l:
+        value: 48.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 48.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 204.866852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 204.866852
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 1626.65652
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 1626.65652
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 1626.65652
+        unit: mm**2
+        rel_tol: 1.0e-06
+      available_length:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 65.7407407
+        unit: kN
+        rel_tol: 1.0e-06
+      edge_reaction:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_arm:
+        value: 710.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 40.414642
+        unit: MPa
+        rel_tol: 1.0e-06
+      anchorage_utilization:
+        value: 48.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4303-B2
+  title: Bars of 6 mm
+  kind: boundary
+  source: Below 8 mm.
+  inputs:
+    load:
+      value: 300.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 6.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_bars
+    results:
+      needed_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4303-R1
+  title: Block with a short overhang
+  kind: reject
+  source: h/2 is above the overhang.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 1.2
+      unit: m
+    length:
+      value: 1.2
+      unit: m
+    column_length:
+      value: 500.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    height:
+      value: 900.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-4303-R2
+  title: Footing too thin for its moment
+  kind: reject
+  source: The neutral axis would lie too deep.
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 350.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    side_cover:
+      value: 50.0
+      unit: mm
+  expect_error: out_of_scope

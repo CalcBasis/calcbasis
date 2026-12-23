@@ -1,0 +1,286 @@
+calculation: mechanical/C-2502
+cases:
+- id: C-2502-V1
+  title: Sand at intensity 8 that needs tests
+  kind: hand_calculation
+  source: 'd_0 = 8: 4 − 8, 3 − 7 and 7 − 11.5.'
+  inputs:
+    soil: sand
+    intensity: '8'
+    cover_thickness:
+      value: 4.0
+      unit: m
+    water_depth:
+      value: 3.0
+      unit: m
+    foundation_depth:
+      value: 1.5
+      unit: m
+  expect:
+    warnings:
+    - test_needed
+    results:
+      ruled_out:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cover_margin:
+        value: -4.0
+        unit: m
+        rel_tol: 1.0e-06
+      water_margin:
+        value: -4.0
+        unit: m
+        rel_tol: 1.0e-06
+      sum_margin:
+        value: -4.5
+        unit: m
+        rel_tol: 1.0e-06
+      characteristic_depth:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      used_foundation_depth:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2502-V2
+  title: Silt below a thick cover
+  kind: hand_calculation
+  source: 'd_0 = 6, d_b = 3: 7.5 − 7, 2 − 6 and 9.5 − 10.5.'
+  inputs:
+    soil: silt
+    intensity: '7'
+    cover_thickness:
+      value: 7.5
+      unit: m
+    water_depth:
+      value: 2.0
+      unit: m
+    foundation_depth:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ruled_out:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_margin:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      water_margin:
+        value: -4.0
+        unit: m
+        rel_tol: 1.0e-06
+      sum_margin:
+        value: -1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2502-V3
+  title: Cover and deep water together
+  kind: hand_calculation
+  source: 'd_0 = 7: 6 − 7, 5.6 − 6 and 11.6 − 10.'
+  inputs:
+    soil: sand
+    intensity: '7'
+    cover_thickness:
+      value: 6.0
+      unit: m
+    water_depth:
+      value: 5.6
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      ruled_out:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      cover_margin:
+        value: -1.0
+        unit: m
+        rel_tol: 1.0e-06
+      water_margin:
+        value: -0.4
+        unit: m
+        rel_tol: 1.0e-06
+      sum_margin:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2502-V4
+  title: Clayey silt
+  kind: hand_calculation
+  source: 13 % at intensity 8 is enough.
+  inputs:
+    soil: silt
+    intensity: '8'
+    cover_thickness:
+      value: 1.0
+      unit: m
+    water_depth:
+      value: 1.0
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+    clay_content:
+      value: 13.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      ruled_out:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      by_clay:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      by_age:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-2502-V5
+  title: Old sand
+  kind: hand_calculation
+  source: Late Pleistocene at intensity 7.
+  inputs:
+    soil: sand
+    intensity: '7'
+    cover_thickness:
+      value: 1.0
+      unit: m
+    water_depth:
+      value: 1.0
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+    age: late_pleistocene_or_older
+  expect:
+    results:
+      ruled_out:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      by_age:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2502-B1
+  title: Old sand at intensity 9
+  kind: boundary
+  source: The age rule ends at 8.
+  inputs:
+    soil: sand
+    intensity: '9'
+    cover_thickness:
+      value: 1.0
+      unit: m
+    water_depth:
+      value: 1.0
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+    age: late_pleistocene_or_older
+  expect:
+    warnings:
+    - test_needed
+    results:
+      ruled_out:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      by_age:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      characteristic_depth:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2502-B2
+  title: Cover on the limit
+  kind: boundary
+  source: The margin must be above zero; 8 − 8 is not enough.
+  inputs:
+    soil: sand
+    intensity: '8'
+    cover_thickness:
+      value: 8.0
+      unit: m
+    water_depth:
+      value: 0.0
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - test_needed
+    results:
+      ruled_out:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cover_margin:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: C-2502-B3
+  title: Clay content of a sand
+  kind: boundary
+  source: Not used.
+  inputs:
+    soil: sand
+    intensity: '7'
+    cover_thickness:
+      value: 1.0
+      unit: m
+    water_depth:
+      value: 1.0
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+    clay_content:
+      value: 20.0
+      unit: percent
+  expect:
+    warnings:
+    - clay_not_used
+    - test_needed
+    results:
+      ruled_out:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      by_clay:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-2502-R1
+  title: Negative water depth
+  kind: reject
+  source: Water above the ground counts as 0.
+  inputs:
+    soil: sand
+    intensity: '7'
+    cover_thickness:
+      value: 1.0
+      unit: m
+    water_depth:
+      value: -1.0
+      unit: m
+    foundation_depth:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope

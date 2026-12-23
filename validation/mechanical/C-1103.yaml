@@ -1,0 +1,119 @@
+calculation: mechanical/C-1103
+cases:
+- id: C-1103-V1
+  title: Medium dense sand
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 4.1.8: 15 < N = 22 ≤ 30.'
+  inputs:
+    soil: sand
+    blow_count:
+      value: 22.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_bound:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_bound:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1103-V2
+  title: Slightly dense gravel
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 4.1.6: 5 < N63.5 = 8 ≤ 10.'
+  inputs:
+    soil: gravel
+    blow_count:
+      value: 8.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_bound:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      upper_bound:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1103-V3
+  title: Dense gravel
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 4.1.6: N63.5 = 25 > 20.'
+  inputs:
+    soil: gravel
+    blow_count:
+      value: 25.0
+      unit: '1'
+  expect:
+    results:
+      density:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_bound:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1103-B1
+  title: Count on the limit
+  kind: boundary
+  source: N = 10 is still loose.
+  inputs:
+    soil: sand
+    blow_count:
+      value: 10.0
+      unit: '1'
+  expect:
+    warnings:
+    - loose
+    results:
+      density:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_bound:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      upper_bound:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1103-B2
+  title: Count on the upper limit
+  kind: boundary
+  source: N = 30 is still medium dense.
+  inputs:
+    soil: sand
+    blow_count:
+      value: 30.0
+      unit: '1'
+  expect:
+    results:
+      density:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1103-R1
+  title: Negative count
+  kind: reject
+  source: Not possible.
+  inputs:
+    soil: sand
+    blow_count:
+      value: -1.0
+      unit: '1'
+  expect_error: out_of_scope

@@ -1,0 +1,500 @@
+calculation: mechanical/C-4301
+cases:
+- id: C-4301-V1
+  title: Square footing with a centred load
+  kind: cross_check
+  source: All perimeters up to 2d on a fine grid, areas and moduli by integration.
+  inputs:
+    load:
+      value: 2000.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    steel_ratio:
+      value: 0.4
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      punching_utilization:
+        value: 56.1778127
+        unit: percent
+        rel_tol: 2.0e-05
+      critical_distance:
+        value: 505.826667
+        unit: mm
+        rel_tol: 0.002
+      critical_perimeter:
+        value: 4778.20268
+        unit: mm
+        rel_tol: 0.002
+      basic_strength:
+        value: 0.434686234
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.58222251
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 2.11864407
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 4.224
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 50.1572933
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 61.520228
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 61.520228
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4301-V2
+  title: Rectangular footing with a moment
+  kind: cross_check
+  source: c_1/c_2 = 2 gives k = 0.7.
+  inputs:
+    load:
+      value: 1600.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 3.4
+      unit: m
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moment:
+      value: 240.0
+      unit: kN*m
+    steel_ratio:
+      value: 0.5
+      unit: percent
+  expect:
+    results:
+      punching_utilization:
+        value: 56.7819858
+        unit: percent
+        rel_tol: 2.0e-05
+      critical_distance:
+        value: 458.5
+        unit: mm
+        rel_tol: 0.002
+      critical_perimeter:
+        value: 4680.84046
+        unit: mm
+        rel_tol: 0.002
+      basic_strength:
+        value: 0.476052114
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.60858062
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.11693761
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 1.83858043
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 4.224
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 43.5269988
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 78.568147
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 38.9001918
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4301-V3
+  title: Footing that is too thin
+  kind: cross_check
+  source: Punching decides.
+  inputs:
+    load:
+      value: 1400.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    steel_ratio:
+      value: 0.3
+      unit: percent
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      punching_utilization:
+        value: 140.490492
+        unit: percent
+        rel_tol: 2.0e-05
+      critical_distance:
+        value: 492.32
+        unit: mm
+        rel_tol: 0.002
+      critical_perimeter:
+        value: 4293.33779
+        unit: mm
+        rel_tol: 0.002
+      basic_strength:
+        value: 0.415046043
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.76696499
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 3.43137255
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 3.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 95.3159041
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 111.334998
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 111.334998
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4301-V4
+  title: Slender column with a heavy load
+  kind: cross_check
+  source: The face of the column decides.
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    width:
+      value: 4.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    steel_cover:
+      value: 70.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    steel_ratio:
+      value: 1.0
+      unit: percent
+  expect:
+    warnings:
+    - column_face
+    results:
+      punching_utilization:
+        value: 111.798374
+        unit: percent
+        rel_tol: 2.0e-05
+      critical_distance:
+        value: 628.773333
+        unit: mm
+        rel_tol: 0.002
+      critical_perimeter:
+        value: 5150.69937
+        unit: mm
+        rel_tol: 0.002
+      basic_strength:
+        value: 0.534542229
+        unit: MPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.52342392
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 6.84931507
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 3.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 190.258752
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 107.632743
+        unit: percent
+        rel_tol: 1.0e-06
+      one_way_utilization_b:
+        value: 107.632743
+        unit: percent
+        rel_tol: 1.0e-06
+      moment_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4301-B1
+  title: Short overhang equal to d
+  kind: boundary
+  source: The section for one-way shear meets the edge.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    width:
+      value: 1.6
+      unit: m
+    length:
+      value: 1.6
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 650.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    steel_ratio:
+      value: 0.2
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      one_way_utilization_l:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      one_way_utilization_b:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      punching_utilization:
+        value: 22.296007
+        unit: percent
+        rel_tol: 2.0e-05
+      column_utilization:
+        value: 28.9351852
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4301-B2
+  title: Effective depth of 200 mm
+  kind: boundary
+  source: k = 2 from here down.
+  inputs:
+    load:
+      value: 200.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 250.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    steel_ratio:
+      value: 0.3
+      unit: percent
+  expect:
+    results:
+      depth_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_strength:
+        value: 0.494974747
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4301-R1
+  title: Load outside the core
+  kind: reject
+  source: One edge lifts off.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    moment:
+      value: 250.0
+      unit: kN*m
+    steel_ratio:
+      value: 0.3
+      unit: percent
+  expect_error: out_of_scope
+- id: C-4301-R2
+  title: Column wider than the footing
+  kind: reject
+  source: Check the units.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 300.0
+      unit: mm
+    column_width:
+      value: 2300.0
+      unit: mm
+    height:
+      value: 500.0
+      unit: mm
+    steel_cover:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    steel_ratio:
+      value: 0.3
+      unit: percent
+  expect_error: invalid_value

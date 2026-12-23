@@ -136,6 +136,20 @@ EDITIONS: tuple[Edition, ...] = (
         "https://shop.standards.ie/en-ie/standards/api-std-2000-2026-97050_saig_api_api_4036020/",
         "2026-12-23",
     ),
+    Edition(
+        "ACI 318-95",
+        r"ACI 318-95\b",
+        "ACI CODE-318-25",
+        "https://www.concrete.org/aci318",
+        "2026-12-23",
+    ),
+    Edition(
+        "FHWA-IF-02-034 (GEC 5, 2002)",
+        r"FHWA-IF-02-034\b",
+        "FHWA-NHI-16-072 (GEC 5, Geotechnical Site Characterization)",
+        "https://www.fhwa.dot.gov/engineering/geotech/library_listing.cfm",
+        "2026-12-23",
+    ),
     # China
     Edition(
         "GB 50018-2002",
@@ -193,6 +207,27 @@ EDITIONS: tuple[Edition, ...] = (
         r"IS 3177:1999\b",
         "IS 3177:2020",
         "https://shop.standards.ie/en-ie/standards/is-3177-2020-171918_saig_bis_bis_2850429",
+        "2026-12-23",
+    ),
+    Edition(
+        "IS 1904:1986",
+        r"IS 1904:1986\b",
+        "IS 1904:2021",
+        "https://shop.standards.ie/en-ie/standards/is-1904-2021-191440_saig_bis_bis_3068966/",
+        "2026-12-23",
+    ),
+    Edition(
+        "IS 2911 (Part 4):1985",
+        r"IS 2911 \(Part 4\):1985\b",
+        "IS 2911 (Part 4):2013",
+        "https://shop.standards.ie/en-ie/standards/bis-is-2911-4-2013-180969_saig_bis_bis_437184",
+        "2026-12-23",
+    ),
+    Edition(
+        "IS 3370 (Part 2):2009",
+        r"IS 3370 \(Part 2\):2009\b",
+        "IS 3370 (Part 2):2021",
+        "https://shop.standards.ie/en-ie/standards/is-3370-part-2-2021-190707_saig_bis_bis_2947515",
         "2026-12-23",
     ),
     # Europe

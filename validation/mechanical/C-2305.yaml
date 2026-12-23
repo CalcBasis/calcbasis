@@ -1,0 +1,208 @@
+calculation: mechanical/C-2305
+cases:
+- id: C-2305-V1
+  title: Settlement decides
+  kind: hand_calculation
+  source: 200 + 100·5/30 = 216.7 kPa against 900/3 = 300 kPa.
+  inputs:
+    pressure_1:
+      value: 100.0
+      unit: kPa
+    settlement_1:
+      value: 20.0
+      unit: mm
+    pressure_2:
+      value: 200.0
+      unit: kPa
+    settlement_2:
+      value: 45.0
+      unit: mm
+    pressure_3:
+      value: 300.0
+      unit: kPa
+    settlement_3:
+      value: 75.0
+      unit: mm
+    net_ultimate_capacity:
+      value: 900.0
+      unit: kPa
+    permissible_settlement:
+      value: 50.0
+      unit: mm
+    load:
+      value: 1300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_pressure:
+        value: 216.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      net_safe_capacity:
+        value: 300.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      real_safety:
+        value: 4.15384615
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 6.0
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: C-2305-V2
+  title: Shear decides
+  kind: hand_calculation
+  source: 400/2.5 = 160 kPa; the settlement allows 100 + 100·20/25 = 180 kPa.
+  inputs:
+    pressure_1:
+      value: 100.0
+      unit: kPa
+    settlement_1:
+      value: 20.0
+      unit: mm
+    pressure_2:
+      value: 200.0
+      unit: kPa
+    settlement_2:
+      value: 45.0
+      unit: mm
+    net_ultimate_capacity:
+      value: 400.0
+      unit: kPa
+    permissible_settlement:
+      value: 40.0
+      unit: mm
+    safety_factor:
+      value: 2.5
+      unit: '1'
+  expect:
+    results:
+      allowable_pressure:
+        value: 160.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      settlement_pressure:
+        value: 180.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2305-B1
+  title: Limit below the first trial
+  kind: boundary
+  source: 'Straight line from zero: 100·10/20.'
+  inputs:
+    pressure_1:
+      value: 100.0
+      unit: kPa
+    settlement_1:
+      value: 20.0
+      unit: mm
+    pressure_2:
+      value: 200.0
+      unit: kPa
+    settlement_2:
+      value: 45.0
+      unit: mm
+    net_ultimate_capacity:
+      value: 900.0
+      unit: kPa
+    permissible_settlement:
+      value: 10.0
+      unit: mm
+  expect:
+    results:
+      settlement_pressure:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2305-B2
+  title: Limit above all trials
+  kind: boundary
+  source: The largest trial pressure counts, with a warning.
+  inputs:
+    pressure_1:
+      value: 100.0
+      unit: kPa
+    settlement_1:
+      value: 20.0
+      unit: mm
+    pressure_2:
+      value: 200.0
+      unit: kPa
+    settlement_2:
+      value: 45.0
+      unit: mm
+    net_ultimate_capacity:
+      value: 900.0
+      unit: kPa
+    permissible_settlement:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - trial_pressure_too_low
+    results:
+      allowable_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2305-R1
+  title: Settlement that falls with the pressure
+  kind: reject
+  source: Trials mixed up.
+  inputs:
+    pressure_1:
+      value: 100.0
+      unit: kPa
+    settlement_1:
+      value: 45.0
+      unit: mm
+    pressure_2:
+      value: 200.0
+      unit: kPa
+    settlement_2:
+      value: 20.0
+      unit: mm
+    net_ultimate_capacity:
+      value: 900.0
+      unit: kPa
+    permissible_settlement:
+      value: 50.0
+      unit: mm
+  expect_error: invalid_value
+- id: C-2305-R2
+  title: Third pressure without its settlement
+  kind: reject
+  source: They belong together.
+  inputs:
+    pressure_1:
+      value: 100.0
+      unit: kPa
+    settlement_1:
+      value: 20.0
+      unit: mm
+    pressure_2:
+      value: 200.0
+      unit: kPa
+    settlement_2:
+      value: 45.0
+      unit: mm
+    pressure_3:
+      value: 300.0
+      unit: kPa
+    net_ultimate_capacity:
+      value: 900.0
+      unit: kPa
+    permissible_settlement:
+      value: 50.0
+      unit: mm
+  expect_error: missing_input

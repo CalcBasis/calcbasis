@@ -1,0 +1,240 @@
+calculation: mechanical/C-1411
+cases:
+- id: C-1411-V1
+  title: 20 mm bar in C30
+  kind: hand_calculation
+  source: 0.14·360/1.43·20 = 704.9 mm, about 35 diameters.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      basic_length:
+        value: 704.895105
+        unit: mm
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 704.895105
+        unit: mm
+        rel_tol: 1.0e-06
+      hooked_length:
+        value: 422.937063
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_length:
+        value: 493.426573
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 986.853147
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 690.797203
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_zone:
+        value: 1282.90909
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1411-V2
+  title: 28 mm epoxy bar in C70 with 4 diameters of cover
+  kind: hand_calculation
+  source: f_t of C60; 1.10·1.25·0.75.
+  inputs:
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    concrete: C70
+    steel: HRB500
+    coating: epoxy
+    cover:
+      value: 112.0
+      unit: mm
+    lap_share:
+      value: 100.0
+      unit: percent
+  expect:
+    warnings:
+    - cross_bars
+    - no_lap
+    results:
+      basic_length:
+        value: 835.882353
+        unit: mm
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.03125
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 862.003676
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 1379.20588
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1411-V3
+  title: Plain 12 mm bar in C25
+  kind: hand_calculation
+  source: α = 0.16; every fourth bar is lapped.
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C25
+    steel: HPB300
+    lap_share:
+      value: 25.0
+      unit: percent
+  expect:
+    results:
+      basic_length:
+        value: 408.188976
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 489.826772
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1411-V4
+  title: More steel than needed
+  kind: hand_calculation
+  source: 80 % of the steel is needed; a third of the bars is lapped.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    stress_share:
+      value: 80.0
+      unit: percent
+    lap_share:
+      value: 37.5
+      unit: percent
+    disturbed: 'yes'
+  expect:
+    warnings:
+    - reduced_for_stress
+    results:
+      length_factor:
+        value: 0.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 496.246154
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1411-B1
+  title: Product of the factors below 0.6
+  kind: boundary
+  source: 0.7·0.5 = 0.35, taken as 0.6.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    cover:
+      value: 150.0
+      unit: mm
+    stress_share:
+      value: 50.0
+      unit: percent
+  expect:
+    warnings:
+    - factor_floor
+    results:
+      length_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 422.937063
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1411-B2
+  title: Thin bar
+  kind: boundary
+  source: The least lengths of 200 and 300 mm hold.
+  inputs:
+    bar_diameter:
+      value: 6.0
+      unit: mm
+    concrete: C60
+    steel: HRB400
+    lap_share:
+      value: 25.0
+      unit: percent
+  expect:
+    results:
+      anchorage_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_lap:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1411-B3
+  title: Bar of 25 mm
+  kind: boundary
+  source: The factor for thick bars starts above 25 mm.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1411-R1
+  title: Epoxy on a plain bar
+  kind: reject
+  source: The factor is for ribbed bars.
+  inputs:
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    concrete: C30
+    steel: HPB300
+    coating: epoxy
+  expect_error: invalid_value
+- id: C-1411-R2
+  title: Bar above 50 mm
+  kind: reject
+  source: Outside the tables.
+  inputs:
+    bar_diameter:
+      value: 57.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope

@@ -1,0 +1,157 @@
+calculation: mechanical/C-1106
+cases:
+- id: C-1106-V1
+  title: Medium compressible clay
+  kind: hand_calculation
+  source: a = 0.03/0.1 MPa = 0.3; E_s = 1.82/0.3.
+  inputs:
+    void_ratio_1:
+      value: 0.8
+      unit: '1'
+    void_ratio_2:
+      value: 0.77
+      unit: '1'
+    natural_void_ratio:
+      value: 0.82
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      compressibility:
+        value: 0.3
+        unit: 1/MPa
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 6.06666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      volume_compressibility:
+        value: 0.164835165
+        unit: 1/MPa
+        rel_tol: 1.0e-06
+      compressibility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      used_void_ratio:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1106-V2
+  title: Settlement of the sample in the ring
+  kind: cross_check
+  source: 'A 20 mm sample with e_0 = 1.2 that gets 0.6 mm shorter from 100 to 200 kPa: strain 0.03, modulus 0.1/0.03.'
+  inputs:
+    void_ratio_1:
+      value: 1.15
+      unit: '1'
+    void_ratio_2:
+      value: 1.084
+      unit: '1'
+    natural_void_ratio:
+      value: 1.2
+      unit: '1'
+  expect:
+    results:
+      compression_modulus:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      compressibility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1106-V3
+  title: Another step of the test
+  kind: hand_calculation
+  source: a = 0.02/0.2 = 0.1; no class.
+  inputs:
+    void_ratio_1:
+      value: 0.7
+      unit: '1'
+    void_ratio_2:
+      value: 0.68
+      unit: '1'
+    pressure_1:
+      value: 200.0
+      unit: kPa
+    pressure_2:
+      value: 400.0
+      unit: kPa
+  expect:
+    warnings:
+    - no_class
+    results:
+      compressibility:
+        value: 0.1
+        unit: 1/MPa
+        rel_tol: 1.0e-06
+      compression_modulus:
+        value: 17.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1106-B1
+  title: Highly compressible from 0.5 on
+  kind: boundary
+  source: a just above 0.5.
+  inputs:
+    void_ratio_1:
+      value: 1.0
+      unit: '1'
+    void_ratio_2:
+      value: 0.9499
+      unit: '1'
+  expect:
+    results:
+      compressibility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      compressibility:
+        value: 0.501
+        unit: 1/MPa
+        rel_tol: 1.0e-06
+- id: C-1106-B2
+  title: Low compressibility
+  kind: boundary
+  source: a = 0.09 is below 0.1.
+  inputs:
+    void_ratio_1:
+      value: 0.5
+      unit: '1'
+    void_ratio_2:
+      value: 0.491
+      unit: '1'
+  expect:
+    results:
+      compressibility_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1106-R1
+  title: Void ratio grows
+  kind: reject
+  source: Points of the unloading curve.
+  inputs:
+    void_ratio_1:
+      value: 0.7
+      unit: '1'
+    void_ratio_2:
+      value: 0.71
+      unit: '1'
+  expect_error: invalid_value
+- id: C-1106-R2
+  title: Natural void ratio too small
+  kind: reject
+  source: 0.75 below 0.80.
+  inputs:
+    void_ratio_1:
+      value: 0.8
+      unit: '1'
+    void_ratio_2:
+      value: 0.77
+      unit: '1'
+    natural_void_ratio:
+      value: 0.75
+      unit: '1'
+  expect_error: invalid_value

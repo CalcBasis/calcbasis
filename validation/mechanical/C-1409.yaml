@@ -1,0 +1,261 @@
+calculation: mechanical/C-1409
+cases:
+- id: C-1409-V1
+  title: Column on a wide footing to EN 1992
+  kind: hand_calculation
+  source: 'A_2 = 9·A_1: 3·20·0.16 m² = 9600 kN.'
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    load:
+      value: 4000.0
+      unit: kN
+    length:
+      value: 400.0
+      unit: mm
+    edge_length:
+      value: 1000.0
+      unit: mm
+    edge_width:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 9600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      gain:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_area:
+        value: 1440000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.6666667
+        unit: percent
+        rel_tol: 1.0e-06
+      excess:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-1409-V2
+  title: Shallow block to EN 1992
+  kind: hand_calculation
+  source: 'h = 400 mm lets the longer side of 500 mm grow to 900 mm: s = 1.8.'
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    load:
+      value: 3000.0
+      unit: kN
+    length:
+      value: 500.0
+      unit: mm
+    edge_length:
+      value: 1000.0
+      unit: mm
+    edge_width:
+      value: 1000.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    depth:
+      value: 400.0
+      unit: mm
+    long_term_factor: 0.85
+  expect:
+    results:
+      gain:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3825.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1409-V3
+  title: 16 in. column to ACI
+  kind: hand_calculation
+  source: 0.70·0.85·3000·256·2 = 913.9 kip.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 20.6842718795
+      unit: MPa
+    load:
+      value: 3000.0
+      unit: kN
+    length:
+      value: 406.4
+      unit: mm
+    edge_length:
+      value: 762.0
+      unit: mm
+    edge_width:
+      value: 762.0
+      unit: mm
+    width:
+      value: 406.4
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 4065.3187
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_stress:
+        value: 12.3071418
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1409-V4
+  title: Column near an edge to IS 456
+  kind: hand_calculation
+  source: 'e = 150 mm: √(800·600/150000) = 1.789; 0.45·25 = 11.25 MPa.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    load:
+      value: 2000.0
+      unit: kN
+    length:
+      value: 500.0
+      unit: mm
+    edge_length:
+      value: 400.0
+      unit: mm
+    edge_width:
+      value: 150.0
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+  expect:
+    results:
+      spread_area:
+        value: 480000.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gain:
+        value: 1.78885438
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3018.69177
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1409-V5
+  title: Overloaded round pedestal to IS 456
+  kind: hand_calculation
+  source: 'Diameter 400 mm, thin slab of 100 mm: e = 200 mm, gain 2.'
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    load:
+      value: 4000.0
+      unit: kN
+    length:
+      value: 400.0
+      unit: mm
+    edge_length:
+      value: 900.0
+      unit: mm
+    edge_width:
+      value: 900.0
+      unit: mm
+    shape: circle
+    depth:
+      value: 100.0
+      unit: mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      gain:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2261.94671
+        unit: kN
+        rel_tol: 1.0e-06
+      excess:
+        value: 1738.05329
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1409-B1
+  title: Column at the edge
+  kind: boundary
+  source: No gain at all.
+  inputs:
+    code: aci318_95
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    load:
+      value: 1000.0
+      unit: kN
+    length:
+      value: 400.0
+      unit: mm
+    edge_length:
+      value: 0.0
+      unit: mm
+    edge_width:
+      value: 500.0
+      unit: mm
+    width:
+      value: 400.0
+      unit: mm
+  expect:
+    results:
+      gain:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2380.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1409-R1
+  title: Rectangle without its width
+  kind: reject
+  source: Only one side is given.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    load:
+      value: 1000.0
+      unit: kN
+    length:
+      value: 400.0
+      unit: mm
+    edge_length:
+      value: 500.0
+      unit: mm
+    edge_width:
+      value: 500.0
+      unit: mm
+  expect_error: missing_input

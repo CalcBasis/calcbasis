@@ -1,0 +1,14 @@
+---
+/** Column bars in a footing, straight or with a bend. Slots: h, as, ls, lw, d, laE. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Section through a footing with the starter bars of a column. They stand on the bottom bars and end with a bend.">
+  <Defs />
+  <path d="M176 96 V16 H264 V96" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="60" y="96" width="320" height="134" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M72 212 H368" stroke="#3a4a52" stroke-width="3" />
+  <path d="M190 20 V204 H146 M250 20 V204 H294" stroke="#2f6f8f" stroke-width="3" fill="none" />{l.laE && <g><path d="M210 20 V172 M230 20 V172" stroke="#2f6f8f" stroke-width="3" fill="none" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M56 96 H22 M56 230 H22" /><line x1="32" y1="98" x2="32" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M298 204 H414 M384 96 H414" /><line x1="338" y1="98" x2="338" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M384 230 H414" /><path d="M406 182 V202" marker-end="url(#ah)" /><path d="M406 252 V232" marker-end="url(#ah)" />{l.laE && <g><path d="M206 172 H112" /><line x1="122" y1="98" x2="122" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lw && <g><path d="M146 200 V178 M190 178 V200" /><line x1="148" y1="184" x2="188" y2="184" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M296 40 L254 52" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.h} x={20} y={168} /><Sym s={l.ls} x={350} y={154} /><Sym s={l.as} x={420} y={222} /><Sym s={l.lw} x={132} y={190} /><Sym s={l.d} x={304} y={42} /><Sym s={l.laE} x={100} y={138} /></g>
+</svg>

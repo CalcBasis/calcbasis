@@ -1,0 +1,15 @@
+---
+/** Footing with inclined base, sloping ground and a horizontal force. Slots: V, H, b, d, eta, be, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A footing whose base is tilted, on ground that falls away to the right, with a vertical and a horizontal force.">
+  <Defs />
+  <path d="M10 90 H270 L430 150 V286 H10 Z" fill="#efe6d5" /><path d="M10 90 H196 M236 90 H270 L430 150" fill="none" stroke="#7d6b45" stroke-width="2" /><path d="M270 90 H420" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <path d="M130 156 H300 V210 L130 180 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="196" y="50" width="40" height="106" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M130 180 H296" stroke="#3a4a52" stroke-width="1" stroke-dasharray="5 4" />
+  <line x1="216" y1="6" x2="216" y2="46" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />{l.H && <g><line x1="134" y1="64" x2="192" y2="64" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.be && <g><path d="M360 92 A 90 90 0 0 1 354 121" marker-end="url(#ah)" /></g>}{l.eta && <g><path d="M262 181 A 132 132 0 0 1 260 202" marker-end="url(#ah)" /></g>}<path d="M126 180 H70" /><line x1="80" y1="92" x2="80" y2="178" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M130 186 V248 M300 214 V248" /><line x1="132" y1="242" x2="298" y2="242" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.d} x={52} y={142} /><Sym s={l.b} x={208} y={262} /><Sym s={l.eta} x={236} y={197} /><Sym s={l.be} x={366} y={112} /><Sym s={l.g} x={30} y={270} /></g><g class="sym load"><Sym s={l.V} x={226} y={24} /><Sym s={l.H} x={140} y={56} /></g>
+</svg>

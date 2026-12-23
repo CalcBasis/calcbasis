@@ -6,6 +6,7 @@ from calcbasis import CalcError, Param, Source
 
 GB50007_URL = "https://www.yuanlin8.com/guifan/jiegou/09463512.html"
 SCOPE = "Follows GB 50007-2011. GB 55003-2021 overrides it where the two differ; regional codes may set other values."
+SCOPE_FREE = "A method of soil mechanics that is not tied to one code. Regional codes may set other limits."
 NET = "Net pressure is the soil pressure without the part that the footing and the soil on it cause themselves."
 
 
@@ -30,6 +31,78 @@ def gb55003(section: str, note: str) -> Source:
         section=section,
         note=note + " Read from a public full-text copy with commentary (yuanlin8.com building code library).",
     )
+
+
+def _read(title: str, publisher: str, year: int, page: str):
+    def source(section: str, note: str) -> Source:
+        return Source(
+            title=title,
+            publisher=publisher,
+            license_status="method_cited",
+            year=year,
+            section=section,
+            url=page,
+            note=note + " Read from a public full-text copy.",
+        )
+
+    return source
+
+
+_LIBRARY = "https://www.yuanlin8.com/guifan/jiegou/"
+_MOHURD = "Ministry of Housing and Urban-Rural Development of the PRC"
+gb50135 = _read(
+    "GB 50135-2019, Standard for design of high-rising structures", _MOHURD, 2019, _LIBRARY + "718926fc17.html"
+)
+gb50011 = _read("GB 50011-2010 (2016), Code for seismic design of buildings", _MOHURD, 2016, _LIBRARY + "f4f8d279.html")
+jgj6 = _read(
+    "JGJ 6-2011, Technical code for tall building raft foundations and box foundations",
+    _MOHURD,
+    2011,
+    _LIBRARY + "607a5c2c.html",
+)
+jgj94 = _read("JGJ 94-2008, Technical code for building pile foundations", _MOHURD, 2008, _LIBRARY + "5e51c40d.html")
+jgj476 = _read(
+    "JGJ 476-2019, Technical standard for building engineering against uplift",
+    _MOHURD,
+    2019,
+    _LIBRARY + "f26c8653.html",
+)
+hk_foundations = _read(
+    "Code of Practice for Foundations 2017",
+    "Buildings Department, Hong Kong",
+    2017,
+    "https://www.bd.gov.hk/",
+)
+fhwa_soils = _read(
+    "FHWA NHI-06-089, Soils and Foundations Reference Manual, Volume II",
+    "Federal Highway Administration",
+    2006,
+    "https://rosap.ntl.bts.gov/view/dot/53656",
+)
+gec5 = _read(
+    "FHWA-IF-02-034, Geotechnical Engineering Circular No. 5, Evaluation of Soil and Rock Properties",
+    "Federal Highway Administration",
+    2002,
+    "https://rosap.ntl.bts.gov/view/dot/40554",
+)
+gec6 = _read(
+    "FHWA-SA-02-054, Geotechnical Engineering Circular No. 6, Shallow Foundations",
+    "Federal Highway Administration",
+    2002,
+    "https://rosap.ntl.bts.gov/view/dot/40555",
+)
+gec12 = _read(
+    "FHWA-NHI-16-009, Geotechnical Engineering Circular No. 12, Design and Construction of Driven Pile Foundations, Volume I",
+    "Federal Highway Administration",
+    2016,
+    "https://www.fhwa.dot.gov/engineering/geotech/",
+)
+is8009 = _read(
+    "IS 8009 (Part 1):1976, Code of practice for calculation of settlements of foundations, Part 1, Shallow foundations",
+    "Bureau of Indian Standards",
+    1976,
+    "https://law.resource.org/pub/in/bis/S03/is.8009.1.1976.pdf",
+)
 
 
 def positive(name: str, text: str, unit: str, symbol: str, required: bool = True, **more) -> Param:
