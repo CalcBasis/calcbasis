@@ -434,6 +434,152 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1103": {
+        "group": "machine-fatigue",
+        "slug": "m-1103-quenched-tempered-steels",
+        "guidance": (
+            "Use this for shafts, bolts and other machined parts of hardened and tempered steel. For "
+            "carburised gears take mechanical/M-1116, for strength from a measured hardness "
+            "mechanical/M-1102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1104": {
+        "group": "machine-fatigue",
+        "slug": "m-1104-cast-iron-steel",
+        "guidance": (
+            "Use this to look up grey, ductile or malleable iron and cast steel. For cast aluminium and "
+            "bronze take mechanical/M-1105. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1105": {
+        "group": "machine-fatigue",
+        "slug": "m-1105-cast-aluminium-bronze",
+        "guidance": (
+            "Use this for sand and gravity die castings of aluminium and for leaded tin bronze. For extruded "
+            "bars take mechanical/M-1117, for bearing linings mechanical/M-3316. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-1116": {
+        "group": "machine-fatigue",
+        "slug": "m-1116-case-hardening-steels",
+        "guidance": (
+            "Use this for the core of carburised gears, pins and shafts. For steels hardened right through "
+            "take mechanical/M-1103. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-1117": {
+        "group": "machine-fatigue",
+        "slug": "m-1117-wrought-aluminium-bars",
+        "guidance": (
+            "Use this for extruded bars, rods and sections. For castings take mechanical/M-1105. It is part "
+            "of the hosted service."
+        ),
+    },
+    "mechanical/M-3112": {
+        "group": "rolling-bearings",
+        "slug": "m-3112-reference-rating-life",
+        "guidance": (
+            "Use this when clearance, a tilted shaft or a combined load makes L_10 = (C/P)^p too rough. For "
+            "the plain rating life take mechanical/M-3101; for lubrication and cleanliness continue with "
+            "mechanical/M-3102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3115": {
+        "group": "rolling-bearings",
+        "slug": "m-3115-bearing-stiffness-matrix",
+        "guidance": (
+            "Use this to get the bearing stiffnesses for a shaft or rotor model, for example the supports in "
+            "mechanical/M-2108. For the load zone under a radial load alone mechanical/M-3113 is enough. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3310": {
+        "group": "plain-bearings",
+        "slug": "m-3310-pad-journal-bearing",
+        "guidance": (
+            "Use this for bearings with several pads or lobes, tilting or fixed, when stability, stiffness "
+            "and damping matter. For a plain round bearing take mechanical/M-3301 and mechanical/M-3309. It "
+            "is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3311": {
+        "group": "plain-bearings",
+        "slug": "m-3311-fixed-pad-thrust",
+        "guidance": (
+            "Use this for pads that are machined with a taper. For flat pads that tilt on pivots take "
+            "mechanical/M-3312. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3312": {
+        "group": "plain-bearings",
+        "slug": "m-3312-tilting-pad-thrust",
+        "guidance": (
+            "Use this for flat pads on point pivots. For pads that are machined with a taper take "
+            "mechanical/M-3311. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-3402": {
+        "group": "plain-bearings",
+        "slug": "m-3402-hydrostatic-journal-bearing",
+        "guidance": (
+            "Use this for journal bearings with recesses and an oil supply under pressure, such as machine "
+            "tool spindles. For flat hydrostatic pads take mechanical/M-3401, for bearings without recesses "
+            "mechanical/M-3301. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4401": {
+        "group": "cylindrical-gears",
+        "slug": "m-4401-scuffing-flash-temperature",
+        "guidance": (
+            "Use this to check fast or highly loaded gears for scuffing. For tooth root and flank strength "
+            "take mechanical/M-4212 and mechanical/M-4213, for the flash temperature of a single contact "
+            "mechanical/M-1419. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6315": {
+        "group": "chain-drives",
+        "slug": "m-6315-conveyor-chain-dimensions",
+        "guidance": (
+            "Use this for the dimensions of an ISO 1977 conveyor chain and its sprocket. For the pull in the "
+            "chain take mechanical/M-6313 first; for roller chains of drives take mechanical/M-6301. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-6409": {
+        "group": "ropes-hoists",
+        "slug": "m-6409-wire-rope-breaking-force",
+        "guidance": (
+            "Use this for the breaking force and mass of a rope by its construction, or to select a rope for "
+            "a pull and a safety factor. For the safety factor by mechanism group take mechanical/M-6401, "
+            "for sheaves and drums mechanical/M-6402. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6410": {
+        "group": "ropes-hoists",
+        "slug": "m-6410-lifting-shank-hook",
+        "guidance": (
+            "Use this to select a point hook with shank by load and steel grade. For ropes take "
+            "mechanical/M-6409, for eyebolts mechanical/M-6411. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-6411": {
+        "group": "ropes-hoists",
+        "slug": "m-6411-lifting-eyebolt-capacity",
+        "guidance": (
+            "Use this for collar eyebolts to IS 4190 with a straight pull, or a pair with sling legs up to "
+            "45° from the vertical. For hooks take mechanical/M-6410. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-8206": {
+        "group": "seals",
+        "slug": "m-8206-rotary-lip-seal",
+        "guidance": (
+            "Use this for the standard sizes of rotary shaft lip seals and for the shaft and housing "
+            "drawing. For O-rings take mechanical/M-8201, for the friction and heat of a lip seal "
+            "mechanical/M-8207. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1012": {
         "group": "fits-tolerances",
         "slug": "m-1012-vector-loop-monte-carlo",
