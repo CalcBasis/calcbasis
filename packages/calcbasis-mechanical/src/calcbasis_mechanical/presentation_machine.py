@@ -204,6 +204,14 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "C_ch": r"C_{ch}",
+    "P_ch": r"P_{ch}",
+    "d_sh": r"d_{sh}",
+    "α": r"\alpha",
+    "θ": r"\theta",
+    "ν": r"\nu",
+    "ν_40": r"\nu_{40}",
+    "ρ": r"\rho",
     "K_fG": r"K_{fG}",
     "K_fP": r"K_{fP}",
     "P_R1": r"P_{R1}",
@@ -5048,6 +5056,32 @@ MACHINE = {
             r"\text{along lines: } s_m = \frac{p_{bt} (\varepsilon_1^2 + \varepsilon_2^2)}{2 \varepsilon_{\alpha}}",
             r"\zeta = \mu H_v, \quad \eta = 1 - \zeta, \quad P_v = \zeta P",
             r"v_g = s_m (\omega_1 + \omega_2), \quad v_{gmax} = \max(\varepsilon_1, \varepsilon_2) \, p_{bt} (\omega_1 + \omega_2)",
+        ],
+    },
+    "mechanical/M-4408": {
+        "group": "cylindrical-gears",
+        "slug": "m-4408-gear-churning-loss",
+        "featured_case": "M-4408-P1",
+        "guidance": (
+            "Use this to see how much power a gear wastes when it runs through the oil in its box. The loss "
+            "heats the oil and grows fast with the speed and the depth. Put in the oil level at rest. If the "
+            "loss is high, a lower oil level or plates beside the gear help. The methods differ a lot, and a real "
+            "gearbox can lose several times the calculated value, so measure when the heat matters."
+        ),
+        "formulas_latex": [
+            r"C_{ch} = \tfrac{1}{2} \rho \omega^2 S_m R_p^3 C_m k_f, \quad P_{ch} = C_{ch} \omega",
+            r"S_m = R_p^2 (2 \theta - \sin 2 \theta) + D_p b \theta + \frac{2 b z \theta H_t}{\pi \cos\alpha \cos\beta}, \quad \cos\theta = 1 - \frac{h}{R_p}",
+            r"\gamma < 750: \; C_m = 0.239 \left(\frac{h}{D_p}\right)^{0.45} \left(\frac{V_0}{D_p^3}\right)^{0.1} Fr^{-0.6} \left(\frac{b}{R_p}\right)^{0.21}",
+            r"\gamma > 1250: \; C_m = 3.644 \left(\frac{h}{D_p}\right)^{0.1} \left(\frac{V_0}{D_p^3}\right)^{-0.35} Fr^{-0.88} \left(\frac{b}{D_p}\right)^{0.85}",
+            r"\gamma = \omega^2 (R_p b m_n)^{1/3} \text{ in m/s}^2, \quad Fr = \frac{\omega^2 R_p}{g}, \quad Re = \frac{\omega R_p b}{\nu}",
+            r"Re < 4000: \; 0.239 \to 1.366 \, Re^{-0.21}, \quad 3.644 \to 20.797 \, Re^{-0.21}",
+            r"Re < 6000: \; k_f = 2.17 \left(\frac{D_p}{H_f}\right)^{0.75} \left(\frac{J_a}{R_p}\right)^{0.383 D_p / H_f}",
+            r"Re > 9000: \; k_f = 0.76 \left(\frac{D_p}{H_f}\right)^{0.48} \left(\frac{J_a}{\sqrt{m_n b}}\right)^{0.548 D_p / H_f}",
+            r"\text{Part 1: } P_{ch} = \frac{f_g \nu n^3 D_a^{4.7}}{A_g 10^{26}} \left(1.474 D_a + \frac{7.37 \, b R_f}{\sqrt{\tan\beta}}\right) \text{ kW}, \; R_f = 7.93 - \frac{4.648}{m_t}",
+            r"\text{Part 2: } C_{ch} = \left(\frac{4 h_e}{3 h_c}\right)^{1.5} \frac{2 h_c}{l_h} C_1 e^{C_2 v_t / 10}, \quad C_2 = \frac{\Sigma h_e}{800} + 0.2",
+            r"C_1 = 0.063 \frac{\Sigma h_e}{10} + 0.0128 \left(\frac{b}{10}\right)^3, \quad l_h = \frac{2 L_G H_G}{L_G + H_G}",
+            r"P_S = 7.69 \cdot 10^{-6} \, d_{sh}^2 \, n \, i_S \quad \text{(Simrit)}",
+            r"P_S = [145 - 1.6 \theta + 350 \lg \lg(\nu_{40} + 0.8)] \cdot 10^{-7} \, d_{sh}^2 \, n \, i_S \quad \text{(Linke)}",
         ],
     },
     "mechanical/M-4411": {

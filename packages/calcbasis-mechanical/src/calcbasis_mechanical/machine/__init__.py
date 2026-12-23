@@ -188,6 +188,7 @@ from . import (  # noqa: F401
     m4404_gear_film,
     m4405_scuffing_risk,
     m4407_gear_mesh_efficiency,
+    m4408_gear_churning_loss,
     m4411_oil_jet_depth,
     m4412_mesh_frequency,
     m4501_bevel_geometry,

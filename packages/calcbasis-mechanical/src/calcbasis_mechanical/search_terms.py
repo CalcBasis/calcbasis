@@ -1242,6 +1242,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/M-6304": ("which roller chain size do I need", "要选多大的滚子链"),
     "mechanical/M-6305": ("can a number 40 chain carry", "号链条在 1800 转时能传"),
     "mechanical/M-6309": ("chain drive need an oil bath", "链条传动用滴油还是油浴"),
+    "mechanical/M-4408": ("a gear lose running in an oil bath", "齿轮浸在油里转动会损失"),
     "mechanical/M-2103": ("扭多少度",),
     "mechanical/M-2104": ("fan shaft", "风机转子", "轴会不会共振"),
     "mechanical/M-2105": ("several gears on a shaft", "轴上多个齿轮", "轴上多个圆盘"),

@@ -2478,6 +2478,7 @@ def test_published_slugs_never_change():
         "mechanical/M-4404": "m-4404-gear-oil-film",
         "mechanical/M-4405": "m-4405-gear-scuffing-risk",
         "mechanical/M-4407": "m-4407-gear-mesh-efficiency",
+        "mechanical/M-4408": "m-4408-gear-churning-loss",
         "mechanical/M-4411": "m-4411-oil-jet-depth",
         "mechanical/M-4412": "m-4412-gear-mesh-frequency",
         "mechanical/M-4501": "m-4501-bevel-gear-geometry",
