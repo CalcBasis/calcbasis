@@ -1,0 +1,239 @@
+calculation: mechanical/A-6108
+cases:
+- id: A-6108-V1
+  title: Steel pin of 30 mm
+  kind: hand_calculation
+  source: M = 100·(24 + 4 + 20)/8 = 0.6 kN·m; plate 20 mm governs bearing.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    diameter:
+      value: 30.0
+      unit: mm
+    middle_thickness:
+      value: 20.0
+      unit: mm
+    outer_thickness:
+      value: 12.0
+      unit: mm
+    gap:
+      value: 1.0
+      unit: mm
+    pin_proof_strength:
+      value: 400.0
+      unit: MPa
+    pin_strength:
+      value: 600.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 203.575204
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_resistance:
+        value: 204.545455
+        unit: kN
+        rel_tol: 1.0e-06
+      bending_resistance:
+        value: 1.44584662
+        unit: kN*m
+        rel_tol: 1.0e-06
+      pin_moment:
+        value: 0.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      interaction:
+        value: 0.232533892
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6108-V2
+  title: Pin that comes out again
+  kind: hand_calculation
+  source: Hole 30.5 mm, 40 kN in service; E_m = 105 GPa.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    diameter:
+      value: 30.0
+      unit: mm
+    middle_thickness:
+      value: 20.0
+      unit: mm
+    outer_thickness:
+      value: 12.0
+      unit: mm
+    gap:
+      value: 1.0
+      unit: mm
+    pin_proof_strength:
+      value: 400.0
+      unit: MPa
+    pin_strength:
+      value: 600.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    hole_diameter:
+      value: 30.5
+      unit: mm
+    end_length:
+      value: 40.0
+      unit: mm
+    side_width:
+      value: 30.0
+      unit: mm
+    replaceable: 'yes'
+    service_force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      end_needed:
+        value: 26.9333333
+        unit: mm
+        rel_tol: 1.0e-06
+      side_needed:
+        value: 16.7666667
+        unit: mm
+        rel_tol: 1.0e-06
+      contact_stress:
+        value: 201.86493
+        unit: MPa
+        rel_tol: 1.0e-06
+      service_ratio:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6108-V3
+  title: Contact stress by Hertz
+  kind: cross_check
+  source: 'Cylinder in a slightly larger groove: 0.418·√(F·E_m/(t·R)), 1/R = 1/15 − 1/15.25. The code writes (d_0
+    − d)/d² in place of (d_0 − d)/(d_0·d).'
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    diameter:
+      value: 30.0
+      unit: mm
+    middle_thickness:
+      value: 20.0
+      unit: mm
+    outer_thickness:
+      value: 12.0
+      unit: mm
+    gap:
+      value: 1.0
+      unit: mm
+    pin_proof_strength:
+      value: 400.0
+      unit: MPa
+    pin_strength:
+      value: 600.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    hole_diameter:
+      value: 30.5
+      unit: mm
+    replaceable: 'yes'
+    service_force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      contact_stress:
+        value: 200.251318
+        unit: MPa
+        rel_tol: 0.012
+- id: A-6108-B1
+  title: No clearance
+  kind: boundary
+  source: No contact stress by the formula.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    diameter:
+      value: 30.0
+      unit: mm
+    middle_thickness:
+      value: 20.0
+      unit: mm
+    outer_thickness:
+      value: 12.0
+      unit: mm
+    gap:
+      value: 1.0
+      unit: mm
+    pin_proof_strength:
+      value: 400.0
+      unit: MPa
+    pin_strength:
+      value: 600.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    hole_diameter:
+      value: 30.0
+      unit: mm
+    replaceable: 'yes'
+    service_force:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      contact_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: A-6108-R1
+  title: Hole smaller than the pin
+  kind: reject
+  source: 29 mm.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    diameter:
+      value: 30.0
+      unit: mm
+    middle_thickness:
+      value: 20.0
+      unit: mm
+    outer_thickness:
+      value: 12.0
+      unit: mm
+    gap:
+      value: 1.0
+      unit: mm
+    pin_proof_strength:
+      value: 400.0
+      unit: MPa
+    pin_strength:
+      value: 600.0
+      unit: MPa
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    hole_diameter:
+      value: 29.0
+      unit: mm
+    replaceable: 'yes'
+    service_force:
+      value: 40.0
+      unit: kN
+  expect_error: invalid_value

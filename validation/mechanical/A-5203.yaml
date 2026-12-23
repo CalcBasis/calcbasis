@@ -1,0 +1,246 @@
+calculation: mechanical/A-5203
+cases:
+- id: A-5203-V1
+  title: Stiffeners at the supports only
+  kind: hand_calculation
+  source: 'h/t = 150: λ_w = 0.35·150·0.05976 = 3.1375; ρ_v = 2.3/4.7975.'
+  inputs:
+    shear:
+      value: 150.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    end_post: rigid
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 3.1374751
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.479418851
+        unit: '1'
+        rel_tol: 1.0e-06
+      web_resistance:
+        value: 603.911133
+        unit: kN
+        rel_tol: 1.0e-06
+      buckling_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5203-V2
+  title: Stiffeners every 1.5 m, with the flanges
+  kind: hand_calculation
+  source: k_τ = 5.34 + 4·0.64 = 7.9; the flanges add tension field action.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    end_post: rigid
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+    flange_moment:
+      value: 1100.0
+      unit: kN*m
+    moment:
+      value: 400.0
+      unit: kN*m
+    flange_width:
+      value: 300.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_coefficient:
+        value: 7.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 2.58335278
+        unit: '1'
+        rel_tol: 1.0e-06
+      anchor_length:
+        value: 158.671875
+        unit: mm
+        rel_tol: 1.0e-06
+      flange_resistance:
+        value: 83.8986691
+        unit: kN
+        rel_tol: 1.0e-06
+      resistance:
+        value: 766.672121
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5203-V3
+  title: One stiffener along the web
+  kind: hand_calculation
+  source: A third of I_st = 2·10⁶ mm⁴ counts; the lower sub-panel of 900 mm is checked too.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    end_post: non_rigid
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+    lengthwise_stiffeners:
+      value: 1
+      unit: '1'
+    stiffener_inertia:
+      value: 2000000.0
+      unit: mm**4
+    subpanel_depth:
+      value: 900.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_coefficient:
+        value: 10.5176944
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 2.23891182
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_factor:
+        value: 0.370715807
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5203-V4
+  title: Three stiffeners in a long panel
+  kind: hand_calculation
+  source: 'a/b_w = 3: 5.34 + 4/9 plus the stiffener part.'
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    end_post: rigid
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    stiffener_spacing:
+      value: 3600.0
+      unit: mm
+    lengthwise_stiffeners:
+      value: 3
+      unit: '1'
+    stiffener_inertia:
+      value: 9000000.0
+      unit: mm**4
+    subpanel_depth:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_coefficient:
+        value: 9.34711757
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5203-B1
+  title: Web at the limit of the buckling check
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, 6.7.4.1(2): ρ_v = η there.'
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    web_depth:
+      value: 286.85486624
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    end_post: rigid
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 1.106
+        unit: '1'
+        rel_tol: 0.002
+      buckling_check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-5203-R1
+  title: Stiffeners along but none across
+  kind: reject
+  source: The code asks for both.
+  inputs:
+    shear:
+      value: 100.0
+      unit: kN
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    end_post: rigid
+    web_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 290.0
+      unit: MPa
+    lengthwise_stiffeners:
+      value: 1
+      unit: '1'
+  expect_error: invalid_value

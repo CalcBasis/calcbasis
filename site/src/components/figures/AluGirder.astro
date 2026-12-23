@@ -1,0 +1,17 @@
+---
+/** Plate girder from the side with stiffeners across its web, and its section. Slots: a (stiffener spacing), hw, tw, bf, tf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="Left, a deep girder from the side with upright stiffeners on its thin web and slanting folds between them. Right, its section with the depth and the thickness of the web.">
+  <Defs />
+  <path d="M56 206 L140 60 M86 206 L150 96 M46 164 L106 60 M172 206 L256 60 M202 206 L266 96 M162 164 L222 60" stroke="#9aa7ac" stroke-width="2" stroke-dasharray="7 5" fill="none" />
+  <path d="M24 52 V212 M288 52 V212" stroke="#14232b" stroke-width="1.5" /><rect x="36" y="52" width="8" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="152" y="52" width="8" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="268" y="52" width="8" height="160" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="24" y="40" width="264" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="24" y="212" width="264" height="12" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <path d="M336 40 H426 V52 H384 V212 H426 V224 H336 V212 H378 V52 H336 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M312 52 H332 M312 212 H332" />{l.a && <><path d="M156 228 V256 M272 228 V256" /><line x1="158" y1="248" x2="270" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></>}<line x1="320" y1="54" x2="320" y2="210" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="356" y1="140" x2="377" y2="140" marker-end="url(#ah)" /><line x1="408" y1="140" x2="385" y2="140" marker-end="url(#ah)" />{l.bf && <><path d="M336 36 V14 M426 36 V14" /><line x1="338" y1="22" x2="424" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /></>}{l.tf && <><path d="M430 40 H446 M430 52 H446" /><line x1="440" y1="20" x2="440" y2="39" marker-end="url(#ah)" /><line x1="440" y1="72" x2="440" y2="53" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.a} x={214} y={266} anchor="middle" /><Sym s={l.hw} x={314} y={136} anchor="end" /><Sym s={l.tw} x={396} y={132} /><Sym s={l.bf} x={381} y={14} anchor="middle" /><Sym s={l.tf} x={440} y={90} anchor="middle" /></g>
+</svg>

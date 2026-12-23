@@ -1,0 +1,188 @@
+calculation: mechanical/A-5204
+cases:
+- id: A-5204-V1
+  title: Stiffener 200 mm below the flange
+  kind: hand_calculation
+  source: γ_s = 10.9·2·10⁶/(1200·512) = 35.5; k_F = 7.28 + 0.515·√γ_s.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+    stiffener_distance:
+      value: 200.0
+      unit: mm
+    stiffener_inertia:
+      value: 2000000.0
+      unit: mm**4
+    flange_width:
+      value: 300.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffener_size:
+        value: 35.4817708
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_factor:
+        value: 10.3496643
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 278.198975
+        unit: kN
+        rel_tol: 1.0e-06
+      loaded_length:
+        value: 515.94041
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 243.539748
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5204-V2
+  title: Very stiff stiffener
+  kind: hand_calculation
+  source: γ_s is capped at 13·1.25³ + 210·0.05 = 35.89.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+    stiffener_distance:
+      value: 300.0
+      unit: mm
+    stiffener_inertia:
+      value: 20000000.0
+      unit: mm**4
+    flange_width:
+      value: 300.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffener_size:
+        value: 35.890625
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 268.074398
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5204-B1
+  title: Stiffener at 5 % of the depth
+  kind: boundary
+  source: Lowest place that the formula covers. There it lowers k_F a little.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+    stiffener_distance:
+      value: 60.0
+      unit: mm
+    stiffener_inertia:
+      value: 2000000.0
+      unit: mm**4
+    flange_width:
+      value: 300.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 7.3252706
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 204.88896
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-5204-R1
+  title: Stiffener in the middle
+  kind: reject
+  source: b_1/h_w = 0.5.
+  inputs:
+    force:
+      value: 100.0
+      unit: kN
+    bearing_length:
+      value: 100.0
+      unit: mm
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    stiffener_spacing:
+      value: 1500.0
+      unit: mm
+    stiffener_distance:
+      value: 600.0
+      unit: mm
+    stiffener_inertia:
+      value: 2000000.0
+      unit: mm**4
+    flange_width:
+      value: 300.0
+      unit: mm
+    flange_thickness:
+      value: 15.0
+      unit: mm
+    web_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope

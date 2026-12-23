@@ -1,0 +1,170 @@
+calculation: mechanical/A-4105
+cases:
+- id: A-4105-V1
+  title: Unequal end moments
+  kind: cross_check
+  source: The place where N/(χ·ω_x·N_Rd) + M/M_Rd is largest, found by trying 300 000 points.
+  inputs:
+    reduction_factor:
+      value: 0.5
+      unit: '1'
+    length:
+      value: 3000.0
+      unit: mm
+    larger_moment:
+      value: 10.0
+      unit: kN*m
+    smaller_moment:
+      value: 2.0
+      unit: kN*m
+    moment_resistance:
+      value: 40.0
+      unit: kN*m
+    force:
+      value: 100.0
+      unit: kN
+    axial_resistance:
+      value: 300.0
+      unit: kN
+    lateral_factor:
+      value: 0.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      section_distance:
+        value: 1316.49
+        unit: mm
+        rel_tol: 0.0001
+      column_factor:
+        value: 1.00928957
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_reduction:
+        value: 0.504644784
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_section_factor:
+        value: 1.00555311
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_moment:
+        value: 6.48936
+        unit: kN*m
+        rel_tol: 0.0001
+- id: A-4105-V2
+  title: Section at a quarter of the length
+  kind: hand_calculation
+  source: sin 45° = 0.70711.
+  inputs:
+    reduction_factor:
+      value: 0.4
+      unit: '1'
+    length:
+      value: 3000.0
+      unit: mm
+    section_place:
+      value: 750.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      column_factor:
+        value: 1.21320344
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_distance:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-4105-V3
+  title: Large moment at one end
+  kind: hand_calculation
+  source: '30/40·300/50 = 4.5 is above π·(1/0.5 − 1) = 3.14: the end governs, ω_x = 1/χ.'
+  inputs:
+    reduction_factor:
+      value: 0.5
+      unit: '1'
+    length:
+      value: 3000.0
+      unit: mm
+    larger_moment:
+      value: 30.0
+      unit: kN*m
+    moment_resistance:
+      value: 40.0
+      unit: kN*m
+    force:
+      value: 50.0
+      unit: kN
+    axial_resistance:
+      value: 300.0
+      unit: kN
+  expect:
+    warnings:
+    - end_governs
+    results:
+      column_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-4105-B1
+  title: Equal end moments
+  kind: boundary
+  source: 'The middle: ω_x = 1.'
+  inputs:
+    reduction_factor:
+      value: 0.5
+      unit: '1'
+    length:
+      value: 3000.0
+      unit: mm
+    larger_moment:
+      value: 10.0
+      unit: kN*m
+    smaller_moment:
+      value: 10.0
+      unit: kN*m
+    moment_resistance:
+      value: 40.0
+      unit: kN*m
+    force:
+      value: 100.0
+      unit: kN
+    axial_resistance:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      section_distance:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4105-R1
+  title: Section outside the member
+  kind: reject
+  source: 4 m on 3 m.
+  inputs:
+    reduction_factor:
+      value: 0.5
+      unit: '1'
+    length:
+      value: 3000.0
+      unit: mm
+    section_place:
+      value: 4000.0
+      unit: mm
+  expect_error: invalid_value

@@ -8,7 +8,7 @@ from math import pi, sin, sqrt
 
 from calcbasis import Source
 
-from ._gb50429 import EPS, bad, choice, load, need, outside, passes, positive  # noqa: F401  (re-exported)
+from ._gb50429 import EPS, POISSON, bad, choice, load, need, outside, passes, positive  # noqa: F401  (re-exported)
 
 YOUNG, SHEAR = 70000.0, 27000.0  # 3.2.5, MPa
 
@@ -245,3 +245,23 @@ def moment_ratios(v):
     if weak > 0.0:
         weak /= need(v, "moment_resistance_z", "A moment about the z axis")
     return v["moment_y"] / v["moment_resistance_y"], weak
+
+
+def shear_coefficient(length, depth):
+    """Shear buckling coefficient of (6.127) and (6.128) without lengthwise stiffeners."""
+    share = (depth / length) ** 2
+    return 5.34 + 4.0 * share if length >= depth else 4.0 + 5.34 * share
+
+
+def web_eta(proof, ultimate):
+    """eta of table 6.13."""
+    return min(1.2, 0.7 + 0.35 * ultimate / proof)
+
+
+def shear_reduction(slenderness, eta, rigid):
+    """rho_v of table 6.13."""
+    if slenderness <= 0.83 / eta:
+        return eta
+    if rigid and slenderness >= 0.937:
+        return 2.3 / (1.66 + slenderness)
+    return 0.83 / slenderness
