@@ -1829,7 +1829,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/M-3201`](#mechanicalm-3201) | Rolling bearing friction torque, power loss and temperature | `open` | available | 1.0.0 | 13 |
 | [`mechanical/M-3203`](#mechanicalm-3203) | Friction moment of a deep groove ball bearing (SKF model) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/M-3205`](#mechanicalm-3205) | Thermal reference speed of a radial bearing | `open` | available | 1.0.0 | 8 |
-| [`mechanical/M-3206`](#mechanicalm-3206) | Thermally permissible speed of a radial bearing | `open` | available | 1.0.0 | 13 |
+| [`mechanical/M-3206`](#mechanicalm-3206) | Thermally permissible speed of a radial bearing | `open` | available | 1.0.0 | 14 |
 | [`mechanical/M-3207`](#mechanicalm-3207) | Limiting speed of a rolling bearing and speed factor | `open` | available | 1.0.0 | 12 |
 | [`mechanical/M-3208`](#mechanicalm-3208) | Grease life of a rolling bearing | `open` | available | 1.0.0 | 9 |
 | [`mechanical/M-3209`](#mechanicalm-3209) | Grease quantity for a rolling bearing | `open` | available | 1.0.0 | 7 |
@@ -113477,7 +113477,7 @@ When to use: Use this to see how fast a bearing may turn before it gets too hot.
 - Engineering Calculator for Frictional Moment, Reference Speed, and Thermal Permissible Speed (NSK (knowledge base, read in December 2026)). Status: cite_only. Friction torque, reference conditions of ISO 15312:2003, heat balance and heat flow density with the exponent −0.34. <https://www.nsk.com/engineering/knowledge-base/brgcalc-frictional-oment-reference-speed-thermal-permissible-speed>
 - Bearing friction and thermal speeds (Axomek (guide, read in December 2026)). Status: cite_only. K_L·f_n^(5/3) + K_P·f_n = 1 and a full example after DIN 732 and ISO 15312. <https://axomek.com/guides/theory/bearing-friction/>
 
-**Verification**: 13 cases (2 cross_check, 2 hand_calculation, 5 published, 4 reject), in [`validation/mechanical/M-3206.yaml`](validation/mechanical/M-3206.yaml).
+**Verification**: 14 cases (1 boundary, 2 cross_check, 2 hand_calculation, 5 published, 4 reject), in [`validation/mechanical/M-3206.yaml`](validation/mechanical/M-3206.yaml).
 
 Related: `mechanical/M-3205`, `mechanical/M-3207`, `mechanical/M-3201`, `mechanical/M-3203`
 

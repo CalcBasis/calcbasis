@@ -428,6 +428,58 @@ cases:
         value: 10341.1822
         unit: rpm
         rel_tol: 1.0e-06
+- id: M-3206-B1
+  title: Seats at the size where the heat flow density starts to fall, speed at its limit
+  kind: boundary
+  source: Up to 50 000 mm² the density is 0.016 W/mm² for 50 K, so 800 W go through the seats. At 1500 rpm this is a torque
+    of 5093 N·mm; 3017 N·mm come from the oil, and the load is chosen for the rest.
+  inputs:
+    bore:
+      value: 200
+      unit: mm
+    outside_diameter:
+      value: 300
+      unit: mm
+    width:
+      value: 32
+      unit: mm
+    seat_area:
+      value: 50000
+      unit: mm**2
+    load:
+      value: 27.67738469
+      unit: kN
+    load_factor:
+      value: 0.0003
+      unit: '1'
+    viscosity:
+      value: 20
+      unit: mm**2/s
+    base_factor:
+      value: 2
+      unit: '1'
+    speed:
+      value: 1499.999
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      permissible_speed:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      total_heat_flow:
+        value: 800.0
+        unit: W
+        rel_tol: 1.0e-06
+      heat_transfer_used:
+        value: 320.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
 - id: M-3206-R1
   title: Bearing not hotter than the room
   kind: reject
