@@ -9822,4 +9822,23 @@ STEEL = {
             r"\delta = \frac{5 M L^2}{48 E I_{eff}}, \quad E = 203000\ \text{MPa}",
         ],
     },
+    "mechanical/G-7161": {
+        "group": "steel-cold-formed",
+        "slug": "g-7161-global-buckling-holes",
+        "featured_case": "G-7161-V1",
+        "guidance": (
+            "Use this for studs and joists with punched web holes, before mechanical/G-7155 or mechanical/G-7156. Take the gross and net section properties from a section program. For a member without holes enter a hole length of zero and the gross values twice."
+        ),
+        "formulas_latex": [
+            r"X_{avg} = X_g \left( 1 - \frac{L_{net}}{L} \right) + X_n \frac{L_{net}}{L} \quad (X = A, I_x, I_y, J, x_o, y_o)",
+            r"r_o^2 = x_o^2 + y_o^2 + \frac{I_{x,avg} + I_{y,avg}}{A_{avg}}",
+            r"\sigma_{ex} = \frac{\pi^2 E I_{x,avg}}{A_g (KL_x)^2}, \quad \sigma_{ey} = \frac{\pi^2 E I_{y,avg}}{A_g (KL_y)^2}",
+            r"\sigma_t = \frac{1}{A_g r_o^2} \left[ G J_{avg} + \frac{\pi^2 E C_{wn}}{(KL_t)^2} \right]",
+            r"D = (F - \sigma_{ex})(F - \sigma_{ey})(F - \sigma_t)",
+            r"D - F^2 (F - \sigma_{ey}) \frac{x_o^2}{r_o^2} - F^2 (F - \sigma_{ex}) \frac{y_o^2}{r_o^2} = 0",
+            r"P_{cre} = A_g F_{cre}, \quad F_{cre} = \text{smallest root } F",
+            r"M_{cre} = C_s C_b \frac{\pi}{KL_y} \sqrt{E I_{y,avg} \left[ G J_{avg} + \frac{\pi^2 E C_{wn}}{(KL_t)^2} \right]}",
+            r"C_s = 1\ \text{(C, I, box)},\ 0.5\ \text{(Z)}, \quad C_{wn} = 0\ \text{(box)}",
+        ],
+    },
 }

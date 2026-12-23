@@ -365,6 +365,7 @@ from . import (  # noqa: F401
     g7158_intermediate_stiffener_width,
     g7159_flange_curling,
     g7160_cold_formed_deflection_dsm,
+    g7161_global_buckling_with_holes,
     g7201_gb_cold_formed_effective_width,
     g7202_gb_cold_formed_beam,
     g7203_gb_cold_formed_beam_column,
