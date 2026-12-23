@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,413** in total: 2,119 open source, 294 closed source in the hosted service |
-| **Verification cases** | **14,321**: 1,053 from published literature, 6,427 hand calculations, 491 cross-checks, 2,720 boundary and 3,630 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **2,427** in total: 2,133 open source, 294 closed source in the hosted service |
+| **Verification cases** | **14,401**: 1,060 from published literature, 6,462 hand calculations, 493 cross-checks, 2,741 boundary and 3,645 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Nine areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Ten areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -215,6 +215,24 @@ tolerances and uplift, and silo wall pressure by Janssen (IS 9178). Bottom plate
 ladders, anchor straps, storage spheres, dike volume and tank spacing (29 CFR 1910.106), small tanks to UL 142, and buried
 tanks against floating. Cheapest diameter and height, cycle life of hot tank bottoms (API 650, Appendix M),
 automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 1991-4).
+
+</details>
+
+<details>
+<summary><b>🪝 Cranes</b> · 14 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 6 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 3 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 5 |
+
+Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
+the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
+proportions, deflection and camber of box girders (IS 807), outrigger loads and pads, stability of fixed cranes (ISO 4304)
+and mobile cranes (ISO 4305), and rail clamps against the wind.
 
 </details>
 
@@ -528,7 +546,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,119 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,133 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

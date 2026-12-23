@@ -1,0 +1,149 @@
+calculation: mechanical/K-1401
+cases:
+- id: K-1401-V1
+  title: Usual crane, 10 t on the hook
+  kind: published
+  source: 'ISO 4302:1981, table 1 and 3.1: 20 m/s, 0.25 kPa and 3 % of m·g.'
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      wind_speed_used:
+        value: 20.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 250.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      least_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      swing_angle:
+        value: 1.7522166
+        unit: deg
+        rel_tol: 1.0e-06
+- id: K-1401-V2
+  title: Large light box
+  kind: hand_calculation
+  source: 30 m² · 250 Pa · 1.2 = 9 kN is above 3 kN.
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    load_area:
+      value: 30.0
+      unit: m**2
+  expect:
+    warnings:
+    - large_load_area
+    results:
+      area_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_force:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      speed_limit:
+        value: 11.6594789
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: K-1401-V3
+  title: Unloader in strong wind
+  kind: published
+  source: 'ISO 4302:1981, table 1: 28.5 m/s, 0.50 kPa and 6 %.'
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    crane_type: high_wind
+  expect:
+    no_warnings: true
+    results:
+      wind_speed_used:
+        value: 28.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 500.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      least_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1401-V4
+  title: 'Other wind speed: 9 m/s'
+  kind: hand_calculation
+  source: 0.613·81 = 49.653 Pa.
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    wind_speed:
+      value: 9.0
+      unit: m/s
+    load_area:
+      value: 20.0
+      unit: m**2
+    crane_type: light_wind
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 49.653
+        unit: Pa
+        rel_tol: 1.0e-06
+      area_force:
+        value: 1.191672
+        unit: kN
+        rel_tol: 1.0e-06
+      least_force:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+      load_force:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1401-B1
+  title: Area force equal to the least force
+  kind: boundary
+  source: 3000 N / (250·1.2) = 10 m².
+  inputs:
+    load_mass:
+      value: 10.0
+      unit: t
+    load_area:
+      value: 10.0
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      area_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_force:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1401-R1
+  title: Area without a mass
+  kind: reject
+  source: The least force needs the mass.
+  inputs:
+    load_area:
+      value: 10.0
+      unit: m**2
+  expect_error: missing_input
