@@ -50,6 +50,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b_haz' },
     caption: 'The hatched metal is softened by the heat of the weld. It reaches the same distance in every direction.',
   },
+  'mechanical/A-1207': {
+    figure: 'alu-haz', title: 'Soft zone beside a weld',
+    labels: { b: 'b_haz' },
+    caption: 'The metal beside the weld has lost part of its strength. Count this width in each plate that the heat enters.',
+  },
   'mechanical/A-1208': {
     figure: 'alu-weld-section', title: 'Soft zones in the section',
     labels: { h: 'h', yc: 'y_c', yi: 'y_i', hi: 'h_i', bi: 'b_i' },
@@ -64,6 +69,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-channel', title: 'Shear centre of a channel',
     labels: { e: 'e' },
     caption: 'The shear centre S lies behind the web, away from the centroid O. A load through S bends the beam without twisting it.',
+  },
+  'mechanical/A-1405': {
+    figure: 'alu-ribs', title: 'Lip on a flange',
+    labels: { b: 'b', c: 'c', t: 't' },
+    caption: 'The lip on the left holds the free edge of the flange if it is large enough. A rib as on the right is not covered here.',
   },
   'mechanical/A-1501': {
     figure: 'alu-plates', title: 'Width and thickness of a plate',
@@ -105,10 +115,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', t: 't' },
     caption: 'The outstand is held along one edge and buckles much earlier than a part held along both.',
   },
+  'mechanical/A-1611': {
+    figure: 'alu-plates', title: 'Flat parts of a section',
+    labels: { b: 'b', t: 't' },
+    caption: 'A part with a free edge buckles much earlier than a part held along both edges.',
+  },
   'mechanical/A-1614': {
     figure: 'alu-shell', title: 'Tube pressed along its axis',
     labels: { r: 'R', t: 't', sx: 'f' },
     caption: 'A thin wall folds into small dents before the metal yields.',
+  },
+  'mechanical/A-2004': {
+    figure: 'alu-stagger', title: 'Zigzag line through staggered holes',
+    labels: { d: 'd', p: 'g', s: 's' },
+    caption: 'The plate tears along the line with the largest deduction.',
   },
   'mechanical/A-2006': {
     figure: 'alu-stagger', title: 'Zigzag line through staggered holes',
@@ -150,6 +170,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', t: 't' },
     caption: 'When the thin flange has buckled, the whole column loses stiffness.',
   },
+  'mechanical/A-2401': {
+    figure: 'column-buckling', title: 'Strut between its supports',
+    labels: { Le: 'l', N: 'P' },
+    caption: 'The strut bends out sideways between the points that hold it.',
+  },
   'mechanical/A-2501': {
     figure: 'alu-built-up', title: 'Built-up columns',
     labels: { N: 'N_Ed', h0: 'h_0', a: 'a' },
@@ -159,6 +184,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-built-up', title: 'Built-up columns',
     labels: { N: 'N_Ed', h0: 'h_0', a: 'a' },
     caption: 'This calculation is for the battened column on the right. Its chords bend between the plates.',
+  },
+  'mechanical/A-2504': {
+    figure: 'alu-built-up', title: 'Struts made of two parts',
+    labels: { N: 'P', h0: 'a', a: 'd' },
+    caption: 'Bars or plates join the two parts, so that they work as one strut.',
   },
   'mechanical/A-3003': {
     figure: 'alu-load-height', title: 'Height of the load',
@@ -205,6 +235,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'b', c: 'b_L', t: 't' },
     caption: 'The lip on the left holds the free edge of the flange if it is large enough. A rib as on the right is not covered here.',
   },
+  'mechanical/A-3302': {
+    figure: 'alu-load-height', title: 'Height of the load',
+    labels: { zg: 'y_l' },
+    caption: 'A load above the shear centre pushes the beam over when it starts to move sideways.',
+  },
   'mechanical/A-3401': {
     figure: 'built-up-beam', title: 'Shear in the web',
     labels: { V: 'V', Q: 'S' },
@@ -225,10 +260,20 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { r: 'R', t: 't', l: 'L_t' },
     caption: 'The length runs between rings or end plates that keep the tube round.',
   },
+  'mechanical/A-3407': {
+    figure: 'alu-girder', title: 'Plate in shear',
+    labels: { a: 'b', hw: 'd', tw: 't' },
+    caption: 'Each panel can buckle in slanted waves. The shorter side counts.',
+  },
   'mechanical/A-3501': {
     figure: 'alu-web-load', title: 'Web under a point load',
     labels: { F: 'F_Ed', ss: 's_s', hw: 'h_w', tw: 't_w', tf: 't_f', bf: 'b_f' },
     caption: 'The flange spreads the force into the web. A thin web folds sideways below it.',
+  },
+  'mechanical/A-3504': {
+    figure: 'alu-web-load', title: 'Web under a point load',
+    labels: { F: 'R', ss: 'b_s', hw: 'd', tw: 't', tf: 't_o' },
+    caption: 'The load spreads into the web over the stiff bearing and half the depth of the beam.',
   },
   'mechanical/A-3603': {
     figure: 'alu-shell', title: 'Round tube in torsion',
@@ -254,6 +299,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'column-buckling', title: 'Member in compression and bending',
     labels: { N: 'N_Ed' },
     caption: 'The axial force acts on the bent member and raises the moment.',
+  },
+  'mechanical/A-4303': {
+    figure: 'alu-plate-stress', title: 'Stress across the plate',
+    labels: { b: 'd', hi: 'f_1', t: 't' },
+    caption: 'Enter the largest compressive stress and its ratio to the stress at the other edge.',
   },
   'mechanical/A-5001': {
     figure: 'alu-plates', title: 'Plates held along one or two edges',
@@ -290,6 +340,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { a: 'a', hw: 'b_w', tw: 't_w' },
     caption: 'The pressed flange pushes on the web as the girder bends. Stiffeners hold the web straight.',
   },
+  'mechanical/A-5208': {
+    figure: 'alu-girder', title: 'Girder web with upright stiffeners',
+    labels: { a: 'b', hw: 'd', tw: 't' },
+    caption: 'The stiffeners split the thin web into shorter panels.',
+  },
   'mechanical/A-5301': {
     figure: 'alu-girder', title: 'Stiffeners across the web',
     labels: { a: 'a', hw: 'h_w', tw: 't_w' },
@@ -298,6 +353,11 @@ export const FIGURES: Record<string, FigureSpec> = {
   'mechanical/A-5302': {
     figure: 'alu-girder', title: 'Upright stiffeners',
     labels: { a: 's', hw: 'h' },
+    caption: 'The stiffener must be stiff enough to keep the web straight along its line.',
+  },
+  'mechanical/A-5304': {
+    figure: 'alu-girder', title: 'Upright stiffeners',
+    labels: { a: 'b', hw: 'd', tw: 't' },
     caption: 'The stiffener must be stiff enough to keep the web straight along its line.',
   },
   'mechanical/A-6001': {
@@ -360,6 +420,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { d: 'D_h', p: 'g', s: 's' },
     caption: 'The plate tears along the line with the smallest net width.',
   },
+  'mechanical/A-6301': {
+    figure: 'lap-shear', title: 'Bolt or rivet in single shear',
+    labels: { F: 'V', d: 'd', t: 't' },
+    caption: 'The fastener can shear off, or its shank can crush the plate.',
+  },
+  'mechanical/A-6302': {
+    figure: 'hole-pattern', title: 'Distances of the holes',
+    labels: { e1: 'e', p1: 's', d0: 'd_h' },
+    caption: 'The force acts along the row. The edge distance runs from the centre of the hole.',
+  },
   'mechanical/A-6401': {
     figure: 'butt-weld', title: 'Forces on the butt weld',
     labels: { t: 't', L: 'L', N: 'N', V: 'V', M: 'M' },
@@ -389,6 +459,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-haz', title: 'Where the soft metal can break',
     labels: { leg: 'g', N: 'N_Ed' },
     caption: 'The soft metal can break through the plate at the weld toe or along the leg of the weld.',
+  },
+  'mechanical/A-6410': {
+    figure: 'fillet-section', title: 'Leg of the fillet weld',
+    labels: { leg: 'z' },
+    caption: 'The leg sets the throat of the weld and the length of soft metal beside it.',
   },
   'mechanical/A-7001': {
     figure: 'alu-sn', title: 'Fatigue strength curve',

@@ -1,0 +1,359 @@
+calculation: mechanical/A-1611
+cases:
+- id: A-1611-V1
+  title: Web of a strut
+  kind: hand_calculation
+  source: 1.6·30 = 48, on the straight line.
+  inputs:
+    part: web_uniform
+    width:
+      value: 120.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    stress:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 102.955211
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.971296152
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1611-V2
+  title: Slender outstanding flange
+  kind: hand_calculation
+  source: '5.1·20 = 102: 340000/102² = 32.68.'
+  inputs:
+    part: flange_uniform
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 3.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 102.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 32.6797386
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V3
+  title: Reserve of a thin web
+  kind: hand_calculation
+  source: λ = 160, λ_c = 40, factor 1 + (160/61.0 − 1)·0.75.
+  inputs:
+    part: web_uniform
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    column_slenderness:
+      value: 40.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      first_stress:
+        value: 13.28125
+        unit: MPa
+        rel_tol: 1.0e-06
+      postbuckling_factor:
+        value: 2.21642405
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 29.4368819
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V4
+  title: Uniformly compressed long plate against elastic theory
+  kind: cross_check
+  source: 4·π²·E/(12·(1 − 0.33²))·(t/b)² = 2.5·10⁵·(t/b)² lies well above 3.4·10⁵/(1.6·b/t)² = 1.33·10⁵·(t/b)²;
+    checked at b/t = 100.
+  inputs:
+    part: web_uniform
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 13.28125
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V5
+  title: Coefficient for web_triangle
+  kind: hand_calculation
+  source: 'Table 12: m = 1.2, b/t = 10.'
+  inputs:
+    part: web_triangle
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 148.807827
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V6
+  title: Coefficient for web_bending
+  kind: hand_calculation
+  source: 'Table 12: m = 0.7, b/t = 10.'
+  inputs:
+    part: web_bending
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 153.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V7
+  title: Coefficient for flange_free_edge
+  kind: hand_calculation
+  source: 'Table 12: m = 4.4, b/t = 10.'
+  inputs:
+    part: flange_free_edge
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 44.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 111.270447
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V8
+  title: Coefficient for flange_free_bending
+  kind: hand_calculation
+  source: 'Table 12: m = 3.6, b/t = 10.'
+  inputs:
+    part: flange_free_bending
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 120.654792
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V9
+  title: Coefficient for flange_support_edge
+  kind: hand_calculation
+  source: 'Table 12: m = 2.5, b/t = 10.'
+  inputs:
+    part: flange_support_edge
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 133.558266
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-V10
+  title: Coefficient for flange_support_bending
+  kind: hand_calculation
+  source: 'Table 12: m = 1.8, b/t = 10.'
+  inputs:
+    part: flange_support_bending
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 141.769569
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-B1
+  title: End of the flat part
+  kind: boundary
+  source: λ = 8.
+  inputs:
+    part: web_uniform
+    width:
+      value: 20.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 138.75
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1611-R1
+  title: Thickness of zero
+  kind: reject
+  source: A thickness is positive.
+  inputs:
+    part: web_uniform
+    width:
+      value: 20.0
+      unit: mm
+    thickness:
+      value: 0.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: out_of_scope

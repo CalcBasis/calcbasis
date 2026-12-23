@@ -1,0 +1,129 @@
+calculation: mechanical/A-4302
+cases:
+- id: A-4302-V1
+  title: Bending and shear
+  kind: hand_calculation
+  source: √(130² + 3·75²) = 183.8; 0.9·255 = 229.5.
+  inputs:
+    side: tension
+    bending_stress:
+      value: 130.0
+      unit: MPa
+    shear_stress:
+      value: 75.0
+      unit: MPa
+    proof_strength:
+      value: 255.0
+      unit: MPa
+    bending_permissible:
+      value: 154.0
+      unit: MPa
+    shear_permissible:
+      value: 83.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 183.779759
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 229.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.903614458
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4302-V2
+  title: Point load on the tension side
+  kind: cross_check
+  source: Von Mises stress from the stress tensor with 120, −80 and 50 N/mm².
+  inputs:
+    side: tension
+    bending_stress:
+      value: 120.0
+      unit: MPa
+    shear_stress:
+      value: 50.0
+      unit: MPa
+    bearing_stress:
+      value: 80.0
+      unit: MPa
+    proof_strength:
+      value: 255.0
+      unit: MPa
+  expect:
+    warnings:
+    - single_stresses
+    results:
+      equivalent_stress:
+        value: 194.679223
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-4302-V3
+  title: Point load on the compression side
+  kind: cross_check
+  source: Von Mises stress from the stress tensor with −120, −80 and 50 N/mm².
+  inputs:
+    side: compression
+    bending_stress:
+      value: 120.0
+      unit: MPa
+    shear_stress:
+      value: 50.0
+      unit: MPa
+    bearing_stress:
+      value: 80.0
+      unit: MPa
+    proof_strength:
+      value: 255.0
+      unit: MPa
+  expect:
+    warnings:
+    - single_stresses
+    results:
+      equivalent_stress:
+        value: 136.747943
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-4302-B1
+  title: Bending stress just at the limit
+  kind: boundary
+  source: f_b = 0.9·255.
+  inputs:
+    side: tension
+    bending_stress:
+      value: 229.5
+      unit: MPa
+    shear_stress:
+      value: 0.0
+      unit: MPa
+    proof_strength:
+      value: 255.0
+      unit: MPa
+  expect:
+    warnings:
+    - single_stresses
+    results:
+      utilization_equivalent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4302-R1
+  title: Negative shear stress
+  kind: reject
+  source: Enter the size of the stress.
+  inputs:
+    side: tension
+    bending_stress:
+      value: 100.0
+      unit: MPa
+    shear_stress:
+      value: -5.0
+      unit: MPa
+    proof_strength:
+      value: 255.0
+      unit: MPa
+  expect_error: out_of_scope

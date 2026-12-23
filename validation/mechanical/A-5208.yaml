@@ -1,0 +1,216 @@
+calculation: mechanical/A-5208
+cases:
+- id: A-5208-V1
+  title: Limits of table 9
+  kind: published
+  source: 'Table 9 of the code: 65 and 120 for the sheet with p_q = 83 (rounded).'
+  inputs:
+    clear_depth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    stiffeners: none
+    shear_permissible:
+      value: 83.0
+      unit: MPa
+    shear_stress:
+      value: 30.0
+      unit: MPa
+    compression_stress:
+      value: 80.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+    compression_permissible:
+      value: 150.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 65.0
+        unit: '1'
+        rel_tol: 0.01
+      limit_second:
+        value: 120.0
+        unit: '1'
+        rel_tol: 0.01
+      allowable_shear:
+        value: 70.55
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.465265281
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5208-V2
+  title: Web with upright stiffeners
+  kind: hand_calculation
+  source: d/t = 100; 0.8² + (30/50)² = 1.
+  inputs:
+    clear_depth:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    stiffeners: upright
+    shear_permissible:
+      value: 83.0
+      unit: MPa
+    shear_stress:
+      value: 30.0
+      unit: MPa
+    compression_stress:
+      value: 96.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+    compression_permissible:
+      value: 120.0
+      unit: MPa
+    spacing:
+      value: 500.0
+      unit: mm
+    shear_average_permissible:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_use:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_use:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_flange_inertia:
+        value: 21.875
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-5208-V3
+  title: Slender web without stiffeners
+  kind: hand_calculation
+  source: 'd/t = 100: 33.99 N/mm² and a warning.'
+  inputs:
+    clear_depth:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    stiffeners: none
+    shear_permissible:
+      value: 83.0
+      unit: MPa
+    shear_stress:
+      value: 30.0
+      unit: MPa
+    compression_stress:
+      value: 30.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+    compression_permissible:
+      value: 120.0
+      unit: MPa
+  expect:
+    warnings:
+    - stiffeners
+    results:
+      allowable_shear:
+        value: 34.0224089
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.84002147
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5208-B1
+  title: Web just at the first limit
+  kind: boundary
+  source: 'p_q = 100: C_1 = 59; d/t = 59.'
+  inputs:
+    clear_depth:
+      value: 295.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    stiffeners: none
+    shear_permissible:
+      value: 100.0
+      unit: MPa
+    shear_stress:
+      value: 0.0
+      unit: MPa
+    compression_stress:
+      value: 50.0
+      unit: MPa
+    stress_ratio:
+      value: 1.0
+      unit: '1'
+    compression_permissible:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 59.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_second:
+        value: 110.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5208-R1
+  title: Stiffened web without the value of figure 14
+  kind: reject
+  source: shear_average_permissible is missing.
+  inputs:
+    clear_depth:
+      value: 500.0
+      unit: mm
+    thickness:
+      value: 5.0
+      unit: mm
+    stiffeners: upright
+    shear_permissible:
+      value: 83.0
+      unit: MPa
+    shear_stress:
+      value: 30.0
+      unit: MPa
+    compression_stress:
+      value: 96.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+    compression_permissible:
+      value: 120.0
+      unit: MPa
+    spacing:
+      value: 500.0
+      unit: mm
+  expect_error: missing_input

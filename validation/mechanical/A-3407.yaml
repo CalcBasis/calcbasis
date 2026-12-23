@@ -1,0 +1,165 @@
+calculation: mechanical/A-3407
+cases:
+- id: A-3407-V1
+  title: Square plate, d/t = 150
+  kind: published
+  source: 'Figure 7 of the code at b/d = 1: about 26.5 N/mm².'
+  inputs:
+    depth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    spacing:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_stress:
+        value: 26.5
+        unit: MPa
+        rel_tol: 0.03
+- id: A-3407-V2
+  title: Long plate, d/t = 160
+  kind: published
+  source: 'Figure 7 of the code, longest panel: about 14 N/mm² (read to 1 N/mm²).'
+  inputs:
+    depth:
+      value: 320.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 14.0
+        unit: MPa
+        rel_tol: 0.06
+- id: A-3407-V3
+  title: Panel with b/d = 1.5
+  kind: hand_calculation
+  source: k = 5.35 + 4/2.25 at c/t = 100.
+  inputs:
+    depth:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    spacing:
+      value: 300.0
+      unit: mm
+    shear_force:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      buckling_stress:
+        value: 45.3278822
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_force:
+        value: 18.1311529
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.10307382
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3407-V4
+  title: Panel taller than long
+  kind: cross_check
+  source: 'The shorter side counts: the same stress as the panel turned by 90 degrees.'
+  inputs:
+    depth:
+      value: 300.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_stress:
+        value: 45.3278822
+        unit: MPa
+        rel_tol: 1.0e-06
+      ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3407-B1
+  title: Thick plate
+  kind: boundary
+  source: 'No buckling: 0.51·138.75.'
+  inputs:
+    depth:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 70.7625
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3407-R1
+  title: Depth of zero
+  kind: reject
+  source: A depth is positive.
+  inputs:
+    depth:
+      value: 0.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_tension:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: out_of_scope
