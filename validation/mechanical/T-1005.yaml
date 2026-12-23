@@ -1,0 +1,197 @@
+calculation: mechanical/T-1005
+cases:
+- id: T-1005-V1
+  title: Six courses of ten plates
+  kind: hand_calculation
+  source: 94.25 m/9.6 m = 9.8, so ten plates.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 14.4
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      courses:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      plates_per_course:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      closing_plate:
+        value: 7.84777961
+        unit: m
+        rel_tol: 1.0e-06
+      equal_plate:
+        value: 9.42477796
+        unit: m
+        rel_tol: 1.0e-06
+      total_plates:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_weld:
+        value: 144.0
+        unit: m
+        rel_tol: 1.0e-06
+      horizontal_weld:
+        value: 471.238898
+        unit: m
+        rel_tol: 1.0e-06
+      top_course_height:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      shell_area:
+        value: 1357.16803
+        unit: m**2
+        rel_tol: 1.0e-06
+      offcut:
+        value: 1.82522958
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-1005-V2
+  title: Lower top course
+  kind: hand_calculation
+  source: '13 m: the sixth course is 1 m high.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 13.0
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      courses:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_course_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      vertical_weld:
+        value: 130.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1005-B1
+  title: Plate width just 1800 mm
+  kind: boundary
+  source: Smallest width of 5.6.1.2.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 14.4
+      unit: m
+    plate_width:
+      value: 1.8
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      courses:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_plates:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-1005-B2
+  title: Plate too narrow
+  kind: boundary
+  source: 1500 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_height:
+      value: 14.4
+      unit: m
+    plate_width:
+      value: 1.5
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+  expect:
+    warnings:
+    - narrow_plate
+    results:
+      courses:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-1005-B3
+  title: One plate goes around exactly
+  kind: boundary
+  source: 3 m tank with a plate of 3·π m.
+  inputs:
+    diameter:
+      value: 3.0
+      unit: m
+    shell_height:
+      value: 14.4
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.42477796077
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      plates_per_course:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      closing_plate:
+        value: 9.42477796
+        unit: m
+        rel_tol: 1.0e-06
+      offcut:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: T-1005-R1
+  title: Plate longer than the circumference
+  kind: reject
+  source: 9.6 m around a tank of 3 m.
+  inputs:
+    diameter:
+      value: 3.0
+      unit: m
+    shell_height:
+      value: 14.4
+      unit: m
+    plate_width:
+      value: 2.4
+      unit: m
+    plate_length:
+      value: 9.6
+      unit: m
+  expect_error: invalid_value

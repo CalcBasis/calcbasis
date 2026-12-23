@@ -1,0 +1,19 @@
+---
+/** Section through the shell, the ringwall and the fill. Slots: w, b, hw, H, Fs, pw, pf. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Section through the edge of a tank on a concrete ringwall, with fill inside, liquid above and the pressure on the ground below.">
+  <Defs />
+  <rect x="196" y="52" width="224" height="86" fill="#e6f0f5" /><path d="M196 52 H420" stroke="#2f6f8f" stroke-width="1.5" />
+  <rect x="220" y="142" width="200" height="66" fill="#efe6d5" stroke="#b7a67f" stroke-width="1" /><rect x="172" y="142" width="48" height="66" fill="#cfd6d9" stroke="#14232b" stroke-width="2" />
+  <path d="M20 160 H172" stroke="#7d6b45" stroke-width="2" /><path d="M196 24 V140" stroke="#14232b" stroke-width="3" /><path d="M182 140 H420" stroke="#14232b" stroke-width="3" />
+  <g fill="#14232b"><circle cx="181" cy="153" r="3" /><circle cx="181" cy="175" r="3" /><circle cx="181" cy="197" r="3" /><circle cx="211" cy="153" r="3" /><circle cx="211" cy="175" r="3" /><circle cx="211" cy="197" r="3" /></g>
+  <line x1="196" y1="2" x2="196" y2="20" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#b93a0a" stroke-width="2"><line x1="180" y1="250" x2="180" y2="214" marker-end="url(#af)" /><line x1="196" y1="250" x2="196" y2="214" marker-end="url(#af)" /><line x1="212" y1="250" x2="212" y2="214" marker-end="url(#af)" /><line x1="252" y1="240" x2="252" y2="214" marker-end="url(#af)" /><line x1="288" y1="240" x2="288" y2="214" marker-end="url(#af)" /><line x1="324" y1="240" x2="324" y2="214" marker-end="url(#af)" /><line x1="360" y1="240" x2="360" y2="214" marker-end="url(#af)" /><line x1="396" y1="240" x2="396" y2="214" marker-end="url(#af)" /></g>
+  {l.Fs && <g stroke="#b93a0a" stroke-width="2"><line x1="272" y1="164" x2="226" y2="164" marker-end="url(#af)" /><line x1="280" y1="188" x2="226" y2="188" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M168 142 H124 M168 208 H124 M172 140 V104 M220 140 V104" /><line x1="132" y1="144" x2="132" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="174" y1="112" x2="218" y2="112" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="392" y1="54" x2="392" y2="136" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.hw} x={98} y={182} /><Sym s={l.b} x={156} y={106} /><Sym s={l.H} x={400} y={100} /></g><g class="sym load"><Sym s={l.w} x={206} y={16} /><Sym s={l.Fs} x={288} y={180} /><Sym s={l.pw} x={184} y={270} /><Sym s={l.pf} x={316} y={262} /></g><g class="note"><text x="232" y="86">liquid</text><text x="336" y="182">fill</text><text x="24" y="152">ground</text></g>
+</svg>

@@ -1,0 +1,199 @@
+calculation: mechanical/T-3107
+cases:
+- id: T-3107-V1
+  title: Plain ringwall
+  kind: hand_calculation
+  source: 47.12 m of 0.48 m² concrete weigh 532 kN; 368 kN are missing.
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    net_uplift:
+      value: 900.0
+      unit: kN
+    wall_width:
+      value: 400.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - foundation_too_light
+    results:
+      foundation_weight:
+        value: 532.370873
+        unit: kN
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 367.629127
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_per_length:
+        value: 19.0985932
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: T-3107-V2
+  title: Wall with footing and soil
+  kind: hand_calculation
+  source: Concrete 1.08 m², soil 1.1 m².
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    net_uplift:
+      value: 900.0
+      unit: kN
+    wall_width:
+      value: 400.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    footing_width:
+      value: 1500.0
+      unit: mm
+    footing_height:
+      value: 0.4
+      unit: m
+    soil_cover:
+      value: 1.0
+      unit: m
+    anchor_area:
+      value: 1000.0
+      unit: mm**2
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      concrete_weight:
+        value: 1197.83446
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_weight:
+        value: 965.846462
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 41.5957819
+        unit: percent
+        rel_tol: 1.0e-06
+      pullout_strength:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      missing_weight:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: T-3107-V3
+  title: The same below ground water
+  kind: hand_calculation
+  source: 1400 and 900 kg/m³ are left; factor 1.5.
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    net_uplift:
+      value: 900.0
+      unit: kN
+    wall_width:
+      value: 400.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    footing_width:
+      value: 1500.0
+      unit: mm
+    footing_height:
+      value: 0.4
+      unit: m
+    soil_cover:
+      value: 1.0
+      unit: m
+    ground_water: 'yes'
+    safety_factor: 1.5
+  expect:
+    warnings:
+    - foundation_too_light
+    results:
+      foundation_weight:
+        value: 1156.24299
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_weight:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-3107-B1
+  title: Weight equal to the uplift
+  kind: boundary
+  source: The uplift is set to the weight.
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    net_uplift:
+      value: 532.370873025
+      unit: kN
+    wall_width:
+      value: 400.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-3107-R1
+  title: Footing without a height
+  kind: reject
+  source: Only the width is given.
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    net_uplift:
+      value: 900.0
+      unit: kN
+    wall_width:
+      value: 400.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    footing_width:
+      value: 1500.0
+      unit: mm
+  expect_error: missing_input
+- id: T-3107-R2
+  title: Footing narrower than the wall
+  kind: reject
+  source: 300 mm below a wall of 400 mm.
+  inputs:
+    diameter:
+      value: 15.0
+      unit: m
+    net_uplift:
+      value: 900.0
+      unit: kN
+    wall_width:
+      value: 400.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    footing_width:
+      value: 300.0
+      unit: mm
+    footing_height:
+      value: 0.4
+      unit: m
+  expect_error: invalid_value

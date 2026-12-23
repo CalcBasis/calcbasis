@@ -1,0 +1,162 @@
+calculation: mechanical/T-5007
+cases:
+- id: T-5007-V1
+  title: Ring of 800 mm as a walkway
+  kind: hand_calculation
+  source: 800/8 = 100; 24·75 = 1.8 m; 125.66/1.8 = 69.8.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    web_width:
+      value: 800.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_width:
+      value: 75.0
+      unit: mm
+    walkway: 'yes'
+    shell_projection:
+      value: 75.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      supports_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      fewest_supports:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      support_spacing:
+        value: 1.7951958
+        unit: m
+        rel_tol: 1.0e-06
+      clear_width:
+        value: 725.0
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_without_supports:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-5007-V2
+  title: Narrow ring and a wide ladder
+  kind: hand_calculation
+  source: 600 mm clear, 550 mm next to the ladder.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    web_width:
+      value: 600.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_width:
+      value: 75.0
+      unit: mm
+    walkway: 'yes'
+    clear_at_obstacle:
+      value: 550.0
+      unit: mm
+  expect:
+    warnings:
+    - walkway_too_narrow
+    - obstacle_too_wide
+    results:
+      clear_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-5007-B1
+  title: Leg of exactly 16 thicknesses
+  kind: boundary
+  source: An angle leg of 128 × 8 mm needs no supports.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    web_width:
+      value: 128.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_width:
+      value: 75.0
+      unit: mm
+    walkway: 'no'
+  expect:
+    no_warnings: true
+    results:
+      supports_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fewest_supports:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      width_to_thickness:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-5007-B2
+  title: Exactly 710 and 610 mm
+  kind: boundary
+  source: Smallest widths of 5.9.4.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    web_width:
+      value: 710.0
+      unit: mm
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_width:
+      value: 75.0
+      unit: mm
+    walkway: 'yes'
+    clear_at_obstacle:
+      value: 610.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      clear_width:
+        value: 710.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-5007-R1
+  title: Width without a unit
+  kind: reject
+  source: 800 without a unit.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    web_width: 800.0
+    web_thickness:
+      value: 8.0
+      unit: mm
+    flange_width:
+      value: 75.0
+      unit: mm
+    walkway: 'yes'
+  expect_error: missing_unit
