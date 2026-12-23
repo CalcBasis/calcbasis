@@ -4887,6 +4887,90 @@ _PLANNED = (
         keywords=('crane girder design', 'crane runway beam', 'runway girder complete check', 'GB 50017 crane girder', 'crane beam deflection', 'crane beam fatigue', 'moving wheel loads girder', '吊车梁 成套校核', '吊车梁设计', '吊车梁 验算', '行车梁 计算', '吊车梁 强度 稳定 挠度 疲劳', '轮压 吊车梁'),
         related=('mechanical/G-8205', 'mechanical/G-8211', 'mechanical/G-8207', 'mechanical/G-5206'),
     ),
+    PlannedCalculation(
+        id="mechanical/M-1314",
+        name="Fatigue life from the local strain, FKM nonlinear",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of passes of a load sequence until the first crack at a notch, from the elastic stress there: local yielding by the extended Neuber rule, loops with material memory and the damage parameter P_RAM of the FKM nonlinear guideline."
+        ),
+        methods=("FKM nonlinear guideline as coded in pyLife",),
+        keywords=("FKM nonlinear", "local strain fatigue", "strain-life approach", "low cycle fatigue notch", "P_RAM damage parameter", "Neuber rule fatigue life", "crack initiation life", "elastic-plastic fatigue", "FKM 非线性", "局部应变法", "低周疲劳", "缺口应变疲劳", "裂纹萌生寿命", "Neuber 公式",),
+        related=("mechanical/M-1312", "mechanical/M-1307", "mechanical/M-1303", "mechanical/M-1310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4312",
+        name="High-speed gear unit rating",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable power of a high-speed helical gear set for pitting and bending after API 613 (and API 677), ANSI/AGMA 6011 or API 617, with the service factor."
+        ),
+        methods=("API 613, AGMA 6011 and API 617 ratings as given in open papers",),
+        keywords=("high-speed gear", "API 613", "API 677", "API 617", "AGMA 6011", "special purpose gear unit", "service factor", "K factor", "tooth pitting index", "turbo gearbox", "gear power rating", "高速齿轮箱", "齿轮箱额定功率", "压缩机齿轮",),
+        related=("mechanical/M-4301", "mechanical/M-4302", "mechanical/M-4304", "mechanical/M-4712",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4402",
+        name="Gear scuffing, integral temperature method",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Mean contact temperature of a spur or helical gear pair over the path of contact, the scuffing temperature of the oil from an FZG or Ryder gear test, and the safety against scuffing."
+        ),
+        methods=("Integral temperature method after Winter and Michaelis, as in DIN 3990-4",),
+        keywords=("scuffing", "scoring", "integral temperature", "mean flash temperature", "FZG test", "load stage", "Ryder test", "EP oil", "DIN 3990-4", "ISO/TS 6336-21", "welding factor", "积分温度法", "齿轮胶合", "胶合安全系数", "FZG 载荷级",),
+        related=("mechanical/M-4401", "mechanical/M-4405", "mechanical/M-4404", "mechanical/M-4209",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4409",
+        name="Gearbox oil temperature and thermal power",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Steady oil temperature of a gearbox from its losses and the housing, by the published housing model of ISO/TR 14179-2 with free and forced convection, radiation and fins, and the power it can transmit at the permissible oil temperature."
+        ),
+        methods=("ISO/TR 14179 heat balance of a gear unit as quoted in open sources",),
+        keywords=("thermal rating", "thermal power", "gearbox temperature", "oil sump temperature", "oil temperature gearbox", "heat dissipation housing", "ISO/TR 14179", "gearbox cooling", "cooling fins housing", "热功率", "油温", "齿轮箱温升", "箱体散热", "减速器散热",),
+        related=("mechanical/M-4408", "mechanical/M-4407", "mechanical/M-3203", "mechanical/M-4712",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4612",
+        name="Plastic worm wheel strength",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Shear stress in the teeth of a plastic wheel at the tip of the worm, contact pressure of the point contact, forces and efficiency of a cylindrical worm with a helical plastic wheel."
+        ),
+        methods=("VDI 2736-3 formulas as quoted in an open paper",),
+        keywords=("plastic worm wheel", "polymer worm gear", "crossed helical gear", "VDI 2736", "steel worm", "tooth shear", "point contact", "actuator gear", "self-locking", "塑料蜗轮", "塑料交错轴斜齿轮", "蜗轮剪切", "蜗杆效率",),
+        related=("mechanical/M-4611", "mechanical/M-4610", "mechanical/M-4602", "mechanical/M-4801",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4801",
+        name="Plastic gear tooth temperature",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Root and flank temperature of plastic spur and helical gears from the friction heat, the speed and the housing, and the torque at the permissible temperature."
+        ),
+        methods=("VDI 2736-2 temperature formulas as quoted in open papers",),
+        keywords=("plastic gear", "polymer gear", "tooth temperature", "flank temperature", "root temperature", "Hachmann Strickle", "VDI 2736", "POM", "PA66", "塑料齿轮", "齿面温度", "齿根温度",),
+        related=("mechanical/M-4802", "mechanical/M-4407", "mechanical/M-1419",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4802",
+        name="Plastic gear strength, wear and deflection",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Root stress, contact pressure, flank wear and tip deflection of spur and helical gears of plastic, running against plastic or steel, with the safety factors."
+        ),
+        methods=("VDI 2736-2 strength and wear formulas as quoted in open papers",),
+        keywords=("plastic gear", "polymer gear", "VDI 2736", "tooth root stress", "flank pressure", "gear wear", "tooth deflection", "tooth deformation", "POM gear", "PA66 gear", "nylon gear", "塑料齿轮", "塑料齿轮强度", "塑料齿轮磨损", "尼龙齿轮",),
+        related=("mechanical/M-4801", "mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4407",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

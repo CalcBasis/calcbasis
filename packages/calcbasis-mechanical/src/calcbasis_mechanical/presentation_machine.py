@@ -520,6 +520,68 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-1314": {
+        "group": "machine-fatigue",
+        "slug": "m-1314-fkm-nonlinear",
+        "guidance": (
+            "Use this for a notch that yields a little under the highest loads, when a stress-based check is "
+            "too strict or not allowed. Take the elastic stresses from a finite element model. The surface, "
+            "the size and the wanted safety are counted. Test parts where a crack would hurt people. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/M-4312": {
+        "group": "cylindrical-gears",
+        "slug": "m-4312-high-speed-gear-rating",
+        "guidance": (
+            "Use this to compare the rating of a turbo or compressor gear set after API 613, AGMA 6011 and "
+            "API 617. Find the geometry factors with mechanical/M-4303 and mechanical/M-4304, and check "
+            "scuffing with mechanical/M-4401. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4402": {
+        "group": "cylindrical-gears",
+        "slug": "m-4402-scuffing-integral-temperature",
+        "guidance": (
+            "Use this to check gears for scuffing with the FZG load stage of the oil. The flash temperature "
+            "method in mechanical/M-4401 looks at the hottest point of the contact instead of the mean; "
+            "check both if the gears are fast or highly loaded. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4409": {
+        "group": "cylindrical-gears",
+        "slug": "m-4409-gearbox-thermal-rating",
+        "guidance": (
+            "Use this to see how hot the oil of a gearbox gets and how much power it can carry without a "
+            "cooler. Find the losses with mechanical/M-4407 and mechanical/M-4408 first. Still air gives the "
+            "safe value; a fan or fins raise the thermal power. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4612": {
+        "group": "bevel-worm-gears",
+        "slug": "m-4612-plastic-worm-wheel",
+        "guidance": (
+            "Use this for a small actuator or appliance drive with a steel worm and a plastic wheel. For the "
+            "point contact of crossed gears with any helix angles take mechanical/M-4611, for metal worm "
+            "gears mechanical/M-4602. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4801": {
+        "group": "cylindrical-gears",
+        "slug": "m-4801-plastic-gear-temperature",
+        "guidance": (
+            "Use this first when you size plastic gears: the strength values for mechanical/M-4802 depend on "
+            "this temperature. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-4802": {
+        "group": "cylindrical-gears",
+        "slug": "m-4802-plastic-gear-strength",
+        "guidance": (
+            "Use this after mechanical/M-4801 with material values for the temperature found there. For "
+            "steel gears take mechanical/M-4212 and mechanical/M-4213. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1312": {
         "group": "machine-fatigue",
         "slug": "m-1312-fkm-nominal-stress",
