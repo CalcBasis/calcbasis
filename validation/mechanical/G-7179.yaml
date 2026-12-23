@@ -1,0 +1,213 @@
+calculation: mechanical/G-7179
+cases:
+- id: G-7179-V1
+  title: Twin girders with equal flanges
+  kind: hand_calculation
+  source: M_gs = π²·S·E/L²·√(I_y·I_x).
+  inputs:
+    span: 40 m
+    girder_spacing: 2.5 m
+    girder_count: 2
+    girder_inertia_x: 2000000.0 cm^4
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 12000 cm^4
+    moment: 3000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      system_buckling_moment:
+        value: 6757.26
+        unit: kN*m
+        rel_tol: 1.0e-05
+      group_buckling_moment:
+        value: 13514.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.443967
+        unit: '1'
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 60.0322
+        unit: m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 24000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      outer_spacing:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7179-V2
+  title: Twin girders with a larger tension flange
+  kind: hand_calculation
+  source: I_eff = 12000 + 0.8·24000 = 31200 cm⁴.
+  inputs:
+    span: 45 m
+    girder_spacing: 2.5 m
+    girder_count: 2
+    girder_inertia_x: 2400000.0 cm^4
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 24000 cm^4
+    tension_side_ratio: 0.8
+    moment: 4000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      system_buckling_moment:
+        value: 6668.49
+        unit: kN*m
+        rel_tol: 1.0e-05
+      group_buckling_moment:
+        value: 13337.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.599836
+        unit: '1'
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 58.1027
+        unit: m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 31200.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      outer_spacing:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7179-V3
+  title: Three girders
+  kind: hand_calculation
+  source: 3/2·I_yc and 2·S.
+  inputs:
+    span: 45 m
+    girder_spacing: 2.5 m
+    girder_count: 3
+    girder_inertia_x: 2400000.0 cm^4
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 24000 cm^4
+    tension_side_ratio: 0.8
+    moment: 4000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      system_buckling_moment:
+        value: 14563.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      group_buckling_moment:
+        value: 43689.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.274668
+        unit: '1'
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 85.8635
+        unit: m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 37200.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      outer_spacing:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7179-V4
+  title: Four girders
+  kind: hand_calculation
+  source: 2·I_yc and 3·S.
+  inputs:
+    span: 45 m
+    girder_spacing: 2.5 m
+    girder_count: 4
+    girder_inertia_x: 2400000.0 cm^4
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 24000 cm^4
+    tension_side_ratio: 0.8
+    moment: 4000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      system_buckling_moment:
+        value: 23540.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      group_buckling_moment:
+        value: 94161.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.169921
+        unit: '1'
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 109.166
+        unit: m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 43200.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      outer_spacing:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7179-V5
+  title: Moment above the buckling moment
+  kind: boundary
+  source: The warning says that more cross-frames do not help.
+  inputs:
+    span: 60 m
+    girder_spacing: 2 m
+    girder_count: 2
+    girder_inertia_x: 2000000.0 cm^4
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 12000 cm^4
+    moment: 4000 kN*m
+  expect:
+    warnings:
+    - system_buckling
+    results:
+      system_buckling_moment:
+        value: 2402.58
+        unit: kN*m
+        rel_tol: 1.0e-05
+      group_buckling_moment:
+        value: 4805.16
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.66488
+        unit: '1'
+        rel_tol: 1.0e-05
+      longest_span:
+        value: 46.5008
+        unit: m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 24000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      outer_spacing:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7179-V6
+  title: Five girders
+  kind: reject
+  source: The source goes to four.
+  inputs:
+    span: 45 m
+    girder_spacing: 2.5 m
+    girder_count: 5
+    girder_inertia_x: 2400000.0 cm^4
+    compression_flange_inertia: 12000 cm^4
+    tension_flange_inertia: 24000 cm^4
+  expect_error: out_of_scope

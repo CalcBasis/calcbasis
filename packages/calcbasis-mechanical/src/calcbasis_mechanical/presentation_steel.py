@@ -10101,4 +10101,102 @@ STEEL = {
             r"\begin{aligned} &k_{\phi wg}\ \text{in bending},\ k_{\phi fe}\ \text{and}\ k_{\phi fg}\ \text{as in mechanical/G-7124}, \\ &\text{with}\ t_r\ \text{for the web only} \end{aligned}",
         ],
     },
+    "mechanical/G-5405": {
+        "group": "steel-plates",
+        "slug": "g-5405-box-girder-flange",
+        "featured_case": "G-5405-V1",
+        "guidance": (
+            "Use this for the bottom flange over the piers of a box or tub girder. Enter the full width between the webs when there are no stiffeners. The shear stress from torsion lowers the resistance."
+        ),
+        "formulas_latex": [
+            r"f_v = \frac{T}{2 A_o t_f} \le F_{vr} = \frac{0.75 \phi_v F_{yc}}{\sqrt{3}}, \quad \Delta = \sqrt{1 - 3 \left( \frac{f_v}{F_{yc}} \right)^2}",
+            r"\begin{aligned} &k = 4\ (n = 0), \quad \left( \frac{8 I_s}{w t_f^3} \right)^{1/3}\ (n = 1), \\ &\left( \frac{I_s}{1.12 w t_f^3} \right)^{1/3}\ (n = 2), \quad k \le 4 \end{aligned}",
+            r"k_s = \frac{5.34 + 2.84 \left( \frac{I_s}{w t_f^3} \right)^{1/3}}{(n + 1)^2} \le 5.34",
+            r"\lambda_f = \frac{w}{t_f}, \quad \lambda_p = 0.57 \sqrt{\frac{E k}{F_{yc} \Delta}}, \quad \lambda_r = 0.95 \sqrt{\frac{E k}{F_{yr}}}",
+            r"F_{yr} = (\Delta - r) F_{yc} \le F_{yw}",
+            r"\lambda_f \le \lambda_p: \quad F_{cb} = R_b R_h F_{yc} \Delta",
+            r"\lambda_f \le \lambda_r: \quad F_{cb} = R_b R_h F_{yc} \left[ \Delta - \left( \Delta - \frac{\Delta - 0.3}{R_h} \right) \frac{\lambda_f - \lambda_p}{\lambda_r - \lambda_p} \right]",
+            r"\lambda_f > \lambda_r: \quad F_{cb} = \frac{0.9 E R_b k}{\lambda_f^2}",
+            r"\begin{aligned} &F_{nc} = F_{cb} \sqrt{1 - \left( \frac{f_v}{\phi_v F_{cv}} \right)^2}, \\ &F_{cv} = 0.58 F_{yc}\ \text{for}\ \lambda_f \le 1.12 \sqrt{\frac{E k_s}{F_{yc}}} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7178": {
+        "group": "steel-stability",
+        "slug": "g-7178-cross-frame-stiffness",
+        "featured_case": "G-7178-V1",
+        "guidance": (
+            "Use this for cross-frames and diaphragms between bridge girders before the deck hardens. Give the web parts above and below the brace: they often govern. For a narrow group with a long span also check mechanical/G-7179."
+        ),
+        "formulas_latex": [
+            r"\frac{1}{\beta_T} = \frac{1}{\beta_b} + \sum \frac{1}{\beta_i} + \frac{1}{\beta_g} + \frac{2}{\beta_{conn}}",
+            r"\beta_{req} = \frac{2.4 L M_f^2}{\phi n E I_{eff} C_{bb}^2 \cos^2 \theta}, \quad I_{eff} = I_{yc} + \frac{t}{c} I_{yt}",
+            r"M_{br} = \frac{0.005 L_b L M_f^2}{n E I_{eff} C_{bb}^2 h_o \cos \theta}, \quad F = \frac{M_{br}}{h_b}, \quad S = \frac{S_g}{\cos \theta}",
+            r"\text{Tension-only X: } \beta_b = \frac{E S^2 h_b^2}{2 L_d^3 / A_d + S^3 / A_h}, \quad F_d = \frac{2 F L_d}{S}",
+            r"\text{X, both diagonals: } \beta_b = \frac{A_d E S^2 h_b^2}{L_d^3}, \quad F_d = \frac{F L_d}{S}",
+            r"\text{K: } \beta_b = \frac{2 E S^2 h_b^2}{8 L_d^3 / A_d + S^3 / A_h}, \quad F_d = \frac{2 F L_d}{S}",
+            r"\text{Lean-on: } \beta_b = \frac{E S^2 h_b^2}{n_{gc} L_d^3 / A_d + (n_{gc} - 1)^2 S^3 / A_h}",
+            r"\text{Lean-on: } F_d = \frac{n_{gc} F L_d}{S}, \quad F_h = (n_{gc} - 1) F",
+            r"\text{Diaphragm: } \beta_b = \frac{6 E I_b}{S}\ \text{(same sway)}, \quad \frac{2 E I_b}{S}\ \text{(opposite sway)}",
+            r"\beta_i = \frac{3.3 E}{h_i} \left( \frac{h_o}{h_i} \right)^2 \frac{1.5 h_i t_w^3 + t_s b_s^3}{12}",
+            r"\beta_g = \frac{24 (n_g - 1)^2}{n_g} \frac{S_g^2 E I_x}{L^3}\ \text{(12 for lean-on)}",
+        ],
+    },
+    "mechanical/G-7179": {
+        "group": "steel-stability",
+        "slug": "g-7179-girder-system-buckling",
+        "featured_case": "G-7179-V1",
+        "guidance": (
+            "Use this when two to four girders stand alone during erection or deck casting. If the moment is too high, add girders, widen the spacing or add a lateral truss near the ends."
+        ),
+        "formulas_latex": [
+            r"M_{gs} = \frac{\pi^2 S_o E}{L_g^2} \sqrt{I_{eff} I_x}",
+            r"I_{eff} = c_n I_{yc} + \frac{t}{c} I_{yt}",
+            r"c_n = 1, \tfrac{3}{2}, 2 \quad \text{and} \quad S_o = S, 2 S, 3 S \quad \text{for 2, 3 and 4 girders}",
+            r"U = \frac{M_u}{M_{gs}}, \quad L_{max} = \frac{L_g}{\sqrt{U}}",
+        ],
+    },
+    "mechanical/G-7180": {
+        "group": "steel-systems",
+        "slug": "g-7180-tub-girder-lateral-truss",
+        "featured_case": "G-7180-V1",
+        "guidance": (
+            "Use this for tub girders before the deck hardens. Take the panel with the largest torque for the diagonals, and the panel with the largest bending stress as a second run. The bottom flange itself is in mechanical/G-5405."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &t_{eq} = \frac{2.60 s w}{N}, \quad L_d = \sqrt{s^2 + w^2}, \\ &A_t = b_f t_f + \frac{h_w t_w}{4}, \quad h_w = \sqrt{h^2 + \left( \frac{w - b_b}{2} \right)^2} \end{aligned}",
+            r"\text{Warren: } N = \frac{L_d^3}{A_d} + \frac{s^3}{3} \frac{2}{A_t}",
+            r"\text{Pratt: } N = \frac{L_d^3}{A_d} + \frac{w^3}{A_s} + \frac{s^3}{12} \frac{2}{A_t}",
+            r"\text{X: } N = \frac{L_d^3}{2 A_d} + \frac{s^3}{12} \frac{2}{A_t}",
+            r"J = \frac{4 A_o^2}{w / t_{eq} + 2 h_w / t_w + b_b / t_b}, \quad A_o = \frac{h (w + b_b)}{2}",
+            r"J_o = \sum \frac{b t^3}{3}, \quad \theta' = \frac{T}{G J}, \quad G = \frac{E}{2.6}",
+            r"F_{dT} = \frac{q w}{\sin \alpha}\ \text{(X: half)}, \quad q = \frac{T}{2 A_o}",
+            r"F_{sT} = |F_1 - F_2| \sin \alpha\ \text{(Warren)}, \quad F_1 \sin \alpha\ \text{(Pratt)}, \quad 0\ \text{(X)}",
+            r"\text{Warren: } D_b = \frac{f_x s \cos \alpha}{\frac{L_d}{A_d} + \frac{w \sin^2 \alpha}{A_s} + \frac{s^3 \sin^2 \alpha}{2 b_f^3 t_f}}",
+            r"\text{Warren: } S_b = D_b \sin \alpha, \quad f_L = \frac{1.5 s S_b}{b_f^2 t_f}",
+            r"\text{X: } D_b = \frac{f_x s \cos \alpha}{\frac{L_d}{A_d} + \frac{2 w \sin^2 \alpha}{A_s}}, \quad S_b = 2 D_b \sin \alpha",
+            r"\text{Sloping webs: } f = \frac{p}{2} \frac{w - b_b}{2 h}, \quad F_p = f s, \quad f_L = \frac{f s^2}{2 b_f^2 t_f}",
+            r"\text{X: } A_g = 0.03 w\ \text{(inches)}",
+        ],
+    },
+    "mechanical/G-7181": {
+        "group": "steel-joints",
+        "slug": "g-7181-girder-field-splice",
+        "featured_case": "G-7181-V1",
+        "guidance": (
+            "Use this for the forces first, then size the plates and bolts. Run it for the largest positive and the largest negative live load moment, with the controlling flange first. For building beams use mechanical/G-6302 or mechanical/G-6303."
+        ),
+        "formulas_latex": [
+            r"F_{cf} = \frac{1}{2} \left( \frac{|f_{cf}|}{R_h} + \alpha \phi_f F_{yf} \right) \ge 0.75 \alpha \phi_f F_{yf}, \quad P_{cf} = F_{cf} A_e",
+            r"\begin{aligned} &F_{ncf} = R_{cf} \frac{|f_{ncf}|}{R_h} \ge 0.75 \alpha \phi_f F_{yf2}, \\ &R_{cf} = \frac{F_{cf}}{|f_{cf}|}, \quad P_{ncf} = F_{ncf} A_{e2} \end{aligned}",
+            r"\begin{aligned} &M_{uw} = \frac{t_w D^2}{12} |R_h F_{cf} - R_{cf} f_{ncf}|, \\ &H_{uw} = \frac{t_w D}{2} |R_h F_{cf} + R_{cf} f_{ncf}| \end{aligned}",
+            r"F_{cf}\ \text{in}\ M_{uw}\ \text{and}\ H_{uw}\ \text{has the sign of}\ f_{cf}",
+            r"V_{uw} = 1.5 V_u\ (V_u < 0.5 V_r), \quad \frac{V_u + V_r}{2}\ \text{otherwise}",
+            r"M_t = M_{uw} + V_{uw} e",
+            r"\text{Slip: } P_{fs} = 0.8 P_{cf}, \quad P_{fs2} = 0.8 P_{ncf}, \quad V_{ws} = 0.8 V_{uw}",
+            r"\text{Slip: } M_{ts} = \frac{t_w D^2}{12} |f_s - f_{os}| + V_{ws} e, \quad H_s = \frac{t_w D}{2} |f_s + f_{os}|",
+            r"I_p = \frac{n m}{12} \left[ s^2 (n^2 - 1) + g^2 (m^2 - 1) \right], \quad N_b = n m",
+            r"P_r = \sqrt{\left( \frac{V_{uw}}{N_b} + \frac{M_t x}{I_p} \right)^2 + \left( \frac{H_{uw}}{N_b} + \frac{M_t y}{I_p} \right)^2}",
+            r"x = \frac{(m - 1) g}{2}, \quad y = \frac{(n - 1) s}{2}",
+        ],
+    },
 }

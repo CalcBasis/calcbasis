@@ -1,0 +1,30 @@
+"""Sources shared by the calculations after the FHWA Steel Bridge Design Handbook."""
+
+from __future__ import annotations
+
+from calcbasis import Source
+
+_VOLUMES = {
+    "bracing": (49752, "FHWA-IF-12-052 Vol. 13, Steel Bridge Design Handbook: Bracing System Design (2012)"),
+    "splice": (49753, "FHWA-IF-12-052 Vol. 14, Steel Bridge Design Handbook: Splice Design (2012)"),
+    "straight_tub": (
+        42899,
+        "FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015)",
+    ),
+    "curved_tub": (
+        42896,
+        "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
+    ),
+}
+
+
+def fhwa(volume: str, section: str, note: str = "") -> Source:
+    number, title = _VOLUMES[volume]
+    return Source(
+        title=title,
+        publisher="US Federal Highway Administration",
+        url=f"https://rosap.ntl.bts.gov/view/dot/{number}",
+        license_status="public_domain",
+        section=section,
+        note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
+    )

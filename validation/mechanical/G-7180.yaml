@@ -1,0 +1,495 @@
+calculation: mechanical/G-7180
+cases:
+- id: G-7180-V1
+  title: Warren truss with torsion, bending and deck load
+  kind: hand_calculation
+  source: Σ of torsion, bending and sloping webs, q = T/(2·A_o) with A_o = 5 m².
+  inputs:
+    layout: warren
+    panel_length: 3.2 m
+    top_width: 3000 mm
+    bottom_width: 2000 mm
+    depth: 2000 mm
+    web_thickness: 14 mm
+    bottom_thickness: 25 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    diagonal_area: 5000 mm^2
+    strut_area: 3000 mm^2
+    torque: 1500 kN*m
+    neighbour_torque: 1200 kN*m
+    flange_stress: 60 MPa
+    top_load: 40 kN/m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 1.39183
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 3952660.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 691.715
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 129.093
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 22.46
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.0282662
+        unit: deg/m
+        rel_tol: 1.0e-05
+      diagonal_torsion_force:
+        value: 657.951
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_bending_force:
+        value: 33.764
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_torsion_force:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_bending_force:
+        value: 23.0926
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_slope_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-05
+      open_torsion_constant:
+        value: 2228.79
+        unit: cm^4
+        rel_tol: 1.0e-05
+      enclosed_area:
+        value: 5.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 43.1524
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7180-V2
+  title: Pratt truss, torsion only
+  kind: hand_calculation
+  source: F_s = F_d·sin α.
+  inputs:
+    layout: pratt
+    panel_length: 3.2 m
+    top_width: 3000 mm
+    bottom_width: 2000 mm
+    depth: 2000 mm
+    web_thickness: 14 mm
+    bottom_thickness: 25 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    diagonal_area: 5000 mm^2
+    strut_area: 3000 mm^2
+    torque: 1500 kN*m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 0.954775
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 2843650.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 657.951
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      twist_rate:
+        value: 0.0392899
+        unit: deg/m
+        rel_tol: 1.0e-05
+      diagonal_torsion_force:
+        value: 657.951
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_bending_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_torsion_force:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_bending_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_slope_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      open_torsion_constant:
+        value: 2228.79
+        unit: cm^4
+        rel_tol: 1.0e-05
+      enclosed_area:
+        value: 5.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 43.1524
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7180-V3
+  title: Pratt truss where the diagonals meet
+  kind: hand_calculation
+  source: Bending forces as for a Warren truss.
+  inputs:
+    layout: pratt
+    panel_length: 3.2 m
+    top_width: 3000 mm
+    bottom_width: 2000 mm
+    depth: 2000 mm
+    web_thickness: 14 mm
+    bottom_thickness: 25 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    diagonal_area: 5000 mm^2
+    strut_area: 3000 mm^2
+    torque: 600 kN*m
+    neighbour_torque: 700 kN*m
+    flange_stress: 80 MPa
+  expect:
+    warnings:
+    - pratt_bending_estimate
+    results:
+      equivalent_thickness:
+        value: 0.954775
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 2843650.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 308.199
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 240.79
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 24.328
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.015716
+        unit: deg/m
+        rel_tol: 1.0e-05
+      diagonal_torsion_force:
+        value: 263.181
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_bending_force:
+        value: 45.0187
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_torsion_force:
+        value: 210.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_bending_force:
+        value: 30.7901
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_slope_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      open_torsion_constant:
+        value: 2228.79
+        unit: cm^4
+        rel_tol: 1.0e-05
+      enclosed_area:
+        value: 5.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 43.1524
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7180-V4
+  title: X truss with bending
+  kind: hand_calculation
+  source: Each diagonal takes half the torsion.
+  inputs:
+    layout: x_type
+    panel_length: 3.2 m
+    top_width: 3000 mm
+    bottom_width: 2000 mm
+    depth: 2000 mm
+    web_thickness: 14 mm
+    bottom_thickness: 25 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    diagonal_area: 3000 mm^2
+    strut_area: 3000 mm^2
+    torque: 1500 kN*m
+    flange_stress: 60 MPa
+    top_load: 40 kN/m
+  expect:
+    no_warnings: true
+    results:
+      equivalent_thickness:
+        value: 1.7419
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 4769250.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 387.395
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 95.9114
+        unit: kN
+        rel_tol: 1.0e-05
+      lateral_flange_stress:
+        value: 4.21399
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.0234265
+        unit: deg/m
+        rel_tol: 1.0e-05
+      diagonal_torsion_force:
+        value: 328.976
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_bending_force:
+        value: 58.4198
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_torsion_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_bending_force:
+        value: 79.9114
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_slope_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-05
+      open_torsion_constant:
+        value: 2228.79
+        unit: cm^4
+        rel_tol: 1.0e-05
+      enclosed_area:
+        value: 5.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 43.1524
+        unit: deg
+        rel_tol: 1.0e-05
+      guideline_area:
+        value: 2286.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7180-V5
+  title: X truss with light diagonals
+  kind: boundary
+  source: 0.03·w = 0.03·118.11 in = 3.543 in² = 2286 mm².
+  inputs:
+    layout: x_type
+    panel_length: 3.2 m
+    top_width: 3000 mm
+    bottom_width: 2000 mm
+    depth: 2000 mm
+    web_thickness: 14 mm
+    bottom_thickness: 25 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    diagonal_area: 2000 mm^2
+    strut_area: 3000 mm^2
+    torque: 1500 kN*m
+  expect:
+    warnings:
+    - small_diagonals
+    results:
+      equivalent_thickness:
+        value: 1.16843
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 3398990.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 328.976
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      lateral_flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      twist_rate:
+        value: 0.0328706
+        unit: deg/m
+        rel_tol: 1.0e-05
+      diagonal_torsion_force:
+        value: 328.976
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_bending_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_torsion_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_bending_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_slope_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      open_torsion_constant:
+        value: 2228.79
+        unit: cm^4
+        rel_tol: 1.0e-05
+      enclosed_area:
+        value: 5.0
+        unit: m^2
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 43.1524
+        unit: deg
+        rel_tol: 1.0e-05
+      guideline_area:
+        value: 2286.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+- id: G-7180-V6
+  title: Vertical webs and long panels
+  kind: boundary
+  source: No force from the webs, α = 26.6° is outside the advised range.
+  inputs:
+    layout: warren
+    panel_length: 4.0 m
+    top_width: 2000 mm
+    bottom_width: 2000 mm
+    depth: 1800 mm
+    web_thickness: 12 mm
+    bottom_thickness: 20 mm
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    diagonal_area: 5000 mm^2
+    strut_area: 3000 mm^2
+    torque: -900 kN*m
+    top_load: 40 kN/m
+  expect:
+    warnings:
+    - diagonal_angle
+    results:
+      equivalent_thickness:
+        value: 1.00682
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 2172260.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 559.017
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      lateral_flange_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      twist_rate:
+        value: 0.03086
+        unit: deg/m
+        rel_tol: 1.0e-05
+      diagonal_torsion_force:
+        value: 559.017
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_bending_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_torsion_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_bending_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_slope_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      open_torsion_constant:
+        value: 1157.36
+        unit: cm^4
+        rel_tol: 1.0e-05
+      enclosed_area:
+        value: 3.6
+        unit: m^2
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 26.5651
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7180-V7
+  title: Bottom wider than the top
+  kind: reject
+  source: Webs that lean inward are not covered.
+  inputs:
+    layout: warren
+    panel_length: 3.2 m
+    top_width: 2000 mm
+    bottom_width: 2400 mm
+    depth: 2000 mm
+    web_thickness: 14 mm
+    bottom_thickness: 25 mm
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    diagonal_area: 5000 mm^2
+    strut_area: 3000 mm^2
+    torque: 100 kN*m
+  expect_error: invalid_value

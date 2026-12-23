@@ -1,0 +1,512 @@
+calculation: mechanical/G-5405
+cases:
+- id: G-5405-P1
+  title: Curved tub girder at the pier, one stiffener (FHWA example 5)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 25 (2015), 7.10.1.2: k = 2.81, F_cb = 47.10 ksi and F_nc = 47.07 ksi for f_v = 1.07
+    ksi. Printed values are rounded.'
+  inputs:
+    panel_width: 1028.7 mm
+    thickness: 38.099999999999994 mm
+    yield_strength: 344.73786465841806 MPa
+    stiffener_count: 1
+    stiffener_inertia: 15800.144915775996 cm^4
+    torque: 3189.419362565044 kN*m
+    enclosed_area: 5.673537039999999 m^2
+    flange_stress: 286.8219033958038 MPa
+    load_shedding_factor: 0.995
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 324.651
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 324.651
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.883477
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 7.37739
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_range:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 324.872
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 27.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 23.0243
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 45.8722
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 2.81123
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 2.33299
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.999313
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-P2
+  title: Straight tub girder, slender flange without stiffeners (FHWA example 4)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 24 (2015), 8.10.1.1: b/t = 69.18, λ_r = 59.07 with 0.4, F_cb = 21.81 ksi.'
+  inputs:
+    panel_width: 2416.1749999999997 mm
+    thickness: 34.925 mm
+    yield_strength: 344.73786465841806 MPa
+    flange_stress: 141.06673421822467 MPa
+    residual_ratio: 0.4
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    warnings:
+    - slender_flange
+    results:
+      design_resistance:
+        value: 150.396
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 150.396
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.93797
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      governing_range:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 150.396
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 69.1818
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 27.4548
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 59.0734
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-P3
+  title: The same with a thinner flange and one stiffener (FHWA example 4)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 24 (2015), 8.10.1.2: k limited to 4.0, F_cb = 35.25 ksi.'
+  inputs:
+    panel_width: 1208.0874999999999 mm
+    thickness: 20.6375 mm
+    yield_strength: 344.73786465841806 MPa
+    stiffener_count: 1
+    stiffener_inertia: 49448.29336127999 cm^4
+    flange_stress: 195.94900227184482 MPa
+    residual_ratio: 0.4
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 243.066
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 243.066
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.806155
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      governing_range:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 243.066
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 58.5385
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 27.4548
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 59.0734
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 3.88938
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.276
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-V1
+  title: 'Narrow flange with torsion: yielding'
+  kind: hand_calculation
+  source: b/t = 20 is below λ_p; f_v = 3000/(2·4·40) = 9.375 MPa.
+  inputs:
+    panel_width: 800 mm
+    thickness: 40 mm
+    yield_strength: 345 MPa
+    torque: 3000 kN*m
+    enclosed_area: 4 m^2
+    flange_stress: 250 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 344.239
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 344.239
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.726239
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 9.375
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 344.618
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 27.4632
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 54.721
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.998892
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.389
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-V2
+  title: Two stiffeners and a large torque
+  kind: hand_calculation
+  source: k = [I_s/(1.12·w·t³)]^(1/3), f_v = 15000/(2·4.5·25) = 66.7 MPa.
+  inputs:
+    panel_width: 700 mm
+    thickness: 25 mm
+    yield_strength: 345 MPa
+    stiffener_count: 2
+    stiffener_inertia: 6000 cm^4
+    torque: 15000 kN*m
+    enclosed_area: 4.5 m^2
+    flange_stress: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 256.738
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 256.738
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.779005
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 66.6667
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_range:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 272.295
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 18.4239
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 37.1924
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 1.69826
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 1.14986
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.942326
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.389
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-V3
+  title: Hybrid girder with softer webs
+  kind: hand_calculation
+  source: R_h = 0.95, F_yr limited to F_yw = 250 MPa is above 0.7·345.
+  inputs:
+    panel_width: 1200 mm
+    thickness: 30 mm
+    yield_strength: 345 MPa
+    stiffener_count: 1
+    stiffener_inertia: 20000 cm^4
+    load_shedding_factor: 0.98
+    hybrid_factor: 0.95
+    web_yield_strength: 250 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 276.748
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 276.748
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      governing_range:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 276.748
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 26.2871
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 52.3652
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 3.66881
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 2.63743
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.389
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-V4
+  title: 'Stiff stiffener: k stays at 4'
+  kind: boundary
+  source: The upper limit of the buckling coefficient.
+  inputs:
+    panel_width: 700 mm
+    thickness: 25 mm
+    yield_strength: 345 MPa
+    stiffener_count: 2
+    stiffener_inertia: 200000 cm^4
+    torque: 15000 kN*m
+    enclosed_area: 4.5 m^2
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 306.529
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 306.529
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_shear_stress:
+        value: 66.6667
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 325.103
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 28.2755
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 57.0796
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 2.38441
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.942326
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_shear_limit:
+        value: 149.389
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-5405-V5
+  title: Stiffener too weak
+  kind: reject
+  source: k would be below 1.
+  inputs:
+    panel_width: 1200 mm
+    thickness: 30 mm
+    yield_strength: 345 MPa
+    stiffener_count: 1
+    stiffener_inertia: 100 cm^4
+  expect_error: out_of_scope
+- id: G-5405-V6
+  title: Torsion with a flange that buckles in shear
+  kind: reject
+  source: b/t = 80 is above 1.12·√(E·5.34/345) = 62.3.
+  inputs:
+    panel_width: 2000 mm
+    thickness: 25 mm
+    yield_strength: 345 MPa
+    torque: 1000 kN*m
+    enclosed_area: 4 m^2
+  expect_error: out_of_scope
+- id: G-5405-V7
+  title: Torsional shear above the limit
+  kind: reject
+  source: 0.75·345/√3 = 149 MPa.
+  inputs:
+    panel_width: 700 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    torque: 15000 kN*m
+    enclosed_area: 4 m^2
+  expect_error: out_of_scope
+- id: G-5405-V8
+  title: Torque without the enclosed area
+  kind: reject
+  source: enclosed_area is needed.
+  inputs:
+    panel_width: 800 mm
+    thickness: 40 mm
+    yield_strength: 345 MPa
+    torque: 100 kN*m
+  expect_error: missing_input
