@@ -2775,6 +2775,18 @@ _PLANNED = (
         keywords=('Ry Rt AISC 341', 'expected yield stress RyFy', 'expected tensile strength RtFu', 'Ry for A992', 'Ry for A500 HSS brace', 'expected plastic moment RyMp', 'AISC 341 table A3.2', '预期强度系数 Ry Rt', '美标 抗震 预期屈服强度'),
         related=('mechanical/G-8503', 'mechanical/G-1101', 'mechanical/G-1407'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7116',
+        name='Web crippling of cold-formed steel C, Z, hat, deck and built-up sections (AISI S100)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Web crippling strength at a support or a concentrated load by AISI S100-16 section G5, with all coefficient tables, the overhang factor and the factor for web holes.'
+        ),
+        methods=('AISI S100-16 G5 and G6, equation G5-1',),
+        keywords=('web crippling AISI S100', 'cold-formed web crippling strength', 'C-section web crippling end one flange', 'Z purlin web crippling support', 'deck web crippling', 'stud joist bearing strength web hole', '美标冷弯型钢 腹板压屈', 'AISI S100 腹板局部承压', '檩条 支座 腹板压屈 美标'),
+        related=('mechanical/G-7109', 'mechanical/G-7008', 'mechanical/G-7113', 'mechanical/G-7108'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

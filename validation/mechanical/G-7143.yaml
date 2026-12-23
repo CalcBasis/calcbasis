@@ -1,0 +1,401 @@
+calculation: mechanical/G-7143
+cases:
+- id: G-7143-V1
+  title: One purlin on a flat roof with one anchor
+  kind: hand_calculation
+  source: τ = 8.2/1000·0.8/3.5·30 + 33·15·2/200² = 0.0810, P = 0.5·12·τ, K_sys = 0.0524 kN/mm, P_L = P·5/5.0524.
+  inputs:
+    design_basis: LRFD
+    roof_slope: 0 deg
+    span: 6.0 m
+    depth: 200 mm
+    flange_width: 60 mm
+    thickness: 2.0 mm
+    inertia: 350.0 cm^4
+    product_of_inertia: 80.0 cm^4
+    shear_centre_distance: 0.0 mm
+    panel_area: 500.0 mm^2/m
+    purlins:
+    - position: 0.0 m
+      line_load: 2.0 kN/m
+    anchors:
+    - position: 0.0 m
+      stiffness: 5.0 kN/mm
+    c1: 0.5
+    c2: 8.2
+    c3: 33
+    c4: 0.99
+    c5: 0.43
+    c6: 0.17
+  expect:
+    no_warnings: true
+    results:
+      anchor_force:
+        value: 0.480835
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force_sum:
+        value: 0.480835
+        unit: kN
+        rel_tol: 1.0e-05
+      roof_force:
+        value: 0.485871
+        unit: kN
+        rel_tol: 1.0e-05
+      least_stiffness:
+        value: 5.05237
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 0.0647829
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.0128223
+        unit: '1'
+        rel_tol: 1.0e-05
+      system_stiffness:
+        value: 0.052374
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.0809786
+        unit: '1'
+        rel_tol: 1.0e-05
+      slope_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7143-V2
+  title: Six Z-purlins, simple span, two anchors
+  kind: hand_calculation
+  source: Matrix of K_eff worked apart from the module. Slope 4.76° (1 in 12), support anchors, panel fastened through.
+  inputs:
+    design_basis: ASD
+    roof_slope: 4.76 deg
+    span: 7.5 m
+    depth: 203 mm
+    flange_width: 63.5 mm
+    thickness: 1.9 mm
+    inertia: 420.0 cm^4
+    product_of_inertia: 95.0 cm^4
+    shear_centre_distance: 0.0 mm
+    panel_area: 560.0 mm^2/m
+    purlins:
+    - position: 0.0 m
+      line_load: 0.9 kN/m
+    - position: 1.5 m
+      line_load: 1.8 kN/m
+    - position: 3.0 m
+      line_load: 1.8 kN/m
+    - position: 4.5 m
+      line_load: 1.8 kN/m
+    - position: 6.0 m
+      line_load: 1.8 kN/m
+    - position: 7.5 m
+      line_load: 1.8 kN/m
+    anchors:
+    - position: 0.0 m
+      stiffness: 3.0 kN/mm
+    - position: 6.0 m
+      stiffness: 3.0 kN/mm
+    c1: 0.5
+    c2: 8.2
+    c3: 33
+    c4: 0.99
+    c5: 0.43
+    c6: 0.17
+  expect:
+    no_warnings: true
+    results:
+      anchor_force:
+        value: 0.181358
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force_sum:
+        value: 0.357133
+        unit: kN
+        rel_tol: 1.0e-05
+      roof_force:
+        value: 0.378962
+        unit: kN
+        rel_tol: 1.0e-05
+      least_stiffness:
+        value: 5.85065
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 0.0746723
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.0127631
+        unit: '1'
+        rel_tol: 1.0e-05
+      system_stiffness:
+        value: 0.344106
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.0926797
+        unit: '1'
+        rel_tol: 1.0e-05
+      slope_factor:
+        value: 0.0821523
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7143-V3
+  title: Steep standing seam roof, continuous purlins
+  kind: hand_calculation
+  source: 'Slope 18.4° (4 in 12): the force turns down the slope.'
+  inputs:
+    design_basis: LRFD
+    roof_slope: 18.4 deg
+    span: 7.5 m
+    depth: 203 mm
+    flange_width: 63.5 mm
+    thickness: 1.9 mm
+    inertia: 420.0 cm^4
+    product_of_inertia: 95.0 cm^4
+    shear_centre_distance: 0.0 mm
+    panel_area: 560.0 mm^2/m
+    purlins:
+    - position: 0.0 m
+      line_load: 0.9 kN/m
+    - position: 1.5 m
+      line_load: 1.8 kN/m
+    - position: 3.0 m
+      line_load: 1.8 kN/m
+    - position: 4.5 m
+      line_load: 1.8 kN/m
+    - position: 6.0 m
+      line_load: 1.8 kN/m
+    - position: 7.5 m
+      line_load: 1.8 kN/m
+    anchors:
+    - position: 0.0 m
+      stiffness: 6.0 kN/mm
+    - position: 7.5 m
+      stiffness: 6.0 kN/mm
+    c1: 1.0
+    c2: 4.3
+    c3: 55
+    c4: 0.71
+    c5: 1.4
+    c6: 0.17
+  expect:
+    warnings:
+    - down_slope
+    results:
+      anchor_force:
+        value: -5.15343
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force_sum:
+        value: -10.1824
+        unit: kN
+        rel_tol: 1.0e-05
+      roof_force:
+        value: -11.2723
+        unit: kN
+        rel_tol: 1.0e-05
+      least_stiffness:
+        value: 11.5154
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 1.48076
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.12859
+        unit: '1'
+        rel_tol: 1.0e-05
+      system_stiffness:
+        value: 1.12034
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.0761909
+        unit: '1'
+        rel_tol: 1.0e-05
+      slope_factor:
+        value: 0.224111
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7143-V4
+  title: C-purlins with two rows turned round
+  kind: hand_calculation
+  source: I_xy = 0, m = 25 mm; two of six purlins face down the slope.
+  inputs:
+    design_basis: LSD
+    roof_slope: 9.46 deg
+    span: 6.0 m
+    depth: 203 mm
+    flange_width: 57 mm
+    thickness: 1.9 mm
+    inertia: 400.0 cm^4
+    product_of_inertia: 0.0 cm^4
+    shear_centre_distance: 25.0 mm
+    panel_area: 560.0 mm^2/m
+    purlins:
+    - position: 0.0 m
+      line_load: 1.8 kN/m
+    - position: 1.5 m
+      line_load: 1.8 kN/m
+    - position: 3.0 m
+      line_load: 1.8 kN/m
+      facing: -1
+    - position: 4.5 m
+      line_load: 1.8 kN/m
+    - position: 6.0 m
+      line_load: 1.8 kN/m
+      facing: -1
+    - position: 7.5 m
+      line_load: 1.8 kN/m
+    anchors:
+    - position: 3.0 m
+      stiffness: 8.0 kN/mm
+    c1: 0.5
+    c2: 8.3
+    c3: 28
+    c4: 0.61
+    c5: 0.29
+    c6: 0.051
+  expect:
+    warnings:
+    - down_slope
+    results:
+      anchor_force:
+        value: -2.62064
+        unit: kN
+        rel_tol: 1.0e-05
+      anchor_force_sum:
+        value: -2.62064
+        unit: kN
+        rel_tol: 1.0e-05
+      roof_force:
+        value: -2.70859
+        unit: kN
+        rel_tol: 1.0e-05
+      least_stiffness:
+        value: 4.11706
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 0.381223
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.0925958
+        unit: '1'
+        rel_tol: 1.0e-05
+      system_stiffness:
+        value: 0.185657
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.050671
+        unit: '1'
+        rel_tol: 1.0e-05
+      slope_factor:
+        value: 0.100259
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7143-V5
+  title: Purlins that face each other on a flat roof
+  kind: boundary
+  source: 'Equal loads with opposite flanges cancel: no force for the anchor, no stiffness required.'
+  inputs:
+    design_basis: ASD
+    roof_slope: 0 deg
+    span: 7.5 m
+    depth: 203 mm
+    flange_width: 63.5 mm
+    thickness: 1.9 mm
+    inertia: 420.0 cm^4
+    product_of_inertia: 95.0 cm^4
+    shear_centre_distance: 0.0 mm
+    panel_area: 560.0 mm^2/m
+    purlins:
+    - position: 0.0 m
+      line_load: 1.8 kN/m
+    - position: 1.5 m
+      line_load: 1.8 kN/m
+      facing: -1
+    anchors:
+    - position: 0.75 m
+      stiffness: 3.0 kN/mm
+    c1: 0.5
+    c2: 8.2
+    c3: 33
+    c4: 0.99
+    c5: 0.43
+    c6: 0.17
+  expect:
+    no_warnings: true
+    results:
+      anchor_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      anchor_force_sum:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      roof_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      least_stiffness:
+        value: 3.06884
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      system_stiffness:
+        value: 0.114702
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.0926797
+        unit: '1'
+        rel_tol: 1.0e-05
+      slope_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7143-V6
+  title: Anchor without stiffness
+  kind: reject
+  source: The stiffness must be above zero.
+  inputs:
+    design_basis: LRFD
+    roof_slope: 0 deg
+    span: 6.0 m
+    depth: 200 mm
+    flange_width: 60 mm
+    thickness: 2.0 mm
+    inertia: 350.0 cm^4
+    product_of_inertia: 80.0 cm^4
+    shear_centre_distance: 0.0 mm
+    panel_area: 500.0 mm^2/m
+    purlins:
+    - position: 0.0 m
+      line_load: 2.0 kN/m
+    anchors:
+    - position: 0 m
+      stiffness: 0 kN/mm
+    c1: 0.5
+    c2: 8.2
+    c3: 33
+    c4: 0.99
+    c5: 0.43
+    c6: 0.17
+  expect_error: out_of_scope

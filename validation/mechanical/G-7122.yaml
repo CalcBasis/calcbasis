@@ -1,0 +1,284 @@
+calculation: mechanical/G-7122
+cases:
+- id: G-7122-V1
+  title: Short fillet weld along the load
+  kind: hand_calculation
+  source: 'L/t = 13.3: (1 − 0.01·13.3)·20·1.5·450 N. The other part is stronger.'
+  inputs:
+    design_basis: LRFD
+    weld: fillet_longitudinal
+    thickness: 1.5 mm
+    length: 20 mm
+    sheet_strength: 450 MPa
+    other_thickness: 3 mm
+    other_strength: 450 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 7.02
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 351.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 11.7
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7122-V2
+  title: Long fillet weld along the load
+  kind: hand_calculation
+  source: 'L/t = 40: 0.75·t·L·F_u.'
+  inputs:
+    design_basis: ASD
+    weld: fillet_longitudinal
+    thickness: 1.5 mm
+    length: 60 mm
+    sheet_strength: 450 MPa
+    other_thickness: 3 mm
+    other_strength: 450 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 9.95902
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 165.984
+        unit: N/mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 30.375
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7122-V3
+  title: Fillet weld across the load, 3 mm sheets
+  kind: hand_calculation
+  source: Throat 0.707·3 = 2.12 mm, 0.75·2.12·50·483 N against 3·50·450 N.
+  inputs:
+    design_basis: LSD
+    weld: fillet_transverse
+    thickness: 3 mm
+    length: 50 mm
+    sheet_strength: 450 MPa
+    leg: 3 mm
+    electrode_strength: 483 MPa
+    other_thickness: 3 mm
+    other_strength: 450 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 19.2083
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 384.166
+        unit: N/mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_strength_nominal:
+        value: 38.4166
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_throat:
+        value: 2.121
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7122-V4
+  title: Flare bevel weld across the load
+  kind: hand_calculation
+  source: 0.833·1.5·50·450 N.
+  inputs:
+    design_basis: LRFD
+    weld: flare_bevel_transverse
+    thickness: 1.5 mm
+    length: 50 mm
+    sheet_strength: 450 MPa
+    bend_radius: 5 mm
+    process: GMAW
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 16.8682
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 337.365
+        unit: N/mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 28.1137
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_throat:
+        value: 3.125
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7122-V5
+  title: Flare V weld along the load, SAW
+  kind: hand_calculation
+  source: t_w = R/2 = 3 mm, 0.75·t·L·F_u.
+  inputs:
+    design_basis: ASD
+    weld: flare_v_longitudinal
+    thickness: 2 mm
+    length: 50 mm
+    sheet_strength: 450 MPa
+    bend_radius: 6 mm
+    process: SAW
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 12.0536
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 241.071
+        unit: N/mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 33.75
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_throat:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7122-V6
+  title: Flare V weld with a high lip
+  kind: hand_calculation
+  source: 't_w = 4.5 mm ≥ 2·t and h = 60 mm ≥ L: 1.50·t·L·F_u.'
+  inputs:
+    design_basis: LRFD
+    weld: flare_v_longitudinal
+    thickness: 2 mm
+    length: 50 mm
+    sheet_strength: 450 MPa
+    throat: 4.5 mm
+    lip_height: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 37.125
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 742.5
+        unit: N/mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_throat:
+        value: 4.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7122-V7
+  title: Resistance spot weld
+  kind: cross_check
+  source: 'Metric 5.51·t^1.47 kN against 144·t^1.47 kip in inches: 1.0 mm gives 5.51 kN and 5.51 kN.'
+  inputs:
+    design_basis: LRFD
+    weld: resistance_spot
+    thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 3.5815
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sheet_strength_nominal:
+        value: 5.51
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7122-V8
+  title: Thick resistance spot weld
+  kind: boundary
+  source: 'At 3.56 mm the second formula starts: 7.6·3.56 + 8.57.'
+  inputs:
+    design_basis: ASD
+    weld: resistance_spot
+    thickness: 3.56 mm
+    force: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 15.16
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.659631
+        unit: '1'
+        rel_tol: 1.0e-05
+      sheet_strength_nominal:
+        value: 35.626
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7122-V9
+  title: Fillet weld in thick sheet without its leg
+  kind: reject
+  source: Above 2.54 mm the throat is needed.
+  inputs:
+    design_basis: LRFD
+    weld: fillet_transverse
+    thickness: 3 mm
+    length: 50 mm
+    sheet_strength: 450 MPa
+    electrode_strength: 483 MPa
+    other_thickness: 3 mm
+    other_strength: 450 MPa
+  expect_error: missing_input
+- id: G-7122-V10
+  title: Throat below the sheet thickness
+  kind: reject
+  source: t_w = 5/16·4 = 1.25 mm is below 2 mm.
+  inputs:
+    design_basis: LRFD
+    weld: flare_bevel_longitudinal
+    thickness: 2 mm
+    length: 50 mm
+    sheet_strength: 450 MPa
+    bend_radius: 4 mm
+    process: SMAW
+  expect_error: out_of_scope

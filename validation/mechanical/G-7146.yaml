@@ -1,0 +1,177 @@
+calculation: mechanical/G-7146
+cases:
+- id: G-7146-V1
+  title: Half of the wall open to two thirds of its height
+  kind: cross_check
+  source: r = 1/(1 + 2/3) = 0.6, F = 0.6/1.8 = 1/3, C_a = 0.6667. Table B5.2.2.2-1 of S240-20 gives 0.67.
+  inputs:
+    design_basis: LRFD
+    wall_length: 6 m
+    wall_height: 2.7 m
+    opening_height: 1.8 m
+    segments:
+    - length: 1.5 m
+    - length: 1.5 m
+    unit_strength: 12 kN/m
+    shear: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 15.6
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.512821
+        unit: '1'
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 4.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      end_uplift:
+        value: 10.8
+        unit: kN
+        rel_tol: 1.0e-05
+      adjustment_factor:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_height_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      opening_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7146-V2
+  title: Three segments, one of them slender
+  kind: hand_calculation
+  source: The 1.0 m segment has h/L = 2.7 and counts with 2·1.0/2.7.
+  inputs:
+    design_basis: ASD
+    wall_length: 8 m
+    wall_height: 2.7 m
+    opening_height: 2.1 m
+    segments:
+    - length: 2.4 m
+    - length: 1.0 m
+    - length: 1.8 m
+    unit_strength: 10 kN/m
+  expect:
+    warnings:
+    - slender_segment
+    results:
+      available_strength:
+        value: 16.8434
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 33.6869
+        unit: kN
+        rel_tol: 1.0e-05
+      adjustment_factor:
+        value: 0.681818
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_height_share:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      opening_ratio:
+        value: 0.777778
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.704819
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 4.94074
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7146-V3
+  title: Openings to a third of the height
+  kind: boundary
+  source: 'C_a = 1 for every length of openings: the first column of the table.'
+  inputs:
+    design_basis: LSD
+    wall_length: 6 m
+    wall_height: 2.7 m
+    opening_height: 0.9 m
+    segments:
+    - length: 1.5 m
+    - length: 1.5 m
+    unit_strength: 12 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 25.2
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-05
+      adjustment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_height_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      opening_ratio:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7146-V4
+  title: Segment too slender
+  kind: reject
+  source: 2.7/0.6 = 4.5 is above 4.
+  inputs:
+    design_basis: LRFD
+    wall_length: 6 m
+    wall_height: 2.7 m
+    opening_height: 1.8 m
+    segments:
+    - length: 1.5 m
+    - length: 0.6 m
+    unit_strength: 12 kN/m
+  expect_error: out_of_scope
+- id: G-7146-V5
+  title: Segments longer than the wall
+  kind: reject
+  source: Lengths do not fit.
+  inputs:
+    design_basis: LRFD
+    wall_length: 6 m
+    wall_height: 2.7 m
+    opening_height: 1.8 m
+    segments:
+    - length: 3.5 m
+    - length: 3 m
+    unit_strength: 12 kN/m
+  expect_error: invalid_value

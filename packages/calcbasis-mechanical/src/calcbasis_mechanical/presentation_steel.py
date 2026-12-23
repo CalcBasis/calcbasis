@@ -97,6 +97,17 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "P_anc": r"P_{anc}",
+    "k_φ": r"k_\phi",
+    "k_φc": r"k_{\phi c}",
+    "k_φfe": r"k_{\phi fe}",
+    "k_φwe": r"k_{\phi we}",
+    "k_φfg": r"k_{\phi fg}",
+    "k_φwg": r"k_{\phi wg}",
+    "EI_w": r"EI_w",
+    "w/t_s": r"(w/t)_s",
+    "w/t_u": r"(w/t)_u",
+    "P_nbolt": r"P_{nbolt}",
     "φN_s": r"\phi N_{s}",
     "φN_cx": r"\phi N_{cx}",
     "φN_cy": r"\phi N_{cy}",
@@ -8995,6 +9006,646 @@ STEEL = {
             r"\begin{aligned} V_a &= \phi_v V_n\ \text{or}\ \frac{V_n}{\Omega_v} \\ \phi_v &= 0.95\ \text{(LRFD)},\ 0.80\ \text{(LSD)}, \quad \Omega_v = 1.60 \end{aligned}",
             r"\left( \frac{M}{M_{ao}} \right)^2 + \left( \frac{V}{V_a} \right)^2 \le 1 \quad (\text{no stiffeners})",
             r"\begin{aligned} &0.6 \frac{M}{M_{ao}} + \frac{V}{V_a} \le 1.3 \\ &(\text{stiffeners},\ M/M_{ao} > 0.5,\ V/V_a > 0.7) \end{aligned}",
+        ],
+    },
+    "mechanical/G-7117": {
+        "group": "steel-cold-formed",
+        "slug": "g-7117-aisi-effective-width",
+        "featured_case": "G-7117-V1",
+        "guidance": (
+            "Use this for one flat element of a cold-formed section by the effective width method of AISI S100-16. Take the stress F_n from mechanical/G-7118 for a column or mechanical/G-7119 for a beam. For a deflection, enter the service stress. Add up the elements for the effective area or section modulus."
+        ),
+        "formulas_latex": [
+            r"b = \rho w, \quad \rho = \begin{cases} 1 & \lambda \le 0.673 \\ \dfrac{1 - 0.22 / \lambda}{\lambda} & \lambda > 0.673 \end{cases}",
+            r"\lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{k \pi^2 E}{12 (1 - \mu^2)} \left( \frac{t}{w} \right)^2",
+            r"k = 4\ \text{(stiffened)}, \quad 0.43\ \text{(unstiffened)}",
+            r"k = 4 + 2 (1 + \psi)^3 + 2 (1 + \psi), \quad \psi = \left| \frac{f_2}{f} \right| \quad (f_2\ \text{in tension})",
+            r"k = 4 + 2 (1 - \psi)^3 + 2 (1 - \psi) \quad (f_2\ \text{in compression})",
+            r"b_1 = \frac{b_e}{3 + \psi}, \quad b_2 = \frac{b_e}{2} \quad (h_o / b_o \le 4,\ \psi > 0.236)",
+            r"b_2 = \frac{b_e}{1 + \psi} - b_1 \quad (h_o / b_o > 4)",
+            r"b = \frac{w}{\lambda} \left( 1 - \frac{0.22}{\lambda} - \frac{0.8 d_h}{w} + \frac{0.085 d_h}{w \lambda} \right) \le w - d_h \quad (\text{circular hole})",
+            r"\begin{aligned} S &= 1.28 \sqrt{\frac{E}{f}} \\ I_a &= 399 t^4 \left( \frac{w/t}{S} - 0.328 \right)^3 \le t^4 \left( 115 \frac{w/t}{S} + 5 \right) \end{aligned}",
+            r"k = \begin{cases} 3.57 R_I^n + 0.43 \le 4 & D/w \le 0.25 \\ (4.82 - 5 D/w) R_I^n + 0.43 \le 4 & 0.25 < D/w \le 0.8 \end{cases}",
+            r"n = 0.582 - \frac{w/t}{4 S} \ge \frac{1}{3}, \quad R_I = \frac{I_s}{I_a} \le 1, \quad I_s = \frac{d^3 t \sin^2 \theta}{12}",
+        ],
+    },
+    "mechanical/G-7118": {
+        "group": "steel-cold-formed",
+        "slug": "g-7118-aisi-column-strength",
+        "featured_case": "G-7118-V1",
+        "guidance": (
+            "Use this for a stud, post or brace of cold-formed steel in compression by AISI S100-16. Run it once to get the stress F_n, find the effective area with mechanical/G-7117, then enter that area. Or enter the elastic local and distortional buckling loads for the direct strength method, for example from mechanical/G-7107."
+        ),
+        "formulas_latex": [
+            r"\sigma_{ex} = \frac{\pi^2 E}{(K L_x / r_x)^2}, \quad \sigma_{ey} = \frac{\pi^2 E}{(K L_y / r_y)^2}",
+            r"\sigma_t = \frac{1}{A_g r_o^2} \left( G J + \frac{\pi^2 E C_w}{(K L_t)^2} \right), \quad r_o^2 = r_x^2 + r_y^2 + x_o^2",
+            r"\begin{aligned} F_{ft} &= \frac{\sigma_{ex} + \sigma_t - \sqrt{(\sigma_{ex} + \sigma_t)^2 - 4 \beta \sigma_{ex} \sigma_t}}{2 \beta} \\ \beta &= 1 - \left( \frac{x_o}{r_o} \right)^2 \end{aligned}",
+            r"F_n = \begin{cases} 0.658^{\lambda_c^2} F_y & \lambda_c \le 1.5 \\ \dfrac{0.877}{\lambda_c^2} F_y & \lambda_c > 1.5 \end{cases}, \quad \lambda_c = \sqrt{\frac{F_y}{F_{cre}}}",
+            r"P_{ne} = A_g F_n",
+            r"P_{nl} = A_e F_n \quad (\text{effective width method})",
+            r"P_{nl} = \left[ 1 - 0.15 \left( \frac{P_{crl}}{P_{ne}} \right)^{0.4} \right] \left( \frac{P_{crl}}{P_{ne}} \right)^{0.4} P_{ne} \quad (\lambda_l > 0.776)",
+            r"P_{nd} = \left[ 1 - 0.25 \left( \frac{P_{crd}}{P_y} \right)^{0.6} \right] \left( \frac{P_{crd}}{P_y} \right)^{0.6} P_y \quad (\lambda_d > 0.561)",
+            r"\begin{aligned} P_a &= \phi_c P_n\ \text{or}\ \frac{P_n}{\Omega_c} \\ &\phi_c = 0.85\ \text{(LRFD)},\ 0.80\ \text{(LSD)}, \quad \Omega_c = 1.80 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7119": {
+        "group": "steel-cold-formed",
+        "slug": "g-7119-aisi-beam-strength",
+        "featured_case": "G-7119-V1",
+        "guidance": (
+            "Use this for a purlin, girt, joist, box or round tube of cold-formed steel in bending by AISI S100-16. Run it once to get the stress F_n, then enter the effective section modulus, or enter the elastic local and distortional buckling moments. Check shear with mechanical/G-7115 and concentrated loads with mechanical/G-7116."
+        ),
+        "formulas_latex": [
+            r"F_{cre} = \frac{C_b r_o A}{S_f} \sqrt{\sigma_{ey} \sigma_t} \ \text{(symmetric)}, \quad \text{half of it for Z-sections}",
+            r"\sigma_{ey} = \frac{\pi^2 E}{(K L_y / r_y)^2}",
+            r"\sigma_t = \frac{1}{A r_o^2} \left( G J + \frac{\pi^2 E C_w}{(K L_t)^2} \right), \quad r_o^2 = r_x^2 + r_y^2 + x_o^2",
+            r"F_{cre} = \frac{C_b \pi}{K L_y S_f} \sqrt{E G J I_y} \quad (\text{closed box})",
+            r"L_u = \frac{0.36 C_b \pi}{F_y S_f} \sqrt{E G J I_y}; \quad F_n = F_y \ \text{up to}\ L_u",
+            r"F_n = \begin{cases} F_y & F_{cre} \ge 2.78 F_y \\ F_{cre} & F_{cre} \le 0.56 F_y \end{cases}",
+            r"F_n = \frac{10}{9} F_y \left( 1 - \frac{10 F_y}{36 F_{cre}} \right) \quad (0.56 F_y < F_{cre} < 2.78 F_y)",
+            r"F_n = 1.25 F_y \quad (D/t \le 0.0714 E / F_y,\ \text{round tube})",
+            r"F_n = \left( 0.970 + 0.020 \frac{E / F_y}{D/t} \right) F_y \quad (D/t \le 0.318 E / F_y)",
+            r"F_n = \frac{0.328 E}{D/t} \quad (D/t \le 0.441 E / F_y)",
+            r"M_{ne} = S_f F_n, \quad M_{nl} = S_e F_n \ (\text{effective width method})",
+            r"M_{nl} = \left[ 1 - 0.15 \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} \right] \left( \frac{M_{crl}}{M_{ne}} \right)^{0.4} M_{ne} \quad (\lambda_l > 0.776)",
+            r"M_{nd} = \left[ 1 - 0.22 \left( \frac{M_{crd}}{M_y} \right)^{0.5} \right] \left( \frac{M_{crd}}{M_y} \right)^{0.5} M_y \quad (\lambda_d > 0.673)",
+            r"\begin{aligned} M_a &= \phi_b M_n\ \text{or}\ \frac{M_n}{\Omega_b} \\ &\phi_b = 0.90\ (\text{round tube LRFD}\ 0.95), \quad \Omega_b = 1.67 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7120": {
+        "group": "steel-cold-formed",
+        "slug": "g-7120-aisi-screw-connection",
+        "featured_case": "G-7120-V1",
+        "guidance": (
+            "Use this for a self-drilling or self-tapping screw between two steel sheets by AISI S100-16. Enter the sheet under the screw head first. Add the shear and tension per screw to check them alone and together. Take the strength of the screw itself from its maker, as it can govern in thick sheets."
+        ),
+        "formulas_latex": [
+            r"P_{nv} = \min \begin{cases} 4.2 \sqrt{t_2^3 d} F_{u2} \\ 2.7 t_1 d F_{u1} \\ 2.7 t_2 d F_{u2} \end{cases} \quad (t_2 / t_1 \le 1)",
+            r"P_{nv} = \min(2.7 t_1 d F_{u1},\ 2.7 t_2 d F_{u2}) \quad (t_2 / t_1 \ge 2.5,\ \text{linear in between})",
+            r"P_{not} = 0.85 t_c d F_{u2}, \quad t_c = \min(t_p, t_2)",
+            r"\begin{aligned} P_{nov} &= 1.5 t_1 d'_w F_{u1} \\ d'_w &= d_h + 2 t_w + t_1 \le d_w\ \text{(washer)}, \quad d_h \le 19.1\ \text{mm} \end{aligned}",
+            r"V_a, T_a = \phi P_n\ \text{or}\ \frac{P_n}{\Omega}, \quad \phi = 0.50\ \text{(LRFD)},\ 0.40\ \text{(LSD)}, \quad \Omega = 3.00",
+            r"\begin{aligned} &\frac{V}{2.7 t_1 d F_{u1}} + \frac{0.71 T}{1.5 t_1 d_w F_{u1}} \le 1.10 \phi \\ &\phi = 0.65,\ 0.55, \quad \Omega = 2.35 \end{aligned}",
+            r"\begin{aligned} &\frac{V}{4.2 \sqrt{t_2^3 d} F_{u2}} + \frac{T}{P_{not}} \le 1.15 \phi \\ &\phi = 0.60,\ 0.50, \quad \Omega = 2.55 \end{aligned}",
+            r"\frac{V}{P_{nvs}} + \frac{T}{P_{nts}} \le 1.3 \phi, \quad \phi = 0.50,\ 0.40, \quad \Omega = 3.00",
+            r"s_{min} = 3 d, \quad e_{min} = 1.5 d",
+        ],
+    },
+    "mechanical/G-7121": {
+        "group": "steel-cold-formed",
+        "slug": "g-7121-aisi-arc-spot-weld",
+        "featured_case": "G-7121-V1",
+        "guidance": (
+            "Use this for puddle welds that hold steel deck or sheet on a beam, and for arc seam welds. Enter the visible diameter from above. Add the yield strength of the sheet to get the uplift strength, then the forces per weld to check them together. Screws are in mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"d_e = 0.7 d - 1.5 t \ (\le 0.55 d\ \text{for a spot}), \quad d_a = d - t",
+            r"P_{nv2} = 0.75 F_{xx} \frac{\pi d_e^2}{4}, \quad \phi = 0.60,\ 0.50, \quad \Omega = 2.55",
+            r"\begin{aligned} &P_{nv1} = 2.20 t d_a F_u \quad (d_a / t \le 0.815 \sqrt{E / F_u}) \\ &\phi = 0.70,\ 0.60, \quad \Omega = 2.20 \end{aligned}",
+            r"\begin{aligned} &P_{nv1} = 0.280 \left( 1 + 5.59 \frac{\sqrt{E / F_u}}{d_a / t} \right) t d_a F_u \\ &\phi = 0.55,\ 0.45, \quad \Omega = 2.80 \end{aligned}",
+            r"\begin{aligned} &P_{nv1} = 1.40 t d_a F_u \quad (d_a / t \ge 1.397 \sqrt{E / F_u}) \\ &\phi = 0.50,\ 0.40, \quad \Omega = 3.05 \end{aligned}",
+            r"P_{nv2} = 0.75 F_{xx} \left( \frac{\pi d_e^2}{4} + L d_e \right) \quad (\text{seam},\ L \le 3 d)",
+            r"\begin{aligned} &P_{nv1} = 2.5 t F_u (0.25 L + 0.96 d_a) \quad (\text{seam}) \\ &\phi = 0.60,\ 0.50, \quad \Omega = 2.55 \end{aligned}",
+            r"\begin{aligned} &P_{nv1} = 1.65 t d_a F_u \quad (\text{sheet to sheet}) \\ &\phi = 0.70,\ 0.60, \quad \Omega = 2.20 \end{aligned}",
+            r"P_{nt} = \min \left( F_{xx} \frac{\pi d_e^2}{4},\ 0.8 \left( \frac{F_u}{F_y} \right)^2 t d_a F_u \right)",
+            r"\left( \frac{V}{P_{av}} \right)^{1.5} + \left( \frac{T}{P_{at}} \right)^{1.5} \le 1 \quad \text{where}\ \left( \frac{T}{P_{at}} \right)^{1.5} > 0.15",
+            r"e_{min} = 1.5 d",
+        ],
+    },
+    "mechanical/G-7122": {
+        "group": "steel-cold-formed",
+        "slug": "g-7122-aisi-sheet-weld",
+        "featured_case": "G-7122-V1",
+        "guidance": (
+            "Use this for welds between thin sheets, where the sheet tears beside the weld before the weld fails. Choose the weld and the direction of the load. Above 2.54 mm thickness also enter the electrode and the leg or bend radius, as the throat can then govern."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_{nv} = \left( 1 - \frac{0.01 L}{t} \right) L t F_u \quad (L/t < 25,\ \text{fillet, along}) \\ &\phi = 0.60,\ 0.50, \quad \Omega = 2.55 \end{aligned}",
+            r"\begin{aligned} &P_{nv} = 0.75 t L F_u \quad (L/t \ge 25,\ \text{fillet, along}) \\ &\phi = 0.50,\ 0.40, \quad \Omega = 3.05 \end{aligned}",
+            r"P_{nv} = t L F_u, \quad \phi = 0.65,\ 0.60, \quad \Omega = 2.35 \quad (\text{fillet, across})",
+            r"P_{nv} = 0.833 t L F_u, \quad \phi = 0.60,\ 0.50, \quad \Omega = 2.55 \quad (\text{flare bevel, across})",
+            r"P_{nv} = 0.75 t L F_u, \quad \phi = 0.55,\ 0.45, \quad \Omega = 2.80 \quad (\text{flare, along})",
+            r"P_{nv} = 1.50 t L F_u \quad (t_w \ge 2 t\ \text{and}\ h \ge L,\ \text{flare, along})",
+            r"P_{nv} = \begin{cases} 5.51 t^{1.47}\ \text{kN} & t < 3.56\ \text{mm} \\ 7.6 t + 8.57\ \text{kN} & t \ge 3.56\ \text{mm} \end{cases} \quad (\text{resistance spot})",
+            r"P_n = 0.75 t_w L F_{xx}, \quad \phi = 0.60,\ 0.50, \quad \Omega = 2.55 \quad (t > 2.54\ \text{mm})",
+            r"\begin{aligned} t_w &= 0.707 w\ \text{(fillet)} \\ t_w &= \tfrac{5}{16} R,\ \tfrac{5}{8} R\ \text{(flare bevel)} \\ t_w &= \tfrac{5}{8} R,\ \tfrac{3}{4} R,\ \tfrac{1}{2} R\ \text{(flare V)} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7123": {
+        "group": "steel-cold-formed",
+        "slug": "g-7123-aisi-bolted-sheet",
+        "featured_case": "G-7123-V1",
+        "guidance": (
+            "Use this for bolts in cold-formed sections and sheets up to 4.76 mm. Check each sheet on its own: the outside sheets of double shear, and the inside sheet. Enter the sheet width for the net section of a flat strap, and the nominal shear strength of the bolt to include the bolt."
+        ),
+        "formulas_latex": [
+            r"P_{nb} = C m_f d t F_u, \quad \phi = 0.60,\ 0.50, \quad \Omega = 2.50",
+            r"C = \begin{cases} 3 & d/t < 10 \\ 4 - 0.1 d/t & 10 \le d/t \le 22 \\ 1.8 & d/t > 22 \end{cases} \quad (\text{standard holes})",
+            r"C = \begin{cases} 3 & d/t < 7 \\ 1 + \dfrac{14}{d/t} & 7 \le d/t \le 18 \\ 1.8 & d/t > 18 \end{cases} \quad (\text{other holes})",
+            r"\begin{aligned} &P_{nb2} = (0.1828 t + 1.53) d t F_u, \quad t\ \text{in mm} \\ &\phi = 0.65,\ 0.55, \quad \Omega = 2.22 \end{aligned}",
+            r"P_{nv} = 0.6 F_u 2 t e_{net}, \quad \phi = 0.65,\ 0.75, \quad \Omega = 2.22",
+            r"e_{net} = \min \left( e - \frac{l_h}{2},\ p - l_h \right)",
+            r"P_{nt} = U_{sl} (W - n_b d_h) t F_u, \quad U_{sl} = 0.9 + 0.1 \frac{d n_b}{W}",
+            r"P_{nbolt} = F_{nv} \frac{\pi d^2}{4}, \quad \phi = 0.75, \quad \Omega = 2.00",
+            r"P_a = \min(n_b n_r \min(\text{per bolt}),\ \text{net section})",
+        ],
+    },
+    "mechanical/G-7114": {
+        "group": "steel-cold-formed",
+        "slug": "g-7114-stud-joist-selection",
+        "featured_case": "G-7114-V1",
+        "guidance": (
+            "Use this to pick a light steel stud or joist, as in a manufacturer's height or span table. Enter the available strengths of the profile, from its table or from mechanical/G-7118 and mechanical/G-7119. Without axial force it gives the greatest span and spacing. With axial force it checks the height you enter."
+        ),
+        "formulas_latex": [
+            r"M = \frac{p s L^2}{8}, \quad R = \frac{p s L}{2}",
+            r"\delta = \frac{5 p_s s L^4}{384 E I_x} \le \frac{L}{n}",
+            r"L_m = \sqrt{\frac{8 M_a}{p s}}, \quad L_v = \frac{2 V_a}{p s}, \quad L_r = \frac{2 R_a}{p s}",
+            r"L_d = \left( \frac{384 E I_x}{5 p_s s n} \right)^{1/3}",
+            r"L_{max} = \min(L_m, L_v, L_r, L_d), \quad s_{max} = \frac{s}{U}",
+            r"\frac{P}{P_a} + \frac{B_1 p_1 s L^2}{8 M_a} \le 1",
+            r"\begin{aligned} &B_1 = \frac{1}{1 - \alpha P / P_e}, \quad P_e = \frac{\pi^2 E I_x}{L^2} \\ &\alpha = 1.0\ \text{(LRFD, LSD)},\ 1.6\ \text{(ASD)} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7124": {
+        "group": "steel-cold-formed",
+        "slug": "g-7124-aisi-distortional-buckling",
+        "featured_case": "G-7124-V1",
+        "guidance": (
+            "Use this to get the distortional buckling load or moment that mechanical/G-7118 and mechanical/G-7119 ask for. Leave out the sheathing data for a free flange. With sheathing, enter its rigidity, the member spacing and the joint stiffness. Brace distance and end moments raise the result."
+        ),
+        "formulas_latex": [
+            r"F_{crd} = \beta \frac{k_{\phi fe} + k_{\phi we} + k_\phi}{k_{\phi fg} + k_{\phi wg}}",
+            r"\begin{aligned} k_{\phi fe} &= \left( \frac{\pi}{L} \right)^4 E (x - h)^2 \left( I_x - \frac{I_{xy}^2}{I_y} \right) \\ &+ \left( \frac{\pi}{L} \right)^2 G J \end{aligned}",
+            r"\begin{aligned} k_{\phi fg} &= \left( \frac{\pi}{L} \right)^2 \{ A [ (x - h)^2 c^2 - 2 y (x - h) c + h^2 + y^2 ] \\ &+ I_x + I_y \}, \quad c = \frac{I_{xy}}{I_y} \end{aligned}",
+            r"k_{\phi we} = \frac{E t^3}{6 h_o (1 - \mu^2)}, \quad k_{\phi wg} = \left( \frac{\pi}{L} \right)^2 \frac{t h_o^3}{60} \quad \text{(compression)}",
+            r"\begin{aligned} k_{\phi we} = \frac{E t^3}{12 (1 - \mu^2)} &\left[ \frac{3}{h_o} + \left( \frac{\pi}{L} \right)^2 \frac{19 h_o}{60} \right. \\ &\left. + \left( \frac{\pi}{L} \right)^4 \frac{h_o^3}{240} \right] \quad \text{(bending)} \end{aligned}",
+            r"k_{\phi wg} = \frac{h_o t \pi^2}{13440} \cdot \frac{N}{D} \quad \text{(bending)}, \quad r = \left( \frac{L}{h_o} \right)^2",
+            r"\begin{aligned} N &= [45360 (1 - \xi) + 62160] r + 448 \pi^2 \\ &+ [53 + 3 (1 - \xi)] \frac{\pi^4}{r} \end{aligned}",
+            r"D = \pi^4 + 28 \pi^2 r + 420 r^2",
+            r"\begin{aligned} L_{crd}^4 &= \frac{6 \pi^4 h_o (1 - \mu^2)}{t^3} (x - h)^2 \left( I_x - \frac{I_{xy}^2}{I_y} \right) \\ &\text{(compression)} \end{aligned}",
+            r"\begin{aligned} L_{crd}^4 &= \frac{4 \pi^4 h_o (1 - \mu^2)}{t^3} (x - h)^2 \left( I_x - \frac{I_{xy}^2}{I_y} \right) \\ &+ \frac{\pi^4 h_o^4}{720} \quad \text{(bending)} \end{aligned}",
+            r"\beta = 1 + 0.4 \left( \frac{L}{L_m} \right)^{0.7} \left( 1 + \frac{M_1}{M_2} \right)^{0.7} \le 1.3",
+            r"\frac{1}{k_\phi} = \frac{1}{k_{\phi w}} + \frac{1}{k_{\phi c}}, \quad k_{\phi w} = \frac{2 EI_w}{s}\ \text{per side}",
+        ],
+    },
+    "mechanical/G-7125": {
+        "group": "steel-cold-formed",
+        "slug": "g-7125-stud-track-connection",
+        "featured_case": "G-7125-V1",
+        "guidance": (
+            "Use this for the ends of wind-loaded studs. Choose screwed where both flanges are fixed to the track. Choose deflection track where the head must let the floor move: then enter the gap and the stud spacing. Use the strength as the end strength in mechanical/G-7114."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} P_{nst} = C t^2 F_y &\left( 1 - 0.19 \sqrt{R/t} \right) \left( 1 + 0.74 \sqrt{N/t} \right) \\ &\left( 1 - 0.019 \sqrt{h/t} \right) \end{aligned}",
+            r"C = 3.70\ \text{(single, interior)},\ 2.78\ \text{or}\ 1.85\ \text{(single, at an opening)}",
+            r"C = 7.40\ \text{(two studs)},\ 5.55\ \text{(toe to toe at an opening)}",
+            r"P_{nt} = 0.6 t_t (20 t_t + 14.2\ \text{mm}) F_{ut} \quad (\text{single interior stud},\ t_t < t)",
+            r"P_{nt} = 15.2 t^2 F_{ut} \quad (\text{back to back},\ t_t \ge t)",
+            r"P_{nt} = \frac{w_{dt} t_t^2 F_{yt}}{4 e} \quad (\text{deflection track})",
+            r"w_{dt} = 71.0 \frac{e^{0.5}}{t_t^{1.5}} + 139.7 \le S \quad (\text{mm})",
+            r"P_a = \min(\phi P_n)\ \text{or}\ \min(P_n / \Omega)",
+        ],
+    },
+    "mechanical/G-7126": {
+        "group": "steel-cold-formed",
+        "slug": "g-7126-aisi-bearing-stiffener",
+        "featured_case": "G-7126-V1",
+        "guidance": (
+            "Use this where the web of a joist or beam cripples at a support or under a wall above. Choose the stiffener: fitted, a piece of stud or track, or a clip angle at the rim. Take the web strength without stiffener from mechanical/G-7116."
+        ),
+        "formulas_latex": [
+            r"P_{n1} = \min(F_{yw}, F_{ys}) (18 t^2 + A_s)\ \text{(interior)}, \quad 10 t^2\ \text{at an end}",
+            r"P_{n2} = F_n (b_w t + A_s)",
+            r"b_w = 25 t \left( 0.0024 \frac{L_{st}}{t} + 0.72 \right) \le 25 t \quad \text{(interior)}",
+            r"b_w = 12 t \left( 0.0044 \frac{L_{st}}{t} + 0.83 \right) \le 12 t \quad \text{(end)}",
+            r"(w/t)_s = 1.28 \sqrt{\frac{E}{F_{ys}}}, \quad (w/t)_u = 0.42 \sqrt{\frac{E}{F_{ys}}}",
+            r"P_n = 0.7 (P_{wc} + A_s F_{ys}) \ge P_{wc} \quad \text{(stud or track)}",
+            r"P_n = 0.9 (P_{wc} + P_t + 0.5 A_s F_{ys}) \quad \text{(clip angle)}",
+            r"P_a = \phi P_n\ \text{or}\ P_n / \Omega",
+        ],
+    },
+    "mechanical/G-7127": {
+        "group": "steel-cold-formed",
+        "slug": "g-7127-power-actuated-fastener",
+        "featured_case": "G-7127-V1",
+        "guidance": (
+            "Use this for pins shot through steel deck or framing into a steel beam, and for framing track pinned to concrete. For tension also enter the washer diameter and a tested pull-out strength, since the specification gives no formula for it. Compare the result with the approval of the product."
+        ),
+        "formulas_latex": [
+            r"F_{uh} = 455 e^{HRC/40}\ \text{MPa}",
+            r"P_{nvp} = 0.6 \frac{\pi d_{ae}^2}{4} F_{uh}, \quad \phi = 0.60,\ 0.55, \quad \Omega = 2.65",
+            r"P_{nb} = \alpha_b d_s t_1 F_{u1}, \quad \phi = 0.80,\ 0.65, \quad \Omega = 2.05",
+            r"\begin{aligned} &P_{nos} = \frac{d_{ae}^{1.8} t_2^{0.2} (F_{y2} E^2)^{1/3}}{30} \\ &\phi = 0.60,\ 0.50, \quad \Omega = 2.55 \end{aligned}",
+            r"\begin{aligned} &P_{nv} = 1.2 t_1 \left( e - \frac{d_s}{2} \right) F_{u1} \\ &\phi = 0.50,\ 0.75, \quad \Omega = 3.00 \end{aligned}",
+            r"P_{ntp} = \frac{\pi d_{ae}^2}{4} F_{uh}, \quad \phi = 0.60,\ 0.50, \quad \Omega = 2.65",
+            r"\begin{aligned} &P_{nov} = \alpha_w t_1 d_w F_{u1}, \quad d_w \le 15.2\ \text{mm} \\ &\phi = 0.50,\ 0.40, \quad \Omega = 3.00 \end{aligned}",
+            r"P_{not}\ \text{from tests}, \quad \phi = 0.40,\ 0.30, \quad \Omega = 4.00",
+            r"P_{nc} = 6.45\ \text{kN (track on concrete)}, \quad \phi = 0.50,\ 0.40, \quad \Omega = 3.25",
+        ],
+    },
+    "mechanical/G-7128": {
+        "group": "steel-cold-formed",
+        "slug": "g-7128-aisi-combined-forces",
+        "featured_case": "G-7128-V1",
+        "guidance": (
+            "Use this after the single strengths are known, from mechanical/G-7118 and mechanical/G-7119. Choose compression, tension or torsion. Enter the elastic buckling loads to amplify first-order moments, or leave them out when the moments already come from a second-order analysis. Shear with bending is in mechanical/G-7115."
+        ),
+        "formulas_latex": [
+            r"\frac{P}{P_a} + \frac{B_{1x} M_x}{M_{ax}} + \frac{B_{1y} M_y}{M_{ay}} \le 1 \quad \text{(compression)}",
+            r"\begin{aligned} &B_1 = \frac{C_m}{1 - \alpha P / P_e} \ge 1 \\ &\alpha = 1.0\ \text{(LRFD, LSD)},\ 1.6\ \text{(ASD)} \end{aligned}",
+            r"\frac{M_x}{M_{axt}} + \frac{M_y}{M_{ayt}} + \frac{P}{P_a} \le 1 \quad \text{(tension)}",
+            r"\frac{M_x}{M_{ax}} + \frac{M_y}{M_{ay}} - \frac{P}{P_a} \le 1 \quad \text{(tension)}",
+            r"R = \frac{f_{bmax}}{f_b + f_t} \le 1, \quad 1.15 R \le 1\ \text{at the web-flange corner}",
+            r"M_{aR} = R M_{ax} \ge M_x",
+        ],
+    },
+    "mechanical/G-7129": {
+        "group": "steel-cold-formed",
+        "slug": "g-7129-aisi-connection-rupture",
+        "featured_case": "G-7129-V1",
+        "guidance": (
+            "Use this for the end of a thin tension member: a strap brace, an angle by one leg or a channel by its web. Enter the net areas of the block to check block shear too. Bearing of bolts is in mechanical/G-7123, screws are in mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_{nt} = U_{sl} A_n F_u \\ &A_n = A_g - n_b d_h t + n_d t \frac{s_1^2}{4 g + 2 d_h} \end{aligned}",
+            r"U_{sl} = 0.9 + 0.1 \frac{d n_b}{W}\ \text{(flat sheet)}, \quad 1.0\ \text{with staggered holes}",
+            r"U_{sl} = \frac{1}{1.1 + \dfrac{0.5 b_1}{b_2 + b_1} + \dfrac{2 x}{L}} \quad \text{(bolted angle)}",
+            r"U_{sl} = \frac{1}{1.1 + \dfrac{b_1}{b_2 + 2 b_1} + \dfrac{x}{L}} \quad \text{(bolted channel)}",
+            r"0.4 \le U_{sl} = 1 - 1.20 \frac{x}{L} \le 0.9 \quad \text{(welded angle)}",
+            r"0.5 \le U_{sl} = 1 - 0.36 \frac{x}{L} \le 0.9 \quad \text{(welded channel)}",
+            r"P_{nr} = \min(0.6 F_y A_{gv},\ 0.6 F_u A_{nv}) + U_{bs} F_u A_{nt}",
+            r"P_{nv} = 0.6 F_u A_{nr}, \quad T_n = A_g F_y",
+            r"T_a = \min(\phi P_n)\ \text{or}\ \min(P_n / \Omega)",
+        ],
+    },
+    "mechanical/G-7130": {
+        "group": "steel-cold-formed",
+        "slug": "g-7130-aisi-built-up-section",
+        "featured_case": "G-7130-V1",
+        "guidance": (
+            "Use this for double joists, double studs and cover plates. It gives the greatest spacing of the screws or welds that hold the parts together. For a column it also gives the modified slenderness: enter that as the effective length over the radius in mechanical/G-7118."
+        ),
+        "formulas_latex": [
+            r"s_{max} = \min \left( \frac{L}{6},\ \frac{2 g T_s}{m q} \right), \quad q = \max \left( 3 w,\ \frac{P_s}{N} \right)",
+            r"T_r = \frac{P_s m}{2 g} \quad \text{if}\ N < s",
+            r"\lambda_m = \sqrt{\lambda_o^2 + \left( \frac{s}{r_i} \right)^2}, \quad \frac{s}{r_i} \le 0.5 \lambda_g",
+            r"T_r = 0.025 P_a \quad \text{(column)}",
+            r"\begin{aligned} &s_a = \frac{V_s}{q_v}, \quad s_b = 1.5 t \sqrt{\frac{E}{\alpha f_c}} \\ &\alpha = 1.67\ \text{(ASD)},\ 1.0\ \text{(LRFD, LSD)} \end{aligned}",
+            r"\begin{aligned} &s_c = \max(3 w_f,\ c t \sqrt{E / F_y}) \\ &c = 1.11\ \text{for}\ w_f / t < 0.50 \sqrt{E / F_y},\ \text{else}\ 1.33 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7131": {
+        "group": "steel-cold-formed",
+        "slug": "g-7131-steel-deck-diaphragm-strength",
+        "featured_case": "G-7131-V1",
+        "guidance": (
+            "Use this for a roof or wall of bare steel deck that carries wind or seismic shear. List the place of every end fastener across one panel, then the side lap connections along its length. Take the fastener strengths from mechanical/G-7121, mechanical/G-7120 or the product report. Stiffness is in mechanical/G-7132."
+        ),
+        "formulas_latex": [
+            r"S_{ni} = [2 A (\lambda - 1) + \beta] \frac{P_{nf}}{L}",
+            r"\lambda = 1 - \frac{D_d L_v}{369 \sqrt{t}} \ge 0.7 \quad (L_v\ \text{in m}, \ D_d\ \text{and}\ t\ \text{in mm})",
+            r"\beta = n_s \frac{P_{ns}}{P_{nf}} + 2 n_p \frac{\sum x_p^2}{w^2} + 4 \frac{\sum x_e^2}{w^2}",
+            r"S_{nc} = \frac{N \beta P_{nf}}{\sqrt{L^2 N^2 + \beta^2}}",
+            r"S_{ne} = \frac{1}{L} \left[ \left( \frac{2 \sum |x_e|}{w} + \frac{n_p \sum |x_p|}{w} \right) P_{nf} + n_e P_{nfs} \right]",
+            r"S_{np} = \min \left( \frac{n_d}{w_t} \right) P_{nf}",
+            r"\begin{aligned} &S_{no} = \frac{4.20}{L_v^2} \left( \frac{I_{xg}^3 t^3 d}{s} \right)^{0.25} \\ &\text{in kN/m},\ L_v\ \text{in m, others in mm} \end{aligned}",
+            r"S_{nl} = P_{nw} \frac{d - b_f / 2}{D_d d}",
+            r"\begin{aligned} P_{nw} = 4.36 t^2 F_y \sin \theta &\left( 1 - 0.04 \sqrt{R/t} \right) \\ &\left( 1 + 0.25 \sqrt{N_{ext}/t} \right) \left( 1 - 0.025 \sqrt{h/t} \right) \end{aligned}",
+            r"S_a = \min(\phi S)\ \text{or}\ \min(S / \Omega)",
+        ],
+    },
+    "mechanical/G-7132": {
+        "group": "steel-cold-formed",
+        "slug": "g-7132-steel-deck-diaphragm-stiffness",
+        "featured_case": "G-7132-V1",
+        "guidance": (
+            "Use this for the stiffness G' of a bare steel deck roof, to find its deflection or to tell a flexible diaphragm from a rigid one. Use the same panel and fastener pattern as in mechanical/G-7131. Add the span, depth and load of the diaphragm to get the deflection at midspan."
+        ),
+        "formulas_latex": [
+            r"G' = \frac{E t K}{c_1 + c_2 + C}",
+            r"c_1 = 2 (1 + \mu) \frac{s}{d}, \quad c_2 = \gamma_c \frac{D}{L}",
+            r"C = \frac{E t}{w} \cdot \frac{2 L S_f}{2 \dfrac{\sum |x_e|}{w} + n_p \dfrac{\sum |x_p|}{w} + 2 n_s \dfrac{S_f}{S_s}}",
+            r"D = \frac{\sum U_i D_i}{\sum U_i}, \quad D_i = \frac{\gamma_i f}{i d t^{1.5}}",
+            r"S_f = \frac{28.8 c}{1000 \sqrt{t}}, \quad c = 1.15\ \text{(weld)},\ 1.3\ \text{(screw)},\ 1.5\ \text{(wood)}",
+            r"\begin{aligned} &S_s = \frac{28.8 c}{1000 \sqrt{t}} \\ &c = 1.25\ \text{(weld)},\ 3.0\ \text{(screw)},\ 30\ \text{(button punch)} \end{aligned}",
+            r"K = 1\ \text{(lap down)},\ S_f / S_s\ \text{(lap up)},\ 0.5\ \text{(wood)}",
+            r"\delta_v = \frac{q L_d^2}{8 B G'}, \quad \delta_b = \frac{5 q L_d^4}{384 E A_c B^2 / 2}",
+        ],
+    },
+    "mechanical/G-7133": {
+        "group": "steel-cold-formed",
+        "slug": "g-7133-steel-sheet-shear-wall",
+        "featured_case": "G-7133-V1",
+        "guidance": (
+            "Use this for a stud wall with thin steel sheet on one face that carries wind or seismic shear. Take the strength of one sheathing screw from mechanical/G-7120. Compare the result with the tabulated value of the standard when your assembly is in its table. The deflection is in mechanical/G-7134."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &v_n = \frac{k \cos \alpha}{w} \min(P_n, w_e t F_y), \quad \alpha = \arctan \frac{h}{w} \\ &k = 1.33\ \text{(seismic)}\ \text{or}\ 1.23 \end{aligned}",
+            r"w_e = \rho \frac{w}{\sin \alpha}, \quad \rho = 1\ \text{for}\ \lambda \le 0.0819",
+            r"\rho = \frac{1 - 0.55 (\lambda - 0.08)^{0.12}}{\lambda^{0.12}}",
+            r"\lambda = 1.736 \frac{\alpha_1 \alpha_2}{\beta_1 \beta_2 \beta_3^2 (h/w)}",
+            r"\begin{aligned} &\alpha_1 = \frac{F_{ush}}{310.3}, \quad \alpha_2 = \frac{F_{uf}}{310.3} \\ &\beta_1 = \frac{t}{0.457}, \quad \beta_2 = \frac{t_f}{0.457}, \quad \beta_3 = \frac{s}{152.4} \end{aligned}",
+            r"P_n = n P_{ns}, \quad n = 1 + \left\lfloor \frac{w_e}{2 s \sin \alpha} \right\rfloor + \left\lfloor \frac{w_e}{2 s \cos \alpha} \right\rfloor",
+            r"V_n = v_n w \min \left( 1, \frac{2 w}{h} \right)",
+            r"\text{Seismic:}\ V_a = 0.60 V_n\ \text{(LRFD)}\ \text{or}\ \frac{V_n}{2.50}\ \text{(ASD)}",
+            r"\text{Wind and other:}\ V_a = 0.65 V_n\ \text{(LRFD)}\ \text{or}\ \frac{V_n}{2.00}\ \text{(ASD)}",
+            r"\Omega_E = \frac{1.1 v_n + v_{fin}}{v_n} \le 1.8, \quad v_{fin} \ge 0.1 v_n",
+            r"V_E = \Omega_E V_n, \quad C_E = V_E \frac{h}{w}\ \text{(seismic)}\ \text{or}\ V \frac{h}{w}",
+        ],
+    },
+    "mechanical/G-7134": {
+        "group": "steel-cold-formed",
+        "slug": "g-7134-shear-wall-deflection",
+        "featured_case": "G-7134-V1",
+        "guidance": (
+            "Use this for the drift of a stud wall sheathed with wood panels or thin steel sheet. Take the hold-down deformation from its product report at the force of the wall. Check the strength first, because the equation holds only up to the nominal strength."
+        ),
+        "formulas_latex": [
+            r"\delta = \delta_1 + \delta_2 + \delta_3 + \delta_4, \quad v = \frac{V}{b}",
+            r"\delta_1 = \frac{2 v h^3}{3 E A_c b}",
+            r"\delta_2 = \omega_1 \omega_2 \frac{v h}{\rho G t_s}",
+            r"\delta_3 = \omega_1^{5/4} \omega_2 \omega_3 \omega_4 \left( \frac{v}{\beta} \right)^2",
+            r"\delta_4 = \frac{h}{b} \delta_a",
+            r"\omega_1 = \frac{s}{152.4}, \quad \omega_2 = \frac{0.838}{t_{st}}, \quad \omega_3 = \sqrt{\frac{h/b}{2}}",
+            r"\text{Steel:}\ \omega_4 = \sqrt{\frac{227.5}{F_y}}, \quad \beta = 1.01 \frac{t_s}{0.457}, \quad \rho = 0.075 \frac{t_s}{0.457}",
+            r"\begin{aligned} &\text{Wood:}\ \omega_4 = 1 \\ &\text{plywood}\ \beta = 2.35,\ \rho = 1.85 \\ &\text{OSB and CSP}\ \beta = 1.91,\ \rho = 1.05 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7135": {
+        "group": "steel-cold-formed",
+        "slug": "g-7135-strap-braced-wall",
+        "featured_case": "G-7135-V1",
+        "guidance": (
+            "Use this for a stud wall braced by flat diagonal straps. Size the strap from the shear force, then use the expected strength for the end studs, the hold-downs and the strap connections. For a wall higher than 1.9 times its length, add the track and stud properties to get the stud moments."
+        ),
+        "formulas_latex": [
+            r"V_n = \frac{T_n w}{\sqrt{h^2 + w^2}}, \quad T_n = A_g F_y, \quad A_g = n_f b_s t_s",
+            r"V_a = 0.90 V_n\ \text{(LRFD, LSD)}\ \text{or}\ \frac{V_n}{1.67}\ \text{(ASD)}",
+            r"\begin{aligned} &\Omega_E = R_y + \frac{v_{fin} w}{V_n} \le 1.8, \quad v_{fin} \ge \frac{0.2 V_n}{w} \\ &\text{Canada:}\ \Omega_E = R_y \end{aligned}",
+            r"V_E = \Omega_E V_n, \quad T_E = R_y T_n, \quad C_E = V_E \frac{h}{w}",
+            r"r_1 = \frac{R_t F_u}{R_y F_y} \ge 1.2, \quad r_2 = \frac{R_t A_n F_u}{R_y A_g F_y} > 1",
+            r"k_T = \left[ \frac{h^3}{w^2 E A_c} + \frac{(h^2 + w^2)^{1.5}}{w^2 E A_g} \right]^{-1}",
+            r"k_F = \frac{24 E I_c}{h^3} \cdot \frac{6 I_b / I_c + w / h}{6 I_b / I_c + 4 w / h}",
+            r"V_F = R_y V_n \frac{k_F}{k_F + k_T}",
+            r"M_b = \frac{V_F h}{2} \cdot \frac{3 i + 1}{6 i + 1}, \quad i = \frac{I_b h}{I_c w}",
+            r"M_h = M_b - 0.5 V_F h_0",
+        ],
+    },
+    "mechanical/G-7136": {
+        "group": "steel-cold-formed",
+        "slug": "g-7136-box-header",
+        "featured_case": "G-7136-V1",
+        "guidance": (
+            "Use this for a header of two C-sections boxed with tracks over a door or window. Get the web crippling strength from mechanical/G-7116 and the shear strength from mechanical/G-7119, each for both webs. Check the section below each stud that lands on the header."
+        ),
+        "formulas_latex": [
+            r"M_n = S_e F_y, \quad M_a = 0.90 M_n\ \text{or}\ \frac{M_n}{1.67}",
+            r"\alpha = 2.3 \frac{0.879}{t_c} \ge 1\ \text{within the limits, else}\ 1",
+            r"P_a = \phi \alpha P_n\ \text{or}\ \frac{\alpha P_n}{\Omega}, \quad \phi = 0.85,\ 0.80\ \text{(LSD)},\ \Omega = 1.80",
+            r"U_{MP} = \left( \frac{P}{\alpha P_n} + \frac{M}{M_n} \right) \frac{1}{1.5 \phi}\ \text{or}\ \frac{\Omega}{1.5}, \quad \Omega = 1.85",
+            r"\begin{aligned} &\text{Flanges up:} \\ &U_{MP} = \left( 0.91 \frac{P}{P_n} + \frac{M}{M_n} \right) \frac{1}{1.33 \phi}\ \text{or}\ \frac{\Omega}{1.33} \end{aligned}",
+            r"\text{Flanges up:}\ \phi = 0.90,\ 0.75\ \text{(LSD)},\ \Omega = 1.70",
+            r"\begin{aligned} &U_M = \frac{M}{M_a}, \quad U_P = \frac{P}{P_a}, \quad U_V = \frac{V}{V_a} \\ &U_{MV} = \sqrt{U_M^2 + U_V^2} \end{aligned}",
+        ],
+    },
+    "mechanical/G-7137": {
+        "group": "steel-cold-formed",
+        "slug": "g-7137-l-header",
+        "featured_case": "G-7137-V1",
+        "guidance": (
+            "Use this for a light header of one or two long-legged angles over a door or window. Give the effective section modulus of the angles for the top flange. For uplift on a roof, use two angles or add inverted ones."
+        ),
+        "formulas_latex": [
+            r"M_{no} = S_{xc} F_y",
+            r"\begin{aligned} &\text{Double:}\ M_{ng} = M_{no} \\ &0.9 M_{no}\ \text{for}\ L_h > 203\ \text{mm and}\ L/L_h < 10 \end{aligned}",
+            r"M_{nu} = R M_{ng}, \quad 0.20 \le R = 0.25 - 0.0025 \left( \frac{L_h}{t} - 150 \right) \le 0.25",
+            r"\text{Single:}\ M_{ng} = M_{no}\ \text{for}\ L_h \le 152\ \text{mm, else}\ 0.9 M_{no}",
+            r"\begin{aligned} &\text{Gravity:}\ \phi = 0.90,\ 0.85\ \text{(LSD)},\ \Omega = 1.67 \\ &\text{double},\ L_h > 203\ \text{mm:}\ 0.70,\ 0.65,\ 2.25 \end{aligned}",
+            r"\text{Uplift:}\ \phi = 0.80,\ 0.75\ \text{(LSD)},\ \Omega = 2.0",
+            r"\text{Double with inverted angles:}\ M_n = M_{ng} + M_{nu}",
+            r"q = \frac{8 M_a}{L^2}",
+        ],
+    },
+    "mechanical/G-7138": {
+        "group": "steel-cold-formed",
+        "slug": "g-7138-c-z-brace-force",
+        "featured_case": "G-7138-V1",
+        "guidance": (
+            "Use this for the bridging of wall studs, girts and purlins that have no sheathing to hold them. Enter the loads near one brace, then the axial force if there is one. Multiply by the number of members between anchors, because the forces of a row add up."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_{L1} = f \left( W_y K' - \frac{W_x}{2} + \frac{M_z}{d} \right) \\ &P_{L2} = f \left( W_y K' - \frac{W_x}{2} - \frac{M_z}{d} \right) \end{aligned}",
+            r"f = 1.5,\ W = w a\ \text{(uniform load)}, \quad f = 1.0\ \text{(point loads)}",
+            r"M_z = -W_x e_{sy} + W_y e_{sx}, \quad e_{sx} = m + e_w\ \text{(C)}\ \text{or}\ e_w\ \text{(Z)}",
+            r"K' = 0\ \text{(C)}, \quad K' = \frac{I_{xy}}{2 I_x}\ \text{(Z)}",
+            r"\text{Share of a point load:}\ 1\ (l \le 0.3 a), \quad 1.4 \left( 1 - \frac{l}{a} \right)\ (l \le a)",
+            r"P_{rb} = 0.02 P\ \text{(stud)}\ \text{or}\ 0.01 P",
+            r"\begin{aligned} &\beta_{rb} = \frac{2 (4 - 2/n)}{a} \Omega P\ \text{or}\ \frac{2 (4 - 2/n)}{a} \cdot \frac{P}{\phi} \\ &\Omega = 2.0,\ \phi = 0.75,\ 0.70\ \text{(LSD)} \end{aligned}",
+            r"P_b = \max(|P_{L1}|, |P_{L2}|) + P_{rb}, \quad P_{anc} = n_m P_b",
+        ],
+    },
+    "mechanical/G-7139": {
+        "group": "steel-cold-formed",
+        "slug": "g-7139-concrete-filled-deck-diaphragm",
+        "featured_case": "G-7139-V1",
+        "guidance": (
+            "Use this for a floor slab on steel deck, or an insulating concrete roof, that carries wind or seismic shear in its plane. For insulating fill take the strength of the connections from mechanical/G-7131. Add the slip part from mechanical/G-7132 to count the stiffness of the deck."
+        ),
+        "formulas_latex": [
+            r"\text{Structural:}\ S_n = 0.266 \lambda_{LW} t_e \sqrt{f_c}, \quad t_e = t_a + \frac{E}{E_c} t \frac{d}{s}",
+            r"\lambda_{LW} = 1.0,\ 0.85\ \text{(sand-lightweight)},\ 0.75\ \text{(lightweight)}",
+            r"\begin{aligned} &\text{Insulating:}\ S_n = S_d + 0.111 d_c \sqrt{f_c} \\ &\text{with board:}\ S_n = S_d + 11.2 \sqrt{f_c} \end{aligned}",
+            r"S_a = \phi S_n\ \text{or}\ \frac{S_n}{\Omega}",
+            r"\text{Structural:}\ \phi = 0.80,\ 0.75\ \text{(LSD)},\ \Omega = 2.00",
+            r"\text{Insulating:}\ \phi = 0.50,\ 0.45\ \text{(LSD)},\ \Omega = 3.25",
+            r"G' = \frac{E t}{2.6 s / d + C} + K_3, \quad K_3 = 0.786 d_c f_c^{0.7}",
+            r"K_4 = 0.40 t_e \sqrt{f_c}",
+            r"a_s = \frac{\phi Q_n}{v}\ (\phi = 0.55,\ \text{LSD}\ 0.50)\ \text{or}\ \frac{Q_n}{3.00 v}",
+        ],
+    },
+    "mechanical/G-7140": {
+        "group": "steel-cold-formed",
+        "slug": "g-7140-deck-fastener-uplift",
+        "featured_case": "G-7140-V1",
+        "guidance": (
+            "Use this when wind lifts a steel deck roof while the deck also works as a diaphragm. Take the strengths of the single fastener from mechanical/G-7120, mechanical/G-7121 or mechanical/G-7127. Put the reduced shear strength into mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"P_{nft} = r P_{nf}, \quad r = \min(\text{shares}) \le 1",
+            r"\text{Weld:}\ r_w = 1\ \text{for}\ \left( \frac{T}{\phi_t P_{nov}} \right)^{1.5} \le 0.15",
+            r"\text{Weld:}\ r_w = \left[ 1 - \left( \frac{T}{\phi_t P_{nov}} \right)^{1.5} \right]^{1/1.5}\ \text{above}",
+            r"\text{Weld:}\ \phi_t = 0.60,\ 0.50\ \text{(LSD)},\ \Omega_t = 2.5",
+            r"\begin{aligned} &\text{Screw:}\ r_{ov} = \frac{1.10 \phi - 0.71 T / P_{nov}}{\phi_d} \\ &\phi = 0.65,\ 0.55\ \text{(LSD)},\ \Omega = 2.35 \end{aligned}",
+            r"\begin{aligned} &\text{Screw:}\ r_{ot} = \frac{1.15 \phi - T / P_{not}}{\phi_d} \\ &\phi = 0.60,\ 0.50\ \text{(LSD)},\ \Omega = 2.55 \end{aligned}",
+            r"\begin{aligned} &\text{Screw:}\ r_s = 1.3 - \frac{T}{\phi_t P_{nts}} \\ &\phi_t = 0.50,\ 0.40\ \text{(LSD)},\ \Omega_t = 3.0 \end{aligned}",
+            r"\begin{aligned} &\phi_d\ \text{wind:}\ 0.80,\ 0.75\ \text{(LSD)},\ \Omega_d = 2.00 \\ &\phi_d\ \text{other:}\ 0.70,\ 0.55\ \text{(LSD)},\ \Omega_d = 2.30 \end{aligned}",
+            r"\text{Power-actuated:}\ r_p = 1 - \frac{T}{\min(\phi_{ov} P_{nov}, P_{aot})}",
+            r"\text{Power-actuated:}\ \phi_{ov} = 0.50,\ 0.40\ \text{(LSD)},\ \Omega_{ov} = 3.00",
+        ],
+    },
+    "mechanical/G-7141": {
+        "group": "steel-cold-formed",
+        "slug": "g-7141-purlin-uplift-bending",
+        "featured_case": "G-7141-V1",
+        "guidance": (
+            "Use this for roof purlins and wall girts under wind suction, with the panel on the tension flange. Take the local buckling strength from mechanical/G-7119 with full bracing. For axial force in the same purlin use mechanical/G-7142."
+        ),
+        "formulas_latex": [
+            r"M_n = R r M_{nlo}",
+            r"\text{Simple span:}\ R = 0.70\ (d \le 165\ \text{mm}),\ 0.65\ (d \le 216\ \text{mm})",
+            r"\text{Simple span},\ 216 < d \le 305\ \text{mm:}\ R = 0.50\ \text{(Z)},\ 0.40\ \text{(C)}",
+            r"\text{Continuous:}\ R = 0.60\ \text{(C)},\ 0.70\ \text{(Z)}",
+            r"r = 1 - 0.0004 t_i\ \text{(simple span)},\ 1\ \text{(continuous)}",
+            r"M_a = 0.90 M_n\ \text{(LRFD, LSD)}\ \text{or}\ \frac{M_n}{1.67}\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7142": {
+        "group": "steel-cold-formed",
+        "slug": "g-7142-purlin-sheathed-compression",
+        "featured_case": "G-7142-V1",
+        "guidance": (
+            "Use this for a purlin or girt that also carries wind or seismic compression along the building. The strong axis strength comes from mechanical/G-7118 with the weak axis braced. With bending at the same time go on to mechanical/G-7128."
+        ),
+        "formulas_latex": [
+            r"\text{Fastened through:}\ P_n = \frac{C_1 C_2 C_3 A E}{29500}, \quad E = 203000\ \text{MPa}",
+            r"C_1 = 0.79 x + 0.54, \quad x = \frac{a}{b}\ \text{(Z)},\ \frac{b - a}{b}\ \text{(C)}",
+            r"C_2 = 1.17 \cdot 0.0394 t + 0.93",
+            r"C_3 = 0.0394 (2.5 b - 1.63 d) + 22.8",
+            r"\text{Standing seam:}\ P_n = k_{af} R F_y A",
+            r"\begin{aligned} k_{af} &= 0.36\ (d/t \le 90) \\ &= 0.72 - \frac{d}{250 t}\ (90 < d/t \le 130) \\ &= 0.20\ \text{above} \end{aligned}",
+            r"P_{ay} = 0.85 P_n\ \text{(LRFD)},\ 0.80 P_n\ \text{(LSD)},\ \frac{P_n}{1.80}\ \text{(ASD)}",
+            r"P_a = \min(P_{ay}, P_{ax})",
+        ],
+    },
+    "mechanical/G-7143": {
+        "group": "steel-cold-formed",
+        "slug": "g-7143-purlin-roof-anchorage",
+        "featured_case": "G-7143-V1",
+        "guidance": (
+            "Use this for a C- or Z-purlin roof under gravity load, to size the anti-roll clips or other anchors that stop the purlins from rolling. The six coefficients come from tables I6.4.1-1 to I6.4.1-3 of AISI S100. Without a panel on the purlins use mechanical/G-7138."
+        ),
+        "formulas_latex": [
+            r"P_i = C_1 w_i L (\alpha_i \tau \cos \theta - \sigma)",
+            r"\tau = \frac{C_2}{1000} \frac{I_{xy} L}{I_x d} + C_3 \frac{(m + 0.25 b) t}{d^2}, \quad \sigma = C_4 \sin \theta",
+            r"K_{eff,ij} = \left[ \frac{1}{K_a} + \frac{|s_i - s_j|}{C_6 L A_p E} \right]^{-1}",
+            r"K_{sys} = \frac{C_5}{1000} N_p \frac{E L t^2}{d^2}",
+            r"K_{tot,i} = \sum_j K_{eff,ij} + K_{sys}",
+            r"P_{L,j} = \sum_i P_i \frac{K_{eff,ij}}{K_{tot,i}}",
+            r"K_{req} = \Omega \frac{20 |\Sigma P_i|}{d}\ (\Omega = 2.00)\ \text{or}\ \frac{20 |\Sigma P_i|}{\phi d}",
+            r"\phi = 0.75\ \text{(LRFD)},\ 0.70\ \text{(LSD)}",
+        ],
+    },
+    "mechanical/G-7144": {
+        "group": "steel-cold-formed",
+        "slug": "g-7144-deck-sidelap-weld",
+        "featured_case": "G-7144-V1",
+        "guidance": (
+            "Use this for the connections between two deck sheets, away from the supports. Put the nominal strength into mechanical/G-7131 and the flexibility into mechanical/G-7132. Side lap screws come from mechanical/G-7120."
+        ),
+        "formulas_latex": [
+            r"\text{Arc spot:}\ P_{ns} = 1.65 t d_a F_u, \quad d_a = d - t, \quad s_{min} = 2.75 d",
+            r"\text{Other welds:}\ P_{ns} = \kappa L_w t F_u",
+            r"\begin{aligned} &\text{Fillet:}\ \kappa = 1 - 0.01 \frac{L_w}{t}\ \left( \frac{L_w}{t} < 25 \right),\ 0.75\ \text{above} \\ &s_{min} = 1.4 L_w \end{aligned}",
+            r"\text{Flare groove:}\ \kappa = 0.75, \quad s_{min} = 1.15 L_w",
+            r"\text{Top arc seam:}\ \kappa = \left( 4 \frac{F_u}{F_y} - 1.52 \right) \left( \frac{t}{L_w} \right)^{0.33}",
+            r"\text{Top arc seam:}\ s_{min} = \left( 6.67 \frac{F_u}{F_y} - 2.53 \right) L_w \left( \frac{t}{L_w} \right)^{0.33}",
+            r"\text{Button punch:}\ P_{ns} = 0.45\ \text{kN}\ (D_d \le 76.2\ \text{mm}),\ \text{else}\ 0",
+            r"\begin{aligned} &S_s = \frac{28.8 k}{1000 \sqrt{t}} \\ &k = 1.25\ \text{(arc spot)},\ 30\ \text{(button punch)} \end{aligned}",
+            r"\text{Top arc seam:}\ k = 1.12 \left( \frac{L_w}{38} \right)^{0.25}",
+        ],
+    },
+    "mechanical/G-7145": {
+        "group": "steel-cold-formed",
+        "slug": "g-7145-special-bolted-moment-frame",
+        "featured_case": "G-7145-V1",
+        "guidance": (
+            "Use this for one-storey platforms and mezzanines with hollow section columns and C-beams, joined by eight snug-tight bolts. It gives the moment that beam and column must carry elastically in an earthquake. The storey drift comes from the building code."
+        ),
+        "formulas_latex": [
+            r"V_e = V_S + V_B, \quad M_e = h V_e",
+            r"V_S = 0.33 G_S N T, \quad \Delta_S = \frac{2 h_{os} h}{d_{max}}",
+            r"V_{B,max} = G_B N R_0, \quad R_0 = \min(d t R_t F_u)",
+            r"\Delta_{B,max} = C_{DB} \cdot 8.636\ \text{mm} \cdot \frac{h}{d_{max}}",
+            r"C_{DB} = 1 - 0.588 \ln \left( 1 - 0.817 RBS^{1.82} \right)",
+            r"RBS = \frac{(t F_u)_{weaker}}{(t F_u)_{stronger}}, \quad t = t_w + t_p\ \text{(beam)}",
+            r"\left( \frac{V_B}{V_{B,max}} \right)^2 + \left( 1 - \frac{\Delta_B}{\Delta_{B,max}} \right)^{1.43} = 1",
+            r"\Delta_B = \Delta - \Delta_S - \frac{n V_e}{K}",
+            r"G_S = \frac{\Sigma d_i}{h + y_0}, \quad G_B = \frac{\Sigma d_i R_i / R_0}{h + y_0}",
+            r"R_i = 2.1 R_0 (1 - e^{-5 \delta_i})^{0.55}\ (\delta_i\ \text{in inches})",
+            r"V_{bp} = \frac{V_e}{N} \frac{t_p}{t_w + t_p}",
+        ],
+    },
+    "mechanical/G-7146": {
+        "group": "steel-cold-formed",
+        "slug": "g-7146-perforated-shear-wall",
+        "featured_case": "G-7146-V1",
+        "guidance": (
+            "Use this for a sheathed wall with doors or windows that has hold-downs only at its two ends. Take the unit strength of the sheathing from tests or from mechanical/G-7133. A wall without openings, or with a hold-down at every segment, is checked segment by segment."
+        ),
+        "formulas_latex": [
+            r"V_n = C_a v_n L_{eff}",
+            r"C_a = \frac{F L}{\Sigma L_i} \le 1, \quad F = \frac{r}{3 - 2 r}",
+            r"r = \frac{1}{1 + \frac{A_o}{h \Sigma L_i}}, \quad A_o = h_o (L - \Sigma L_i)",
+            r"L_{eff} = \Sigma L_i \min \left( 1, \frac{2 L_i}{h} \right)",
+            r"V_a = 0.65 V_n\ \text{(LRFD)},\ 0.70 V_n\ \text{(LSD)},\ \frac{V_n}{2.00}\ \text{(ASD)}",
+            r"v = \frac{V}{C_a \Sigma L_i}, \quad C = \frac{V h}{C_a \Sigma L_i}",
+        ],
+    },
+    "mechanical/G-7147": {
+        "group": "steel-cold-formed",
+        "slug": "g-7147-truss-web-member",
+        "featured_case": "G-7147-V1",
+        "guidance": (
+            "Use this for diagonals and verticals of light steel trusses that are screwed back-to-back to the chord. The strengths come from mechanical/G-7118 and mechanical/G-7119. Check the chord at the joint with mechanical/G-7150."
+        ),
+        "formulas_latex": [
+            r"\eta_1 = \frac{R P}{P_a} + \frac{C_{my} R P e}{M_{ay} \alpha_y} \le 1",
+            r"R = - \left( \frac{L / r_y}{173} \right)^2 + \frac{L / r_y}{88} - 0.22 \ge 0.6",
+            r"\alpha_y = 1 - \frac{c P}{P_{Ey}}, \quad c = 1.80\ \text{(ASD)},\ 1.0\ \text{(LRFD, LSD)}",
+            r"P_{Ey} = \frac{\pi^2 E A}{(L / r_y)^2}, \quad E = 203000\ \text{MPa}",
+            r"\eta = \max \left( \eta_1, \frac{P}{P_a} \right)",
+        ],
+    },
+    "mechanical/G-7148": {
+        "group": "steel-cold-formed",
+        "slug": "g-7148-truss-gusset-plate",
+        "featured_case": "G-7148-V1",
+        "guidance": (
+            "Use this for flat gusset plates of 1.4 to 2.6 mm at the heel or ridge of a light steel truss. The fasteners come from mechanical/G-7120. For plates of hot-rolled trusses use the gusset calculations of the joint group."
+        ),
+        "formulas_latex": [
+            r"P_n = R_g b t F_y",
+            r"R_g = 0.47 \frac{W_{min}}{L_{eff}} + 0.3\ \left( \frac{W_{min}}{L_{eff}} \le 1.5 \right),\ 1.0\ \text{above}",
+            r"W_{min} = \min(W_p, g + 2 l_c \tan 30^\circ)",
+            r"b = \rho W_{min}, \quad \rho = 1\ (\lambda \le 0.673),\ \frac{1 - 0.22 / \lambda}{\lambda}\ \text{above}",
+            r"\lambda = \sqrt{\frac{F_y}{F_{cr}}}, \quad F_{cr} = \frac{4 \pi^2 E}{12 (1 - 0.3^2)} \left( \frac{t}{W_{min}} \right)^2",
+            r"P_a = 0.60 P_n\ \text{(LRFD)},\ 0.50 P_n\ \text{(LSD)},\ \frac{P_n}{2.50}\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7149": {
+        "group": "steel-cold-formed",
+        "slug": "g-7149-coped-truss-heel",
+        "featured_case": "G-7149-V1",
+        "guidance": (
+            "Use this where the flange of a C-shaped chord is cut back at the support or at a pitch break. Take the web crippling strength without cope from mechanical/G-7116 and the bearing stiffener from mechanical/G-7126."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &I_{min} \ge 6.7\ \text{cm}^4:\ R_a = R V_{a0} \\ &R = 0.976 - \frac{0.556 c}{h} - \frac{0.532 d_c}{h} \le 1 \end{aligned}",
+            r"\begin{aligned} &I_{min} < 6.7\ \text{cm}^4:\ R_a = R P_{a0} \\ &R = 1.036 - \frac{0.668 c}{h} - \frac{0.0505 d_c}{h} \le 1 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7150": {
+        "group": "steel-cold-formed",
+        "slug": "g-7150-truss-chord-panel-point",
+        "featured_case": "G-7150-V1",
+        "guidance": (
+            "Use this where a purlin or another load presses on the C-shaped compression chord at a panel point. The nominal strengths come from mechanical/G-7118, mechanical/G-7119 and mechanical/G-7116, before any safety or resistance factor."
+        ),
+        "formulas_latex": [
+            r"\Sigma = \frac{P}{P_{no}} + \frac{M_x}{M_{nxo}} + \frac{R}{R_n} \le \Sigma_{lim}",
+            r"\Sigma_{lim} = \frac{1.49}{1.95}\ \text{(ASD)},\ 1.49 \cdot 0.85\ \text{(LRFD)},\ 1.49 \cdot 0.80\ \text{(LSD)}",
+            r"\eta = \frac{\Sigma}{\Sigma_{lim}}",
         ],
     },
 }

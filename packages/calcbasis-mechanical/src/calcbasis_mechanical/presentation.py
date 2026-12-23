@@ -2961,6 +2961,13 @@ PIPING = {
             "Use this for the ratios R_y and R_t of American steels in seismic design, for example 1.1 for A992 or 1.3 for an A500 grade C brace. Choose the edition of AISC 341. Add an area or a plastic modulus to get the expected yield force or moment. The forces of a whole brace are in mechanical/G-8503. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7116": {
+        "group": "steel-cold-formed",
+        "slug": "g-7116-aisi-web-crippling",
+        "guidance": (
+            "Use this at a support or a point load of a cold-formed C-, Z-, hat, deck or built-up section without a web stiffener. Choose the load case by the distance to the member end and to the opposite load. The result is the available strength of all webs. If a moment acts there too, check both together with mechanical/G-7111. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

@@ -28272,7 +28272,7 @@
       "group": "steel-sections",
       "slug": "g-1315-chinese-hollow-sections",
       "guidance": "Use this to get the weight and section properties of a Chinese square or rectangular steel tube, named by depth, width and wall, for example 200x100x6. The tubes are cold formed, so the corners are rounded. It is part of the hosted service.",
-      "updated": "2026-12-23T00:20:46+00:00",
+      "updated": "2026-12-23T00:23:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50358,6 +50358,498 @@
       ]
     },
     {
+      "id": "mechanical/G-7116",
+      "name": "Web crippling of cold-formed steel C, Z, hat, deck and built-up sections (AISI S100)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Web crippling strength at a support or a concentrated load by AISI S100-16 section G5, with all coefficient tables, the overhang factor and the factor for web holes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "c_section, z_section, built_up (two C-sections back to back), hat, or deck (multi-web).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "c_section",
+            "z_section",
+            "built_up",
+            "hat",
+            "deck"
+          ]
+        },
+        {
+          "name": "load_case",
+          "description": "end: bearing edge within 1.5·h of the member end. two_flange: opposite loads closer than 1.5·h.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "end_one_flange",
+            "interior_one_flange",
+            "end_two_flange",
+            "interior_two_flange"
+          ]
+        },
+        {
+          "name": "support",
+          "description": "Flange fastened to the support or not.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fastened",
+            "unfastened"
+          ]
+        },
+        {
+          "name": "flange",
+          "description": "stiffened (also with lips) or unstiffened. Not used for hat and deck.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "stiffened",
+            "unstiffened"
+          ],
+          "default": {
+            "value": "stiffened",
+            "reason": "Lipped sections are the usual case."
+          }
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD (USA and Mexico), ASD or LSD (Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Design thickness of the web without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_height",
+          "description": "Flat depth of the web in its plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "inside_radius",
+          "description": "Inside bend radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Bearing length, at least 19 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "mm",
+          "range": {
+            "hard_min": 19.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Design yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 655.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "web_angle",
+          "description": "Angle between the web and the bearing surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 45.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "Upright web.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "web_count",
+          "description": "Number of webs at the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "One web. Enter 2 for a built-up or hat section.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "overhang",
+          "description": "Length of the member past the bearing edge, for a C- or Z-section at an end support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{o}"
+        },
+        {
+          "name": "hole_depth",
+          "description": "Depth of a web hole near the bearing, at mid-depth of a C-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{h}"
+        },
+        {
+          "name": "hole_distance",
+          "description": "Nearest distance from the bearing edge to the hole.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "concentrated_load",
+          "description": "Required strength for the load or reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only the strength is asked for.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available web crippling strength, all webs.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_{a}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal web crippling strength, all webs.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_{n}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Load over the available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "strength_per_web",
+          "description": "Nominal strength of one web without overhang and hole.",
+          "unit": "kN",
+          "symbol": "P_1",
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor of the table for ASD.",
+          "unit": "1",
+          "symbol": "Ω_w",
+          "symbol_latex": "\\Omega_{w}"
+        },
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor of the table for LRFD, or LSD when chosen.",
+          "unit": "1",
+          "symbol": "φ_w",
+          "symbol_latex": "\\varphi_{w}"
+        },
+        {
+          "name": "overhang_factor",
+          "description": "Factor for the overhang.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "hole_factor",
+          "description": "Factor for the hole.",
+          "unit": "1",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "radius_term",
+          "description": "Term of the bend radius.",
+          "unit": "1",
+          "symbol": "k_R",
+          "symbol_latex": "k_{R}"
+        },
+        {
+          "name": "bearing_term",
+          "description": "Term of the bearing length.",
+          "unit": "1",
+          "symbol": "k_N",
+          "symbol_latex": "k_{N}"
+        },
+        {
+          "name": "slenderness_term",
+          "description": "Term of the web slenderness.",
+          "unit": "1",
+          "symbol": "k_h",
+          "symbol_latex": "k_h"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_1 = C·t²·F_y·sin θ·[1 − C_R·√(R/t)]·[1 + C_N·√(N/t)]·[1 − C_h·√(h/t)]",
+          "latex": "P_1 = C t^2 F_y \\sin\\theta \\left( 1 - C_R \\sqrt{\\frac{R}{t}} \\right) \\left( 1 + C_N \\sqrt{\\frac{N}{t}} \\right) \\left( 1 - C_h \\sqrt{\\frac{h}{t}} \\right)"
+        },
+        {
+          "text": "P_n = n·α·R_c·P_1",
+          "latex": "P_n = n \\alpha R_c P_1"
+        },
+        {
+          "text": "α = 1.34·(L_o/h)^0.26/(0.009·h/t + 0.3) ≥ 1",
+          "latex": "\\alpha = \\frac{1.34 (L_o / h)^{0.26}}{0.009 (h/t) + 0.3} \\ge 1"
+        },
+        {
+          "text": "R_c = 1.01 − 0.325·d_h/h + 0.083·x/h ≤ 1 (end)",
+          "latex": "R_c = 1.01 - 0.325 \\frac{d_h}{h} + 0.083 \\frac{x}{h} \\le 1 \\quad (\\text{end})"
+        },
+        {
+          "text": "R_c = 0.90 − 0.047·d_h/h + 0.053·x/h ≤ 1 (interior)",
+          "latex": "R_c = 0.90 - 0.047 \\frac{d_h}{h} + 0.053 \\frac{x}{h} \\le 1 \\quad (\\text{interior})"
+        },
+        {
+          "text": "P_a = φ_w·P_n or P_n/Ω_w",
+          "latex": "P_a = \\phi_w P_n\\ \\text{or}\\ \\frac{P_n}{\\Omega_w}"
+        }
+      ],
+      "assumptions": [
+        "Unreinforced webs. The hole is at mid-depth, not over the bearing, and at least 457 mm from the next one.",
+        "A noncircular hole is at most 63.5 mm deep and 114 mm long."
+      ],
+      "limitations": [
+        "h/t is limited to 200. Slender webs above that need stiffeners.",
+        "Bending at the same section must be checked together, see mechanical/G-7111.",
+        "Decks count as unfastened when the fasteners are more than 460 mm apart."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "G5 with tables G5-1 to G5-5, G6",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7109",
+        "mechanical/G-7008",
+        "mechanical/G-7113",
+        "mechanical/G-7108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "web crippling AISI S100",
+        "cold-formed web crippling strength",
+        "C-section web crippling end one flange",
+        "Z purlin web crippling support",
+        "deck web crippling",
+        "stud joist bearing strength web hole",
+        "美标冷弯型钢 腹板压屈",
+        "AISI S100 腹板局部承压",
+        "檩条 支座 腹板压屈 美标"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7116-aisi-web-crippling",
+      "guidance": "Use this at a support or a point load of a cold-formed C-, Z-, hat, deck or built-up section without a web stiffener. Choose the load case by the distance to the member end and to the opposite load. The result is the available strength of all webs. If a moment acts there too, check both together with mechanical/G-7111. It is part of the hosted service.",
+      "updated": "2026-12-23T00:30:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5c065b19415433ea",
+      "featured_case": "G-7116-V1",
+      "featured_cases": [
+        {
+          "id": "G-7116-V1",
+          "title": "C-section, end one-flange, fastened",
+          "kind": "hand_calculation",
+          "source": "Table G5-2: C = 4, 0.14, 0.35, 0.02, φ_w = 0.85.",
+          "inputs": {
+            "section": "c_section",
+            "load_case": "end_one_flange",
+            "support": "fastened",
+            "design_basis": "LRFD",
+            "thickness": "1.5 mm",
+            "web_height": "150 mm",
+            "inside_radius": "3 mm",
+            "bearing_length": "60 mm",
+            "yield_strength": "345 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "available_strength": {
+                "value": 5.44179,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "nominal_strength": {
+                "value": 6.4021,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "utilisation": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              },
+              "strength_per_web": {
+                "value": 6.4021,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "safety_factor": {
+                "value": 1.75,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "resistance_factor": {
+                "value": 0.85,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "overhang_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "hole_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "radius_term": {
+                "value": 0.80201,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bearing_term": {
+                "value": 3.21359,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_term": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-7204",
       "name": "Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)",
       "version": "1.0.0",
@@ -60689,7 +61181,7 @@
       "group": "steel-systems",
       "slug": "g-8501-expected-steel-strength",
       "guidance": "Use this for the ratios R_y and R_t of American steels in seismic design, for example 1.1 for A992 or 1.3 for an A500 grade C brace. Choose the edition of AISC 341. Add an area or a plastic modulus to get the expected yield force or moment. The forces of a whole brace are in mechanical/G-8503. It is part of the hosted service.",
-      "updated": "2026-12-23T00:16:48+00:00",
+      "updated": "2026-12-23T00:21:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73167,6 +73659,765 @@
       ]
     },
     {
+      "id": "mechanical/M-3012",
+      "name": "Boundary dimensions of metric tapered roller bearings (ISO 355)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Outside diameter, widths of bearing, cone and cup, smallest chamfers, contact angle and cup inside diameter of a single row tapered roller bearing from its bore and dimension series such as 2FB, with the factors e, Y and Y0 that follow from the angle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore",
+          "description": "Bore of the cone (inner ring).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "dimension_series",
+          "description": "Dimension series: a number for the contact angle, then a letter for the outside diameter and a letter for the width, for example 2FB. Leave it out to look the bearing up by its outside diameter and width.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "2BC",
+            "2BD",
+            "2BE",
+            "2CC",
+            "2CD",
+            "2CE",
+            "2DB",
+            "2DC",
+            "2DD",
+            "2DE",
+            "2ED",
+            "2EE",
+            "2FB",
+            "2FD",
+            "2FE",
+            "2GB",
+            "2GD",
+            "3CC",
+            "3CD",
+            "3CE",
+            "3DB",
+            "3DC",
+            "3DE",
+            "3EB",
+            "3EC",
+            "3EE",
+            "3FB",
+            "3FC",
+            "3FD",
+            "3FE",
+            "3GD",
+            "4CB",
+            "4CC",
+            "4DB",
+            "4DC",
+            "4EB",
+            "4EC",
+            "4EE",
+            "4FB",
+            "4FC",
+            "4FD",
+            "4FE",
+            "4GB",
+            "4GD",
+            "5CD",
+            "5DC",
+            "5DD",
+            "5ED",
+            "5FD",
+            "5FE",
+            "5GD",
+            "7FB",
+            "7FC",
+            "7GB",
+            "7GC"
+          ]
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the cup, to look the bearing up or to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "bearing_width",
+          "description": "Width T of the assembled bearing, to look it up or to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "found_outside_diameter",
+          "description": "Outside diameter of the cup.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "found_width",
+          "description": "Width of the assembled bearing.",
+          "unit": "mm",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "cone_width",
+          "description": "Width of the cone (inner ring).",
+          "unit": "mm",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "cup_width",
+          "description": "Width of the cup (outer ring).",
+          "unit": "mm",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "cone_chamfer_min",
+          "description": "Smallest single chamfer at the back face of the cone.",
+          "unit": "mm",
+          "symbol": "r_1",
+          "symbol_latex": "r_{1}"
+        },
+        {
+          "name": "cup_chamfer_min",
+          "description": "Smallest single chamfer at the back face of the cup.",
+          "unit": "mm",
+          "symbol": "r_3",
+          "symbol_latex": "r_{3}"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Contact angle.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "cup_small_inside_diameter",
+          "description": "Small inside diameter of the cup raceway.",
+          "unit": "mm",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "cone_stand_out",
+          "description": "How far the cone back face stands clear of the cup front face.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "cup_wall",
+          "description": "Wall of the cup at its thick end.",
+          "unit": "mm",
+          "symbol": "h_E",
+          "symbol_latex": "h_{E}"
+        },
+        {
+          "name": "limit_ratio",
+          "description": "Limit e of the ratio of axial to radial load.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "axial_factor",
+          "description": "Axial load factor Y of a single row for a load ratio above e.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "static_axial_factor",
+          "description": "Axial load factor of the static equivalent load.",
+          "unit": "1",
+          "symbol": "Y_0",
+          "symbol_latex": "Y_{0}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "section_height",
+          "description": "Height of the section between bore and outside diameter.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "diameter_number",
+          "description": "Number that sets the letter of the diameter series.",
+          "unit": "1",
+          "symbol": "k_D",
+          "symbol_latex": "k_{D}"
+        },
+        {
+          "name": "width_number",
+          "description": "Number that sets the letter of the width series.",
+          "unit": "1",
+          "symbol": "k_T",
+          "symbol_latex": "k_{T}"
+        },
+        {
+          "name": "follows_ranges",
+          "description": "1 if both letters follow the ranges of table 1, 0 for one of its exceptions.",
+          "unit": "1",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D, T, B, C, r_1, r_3, α, E = table(d, dimension series)",
+          "latex": "D, \\ T, \\ B, \\ C, \\ r_1, \\ r_3, \\ \\alpha, \\ E = f(d, \\text{dimension series})"
+        },
+        {
+          "text": "e = 1.5·tan α, Y = 0.4·cot α, Y_0 = 0.22·cot α",
+          "latex": "e = 1.5 \\tan \\alpha, \\quad Y = 0.4 \\cot \\alpha, \\quad Y_0 = 0.22 \\cot \\alpha"
+        },
+        {
+          "text": "s = T − C, h_E = (D − E)/2, h = (D − d)/2",
+          "latex": "s = T - C, \\quad h_E = \\frac{D - E}{2}, \\quad h = \\frac{D - d}{2}"
+        },
+        {
+          "text": "k_D = D/d^0.77, k_T = T/(D − d)^0.95 (mm)",
+          "latex": "k_D = \\frac{D}{d^{0.77}}, \\quad k_T = \\frac{T}{(D - d)^{0.95}} \\ \\text{(mm)}"
+        }
+      ],
+      "assumptions": [
+        "Metric single row bearings with the contact angle of the plan. A maker may use another angle in a bearing of the same outside dimensions; then e, Y and Y0 change."
+      ],
+      "limitations": [
+        "Not for inch bearings, double row bearings and flanged cups.",
+        "Load ratings are not part of the plan; take them from the catalogue of the maker.",
+        "The table is the edition of 1977. Later editions of ISO 355 added sizes and changed some chamfers.",
+        "The chamfers at the front faces are not given; they are only not sharp."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 7461 (Part 1):1993, General plan of boundary dimensions for tapered roller bearings — Single row bearings",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards, 1993",
+          "section": "Tables 1 to 6",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.7461.1.1993.pdf",
+          "note": "Its foreword says that it aligns with ISO 355:1977. Read on 2026-12-23 on the page images, row by row. Later editions of ISO 355 added sizes; they were not read here."
+        },
+        {
+          "title": "ISO 281:1990 with amendments 1 and 2, Rolling bearings - Dynamic load ratings and rating life",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3824:2002",
+          "section": "factors of single row radial roller bearings",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3824.2002.pdf",
+          "note": "e = 1.5 tan α and Y = 0.4 cot α."
+        },
+        {
+          "title": "ISO 76:1987, Rolling bearings - Static load ratings",
+          "license_status": "method_cited",
+          "publisher": "ISO; read as the identical Indian Standard IS 3823:1988",
+          "section": "factors of single row radial roller bearings",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3823.1988.pdf",
+          "note": "Y0 = 0.22 cot α."
+        }
+      ],
+      "related": [
+        "mechanical/M-3002",
+        "mechanical/M-3009",
+        "mechanical/M-3006",
+        "mechanical/M-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 24,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "published": 12,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "tapered roller bearing dimensions",
+        "taper roller bearing size",
+        "ISO 355",
+        "dimension series 2FB",
+        "contact angle tapered roller bearing",
+        "cone width",
+        "cup width",
+        "30206 dimensions",
+        "32210 dimensions",
+        "GB/T 273.1",
+        "GB/T 297",
+        "圆锥滚子轴承尺寸",
+        "圆锥滚子轴承外形尺寸",
+        "圆锥滚子轴承接触角",
+        "圆锥滚子轴承宽度"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3012-tapered-roller-bearing-dimensions",
+      "guidance": "Use this to turn a dimension series such as 2FB and a bore into the outline of a tapered roller bearing, with its contact angle and the load factors e and Y that follow from it. Take the load ratings from the catalogue, then use mechanical/M-3006 for the equivalent load and the life. For ball bearings and cylindrical roller bearings take mechanical/M-3002. It is part of the hosted service.",
+      "updated": "2026-12-23T00:32:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "8b77ccdc223692c2",
+      "featured_case": "M-3012-P1",
+      "featured_cases": [
+        {
+          "id": "M-3012-P1",
+          "title": "Bore 30 mm, series 3DB",
+          "kind": "published",
+          "source": "IS 7461-1:1993 (ISO 355:1977), table 3: 62, 17.25, 16, 1, 14, 1 mm, 14° 02′ 10″, 49.99 mm.",
+          "inputs": {
+            "bore": "30 mm",
+            "dimension_series": "3DB"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "found_outside_diameter": {
+                "value": 62.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "found_width": {
+                "value": 17.25,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cone_width": {
+                "value": 16.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cone_chamfer_min": {
+                "value": 1.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cup_width": {
+                "value": 14.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cup_chamfer_min": {
+                "value": 1.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "contact_angle": {
+                "value": 14.0361111,
+                "unit": "deg",
+                "rel_tol": 1e-07
+              },
+              "cup_small_inside_diameter": {
+                "value": 49.99,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-3012-H1",
+          "title": "Factors and distances at 30 mm, series 3DB",
+          "kind": "hand_calculation",
+          "source": "tan 14° 02′ 10″ = 0.25: e = 0.375, Y = 0.4/0.25 = 1.6, Y_0 = 0.88; s = 17.25 − 14 = 3.25 mm; h_E = (62 − 49.99)/2 = 6.005 mm; k_D = 62/30^0.77 = 4.519, k_T = 17.25/32^0.95 = 0.641.",
+          "inputs": {
+            "bore": "30 mm",
+            "dimension_series": "3DB"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "limit_ratio": {
+                "value": 0.374996318,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "axial_factor": {
+                "value": 1.60001571,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "static_axial_factor": {
+                "value": 0.88000864,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "cone_stand_out": {
+                "value": 3.25,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cup_wall": {
+                "value": 6.005,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "section_height": {
+                "value": 16.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "diameter_number": {
+                "value": 4.51864604,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "width_number": {
+                "value": 0.64105696,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "follows_ranges": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-3013",
+      "name": "Boundary dimensions of thrust ball bearings, single and double direction (ISO 104)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Outside diameter, height and chamfer of a thrust ball bearing with flat seats from its bore and dimension series such as 11, 12, 13, 14 or 22, with the centre washer of double-direction bearings and the next bores of the series.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore",
+          "description": "Bore of the shaft washer. For a double-direction bearing (22, 23, 24) it is the bore of the housing washers, which is the bore of the single-direction bearing with the same washers and the largest shaft shoulder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "mm",
+            "reason": "the plan goes from 4 mm to 2500 mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "dimension_series",
+          "description": "Dimension series: first the height series (7, 9 or 1 for one direction, 2 for two directions), then the diameter series 0 to 5. A bearing 511xx has the series 11, a bearing 522xx the series 22.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "70",
+            "90",
+            "10",
+            "71",
+            "91",
+            "11",
+            "72",
+            "92",
+            "12",
+            "73",
+            "93",
+            "13",
+            "74",
+            "94",
+            "14",
+            "95",
+            "22",
+            "23",
+            "24"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the housing washer.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "height",
+          "description": "Height of the bearing.",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "chamfer",
+          "description": "Nominal chamfer of the washers at the seats.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "centre_washer_bore",
+          "description": "Bore of the centre washer, which sits on the shaft.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "centre_washer_thickness",
+          "description": "Thickness of the centre washer.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "centre_washer_chamfer",
+          "description": "Nominal chamfer of the bore of the centre washer.",
+          "unit": "mm",
+          "symbol": "r_1",
+          "symbol_latex": "r_{1}"
+        },
+        {
+          "name": "row_height",
+          "description": "Height of one ball row with its housing washer.",
+          "unit": "mm",
+          "symbol": "H_1",
+          "symbol_latex": "H_1"
+        },
+        {
+          "name": "mean_diameter",
+          "description": "Mean of bore and outside diameter, near the ball circle.",
+          "unit": "mm",
+          "symbol": "d_m",
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "bore_below",
+          "description": "Next smaller bore of the same dimension series.",
+          "unit": "mm",
+          "symbol": "d_a",
+          "symbol_latex": "d_{a}"
+        },
+        {
+          "name": "bore_above",
+          "description": "Next larger bore of the same dimension series.",
+          "unit": "mm",
+          "symbol": "d_b",
+          "symbol_latex": "d_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "section_height",
+          "description": "Half the difference of outside diameter and bore.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "height_to_section",
+          "description": "Height over section height.",
+          "unit": "1",
+          "symbol": "k_H",
+          "symbol_latex": "k_{H}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D, H, r = table(d, dimension series); double direction also d_1, a, r_1",
+          "latex": "D, \\ H, \\ r = f(d, \\text{dimension series}); \\quad \\text{double direction also } d_1, \\ a, \\ r_1"
+        },
+        {
+          "text": "h = (D − d)/2, d_m = (D + d)/2, k_H = H/h",
+          "latex": "h = \\frac{D - d}{2}, \\quad d_m = \\frac{D + d}{2}, \\quad k_H = \\frac{H}{h}"
+        },
+        {
+          "text": "H_1 = (H − a)/2",
+          "latex": "H_1 = \\frac{H - a}{2}"
+        }
+      ],
+      "assumptions": [
+        "Flat seats. The outside diameter of the shaft washer and the bore of the housing washer are up to the maker."
+      ],
+      "limitations": [
+        "Not for bearings with spherical seats or seating washers, and not for thrust roller bearings.",
+        "A size in the plan is not always made. Check the catalogue of the maker.",
+        "The table is the edition of 1966 with nominal chamfers. Newer catalogues give the smallest chamfer, which is lower."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 5932:1970, Boundary dimensions for thrust ball bearings with flat seats",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards, 1971, reaffirmed 2004",
+          "section": "3.2 and 4.2",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.5932.1999.pdf",
+          "note": "It says that it conforms to ISO Recommendation R 104-1966. Read on 2026-12-23 on the page images, row by row. Later editions of ISO 104 were not read here."
+        }
+      ],
+      "related": [
+        "mechanical/M-3002",
+        "mechanical/M-3012",
+        "mechanical/M-3009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 23,
+        "by_kind": {
+          "boundary": 3,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "published": 12,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "thrust ball bearing dimensions",
+        "thrust bearing size",
+        "thrust bearing height",
+        "ISO 104",
+        "axial ball bearing dimensions",
+        "double direction thrust bearing",
+        "51105 dimensions",
+        "51208 dimensions",
+        "52206 dimensions",
+        "GB/T 273.2",
+        "GB/T 301",
+        "推力球轴承尺寸",
+        "推力轴承外形尺寸",
+        "双向推力球轴承",
+        "推力轴承高度"
+      ],
+      "group": "rolling-bearings",
+      "slug": "m-3013-thrust-ball-bearing-dimensions",
+      "guidance": "Use this to find the outside diameter and the height of a thrust ball bearing with flat seats from its bore and dimension series. A bearing of the kind 511 has the dimension series 11, one of the kind 522 has 22. For the load and the speed of the bearing use the catalogue of the maker. It is part of the hosted service.",
+      "updated": "2026-12-23T00:32:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "8b91458826da72dd",
+      "featured_case": "M-3013-P1",
+      "featured_cases": [
+        {
+          "id": "M-3013-P1",
+          "title": "Series 11 at 25 mm",
+          "kind": "published",
+          "source": "IS 5932:1970 (ISO/R 104:1966), 3.2 b: 42, 11, 1 mm.",
+          "inputs": {
+            "bore": "25 mm",
+            "dimension_series": "11"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "outside_diameter": {
+                "value": 42.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "height": {
+                "value": 11.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "chamfer": {
+                "value": 1.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "bore_below": {
+                "value": 20.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "bore_above": {
+                "value": 30.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-3013-H1",
+          "title": "Mean diameter and section",
+          "kind": "hand_calculation",
+          "source": "d_m = (68 + 40)/2 = 54 mm, h = 14 mm, k_H = 19/14 = 1.357.",
+          "inputs": {
+            "bore": "40 mm",
+            "dimension_series": "12"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "mean_diameter": {
+                "value": 54.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "section_height": {
+                "value": 14.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "height_to_section": {
+                "value": 1.35714286,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-3213",
       "name": "Rolling bearing seat: largest fillet radius, chamfers and shoulder contact (ISO 582)",
       "version": "1.0.0",
@@ -73470,6 +74721,1327 @@
               "least_seat_width": {
                 "value": 16.5,
                 "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4106",
+      "name": "Tolerances of a cylindrical gear by quality 1 to 12, for example 7 (DIN 3962)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Permitted deviations of profile, pitch, run-out, tooth thickness, helix and composite tests of a gear from its module, reference diameter, face width and quality, and the quality that measured deviations reach.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "normal_module",
+          "description": "Normal module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 70.0,
+            "unit": "mm",
+            "reason": "the tables go from 1 mm to 70 mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "reference_diameter",
+          "description": "Reference diameter of the gear, z·m_n/cos β.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm",
+            "reason": "the tables end at 10000 mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "face_width",
+          "description": "Face width. Leave it out if you do not need the helix tolerances.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "mm",
+            "reason": "a wider face is not a gear of this system"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "quality",
+          "description": "Gear tooth quality, 1 (finest) to 12 (coarsest).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "name": "measured_single_pitch",
+          "description": "Measured single pitch deviation f_p. Give it to see which quality the gear reaches.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "µm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "µm"
+          }
+        },
+        {
+          "name": "measured_total_pitch",
+          "description": "Measured total cumulative pitch deviation F_p. Give it to see which quality the gear reaches.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "µm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "µm"
+          }
+        },
+        {
+          "name": "measured_total_profile",
+          "description": "Measured total profile deviation F_f. Give it to see which quality the gear reaches.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "µm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "µm"
+          }
+        },
+        {
+          "name": "measured_total_helix",
+          "description": "Measured total helix (alignment) deviation F_β. Give it to see which quality the gear reaches.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "µm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "µm"
+          }
+        },
+        {
+          "name": "measured_runout",
+          "description": "Measured radial run-out F_r. Give it to see which quality the gear reaches.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "µm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "µm"
+          }
+        },
+        {
+          "name": "measured_double_flank_total",
+          "description": "Measured double flank total composite deviation F_i″. Give it to see which quality the gear reaches.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "µm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "µm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "single_pitch",
+          "description": "Single pitch tolerance, also for the base pitch.",
+          "unit": "µm",
+          "symbol": "f_p",
+          "symbol_latex": "f_{p}"
+        },
+        {
+          "name": "adjacent_pitch",
+          "description": "Tolerance of the difference between adjacent pitches.",
+          "unit": "µm",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "total_pitch",
+          "description": "Total cumulative pitch tolerance.",
+          "unit": "µm",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        },
+        {
+          "name": "sector_pitch",
+          "description": "Cumulative pitch tolerance over one eighth of the circumference.",
+          "unit": "µm",
+          "symbol": "F_pz/8",
+          "symbol_latex": "F_{pz/8}"
+        },
+        {
+          "name": "runout",
+          "description": "Radial run-out tolerance.",
+          "unit": "µm",
+          "symbol": "F_r",
+          "symbol_latex": "F_{r}"
+        },
+        {
+          "name": "thickness_variation",
+          "description": "Permitted variation of the tooth thickness.",
+          "unit": "µm",
+          "symbol": "R_s",
+          "symbol_latex": "R_{s}"
+        },
+        {
+          "name": "profile_form",
+          "description": "Profile form tolerance.",
+          "unit": "µm",
+          "symbol": "f_f",
+          "symbol_latex": "f_{f}"
+        },
+        {
+          "name": "profile_angle",
+          "description": "Profile angle tolerance.",
+          "unit": "µm",
+          "symbol": "f_Hα",
+          "symbol_latex": "f_{H\\alpha}"
+        },
+        {
+          "name": "total_profile",
+          "description": "Total profile tolerance.",
+          "unit": "µm",
+          "symbol": "F_f",
+          "symbol_latex": "F_{f}"
+        },
+        {
+          "name": "total_helix",
+          "description": "Total helix (alignment) tolerance.",
+          "unit": "µm",
+          "symbol": "F_β",
+          "symbol_latex": "F_{\\beta}"
+        },
+        {
+          "name": "helix_angle_deviation",
+          "description": "Helix angle tolerance over the face width.",
+          "unit": "µm",
+          "symbol": "f_Hβ",
+          "symbol_latex": "f_{H\\beta}"
+        },
+        {
+          "name": "helix_form",
+          "description": "Helix form tolerance.",
+          "unit": "µm",
+          "symbol": "f_βf",
+          "symbol_latex": "f_{\\beta f}"
+        },
+        {
+          "name": "double_flank_total",
+          "description": "Double flank total composite tolerance.",
+          "unit": "µm",
+          "symbol": "F_i″",
+          "symbol_latex": "F_i''"
+        },
+        {
+          "name": "double_flank_tooth",
+          "description": "Double flank tooth-to-tooth composite tolerance.",
+          "unit": "µm",
+          "symbol": "f_i″",
+          "symbol_latex": "f_i''"
+        },
+        {
+          "name": "single_flank_total",
+          "description": "Single flank total composite tolerance.",
+          "unit": "µm",
+          "symbol": "F_i′",
+          "symbol_latex": "F_i'"
+        },
+        {
+          "name": "single_flank_tooth",
+          "description": "Single flank tooth-to-tooth composite tolerance.",
+          "unit": "µm",
+          "symbol": "f_i′",
+          "symbol_latex": "f_i'"
+        },
+        {
+          "name": "reached_single_pitch",
+          "description": "Quality reached by the measured single pitch deviation f_p.",
+          "unit": "1"
+        },
+        {
+          "name": "reached_total_pitch",
+          "description": "Quality reached by the measured total cumulative pitch deviation F_p.",
+          "unit": "1"
+        },
+        {
+          "name": "reached_total_profile",
+          "description": "Quality reached by the measured total profile deviation F_f.",
+          "unit": "1"
+        },
+        {
+          "name": "reached_total_helix",
+          "description": "Quality reached by the measured total helix (alignment) deviation F_β.",
+          "unit": "1"
+        },
+        {
+          "name": "reached_runout",
+          "description": "Quality reached by the measured radial run-out F_r.",
+          "unit": "1"
+        },
+        {
+          "name": "reached_double_flank_total",
+          "description": "Quality reached by the measured double flank total composite deviation F_i″.",
+          "unit": "1"
+        },
+        {
+          "name": "reached_quality",
+          "description": "Quality reached by all measured deviations together.",
+          "unit": "1",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "transmission_angle",
+          "description": "Angle at the gear that belongs to the single flank total tolerance.",
+          "unit": "arcsec",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "sector_arc",
+          "description": "Arc over which the sector pitch tolerance holds.",
+          "unit": "mm",
+          "symbol": "s_8",
+          "symbol_latex": "s_{8}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_f, f_Hα, F_f = table(m_n, quality)",
+          "latex": "f_f, \\ f_{H\\alpha}, \\ F_f = f(m_n, \\text{quality})"
+        },
+        {
+          "text": "f_p, f_u, F_p, F_pz/8, F_r, R_s = table(m_n, d, quality)",
+          "latex": "f_p, \\ f_u, \\ F_p, \\ F_{pz/8}, \\ F_r, \\ R_s = f(m_n, d, \\text{quality})"
+        },
+        {
+          "text": "F_i″, f_i″, F_i′, f_i′ = table(m_n, d, quality)",
+          "latex": "F_i'', \\ f_i'', \\ F_i', \\ f_i' = f(m_n, d, \\text{quality})"
+        },
+        {
+          "text": "F_β, f_Hβ, f_βf = table(b, quality)",
+          "latex": "F_\\beta, \\ f_{H\\beta}, \\ f_{\\beta f} = f(b, \\text{quality})"
+        },
+        {
+          "text": "Q = smallest quality with tolerance ≥ measured value",
+          "latex": "Q = \\text{smallest quality with tolerance} \\ge \\text{measured value}"
+        },
+        {
+          "text": "φ = 2·F_i′/d, s_8 = π·d/8",
+          "latex": "\\varphi = \\frac{2 F_i'}{d}, \\quad s_8 = \\frac{\\pi d}{8}"
+        }
+      ],
+      "assumptions": [
+        "All deviations are taken for one quality. A drawing can ask for different qualities by function, for example G8 for uniform motion and L7 for smooth running; run the calculation once for each.",
+        "The deviations are measured about the bearing axis of the gear."
+      ],
+      "limitations": [
+        "This is the older DIN system. A quality number of DIN 3962 is not an accuracy grade of ISO 1328-1. Do not exchange one for the other.",
+        "A range ends with its upper value: a module of 2 mm belongs to the range 1 mm to 2 mm.",
+        "The table that says which deviations to measure for a function group and a quality is not included.",
+        "Seven cells whose printed value breaks the order of the table are not returned."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3681:1995, Gears — Cylindrical gears — Accuracies",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards, 1995",
+          "section": "clauses 5 and 6, tables 1 to 6",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3681.1995.pdf",
+          "note": "Its foreword names the DIN standards that this edition follows. The tables were typed on 2026-12-23 from the page images. DIN 3961, DIN 3962 and DIN 3963 themselves were not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-4109",
+        "mechanical/M-4012",
+        "mechanical/M-4101",
+        "mechanical/M-4102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 25,
+        "by_kind": {
+          "boundary": 5,
+          "cross_check": 2,
+          "hand_calculation": 4,
+          "published": 9,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "gear tolerance",
+        "gear quality grade",
+        "gear accuracy",
+        "DIN 3961",
+        "DIN 3962",
+        "DIN 3963",
+        "IS 3681",
+        "pitch deviation tolerance",
+        "gear run-out tolerance",
+        "profile deviation",
+        "helix deviation",
+        "double flank composite test",
+        "齿轮精度",
+        "齿轮公差",
+        "齿轮精度等级",
+        "齿距偏差",
+        "齿圈径向跳动",
+        "齿廓偏差",
+        "螺旋线偏差"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4106-gear-quality-tolerances",
+      "guidance": "Use this when a drawing calls for a gear quality such as 7 or 8 after DIN 3962 and you need the permitted deviations in micrometres, or when you have an inspection report and want to know which quality the gear reaches. For the tooth thickness fit and the backlash take mechanical/M-4109. It is part of the hosted service.",
+      "updated": "2026-12-23T00:32:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1c35e91f71f4d49b",
+      "featured_case": "M-4106-P1",
+      "featured_cases": [
+        {
+          "id": "M-4106-P1",
+          "title": "Module 3, 180 mm, quality 7",
+          "kind": "published",
+          "source": "IS 3681:1995, table 4 (page 16), table 5 (page 32), table 6: module 2 to 3.55, 125 to 280 mm, width 20 to 40 mm.",
+          "inputs": {
+            "normal_module": "3 mm",
+            "reference_diameter": "180 mm",
+            "quality": "7",
+            "face_width": "40 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "profile_form": {
+                "value": 11.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "profile_angle": {
+                "value": 9.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "total_profile": {
+                "value": 14.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "single_pitch": {
+                "value": 11.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "adjacent_pitch": {
+                "value": 14.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "total_pitch": {
+                "value": 45.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "sector_pitch": {
+                "value": 28.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "runout": {
+                "value": 32.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "thickness_variation": {
+                "value": 20.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "double_flank_total": {
+                "value": 36.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "double_flank_tooth": {
+                "value": 16.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "single_flank_total": {
+                "value": 45.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "single_flank_tooth": {
+                "value": 18.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "total_helix": {
+                "value": 15.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "helix_angle_deviation": {
+                "value": 13.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "helix_form": {
+                "value": 9.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4106-H1",
+          "title": "Angle and arc",
+          "kind": "hand_calculation",
+          "source": "F_i′ = 45 µm on a radius of 90 mm: 0.045/90 = 0.0005 rad = 0.0005·206264.806 = 103.132 arcsec. Arc: π·180/8 = 70.6858 mm.",
+          "inputs": {
+            "normal_module": "3 mm",
+            "reference_diameter": "180 mm",
+            "quality": "7"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "single_flank_total": {
+                "value": 45.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "transmission_angle": {
+                "value": 103.132403,
+                "unit": "arcsec",
+                "rel_tol": 1e-06
+              },
+              "sector_arc": {
+                "value": 70.6858347,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-4109",
+      "name": "Backlash of a gear pair from the tooth thickness fit, for example cd 25 (DIN 3967)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Tooth thickness allowances and tolerances of pinion and gear from their series, and the smallest and largest theoretical and acceptance backlash with the centre distance tolerance, the skew of the axes and the errors of the teeth.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "normal_module",
+          "description": "Normal module.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "mm",
+            "reason": "the table of the tooth errors goes from 1 mm to 40 mm"
+          },
+          "symbol_latex": "m_{n}"
+        },
+        {
+          "name": "teeth_pinion",
+          "description": "Number of teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 5,
+            "hard_min_exclusive": false,
+            "hard_max": 10000,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z_1"
+        },
+        {
+          "name": "teeth_gear",
+          "description": "Number of teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 5,
+            "hard_min_exclusive": false,
+            "hard_max": 10000,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z_2"
+        },
+        {
+          "name": "helix_angle",
+          "description": "Helix angle at the reference cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 45.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "spur gears",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Normal pressure angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_n",
+          "unit": "deg",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 35.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "usual basic rack",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_{n}"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Nominal centre distance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3150.0,
+            "unit": "mm",
+            "reason": "the table of the centre distance allowances goes from 10 mm to 3150 mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "centre_tolerance",
+          "description": "Tolerance zone of the centre distance of the housing.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "js5",
+            "js6",
+            "js7",
+            "js8",
+            "js9",
+            "js10",
+            "js11"
+          ]
+        },
+        {
+          "name": "face_width",
+          "description": "Common face width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "bearing_distance",
+          "description": "Distance between the bearings, over which the skew of the axes is measured.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3150.0,
+            "unit": "mm",
+            "reason": "the table of the axis tolerances ends at 3150 mm"
+          },
+          "symbol_latex": "L_{G}"
+        },
+        {
+          "name": "parallelism_class",
+          "description": "Accuracy class of the parallelism of the axes, 1 to 12.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "name": "allowance_series_pinion",
+          "description": "Series of the upper tooth thickness allowance, from a (large) to h (zero), of the pinion.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "ab",
+            "b",
+            "bc",
+            "c",
+            "cd",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ]
+        },
+        {
+          "name": "allowance_series_gear",
+          "description": "Series of the upper tooth thickness allowance, from a (large) to h (zero), of the gear. Leave it out if it is the same as for the pinion.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "a",
+            "ab",
+            "b",
+            "bc",
+            "c",
+            "cd",
+            "d",
+            "e",
+            "f",
+            "g",
+            "h"
+          ]
+        },
+        {
+          "name": "tolerance_series_pinion",
+          "description": "Series of the tooth thickness tolerance, 21 (close) to 30 (wide), preferably 24 to 27, of the pinion.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ]
+        },
+        {
+          "name": "tolerance_series_gear",
+          "description": "Series of the tooth thickness tolerance, 21 (close) to 30 (wide), preferably 24 to 27, of the gear. Leave it out if it is the same as for the pinion.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ]
+        },
+        {
+          "name": "quality_pinion",
+          "description": "Gear tooth quality, 1 to 12, of the pinion.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        },
+        {
+          "name": "quality_gear",
+          "description": "Gear tooth quality, 1 to 12, of the gear. Leave it out if it is the same as for the pinion.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "acceptance_backlash_min",
+          "description": "Smallest circumferential backlash at acceptance.",
+          "unit": "µm",
+          "symbol": "j_t,min",
+          "symbol_latex": "j_{t,min}"
+        },
+        {
+          "name": "acceptance_backlash_max",
+          "description": "Largest circumferential backlash at acceptance.",
+          "unit": "µm",
+          "symbol": "j_t,max",
+          "symbol_latex": "j_{t,max}"
+        },
+        {
+          "name": "theoretical_backlash_min",
+          "description": "Smallest theoretical circumferential backlash.",
+          "unit": "µm",
+          "symbol": "j_th,min",
+          "symbol_latex": "j_{th,min}"
+        },
+        {
+          "name": "theoretical_backlash_max",
+          "description": "Largest theoretical circumferential backlash.",
+          "unit": "µm",
+          "symbol": "j_th,max",
+          "symbol_latex": "j_{th,max}"
+        },
+        {
+          "name": "normal_backlash_min",
+          "description": "Smallest acceptance backlash normal to the flanks.",
+          "unit": "µm",
+          "symbol": "j_n,min",
+          "symbol_latex": "j_{n,min}"
+        },
+        {
+          "name": "normal_backlash_max",
+          "description": "Largest acceptance backlash normal to the flanks.",
+          "unit": "µm",
+          "symbol": "j_n,max",
+          "symbol_latex": "j_{n,max}"
+        },
+        {
+          "name": "upper_allowance_pinion",
+          "description": "Upper tooth thickness allowance of the pinion, normal section.",
+          "unit": "µm",
+          "symbol": "A_sne1",
+          "symbol_latex": "A_{\\mathrm{sne1}}"
+        },
+        {
+          "name": "lower_allowance_pinion",
+          "description": "Lower tooth thickness allowance of the pinion, normal section.",
+          "unit": "µm",
+          "symbol": "A_sni1",
+          "symbol_latex": "A_{\\mathrm{sni1}}"
+        },
+        {
+          "name": "upper_allowance_gear",
+          "description": "Upper tooth thickness allowance of the gear, normal section.",
+          "unit": "µm",
+          "symbol": "A_sne2",
+          "symbol_latex": "A_{\\mathrm{sne2}}"
+        },
+        {
+          "name": "lower_allowance_gear",
+          "description": "Lower tooth thickness allowance of the gear, normal section.",
+          "unit": "µm",
+          "symbol": "A_sni2",
+          "symbol_latex": "A_{\\mathrm{sni2}}"
+        },
+        {
+          "name": "thickness_tolerance_pinion",
+          "description": "Tooth thickness tolerance of the pinion.",
+          "unit": "µm",
+          "symbol": "T_sn1",
+          "symbol_latex": "T_{\\mathrm{sn1}}"
+        },
+        {
+          "name": "thickness_tolerance_gear",
+          "description": "Tooth thickness tolerance of the gear.",
+          "unit": "µm",
+          "symbol": "T_sn2",
+          "symbol_latex": "T_{\\mathrm{sn2}}"
+        },
+        {
+          "name": "centre_allowance",
+          "description": "Centre distance allowance, plus and minus.",
+          "unit": "µm",
+          "symbol": "A_a",
+          "symbol_latex": "A_a"
+        },
+        {
+          "name": "axis_skew",
+          "description": "Tolerance of the skew of the axes over the bearing distance.",
+          "unit": "µm",
+          "symbol": "f_Σβ",
+          "symbol_latex": "f_{\\Sigma\\beta}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reference_diameter_pinion",
+          "description": "Reference diameter of the pinion.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "reference_diameter_gear",
+          "description": "Reference diameter of the gear.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "centre_effect",
+          "description": "Change of the backlash by the centre distance allowance.",
+          "unit": "µm",
+          "symbol": "Δj_a",
+          "symbol_latex": "\\Delta j_a"
+        },
+        {
+          "name": "skew_effect",
+          "description": "Reduction of the backlash by the skew of the axes.",
+          "unit": "µm",
+          "symbol": "Δj_Σβ",
+          "symbol_latex": "\\Delta j_{\\Sigma\\beta}"
+        },
+        {
+          "name": "tooth_error_effect_pinion",
+          "description": "Reduction of the backlash by the tooth errors of the pinion.",
+          "unit": "µm",
+          "symbol": "Δj_F1",
+          "symbol_latex": "\\Delta j_{F1}"
+        },
+        {
+          "name": "tooth_error_effect_gear",
+          "description": "Reduction of the backlash by the tooth errors of the gear.",
+          "unit": "µm",
+          "symbol": "Δj_F2",
+          "symbol_latex": "\\Delta j_{F2}"
+        },
+        {
+          "name": "upper_sum_transverse",
+          "description": "Sum of the upper allowances in the transverse section.",
+          "unit": "µm",
+          "symbol": "ΣA_ste",
+          "symbol_latex": "\\mathrm{ΣA}_{\\mathrm{ste}}"
+        },
+        {
+          "name": "lower_sum_transverse",
+          "description": "Sum of the lower allowances in the transverse section.",
+          "unit": "µm",
+          "symbol": "ΣA_sti",
+          "symbol_latex": "\\mathrm{ΣA}_{\\mathrm{sti}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = z·m_n/cos β; A_sne, T_sn = table(d, series); A_sni = A_sne − T_sn",
+          "latex": "d = \\frac{z\\, m_n}{\\cos \\beta}, \\quad A_{sne}, \\ T_{sn} = f(d, \\text{series}), \\quad A_{sni} = A_{sne} - T_{sn}"
+        },
+        {
+          "text": "ΣA_ste = (A_sne1 + A_sne2)/cos β, ΣA_sti = (A_sni1 + A_sni2)/cos β",
+          "latex": "\\Sigma A_{ste} = \\frac{A_{sne1} + A_{sne2}}{\\cos \\beta}, \\quad \\Sigma A_{sti} = \\frac{A_{sni1} + A_{sni2}}{\\cos \\beta}"
+        },
+        {
+          "text": "Δj_a = 2·A_a·tan α_n/cos β, Δj_Σβ = f_Σβ·b/L_G, Δj_F = table(m_n, quality)",
+          "latex": "\\Delta j_a = \\frac{2 A_a \\tan \\alpha_n}{\\cos \\beta}, \\quad \\Delta j_{\\Sigma\\beta} = f_{\\Sigma\\beta} \\frac{b}{L_G}, \\quad \\Delta j_F = f(m_n, \\text{quality})"
+        },
+        {
+          "text": "j_th,min = −ΣA_ste − Δj_a, j_th,max = −ΣA_sti + Δj_a",
+          "latex": "j_{th,min} = -\\Sigma A_{ste} - \\Delta j_a, \\quad j_{th,max} = -\\Sigma A_{sti} + \\Delta j_a"
+        },
+        {
+          "text": "j_t,min = −ΣA_ste − √(Δj_a² + Δj_Σβ² + Δj_F1² + Δj_F2²)",
+          "latex": "j_{t,min} = -\\Sigma A_{ste} - \\sqrt{\\Delta j_a^2 + \\Delta j_{\\Sigma\\beta}^2 + \\Delta j_{F1}^2 + \\Delta j_{F2}^2}"
+        },
+        {
+          "text": "P = −Δj_a² + Δj_Σβ² + (Δj_F1/2)² + (Δj_F2/2)²",
+          "latex": "P = -\\Delta j_a^2 + \\Delta j_{\\Sigma\\beta}^2 + \\left( \\frac{\\Delta j_{F1}}{2} \\right)^2 + \\left( \\frac{\\Delta j_{F2}}{2} \\right)^2"
+        },
+        {
+          "text": "j_t,max = −ΣA_sti + sign(P)·√|P|",
+          "latex": "j_{t,max} = -\\Sigma A_{sti} + \\operatorname{sign}(P) \\sqrt{\\left| P \\right|}"
+        },
+        {
+          "text": "j_n = j_t·cos α_n·cos β",
+          "latex": "j_n = j_t \\cos \\alpha_n \\cos \\beta"
+        }
+      ],
+      "assumptions": [
+        "Backlash is taken at the reference cylinder, at the reference temperature and without load.",
+        "The centre distance allowances are equal up and down (js), so the results hold for an internal gear pair too.",
+        "The tooth thickness is the one for zero backlash at the nominal centre distance, so profile shift does not change the result."
+      ],
+      "limitations": [
+        "Heating, swelling of plastics, bearing clearance and elastic deflection are not in the acceptance backlash. Check the working backlash separately.",
+        "The tooth thickness tolerance should be at least twice the permitted variation of the tooth thickness of the quality. This is not checked here.",
+        "The sum under the root for the largest backlash is used exactly as the standard writes it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 3681:1995, Gears — Cylindrical gears — Accuracies",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards, 1995",
+          "section": "clause 7, tables 7 to 11",
+          "url": "https://law.resource.org/pub/in/bis/S01/is.3681.1995.pdf",
+          "note": "Its foreword names DIN 3964:1980 and DIN 3967:1978 as the basis of this part. The tables were typed on 2026-12-23 from the page images. The DIN standards themselves were not read."
+        }
+      ],
+      "related": [
+        "mechanical/M-4014",
+        "mechanical/M-4012",
+        "mechanical/M-4101",
+        "mechanical/M-4102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "published": 1,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "gear backlash tolerance",
+        "tooth thickness allowance",
+        "tooth thickness tolerance",
+        "DIN 3967",
+        "DIN 3964",
+        "IS 3681",
+        "cd25",
+        "gear fit system",
+        "centre distance tolerance js7",
+        "acceptance backlash",
+        "齿厚偏差",
+        "齿厚公差",
+        "齿轮侧隙",
+        "齿厚极限偏差",
+        "中心距偏差",
+        "侧隙计算"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4109-gear-fit-backlash",
+      "guidance": "Use this when a drawing gives the tooth thickness fit of both gears, for example cd 25, and you need the smallest and largest backlash of the pair. Choose finer series or a finer quality when the spread is too large. To go the other way, from a backlash to a span measurement, take mechanical/M-4014 and mechanical/M-4012. It is part of the hosted service.",
+      "updated": "2026-12-23T00:32:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7ed7862ebe852773",
+      "featured_case": "M-4109-P1",
+      "featured_cases": [
+        {
+          "id": "M-4109-P1",
+          "title": "Worked example of the standard",
+          "kind": "published",
+          "source": "IS 3681:1995, 7.5.3: allowances −19 and −26 µm, tolerances 10 and 12 µm; sums −47.88 and −71.29 µm; Δj_a = 17.81 µm; f_Σβ = 40 µm, 8 µm; Δj_F = 14 µm; theoretical 30.07 and 89.1 µm; acceptance 20.07 and 58.83 µm.",
+          "inputs": {
+            "normal_module": "3.5 mm",
+            "teeth_pinion": "24",
+            "teeth_gear": "75",
+            "centre_distance": "190 mm",
+            "centre_tolerance": "js7",
+            "face_width": "68 mm",
+            "bearing_distance": "340 mm",
+            "parallelism_class": "7",
+            "allowance_series_pinion": "f",
+            "tolerance_series_pinion": "22",
+            "quality_pinion": "5",
+            "helix_angle": "20 deg"
+          },
+          "expect": {
+            "warnings": [
+              "allowance_below_centre_allowance"
+            ],
+            "results": {
+              "upper_allowance_pinion": {
+                "value": -19.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "upper_allowance_gear": {
+                "value": -26.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "thickness_tolerance_pinion": {
+                "value": 10.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "thickness_tolerance_gear": {
+                "value": 12.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "upper_sum_transverse": {
+                "value": -47.88,
+                "unit": "µm",
+                "rel_tol": 0.0003
+              },
+              "lower_sum_transverse": {
+                "value": -71.29,
+                "unit": "µm",
+                "rel_tol": 0.0003
+              },
+              "centre_allowance": {
+                "value": 23.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "centre_effect": {
+                "value": 17.81,
+                "unit": "µm",
+                "rel_tol": 0.0005
+              },
+              "axis_skew": {
+                "value": 40.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "skew_effect": {
+                "value": 8.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "tooth_error_effect_pinion": {
+                "value": 14.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "tooth_error_effect_gear": {
+                "value": 14.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "theoretical_backlash_min": {
+                "value": 30.07,
+                "unit": "µm",
+                "rel_tol": 0.0005
+              },
+              "theoretical_backlash_max": {
+                "value": 89.1,
+                "unit": "µm",
+                "rel_tol": 0.0005
+              },
+              "acceptance_backlash_min": {
+                "value": 20.07,
+                "unit": "µm",
+                "rel_tol": 0.0005
+              },
+              "acceptance_backlash_max": {
+                "value": 58.83,
+                "unit": "µm",
+                "rel_tol": 0.0005
+              }
+            }
+          }
+        },
+        {
+          "id": "M-4109-H1",
+          "title": "Spur pair, fit cd 25",
+          "kind": "hand_calculation",
+          "source": "m = 4 mm, 20/60: d = 80 and 240 mm; cd: −70, −95 µm; 25: 40, 50 µm; js7 at 160 mm: 20 µm; Δj_a = 2·20·tan 20° = 14.56 µm; class 7 at 200 mm: 32 µm·40/200 = 6.4 µm; quality 8 at 4 mm: 40 µm each. Smallest 165 − √(14.56² + 6.4² + 2·40²) = 106.2 µm; largest 255 + √(−14.56² + 6.4² + 2·20²) = 280.1 µm.",
+          "inputs": {
+            "normal_module": "4 mm",
+            "teeth_pinion": "20",
+            "teeth_gear": "60",
+            "centre_distance": "160 mm",
+            "centre_tolerance": "js7",
+            "face_width": "40 mm",
+            "bearing_distance": "200 mm",
+            "parallelism_class": "7",
+            "allowance_series_pinion": "cd",
+            "tolerance_series_pinion": "25",
+            "quality_pinion": "8"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "reference_diameter_pinion": {
+                "value": 80.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "reference_diameter_gear": {
+                "value": 240.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "upper_allowance_pinion": {
+                "value": -70.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "lower_allowance_pinion": {
+                "value": -110.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "upper_allowance_gear": {
+                "value": -95.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "lower_allowance_gear": {
+                "value": -145.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "axis_skew": {
+                "value": 32.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "skew_effect": {
+                "value": 6.4,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "tooth_error_effect_pinion": {
+                "value": 40.0,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "centre_effect": {
+                "value": 14.5588094,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "theoretical_backlash_min": {
+                "value": 150.441191,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "theoretical_backlash_max": {
+                "value": 269.558809,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "acceptance_backlash_min": {
+                "value": 106.238457,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "acceptance_backlash_max": {
+                "value": 280.079894,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "normal_backlash_min": {
+                "value": 99.8314941,
+                "unit": "µm",
+                "rel_tol": 1e-06
+              },
+              "normal_backlash_max": {
+                "value": 263.189009,
+                "unit": "µm",
                 "rel_tol": 1e-06
               }
             }

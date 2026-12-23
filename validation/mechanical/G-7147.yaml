@@ -1,0 +1,185 @@
+calculation: mechanical/G-7147
+cases:
+- id: G-7147-V1
+  title: Web member with L/r = 150
+  kind: hand_calculation
+  source: R = −(150/173)² + 150/88 − 0.22 = 0.7328.
+  inputs:
+    design_basis: LRFD
+    axial_force: 6 kN
+    length: 1800 mm
+    radius_of_gyration: 12 mm
+    area: 210 mm^2
+    eccentricity: 10.5 mm
+    axial_strength: 14 kN
+    bending_strength: 0.32 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.526464
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.526464
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_alone:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_part:
+        value: 0.314043
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.212421
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.732766
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 18.6996
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 0.679138
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 0.0461643
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7147-V2
+  title: Short web member
+  kind: boundary
+  source: 'L/r = 50: the lower limit R = 0.6 governs. ASD with c = 1.80.'
+  inputs:
+    design_basis: ASD
+    axial_force: 9 kN
+    length: 600 mm
+    radius_of_gyration: 12 mm
+    area: 210 mm^2
+    eccentricity: 10.5 mm
+    axial_strength: 25 kN
+    bending_strength: 0.22 kN*m
+    moment_coefficient: 0.85
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.458401
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.458401
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_alone:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_part:
+        value: 0.216
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.242401
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 168.296
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 0.903741
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 0.0567
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7147-V3
+  title: Small eccentricity
+  kind: hand_calculation
+  source: With e = 1 mm the axial force alone governs.
+  inputs:
+    design_basis: LSD
+    axial_force: 9 kN
+    length: 900 mm
+    radius_of_gyration: 12 mm
+    area: 210 mm^2
+    eccentricity: 1 mm
+    axial_strength: 15 kN
+    bending_strength: 0.3 kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.380462
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_alone:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_part:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.0204621
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 74.7984
+        unit: kN
+        rel_tol: 1.0e-05
+      amplification:
+        value: 0.879677
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment:
+        value: 0.0054
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7147-V4
+  title: Force above the elastic buckling load
+  kind: reject
+  source: P_Ey = 7.3 kN at L/r = 240.
+  inputs:
+    design_basis: LRFD
+    axial_force: 9 kN
+    length: 2880 mm
+    radius_of_gyration: 12 mm
+    area: 210 mm^2
+    eccentricity: 10 mm
+    axial_strength: 14 kN
+    bending_strength: 0.3 kN*m
+  expect_error: out_of_scope

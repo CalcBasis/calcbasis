@@ -1,0 +1,424 @@
+calculation: mechanical/G-7132
+cases:
+- id: G-7132-V1
+  title: Roof deck 38 mm, 36/4 pattern, welds and screws
+  kind: hand_calculation
+  source: c_1 = 2.6·208.2/152.4, S_f = 0.0332/√0.75, S_s = 0.0864/√0.75 mm/kN, γ_c = 0.90. δ_v = 5·40²/(8·20·G').
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.75 mm
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    support_connection: weld
+    sidelap_connection: screw
+    diaphragm_span: 40 m
+    diaphragm_depth: 20 m
+    line_load: 5 kN/m
+    chord_area: 2000 mm^2
+  expect:
+    warnings:
+    - warping
+    results:
+      shear_stiffness:
+        value: 3.00598
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.33267
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      shear_deflection:
+        value: 16.6335
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_deflection:
+        value: 2.05255
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 18.6861
+        unit: mm
+        rel_tol: 1.0e-05
+      end_shear:
+        value: 5.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.55197
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 42.9463
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.15076
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 261.801
+        unit: m
+        rel_tol: 1.0e-05
+      support_flexibility_used:
+        value: 0.0382437
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      sidelap_flexibility_used:
+        value: 0.0997661
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7132-V2
+  title: Warping value of wide rib deck, every valley
+  kind: published
+  source: 'AISI S310-20-C table C-1.2: D = 1237 in for 0.0295 in. This gives 1234 in from the rounded profile.'
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.7493 mm
+    depth: 37.338 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.624 mm
+    top_flat: 90.424 mm
+    web_flat: 38.862 mm
+    end_fasteners:
+    - position: 0.0 mm
+    - position: 152.4 mm
+    - position: 304.8 mm
+    - position: 457.20000000000005 mm
+    - position: 609.6 mm
+    - position: 762.0 mm
+    - position: 914.4000000000001 mm
+    sidelap_connections: 15
+    support_connection: weld
+    sidelap_connection: weld
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness:
+        value: 14.2843
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.0700071
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.54467
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 5.14221
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 1.96176
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 31.3469
+        unit: m
+        rel_tol: 1.0e-05
+      support_flexibility_used:
+        value: 0.0382615
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      sidelap_flexibility_used:
+        value: 0.0415886
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7132-V3
+  title: Warping value of narrow rib deck, second valley
+  kind: published
+  source: 'AISI S310-20-C table C-1.2: D = 4672 in for 0.0598 in. This gives 4683 in from the rounded profile.'
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 1.51892 mm
+    depth: 37.338 mm
+    pitch: 152.4 mm
+    bottom_flat: 9.144 mm
+    top_flat: 126.746 mm
+    web_flat: 38.354 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    support_connection: screw
+    sidelap_connection: button_punch
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness:
+        value: 7.692
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.130005
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.627
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 19.5136
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 16.9453
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 118.955
+        unit: m
+        rel_tol: 1.0e-05
+      support_flexibility_used:
+        value: 0.0303786
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      sidelap_flexibility_used:
+        value: 0.701046
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7132-V4
+  title: Mixed spacing of the end fasteners
+  kind: hand_calculation
+  source: 'Gaps of 1, 2 and 3 flutes: D = (D_1 + 2·D_2 + 3·D_3)/6, as in the commentary example.'
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.75 mm
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 152.4 mm
+    - position: 457.2 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    interior_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    support_connection: weld
+    sidelap_connection: screw
+  expect:
+    warnings:
+    - warping
+    results:
+      shear_stiffness:
+        value: 2.27084
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.440366
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.55197
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 59.3429
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.15076
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 361.754
+        unit: m
+        rel_tol: 1.0e-05
+      support_flexibility_used:
+        value: 0.0382437
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      sidelap_flexibility_used:
+        value: 0.0997661
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7132-V5
+  title: Wood supports
+  kind: hand_calculation
+  source: K = 0.5 and S_f = 0.0432/√0.75 mm/kN.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.75 mm
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    support_connection: wood_screw_or_nail
+    sidelap_connection: screw
+  expect:
+    warnings:
+    - warping
+    results:
+      shear_stiffness:
+        value: 1.49322
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.669693
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.55197
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 42.9463
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.48212
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 261.801
+        unit: m
+        rel_tol: 1.0e-05
+      support_flexibility_used:
+        value: 0.0498831
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      sidelap_flexibility_used:
+        value: 0.0997661
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7132-V6
+  title: Very stiff tested connections
+  kind: boundary
+  source: The slip part goes to zero.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.75 mm
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    support_connection: tested
+    sidelap_connection: tested
+    support_flexibility: 1e-9 mm/kN
+    sidelap_flexibility: 1e-9 mm/kN
+  expect:
+    warnings:
+    - warping
+    results:
+      shear_stiffness:
+        value: 3.27431
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      flexibility:
+        value: 0.305407
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.55197
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 42.9463
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 5.17075e-08
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 261.801
+        unit: m
+        rel_tol: 1.0e-05
+      support_flexibility_used:
+        value: 1.0e-09
+        unit: mm/kN
+        rel_tol: 1.0e-05
+      sidelap_flexibility_used:
+        value: 1.0e-09
+        unit: mm/kN
+        rel_tol: 1.0e-05
+- id: G-7132-V7
+  title: Tested connection without its value
+  kind: reject
+  source: support_flexibility is needed.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.75 mm
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    support_connection: tested
+    sidelap_connection: screw
+  expect_error: missing_input
+- id: G-7132-V8
+  title: End fastener between two valleys
+  kind: reject
+  source: A gap of 1.5 flutes.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    thickness: 0.75 mm
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 228.6 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    support_connection: weld
+    sidelap_connection: screw
+  expect_error: out_of_scope

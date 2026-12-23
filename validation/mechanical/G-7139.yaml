@@ -1,0 +1,215 @@
+calculation: mechanical/G-7139
+cases:
+- id: G-7139-V1
+  title: Slab of 65 mm over the deck, 21 MPa
+  kind: published
+  source: 'AISI S310-20-C, commentary to D5.4.1: K_3 = 430 000 kN/m for f_c = 21 MPa and d_c = 65 mm. The strength
+    is worked by hand: t_e = 83 + 203/24.9·0.9·152.4/205.'
+  inputs:
+    fill: structural
+    design_basis: LRFD
+    cover_thickness: 65 mm
+    concrete_strength: 21 MPa
+    deck_thickness: 0.9 mm
+    pitch: 152.4 mm
+    developed_width: 205 mm
+    average_thickness: 83 mm
+    concrete_modulus: 24900 MPa
+    slip_part: 4
+    shear: 60 kN/m
+    stud_strength: 80 kN
+  expect:
+    warnings:
+    - stiffness_high
+    results:
+      available_strength:
+        value: 86.2585
+        unit: kN/m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.695583
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 454.786
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      reduced_fill_stiffness:
+        value: 162.14
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stud_spacing:
+        value: 733.333
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 107.823
+        unit: kN/m
+        rel_tol: 1.0e-05
+      transformed_thickness:
+        value: 88.4547
+        unit: mm
+        rel_tol: 1.0e-05
+      fill_stiffness:
+        value: 430.417
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_stiffness:
+        value: 24.3685
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7139-V2
+  title: Lightweight slab at the least cover and strength
+  kind: boundary
+  source: d_c = 50.8 mm and f_c = 17.2 MPa are the lower limits. λ_LW = 0.75, ASD.
+  inputs:
+    fill: structural
+    design_basis: ASD
+    cover_thickness: 50.8 mm
+    concrete_strength: 17.2 MPa
+    deck_thickness: 0.75 mm
+    pitch: 152.4 mm
+    developed_width: 205 mm
+    average_thickness: 60 mm
+    concrete_modulus: 16000 MPa
+    concrete: lightweight
+  expect:
+    warnings:
+    - stiffness_high
+    results:
+      available_strength:
+        value: 27.748
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 292.52
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      reduced_fill_stiffness:
+        value: 111.27
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 55.496
+        unit: kN/m
+        rel_tol: 1.0e-05
+      transformed_thickness:
+        value: 67.0741
+        unit: mm
+        rel_tol: 1.0e-05
+      fill_stiffness:
+        value: 292.52
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+- id: G-7139-V3
+  title: Insulating concrete roof
+  kind: hand_calculation
+  source: S_n = 6 + 0.111·70·√1.5.
+  inputs:
+    fill: insulating
+    design_basis: LRFD
+    cover_thickness: 70 mm
+    concrete_strength: 1.5 MPa
+    deck_thickness: 0.9 mm
+    pitch: 152.4 mm
+    developed_width: 205 mm
+    deck_strength: 6 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 7.75813
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 73.0776
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 15.5163
+        unit: kN/m
+        rel_tol: 1.0e-05
+      fill_share:
+        value: 9.51627
+        unit: kN/m
+        rel_tol: 1.0e-05
+      fill_stiffness:
+        value: 73.0776
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+- id: G-7139-V4
+  title: Insulating concrete over board, Canada
+  kind: hand_calculation
+  source: S_n = 6 + 11.2·√1.5.
+  inputs:
+    fill: insulating_with_board
+    design_basis: LSD
+    cover_thickness: 55 mm
+    concrete_strength: 1.5 MPa
+    deck_thickness: 0.9 mm
+    pitch: 152.4 mm
+    developed_width: 205 mm
+    deck_strength: 6 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 8.87271
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 57.4181
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 19.7171
+        unit: kN/m
+        rel_tol: 1.0e-05
+      fill_share:
+        value: 13.7171
+        unit: kN/m
+        rel_tol: 1.0e-05
+      fill_stiffness:
+        value: 57.4181
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      deck_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+- id: G-7139-V5
+  title: Cover too thin
+  kind: reject
+  source: 40 mm is below 50.8 mm.
+  inputs:
+    fill: structural
+    design_basis: LRFD
+    cover_thickness: 40 mm
+    concrete_strength: 21 MPa
+    deck_thickness: 0.9 mm
+    pitch: 152.4 mm
+    developed_width: 205 mm
+    average_thickness: 60 mm
+    concrete_modulus: 24900 MPa
+  expect_error: out_of_scope
+- id: G-7139-V6
+  title: Insulating fill without the deck strength
+  kind: reject
+  source: deck_strength is needed.
+  inputs:
+    fill: insulating
+    design_basis: LRFD
+    cover_thickness: 70 mm
+    concrete_strength: 1.5 MPa
+    deck_thickness: 0.9 mm
+    pitch: 152.4 mm
+    developed_width: 205 mm
+  expect_error: missing_input

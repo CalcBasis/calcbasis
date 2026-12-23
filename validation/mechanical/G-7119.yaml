@@ -1,0 +1,462 @@
+calculation: mechanical/G-7119
+cases:
+- id: G-7119-V1
+  title: C-purlin, effective width method
+  kind: hand_calculation
+  source: M_cr = C_b·π/L·√(E·I_y·G·J + (π·E/L)²·I_y·C_w), the same as F_cre·S_f because r_o cancels.
+  inputs:
+    design_basis: LRFD
+    section: symmetric
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    shear_centre_distance: 30.0 mm
+    moment_factor: 1.14
+    effective_section_modulus: 15 cm^3
+    bending_moment: 2 kN*m
+    area: 370.0 mm^2
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_y: 1500 mm
+    effective_length_t: 1500 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    warnings:
+    - distortional_not_checked
+    results:
+      available_moment:
+        value: 3.68761
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 4.09735
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.542356
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 4.64366
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 4.09735
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 273.156
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 333.428
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 200.353
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 190.762
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7119-V2
+  title: The same, direct strength method
+  kind: hand_calculation
+  source: Local and distortional curves worked by hand.
+  inputs:
+    design_basis: ASD
+    section: symmetric
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    shear_centre_distance: 30.0 mm
+    moment_factor: 1.14
+    local_buckling_moment: 5 kN*m
+    distortional_buckling_moment: 6 kN*m
+    area: 370.0 mm^2
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_y: 1500 mm
+    effective_length_t: 1500 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 2.42159
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 4.04405
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 4.64366
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 4.04405
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 4.61212
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 273.156
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 333.428
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 200.353
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 190.762
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.963707
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.988686
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7119-V3
+  title: Z-purlin
+  kind: hand_calculation
+  source: Half the elastic stress of the symmetric section.
+  inputs:
+    design_basis: LRFD
+    section: point_symmetric
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    area: 370.0 mm^2
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_y: 1500 mm
+    effective_length_t: 1500 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    warnings:
+    - distortional_not_checked
+    - local_not_checked
+    results:
+      available_moment:
+        value: 2.23748
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 2.48609
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 2.48609
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 146.241
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 146.241
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 200.353
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 235.648
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7119-V4
+  title: Long C-beam, elastic range
+  kind: hand_calculation
+  source: F_n = F_cre.
+  inputs:
+    design_basis: LSD
+    section: symmetric
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    shear_centre_distance: 30.0 mm
+    area: 370.0 mm^2
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_y: 4000 mm
+    effective_length_t: 4000 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect:
+    warnings:
+    - distortional_not_checked
+    - local_not_checked
+    results:
+      available_moment:
+        value: 0.744641
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 0.827379
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 0.827379
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 48.6693
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 48.6693
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 28.1746
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 37.5617
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7119-V5
+  title: Closed box, twice the free length
+  kind: hand_calculation
+  source: F_cre = F_y·(1/0.36)/2.
+  inputs:
+    design_basis: LRFD
+    section: closed_box
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    inertia_y: 800000.0 mm^4
+    torsion_constant: 1200000.0 mm^4
+    effective_length_y: 47549.427187 mm
+  expect:
+    warnings:
+    - local_not_checked
+    results:
+      available_moment:
+        value: 4.692
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 5.21333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 5.21333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 306.667
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 479.167
+        unit: MPa
+        rel_tol: 1.0e-05
+      free_length:
+        value: 23.7747
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7119-V6
+  title: Closed box at the free length
+  kind: boundary
+  source: F_n = F_y.
+  inputs:
+    design_basis: LRFD
+    section: closed_box
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    inertia_y: 800000.0 mm^4
+    torsion_constant: 1200000.0 mm^4
+    effective_length_y: 23750.93888 mm
+  expect:
+    warnings:
+    - local_not_checked
+    results:
+      available_moment:
+        value: 5.2785
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 959.293
+        unit: MPa
+        rel_tol: 1.0e-05
+      free_length:
+        value: 23.7747
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7119-V7
+  title: Round tube, D/t = 50
+  kind: hand_calculation
+  source: 'E/F_y = 588.4: 0.0714·588.4 = 42 < 50 < 187. F_n = (0.970 + 0.020·588.4/50)·F_y, φ_b = 0.95.'
+  inputs:
+    design_basis: LRFD
+    section: round_tube
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    tube_diameter: 100 mm
+    tube_thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 6.71598
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 7.06945
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 7.06945
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 415.85
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7119-V8
+  title: Thin round tube, D/t = 200
+  kind: hand_calculation
+  source: F_n = 0.328·E/200.
+  inputs:
+    design_basis: ASD
+    section: round_tube
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    tube_diameter: 200 mm
+    tube_thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 3.38901
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 5.65964
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 5.65964
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 332.92
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7119-V9
+  title: Stocky round tube
+  kind: boundary
+  source: 'D/t = 25: F_n = 1.25·F_y.'
+  inputs:
+    design_basis: LRFD
+    section: round_tube
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    tube_diameter: 50 mm
+    tube_thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 6.96469
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 7.33125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 7.33125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_stress:
+        value: 431.25
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7119-V10
+  title: Round tube too thin
+  kind: reject
+  source: D/t = 300 is above 0.441·588 = 259.
+  inputs:
+    design_basis: LRFD
+    section: round_tube
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    tube_diameter: 300 mm
+    tube_thickness: 1 mm
+  expect_error: out_of_scope
+- id: G-7119-V11
+  title: Z-section without its length
+  kind: reject
+  source: KL_y is needed.
+  inputs:
+    design_basis: LRFD
+    section: point_symmetric
+    section_modulus: 17 cm^3
+    yield_strength: 345.0 MPa
+    area: 370.0 mm^2
+    radius_x: 60.0 mm
+    radius_y: 15.0 mm
+    effective_length_t: 1500 mm
+    torsion_constant: 280.0 mm^4
+    warping_constant: 350000000.0 mm^6
+  expect_error: missing_input

@@ -1,0 +1,161 @@
+calculation: mechanical/G-7148
+cases:
+- id: G-7148-V1
+  title: Plate of 1.81 mm, width from the spread
+  kind: hand_calculation
+  source: W_s = 50 + 2·75·tan 30° = 136.6 mm, R_g = 0.47·136.6/110 + 0.3.
+  inputs:
+    design_basis: LRFD
+    thickness: 1.81 mm
+    yield_strength: 340 MPa
+    plate_width: 250 mm
+    fastener_gauge: 50 mm
+    connection_length: 75 mm
+    free_length: 110 mm
+    axial_force: 9 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 23.722
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 39.5367
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.379394
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread_width:
+        value: 136.603
+        unit: mm
+        rel_tol: 1.0e-05
+      width:
+        value: 136.603
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.24184
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 0.883665
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.62444
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 72.7035
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7148-V2
+  title: Narrow plate with a short free length
+  kind: hand_calculation
+  source: 'The plate width of 100 mm governs, W/L = 2.5: R_g = 1.'
+  inputs:
+    design_basis: ASD
+    thickness: 2.45 mm
+    yield_strength: 230 MPa
+    plate_width: 100 mm
+    fastener_gauge: 50 mm
+    connection_length: 75 mm
+    free_length: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 21.6965
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 54.2413
+        unit: kN
+        rel_tol: 1.0e-05
+      spread_width:
+        value: 136.603
+        unit: mm
+        rel_tol: 1.0e-05
+      width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.722572
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 96.2578
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7148-V3
+  title: Width over free length of 1.5
+  kind: boundary
+  source: 'Last value of the sloping part: R_g = 1.005.'
+  inputs:
+    design_basis: LSD
+    thickness: 1.81 mm
+    yield_strength: 340 MPa
+    plate_width: 120 mm
+    fastener_gauge: 50 mm
+    connection_length: 75 mm
+    free_length: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 21.9954
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 43.9909
+        unit: kN
+        rel_tol: 1.0e-05
+      spread_width:
+        value: 136.603
+        unit: mm
+        rel_tol: 1.0e-05
+      width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 1.005
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.42701
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 71.1278
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7148-V4
+  title: Free length too long
+  kind: reject
+  source: 100/150 = 0.67 is below 0.8.
+  inputs:
+    design_basis: LRFD
+    thickness: 1.81 mm
+    yield_strength: 340 MPa
+    plate_width: 100 mm
+    fastener_gauge: 50 mm
+    connection_length: 75 mm
+    free_length: 150 mm
+  expect_error: out_of_scope
