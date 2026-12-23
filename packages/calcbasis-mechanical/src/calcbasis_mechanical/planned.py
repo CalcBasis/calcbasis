@@ -5187,6 +5187,42 @@ _PLANNED = (
         keywords=("wire rope bending fatigue", "rope life over sheaves", "Feyrer equation", "bending cycles wire rope", "rope discard number", "crane rope life", "D/d ratio rope life", "钢丝绳弯曲寿命", "钢丝绳疲劳寿命", "弯曲次数", "滑轮直径比", "钢丝绳报废",),
         related=("mechanical/M-6409", "mechanical/M-6413", "mechanical/M-6410",),
     ),
+    PlannedCalculation(
+        id="mechanical/M-5010",
+        name="Standard diameter and tolerance of spring wire (EN 10270-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Picks the standard diameter of cold drawn spring wire next to a calculated one, with its tolerance, its neighbours in the series and the effect on the spring rate and the stress."
+        ),
+        methods=("IS 4454-1 tables of standard wire diameters and their tolerances",),
+        keywords=("standard spring wire sizes", "preferred wire diameters", "spring wire diameter tolerance", "EN 10270-1 diameter tolerance", "IS 4454-1", "music wire metric sizes", "wire ovality", "弹簧钢丝 标准直径", "标准线径系列", "弹簧线径 公差", "GB/T 4357",),
+        related=("mechanical/M-5001", "mechanical/M-5002", "mechanical/M-5003", "mechanical/M-5101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5304",
+        name="Manufacturing tolerances of torsion springs (GB/T 1239.3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tolerances of the torque, the coil diameter, the free angle, the free length and the arms of a cold coiled torsion spring in three grades of accuracy."
+        ),
+        methods=("GB/T 1239.3 tables of torsion spring tolerances",),
+        keywords=("torsion spring tolerance", "torsion spring torque tolerance", "free angle tolerance", "GB/T 1239.3", "DIN 2194", "torsion spring manufacturing grade", "spring coil diameter tolerance", "扭转弹簧 制造公差", "扭簧 公差", "扭簧 扭矩偏差", "扭簧 自由角度公差", "弹簧 精度等级",),
+        related=("mechanical/M-5301", "mechanical/M-5302", "mechanical/M-5303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-8213",
+        name="Groove of a reciprocating hydraulic seal (ISO 7425 style)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Groove diameter, width and radius, the O-ring section, the largest clearance and the lead-in chamfer for a PTFE rod or piston seal that is energised by an O-ring."
+        ),
+        methods=("Trelleborg installation tables of rod and piston seals",),
+        keywords=("hydraulic seal groove dimensions", "ISO 7425", "ISO 5597", "Stepseal groove", "Glyd Ring groove", "rod seal housing", "piston seal housing", "PTFE seal groove", "extrusion gap rod seal", "液压密封沟槽尺寸", "往复密封 沟槽", "斯特封 沟槽", "格莱圈 沟槽", "活塞杆密封 沟槽",),
+        related=("mechanical/M-8201", "mechanical/M-8203", "mechanical/M-8206",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

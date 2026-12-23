@@ -204,6 +204,16 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "F_ll": r"F_{ll}",
+    "L_req": r"L_{req}",
+    "d_calc": r"d_{calc}",
+    "p_zul": r"p_{zul}",
+    "s_ff": r"s_{ff}",
+    "w_f1": r"w_{f1}",
+    "w_f2": r"w_{f2}",
+    "ν_ll": r"\nu_{ll}",
+    "ν_r": r"\nu_r",
+    "ν_r,max": r"\nu_{r,max}",
     "γ": r"\gamma",
     "γ_L": r"\gamma_L",
     "γ_T": r"\gamma_T",
@@ -564,6 +574,34 @@ MACHINE_SYMBOLS = {
 }
 
 MACHINE = {
+    "mechanical/M-5010": {
+        "group": "springs",
+        "slug": "m-5010-standard-wire-diameter",
+        "guidance": (
+            "Use this after a spring calculation gave you a wire diameter that nobody sells. Pick the grade "
+            "of the wire first, because the grades start and end at different sizes. Then run the spring "
+            "again with the standard diameter and look at the spread of the rate. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/M-5304": {
+        "group": "springs",
+        "slug": "m-5304-torsion-spring-tolerances",
+        "guidance": (
+            "Use this when you write the drawing of a torsion spring or judge a delivered one. Choose the "
+            "grade that your function needs, because grade 1 costs more. Specify either the torque or the "
+            "free angle with a tolerance, not both. It is part of the hosted service."
+        ),
+    },
+    "mechanical/M-8213": {
+        "group": "seals",
+        "slug": "m-8213-hydraulic-seal-groove",
+        "guidance": (
+            "Use this to draw the groove of a rod or piston seal in a hydraulic cylinder. Start with the "
+            "standard duty. If the clearance that you can hold is too large, take the heavy duty row, a "
+            "tighter fit behind the seal, or a stiffer guide. It is part of the hosted service."
+        ),
+    },
     "mechanical/M-1106": {
         "group": "machine-fatigue",
         "slug": "m-1106-sae-steel-strength",
@@ -3648,6 +3686,23 @@ MACHINE = {
             r"l_{req} = l u_p, \quad T_{zul} = \frac{T}{\max(u_p, u_z, u_t)}",
         ],
     },
+    "mechanical/M-2311": {
+        "group": "shafts",
+        "slug": "m-2311-sliding-spline-pressure",
+        "featured_case": "M-2311-H1",
+        "guidance": (
+            "Use this when a splined shaft has to slide or tilt in its hub while it carries torque. The "
+            "allowable pressure is far below that of a fixed spline, because the teeth rub. If the pressure "
+            "is too high, take a longer or larger spline, or harden both parts."
+        ),
+        "formulas_latex": [
+            r"d = m \, z, \quad h = 0.9 \, m \text{ or } 1.0 \, m",
+            r"p = \frac{2 T K_A K_m}{d \, z \, L \, h}",
+            r"u = \frac{p}{p_{zul}}, \quad p_{zul} = \text{table}(\text{material}) \, K_w",
+            r"T_{max} = \frac{T}{u}, \quad L_{req} = L \, u",
+            r"F_a = \frac{2 \mu T}{d \cos \alpha}",
+        ],
+    },
     "mechanical/M-2312": {
         "group": "shafts",
         "slug": "m-2312-spline-shaft-torsion",
@@ -3836,6 +3891,23 @@ MACHINE = {
             r"t_h = t_0 + \frac{\frac{U + S}{d} + \alpha_s (t_s - t_0)}{\alpha_h}",
             r"\Delta d = \alpha_h\, d\, (t_h - t_0)",
             r"t_{s,req} = t_0 - \frac{\frac{U + S}{d} - \alpha_h (t_{lim} - t_0)}{\alpha_s}",
+        ],
+    },
+    "mechanical/M-2406": {
+        "group": "interference-fits",
+        "slug": "m-2406-interference-fit-friction",
+        "featured_case": "M-2406-H1",
+        "guidance": (
+            "Use this before you design a press or shrink fit, to pick the friction coefficient for your "
+            "materials and your way of joining. Clean, degreased surfaces carry about half as much again as "
+            "oiled ones. Take the lower value for the torque and the higher one for the press force."
+        ),
+        "formulas_latex": [
+            r"\nu_r, \ \nu_{ll} = \text{table}(\text{joint}, \text{material}, \text{surface})",
+            r"F_n = p \, \pi D L",
+            r"F_r = \nu_r F_n, \quad F_{ll} = \nu_{ll} F_n",
+            r"T_r = F_r \frac{D}{2}",
+            r"s = 0.8 \, (Rz_i + Rz_a)",
         ],
     },
     "mechanical/M-2407": {
@@ -6093,6 +6165,24 @@ MACHINE = {
             r"\eta = \frac{P_{req}}{P_r}, \quad S_r = \frac{P_r}{P}",
             r"F_q = \frac{K T_2}{r}, \quad \eta_q = \frac{F_q}{F_{zul}}",
             r"K = 1 \text{ sprocket}, \; 1.25 \text{ spur pinion}, \; 1.5 \text{ V-belt pulley}, \; 3 \text{ flat belt pulley}",
+        ],
+    },
+    "mechanical/M-4713": {
+        "group": "gear-trains",
+        "slug": "m-4713-gearbox-housing-dimensions",
+        "featured_case": "M-4713-H1",
+        "guidance": (
+            "Use this for the first drawing of a gearbox housing, before any stress calculation. Give the "
+            "center distance and the largest dimension too if you know them, so that the rules can be "
+            "compared. Then check stiffness, heat and the load on the foundation bolts."
+        ),
+        "formulas_latex": [
+            r"s_T = 2 \, (0.1 \, T)^{0.25} \ge 6 \text{ mm}",
+            r"s_a = 0.025 \, a + 1 \text{ mm} \ge 7 \text{ mm}",
+            r"s_L = k L + c",
+            r"s = \max(s_T, s_a, s_L), \quad s_c = 0.9 \, s, \quad s_f = 1.5 \, s \text{ (welded: } 2 s)",
+            r"d = \sqrt[3]{T} \ge 10 \text{ mm}, \quad d_f = \sqrt[3]{2 T} \ge 12 \text{ mm}",
+            r"s_{ff} = 1.5 \, d_f, \quad w = 2.1 \, d \ldots 2.5 \, d, \quad t = 6 \, d \ldots 10 \, d, \quad D_h = 1.2 \, D_b",
         ],
     },
     "mechanical/M-4804": {

@@ -108490,7 +108490,7 @@
       "group": "machine-fatigue",
       "slug": "m-1106-sae-steel-strength",
       "guidance": "Use this to look up what strength a common SAE steel reaches in a bar of your size. Compare conditions before you choose the steel, because a thick bar gains much less from quenching than a thin one. The values are typical, so use the standard or the certificate for the final check. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -119645,7 +119645,7 @@
       "group": "shafts",
       "slug": "m-2207-parallel-key-method-b",
       "guidance": "Use this when the simple check of a key is too coarse: for long keys, stepped hubs, an interference fit or high torque peaks. Take the key sizes from the parallel key table first. Check the fatigue strength of the shaft at the end of the keyway as well. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -144711,7 +144711,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4205-gear-application-factor",
       "guidance": "Use this to choose the application factor before you rate a gear. Name the machines, or give the class of their shocks when a machine is not in the list. A measured torque or a load spectrum is better than the table. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -150266,7 +150266,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4215-thin-gear-rim-stress",
       "guidance": "Use this for internal gears, planets and rims thinner than about 3.5 modules, where a crack can run through the rim instead of the tooth. Get the root stress and the moment arm from the gear root calculations first. Make the rim thicker when the safety is too small. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -150835,7 +150835,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4216-gear-load-spectrum-life",
       "guidance": "Use this when a gear runs with changing torque and one application factor would be too rough. Rate the gear once at a reference torque, then enter the torque classes with their load cycles. Do it for pinion and wheel, because their numbers of cycles differ. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -151300,7 +151300,7 @@
       "group": "cylindrical-gears",
       "slug": "m-4217-gear-static-strength",
       "guidance": "Use this for starting torques, emergency stops and short circuits that happen only a few times in the life of a gear. Take the two stresses from the normal gear rating. Loads that come back more than a thousand times belong in a load spectrum. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -157391,7 +157391,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4506-spiral-bevel-contact-strength",
       "guidance": "Use this to check the flanks of spiral bevel gears against pitting. Work out the tooth geometry first, and take the load factors from the design or from measurements. Check the tooth root as well, because it often decides for hard gears. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -158354,7 +158354,7 @@
       "group": "bevel-worm-gears",
       "slug": "m-4507-spiral-bevel-root-strength",
       "guidance": "Use this to check the teeth of spiral bevel gears against breakage. Use the same geometry and torque as for the contact strength. The tool data matter much, because a larger tip radius of the tool lowers the stress in the root. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -163190,6 +163190,319 @@
       ]
     },
     {
+      "id": "mechanical/M-5010",
+      "name": "Standard diameter and tolerance of spring wire (EN 10270-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Picks the standard diameter of cold drawn spring wire next to a calculated one, with its tolerance, its neighbours in the series and the effect on the spring rate and the stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "needed_diameter",
+          "description": "Wire diameter from your spring calculation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_req",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{req}}"
+        },
+        {
+          "name": "grade",
+          "description": "Grade of the wire. S: static duty, D: also dynamic duty; L, M, H: low, medium and high strength.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "SL",
+            "SM",
+            "SH",
+            "DM",
+            "DH"
+          ],
+          "default": {
+            "value": "SH",
+            "reason": "a common grade for compression springs"
+          }
+        },
+        {
+          "name": "rounding",
+          "description": "up: next larger standard wire; down: next smaller one; nearest: the closer one.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "up",
+            "down",
+            "nearest"
+          ],
+          "default": {
+            "value": "up",
+            "reason": "a thicker wire keeps the stress below the calculated one"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "standard_diameter",
+          "description": "Standard diameter that was picked.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "diameter_tolerance",
+          "description": "Tolerance of the diameter, plus and minus.",
+          "unit": "mm",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "least_diameter",
+          "description": "Smallest diameter of delivered wire.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "largest_diameter",
+          "description": "Largest diameter of delivered wire.",
+          "unit": "mm",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "next_smaller",
+          "description": "Next smaller standard diameter of the grade.",
+          "unit": "mm",
+          "symbol": "d_−",
+          "symbol_latex": "d_{−}"
+        },
+        {
+          "name": "next_larger",
+          "description": "Next larger standard diameter of the grade.",
+          "unit": "mm",
+          "symbol": "d_+",
+          "symbol_latex": "d_{+}"
+        },
+        {
+          "name": "rate_change_nominal",
+          "description": "Change of the spring rate against the needed diameter.",
+          "unit": "percent",
+          "symbol": "Δk_n",
+          "symbol_latex": "\\Delta k_n"
+        },
+        {
+          "name": "stress_change_nominal",
+          "description": "Change of the shear stress under the same force.",
+          "unit": "percent",
+          "symbol": "Δτ_n",
+          "symbol_latex": "\\Delta \\tau_{n}"
+        },
+        {
+          "name": "rate_drop",
+          "description": "Loss of spring rate with the thinnest wire.",
+          "unit": "percent",
+          "symbol": "Δk_−",
+          "symbol_latex": "\\Delta k_{-}"
+        },
+        {
+          "name": "rate_rise",
+          "description": "Gain of spring rate with the thickest wire.",
+          "unit": "percent",
+          "symbol": "Δk_+",
+          "symbol_latex": "\\Delta k_{+}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_ovality",
+          "description": "Largest difference between two diameters in one section.",
+          "unit": "mm",
+          "symbol": "Δd_o",
+          "symbol_latex": "\\Delta d_o"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d = table(grade, d_req, rounding)",
+          "latex": "d = \\text{table}(\\text{grade}, d_{req}), \\quad \\Delta d_o = T_d = \\text{table}(\\text{class}, d)"
+        },
+        {
+          "text": "T_d = table(class, d): class A for SH, DM and DH, class B for SL and SM; Δd_o = T_d",
+          "latex": "\\Delta k_n = \\left( \\frac{d}{d_{req}} \\right)^4 - 1, \\quad \\Delta \\tau_n = \\left( \\frac{d_{req}}{d} \\right)^3 - 1"
+        },
+        {
+          "text": "Δk_n = (d/d_req)⁴ − 1, Δτ_n = (d_req/d)³ − 1",
+          "latex": "\\Delta k_{\\pm} = \\left( 1 \\pm \\frac{T_d}{d} \\right)^4 - 1"
+        },
+        {
+          "text": "Δk_± = (1 ± T_d/d)⁴ − 1",
+          "latex": "d_{min} = d - T_d, \\quad d_{max} = d + T_d"
+        }
+      ],
+      "assumptions": [
+        "The coil diameter and the number of coils stay as they are, and the curvature factor is left out of the change of stress."
+      ],
+      "limitations": [
+        "Tolerances are for wire in coils. Straightened and cut lengths have others.",
+        "Other sizes and tolerances may be agreed with the maker. Later editions of EN 10270-1 may differ in single values.",
+        "Oil tempered and stainless wire have their own tables of tolerances; see mechanical/M-5002 and mechanical/M-5003."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 4454 (Part 1):2001, Steel wire for mechanical springs — Cold drawn unalloyed steel wire",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards, 2001",
+          "section": "Tables 4 and 5; clause 9",
+          "url": "https://law.resource.org/pub/in/bis/S10/is.4454.1.2001.pdf",
+          "note": "Read on 2026-12-23. The grades SL, SM, SH, DM and DH are those of EN 10270-1, which itself was not read."
+        },
+        {
+          "title": "Effect of the wire tolerance on the spring rate and the stress (own derivation)",
+          "license_status": "own_derivation",
+          "note": "The rate of a coil spring grows with d⁴ and the shear stress under a given force falls with d³."
+        }
+      ],
+      "related": [
+        "mechanical/M-5001",
+        "mechanical/M-5002",
+        "mechanical/M-5003",
+        "mechanical/M-5101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "standard spring wire sizes",
+        "preferred wire diameters",
+        "spring wire diameter tolerance",
+        "EN 10270-1 diameter tolerance",
+        "IS 4454-1",
+        "music wire metric sizes",
+        "wire ovality",
+        "弹簧钢丝 标准直径",
+        "标准线径系列",
+        "弹簧线径 公差",
+        "GB/T 4357"
+      ],
+      "group": "springs",
+      "slug": "m-5010-standard-wire-diameter",
+      "guidance": "Use this after a spring calculation gave you a wire diameter that nobody sells. Pick the grade of the wire first, because the grades start and end at different sizes. Then run the spring again with the standard diameter and look at the spread of the rate. It is part of the hosted service.",
+      "updated": "2026-12-23T21:45:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "191a940dba394046",
+      "featured_case": "M-5010-P1",
+      "featured_cases": [
+        {
+          "id": "M-5010-P1",
+          "title": "Wire of grade SH, 2.80 mm",
+          "kind": "published",
+          "source": "IS 4454-1:2001, tables 4 and 5: 2.60, 2.80 and 3.00 mm are listed; class A gives 0.030 mm over 2.78 to 4.00 mm.",
+          "inputs": {
+            "needed_diameter": "2.8 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "standard_diameter": {
+                "value": 2.8,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "diameter_tolerance": {
+                "value": 0.03,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "next_smaller": {
+                "value": 2.6,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "next_larger": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-5010-H1",
+          "title": "A calculated 3.05 mm rounded up",
+          "kind": "hand_calculation",
+          "source": "Next wire 3.20 ± 0.030 mm; (3.2/3.05)⁴ − 1 = 21.2 %.",
+          "inputs": {
+            "needed_diameter": "3.05 mm"
+          },
+          "expect": {
+            "warnings": [
+              "rate_changes"
+            ],
+            "results": {
+              "standard_diameter": {
+                "value": 3.2,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "least_diameter": {
+                "value": 3.17,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "largest_diameter": {
+                "value": 3.23,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "rate_change_nominal": {
+                "value": 21.17152,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "stress_change_nominal": {
+                "value": -13.41362,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "rate_drop": {
+                "value": 3.69759444,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "rate_rise": {
+                "value": 3.80306474,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-5106",
       "name": "Compression spring endurance with the diagrams of the standard",
       "version": "1.0.0",
@@ -165028,6 +165341,423 @@
               },
               "hook_angle": {
                 "value": 28.1040204,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-5304",
+      "name": "Manufacturing tolerances of torsion springs (GB/T 1239.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Tolerances of the torque, the coil diameter, the free angle, the free length and the arms of a cold coiled torsion spring in three grades of accuracy.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wire_diameter",
+          "description": "Diameter of the wire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "coil_diameter",
+          "description": "Mean diameter of the coils.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "active_coils",
+          "description": "Number of active coils.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "grade",
+          "description": "Grade of accuracy: 1 is the finest, 3 the coarsest.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ],
+          "default": {
+            "value": "2",
+            "reason": "the middle grade"
+          }
+        },
+        {
+          "name": "angular_rate",
+          "description": "Torque for each degree of twist. Give it with the working angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_φ",
+          "unit": "N*mm/deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm/deg"
+          },
+          "symbol_latex": "k_{\\varphi}"
+        },
+        {
+          "name": "working_angle",
+          "description": "Angle of twist at which the torque is checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "free_length",
+          "description": "Length of the spring without load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_0"
+        },
+        {
+          "name": "arm_length",
+          "description": "Length of an arm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torque",
+          "description": "Nominal torque at the working angle.",
+          "unit": "N*mm",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "torque_tolerance",
+          "description": "Tolerance of the torque, plus and minus.",
+          "unit": "N*mm",
+          "symbol": "ΔM",
+          "symbol_latex": "\\Delta M"
+        },
+        {
+          "name": "least_torque",
+          "description": "Smallest torque inside the tolerance.",
+          "unit": "N*mm",
+          "symbol": "M_min",
+          "symbol_latex": "M_{\\min}"
+        },
+        {
+          "name": "largest_torque",
+          "description": "Largest torque inside the tolerance.",
+          "unit": "N*mm",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "torque_share",
+          "description": "Tolerance as a share of the torque.",
+          "unit": "percent",
+          "symbol": "ΔM/M",
+          "symbol_latex": "\\Delta M/M"
+        },
+        {
+          "name": "diameter_tolerance",
+          "description": "Tolerance of the inside or outside diameter, plus and minus.",
+          "unit": "mm",
+          "symbol": "ΔD",
+          "symbol_latex": "\\Delta D"
+        },
+        {
+          "name": "free_angle_tolerance",
+          "description": "Tolerance of the free angle between the arms, plus and minus.",
+          "unit": "deg",
+          "symbol": "Δφ_0",
+          "symbol_latex": "\\Delta \\varphi_{0}"
+        },
+        {
+          "name": "free_length_tolerance",
+          "description": "Tolerance of the free length, plus and minus.",
+          "unit": "mm",
+          "symbol": "ΔH_0",
+          "symbol_latex": "\\Delta H_0"
+        },
+        {
+          "name": "arm_length_tolerance",
+          "description": "Tolerance of the arm length, plus and minus.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "bend_angle_tolerance",
+          "description": "Tolerance of a bend in an arm, plus and minus.",
+          "unit": "deg",
+          "symbol": "Δα",
+          "symbol_latex": "\\Delta \\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "spring_index",
+          "description": "Coil diameter over wire diameter.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "C = D/d",
+          "latex": "C = \\frac{D}{d}"
+        },
+        {
+          "text": "ΔM = (φ·β_1 + β_2)·k_φ with β_1 = f(grade), β_2 = f(n)",
+          "latex": "\\Delta M = (\\varphi \\, \\beta_1 + \\beta_2) \\, k_\\varphi"
+        },
+        {
+          "text": "ΔD = max(a·D, a_min), a = f(C, grade)",
+          "latex": "\\Delta D = \\max(a D,\\ a_{min})"
+        },
+        {
+          "text": "Δφ_0 = f(n, grade), ΔH_0 = max(b·H_0, b_min), b = f(C, grade)",
+          "latex": "\\Delta H_0 = \\max(b H_0,\\ b_{min})"
+        },
+        {
+          "text": "ΔL = max(c·L, c_min), c = f(grade), c_min = f(d, grade)",
+          "latex": "\\Delta L = \\max(c L,\\ c_{min})"
+        }
+      ],
+      "assumptions": [
+        "Cold coiled spring of round wire of at least 0.5 mm. All values are plus and minus."
+      ],
+      "limitations": [
+        "The standard was read in reprints, not in the original. Check the values that decide in the original.",
+        "Where the torque is specified, the free angle is only for reference. The free length is only for reference if the coils touch.",
+        "DIN 2194 has other rules and is not used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 1239.3-2009, Cold coiled helical springs, technical specifications — Part 3: Torsion spring",
+          "license_status": "method_cited",
+          "publisher": "Standardization Administration of China, 2009",
+          "section": "Limit deviations of the torque, the coil diameter, the free angle, the free length, the arm length and the bend angle",
+          "url": "https://www.164580.com/info_390694.html",
+          "note": "Read on 2026-12-23 in two reprints, not in the original. The second one is https://chinacustomspring.com/6-4-manufacturing-accuracy-and-limit-deviation-of-cold-rolled-cylindrical-spiral-torsion-spring.html. They agree but for two points. For the diameter with a spring index above 15 the second one prints the least values 0.4, 0.6 and 0.8 mm; 0.3, 0.5 and 0.7 mm are used here, as in the first one and in GB/T 1239.2 for compression springs. It also prints the torque rule as a product of all terms; the units allow only the sum. A list of standards showed the 2009 edition as valid."
+        },
+        {
+          "title": "Share of the tolerance in the torque (own derivation)",
+          "license_status": "own_derivation"
+        }
+      ],
+      "related": [
+        "mechanical/M-5301",
+        "mechanical/M-5302",
+        "mechanical/M-5303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "torsion spring tolerance",
+        "torsion spring torque tolerance",
+        "free angle tolerance",
+        "GB/T 1239.3",
+        "DIN 2194",
+        "torsion spring manufacturing grade",
+        "spring coil diameter tolerance",
+        "扭转弹簧 制造公差",
+        "扭簧 公差",
+        "扭簧 扭矩偏差",
+        "扭簧 自由角度公差",
+        "弹簧 精度等级"
+      ],
+      "group": "springs",
+      "slug": "m-5304-torsion-spring-tolerances",
+      "guidance": "Use this when you write the drawing of a torsion spring or judge a delivered one. Choose the grade that your function needs, because grade 1 costs more. Specify either the torque or the free angle with a tolerance, not both. It is part of the hosted service.",
+      "updated": "2026-12-23T21:45:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "09e8deab743cc44e",
+      "featured_case": "M-5304-P1",
+      "featured_cases": [
+        {
+          "id": "M-5304-P1",
+          "title": "Values of the tables, grade 1",
+          "kind": "published",
+          "source": "GB/T 1239.3-2009, reprint: C = 5 gives 0.010·D, at least 0.15 mm; 5 coils give 10°; 0.015·H_0, at least 0.3 mm; 0.02·L, at least 0.7 mm for wire over 1 to 2 mm; bends 5°.",
+          "inputs": {
+            "wire_diameter": "2 mm",
+            "coil_diameter": "10 mm",
+            "active_coils": 5,
+            "grade": "1",
+            "free_length": "15 mm",
+            "arm_length": "30 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "diameter_tolerance": {
+                "value": 0.15,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "free_angle_tolerance": {
+                "value": 10.0,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "free_length_tolerance": {
+                "value": 0.3,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "arm_length_tolerance": {
+                "value": 0.7,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "bend_angle_tolerance": {
+                "value": 5.0,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "spring_index": {
+                "value": 5.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-5304-H1",
+          "title": "Spring of 3 mm wire at 60°, grade 2",
+          "kind": "hand_calculation",
+          "source": "ΔM = (60·0.05 + 10)·12 = 156 N·mm on 720 N·mm; 0.015·24 = 0.36 mm; 0.03·40 = 1.2 mm; 0.03·60 = 1.8 mm.",
+          "inputs": {
+            "wire_diameter": "3 mm",
+            "coil_diameter": "24 mm",
+            "active_coils": 8,
+            "angular_rate": "12 N*mm/deg",
+            "working_angle": "60 deg",
+            "free_length": "40 mm",
+            "arm_length": "60 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "torque": {
+                "value": 720.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "torque_tolerance": {
+                "value": 156.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "least_torque": {
+                "value": 564.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "largest_torque": {
+                "value": 876.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "torque_share": {
+                "value": 21.6666667,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "diameter_tolerance": {
+                "value": 0.36,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "free_angle_tolerance": {
+                "value": 15.0,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "free_length_tolerance": {
+                "value": 1.2,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "arm_length_tolerance": {
+                "value": 1.8,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "bend_angle_tolerance": {
+                "value": 10.0,
                 "unit": "deg",
                 "rel_tol": 1e-06
               }
@@ -173691,7 +174421,7 @@
       "group": "ropes-hoists",
       "slug": "m-6408-wire-rope-bending-life",
       "guidance": "Use this to choose sheaves and rope for a hoist, or to plan when a rope has to be replaced. Count how often the most used part of the rope bends in one trip. A larger sheave helps more than a stronger rope. Keep the inspections that the rules ask for. It is part of the hosted service.",
-      "updated": "2026-12-23T20:58:20+00:00",
+      "updated": "2026-12-23T21:03:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -179164,6 +179894,402 @@
               },
               "chamfer_step": {
                 "value": 3.5,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-8213",
+      "name": "Groove of a reciprocating hydraulic seal (ISO 7425 style)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Groove diameter, width and radius, the O-ring section, the largest clearance and the lead-in chamfer for a PTFE rod or piston seal that is energised by an O-ring.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "seal",
+          "description": "rod: seal in the housing around a rod; piston: seal on a piston in a bore.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rod",
+            "piston"
+          ]
+        },
+        {
+          "name": "sealing_diameter",
+          "description": "Diameter of the rod, or of the bore for a piston seal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{s}"
+        },
+        {
+          "name": "duty",
+          "description": "standard: usual service; light: low friction or a small groove; heavy: high pressure or pressure peaks.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "standard",
+            "light",
+            "heavy"
+          ],
+          "default": {
+            "value": "standard",
+            "reason": "the usual row of the catalogue"
+          }
+        },
+        {
+          "name": "pressure",
+          "description": "Highest pressure at the seal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "radial_clearance",
+          "description": "Your radial clearance behind the seal, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "groove_diameter",
+          "description": "Diameter of the bottom of the groove: H9 in a housing, h9 on a piston.",
+          "unit": "mm",
+          "symbol": "D_g",
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "groove_width",
+          "description": "Width of the groove, tolerance +0.2 mm.",
+          "unit": "mm",
+          "symbol": "L_1",
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "groove_width_largest",
+          "description": "Largest width of the groove.",
+          "unit": "mm",
+          "symbol": "L_max",
+          "symbol_latex": "L_{\\max}"
+        },
+        {
+          "name": "groove_radius",
+          "description": "Largest radius at the bottom of the groove.",
+          "unit": "mm",
+          "symbol": "r_1",
+          "symbol_latex": "r_{1}"
+        },
+        {
+          "name": "radial_depth",
+          "description": "Depth from the sealing face to the bottom of the groove.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "o_ring_section",
+          "description": "Section of the O-ring behind the seal.",
+          "unit": "mm",
+          "symbol": "d_2",
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "largest_clearance",
+          "description": "Largest radial clearance on the side without pressure.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "part_diameter_limit",
+          "description": "Largest housing bore, or smallest piston, behind the seal.",
+          "unit": "mm",
+          "symbol": "d_p",
+          "symbol_latex": "d_{p}"
+        },
+        {
+          "name": "chamfer_15",
+          "description": "Shortest lead-in chamfer at 15°.",
+          "unit": "mm",
+          "symbol": "z_15",
+          "symbol_latex": "z_{\\mathrm{15}}"
+        },
+        {
+          "name": "chamfer_20",
+          "description": "Shortest lead-in chamfer at 20°.",
+          "unit": "mm",
+          "symbol": "z_20",
+          "symbol_latex": "z_{\\mathrm{20}}"
+        },
+        {
+          "name": "pressure_force",
+          "description": "Axial force of the pressure on the side of the groove.",
+          "unit": "kN",
+          "symbol": "F_g",
+          "symbol_latex": "F_{g}"
+        },
+        {
+          "name": "clearance_share",
+          "description": "Your clearance over the largest one.",
+          "unit": "1",
+          "symbol": "s/s_max",
+          "symbol_latex": "s/s_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "series",
+          "description": "Number of the series in the catalogue: 0 to 6, and 8 between 4 and 5.",
+          "unit": "1",
+          "symbol": "N_s",
+          "symbol_latex": "N_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "rod: D_g = d_s + x; piston: D_g = d_s − x, x, L_1, r_1, d_2 = f(d_s, duty)",
+          "latex": "D_g = d_s + x \\ (\\text{rod}), \\quad D_g = d_s - x \\ (\\text{piston})"
+        },
+        {
+          "text": "h = x/2, L_max = L_1 + 0.2 mm, s_max = f(series, p)",
+          "latex": "h = \\frac{x}{2}, \\quad L_{max} = L_1 + 0.2 \\text{ mm}"
+        },
+        {
+          "text": "rod: d_p = d_s + 2·s_max; piston: d_p = d_s − 2·s_max",
+          "latex": "d_p = d_s \\pm 2 s_{max}"
+        },
+        {
+          "text": "z_15, z_20 = f(L_1), and at least 0.025·d_s for a rod",
+          "latex": "z_{15}, z_{20} = f(L_1) \\ge 0.025 \\, d_s \\ (\\text{rod})"
+        },
+        {
+          "text": "F_g = p·π/4·|D_g² − d_s²|",
+          "latex": "F_g = p \\, \\frac{\\pi}{4} \\left| D_g^2 - d_s^2 \\right|"
+        }
+      ],
+      "assumptions": [
+        "Between the pressures 10, 20 and 40 MPa the clearance of the next higher one is taken.",
+        "Seal, rod and bore are concentric; the clearance counts for each side."
+      ],
+      "limitations": [
+        "The values are those of one maker for a slide ring of filled PTFE with an O-ring. U-cups and compact seals of ISO 5597 have other grooves.",
+        "Rod seals of this kind are used up to 60 MPa, 15 m/s and 200 °C, but not at all these limits at once. The O-ring sets the limit of the temperature.",
+        "Small rods below 40 mm are hard to fit in a closed groove; the light duty row makes it easier."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Trelleborg Sealing Solutions, Rod seals: Turcon Stepseal 2K, installation dimensions",
+          "license_status": "method_cited",
+          "publisher": "Trelleborg Sealing Solutions",
+          "section": "Table of the installation dimensions; lead-in chamfers",
+          "url": "https://samring.pl/img/cms/Rod_Seals/Rod_Seals_Catalog.pdf",
+          "note": "Read on 2026-12-23 and compared with a second issue of the same table at http://www.may-isc.co.il/wp-content/uploads/2015/02/RSK.pdf. The maker says that the grooves follow ISO 7425-2, which itself was not read."
+        },
+        {
+          "title": "Trelleborg Sealing Solutions, Piston seals: Turcon Glyd Ring T, installation dimensions",
+          "license_status": "method_cited",
+          "publisher": "Trelleborg Sealing Solutions",
+          "section": "Table of the installation dimensions",
+          "url": "https://www.may-isc.co.il/wp-content/uploads/2015/11/GLYD-RING.pdf",
+          "note": "Read on 2026-12-23 and compared with a second issue of the same table. The maker says that the grooves follow ISO 7425-1, which itself was not read."
+        },
+        {
+          "title": "Bore or piston behind the seal (own derivation)",
+          "license_status": "own_derivation"
+        }
+      ],
+      "related": [
+        "mechanical/M-8201",
+        "mechanical/M-8203",
+        "mechanical/M-8206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "hydraulic seal groove dimensions",
+        "ISO 7425",
+        "ISO 5597",
+        "Stepseal groove",
+        "Glyd Ring groove",
+        "rod seal housing",
+        "piston seal housing",
+        "PTFE seal groove",
+        "extrusion gap rod seal",
+        "液压密封沟槽尺寸",
+        "往复密封 沟槽",
+        "斯特封 沟槽",
+        "格莱圈 沟槽",
+        "活塞杆密封 沟槽"
+      ],
+      "group": "seals",
+      "slug": "m-8213-hydraulic-seal-groove",
+      "guidance": "Use this to draw the groove of a rod or piston seal in a hydraulic cylinder. Start with the standard duty. If the clearance that you can hold is too large, take the heavy duty row, a tighter fit behind the seal, or a stiffer guide. It is part of the hosted service.",
+      "updated": "2026-12-23T21:45:32+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0bd6a3a0d2729bdc",
+      "featured_case": "M-8213-P1",
+      "featured_cases": [
+        {
+          "id": "M-8213-P1",
+          "title": "Rod of 50 mm, standard duty, 20 MPa",
+          "kind": "published",
+          "source": "Trelleborg catalogue, Stepseal 2K, series 2 for light, series 3 for standard duty: D_1 = d + 15.1, L_1 = 6.3, r_1 = 1.3, S = 0.40, O-ring 5.33.",
+          "inputs": {
+            "seal": "rod",
+            "sealing_diameter": "50 mm",
+            "pressure": "20 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "series": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "groove_diameter": {
+                "value": 65.1,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "groove_width": {
+                "value": 6.3,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "groove_radius": {
+                "value": 1.3,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "largest_clearance": {
+                "value": 0.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "o_ring_section": {
+                "value": 5.33,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "chamfer_15": {
+                "value": 5.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "chamfer_20": {
+                "value": 4.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-8213-H1",
+          "title": "Rod of 36 mm, light duty, 25 MPa, clearance checked",
+          "kind": "hand_calculation",
+          "source": "Series 1: 36 + 7.3 = 43.3 mm; above 20 MPa the value of 40 MPa counts, 0.15 mm; bore behind the seal up to 36.3 mm; force 25·π/4·(43.3² − 36²).",
+          "inputs": {
+            "seal": "rod",
+            "sealing_diameter": "36 mm",
+            "duty": "light",
+            "pressure": "25 MPa",
+            "radial_clearance": "0.12 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "series": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "groove_diameter": {
+                "value": 43.3,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "groove_width_largest": {
+                "value": 3.4,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "radial_depth": {
+                "value": 3.65,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "part_diameter_limit": {
+                "value": 36.3,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "clearance_share": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "pressure_force": {
+                "value": 11.3664786,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "chamfer_15": {
+                "value": 3.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "chamfer_20": {
+                "value": 2.5,
                 "unit": "mm",
                 "rel_tol": 1e-06
               }

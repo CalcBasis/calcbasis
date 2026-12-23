@@ -1,0 +1,200 @@
+calculation: mechanical/M-2406
+cases:
+- id: M-2406-P1
+  title: Heated steel hub on a steel shaft
+  kind: published
+  source: 'eAssistant handbook, table of DIN 7190: 0.14 after heating to 300 °C, not degreased.'
+  inputs:
+    joint: shrink
+    material: steel
+    surface: heated
+  expect:
+    no_warnings: true
+    results:
+      sliding_friction:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_sliding_friction:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2406-P2
+  title: Dry press fit of grey iron on steel
+  kind: published
+  source: 'eAssistant handbook, table of DIN 7190: EN-GJL-250 dry: 0.12 for loosening, 0.11 for sliding.'
+  inputs:
+    joint: press
+    material: cast_iron
+    surface: dry
+  expect:
+    no_warnings: true
+    results:
+      loosening_friction:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_friction:
+        value: 0.11
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2406-P3
+  title: Brass on steel, dry shrink fit
+  kind: published
+  source: 'eAssistant handbook, table of DIN 7190: steel with CuZn, dry: 0.17 to 0.25.'
+  inputs:
+    joint: shrink
+    material: brass
+    surface: dry
+  expect:
+    no_warnings: true
+    results:
+      sliding_friction:
+        value: 0.17
+        unit: '1'
+        rel_tol: 1.0e-06
+      highest_sliding_friction:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2406-H1
+  title: Degreased shrink fit under load
+  kind: hand_calculation
+  source: F_n = 60·π·80·70 = 1055.6 kN; F_r = 0.20·F_n; T_r = F_r·40 mm; s = 0.8·(6.3 + 12.5) µm.
+  inputs:
+    joint: shrink
+    material: steel
+    surface: heated_degreased
+    joint_pressure:
+      value: 60
+      unit: MPa
+    joint_diameter:
+      value: 80
+      unit: mm
+    joint_length:
+      value: 70
+      unit: mm
+    shaft_roughness:
+      value: 6.3
+      unit: um
+    hub_roughness:
+      value: 12.5
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      normal_force:
+        value: 1055.57513
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_force:
+        value: 211.115026
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_torque:
+        value: 8444.60105
+        unit: N*m
+        rel_tol: 1.0e-06
+      smoothing_loss:
+        value: 15.04
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2406-H2
+  title: Oiled press fit of S235, only one roughness
+  kind: hand_calculation
+  source: F_n = 35·π·40·50; loosening 0.07, sliding 0.06; s = 0.8·10 µm.
+  inputs:
+    joint: press
+    material: steel_S235
+    surface: lubricated
+    joint_pressure:
+      value: 35
+      unit: MPa
+    joint_diameter:
+      value: 40
+      unit: mm
+    joint_length:
+      value: 50
+      unit: mm
+    hub_roughness:
+      value: 10
+      unit: um
+  expect:
+    warnings:
+    - one_roughness
+    results:
+      loosening_force:
+        value: 15.393804
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_force:
+        value: 13.1946891
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_torque:
+        value: 263.893783
+        unit: N*m
+        rel_tol: 1.0e-06
+      smoothing_loss:
+        value: 8.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2406-B1
+  title: Titanium has only one value
+  kind: boundary
+  source: 'eAssistant handbook, table of DIN 7190: TiAl6V4 lubricated: 0.05 for loosening, nothing for sliding.'
+  inputs:
+    joint: press
+    material: titanium_TiAl6V4
+    surface: lubricated
+    joint_pressure:
+      value: 20
+      unit: MPa
+    joint_diameter:
+      value: 30
+      unit: mm
+    joint_length:
+      value: 30
+      unit: mm
+  expect:
+    warnings:
+    - no_sliding_value
+    results:
+      loosening_friction:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      loosening_force:
+        value: 2.82743339
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-2406-R1
+  title: Brass press fit
+  kind: reject
+  source: Brass is only in the table for shrink fits.
+  inputs:
+    joint: press
+    material: brass
+    surface: dry
+  expect_error: out_of_scope
+- id: M-2406-R2
+  title: Heated cast iron hub
+  kind: reject
+  source: Cast iron is only listed for oil pressure.
+  inputs:
+    joint: shrink
+    material: cast_iron
+    surface: heated
+  expect_error: out_of_scope
+- id: M-2406-R3
+  title: Pressure without the size of the joint
+  kind: reject
+  source: The force needs all three.
+  inputs:
+    joint: press
+    material: cast_iron
+    surface: dry
+    joint_pressure:
+      value: 20
+      unit: MPa
+  expect_error: missing_input

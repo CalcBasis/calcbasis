@@ -219,6 +219,13 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-23",
     ),
     Edition(
+        "DIN 7190:2001-02",
+        r"\bDIN 7190:2001\b",
+        "DIN 7190-1:2017-02",
+        "https://www.dinmedia.de/en/standard/din-7190/34924880",
+        "2026-12-23",
+    ),
+    Edition(
         "BS 5950-1:2000",
         r"BS 5950(?:-1:2000)?\b",
         "BS EN 1993 (Eurocode 3)",

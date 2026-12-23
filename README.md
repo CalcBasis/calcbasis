@@ -334,15 +334,15 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 396 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 399 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 |
-| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 11 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 34 |
+| [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 12 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 35 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
 | [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 30 |
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 15 |
@@ -351,7 +351,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 14 |
 | [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 34 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
-| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 14 |
+| [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 15 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 19 |
 | [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 10 |
