@@ -20,6 +20,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'thrust-ball-slip' | 'track-roller-stud' | 'bearing-heat-out' | 'bearing-heat-balance' | 'speed-over-load' | 'spline-shaft-torsion' | 'gear-in-oil' | 'tooth-single-contact' | 'scuffing-bell' | 'chain-two-wheels' | 'chain-rating-tent' | 'chain-oil-supply' | 'hardened-depth' | 'shaft-cross-hole' | 'gradient-at-notch' | 'rough-profile' | 'two-notches' | 'key-flanks' | 'helical-pair-forces' | 'tooth-root-bending' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
+  | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
@@ -445,6 +446,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { t1: 't_1', W1: 'W_1', t2: 't_2', W2: 'W_2', ms: 'm_w' },
     caption: 'Steam brings its own heat and hardly changes the temperature. Water takes its heat from the air and cools it.',
   },
+  'mechanical/D-1103': {
+    figure: 'sorption-curve', title: 'Grain in balance with air',
+    labels: { X: 'X_e', h: 'φ_e', t: 't' },
+    caption: 'The grain dries only down to the curve. In warmer air of the same humidity it holds less water.',
+  },
   'mechanical/D-1105': {
     figure: 'board-shrink', title: 'Board before and after drying',
     labels: { b1: 'b_1', b2: 'b_2', db: 'Δ b', X1: 'X_1', X2: 'X_2' },
@@ -484,6 +490,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'evaporator-train', title: 'Vapour heats the next effect',
     labels: { tS: 't_S', t1: 't_1', t2: 't_2', t3: 't_3', tC: 't_C' },
     caption: 'The temperature falls from effect to effect. The one with the poorest heat transfer takes the largest step.',
+  },
+  'mechanical/D-2105': {
+    figure: 'cost-curves', title: 'Cost over the number of effects',
+    labels: { Cf: 'C_f', Cs: 'C_s', Cy: 'C_y', ne: 'n_e' },
+    caption: 'Each further effect saves less steam than the one before, while the plant gets dearer.',
   },
   'mechanical/D-2106': {
     figure: 'evaporator-train', title: 'Several effects',
@@ -544,6 +555,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'submerged-heater', title: 'Heater below the level',
     labels: { H: 'H', p: 'p', t1: 't_1', t2: 't_2', p2: 'p_2', L: 'L_t', u: 'u', Qc: 'Q_c', hp: 'h_p' },
     caption: 'The liquid column raises the pressure at the top of the heater, so the hot liquor boils only after it has reached the vessel.',
+  },
+  'mechanical/D-2405': {
+    figure: 'calandria', title: 'Side view and tube sheet',
+    labels: { l: 'l', Ds: 'D_s', Dd: 'D_d', n: 'n_t' },
+    caption: 'The liquid boils up through the tubes and flows back through the wide downtake in the middle.',
+  },
+  'mechanical/D-2408': {
+    figure: 'calandria', title: 'Vapour space over the tubes',
+    labels: { V: 'V', D: 'D', ua: 'u_a', h: 'h_v', Ds: 'D_s' },
+    caption: 'The slower the vapour rises, the more of its drops fall back into the liquid.',
   },
   'mechanical/D-2409': {
     figure: 'evaporator-body', title: 'Droplets in the vapour',
@@ -710,6 +731,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { G1: 'G_1', t1: 't_1', t0: 't_0', Gl: 'G_l', G2: 'G_2', t2: 't_2', q1: 'q_1', ql: 'q_l', mv: 'm_v' },
     caption: 'The exhaust holds the water of the product. Its humidity tells how much air there is, and the rest leaked in.',
   },
+  'mechanical/D-4201': {
+    figure: 'rotary-dryer', title: 'Gas against material in the shell',
+    labels: { G2: 'G', t2: 't_G', D: 'D' },
+    caption: 'The shell must be wide enough that the gas does not carry fine material out.',
+  },
+  'mechanical/D-4202': {
+    figure: 'rotary-dryer', title: 'Heat passes in the whole volume',
+    labels: { G2: 'G_c', D: 'D', L: 'L', Ua: 'U_a' },
+    caption: 'The raining material takes up the heat, so the coefficient counts per volume of the shell.',
+  },
+  'mechanical/D-4203': {
+    figure: 'rotary-dryer', title: 'Three zones of the shell',
+    labels: { F: 'L_s', G2: 'G', t2: 't_G2', t1: 't_G1', tS1: 't_S1', tS2: 't_S2', n1: 'n_1', n2: 'n_2', n3: 'n_3', tA: 't_A', tB: 't_B', L: 'L' },
+    caption: 'From the left: the feed warms up, the water evaporates, the dry product heats up.',
+  },
+  'mechanical/D-4204': {
+    figure: 'rotary-dryer', title: 'Way of the material',
+    labels: { F: 'L_s', G2: 'G_c', L: 'L', D: 'D', N: 'N', S: 'S' },
+    caption: 'Each turn lifts the material and drops it a little further down the slope. Gas against it holds it back.',
+  },
+  'mechanical/D-4205': {
+    figure: 'rotary-dryer', title: 'Material in the shell',
+    labels: { F: 'L_s', L: 'L', D: 'D', y: 'y_f' },
+    caption: 'The longer the material stays, the more of the shell it fills.',
+  },
+  'mechanical/D-4206': {
+    figure: 'rotary-flights', title: 'Lifting flights',
+    labels: { D: 'D', h: 'h_f', s: 's_f', n: 'n_f', N: 'N', u: 'u_r' },
+    caption: 'The flights take material from the bottom and let it rain through the gas on the way over the top.',
+  },
+  'mechanical/D-4207': {
+    figure: 'rotary-flights', title: 'Loads of the drive',
+    labels: { N: 'N', D: 'D', ml: 'm_l', Dr: 'D_g', P: 'P' },
+    caption: 'Most of the power lifts the material, the rest overcomes the friction of the rings on their rollers.',
+  },
   'mechanical/D-4210': {
     figure: 'steam-tube-dryer', title: 'Drum with steam tubes',
     labels: { F: 'F_1', mv: 'm_v', tv: 't_v', S: 'S', tS: 't_S', Lt: 'L_t', da: 'd_a' },
@@ -754,6 +810,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'paddle-dryer', title: 'Bed in a heated vessel',
     labels: { yf: 'y_f', hb: 'h_b', di: 'd_i', L: 'L', p: 'p', tW: 't_W', tv: 't_v' },
     caption: 'Only the wall below the bed passes heat to the product. The vacuum lets the water boil at a low temperature.',
+  },
+  'mechanical/D-4505': {
+    figure: 'drum-pair', title: 'Film on two hot drums',
+    labels: { F: 'F', tF: 't_F', mv: 'm_v', tS: 't_s', tv: 't_v', D: 'D', N: 'N', d: 'δ_f' },
+    caption: 'The feed dries within less than one turn and a knife scrapes the dry film off.',
   },
   'mechanical/D-4601': {
     figure: 'desiccant-wheel', title: 'Wheel between two air streams',

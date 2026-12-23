@@ -660,7 +660,7 @@
     "evaporators": {
       "name": "Evaporators",
       "name_zh": "蒸发",
-      "description": "Properties of seawater and salt brine, boiling points and heat of dilution, single effect and batch evaporators, plant data and end point, several effects with vapour bleeding, flash and multistage flash evaporation, vapour recompression, forced circulation, falling film, submerged combustion, cleaning, product losses, blowdown, the condenser, ponds and open water surfaces."
+      "description": "Properties of seawater and salt brine, boiling points and heat of dilution, single effect and batch evaporators, plant data and end point, several effects with vapour bleeding and their best number, flash and multistage flash evaporation, vapour recompression, forced circulation, falling film, calandria and vapour space, submerged combustion, cleaning, product losses, blowdown, the condenser, ponds and open water surfaces."
     },
     "crystallization": {
       "name": "Crystallization",
@@ -670,7 +670,7 @@
     "drying": {
       "name": "Drying",
       "name_zh": "干燥",
-      "description": "Moisture on wet and dry basis, wood in balance with air and its shrinkage, drying rate, curve and time, air film coefficient, thin layer models and their fit, diffusivity, scale-up of tests, air flow, heat and leak air of dryers with recirculation, reheating, heat recovery, a heat pump, a desiccant, direct firing or superheated steam, tray, belt, tunnel, bin, fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, and solvent recovery."
+      "description": "Moisture on wet and dry basis, grain and wood in balance with air, shrinkage of wood, heat of bound water, drying rate, curve and time, air film coefficient, thin layer models and their fit, diffusivity, scale-up of tests, air flow, heat, fans and leak air of dryers with recirculation, reheating, heat recovery, a heat pump, a desiccant, direct firing or superheated steam, rotary dryers with diameter, length, residence time and drive, drum, tray, belt, tunnel, bin, fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, and solvent recovery."
     },
     "extraction-leaching": {
       "name": "Extraction and leaching",
@@ -679,7 +679,7 @@
     }
   },
   "counts": {
-    "available": 2586,
+    "available": 2601,
     "hosted": 415,
     "planned": 0
   },
@@ -59438,6 +59438,302 @@
       "featured_case": "D-1101-V1"
     },
     {
+      "id": "mechanical/D-1103",
+      "name": "Equilibrium moisture content of grain",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moisture at which grain is in balance with air of a given temperature and humidity, or the humidity of the air between grain of a known moisture.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "equation",
+          "description": "Form of the curve: modified Henderson, with the constants of shelled corn as default, or modified Chung-Pfost with constants that you give.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "henderson",
+            "chung_pfost"
+          ],
+          "default": {
+            "value": "henderson",
+            "reason": "constants of corn are known"
+          }
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air and the grain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "relative_humidity",
+          "description": "Relative humidity of the air. Give this or the moisture. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "moisture",
+          "description": "Moisture of the grain, kg of water per kg of dry grain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "constant_k",
+          "description": "Constant K of the modified Henderson equation, with the temperature in °C and the moisture in percent of the dry mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 6.876e-05,
+            "reason": "shelled corn",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{H}"
+        },
+        {
+          "name": "constant_n",
+          "description": "Its exponent N.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "shelled corn",
+            "unit": "1"
+          },
+          "symbol_latex": "N_{H}"
+        },
+        {
+          "name": "constant_c",
+          "description": "Its temperature C, added to the temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_H",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 45.5555555555556,
+            "reason": "shelled corn",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "C_H"
+        },
+        {
+          "name": "chung_pfost_a",
+          "description": "Constant A of the modified Chung-Pfost equation, in °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_P",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "A_{P}"
+        },
+        {
+          "name": "chung_pfost_b",
+          "description": "Its constant B, for the moisture in percent of the dry mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "B_{P}"
+        },
+        {
+          "name": "chung_pfost_c",
+          "description": "Its temperature C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_P",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "C_{P}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equilibrium_moisture",
+          "description": "Moisture in balance with the air, kg of water per kg of dry grain.",
+          "unit": "1",
+          "symbol": "X_e",
+          "symbol_latex": "X_{e}"
+        },
+        {
+          "name": "wet_basis_moisture",
+          "description": "The same moisture over the mass of the moist grain.",
+          "unit": "1",
+          "symbol": "x_e",
+          "symbol_latex": "x_e"
+        },
+        {
+          "name": "equilibrium_humidity",
+          "description": "Relative humidity in balance with the grain.",
+          "unit": "1",
+          "symbol": "φ_e",
+          "symbol_latex": "\\varphi_e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Henderson: 1 − φ_e = exp[−K_H·(t + C_H)·(100·X_e)^N_H]",
+          "latex": "1 - \\varphi_e = \\exp \\left[ -K_H (t + C_H) (100 X_e)^{N_H} \\right]"
+        },
+        {
+          "text": "Chung-Pfost: φ_e = exp{−A_P/(t + C_P)·exp(−B_P·100·X_e)}",
+          "latex": "\\varphi_e = \\exp \\left[ - \\frac{A_P}{t + C_P} \\exp (-100 B_P X_e) \\right]"
+        },
+        {
+          "text": "x_e = X_e/(1 + X_e)",
+          "latex": "x_e = \\frac{X_e}{1 + X_e}"
+        }
+      ],
+      "assumptions": [
+        "The grain has come to balance with the air around it.",
+        "The default constants describe shelled yellow dent corn: 3.82e-5 and T + 50 in °F, converted to °C."
+      ],
+      "limitations": [
+        "Grain that dries holds more water than grain that takes up water at the same humidity; varieties differ by about a percentage point.",
+        "For another grain give its own constants."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mathematical simulation of corn drying: a new model",
+          "license_status": "method_cited",
+          "publisher": "T. L. Thompson, R. M. Peart and G. H. Foster, Transactions of the ASAE 11(4), 582-586; copy of USDA ARS",
+          "year": 1968,
+          "section": "Equations 2 and 3",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/30200525/34MathematicalSimulationofCornDrying.pdf",
+          "note": "Constants read on the original pages, in °F and Btu/lb, and converted here."
+        },
+        {
+          "title": "Development of equilibrium moisture relationships for storage moisture monitoring of corn",
+          "license_status": "method_cited",
+          "publisher": "P. R. Armstrong and others, Applied Engineering in Agriculture 28(5), 677-683; copy of USDA ARS",
+          "year": 2012,
+          "section": "Equation 1 and table 1",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/30200525/466%20Development%20equilibrium%20moisture%20relationships%20for%20storage%20moisture%20monitoring%20of%20corn.pdf",
+          "note": "Read for the modified Chung-Pfost equation. The constants of a grain are an input here."
+        }
+      ],
+      "related": [
+        "mechanical/D-1101",
+        "mechanical/D-1104",
+        "mechanical/D-1106",
+        "mechanical/D-4306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/D-1103.yaml"
+      },
+      "name_zh": "粮食平衡含水率",
+      "keywords": [
+        "grain moisture",
+        "EMC grain",
+        "ERH",
+        "corn storage",
+        "Henderson equation",
+        "Chung-Pfost equation",
+        "safe storage moisture",
+        "粮食平衡含水率",
+        "玉米水分",
+        "谷物平衡水分",
+        "粮仓湿度",
+        "安全水分",
+        "grain EMC",
+        "maize equilibrium moisture",
+        "玉米平衡水分",
+        "谷物储存湿度"
+      ],
+      "group": "drying",
+      "slug": "d-1103-grain-equilibrium-moisture",
+      "guidance": "Use this to see how far air can dry grain and which moisture is safe in a store. The constants for shelled corn are built in; for other grain give its own. Wood is in mechanical/D-1104.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-1103-V1"
+    },
+    {
       "id": "mechanical/D-1104",
       "name": "Equilibrium moisture content of wood",
       "version": "1.0.0",
@@ -59840,6 +60136,478 @@
         }
       ],
       "featured_case": "D-1105-V1"
+    },
+    {
+      "id": "mechanical/D-1106",
+      "name": "Heat of vaporization of bound water",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that evaporates water from a moist solid such as grain, which is higher than that of free water when the solid is nearly dry.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "corn uses the relation measured on corn; isotherm derives the heat from the modified Henderson equation.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "corn",
+            "isotherm"
+          ],
+          "default": {
+            "value": "corn",
+            "reason": "measured directly"
+          }
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "moisture",
+          "description": "Moisture, kg of water per kg of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "constant_k",
+          "description": "Constant K of the modified Henderson equation, with the temperature in °C and the moisture in percent of the dry mass.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 6.876e-05,
+            "reason": "shelled corn",
+            "unit": "1"
+          },
+          "symbol_latex": "K_{H}"
+        },
+        {
+          "name": "constant_n",
+          "description": "Its exponent N.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_H",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "shelled corn",
+            "unit": "1"
+          },
+          "symbol_latex": "N_{H}"
+        },
+        {
+          "name": "constant_c",
+          "description": "Its temperature C, added to the temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_H",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "delta_degC"
+          },
+          "default": {
+            "value": 45.5555555555556,
+            "reason": "shelled corn",
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "C_H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "heat_of_vaporization",
+          "description": "Heat that evaporates the water of the solid.",
+          "unit": "kJ/kg",
+          "symbol": "r_b",
+          "symbol_latex": "r_{b}"
+        },
+        {
+          "name": "pure_water_heat",
+          "description": "That of free water.",
+          "unit": "kJ/kg",
+          "symbol": "r_0",
+          "symbol_latex": "r_{0}"
+        },
+        {
+          "name": "heat_ratio",
+          "description": "The first over the second.",
+          "unit": "1",
+          "symbol": "R_r",
+          "symbol_latex": "R_r"
+        },
+        {
+          "name": "binding_heat",
+          "description": "Additional heat because the water is bound.",
+          "unit": "kJ/kg",
+          "symbol": "Δr",
+          "symbol_latex": "\\Delta r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "corn: r_0 = 2.326·[1094 − 0.57·(1.8·t + 32)], R_r = 1 + 4.35·exp(−28.25·X)",
+          "latex": "r_0 = 2.326 \\left[ 1094 - 0.57 (1.8 t + 32) \\right], \\quad R_r = 1 + 4.35 e^{-28.25 X}"
+        },
+        {
+          "text": "isotherm: φ = 1 − exp(−y), y = K_H·(t + C_H)·(100·X)^N_H, R_r = 1 + (∂ln φ/∂t)/(d ln p_s/dt)",
+          "latex": "y = K_H (t + C_H) (100 X)^{N_H}, \\quad R_r = 1 + \\frac{\\partial \\ln \\varphi / \\partial t}{\\mathrm{d} \\ln p_s / \\mathrm{d} t}"
+        },
+        {
+          "text": "∂ln φ/∂t = (y/(t + C_H))/(e^y − 1), at constant moisture",
+          "latex": "\\frac{\\partial \\ln \\varphi}{\\partial t} = \\frac{y / (t + C_H)}{e^y - 1}"
+        },
+        {
+          "text": "r_b = r_0·R_r, Δr = r_b − r_0",
+          "latex": "r_b = r_0 R_r, \\quad \\Delta r = r_b - r_0"
+        }
+      ],
+      "assumptions": [
+        "The vapour is an ideal gas and its volume is much larger than that of the liquid (Clausius-Clapeyron).",
+        "The default constants of the isotherm belong to shelled corn."
+      ],
+      "limitations": [
+        "The two methods differ by several percent, since a small error of an isotherm gives a large one of its slope.",
+        "The relation for corn was fitted between 10 and 15 % moisture on wet basis."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Mathematical simulation of corn drying: a new model",
+          "license_status": "method_cited",
+          "publisher": "T. L. Thompson, R. M. Peart and G. H. Foster, Transactions of the ASAE 11(4), 582-586; copy of USDA ARS",
+          "year": 1968,
+          "section": "Equations 2 and 3",
+          "url": "https://www.ars.usda.gov/ARSUserFiles/30200525/34MathematicalSimulationofCornDrying.pdf",
+          "note": "Constants read on the original pages, in °F and Btu/lb, and converted here."
+        },
+        {
+          "title": "Solubility and temperature",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the relation of van 't Hoff with a constant heat of solution and the gas constant 8.314463 J/(mol·K); the line runs through the two measured points."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-1103",
+        "mechanical/D-1107",
+        "mechanical/D-4101",
+        "mechanical/D-4306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/D-1106.yaml"
+      },
+      "name_zh": "结合水汽化潜热",
+      "keywords": [
+        "latent heat of grain moisture",
+        "isosteric heat of sorption",
+        "bound water",
+        "heat of desorption",
+        "corn drying heat",
+        "结合水汽化潜热",
+        "等量吸附热",
+        "粮食水分蒸发潜热",
+        "解吸热",
+        "heat of sorption",
+        "bound moisture latent heat",
+        "吸附热",
+        "粮食干燥潜热"
+      ],
+      "group": "drying",
+      "slug": "d-1106-bound-water-heat",
+      "guidance": "Use this for the heat of a dryer that takes grain or another solid to a low moisture. The latent heat of free water alone is too low there. The isotherm itself is in mechanical/D-1103.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-1106-V1"
+    },
+    {
+      "id": "mechanical/D-1107",
+      "name": "Specific heat and enthalpy of a moist solid",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Specific heat and heat content of a wet material from its dry solid and its water, and the heat that warms it to another temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        },
+        {
+          "name": "moisture",
+          "description": "Moisture, kg of water per kg of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "X"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Temperature after warming or cooling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "dry_solid_flow",
+          "description": "Flow of dry solid, for the heat flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "L_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "specific_heat_dry_basis",
+          "description": "Specific heat per kg of dry solid.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "c_d",
+          "symbol_latex": "c_{d}"
+        },
+        {
+          "name": "specific_heat_wet_basis",
+          "description": "Specific heat per kg of moist material.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "c_m",
+          "symbol_latex": "c_{m}"
+        },
+        {
+          "name": "enthalpy",
+          "description": "Heat content per kg of dry solid, from 0 °C.",
+          "unit": "kJ/kg",
+          "symbol": "h_1",
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "enthalpy_per_moist_mass",
+          "description": "Heat content per kg of moist material.",
+          "unit": "kJ/kg",
+          "symbol": "h_m",
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "heat_per_dry_mass",
+          "description": "Heat for the change of temperature, per kg of dry solid.",
+          "unit": "kJ/kg",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "heat_flow",
+          "description": "Heat flow for this change.",
+          "unit": "kW",
+          "symbol": "Q_s",
+          "symbol_latex": "Q_s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_d = c_s/1000 + 4.186·X, c_m = c_d/(1 + X)",
+          "latex": "c_d = \\frac{c_s}{1000} + 4.186 X, \\quad c_m = \\frac{c_d}{1 + X}"
+        },
+        {
+          "text": "h_1 = c_d·t_1, h_m = h_1/(1 + X)",
+          "latex": "h_1 = c_d t_1, \\quad h_m = \\frac{h_1}{1 + X}"
+        },
+        {
+          "text": "q_s = c_d·(t_2 − t_1), Q_s = L_s·q_s/3600",
+          "latex": "q_s = c_d (t_2 - t_1), \\quad Q_s = \\frac{L_s q_s}{3600}"
+        }
+      ],
+      "assumptions": [
+        "The specific heats are constant and add up by mass.",
+        "No water evaporates and none freezes while the material warms."
+      ],
+      "limitations": [
+        "The heat that binds the last water is not counted; see mechanical/D-1106.",
+        "Dry solids take up more heat when they are hot; use the mean specific heat over the range."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heat content of a moist solid as that of its dry mass and its water",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Both parts are counted from liquid water and dry solid at 0 °C."
+        },
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-1101",
+        "mechanical/D-1106",
+        "mechanical/D-4101",
+        "mechanical/D-4203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/D-1107.yaml"
+      },
+      "name_zh": "湿物料比热与焓",
+      "keywords": [
+        "wet solid specific heat",
+        "moist material enthalpy",
+        "heat to warm wet feed",
+        "mixing rule heat capacity",
+        "湿物料比热",
+        "湿物料焓",
+        "物料升温热量",
+        "湿料热容",
+        "wet material heat capacity",
+        "enthalpy of wet feed",
+        "湿料比热容",
+        "湿物料热含量"
+      ],
+      "group": "drying",
+      "slug": "d-1107-moist-solid-enthalpy",
+      "guidance": "Use this for the sensible heat of feed and product in the heat balance of a dryer. Convert a moisture on wet basis with mechanical/D-1101 first.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-1107-V1"
     },
     {
       "id": "mechanical/D-1201",
@@ -64229,6 +64997,325 @@
       "featured_case": "D-2101-V1"
     },
     {
+      "id": "mechanical/D-2105",
+      "name": "Best number of evaporator effects",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of effects at which the yearly cost of the plant and its steam is lowest.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "evaporation",
+          "description": "Water evaporated in the whole plant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "operating_hours",
+          "description": "Hours of operation in a year.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 8784.0,
+            "unit": "1"
+          },
+          "symbol_latex": "H_{y}"
+        },
+        {
+          "name": "single_effect_cost",
+          "description": "Cost of a plant with one effect for this duty, in any currency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "payback_years",
+          "description": "Years over which the plant is written off.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "steam_price",
+          "description": "Price of 1000 kg of steam, in the same currency.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "first_economy",
+          "description": "Steam economy of a single effect, kg of water per kg of steam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "typical of a single effect",
+            "unit": "1"
+          },
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "economy_factor",
+          "description": "Economy that each further effect adds, over that of the effect before.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_2"
+        },
+        {
+          "name": "cost_exponent",
+          "description": "Exponent of the fixed cost over the number of effects.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.75,
+            "reason": "relation of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{C}"
+        },
+        {
+          "name": "most_effects",
+          "description": "Largest number of effects to look at.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 30,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 10,
+            "reason": "more are rare",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "best_effects",
+          "description": "Number of effects with the lowest cost.",
+          "unit": "1",
+          "symbol": "n_e",
+          "symbol_latex": "n_{e}"
+        },
+        {
+          "name": "total_cost",
+          "description": "Fixed cost and steam in a year.",
+          "unit": "1",
+          "symbol": "C_y",
+          "symbol_latex": "C_{y}"
+        },
+        {
+          "name": "fixed_cost",
+          "description": "Fixed cost in a year.",
+          "unit": "1",
+          "symbol": "C_f",
+          "symbol_latex": "C_f"
+        },
+        {
+          "name": "steam_cost",
+          "description": "Cost of the steam in a year.",
+          "unit": "1",
+          "symbol": "C_s",
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "steam_economy",
+          "description": "Water evaporated per kg of steam.",
+          "unit": "1",
+          "symbol": "S_e",
+          "symbol_latex": "S_e"
+        },
+        {
+          "name": "steam_flow",
+          "description": "Live steam.",
+          "unit": "kg/h",
+          "symbol": "D_1",
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "one_effect_less",
+          "description": "Additional yearly cost with one effect less.",
+          "unit": "1",
+          "symbol": "ΔC_a",
+          "symbol_latex": "\\Delta C_a"
+        },
+        {
+          "name": "one_effect_more",
+          "description": "Additional yearly cost with one effect more.",
+          "unit": "1",
+          "symbol": "ΔC_b",
+          "symbol_latex": "\\Delta C_b"
+        },
+        {
+          "name": "saving_against_one",
+          "description": "Yearly saving over a single effect.",
+          "unit": "1",
+          "symbol": "ΔC_1",
+          "symbol_latex": "\\Delta C_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C_f(n) = C_1/n_y·n^n_C",
+          "latex": "C_f(n) = \\frac{C_1}{n_y} n^{n_C}"
+        },
+        {
+          "text": "S_e(n) = S_1·(1 + S_2 + S_2² + … + S_2^(n − 1))",
+          "latex": "S_e(n) = S_1 (1 + S_2 + S_2^2 + \\dots + S_2^{n - 1})"
+        },
+        {
+          "text": "C_s(n) = H_y·V·P_s/(1000·S_e(n))",
+          "latex": "C_s(n) = \\frac{H_y V P_s}{1000\\, S_e(n)}"
+        },
+        {
+          "text": "C_y = C_f + C_s, lowest at n = n_e",
+          "latex": "C_y = C_f + C_s \\rightarrow \\min \\quad \\text{at } n = n_e"
+        },
+        {
+          "text": "D_1 = V/S_e, ΔC_a = C_y(n_e − 1) − C_y(n_e), ΔC_b = C_y(n_e + 1) − C_y(n_e), ΔC_1 = C_y(1) − C_y(n_e)",
+          "latex": "\\begin{gathered} D_1 = \\frac{V}{S_e}, \\quad \\Delta C_1 = C_y(1) - C_y(n_e) \\\\ \\Delta C_a = C_y(n_e - 1) - C_y(n_e) \\\\ \\Delta C_b = C_y(n_e + 1) - C_y(n_e) \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The fixed cost of the plant grows with a power of the number of effects.",
+        "Labour, cooling water and power do not depend on the number of effects and are left out."
+      ],
+      "limitations": [
+        "The boiling point rise limits the number of effects long before the cost does when the solution is strong; check it with mechanical/D-2101.",
+        "The curve is flat near its lowest point, so one effect less is often the better choice."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103107096, Module 4, Lecture 2: multiple effect evaporator system",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Optimum number of effects",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103107096/module4/lecture2/lecture2.pdf",
+          "note": "Read for the fixed cost that grows with the power 0.75 of the number of effects and for the steam economy as a geometric series."
+        }
+      ],
+      "related": [
+        "mechanical/D-2106",
+        "mechanical/D-2101",
+        "mechanical/D-2109",
+        "mechanical/D-5111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/D-2105.yaml"
+      },
+      "name_zh": "多效蒸发最佳效数",
+      "keywords": [
+        "optimum number of effects",
+        "evaporator economics",
+        "multiple effect cost",
+        "steam cost evaporator",
+        "最佳效数",
+        "多效蒸发经济性",
+        "蒸汽费用",
+        "设备折旧",
+        "economic number of effects",
+        "evaporator effects cost",
+        "经济效数",
+        "蒸发器几效合适"
+      ],
+      "group": "evaporators",
+      "slug": "d-2105-optimum-effects",
+      "guidance": "Use this in the first study of an evaporation plant. The steam economy of a given train follows from mechanical/D-2106, the temperatures of the effects from mechanical/D-2101.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-2105-V1"
+    },
+    {
       "id": "mechanical/D-2106",
       "name": "Quick estimate of a multiple effect evaporator",
       "version": "1.0.0",
@@ -68561,6 +69648,589 @@
         }
       ],
       "featured_case": "D-2404-V1"
+    },
+    {
+      "id": "mechanical/D-2405",
+      "name": "Calandria evaporator: tubes, downtake and tube sheet",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of tubes, diameter of the central downtake and diameter of the tube sheet of a short tube vertical evaporator with a triangular pitch.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "area",
+          "description": "Heating surface needed, on the outside of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "area_margin",
+          "description": "Additional surface. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.1,
+            "reason": "about 10 % is common",
+            "unit": "1"
+          },
+          "symbol_latex": "y_{A}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Length of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "pitch_ratio",
+          "description": "Distance of the tubes over their outside diameter, on a triangular pitch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "common for tube bundles",
+            "unit": "1"
+          },
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "field_use",
+          "description": "Part of the tube field that can be used near its edges. Between 0.8 and 1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "middle of the usual range",
+            "unit": "1"
+          },
+          "symbol_latex": "z_{f}"
+        },
+        {
+          "name": "downtake_share",
+          "description": "Area of the downtake over the cross section of all tubes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "within the usual 0.4 to 0.7",
+            "unit": "1"
+          },
+          "symbol_latex": "y_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tubes",
+          "description": "Number of tubes.",
+          "unit": "1",
+          "symbol": "n_t",
+          "symbol_latex": "n_{t}"
+        },
+        {
+          "name": "tube_sheet_diameter",
+          "description": "Diameter of the tube sheet.",
+          "unit": "mm",
+          "symbol": "D_s",
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "downtake_diameter",
+          "description": "Inside diameter of the central downtake.",
+          "unit": "mm",
+          "symbol": "D_d",
+          "symbol_latex": "D_{d}"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Distance between the tubes.",
+          "unit": "mm",
+          "symbol": "p_t",
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "tube_field_area",
+          "description": "Area of the tube sheet for the tubes.",
+          "unit": "m**2",
+          "symbol": "A_t",
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "downtake_area",
+          "description": "Area of the downtake.",
+          "unit": "m**2",
+          "symbol": "A_d",
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "installed_area",
+          "description": "Heating surface of these tubes.",
+          "unit": "m**2",
+          "symbol": "A_i",
+          "symbol_latex": "A_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_t = A·(1 + y_A)/(π·(d_o/1000)·l), rounded up",
+          "latex": "n_t = \\left\\lceil \\frac{A (1 + y_A)}{\\pi \\frac{d_o}{1000} l} \\right\\rceil"
+        },
+        {
+          "text": "p_t = R_p·d_o",
+          "latex": "p_t = R_p d_o"
+        },
+        {
+          "text": "A_t = n_t·(√3/2)·(p_t/1000)²/z_f",
+          "latex": "A_t = \\frac{n_t \\frac{\\sqrt 3}{2} \\left( \\frac{p_t}{1000} \\right)^2}{z_f}"
+        },
+        {
+          "text": "A_d = y_d·n_t·(π/4)·(d_o/1000)²",
+          "latex": "A_d = y_d n_t \\frac{\\pi}{4} \\left( \\frac{d_o}{1000} \\right)^2"
+        },
+        {
+          "text": "D_d = 1000·(4·A_d/π)^½, D_s = 1000·[4·(A_t + A_d)/π]^½",
+          "latex": "D_d = 1000 \\sqrt{\\frac{4 A_d}{\\pi}}, \\quad D_s = 1000 \\sqrt{\\frac{4 (A_t + A_d)}{\\pi}}"
+        },
+        {
+          "text": "A_i = n_t·π·(d_o/1000)·l",
+          "latex": "A_i = n_t \\pi \\frac{d_o}{1000} l"
+        }
+      ],
+      "assumptions": [
+        "Triangular pitch, on which each tube takes the area of two triangles.",
+        "The cross section of the tubes is counted with their outside diameter, as in the source."
+      ],
+      "limitations": [
+        "The wall of the downtake and the rim of the tube sheet with its flange come on top.",
+        "The real number of tubes follows from a drawing of the layout."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 3: process design of evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Section 7.2, tube details, and lecture 5, evaporator drum diameter",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod3.pdf",
+          "note": "Read on the original pages. The example gives each tube only half of the area that a triangular pitch needs, 0.433 instead of 0.866 times the square of the pitch; the correct area is used here."
+        }
+      ],
+      "related": [
+        "mechanical/D-2001",
+        "mechanical/D-2408",
+        "mechanical/D-2009",
+        "mechanical/V-9308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/D-2405.yaml"
+      },
+      "name_zh": "中央循环管蒸发器管板尺寸",
+      "keywords": [
+        "calandria",
+        "standard evaporator",
+        "Robert evaporator",
+        "central downcomer",
+        "short tube vertical evaporator",
+        "tube sheet diameter",
+        "中央循环管蒸发器",
+        "标准式蒸发器",
+        "降液管",
+        "管板直径",
+        "加热管数",
+        "short tube evaporator layout",
+        "downtake area calandria",
+        "降液管面积",
+        "蒸发器管板"
+      ],
+      "group": "evaporators",
+      "slug": "d-2405-calandria-layout",
+      "guidance": "Use this after mechanical/D-2001 has given the heating surface. The vapour space above the tubes is in mechanical/D-2408.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-2405-V1"
+    },
+    {
+      "id": "mechanical/D-2408",
+      "name": "Vapour space of an evaporator: diameter and height",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Diameter of the evaporator drum in which the vapour rises slowly enough to drop its liquid, with its height over the tube sheet.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vapor_flow",
+          "description": "Vapour that leaves the drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "liquid_density",
+          "description": "Density of the boiling liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_l",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_l"
+        },
+        {
+          "name": "vapor_density",
+          "description": "Density of the vapour. Give this or the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_v",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_v"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure in the drum, for saturated steam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "entrainment_ratio",
+          "description": "Velocity over the one that the relation takes as unit. 1.3 belongs to a drum with a wire mesh.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3,
+            "reason": "drum with a wire mesh",
+            "unit": "1"
+          },
+          "symbol_latex": "R_d"
+        },
+        {
+          "name": "tube_sheet_diameter",
+          "description": "Diameter of the tube sheet, for the height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Height over the diameter of the tube sheet, usually 2 to 5.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "value of the example in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "chosen_diameter",
+          "description": "Diameter of a drum to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Smallest diameter of the drum.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "height",
+          "description": "Height of the vapour space.",
+          "unit": "m",
+          "symbol": "h_v",
+          "symbol_latex": "h_{v}"
+        },
+        {
+          "name": "allowed_velocity",
+          "description": "Vapour velocity allowed.",
+          "unit": "m/s",
+          "symbol": "u_a",
+          "symbol_latex": "u_{a}"
+        },
+        {
+          "name": "vapor_volume_flow",
+          "description": "Volume flow of the vapour.",
+          "unit": "m**3/s",
+          "symbol": "Q_v",
+          "symbol_latex": "Q_v"
+        },
+        {
+          "name": "area",
+          "description": "Cross section needed.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "vapor_density_used",
+          "description": "Density of the vapour.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_s",
+          "symbol_latex": "\\rho_s"
+        },
+        {
+          "name": "chosen_velocity",
+          "description": "Velocity in the chosen drum.",
+          "unit": "m/s",
+          "symbol": "u_c",
+          "symbol_latex": "u_{c}"
+        },
+        {
+          "name": "chosen_ratio",
+          "description": "Its velocity ratio.",
+          "unit": "1",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "u_a = 0.0172·R_d·[(ρ_l − ρ_s)/ρ_s]^½",
+          "latex": "u_a = 0.0172\\, R_d \\sqrt{\\frac{\\rho_l - \\rho_s}{\\rho_s}}"
+        },
+        {
+          "text": "Q_v = V/(3600·ρ_s), A = Q_v/u_a, D = 1000·(4·A/π)^½",
+          "latex": "Q_v = \\frac{V}{3600 \\rho_s}, \\quad A = \\frac{Q_v}{u_a}, \\quad D = 1000 \\sqrt{\\frac{4 A}{\\pi}}"
+        },
+        {
+          "text": "h_v = R_h·D_s/1000",
+          "latex": "h_v = \\frac{R_h D_s}{1000}"
+        },
+        {
+          "text": "u_c = Q_v/[(π/4)·(D_c/1000)²], R_c = u_c/{0.0172·[(ρ_l − ρ_s)/ρ_s]^½}",
+          "latex": "u_c = \\frac{Q_v}{\\frac{\\pi}{4} (D_c / 1000)^2}, \\quad R_c = \\frac{u_c}{0.0172 \\sqrt{(\\rho_l - \\rho_s) / \\rho_s}}"
+        }
+      ],
+      "assumptions": [
+        "The vapour fills the cross section evenly.",
+        "The pressure stands for saturated steam; superheat by the boiling point rise is neglected."
+      ],
+      "limitations": [
+        "Liquids that foam need much more space.",
+        "The ratio without a mesh is not given by the source; take it from a test or from mechanical/S-1003."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 3: process design of evaporators",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Section 7.2, tube details, and lecture 5, evaporator drum diameter",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod3.pdf",
+          "note": "Read on the original pages. The example gives each tube only half of the area that a triangular pitch needs, 0.433 instead of 0.866 times the square of the pitch; the correct area is used here."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-2405",
+        "mechanical/D-2409",
+        "mechanical/D-2001",
+        "mechanical/S-1003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-2408.yaml"
+      },
+      "name_zh": "蒸发室直径与高度",
+      "keywords": [
+        "evaporator body diameter",
+        "vapor head",
+        "flash chamber size",
+        "entrainment velocity",
+        "disengagement space",
+        "蒸发室直径",
+        "分离室高度",
+        "蒸发器分离空间",
+        "雾沫夹带",
+        "二次蒸汽流速",
+        "evaporator drum diameter",
+        "vapour head evaporator",
+        "蒸发器分离室",
+        "二次蒸汽空间"
+      ],
+      "group": "evaporators",
+      "slug": "d-2408-evaporator-vapor-space",
+      "guidance": "Use this for the body of an evaporator or a flash chamber. The product lost with the remaining drops is in mechanical/D-2409, gas separators are in mechanical/S-1003 and mechanical/S-2201.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-2408-V1"
     },
     {
       "id": "mechanical/D-2409",
@@ -81124,6 +82794,317 @@
       "featured_case": "D-4108-V1"
     },
     {
+      "id": "mechanical/D-4109",
+      "name": "Dryer fan: air volume, power and warming of the air",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Volume flow that a blower or an exhaust fan of a dryer moves at the temperature and humidity of its place, with its power and the warming of the air.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_air_flow",
+          "description": "Flow of dry air. Give this or the volume flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "volume_flow",
+          "description": "Volume flow at the fan.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "m**3/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**3/h"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "air_temperature",
+          "description": "Temperature of the air at the fan.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "humidity_ratio",
+          "description": "Water in the air at the fan, kg per kg of dry air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "dry air",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "pressure_rise",
+          "description": "Pressure rise that the fan gives, for ducts, dryer, cyclone and heater together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "fan_efficiency",
+          "description": "Efficiency of the fan itself.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "drive_efficiency",
+          "description": "Efficiency of the motor and the drive together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "power at the shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volume_flow_result",
+          "description": "Volume flow at the fan.",
+          "unit": "m**3/h",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "dry_air_flow_result",
+          "description": "Flow of dry air.",
+          "unit": "kg/h",
+          "symbol": "G_1",
+          "symbol_latex": "G_1"
+        },
+        {
+          "name": "ideal_power",
+          "description": "Power without losses.",
+          "unit": "kW",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "shaft_power",
+          "description": "Power at the shaft of the fan.",
+          "unit": "kW",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        },
+        {
+          "name": "electric_power",
+          "description": "Power that the motor draws.",
+          "unit": "kW",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "temperature_rise",
+          "description": "Warming of the air in the fan.",
+          "unit": "delta_degC",
+          "symbol": "Δt_f",
+          "symbol_latex": "\\Delta t_f"
+        },
+        {
+          "name": "air_density",
+          "description": "Density of the humid air.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_a",
+          "symbol_latex": "\\rho_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_1 = G_1·v, with the volume v = 0.287042·(t + 273.15)·(1 + 1.607858·W)/p per kg of dry air",
+          "latex": "Q_1 = G_1 v, \\quad v = \\frac{0.287042 (t + 273.15)(1 + 1.607858 W)}{p}"
+        },
+        {
+          "text": "P_0 = Q_1/3600·Δp/1000",
+          "latex": "P_0 = \\frac{Q_1}{3600} \\frac{\\Delta p}{1000}"
+        },
+        {
+          "text": "P_f = P_0/η_f, P_e = P_f/η_d",
+          "latex": "P_f = \\frac{P_0}{\\eta_f}, \\quad P_e = \\frac{P_f}{\\eta_d}"
+        },
+        {
+          "text": "Δt_f = 3600·P_f/[G_1·(1.006 + 1.86·W)]",
+          "latex": "\\Delta t_f = \\frac{3600\\, P_f}{G_1 (1.006 + 1.86 W)}"
+        },
+        {
+          "text": "ρ_a = (1 + W)/v",
+          "latex": "\\rho_a = \\frac{1 + W}{v}"
+        }
+      ],
+      "assumptions": [
+        "The air is hardly compressed, so its volume stays that at the inlet.",
+        "All losses of the fan stay in the air; those of the motor do not."
+      ],
+      "limitations": [
+        "The same dry air takes more volume at the hot, humid outlet than at the inlet, so an exhaust fan needs more power than the blower.",
+        "Air that leaks in is not counted; add it with mechanical/D-4110."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Volume flow of humid air and the work to raise its pressure",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The ideal power is the volume flow times the pressure rise; the losses of the fan heat the air."
+        },
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4101",
+        "mechanical/D-4110",
+        "mechanical/D-4201",
+        "mechanical/V-9406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4109.yaml"
+      },
+      "name_zh": "干燥系统风机风量与功率",
+      "keywords": [
+        "dryer blower",
+        "干燥机引风机",
+        "exhaust fan power",
+        "induced draft fan",
+        "forced draft fan",
+        "fan power humid air",
+        "干燥风机",
+        "引风机功率",
+        "鼓风机",
+        "风机选型",
+        "风量换算",
+        "排风机",
+        "induced draught fan dryer",
+        "blower power hot air",
+        "烘干风机功率",
+        "引风机风量"
+      ],
+      "group": "drying",
+      "slug": "d-4109-dryer-fan",
+      "guidance": "Use this once for the blower and once for the exhaust fan, each with the state of the air at its place. The dry air flow comes from mechanical/D-4101. Fans of air coolers are in mechanical/V-9406.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4109-V1"
+    },
+    {
       "id": "mechanical/D-4110",
       "name": "Leak air and heat loss of a dryer from measured data",
       "version": "1.0.0",
@@ -81545,6 +83526,1884 @@
         }
       ],
       "featured_case": "D-4110-V1"
+    },
+    {
+      "id": "mechanical/D-4201",
+      "name": "Rotary dryer diameter from the gas flow",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Inside diameter of a rotary dryer in which the drying gas stays slow enough not to carry the material out.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_gas_flow",
+          "description": "Flow of dry gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Temperature of the gas where its volume is largest, usually the hot end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_G",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{G}"
+        },
+        {
+          "name": "humidity_ratio",
+          "description": "Water in the gas there, kg per kg of dry gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "dry gas",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "absolute_pressure",
+          "description": "Absolute pressure of the air. Leave it out for sea level, or give the altitude instead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "kPa",
+            "reason": "the relations treat humid air as an ideal gas"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "altitude",
+          "description": "Height above sea level, for the pressure of the standard atmosphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": -5000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 11000.0,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "largest_velocity",
+          "description": "Largest gas velocity without dust. Give this or the mass velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{m}"
+        },
+        {
+          "name": "largest_mass_velocity",
+          "description": "Largest mass velocity of the humid gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G_m",
+          "unit": "kg/(m**2*hour)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*hour)"
+          },
+          "symbol_latex": "G_{m}"
+        },
+        {
+          "name": "velocity_share",
+          "description": "Part of this limit that is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "margin of the example in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "z_{u}"
+        },
+        {
+          "name": "free_share",
+          "description": "Part of the cross section that the gas has for itself, beside the material. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "velocity in the empty shell, as in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "z_{f}"
+        },
+        {
+          "name": "chosen_diameter",
+          "description": "Inside diameter of a shell to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "diameter",
+          "description": "Smallest inside diameter.",
+          "unit": "m",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "gas_volume_flow",
+          "description": "Volume flow of the gas.",
+          "unit": "m**3/h",
+          "symbol": "Q_G",
+          "symbol_latex": "Q_{G}"
+        },
+        {
+          "name": "gas_velocity",
+          "description": "Gas velocity in the chosen shell, or in the smallest one.",
+          "unit": "m/s",
+          "symbol": "u_G",
+          "symbol_latex": "u_{G}"
+        },
+        {
+          "name": "mass_velocity",
+          "description": "Mass velocity of the humid gas there, over the full cross section.",
+          "unit": "kg/(m**2*hour)",
+          "symbol": "G_c",
+          "symbol_latex": "G_{c}"
+        },
+        {
+          "name": "cross_section",
+          "description": "Cross section of this shell.",
+          "unit": "m**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_G = G·v, with the volume v = 0.287042·(t_G + 273.15)·(1 + 1.607858·W)/p per kg of dry gas",
+          "latex": "Q_G = G v, \\quad v = \\frac{0.287042 (t_G + 273.15)(1 + 1.607858 W)}{p}"
+        },
+        {
+          "text": "A = Q_G/(3600·z_u·u_m) or A = G·(1 + W)/(z_u·G_m)",
+          "latex": "A = \\frac{Q_G}{3600\\, z_u u_m} \\quad \\text{or} \\quad A = \\frac{G (1 + W)}{z_u G_m}"
+        },
+        {
+          "text": "D = [4·A/(π·z_f)]^½, D_1 = D_c or D",
+          "latex": "D = \\sqrt{\\frac{4 A}{\\pi z_f}}"
+        },
+        {
+          "text": "A_c = (π/4)·D_1², u_G = Q_G/(3600·A_c·z_f), G_c = G·(1 + W)/A_c",
+          "latex": "\\begin{gathered} A_c = \\frac{\\pi}{4} D_1^2, \\quad D_1 = D_c \\text{ or } D \\\\ u_G = \\frac{Q_G}{3600\\, A_c z_f}, \\quad G_c = \\frac{G (1 + W)}{A_c} \\end{gathered}"
+        }
+      ],
+      "assumptions": [
+        "The gas has the properties of humid air.",
+        "The gas spreads evenly over the cross section."
+      ],
+      "limitations": [
+        "The velocity that carries dust depends on the size of the fines; take it from a test or from mechanical/S-1001 for the particles.",
+        "Flights that shower the material let fines go at a lower velocity."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4202",
+        "mechanical/D-4203",
+        "mechanical/D-4206",
+        "mechanical/D-4101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4201.yaml"
+      },
+      "name_zh": "转筒干燥器直径",
+      "keywords": [
+        "rotary drum dryer size",
+        "rotary dryer cross section",
+        "gas mass velocity dryer",
+        "dust carry over",
+        "转筒干燥器直径",
+        "回转干燥机",
+        "滚筒烘干机直径",
+        "气体质量流速",
+        "转筒烘干机选型",
+        "rotary drum dryer diameter",
+        "回转干燥机筒径"
+      ],
+      "group": "drying",
+      "slug": "d-4201-rotary-dryer-diameter",
+      "guidance": "Start here for a direct rotary dryer: take the gas flow from mechanical/D-4101, then go on to the coefficient in mechanical/D-4202 and the length in mechanical/D-4203.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4201-V1"
+    },
+    {
+      "id": "mechanical/D-4202",
+      "name": "Rotary dryer: volumetric heat transfer coefficient",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Heat that a direct rotary dryer passes from gas to material per volume, the length of a transfer unit, and the length of the shell for a given duty.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gas_mass_velocity",
+          "description": "Mass velocity of the gas over the empty cross section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_c",
+          "unit": "kg/(m**2*hour)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*hour)"
+          },
+          "symbol_latex": "G_{c}"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "correlation",
+          "description": "power_067 is 237·G^0.67/D, power_016 is the older 15·G^0.16/D in US units.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "power_067",
+            "power_016"
+          ],
+          "default": {
+            "value": "power_067",
+            "reason": "first choice of the source"
+          }
+        },
+        {
+          "name": "mean_humidity",
+          "description": "Mean of the humidities at both ends, kg per kg of dry gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "dry gas",
+            "unit": "1"
+          },
+          "symbol_latex": "W_{m}"
+        },
+        {
+          "name": "heat_duty",
+          "description": "Heat from the gas to the material, for the length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "mean_temperature_difference",
+          "description": "Mean temperature difference between gas and material.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt_m",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\Delta t_m"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_coefficient",
+          "description": "Heat transfer coefficient per volume of the shell.",
+          "unit": "W/(m**3*K)",
+          "symbol": "U_a",
+          "symbol_latex": "U_{a}"
+        },
+        {
+          "name": "transfer_unit_length",
+          "description": "Length of one transfer unit.",
+          "unit": "m",
+          "symbol": "L_T",
+          "symbol_latex": "L_{T}"
+        },
+        {
+          "name": "humid_heat",
+          "description": "Humid heat of the gas.",
+          "unit": "kJ/(kg*K)",
+          "symbol": "c_H",
+          "symbol_latex": "c_{H}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the shell for the duty.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "R_L",
+          "symbol_latex": "R_{L}"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Transfer units in this length.",
+          "unit": "1",
+          "symbol": "n_T",
+          "symbol_latex": "n_{T}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "power_067: U_a = 0.5·g^0.67/δ·18.6295",
+          "latex": "U_a = 18.6295 \\cdot 0.5\\, \\frac{g^{0.67}}{\\delta}"
+        },
+        {
+          "text": "power_016: U_a = 15·g^0.16/δ·18.6295",
+          "latex": "U_a = 18.6295 \\cdot 15\\, \\frac{g^{0.16}}{\\delta}"
+        },
+        {
+          "text": "g = G_c/4.88243 in lb/(h·ft²), δ = D/0.3048 in ft",
+          "latex": "g = \\frac{G_c}{4.88243}, \\quad \\delta = \\frac{D}{0.3048}"
+        },
+        {
+          "text": "c_H = 1.005 + 1.88·W_m, L_T = (G_c/3600)·c_H·1000/U_a",
+          "latex": "c_H = 1.005 + 1.88 W_m, \\quad L_T = \\frac{G_c}{3600} \\frac{1000\\, c_H}{U_a}"
+        },
+        {
+          "text": "L = 1000·Q/[U_a·(π/4)·D²·Δt_m], R_L = L/D, n_T = L/L_T",
+          "latex": "L = \\frac{1000\\, Q}{U_a \\frac{\\pi}{4} D^2 \\Delta t_m}, \\quad R_L = \\frac{L}{D}, \\quad n_T = \\frac{L}{L_T}"
+        }
+      ],
+      "assumptions": [
+        "The dryer has flights that shower the material through the gas.",
+        "The whole volume of the shell counts, also at the ends."
+      ],
+      "limitations": [
+        "The coefficient depends on the flights, the speed and the filling, which the relations leave out; the two of them differ by a factor of two at high gas velocities. Use plant or pilot data when there are any.",
+        "It does not hold for indirect dryers; see mechanical/D-4210."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4201",
+        "mechanical/D-4203",
+        "mechanical/D-4210",
+        "mechanical/D-4101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4202.yaml"
+      },
+      "name_zh": "转筒干燥器体积传热系数",
+      "keywords": [
+        "volumetric heat transfer coefficient",
+        "length of transfer unit",
+        "rotary dryer Ua",
+        "rotary drum heat transfer",
+        "体积传热系数",
+        "传热单元长度",
+        "转筒干燥器传热",
+        "回转烘干机长度",
+        "Ua rotary dryer",
+        "heat transfer unit length dryer",
+        "容积传热系数"
+      ],
+      "group": "drying",
+      "slug": "d-4202-rotary-dryer-coefficient",
+      "guidance": "Use this with the mass velocity from mechanical/D-4201. The length of a transfer unit goes into mechanical/D-4203. Compare both relations: their distance shows how unsure the length is.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4202-V1"
+    },
+    {
+      "id": "mechanical/D-4203",
+      "name": "Rotary dryer length from three heating zones",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Length of a counter flow rotary dryer from the transfer units of its three zones: warming of the feed, drying and heating of the dry product.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_solid_flow",
+          "description": "Flow of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        },
+        {
+          "name": "inlet_moisture",
+          "description": "Moisture of the feed, kg of water per kg of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "X_1"
+        },
+        {
+          "name": "outlet_moisture",
+          "description": "Moisture of the product on the same basis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "X_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "X_2"
+        },
+        {
+          "name": "solid_inlet_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_S1",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{S1}"
+        },
+        {
+          "name": "solid_outlet_temperature",
+          "description": "Temperature of the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_S2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{S2}"
+        },
+        {
+          "name": "drying_temperature",
+          "description": "Temperature of the material while it dries, near the wet bulb temperature of the gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "dry_gas_flow",
+          "description": "Flow of dry gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "gas_inlet_temperature",
+          "description": "Temperature of the drying gas at its inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_G2",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{G2}"
+        },
+        {
+          "name": "gas_inlet_humidity",
+          "description": "Water in the gas at its inlet, kg per kg of dry gas.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "transfer_unit_length",
+          "description": "Length of one transfer unit, from mechanical/D-4202.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_T",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{T}"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell, for the ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length",
+          "description": "Length of the shell.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "transfer_units",
+          "description": "Transfer units of all zones.",
+          "unit": "1",
+          "symbol": "n_T",
+          "symbol_latex": "n_{T}"
+        },
+        {
+          "name": "heating_units",
+          "description": "Those where the dry material heats up.",
+          "unit": "1",
+          "symbol": "n_3",
+          "symbol_latex": "n_{3}"
+        },
+        {
+          "name": "drying_units",
+          "description": "Those where the water evaporates.",
+          "unit": "1",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "preheating_units",
+          "description": "Those where the feed warms up.",
+          "unit": "1",
+          "symbol": "n_1",
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "gas_after_heating",
+          "description": "Gas temperature between heating and drying.",
+          "unit": "degC",
+          "symbol": "t_B",
+          "symbol_latex": "t_{B}"
+        },
+        {
+          "name": "gas_after_drying",
+          "description": "Gas temperature between drying and warming.",
+          "unit": "degC",
+          "symbol": "t_A",
+          "symbol_latex": "t_{A}"
+        },
+        {
+          "name": "gas_outlet_temperature",
+          "description": "Gas temperature at the outlet.",
+          "unit": "degC",
+          "symbol": "t_G1",
+          "symbol_latex": "t_{G1}"
+        },
+        {
+          "name": "gas_outlet_humidity",
+          "description": "Water in the gas at the outlet.",
+          "unit": "1",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated.",
+          "unit": "kg/h",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length over diameter.",
+          "unit": "1",
+          "symbol": "R_L",
+          "symbol_latex": "R_{L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_v = L_s·(X_1 − X_2), W_1 = W_2 + m_v/G",
+          "latex": "m_v = L_s (X_1 - X_2), \\quad W_1 = W_2 + \\frac{m_v}{G}"
+        },
+        {
+          "text": "h_S(X, t) = (c_s/1000 + 4.186·X)·t, h_G(t, W) = 1.006·t + W·(2501 + 1.86·t)",
+          "latex": "\\begin{gathered} h_S(X, t) = \\left( \\frac{c_s}{1000} + 4.186 X \\right) t \\\\ h_G(t, W) = 1.006 t + W (2501 + 1.86 t) \\end{gathered}"
+        },
+        {
+          "text": "h_G(t_B, W_2) = h_G(t_G2, W_2) − (L_s/G)·[h_S(X_2, t_S2) − h_S(X_2, t_w)]",
+          "latex": "\\begin{gathered} h_G(t_B, W_2) = h_G(t_{G2}, W_2) \\\\ - \\frac{L_s}{G} \\left[ h_S(X_2, t_{S2}) - h_S(X_2, t_w) \\right] \\end{gathered}"
+        },
+        {
+          "text": "h_G(t_A, W_1) = h_G(t_B, W_2) − (L_s/G)·[h_S(X_2, t_w) − h_S(X_1, t_w)]",
+          "latex": "\\begin{gathered} h_G(t_A, W_1) = h_G(t_B, W_2) \\\\ - \\frac{L_s}{G} \\left[ h_S(X_2, t_w) - h_S(X_1, t_w) \\right] \\end{gathered}"
+        },
+        {
+          "text": "h_G(t_G1, W_1) = h_G(t_A, W_1) − (L_s/G)·[h_S(X_1, t_w) − h_S(X_1, t_S1)]",
+          "latex": "\\begin{gathered} h_G(t_{G1}, W_1) = h_G(t_A, W_1) \\\\ - \\frac{L_s}{G} \\left[ h_S(X_1, t_w) - h_S(X_1, t_{S1}) \\right] \\end{gathered}"
+        },
+        {
+          "text": "n_3 = (t_G2 − t_B)/Δt_3, n_2 = (t_B − t_A)/Δt_2, n_1 = (t_A − t_G1)/Δt_1, with the logarithmic mean differences to the material",
+          "latex": "n_3 = \\frac{t_{G2} - t_B}{\\Delta t_3}, \\quad n_2 = \\frac{t_B - t_A}{\\Delta t_2}, \\quad n_1 = \\frac{t_A - t_{G1}}{\\Delta t_1}"
+        },
+        {
+          "text": "n_T = n_1 + n_2 + n_3, L = L_T·n_T, R_L = L/D",
+          "latex": "n_T = n_1 + n_2 + n_3, \\quad L = L_T n_T, \\quad R_L = \\frac{L}{D}"
+        }
+      ],
+      "assumptions": [
+        "Gas and material flow against each other, and the shell loses no heat.",
+        "All water is unbound and evaporates in the middle zone at one temperature."
+      ],
+      "limitations": [
+        "Materials that hold their last water firmly need a test; the falling rate is not counted.",
+        "Heat losses of the shell cool the gas in addition; the margin for them is not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        },
+        {
+          "title": "ASHRAE Handbook, Fundamentals (SI), chapter 6: Psychrometrics",
+          "license_status": "method_cited",
+          "publisher": "ASHRAE; course copy of the University of Texas at Austin",
+          "year": 2001,
+          "section": "Equations 3 to 38 and examples 1 to 5",
+          "url": "http://caee.webhost.utexas.edu/prof/Novoselac/classes/ARE383/Handouts/F01_06SI.pdf",
+          "note": "Read for the relations between the properties of humid air and for the examples, which are used as verification cases. The layout of the equations is damaged in the copy, so every constant was taken from the open source library PsychroLib instead."
+        }
+      ],
+      "related": [
+        "mechanical/D-4201",
+        "mechanical/D-4202",
+        "mechanical/D-4204",
+        "mechanical/D-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/D-4203.yaml"
+      },
+      "name_zh": "转筒干燥器长度",
+      "keywords": [
+        "rotary dryer length",
+        "number of heat transfer units dryer",
+        "counter current rotary dryer design",
+        "NTU dryer",
+        "转筒干燥器长度",
+        "传热单元数",
+        "逆流干燥",
+        "分段计算",
+        "回转干燥机设计",
+        "rotary dryer NTU",
+        "rotary drum dryer length",
+        "回转干燥机筒长",
+        "转筒长度"
+      ],
+      "group": "drying",
+      "slug": "d-4203-rotary-dryer-length",
+      "guidance": "Use this for a counter flow shell and unbound water. The gas flow must close the heat balance; mechanical/D-4101 gives it. Take the drying temperature near the wet bulb temperature from mechanical/D-1001.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4203-V1"
+    },
+    {
+      "id": "mechanical/D-4204",
+      "name": "Rotary dryer: residence time of the material",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Mean time that the material needs through a rotary dryer from the slope, the speed and the drift by the gas (Friedman and Marshall).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the shell, height over length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "particle_size",
+          "description": "Mean particle size by weight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "gas_mass_velocity",
+          "description": "Mass velocity of the gas over the empty cross section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_c",
+          "unit": "kg/(m**2*hour)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*hour)"
+          },
+          "symbol_latex": "G_{c}"
+        },
+        {
+          "name": "solid_flux",
+          "description": "Dry solid per cross section. Give this or the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kg/(m**2*hour)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/(m**2*hour)"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "dry_solid_flow",
+          "description": "Flow of dry solid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "flow_direction",
+          "description": "counter when gas and material move against each other, parallel when they move together.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "counter",
+            "parallel"
+          ],
+          "default": {
+            "value": "counter",
+            "reason": "most common"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "residence_time",
+          "description": "Mean time in the shell.",
+          "unit": "min",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "time_without_gas",
+          "description": "Time from slope and speed alone.",
+          "unit": "min",
+          "symbol": "θ_0",
+          "symbol_latex": "\\theta_0"
+        },
+        {
+          "name": "gas_effect",
+          "description": "Time that the gas adds, or takes away in parallel flow.",
+          "unit": "min",
+          "symbol": "Δθ",
+          "symbol_latex": "\\Delta\\theta"
+        },
+        {
+          "name": "solid_velocity",
+          "description": "Mean speed of the material along the shell.",
+          "unit": "m/min",
+          "symbol": "u_s",
+          "symbol_latex": "u_{s}"
+        },
+        {
+          "name": "solid_flux_used",
+          "description": "Dry solid per cross section.",
+          "unit": "kg/(m**2*hour)",
+          "symbol": "F_1",
+          "symbol_latex": "F_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ_0 = 0.23·L/(S·N^0.9·D)",
+          "latex": "\\theta_0 = \\frac{0.23 L}{S N^{0.9} D}"
+        },
+        {
+          "text": "Δθ = 1.97·B·L·G_c/F_1, with B = 5·d_p^(−1/2) and d_p in µm; negative in parallel flow",
+          "latex": "\\Delta \\theta = \\pm 1.97 \\frac{5}{\\sqrt{d_p}} \\frac{L G_c}{F_1}"
+        },
+        {
+          "text": "θ = θ_0 + Δθ, u_s = L/θ",
+          "latex": "\\theta = \\theta_0 + \\Delta \\theta, \\quad u_s = \\frac{L}{\\theta}"
+        },
+        {
+          "text": "F_1 = F or L_s/[(π/4)·D²]",
+          "latex": "F_1 = F \\quad \\text{or} \\quad F_1 = \\frac{L_s}{\\frac{\\pi}{4} D^2}"
+        }
+      ],
+      "assumptions": [
+        "The shell has flights and is filled normally, to about 5 to 15 % of its volume."
+      ],
+      "limitations": [
+        "Sticky material, dams and special flights change the time; a test with a tracer gives it surely.",
+        "It is a mean: fine and coarse particles need different times."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4205",
+        "mechanical/D-4206",
+        "mechanical/D-4203",
+        "mechanical/D-4004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4204.yaml"
+      },
+      "name_zh": "转筒干燥器停留时间",
+      "keywords": [
+        "retention time rotary dryer",
+        "Friedman Marshall",
+        "residence time rotary drum",
+        "slope of rotary dryer",
+        "停留时间",
+        "转筒干燥器停留时间",
+        "物料通过时间",
+        "筒体斜度",
+        "回转窑停留时间",
+        "rotary drum retention time",
+        "滚筒烘干停留时间",
+        "回转筒物料停留时间"
+      ],
+      "group": "drying",
+      "slug": "d-4204-rotary-dryer-residence-time",
+      "guidance": "Use this to choose slope and speed so that the material stays as long as the drying test needs. The filling that follows is in mechanical/D-4205.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4204-V1"
+    },
+    {
+      "id": "mechanical/D-4205",
+      "name": "Rotary dryer: holdup and filling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Material in a rotary dryer and the share of the shell it fills, from the residence time, or the residence time that a wanted filling gives.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dry_solid_flow",
+          "description": "Flow of dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "bulk_density",
+          "description": "Dry solid per volume of the loose material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_b",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{b}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "residence_time",
+          "description": "Mean time in the shell. Give this or the filling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "wanted_filling",
+          "description": "Share of the shell to be filled. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "y_{h}"
+        },
+        {
+          "name": "mean_moisture",
+          "description": "Mean moisture in the shell, kg of water per kg of dry solid, for the weight.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "dry material",
+            "unit": "1"
+          },
+          "symbol_latex": "X_{m}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "filling",
+          "description": "Share of the shell that the material fills.",
+          "unit": "1",
+          "symbol": "y_f",
+          "symbol_latex": "y_{f}"
+        },
+        {
+          "name": "residence_time_result",
+          "description": "Mean time in the shell.",
+          "unit": "min",
+          "symbol": "θ_1",
+          "symbol_latex": "\\theta_1"
+        },
+        {
+          "name": "dry_holdup",
+          "description": "Dry solid in the shell.",
+          "unit": "kg",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        },
+        {
+          "name": "live_load",
+          "description": "Moist material in the shell.",
+          "unit": "kg",
+          "symbol": "m_l",
+          "symbol_latex": "m_l"
+        },
+        {
+          "name": "holdup_volume",
+          "description": "Volume of this material.",
+          "unit": "m**3",
+          "symbol": "V_h",
+          "symbol_latex": "V_{h}"
+        },
+        {
+          "name": "shell_volume",
+          "description": "Inside volume of the shell.",
+          "unit": "m**3",
+          "symbol": "V_D",
+          "symbol_latex": "V_{D}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_D = (π/4)·D²·L",
+          "latex": "V_D = \\frac{\\pi}{4} D^2 L"
+        },
+        {
+          "text": "V_h = L_s·θ_1/(60·ρ_b), y_f = V_h/V_D",
+          "latex": "V_h = \\frac{L_s \\theta_1}{60 \\rho_b}, \\quad y_f = \\frac{V_h}{V_D}"
+        },
+        {
+          "text": "m_s = V_h·ρ_b, m_l = m_s·(1 + X_m)",
+          "latex": "m_s = V_h \\rho_b, \\quad m_l = m_s (1 + X_m)"
+        }
+      ],
+      "assumptions": [
+        "The dryer runs steadily, so the holdup is the flow times the mean time."
+      ],
+      "limitations": [
+        "The filling is a mean over the length; behind a dam or where the material is wet it is higher.",
+        "The volume counts the loose material at rest, not the curtain in the air."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4204",
+        "mechanical/D-4206",
+        "mechanical/D-4207",
+        "mechanical/D-4203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4205.yaml"
+      },
+      "name_zh": "转筒干燥器持料量与填充率",
+      "keywords": [
+        "rotary dryer holdup",
+        "filling degree drum",
+        "percentage filled with material",
+        "percent loading rotary",
+        "live load rotary dryer",
+        "持料量",
+        "填充率",
+        "转筒填充系数",
+        "筒内物料量",
+        "drum filling degree",
+        "rotary dryer loading",
+        "滚筒填充率",
+        "筒内持料"
+      ],
+      "group": "drying",
+      "slug": "d-4205-rotary-dryer-holdup",
+      "guidance": "Use this after mechanical/D-4204. The live load goes into the power in mechanical/D-4207. With a wanted filling it gives the residence time to aim for.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4205-V1"
+    },
+    {
+      "id": "mechanical/D-4206",
+      "name": "Rotary dryer: flights and speed of the shell",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number and height of the lifting flights of a rotary dryer and the speed of the shell from the velocity of its rim.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Inside diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_velocity",
+          "description": "Velocity of the rim of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_r",
+          "unit": "m/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/min"
+          },
+          "default": {
+            "value": 18.0,
+            "reason": "within the usual 15 to 30 m/min",
+            "unit": "m/min"
+          },
+          "symbol_latex": "u_{r}"
+        },
+        {
+          "name": "flights_per_foot",
+          "description": "Flights per 0.3048 m of diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "value of the example in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "k_f"
+        },
+        {
+          "name": "height_divisor",
+          "description": "Diameter of the shell over the height of a flight.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 8.0,
+            "reason": "value of the example in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{h}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flights",
+          "description": "Number of flights around the shell.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "flight_height",
+          "description": "Height of a flight.",
+          "unit": "mm",
+          "symbol": "h_f",
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "flight_spacing",
+          "description": "Distance between flights along the rim.",
+          "unit": "mm",
+          "symbol": "s_f",
+          "symbol_latex": "s_{f}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the shell.",
+          "unit": "rpm",
+          "symbol": "N",
+          "symbol_latex": "N"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_f = k_f·D/0.3048, rounded to a whole number",
+          "latex": "n_f = \\mathrm{round} \\left( \\frac{k_f D}{0.3048} \\right)"
+        },
+        {
+          "text": "h_f = 1000·D/k_h, s_f = 1000·π·D/n_f",
+          "latex": "h_f = \\frac{1000 D}{k_h}, \\quad s_f = \\frac{1000 \\pi D}{n_f}"
+        },
+        {
+          "text": "N = u_r/(π·D)",
+          "latex": "N = \\frac{u_r}{\\pi D}"
+        }
+      ],
+      "assumptions": [
+        "Rules of practice for shells of about 0.3 to 3 m with straight or bent flights in rows."
+      ],
+      "limitations": [
+        "The best form of a flight depends on how the material flows: wet, sticky feed needs radial flights, free flowing product flights with a lip.",
+        "The rules say nothing about the material that the flights carry; check the filling with mechanical/D-4205."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4204",
+        "mechanical/D-4205",
+        "mechanical/D-4207",
+        "mechanical/D-4201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4206.yaml"
+      },
+      "name_zh": "转筒干燥器抄板与转速",
+      "keywords": [
+        "lifting flights",
+        "lifters rotary dryer",
+        "flight height",
+        "peripheral speed rotary dryer",
+        "rpm rotary drum",
+        "抄板",
+        "扬料板",
+        "抄板数量",
+        "抄板高度",
+        "转筒转速",
+        "圆周速度",
+        "rotary dryer lifters",
+        "rotary dryer rpm",
+        "扬料板数量",
+        "滚筒烘干机转速"
+      ],
+      "group": "drying",
+      "slug": "d-4206-rotary-dryer-flights",
+      "guidance": "Use this for the first layout of the shell. The speed goes into mechanical/D-4204 and mechanical/D-4207.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4206-V1"
+    },
+    {
+      "id": "mechanical/D-4207",
+      "name": "Rotary dryer: power to turn the shell",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Power that turns the shell of a rotary dryer, from its speed, the material in it and the weight on the riding rings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "speed",
+          "description": "Speed of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of the shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_load",
+          "description": "Moist material in the shell, from mechanical/D-4205.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_l",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_l"
+        },
+        {
+          "name": "shell_mass",
+          "description": "Mass that turns without the material: shell, flights, rings, gear and insulation.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_t",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "ring_diameter",
+          "description": "Diameter of the riding rings. Without it the shell and 0.61 m are taken.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D_{r}"
+        },
+        {
+          "name": "drive_efficiency",
+          "description": "Efficiency of motor and gear, for the motor power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "power",
+          "description": "Power at the shell.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "motor_power",
+          "description": "Power that the motor draws.",
+          "unit": "kW",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "lifting_power",
+          "description": "Part that lifts the material.",
+          "unit": "kW",
+          "symbol": "P_l",
+          "symbol_latex": "P_l"
+        },
+        {
+          "name": "rolling_power",
+          "description": "Part that overcomes the friction of the rings and rollers.",
+          "unit": "kW",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "torque",
+          "description": "Torque at the shell.",
+          "unit": "kN*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "ring_diameter_used",
+          "description": "Diameter of the riding rings.",
+          "unit": "m",
+          "symbol": "D_g",
+          "symbol_latex": "D_{g}"
+        },
+        {
+          "name": "rotating_mass",
+          "description": "All mass that turns.",
+          "unit": "kg",
+          "symbol": "m_g",
+          "symbol_latex": "m_{g}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_l = 0.7457·N·4.75·δ·w_l/100000",
+          "latex": "P_l = 0.7457\\, \\frac{N \\cdot 4.75\\, \\delta w_l}{100\\,000}"
+        },
+        {
+          "text": "P_r = 0.7457·N·(0.1925·δ_r + 0.33)·w_g/100000",
+          "latex": "P_r = 0.7457\\, \\frac{N (0.1925\\, \\delta_r + 0.33) w_g}{100\\,000}"
+        },
+        {
+          "text": "δ = D/0.3048, δ_r = D_g/0.3048 in ft, w_l = m_l/0.45359, w_g = m_g/0.45359 in lb",
+          "latex": "\\begin{gathered} \\delta = \\frac{D}{0.3048}, \\quad \\delta_r = \\frac{D_g}{0.3048} \\\\ w_l = \\frac{m_l}{0.45359}, \\quad w_g = \\frac{m_g}{0.45359} \\end{gathered}"
+        },
+        {
+          "text": "m_g = m_l + m_t, D_g = D_r or D + 0.6096",
+          "latex": "m_g = m_l + m_t, \\quad D_g = D_r \\text{ or } D + 0.6096"
+        },
+        {
+          "text": "P = P_l + P_r, P_e = P/η_d, T = 60·P/(2·π·N)",
+          "latex": "P = P_l + P_r, \\quad P_e = \\frac{P}{\\eta_d}, \\quad T = \\frac{60 P}{2 \\pi N}"
+        }
+      ],
+      "assumptions": [
+        "The shell has lifting flights and runs on rings and rollers with ordinary bearings."
+      ],
+      "limitations": [
+        "The start with a full shell needs more torque than the steady run; leave a margin for the motor.",
+        "The relation is a rule of a handbook as quoted by the course; the handbook itself was not read."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Table 2.1, section 8, examples 2.1 to 2.3",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read on the original pages. The text gives the gas mass velocity of the coefficient 237·G^0.67/d in kg/(m²·h), but its example and the conversion of the relation in US units show that it is in kg/(m²·s). Some results of the examples are rounded or slightly wrong; the cases say where."
+        }
+      ],
+      "related": [
+        "mechanical/D-4205",
+        "mechanical/D-4206",
+        "mechanical/D-4204",
+        "mechanical/D-4109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/D-4207.yaml"
+      },
+      "name_zh": "转筒干燥器传动功率",
+      "keywords": [
+        "rotary dryer drive power",
+        "rotary drum motor",
+        "kiln drive power",
+        "riding ring",
+        "trunnion",
+        "转筒传动功率",
+        "回转干燥机电机功率",
+        "滚圈",
+        "托轮",
+        "筒体驱动功率",
+        "rotary drum drive motor",
+        "power to rotate drum",
+        "滚筒烘干机电机",
+        "回转筒驱动功率"
+      ],
+      "group": "drying",
+      "slug": "d-4207-rotary-dryer-power",
+      "guidance": "Use this with the live load from mechanical/D-4205 and the speed from mechanical/D-4206. The power of the fans is in mechanical/D-4109.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4207-V1"
     },
     {
       "id": "mechanical/D-4210",
@@ -84910,6 +88769,446 @@
         }
       ],
       "featured_case": "D-4503-V1"
+    },
+    {
+      "id": "mechanical/D-4505",
+      "name": "Drum dryer: surface, diameter and speed of the drums",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Evaporation, heated surface, diameter and length of the drums of a drum dryer that dries a liquid or paste as a thin film, with the speed that lays down the feed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feed_rate",
+          "description": "Wet feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kg/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/h"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "initial_moisture",
+          "description": "Moisture of the feed, on wet basis. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "final_moisture",
+          "description": "Moisture of the product, on wet basis. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "x_2"
+        },
+        {
+          "name": "solid_specific_heat",
+          "description": "Specific heat of the dry solid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_s",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_s"
+        },
+        {
+          "name": "feed_temperature",
+          "description": "Temperature of the feed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_F",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{F}"
+        },
+        {
+          "name": "film_temperature",
+          "description": "Temperature of the film while it dries.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_v",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.01,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{v}"
+        },
+        {
+          "name": "steam_temperature",
+          "description": "Condensing temperature of the steam in the drum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 350.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "coefficient",
+          "description": "Overall heat transfer coefficient from the steam to the surface of the film.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "U",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "wetted_share",
+          "description": "Part of the drum surface that carries film. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "about 0.69 in the exercise of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "y_{d}"
+        },
+        {
+          "name": "drums",
+          "description": "Number of drums.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 4,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "double drum dryer",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Length of a drum over its diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.2,
+            "reason": "proportions of the exercise in the source",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{L}"
+        },
+        {
+          "name": "air_velocity",
+          "description": "Velocity of the air along the film, when the film does not boil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_a",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "u_{a}"
+        },
+        {
+          "name": "vapor_pressure_difference",
+          "description": "Vapour pressure at the film less that in the air, with the velocity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_v",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "\\Delta p_v"
+        },
+        {
+          "name": "film_thickness",
+          "description": "Thickness of the wet film, for the speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_f"
+        },
+        {
+          "name": "film_density",
+          "description": "Density of the wet feed, for the speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_F",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_{F}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "film_area",
+          "description": "Drum surface under the film.",
+          "unit": "m**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "drum_surface",
+          "description": "Surface of all drums.",
+          "unit": "m**2",
+          "symbol": "A_d",
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "drum_diameter",
+          "description": "Diameter of a drum.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "drum_length",
+          "description": "Length of a drum.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "evaporation",
+          "description": "Water evaporated.",
+          "unit": "kg/h",
+          "symbol": "m_v",
+          "symbol_latex": "m_{v}"
+        },
+        {
+          "name": "heat_duty",
+          "description": "Heat into the film.",
+          "unit": "kW",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "area_for_heat",
+          "description": "Film surface that passes this heat.",
+          "unit": "m**2",
+          "symbol": "A_h",
+          "symbol_latex": "A_h"
+        },
+        {
+          "name": "area_for_vapor",
+          "description": "Film surface from which the air takes the vapour.",
+          "unit": "m**2",
+          "symbol": "A_v",
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "evaporation_per_area",
+          "description": "Water evaporated per film surface.",
+          "unit": "kg/(m**2*hour)",
+          "symbol": "m_A",
+          "symbol_latex": "m_{A}"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at which the film takes the whole feed.",
+          "unit": "rpm",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "contact_time",
+          "description": "Time of the film on the drum.",
+          "unit": "s",
+          "symbol": "t_c",
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "m_v = F·(x_1 − x_2)/(1 − x_2)",
+          "latex": "m_v = F \\frac{x_1 - x_2}{1 - x_2}"
+        },
+        {
+          "text": "Q = {F·[(1 − x_1)·c_s/1000 + 4.186·x_1]·(t_v − t_F) + m_v·r(t_v)}/3600",
+          "latex": "\\begin{gathered} Q = \\frac{1}{3600} \\Big\\{ F \\left[ (1 - x_1) \\frac{c_s}{1000} + 4.186 x_1 \\right] \\\\ \\cdot (t_v - t_F) + m_v r(t_v) \\Big\\} \\end{gathered}"
+        },
+        {
+          "text": "A_h = 1000·Q/[U·(t_s − t_v)]",
+          "latex": "A_h = \\frac{1000\\, Q}{U (t_s - t_v)}"
+        },
+        {
+          "text": "A_v = m_v/[3600·1.14e-5·u_a^0.8·Δp_v/0.133322], A = max(A_h, A_v)",
+          "latex": "A_v = \\frac{m_v}{3600 \\cdot 1.14 \\cdot 10^{-5} u_a^{0.8} \\Delta p_v / 0.133322}, \\quad A = \\max (A_h, A_v)"
+        },
+        {
+          "text": "A_d = A/y_d, D = 1000·[A_d/(n_d·π·R_L)]^½, L = R_L·D/1000",
+          "latex": "A_d = \\frac{A}{y_d}, \\quad D = 1000 \\sqrt{\\frac{A_d}{n_d \\pi R_L}}, \\quad L = \\frac{R_L D}{1000}"
+        },
+        {
+          "text": "N = F/(60·A_d·ρ_F·δ_f/1000), t_c = 60·y_d/N, m_A = m_v/A",
+          "latex": "N = \\frac{F}{60 A_d \\rho_F \\delta_f / 1000}, \\quad t_c = \\frac{60 y_d}{N}, \\quad m_A = \\frac{m_v}{A}"
+        }
+      ],
+      "assumptions": [
+        "All feed sticks to the drums as an even film.",
+        "The film stays at one temperature while its water evaporates."
+      ],
+      "limitations": [
+        "The coefficient falls with the thickness and the dryness of the film; take it from a test on a small drum.",
+        "Whether the product is dry after the contact time is a matter of the test too."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 103103027, Module 4: process design of dryers",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Section 4.2.2 and exercise 1, double drum dryer",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/103103027/pdf/mod4.pdf",
+          "note": "Read for the evaporation into air that blows over the film. The units of the relation, kg/(m²·s) with mm of mercury, follow from the answer of the exercise."
+        },
+        {
+          "title": "Balances of mass and heat",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Derived from the conservation of mass, solute and energy; no empirical constant is used."
+        },
+        {
+          "title": "IAPWS Industrial Formulation 1997 for water and steam, as implemented in mechanical/P-123",
+          "license_status": "method_cited",
+          "publisher": "International Association for the Properties of Water and Steam",
+          "url": "http://www.iapws.org/relguide/IF97-Rev.html",
+          "note": "Used for the boiling temperature, the latent heat and the enthalpy of the vapour."
+        }
+      ],
+      "related": [
+        "mechanical/D-4210",
+        "mechanical/D-4101",
+        "mechanical/D-1107",
+        "mechanical/D-4503"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/D-4505.yaml"
+      },
+      "name_zh": "滚筒干燥器面积与转速",
+      "keywords": [
+        "drum dryer area",
+        "double drum dryer",
+        "roller dryer",
+        "drum dryer speed",
+        "film drying",
+        "滚筒干燥器",
+        "双滚筒干燥机",
+        "滚筒刮板干燥",
+        "滚筒面积",
+        "滚筒转速",
+        "膜状干燥",
+        "roller film dryer",
+        "steam heated drum dryer",
+        "刮板滚筒干燥",
+        "滚筒薄膜干燥"
+      ],
+      "group": "drying",
+      "slug": "d-4505-drum-dryer",
+      "guidance": "Use this for liquids and pastes that dry as a film on steam heated drums. Give the air data only when the film stays below its boiling point. Steam tubes in a turning shell are in mechanical/D-4210.",
+      "updated": "2026-12-23T19:46:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 549,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/549"
+            }
+          ]
+        }
+      ],
+      "featured_case": "D-4505-V1"
     },
     {
       "id": "mechanical/D-4508",
