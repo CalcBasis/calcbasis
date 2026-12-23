@@ -12697,4 +12697,89 @@ STEEL = {
             r"g = (g_1 + g_2 + g_c + g_b)(1 + c), \quad G = g A",
         ],
     },
+    "mechanical/G-4601": {
+        "group": "steel-combined",
+        "slug": "g-4601-aisc-asd-member",
+        "featured_case": "G-4601-V1",
+        "guidance": (
+            "Use this to check an old building against the rules it was designed with. If a member fails here, check it again with the present AISC 360 before you strengthen it."
+        ),
+        "formulas_latex": [
+            r"F, f \text{ in ksi}, \quad l \text{ in inches}, \quad E = 29000 \text{ ksi}",
+            r"C_c = \sqrt{\frac{2 \pi^2 E}{F_y}}",
+            r"\frac{Kl}{r} \le C_c: \ F_a = \frac{(1 - \rho^2/2) F_y}{5/3 + 3 \rho/8 - \rho^3/8}, \quad \rho = \frac{Kl/r}{C_c}",
+            r"\frac{Kl}{r} > C_c: \ F_a = \frac{12 \pi^2 E}{23 (Kl/r)^2}",
+            r"l \le L_c = \min\left(\frac{76 b_f}{\sqrt{F_y}}, \frac{20000}{(d/A_f) F_y}\right), \text{ compact}: \ F_b = 0.66 F_y",
+            r"l \le L_u = \max\left(r_T \sqrt{\frac{102000 C_b}{F_y}}, \frac{20000 C_b}{(d/A_f) F_y}\right): \ F_b = 0.60 F_y",
+            r"\left(\frac{l}{r_T}\right)^2 \le \frac{510000 C_b}{F_y}: \ F_{b1} = \left(\frac{2}{3} - \frac{F_y (l/r_T)^2}{1530000 C_b}\right) F_y",
+            r"\left(\frac{l}{r_T}\right)^2 > \frac{510000 C_b}{F_y}: \ F_{b1} = \frac{170000 C_b}{(l/r_T)^2}",
+            r"l > L_u: \ F_b = \max\left(F_{b1}, \frac{12000 C_b}{l d/A_f}\right) \le 0.60 F_y",
+            r"F_{by} = 0.75 F_y \text{ (compact)}",
+            r"\frac{f_a}{F_a} + \sum \frac{C_m f_b}{(1 - f_a/F_e) F_b} \le 1, \quad F_e = \frac{12 \pi^2 E}{23 (Kl/r)^2}",
+            r"\frac{f_a}{0.60 F_y} + \sum \frac{f_b}{F_b} \le 1",
+            r"\frac{f_a}{F_a} \le 0.15: \ \frac{f_a}{F_a} + \sum \frac{f_b}{F_b} \le 1",
+            r"F_v = \frac{F_y C_v}{2.89} \le 0.40 F_y",
+            r"C_v = \frac{45000 k}{F_y (h/t)^2}, \text{ or } \frac{190}{h/t} \sqrt{\frac{k}{F_y}} \text{ when above } 0.8",
+        ],
+    },
+    "mechanical/G-3110": {
+        "group": "steel-beams",
+        "slug": "g-3110-eurocode-2022-ltb",
+        "featured_case": "G-3110-V1",
+        "guidance": (
+            "Get the critical moment first. Compare the result with G-3105 to see what the new rule changes for your beam."
+        ),
+        "formulas_latex": [
+            r"\lambda_{LT} = \sqrt{\frac{W_y f_y}{M_{cr}}}",
+            r"N_{cr,z} = \frac{\pi^2 E I_z}{L_{cr,z}^2}, \quad \lambda_z = \sqrt{\frac{A f_y}{N_{cr,z}}}",
+            r"\text{rolled}, \ h/b > 1.2, \ t_f \le 40 \text{ mm}: \ \alpha_{LT} = 0.12 \sqrt{\frac{W_{el,y}}{W_{el,z}}} \le 0.34",
+            r"\Phi_{LT} = 0.5 \left(1 + f_M \left(\left(\frac{\lambda_{LT}}{\lambda_z}\right)^2 \alpha_{LT} (\lambda_z - 0.2) + \lambda_{LT}^2\right)\right)",
+            r"\chi_{LT} = \frac{f_M}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - f_M \lambda_{LT}^2}} \le 1",
+            r"f_M = 1.0 \text{ (uniform)}, \ 1.05 \text{ (uniform load)}, \ 1.10 \text{ (point load)}",
+            r"\text{one end fixed}, \ m = \frac{M_0}{M_h} < 1.47: \ f_M = 1.25 + 0.5 m^2 - 0.275 m^4",
+            r"\text{one end fixed}, \ m \ge 1.47: \ f_M = 1.05",
+            r"M_{b,Rd} = \frac{\chi_{LT} W_y f_y}{\gamma_{M1}}",
+        ],
+    },
+    "mechanical/G-2207": {
+        "group": "steel-stability",
+        "slug": "g-2207-eurocode-2022-changes",
+        "featured_case": "G-2207-V1",
+        "guidance": (
+            "Use this before you move a design to the new Eurocode 3. Webs in compression can drop a class, while class 3 beams gain bending resistance."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\frac{235}{f_y}}",
+            r"\text{web in bending: } 72 \varepsilon, \ 83 \varepsilon, \ 121 \varepsilon \text{ (present } 124 \varepsilon)",
+            r"\text{web in compression: } 28 \varepsilon, \ 34 \varepsilon, \ 38 \varepsilon \text{ (present } 33 \varepsilon, 38 \varepsilon, 42 \varepsilon)",
+            r"\text{flange outstand: } 9 \varepsilon, \ 10 \varepsilon, \ 14 \varepsilon",
+            r"\beta = \max\left(\frac{c_w/(t_w \varepsilon) - 83}{38}, \frac{c_f/(t_f \varepsilon) - 10}{4}, 0\right)",
+            r"W_{ep} = W_{pl} - (W_{pl} - W_{el}) \beta, \quad M_{ep,Rd} = \frac{W_{ep} f_y}{\gamma_{M0}}",
+            r"e_0 = \frac{\alpha}{\varepsilon} \beta_0 L",
+            r"\beta_0 = \frac{1}{110} (y), \ \frac{1}{200} (z) \text{ elastic}; \quad \frac{1}{75} (y), \ \frac{1}{68} (z) \text{ plastic}",
+            r"e_{0,LT} = \beta_{LT} \frac{L}{\varepsilon}, \quad \beta_{LT} = \frac{1}{250} \text{ to } \frac{1}{100}",
+            r"\varphi_0 = \frac{1}{200} \text{ (plastic)}, \ \frac{1}{400} \text{ (elastic)}",
+            r"\text{first order analysis: } \alpha_{cr,ns} \ge k_0 \text{ and } \alpha_{cr,sw} \ge 10",
+        ],
+    },
+    "mechanical/G-9303": {
+        "group": "steel-systems",
+        "slug": "g-9303-pinned-lifting-plate",
+        "featured_case": "G-9303-V1",
+        "guidance": (
+            "Keep the pin close to the size of the hole. If the plate dishes, a thicker plate or a shorter end distance helps."
+        ),
+        "formulas_latex": [
+            r"b_e = \frac{W - D_h}{2}",
+            r"C_r = 1 - 0.275 \sqrt{1 - \frac{D_p^2}{D_h^2}}",
+            r"b_{eff} = 0.6 b_e \frac{F_u}{F_y} \sqrt{\frac{D_h}{b_e}} \le b_e",
+            r"P_t = 2 b_{eff} t F_u C_r",
+            r"P_b = F_u C_r t \left(1.13 a + \frac{0.92 b_e}{1 + b_e/D_h}\right)",
+            r"\varphi = 55^\circ \frac{D_p}{D_h}, \quad l_v = a + \frac{D_p}{2} (1 - \cos \varphi)",
+            r"P_v = 2 \cdot 0.7 F_u l_v t",
+            r"P_p = 1.25 F_y D_p t, \text{ half of it above 20,000 turns}",
+            r"P_a = \frac{\min(P_t, P_b, P_v, P_p)}{N_d}",
+            r"s_d = \frac{a/t}{0.19 (D_p/D_h) \sqrt{E/F_y}}",
+        ],
+    },
 }

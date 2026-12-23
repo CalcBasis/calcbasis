@@ -2997,6 +2997,34 @@ PIPING = {
             "Use this for a regular composite floor when the project asks for a response factor, as in the United Kingdom. Find the frequency first, for example with mechanical/G-8101. Compare R with the limit for the room. If it is above, look at the number of crossings per day. It is part of the hosted service."
         ),
     },
+    "mechanical/G-6104": {
+        "group": "steel-joints",
+        "slug": "g-6104-extended-end-plate",
+        "guidance": (
+            "Use this for a beam bolted to a column with an end plate that extends past the tension flange. A plate from the thickness thick_plate_thickness on suits a seismic frame. For a thinner plate enter the bolt pretension. Enter the column flange to see if it needs continuity plates. For a flush plate or for more rows see mechanical/G-6105. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6105": {
+        "group": "steel-joints",
+        "slug": "g-6105-flush-end-plate",
+        "guidance": (
+            "Use this for a rafter splice or a knee joint with bolts inside the flanges, or for deep built-up beams with one row outside and two or three rows inside. Start with the plate thickness. A thick plate needs smaller bolts, a thin plate needs larger bolts and their pretension. For four or eight bolts around the flange see mechanical/G-6104. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6108": {
+        "group": "steel-joints",
+        "slug": "g-6108-prequalified-seismic-joint",
+        "guidance": (
+            "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6110": {
+        "group": "steel-joints",
+        "slug": "g-6110-haunched-joint",
+        "guidance": (
+            "Use this for the haunch below a rafter at the eaves or for a haunched floor beam. Take the moments from the frame analysis at the end plate and at the end of the haunch. The result gives the forces for the haunch flange, the welds and the web of the beam. Check the bolts with the end plate method, for example mechanical/G-6106. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

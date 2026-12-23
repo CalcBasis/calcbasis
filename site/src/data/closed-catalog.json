@@ -43461,6 +43461,1072 @@
       ]
     },
     {
+      "id": "mechanical/G-6104",
+      "name": "Extended moment end plate, four or eight tension bolts",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design strength of an extended end-plate moment connection by yield lines, with thick and thin plates, bolt prying and the column flange, for four bolts, four bolts with a stiffener and eight bolts with a stiffener.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "configuration",
+          "description": "four_bolt: 4 tension bolts, no stiffener. four_bolt_stiffened: with a triangular stiffener above the flange. eight_bolt_stiffened: 8 tension bolts with a stiffener.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "four_bolt",
+            "four_bolt_stiffened",
+            "eight_bolt_stiffened"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the end plate. Do not count more than the beam flange width plus 25 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "gauge",
+          "description": "Horizontal distance between the bolt columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "inner_pitch",
+          "description": "Distance from the tension flange to the first bolt row inside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_fi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_{\\mathrm{fi}}"
+        },
+        {
+          "name": "outer_pitch",
+          "description": "Distance from the tension flange to the first bolt row outside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_{\\mathrm{fo}}"
+        },
+        {
+          "name": "bolt_pitch",
+          "description": "Distance between the two rows on the same side of the flange, for eight bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the outer bolt row to the edge of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "bolt_tensile_strength",
+          "description": "Nominal tensile strength of the bolt on its nominal area, for example 620 MPa (90 ksi) for Group A325 bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{t}"
+        },
+        {
+          "name": "bolt_pretension",
+          "description": "Pretension of one bolt. It is needed when the plate is thin and the bolts are pried.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_b",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "plate_yield_strength",
+          "description": "Yield strength of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yp}}"
+        },
+        {
+          "name": "column_flange_width",
+          "description": "Width of the column flange, to check it too.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_flange_thickness",
+          "description": "Thickness of the column flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_yield_strength",
+          "description": "Yield strength of the column flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "continuity_plate_thickness",
+          "description": "Thickness of the continuity plates in the column. Leave out without them.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "moment",
+          "description": "Factored moment at the end plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_u",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_strength",
+          "description": "Design strength of end plate and bolts.",
+          "unit": "kN*m",
+          "symbol": "φ·M_n",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{n}"
+        },
+        {
+          "name": "use",
+          "description": "Moment over design strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "plate_strength",
+          "description": "Design strength of the plate in bending.",
+          "unit": "kN*m",
+          "symbol": "φ·M_pl",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{\\mathrm{pl}}"
+        },
+        {
+          "name": "bolt_strength_no_prying",
+          "description": "Design strength of the bolts without prying.",
+          "unit": "kN*m",
+          "symbol": "φ·M_np",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{\\mathrm{np}}"
+        },
+        {
+          "name": "bolt_strength_with_prying",
+          "description": "Design strength of the bolts with prying.",
+          "unit": "kN*m",
+          "symbol": "φ·M_q",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{q}"
+        },
+        {
+          "name": "thick_plate_ratio",
+          "description": "0.9 times plate strength over bolt strength, both without resistance factors. A plate is thick from 1.",
+          "unit": "1",
+          "symbol": "0.9M_pl/M_np",
+          "symbol_latex": "\\mathrm{0.9M}_{\\mathrm{pl/M_np}}"
+        },
+        {
+          "name": "thick_plate_thickness",
+          "description": "Plate thickness that the seismic design procedure asks for.",
+          "unit": "mm",
+          "symbol": "t_p,req",
+          "symbol_latex": "t_{p,\\mathrm{req}}"
+        },
+        {
+          "name": "column_flange_strength",
+          "description": "Design strength of the column flange in bending.",
+          "unit": "kN*m",
+          "symbol": "φ·M_cf",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_flange_needed",
+          "description": "Column flange thickness that avoids prying.",
+          "unit": "mm",
+          "symbol": "t_cf,req",
+          "symbol_latex": "t_{\\mathrm{cf},\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "prying_force",
+          "description": "Largest prying force of a bolt.",
+          "unit": "kN",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{\\max}"
+        },
+        {
+          "name": "plate_shape",
+          "description": "Yield line parameter of the plate.",
+          "unit": "mm",
+          "symbol": "Y_p",
+          "symbol_latex": "Y_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φM_pl = 0.90·F_yp·t_p²·Y_p",
+          "latex": "\\phi M_{pl} = 0.90 F_{yp} t_p^2 Y_p"
+        },
+        {
+          "text": "s = √(b_p·g)/2, p_fi ≤ s in Y_p",
+          "latex": "s = \\frac{1}{2} \\sqrt{b_p g}, \\quad p_{fi} \\le s \\text{ in } Y_p"
+        },
+        {
+          "text": "four bolts: Y_p = b_p/2·(h_1·(1/p_fi + 1/s) + h_0/p_fo − 1/2) + 2·h_1·(p_fi + s)/g",
+          "latex": "Y_p = \\frac{b_p}{2} \\left[ h_1 \\left( \\frac{1}{p_{fi}} + \\frac{1}{s} \\right) + \\frac{h_0}{p_{fo}} - \\frac{1}{2} \\right] + \\frac{2}{g} h_1 (p_{fi} + s) \\quad (\\text{four bolts})"
+        },
+        {
+          "text": "stiffened: Y_p = h_1·(b_p/2·(1/p_fi + 1/s) + 2·(p_fi + s)/g) + h_0·Y_0",
+          "latex": "Y_p = h_1 \\left[ \\frac{b_p}{2} \\left( \\frac{1}{p_{fi}} + \\frac{1}{s} \\right) + \\frac{2}{g} (p_{fi} + s) \\right] + h_0 Y_0 \\quad (\\text{stiffened})"
+        },
+        {
+          "text": "d_e ≤ s: Y_0 = b_p/2·(1/p_fo + 1/(2·s)) + 2·(d_e + p_fo)/g",
+          "latex": "d_e \\le s: \\ Y_0 = \\frac{b_p}{2} \\left( \\frac{1}{p_{fo}} + \\frac{1}{2 s} \\right) + \\frac{2}{g} (d_e + p_{fo})"
+        },
+        {
+          "text": "d_e > s: Y_0 = b_p/2·(1/p_fo + 1/s) + 2·(s + p_fo)/g",
+          "latex": "d_e > s: \\ Y_0 = \\frac{b_p}{2} \\left( \\frac{1}{p_{fo}} + \\frac{1}{s} \\right) + \\frac{2}{g} (s + p_{fo})"
+        },
+        {
+          "text": "eight bolts: Y_p = b_p/2·(h_1·k + h_2/p_fo + h_3/p_fi + h_4/s) + 2·Z/g + g",
+          "latex": "Y_p = \\frac{b_p}{2} \\left( h_1 k + \\frac{h_2}{p_{fo}} + \\frac{h_3}{p_{fi}} + \\frac{h_4}{s} \\right) + \\frac{2 Z}{g} + g \\quad (\\text{eight bolts})"
+        },
+        {
+          "text": "Z = h_1·(e + p_b/4) + h_2·(p_fo + 3·p_b/4) + h_3·(p_fi + p_b/4) + h_4·(s + 3·p_b/4) + p_b²",
+          "latex": "Z = h_1 \\left( e + \\frac{p_b}{4} \\right) + h_2 \\left( p_{fo} + \\frac{3 p_b}{4} \\right) + h_3 \\left( p_{fi} + \\frac{p_b}{4} \\right) + h_4 \\left( s + \\frac{3 p_b}{4} \\right) + p_b^2"
+        },
+        {
+          "text": "d_e ≤ s: k = 1/(2·d_e), e = d_e; d_e > s: k = 1/s, e = s",
+          "latex": "d_e \\le s: \\ k = \\frac{1}{2 d_e},\\ e = d_e; \\quad d_e > s: \\ k = \\frac{1}{s},\\ e = s"
+        },
+        {
+          "text": "P_t = F_t·π·d_b²/4, φM_np = 0.75·2·P_t·Σh_i",
+          "latex": "P_t = F_t \\frac{\\pi d_b^2}{4}, \\quad \\phi M_{np} = 0.75 \\cdot 2 P_t \\sum h_i"
+        },
+        {
+          "text": "φM_q = 0.75·2·Σ(max(P_t − Q_max, T_b)·h_i)",
+          "latex": "\\phi M_q = 0.75 \\cdot 2 \\sum \\max(P_t - Q_{max};\\ T_b) h_i"
+        },
+        {
+          "text": "Q_max = w'·t_p²/(4·a)·√(F_yp² − 3·(F'/(w'·t_p))²)",
+          "latex": "Q_{max} = \\frac{w' t_p^2}{4 a} \\sqrt{F_{yp}^2 - 3 \\left( \\frac{F'}{w' t_p} \\right)^2}"
+        },
+        {
+          "text": "w' = b_p/2 − d_b − 1.6 mm, a = 25.4·(3.682·(t_p/d_b)³ − 0.085) mm",
+          "latex": "w' = \\frac{b_p}{2} - d_b - 1.6\\ \\text{mm}, \\quad a = 25.4 \\left[ 3.682 \\left( \\frac{t_p}{d_b} \\right)^3 - 0.085 \\right]\\ \\text{mm}"
+        },
+        {
+          "text": "F' = (t_p²·F_yp·(0.425·b_p + 0.8·w') + π·d_b³·F_t/8)/(4·p_f)",
+          "latex": "F' = \\frac{t_p^2 F_{yp} (0.425 b_p + 0.8 w') + \\pi d_b^3 F_t / 8}{4 p_f}"
+        },
+        {
+          "text": "0.9·M_pl ≥ M_np: φM_n = φM_np (thick plate)",
+          "latex": "0.9 M_{pl} \\ge M_{np}: \\ \\phi M_n = \\phi M_{np} \\quad (\\text{thick plate})"
+        },
+        {
+          "text": "0.9·M_pl < M_np: φM_n = min(φM_pl; φM_q) (thin plate)",
+          "latex": "0.9 M_{pl} < M_{np}: \\ \\phi M_n = \\min(\\phi M_{pl};\\ \\phi M_q) \\quad (\\text{thin plate})"
+        },
+        {
+          "text": "t_req = √(1.1·φM_np/(0.90·F_y·Y))",
+          "latex": "t_{req} = \\sqrt{\\frac{1.1 \\cdot \\phi M_{np}}{0.90 F_y Y}}"
+        },
+        {
+          "text": "φM_cf = 0.90·F_yc·t_cf²·Y_c",
+          "latex": "\\phi M_{cf} = 0.90 F_{yc} t_{cf}^2 Y_c"
+        }
+      ],
+      "assumptions": [
+        "The compression force acts at the middle of the compression flange.",
+        "For the stiffened four-bolt plate the two cases follow the 1995 thesis: the yield line at distance s above the outer bolts forms only when the edge is farther than s. The 2003 table prints the two labels the other way round."
+      ],
+      "limitations": [
+        "Eight bolts need a thick plate.",
+        "Shear, welds, the stiffener, the column web and the panel zone need their own checks.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "E. A. Sumner, Unified design of extended end-plate moment connections subject to cyclic loading, doctoral dissertation, 2003",
+          "license_status": "method_cited",
+          "publisher": "Virginia Polytechnic Institute and State University",
+          "section": "Sections 4.4, 4.5 and 8.2; tables 8.1 to 8.3, 8.9 and 8.10",
+          "url": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/ab20808b-22f4-4f3f-ad48-70e80fd9e6af/content",
+          "note": "Yield line strength of end plate and column flange, bolt strength without prying. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        },
+        {
+          "title": "J. T. Borgsmiller, Simplified method for design of moment end-plate connections, M.S. thesis, 1995",
+          "license_status": "method_cited",
+          "publisher": "Virginia Polytechnic Institute and State University",
+          "section": "Tables 5.1 to 5.10 and design examples 5.4.1 and 5.4.2",
+          "url": "https://vtechworks.lib.vt.edu/handle/10919/34101",
+          "note": "Yield line strength, prying and bolt strength of flush and multiple row end plates. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-6105",
+        "mechanical/G-6108",
+        "mechanical/G-6102",
+        "mechanical/G-6103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "end-plate moment connection",
+        "moment end plate",
+        "端板连接 美标",
+        "AISC end plate",
+        "extended end plate",
+        "four bolt extended end plate 4E",
+        "eight bolt extended stiffened 8ES",
+        "thick plate thin plate end plate",
+        "bolt prying moment end plate",
+        "AISC Design Guide 4",
+        "column flange bending end plate",
+        "外伸端板 抗弯连接",
+        "端板厚度 屈服线",
+        "厚板法 薄板法 端板",
+        "八栓 外伸端板"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6104-extended-end-plate",
+      "guidance": "Use this for a beam bolted to a column with an end plate that extends past the tension flange. A plate from the thickness thick_plate_thickness on suits a seismic frame. For a thinner plate enter the bolt pretension. Enter the column flange to see if it needs continuity plates. For a flush plate or for more rows see mechanical/G-6105. It is part of the hosted service.",
+      "updated": "2026-12-23T15:35:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6b8d937a86af1c4a",
+      "featured_case": "G-6104-V1",
+      "featured_cases": [
+        {
+          "id": "G-6104-V1",
+          "title": "Test 4E-1.25-1.375-24: W24x68 with four 1 1/4 in bolts, measured sizes",
+          "kind": "published",
+          "source": "E. A. Sumner, Unified design of extended end-plate moment connections subject to cyclic loading, 2003, appendix: predicted plate strength 1218 kip·ft without φ. This case gives 0.1 % less, from rounding of the measured sizes.",
+          "inputs": {
+            "configuration": "four_bolt",
+            "beam_depth": "24.813 in",
+            "flange_thickness": "0.581 in",
+            "plate_width": "10.0 in",
+            "plate_thickness": "1.402 in",
+            "gauge": "6.001 in",
+            "inner_pitch": "1.998 in",
+            "outer_pitch": "1.97 in",
+            "edge_distance": "2.36 in",
+            "bolt_diameter": "1.25 in",
+            "bolt_tensile_strength": "113.0 ksi",
+            "bolt_pretension": "102.0 kip",
+            "plate_yield_strength": "38.9 ksi",
+            "moment": "9000.0 kip*in"
+          },
+          "expect": {
+            "warnings": [
+              "strength_exceeded",
+              "thin_plate"
+            ],
+            "results": {
+              "design_strength": {
+                "value": 1004.8,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "use": {
+                "value": 1.012,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plate_strength": {
+                "value": 1484.42,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bolt_strength_no_prying": {
+                "value": 1138.33,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bolt_strength_with_prying": {
+                "value": 1004.8,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "thick_plate_ratio": {
+                "value": 0.978025,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "thick_plate_thickness": {
+                "value": 32.7065,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "prying_force": {
+                "value": 95.343,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "plate_shape": {
+                "value": 4849.33,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6105",
+      "name": "Flush and multiple row extended moment end plates",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design strength of a flush end plate with two, four or six tension bolts, and of an extended end plate with one outer row and two or three inner rows, by yield lines with bolt prying.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "configuration",
+          "description": "flush_two_bolt, flush_four_bolt or flush_six_bolt: 1, 2 or 3 rows of two tension bolts inside the flange. extended_one_two or extended_one_three: one row outside and 2 or 3 rows inside the tension flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flush_two_bolt",
+            "flush_four_bolt",
+            "flush_six_bolt",
+            "extended_one_two",
+            "extended_one_three"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the beam flange and end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "gauge",
+          "description": "Horizontal distance between the bolt columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "inner_pitch",
+          "description": "Distance from the tension flange to the first bolt row inside.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_fi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_{\\mathrm{fi}}"
+        },
+        {
+          "name": "bolt_pitch",
+          "description": "Distance between the inner bolt rows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "outer_pitch",
+          "description": "Distance from the tension flange to the outer bolt row.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_{\\mathrm{fo}}"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the outer bolt row to the edge of the plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal bolt diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "bolt_tensile_strength",
+          "description": "Nominal tensile strength of the bolt on its nominal area, for example 620 MPa (90 ksi) for Group A325 bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{t}"
+        },
+        {
+          "name": "bolt_pretension",
+          "description": "Pretension of one bolt. It is needed when the plate is thin and the bolts are pried.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_b",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "plate_yield_strength",
+          "description": "Yield strength of the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yp",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yp}}"
+        },
+        {
+          "name": "moment",
+          "description": "Factored moment at the end plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_u",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_u"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_strength",
+          "description": "Design strength of end plate and bolts.",
+          "unit": "kN*m",
+          "symbol": "φ·M_n",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{n}"
+        },
+        {
+          "name": "use",
+          "description": "Moment over design strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "plate_strength",
+          "description": "Design strength of the plate in bending.",
+          "unit": "kN*m",
+          "symbol": "φ·M_pl",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{\\mathrm{pl}}"
+        },
+        {
+          "name": "bolt_strength_no_prying",
+          "description": "Design strength of the bolts without prying.",
+          "unit": "kN*m",
+          "symbol": "φ·M_np",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{\\mathrm{np}}"
+        },
+        {
+          "name": "bolt_strength_with_prying",
+          "description": "Design strength of the bolts with prying.",
+          "unit": "kN*m",
+          "symbol": "φ·M_q",
+          "symbol_latex": "\\mathrm{\\varphi·M}_{q}"
+        },
+        {
+          "name": "thick_plate_ratio",
+          "description": "0.9 times plate strength over bolt strength, both without resistance factors. A plate is thick from 1.",
+          "unit": "1",
+          "symbol": "0.9M_pl/M_np",
+          "symbol_latex": "\\mathrm{0.9M}_{\\mathrm{pl/M_np}}"
+        },
+        {
+          "name": "thick_plate_thickness",
+          "description": "Plate thickness from which the bolts are free of prying.",
+          "unit": "mm",
+          "symbol": "t_p,thick",
+          "symbol_latex": "t_{p,\\mathrm{thick}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "prying_force",
+          "description": "Largest prying force of a bolt.",
+          "unit": "kN",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{\\max}"
+        },
+        {
+          "name": "plate_shape",
+          "description": "Yield line parameter of the plate.",
+          "unit": "mm",
+          "symbol": "Y_p",
+          "symbol_latex": "Y_{p}"
+        },
+        {
+          "name": "mechanism",
+          "description": "Yield line mechanism that governs, 1 or 2.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φM_pl = 0.90·F_yp·t_p²·Y_p, smallest of the yield line patterns",
+          "latex": "\\phi M_{pl} = 0.90 F_{yp} t_p^2 Y_p"
+        },
+        {
+          "text": "two bolts: Y_p = (h − p_t)·(b_f/2·(1/p_f + 1/s) + 2·(p_f + s)/g), s = √(b_f·g)/2, p_t = p_f + t_f",
+          "latex": "Y_p = (h - p_t) \\left[ \\frac{b_f}{2} \\left( \\frac{1}{p_f} + \\frac{1}{s} \\right) + \\frac{2}{g} (p_f + s) \\right], \\quad s = \\frac{1}{2} \\sqrt{b_f g} \\quad (\\text{two bolts})"
+        },
+        {
+          "text": "pattern 1: Y_p = b_f/2·((h − p_t)/p_f + (h − p_tn)/u) + 2·(p_f + p_b1n + u)·(h − p_t)/g",
+          "latex": "Y_{p,1} = \\frac{b_f}{2} \\left( \\frac{h - p_t}{p_f} + \\frac{h - p_{tn}}{u} \\right) + 2 (p_f + p_{b1n} + u) \\frac{h - p_t}{g}"
+        },
+        {
+          "text": "pattern 2: Y_p = b_f/2·((h − p_t)/p_f + (h − p_tn)/s) + 2·(p_f + p_b1n)·(h − t_f)/g + 2·s·(h − p_tn)/g + g/2",
+          "latex": "Y_{p,2} = \\frac{b_f}{2} \\left( \\frac{h - p_t}{p_f} + \\frac{h - p_{tn}}{s} \\right) + \\frac{2}{g} (p_f + p_{b1n}) (h - t_f) + \\frac{2 s}{g} (h - p_{tn}) + \\frac{g}{2}"
+        },
+        {
+          "text": "u = √(b_f·g·(h − p_tn)/(h − p_t))/2",
+          "latex": "u = \\frac{1}{2} \\sqrt{b_f g \\frac{h - p_{tn}}{h - p_t}}"
+        },
+        {
+          "text": "outer row: Y_p + b_f/2·(1/2 + h/p_fo)",
+          "latex": "\\text{outer row: } + \\frac{b_f}{2} \\left( \\frac{1}{2} + \\frac{h}{p_{fo}} \\right)"
+        },
+        {
+          "text": "φM_np = 0.75·2·P_t·Σd_i, P_t = F_t·π·d_b²/4",
+          "latex": "\\phi M_{np} = 0.75 \\cdot 2 P_t \\sum d_i"
+        },
+        {
+          "text": "φM_q = 0.75·2·Σ(max(P_t − Q_max, T_b)·d_i), middle row T_b",
+          "latex": "\\phi M_q = 0.75 \\cdot 2 \\sum \\max(P_t - Q_{max};\\ T_b) d_i, \\quad \\text{middle row } T_b"
+        },
+        {
+          "text": "0.9·M_pl ≥ M_np: φM_n = φM_np, else min(φM_pl; φM_q)",
+          "latex": "0.9 M_{pl} \\ge M_{np}: \\ \\phi M_n = \\phi M_{np}, \\quad \\text{else } \\min(\\phi M_{pl};\\ \\phi M_q)"
+        }
+      ],
+      "assumptions": [
+        "The bolt forces turn about the middle of the compression flange.",
+        "With three inner rows the middle row carries its pretension only. With two inner rows below an outer row, the lowest row carries its pretension only.",
+        "Q_max follows the formula shown in G-6104."
+      ],
+      "limitations": [
+        "Flush plates with stiffeners are not covered.",
+        "The method was tested with static loads. It is not a seismic joint.",
+        "Shear, welds and the column side need their own checks.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "J. T. Borgsmiller, Simplified method for design of moment end-plate connections, M.S. thesis, 1995",
+          "license_status": "method_cited",
+          "publisher": "Virginia Polytechnic Institute and State University",
+          "section": "Tables 5.1 to 5.10 and design examples 5.4.1 and 5.4.2",
+          "url": "https://vtechworks.lib.vt.edu/handle/10919/34101",
+          "note": "Yield line strength, prying and bolt strength of flush and multiple row end plates. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-6104",
+        "mechanical/G-6109",
+        "mechanical/G-6110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "end-plate moment connection",
+        "moment end plate",
+        "端板连接 美标",
+        "AISC end plate",
+        "flush end plate",
+        "flush moment end plate two bolt",
+        "multiple row extended end plate",
+        "MRE 1/3 end plate",
+        "AISC Design Guide 16",
+        "metal building end plate connection",
+        "end plate thickness yield line",
+        "平齐端板 抗弯",
+        "多排螺栓 外伸端板",
+        "门式刚架 端板 美标",
+        "平端板 撬力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6105-flush-end-plate",
+      "guidance": "Use this for a rafter splice or a knee joint with bolts inside the flanges, or for deep built-up beams with one row outside and two or three rows inside. Start with the plate thickness. A thick plate needs smaller bolts, a thin plate needs larger bolts and their pretension. For four or eight bolts around the flange see mechanical/G-6104. It is part of the hosted service.",
+      "updated": "2026-12-23T15:35:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "76486a831d0e5a22",
+      "featured_case": "G-6105-V1",
+      "featured_cases": [
+        {
+          "id": "G-6105-V1",
+          "title": "Flush plate with two tension bolts, 3/8 in plate and 3/4 in bolts, thesis example",
+          "kind": "published",
+          "source": "J. T. Borgsmiller, Simplified method for design of moment end-plate connections, 1995, section 5.4.1, procedure 2: bolts with prying 644 kip·in, prying force 9.62 kip. The free length of the yield line comes from a numeric minimum here.",
+          "inputs": {
+            "configuration": "flush_two_bolt",
+            "beam_depth": "16.0 in",
+            "flange_thickness": "0.25 in",
+            "plate_width": "6.0 in",
+            "plate_thickness": "0.375 in",
+            "gauge": "2.75 in",
+            "inner_pitch": "1.375 in",
+            "bolt_diameter": "0.75 in",
+            "bolt_tensile_strength": "90.0 ksi",
+            "bolt_pretension": "28.0 kip",
+            "plate_yield_strength": "50.0 ksi",
+            "moment": "540.0 kip*in"
+          },
+          "expect": {
+            "warnings": [
+              "thin_plate"
+            ],
+            "results": {
+              "design_strength": {
+                "value": 63.0651,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "use": {
+                "value": 0.967441,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "plate_strength": {
+                "value": 63.0651,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bolt_strength_no_prying": {
+                "value": 96.0243,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "bolt_strength_with_prying": {
+                "value": 72.8113,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "thick_plate_ratio": {
+                "value": 0.492572,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "thick_plate_thickness": {
+                "value": 13.5716,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "prying_force": {
+                "value": 42.7555,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "plate_shape": {
+                "value": 2240.41,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "mechanism": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/G-6106",
       "name": "Rigid beam-to-column connection (JGJ 99)",
       "version": "1.0.0",
@@ -44269,6 +45335,1189 @@
               "elastic_modulus": {
                 "value": 2162490.0,
                 "unit": "mm**3",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6108",
+      "name": "Seismic moment joints: reduced beam section and WUF-W (FEMA-350)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "reduced_beam_section: circular cuts in both flanges. welded_flange_welded_web: WUF-W, no reinforcement and a welded web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "reduced_beam_section",
+            "welded_flange_welded_web"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the beam web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus of the full beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus of the full beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "S_{x}"
+        },
+        {
+          "name": "cut_start",
+          "description": "Distance from the column face to the start of the cut.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "cut_length",
+          "description": "Length of the cut.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "cut_depth",
+          "description": "Depth of the cut at its middle, on each side of the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "beam_yield_strength",
+          "description": "Specified yield strength of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "beam_overstrength",
+          "description": "Expected over specified yield strength of the beam, from the seismic provisions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "peak_factor",
+          "description": "Factor for the peak strength of the joint. Leave out for 1.15 with a reduced section and 1.2 for WUF-W.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_pr",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.6,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{\\mathrm{pr}}"
+        },
+        {
+          "name": "gravity_load",
+          "description": "Uniform gravity load on the beam in the seismic combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No gravity load on the beam.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "frame_span",
+          "description": "Span between the column centres.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "column_yield_strength",
+          "description": "Specified yield strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "column_overstrength",
+          "description": "Expected over specified yield strength of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_yc",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{yc}}"
+        },
+        {
+          "name": "storey_height",
+          "description": "Average height of the storeys above and below.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "beam_sides",
+          "description": "one or two beams at the column in the plane of the frame.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one",
+            "two"
+          ]
+        },
+        {
+          "name": "column_flange_thickness",
+          "description": "Thickness of the column flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cf}}"
+        },
+        {
+          "name": "column_web_thickness",
+          "description": "Thickness of the column web with its doubler plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_cw",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cw}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "face_moment_ratio",
+          "description": "Moment at the column face over the expected plastic moment of the beam. At most 1 for a reduced section.",
+          "unit": "1",
+          "symbol": "M_f/(R_yZ_xF_y)",
+          "symbol_latex": "M_{\\mathrm{f/(R_yZ_xF_y)}}"
+        },
+        {
+          "name": "hinge_moment",
+          "description": "Probable moment at the plastic hinge.",
+          "unit": "kN*m",
+          "symbol": "M_pr",
+          "symbol_latex": "M_{\\mathrm{pr}}"
+        },
+        {
+          "name": "hinge_shear",
+          "description": "Shear at the plastic hinge.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_{p}"
+        },
+        {
+          "name": "face_moment",
+          "description": "Moment at the column face.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_{f}"
+        },
+        {
+          "name": "face_shear",
+          "description": "Shear at the column face for the web joint.",
+          "unit": "kN",
+          "symbol": "V_f",
+          "symbol_latex": "V_{f}"
+        },
+        {
+          "name": "centre_moment",
+          "description": "Moment at the column centre from one beam.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "panel_zone_thickness",
+          "description": "Panel zone thickness that yields together with the beams.",
+          "unit": "mm",
+          "symbol": "t_pz",
+          "symbol_latex": "t_{\\mathrm{pz}}"
+        },
+        {
+          "name": "column_flange_without_plates",
+          "description": "Column flange thickness from which continuity plates may be left out.",
+          "unit": "mm",
+          "symbol": "t_cf,min",
+          "symbol_latex": "t_{\\mathrm{cf},\\min}"
+        },
+        {
+          "name": "continuity_plate_thickness",
+          "description": "Least thickness of continuity plates.",
+          "unit": "mm",
+          "symbol": "t_cp",
+          "symbol_latex": "t_{\\mathrm{cp}}"
+        },
+        {
+          "name": "flange_slenderness",
+          "description": "Flange ratio at the ends of the middle two thirds of the cut.",
+          "unit": "1",
+          "symbol": "b/2t",
+          "symbol_latex": "\\mathrm{b/2t}"
+        },
+        {
+          "name": "cut_radius",
+          "description": "Radius of the cut.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hinge_modulus",
+          "description": "Plastic modulus at the hinge.",
+          "unit": "cm**3",
+          "symbol": "Z_e",
+          "symbol_latex": "Z_{e}"
+        },
+        {
+          "name": "hinge_distance",
+          "description": "Distance from the column face to the hinge.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "yield_factor",
+          "description": "Factor from peak to first yield.",
+          "unit": "1",
+          "symbol": "C_y",
+          "symbol_latex": "C_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "reduced section: Z_e = Z_x − 2·c·t_f·(d_b − t_f), x = a + b/2",
+          "latex": "Z_e = Z_x - 2 c\\, t_f (d_b - t_f), \\quad x = a + \\frac{b}{2} \\quad (\\text{reduced section})"
+        },
+        {
+          "text": "WUF-W: Z_e = Z_x, x = d_b/2",
+          "latex": "Z_e = Z_x, \\quad x = \\frac{d_b}{2} \\quad (\\text{WUF-W})"
+        },
+        {
+          "text": "M_pr = C_pr·R_y·Z_e·F_y",
+          "latex": "M_{pr} = C_{pr} R_y Z_e F_y"
+        },
+        {
+          "text": "L' = L − d_c − 2·x, V_p = 2·M_pr/L' + w·L'/2",
+          "latex": "V_p = \\frac{2 M_{pr}}{L'} + \\frac{w L'}{2}, \\quad L' = L - d_c - 2 x"
+        },
+        {
+          "text": "M_f = M_pr + V_p·x, M_c = M_pr + V_p·(x + d_c/2)",
+          "latex": "M_f = M_{pr} + V_p x, \\quad M_c = M_{pr} + V_p \\left( x + \\frac{d_c}{2} \\right)"
+        },
+        {
+          "text": "reduced section: M_f ≤ R_y·Z_x·F_y",
+          "latex": "M_f \\le R_y Z_x F_y \\quad (\\text{reduced section})"
+        },
+        {
+          "text": "V_f = 2·M_f/(L − d_c) + w·(L − d_c)/2",
+          "latex": "V_f = \\frac{2 M_f}{L - d_c} + \\frac{w (L - d_c)}{2}"
+        },
+        {
+          "text": "C_y = S_b/(C_pr·Z_e)",
+          "latex": "C_y = \\frac{S_b}{C_{pr} Z_e}"
+        },
+        {
+          "text": "t_pz = C_y·ΣM_c·(h − d_b)/h/(0.9·0.6·F_yc·R_yc·d_c·(d_b − t_f))",
+          "latex": "t_{pz} = \\frac{C_y \\sum M_c \\frac{h - d_b}{h}}{0.9 \\cdot 0.6 F_{yc} R_{yc} d_c (d_b - t_f)}"
+        },
+        {
+          "text": "t_cf,min = max(0.4·√(1.8·b_f·t_f·F_y·R_y/(F_yc·R_yc)); b_f/6)",
+          "latex": "t_{cf,min} = \\max \\left( 0.4 \\sqrt{1.8 b_f t_f \\frac{F_y R_y}{F_{yc} R_{yc}}};\\ \\frac{b_f}{6} \\right)"
+        },
+        {
+          "text": "R = (4·c² + b²)/(8·c)",
+          "latex": "R = \\frac{4 c^2 + b^2}{8 c}"
+        }
+      ],
+      "assumptions": [
+        "Both ends of the beam form a hinge, and the gravity load is uniform.",
+        "With beams on both sides, both have the same section, span and load.",
+        "The section moduli at the cut follow from the removed flange strips by statics."
+      ],
+      "limitations": [
+        "FEMA-350 is from the year 2000. AISC 358 replaced it, so check the project code for its own limits and factors.",
+        "The joint is only prequalified within limits of beam depth, flange thickness, steel and column size. Check them in the document.",
+        "Welds, access holes, lateral bracing and the strong column check are not included.",
+        "Heavy gravity load can move the hinge away from its place.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FEMA-350, Recommended seismic design criteria for new steel moment-frame buildings, 2000",
+          "license_status": "method_cited",
+          "publisher": "Federal Emergency Management Agency",
+          "section": "Sections 3.2.3 to 3.2.7, 3.3.1.1, 3.3.3.1, 3.3.3.2, 3.5.2 and 3.5.5",
+          "url": "https://www.nehrp.gov/pdf/fema350.pdf",
+          "note": "Design procedure for WUF-W and reduced beam section joints. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-6103",
+        "mechanical/G-6104",
+        "mechanical/G-8303"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "reduced beam section connection",
+        "RBS dogbone",
+        "WUF-W connection",
+        "prequalified seismic moment connection",
+        "AISC 358",
+        "FEMA 350",
+        "special moment frame joint",
+        "probable plastic moment at hinge",
+        "panel zone doubler plate seismic",
+        "continuity plate requirement",
+        "狗骨式节点",
+        "骨形连接",
+        "抗震 梁柱刚接 预认证",
+        "梁端塑性铰 弯矩",
+        "翼缘削弱型节点"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6108-prequalified-seismic-joint",
+      "guidance": "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service.",
+      "updated": "2026-12-23T15:35:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "d7724d8fa4e1299a",
+      "featured_case": "G-6108-V1",
+      "featured_cases": [
+        {
+          "id": "G-6108-V1",
+          "title": "Reduced beam section, beams on both sides, 760 mm beam over 9 m",
+          "kind": "hand_calculation",
+          "source": "Statics of the beam with two hinges in another order of steps; modulus of the cut section from the remaining parts, not from the removed strips. Method of FEMA-350, chapter 3.",
+          "inputs": {
+            "connection": "reduced_beam_section",
+            "beam_depth": "762.0 mm",
+            "flange_width": "267.0 mm",
+            "flange_thickness": "21.7 mm",
+            "web_thickness": "14.4 mm",
+            "plastic_modulus": "6190.0 cm^3",
+            "section_modulus": "5440.0 cm^3",
+            "cut_start": "160.0 mm",
+            "cut_length": "570.0 mm",
+            "cut_depth": "60.0 mm",
+            "beam_yield_strength": "345.0 MPa",
+            "beam_overstrength": 1.1,
+            "gravity_load": "25.0 kN/m",
+            "frame_span": "9.0 m",
+            "column_depth": "399.0 mm",
+            "column_yield_strength": "345.0 MPa",
+            "column_overstrength": 1.1,
+            "storey_height": "4.0 m",
+            "beam_sides": "two",
+            "column_flange_thickness": "50.0 mm",
+            "column_web_thickness": "40.0 mm"
+          },
+          "expect": {
+            "warnings": [
+              "doubler_plate_needed"
+            ],
+            "results": {
+              "face_moment_ratio": {
+                "value": 0.901512,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "hinge_moment": {
+                "value": 1860.16,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "hinge_shear": {
+                "value": 578.856,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "face_moment": {
+                "value": 2117.75,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "face_shear": {
+                "value": 599.955,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "centre_moment": {
+                "value": 2233.23,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "panel_zone_thickness": {
+                "value": 43.4623,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "column_flange_without_plates": {
+                "value": 44.5,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "continuity_plate_thickness": {
+                "value": 21.7,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_slenderness": {
+                "value": 4.58588,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "cut_radius": {
+                "value": 706.875,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "hinge_modulus": {
+                "value": 4262.26,
+                "unit": "cm**3",
+                "rel_tol": 1e-05
+              },
+              "hinge_distance": {
+                "value": 445.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "yield_factor": {
+                "value": 0.727644,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6110",
+      "name": "Haunched moment joint: haunch flange, sharp end and welds (SCI P398)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Forces in the haunch of a bolted eaves, apex or beam-to-column joint: compression at the column, force at the sharp end, transverse force on the beam web, stiffeners and welds, SCI P398 step 8.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the beam web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "haunch_flange_width",
+          "description": "Width of the haunch flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{h}"
+        },
+        {
+          "name": "haunch_flange_thickness",
+          "description": "Thickness of the haunch flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{h}"
+        },
+        {
+          "name": "haunch_web_thickness",
+          "description": "Thickness of the haunch web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wh",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{wh}}"
+        },
+        {
+          "name": "haunch_depth",
+          "description": "Depth of the haunch below the beam, at the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{h}"
+        },
+        {
+          "name": "haunch_length",
+          "description": "Length of the haunch from the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{h}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of beam and haunch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "column_moment",
+          "description": "Design moment at the end plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_j",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_j"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Distance from the centre of the bolt tension to the middle of the haunch flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "sharp_end_moment",
+          "description": "Design moment in the beam at the end of the haunch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_s",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{s}"
+        },
+        {
+          "name": "bending_resistance",
+          "description": "Bending resistance of the plain beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c,Rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{c,\\mathrm{Rd}}"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear resistance of the plain beam. Leave out to use the web between the flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_c,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{c,\\mathrm{Rd}}"
+        },
+        {
+          "name": "plastic_hinge",
+          "description": "yes: a plastic hinge forms in the beam at the end of the haunch.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Elastic frame."
+          }
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor of the resistance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value and value of the UK National Annex.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flange_use",
+          "description": "Compression over resistance of the haunch flange.",
+          "unit": "1",
+          "symbol": "F_c/F_c,Rd",
+          "symbol_latex": "F_{\\mathrm{c/F_c},\\mathrm{Rd}}"
+        },
+        {
+          "name": "compression_force",
+          "description": "Compression at the column.",
+          "unit": "kN",
+          "symbol": "F_c",
+          "symbol_latex": "F_{c}"
+        },
+        {
+          "name": "haunch_flange_resistance",
+          "description": "Resistance of the haunch flange, with the web allowed for by the factor 1.4.",
+          "unit": "kN",
+          "symbol": "F_c,Rd",
+          "symbol_latex": "F_{c,\\mathrm{Rd}}"
+        },
+        {
+          "name": "sharp_end_use",
+          "description": "Moment over resistance of the plain beam at the end of the haunch.",
+          "unit": "1",
+          "symbol": "M_s/M_c,Rd",
+          "symbol_latex": "M_{\\mathrm{s/M_c},\\mathrm{Rd}}"
+        },
+        {
+          "name": "haunch_flange_force",
+          "description": "Force in the haunch flange at the sharp end, for the transverse weld.",
+          "unit": "kN",
+          "symbol": "F_h",
+          "symbol_latex": "F_{h}"
+        },
+        {
+          "name": "transverse_force",
+          "description": "Force across the beam at the sharp end, for the web check.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_{t}"
+        },
+        {
+          "name": "stiffener_ratio",
+          "description": "Transverse force over 10 % of the shear resistance. Above 1 a plastic hinge needs stiffeners.",
+          "unit": "1",
+          "symbol": "F_t/(0.1V)",
+          "symbol_latex": "F_{\\mathrm{t/(0.1V)}}"
+        },
+        {
+          "name": "sharp_end_weld_leg",
+          "description": "Leg of the fillet weld across the sharp end.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "web_weld_force",
+          "description": "Force of the weld between haunch web and beam flange.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_{w}"
+        },
+        {
+          "name": "web_weld_force_per_length",
+          "description": "The same force per length of haunch, both weld sides together.",
+          "unit": "N/mm",
+          "symbol": "F_w/L_h",
+          "symbol_latex": "F_{\\mathrm{w/L_h}}"
+        },
+        {
+          "name": "haunch_angle",
+          "description": "Angle between haunch flange and end plate. At least 45 degrees.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "haunch_slope_length",
+          "description": "Length of the haunch flange.",
+          "unit": "mm",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_c = M_j/z, F_c,Rd = 1.4·b_h·t_h·f_y/γ_M0",
+          "latex": "F_c = \\frac{M_j}{z} \\le F_{c,Rd} = \\frac{1.4 b_h t_h f_y}{\\gamma_{M0}}"
+        },
+        {
+          "text": "F = min(M_s/h; b_f·t_f·f_y)",
+          "latex": "F = \\min \\left( \\frac{M_s}{h};\\ b_f t_f f_y \\right)"
+        },
+        {
+          "text": "F_h = F·min(A_h/(A_h + A_f); 0.5), A_h = b_h·t_h, A_f = b_f·t_f",
+          "latex": "F_h = F \\min \\left( \\frac{A_h}{A_h + A_f};\\ 0.5 \\right)"
+        },
+        {
+          "text": "F_t = F_h·h_h/L_h",
+          "latex": "F_t = F_h \\frac{h_h}{L_h}"
+        },
+        {
+          "text": "V_c,Rd = (h − 2·t_f)·t_w·f_y/(√(3)·γ_M0) when not entered",
+          "latex": "V_{c,Rd} = \\frac{(h - 2 t_f) t_w f_y}{\\sqrt{3} \\gamma_{M0}}"
+        },
+        {
+          "text": "stiffener with a plastic hinge when F_t > 0.10·V_c,Rd",
+          "latex": "F_t > 0.10 V_{c,Rd}: \\ \\text{stiffener at a plastic hinge}"
+        },
+        {
+          "text": "s = t_h",
+          "latex": "s = t_h"
+        },
+        {
+          "text": "F_w = F_c − F_h",
+          "latex": "F_w = F_c - F_h"
+        },
+        {
+          "text": "tan θ = L_h/h_h, θ ≥ 45°",
+          "latex": "\\tan \\theta = \\frac{L_h}{h_h}, \\quad \\theta \\ge 45^\\circ"
+        }
+      ],
+      "assumptions": [
+        "The force F_h is taken along the beam, and the haunch flange follows its slope, so the force across the beam is F_h·h_h/L_h.",
+        "At the end plate all compression is in the haunch flange and the web next to it. The beam flange above the haunch carries none."
+      ],
+      "limitations": [
+        "The bolts, the end plate, the column web and its stiffeners need the other steps of the joint design.",
+        "The beam web needs its own check for the transverse force, with a bearing length from a weld leg equal to the haunch flange thickness.",
+        "Lateral stability of the haunched length is not included.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "SCI P398, Joints in steel construction: Moment-resisting joints to Eurocode 3",
+          "license_status": "method_cited",
+          "publisher": "The Steel Construction Institute",
+          "section": "Step 2 and step 8, haunched connections",
+          "url": "https://www.steelconstruction.info/upload/Wiki-Files/5/5d/SCI_P398.pdf",
+          "note": "Haunch geometry, force at the sharp end, stiffeners and welds. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-6106",
+        "mechanical/G-6105",
+        "mechanical/G-7207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "haunched connection",
+        "eaves haunch design",
+        "portal frame haunch",
+        "apex haunch",
+        "haunch flange force",
+        "SCI P398 haunch",
+        "SCI P399 haunch",
+        "haunch sharp end weld",
+        "加腋节点",
+        "门式刚架 檐口 加腋",
+        "屋脊节点 加腋",
+        "加腋 翼缘 受力",
+        "梁端加腋"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6110-haunched-joint",
+      "guidance": "Use this for the haunch below a rafter at the eaves or for a haunched floor beam. Take the moments from the frame analysis at the end plate and at the end of the haunch. The result gives the forces for the haunch flange, the welds and the web of the beam. Check the bolts with the end plate method, for example mechanical/G-6106. It is part of the hosted service.",
+      "updated": "2026-12-23T15:35:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "74c674ea9897d783",
+      "featured_case": "G-6110-V1",
+      "featured_cases": [
+        {
+          "id": "G-6110-V1",
+          "title": "Eaves haunch cut from the same section as the rafter",
+          "kind": "hand_calculation",
+          "source": "Force triangle at the sharp end and moment over lever arm, worked in another order of steps. Method of SCI P398, steps 2 and 8.",
+          "inputs": {
+            "beam_depth": "457.0 mm",
+            "flange_width": "190.0 mm",
+            "flange_thickness": "14.5 mm",
+            "web_thickness": "9.0 mm",
+            "haunch_flange_width": "190.0 mm",
+            "haunch_flange_thickness": "14.5 mm",
+            "haunch_web_thickness": "9.0 mm",
+            "haunch_depth": "420.0 mm",
+            "haunch_length": "3000.0 mm",
+            "yield_strength": "355.0 MPa",
+            "column_moment": "880.0 kN*m",
+            "lever_arm": "780.0 mm",
+            "sharp_end_moment": "480.0 kN*m",
+            "bending_resistance": "580.0 kN*m"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flange_use": {
+                "value": 0.823967,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "compression_force": {
+                "value": 1128.21,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "haunch_flange_resistance": {
+                "value": 1369.23,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "sharp_end_use": {
+                "value": 0.827586,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "haunch_flange_force": {
+                "value": 489.012,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "transverse_force": {
+                "value": 68.4617,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "stiffener_ratio": {
+                "value": 0.86715,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "sharp_end_weld_leg": {
+                "value": 14.5,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "web_weld_force": {
+                "value": 639.193,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "web_weld_force_per_length": {
+                "value": 213.064,
+                "unit": "N/mm",
+                "rel_tol": 1e-05
+              },
+              "haunch_angle": {
+                "value": 82.0304,
+                "unit": "deg",
+                "rel_tol": 1e-05
+              },
+              "haunch_slope_length": {
+                "value": 3029.26,
+                "unit": "mm",
                 "rel_tol": 1e-05
               }
             }
@@ -49834,7 +52083,7 @@
       "group": "steel-systems",
       "slug": "g-7206-gb-tapered-column",
       "guidance": "Use this for the column of a portal frame that gets deeper towards the rafter. Describe the rafter up to mid-span when both of its ends are rigid. The result is the effective length factor and the in-plane check. Check the column out of its plane with mechanical/G-7207. It is part of the hosted service.",
-      "updated": "2026-12-23T15:15:25+00:00",
+      "updated": "2026-12-23T15:25:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50472,7 +52721,7 @@
       "group": "steel-systems",
       "slug": "g-7207-gb-tapered-lateral",
       "guidance": "Use this for a tapered rafter or column between two lateral supports. Enter the plates of the section and the moments at both ends. Without axial force the beam rule is used, with axial force the column rule. If only fly braces hold the inner flange, see mechanical/G-7719. It is part of the hosted service.",
-      "updated": "2026-12-23T15:15:25+00:00",
+      "updated": "2026-12-23T15:25:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55447,7 +57696,7 @@
       "group": "steel-composite",
       "slug": "g-7518-sci-web-opening",
       "guidance": "Use this when ducts pass through the web of a composite floor beam. Enter the moment and the shear at the opening. For a row of openings also enter their spacing and the shear between them. The check that governs tells you what to change: Vierendeel bending asks for a shorter opening, the web-post for a larger spacing. It is part of the hosted service.",
-      "updated": "2026-12-23T15:15:25+00:00",
+      "updated": "2026-12-23T15:25:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58688,7 +60937,7 @@
       "group": "steel-systems",
       "slug": "g-8108-sci-floor-response",
       "guidance": "Use this for a regular composite floor when the project asks for a response factor, as in the United Kingdom. Find the frequency first, for example with mechanical/G-8101. Compare R with the limit for the room. If it is above, look at the number of crossings per day. It is part of the hosted service.",
-      "updated": "2026-12-23T15:15:25+00:00",
+      "updated": "2026-12-23T15:25:43+00:00",
       "changes": [
         {
           "version": "1.0.0",

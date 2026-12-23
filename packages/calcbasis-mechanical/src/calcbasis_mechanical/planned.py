@@ -4719,6 +4719,54 @@ _PLANNED = (
         keywords=('SCI P354 response factor', 'floor vibration response factor', 'BS 6472 multiplying factor', 'walking vibration steel floor UK', 'modal mass composite floor', 'vibration dose value floor', 'VDV crossings', '楼盖振动 响应系数', '英国法 楼板振动 SCI P354', '人行振动 模态质量'),
         related=('mechanical/G-8101', 'mechanical/G-8102', 'mechanical/G-8106'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-6104',
+        name='Extended moment end plate, four or eight tension bolts',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength of an extended end-plate moment connection by yield lines, with thick and thin plates, bolt prying and the column flange, for four bolts, four bolts with a stiffener and eight bolts with a stiffener.'
+        ),
+        methods=('Sumner (2003), extended end plates, and Borgsmiller (1995)',),
+        keywords=('end-plate moment connection', 'moment end plate', '端板连接 美标', 'AISC end plate', 'extended end plate', 'four bolt extended end plate 4E', 'eight bolt extended stiffened 8ES', 'thick plate thin plate end plate', 'bolt prying moment end plate', 'AISC Design Guide 4', 'column flange bending end plate', '外伸端板 抗弯连接', '端板厚度 屈服线', '厚板法 薄板法 端板', '八栓 外伸端板'),
+        related=('mechanical/G-6105', 'mechanical/G-6108', 'mechanical/G-6102', 'mechanical/G-6103'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6105',
+        name='Flush and multiple row extended moment end plates',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength of a flush end plate with two, four or six tension bolts, and of an extended end plate with one outer row and two or three inner rows, by yield lines with bolt prying.'
+        ),
+        methods=('Borgsmiller (1995), simplified method for moment end plates',),
+        keywords=('end-plate moment connection', 'moment end plate', '端板连接 美标', 'AISC end plate', 'flush end plate', 'flush moment end plate two bolt', 'multiple row extended end plate', 'MRE 1/3 end plate', 'AISC Design Guide 16', 'metal building end plate connection', 'end plate thickness yield line', '平齐端板 抗弯', '多排螺栓 外伸端板', '门式刚架 端板 美标', '平端板 撬力'),
+        related=('mechanical/G-6104', 'mechanical/G-6109', 'mechanical/G-6110'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6108',
+        name='Seismic moment joints: reduced beam section and WUF-W (FEMA-350)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Capacity design of a fully restrained seismic beam-to-column joint: moment and shear at the plastic hinge, at the column face and at the column centre, cut of the reduced beam section, panel zone and continuity plates, FEMA-350 sections 3.2 to 3.5.'
+        ),
+        methods=('FEMA-350, sections 3.2 to 3.5',),
+        keywords=('reduced beam section connection', 'RBS dogbone', 'WUF-W connection', 'prequalified seismic moment connection', 'AISC 358', 'FEMA 350', 'special moment frame joint', 'probable plastic moment at hinge', 'panel zone doubler plate seismic', 'continuity plate requirement', '狗骨式节点', '骨形连接', '抗震 梁柱刚接 预认证', '梁端塑性铰 弯矩', '翼缘削弱型节点'),
+        related=('mechanical/G-6103', 'mechanical/G-6104', 'mechanical/G-8303'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6110',
+        name='Haunched moment joint: haunch flange, sharp end and welds (SCI P398)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Forces in the haunch of a bolted eaves, apex or beam-to-column joint: compression at the column, force at the sharp end, transverse force on the beam web, stiffeners and welds, SCI P398 step 8.'
+        ),
+        methods=('SCI P398, step 8',),
+        keywords=('haunched connection', 'eaves haunch design', 'portal frame haunch', 'apex haunch', 'haunch flange force', 'SCI P398 haunch', 'SCI P399 haunch', 'haunch sharp end weld', '加腋节点', '门式刚架 檐口 加腋', '屋脊节点 加腋', '加腋 翼缘 受力', '梁端加腋'),
+        related=('mechanical/G-6106', 'mechanical/G-6105', 'mechanical/G-7207'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
