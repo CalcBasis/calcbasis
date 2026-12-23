@@ -59,7 +59,13 @@ const catalog = catalogJson as unknown as {
   groups: Record<string, { name: string; description: string }>;
   calculations: Calculation[];
 };
-const generated = generatedJson as unknown as { calculations: Record<string, Generated>; errata: Erratum[] };
+/** The engine's notice on a calculation that follows an old edition of a standard (calcbasis/editions.py). */
+export interface EditionNotice {
+  status: 'superseded' | 'partly_superseded' | 'transition';
+  message: string;
+  editions: { cited: string; current: string | null; status: 'superseded' | 'transition'; source: string; checked: string }[];
+}
+const generated = generatedJson as unknown as { calculations: Record<string, Generated>; editions: Record<string, EditionNotice>; errata: Erratum[] };
 
 const closed = Object.fromEntries((closedJson as unknown as { calculations: Calculation[] }).calculations.map((c) => [c.id, c]));
 /** Catalog entries; a closed-source calculation is completed with its exported public description where there is one. */
@@ -119,6 +125,9 @@ export const shortId = (c: Calculation) => c.id.split('/')[1];
 export const isOpen = (c: Calculation) => c.availability === 'available';
 export const byId = (id: string) => calculations.find((c) => c.id === id);
 export const generatedFor = (c: Calculation) => generated.calculations[c.id];
+export const editionNotice = (c: Calculation): EditionNotice | undefined => generated.editions[c.id];
+/** Label of a calculation that follows a replaced or withdrawn edition, shown wherever it is listed. */
+export const oldEdition = (c: Calculation): string | undefined => ({ superseded: 'Old edition', partly_superseded: 'Partly old edition', transition: undefined })[editionNotice(c)?.status ?? 'transition'];
 export const groupUrl = (domain: string, group: string) => `/calculations/${domain}/${group}/`;
 /** Open calculations have a page; closed ones have a read-only page once their public description is exported. */
 export const hasPage = (c: Calculation) => isOpen(c) || !!closed[c.id];

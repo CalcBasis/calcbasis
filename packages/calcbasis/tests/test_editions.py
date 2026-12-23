@@ -1,0 +1,115 @@
+"""The notice on calculations that follow an old edition of a standard."""
+
+import re
+
+import pytest
+from calcbasis import editions
+from calcbasis.model import LazyCalculation, PlannedCalculation, Source
+
+
+def cite(*titles, note=None, year=None):
+    return [Source(title=t, license_status="method_cited", note=note, year=year) for t in titles]
+
+
+@pytest.mark.parametrize(
+    ("title", "note", "cited", "current"),
+    [
+        ("ASCE 7-02, Minimum Design Loads for Buildings and Other Structures", None, "ASCE 7-02", "ASCE/SEI 7-22"),
+        ("GB 50018-2002, clause 5.2.2", None, "GB 50018-2002", "GB/T 50018-2025"),
+        ("GB 150.3-2011, clause 5", None, "GB/T 150-2011", "GB/T 150-2024"),
+        ("ISO 9083:2001, Calculation of load capacity", None, "ISO 9083:2001", None),
+        (
+            "ANSI/AISC 360, section E3",
+            "Checked against the text of ANSI/AISC 360-16 (July 7, 2016); the 2022 edition was not read.",
+            "ANSI/AISC 360-16",
+            "ANSI/AISC 360-22",
+        ),
+    ],
+)
+def test_superseded(title, note, cited, current):
+    notice = editions.source_notice(cite(title, note=note))
+    assert notice["status"] == "superseded" and notice["reference_only"] is True
+    assert [(e["cited"], e["current"]) for e in notice["editions"]] == [(cited, current)]
+    assert notice["message"].startswith("This calculation follows an old edition")
+    assert "reference only" in notice["message"]
+    assert cited in editions.short_notice(cite(title, note=note))
+
+
+@pytest.mark.parametrize(
+    "titles",
+    [
+        ("ASCE/SEI 7-22, chapter 26",),
+        ("ASCE 7-02, chapter 6", "ASCE/SEI 7-22, chapter 26"),  # compares the two
+        ("Spring design (after GB 150.1-2011)",),  # an aside, not the method
+        ("ISO 281:2007",),
+        ("ISO 15:19811",),
+        ("EN 1993-1-8:2024",),
+        ("Roark's Formulas for Stress and Strain",),
+    ],
+)
+def test_not_marked(titles):
+    assert editions.source_notice(cite(*titles)) is None
+    assert editions.short_notice(cite(*titles)) is None
+
+
+def test_a_textbook_next_to_the_old_edition_does_not_soften_the_notice():
+    notice = editions.source_notice(cite("ISO 286-1:1988, table 1", "Shigley's Mechanical Engineering Design"))
+    assert notice["status"] == "superseded" and notice["reference_only"] is True
+
+
+def test_one_old_standard_among_others():
+    notice = editions.source_notice(cite("ASCE 7-02, table C3-1", "GB 50009-2012, appendix A"))
+    assert notice["status"] == "partly_superseded" and notice["reference_only"] is False
+    assert notice["message"].startswith("Part of this calculation follows an old edition")
+
+
+def test_first_generation_eurocode_is_not_reference_only():
+    sources = cite("EN 1993-1-1:2005, clause 6.3")
+    notice = editions.source_notice(sources)
+    assert notice["status"] == "transition" and notice["reference_only"] is False
+    assert "30 March 2028" in notice["message"]
+    assert editions.short_notice(sources) is None
+
+
+def test_hosted_and_lazy_entries_carry_the_line():
+    planned = PlannedCalculation("x/A", "A", "closed", "s", methods=("ASCE 7-02, 6.5",), availability="hosted")
+    assert "ASCE 7-02" in planned.old_edition
+    assert LazyCalculation("x/B", "B", "1.0.0", "open", "s", "m").old_edition is None
+
+
+def test_entries_are_complete():
+    cited = [e.cited for e in editions.EDITIONS]
+    assert len(cited) == len(set(cited))
+    for e in editions.EDITIONS:
+        re.compile(e.pattern)
+        assert e.url.startswith("https://") and re.fullmatch(r"\d{4}-\d\d-\d\d", e.checked)
+        # The replacement must not itself be listed as an old edition.
+        assert not e.current or not editions.cited_editions([e.current])[0], e.cited
+
+
+def test_search_describe_and_run_say_so():
+    from calcbasis import api
+    from calcbasis.model import Calculation, Output
+    from calcbasis.registry import Registry
+
+    registry = Registry()
+    for short, title in (("OLD", "ASCE 7-02, 2.3"), ("NEW", "ASCE/SEI 7-22, 2.3")):
+        registry.register(
+            Calculation(
+                id=f"x/{short}",
+                name=f"{short} load",
+                version="1.0.0",
+                summary="A load.",
+                inputs=(),
+                outputs=(Output("load", "kN", "The load."),),
+                formula=lambda values, ctx: {"load": 1.0},
+                sources=(Source(title, "method_cited"),),
+            )
+        )
+    for call in (api.describe_calculation, api.run_calculation):
+        old = call("x/OLD", registry=registry)
+        assert old["status"] == "ok" and old["edition_notice"]["reference_only"] is True
+        assert "edition_notice" not in call("x/NEW", registry=registry)
+    found = {c["id"]: c for c in api.search_calculations("load", registry=registry)["calculations"]}
+    assert found["x/OLD"]["old_edition"].startswith("Old edition, reference only: ASCE 7-02")
+    assert "old_edition" not in found["x/NEW"]
