@@ -1,0 +1,532 @@
+calculation: mechanical/M-3206
+cases:
+- id: M-3206-P1
+  title: Bearing 6205, thermal limiting speed of a commercial program
+  kind: published
+  source: 'Parker 2023, page 33: 24 535.8 rpm with f_0 = 1, f_1 = 0.000199, 0.39 kN and 0.07257 kW of heat (0.4·10⁻⁶
+    kW/(mm²·K), 50 K).'
+  inputs:
+    bore:
+      value: 25
+      unit: mm
+    outside_diameter:
+      value: 52
+      unit: mm
+    width:
+      value: 15
+      unit: mm
+    load:
+      value: 0.39
+      unit: kN
+    viscosity:
+      value: 12
+      unit: mm**2/s
+    load_factor:
+      value: 0.000199
+      unit: '1'
+    heat_transfer:
+      value: 400
+      unit: W/(m**2*K)
+    base_factor:
+      value: 1
+      unit: '1'
+    reference_speed:
+      value: 16558.3839
+      unit: rpm
+  expect:
+    results:
+      permissible_speed:
+        value: 24535.8
+        unit: rpm
+        rel_tol: 1.0e-05
+      total_heat_flow:
+        value: 72.57
+        unit: W
+        rel_tol: 0.0001
+      speed_ratio:
+        value: 1.48
+        unit: '1'
+        rel_tol: 0.002
+- id: M-3206-P2
+  title: The same bearing with f_0 = 2
+  kind: published
+  source: 'Parker 2023, page 33: thermal reference speed 16 558.38 rpm in the same program run.'
+  inputs:
+    bore:
+      value: 25
+      unit: mm
+    outside_diameter:
+      value: 52
+      unit: mm
+    width:
+      value: 15
+      unit: mm
+    load:
+      value: 0.39
+      unit: kN
+    viscosity:
+      value: 12
+      unit: mm**2/s
+    load_factor:
+      value: 0.000199
+      unit: '1'
+    heat_transfer:
+      value: 400
+      unit: W/(m**2*K)
+    base_factor:
+      value: 2
+      unit: '1'
+  expect:
+    results:
+      permissible_speed:
+        value: 16558.3839
+        unit: rpm
+        rel_tol: 1.0e-05
+- id: M-3206-P3
+  title: Bearing 6207 with 2.5 kN and an oil of 27 mm²/s
+  kind: published
+  source: 'Axomek guide: K_L 1.551, K_P 0.577, f_n 0.5967, by the closed formula 0.5950, 6173 rpm; 31.8 W at 2900
+    rpm.'
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    load:
+      value: 2.5
+      unit: kN
+    viscosity:
+      value: 27
+      unit: mm**2/s
+    reference_speed:
+      value: 10345
+      unit: rpm
+    speed:
+      value: 2900
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      permissible_speed:
+        value: 6173.0
+        unit: rpm
+        rel_tol: 0.0003
+      lubricant_parameter:
+        value: 1.551
+        unit: '1'
+        rel_tol: 0.0005
+      load_parameter:
+        value: 0.577
+        unit: '1'
+        rel_tol: 0.001
+      speed_ratio:
+        value: 0.5967
+        unit: '1'
+        rel_tol: 0.0003
+      speed_ratio_by_formula:
+        value: 0.595
+        unit: '1'
+        rel_tol: 0.0003
+      friction_power:
+        value: 31.8
+        unit: W
+        rel_tol: 0.0002
+      load_factor_used:
+        value: 0.000364
+        unit: '1'
+        rel_tol: 0.001
+- id: M-3206-P4
+  title: The same bearing with run-in grease
+  kind: published
+  source: 'Axomek guide: 8301 rpm with f_0 = 1.'
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    load:
+      value: 2.5
+      unit: kN
+    viscosity:
+      value: 27
+      unit: mm**2/s
+    base_factor:
+      value: 1
+      unit: '1'
+  expect:
+    results:
+      permissible_speed:
+        value: 8301.0
+        unit: rpm
+        rel_tol: 0.0003
+- id: M-3206-P5
+  title: Heat flows of a 6205 with cooling oil
+  kind: published
+  source: 'Parker 2023, pages 31 and 32: 0.054 kW through the seats, 0.336 kW by 0.25 L/min of oil, 0.39 kW together;
+    K_L = 0.12.'
+  inputs:
+    bore:
+      value: 25
+      unit: mm
+    outside_diameter:
+      value: 52
+      unit: mm
+    width:
+      value: 15
+      unit: mm
+    load:
+      value: 0.39
+      unit: kN
+    viscosity:
+      value: 12
+      unit: mm**2/s
+    load_factor:
+      value: 0.00023
+      unit: '1'
+    heat_transfer:
+      value: 320
+      unit: W/(m**2*K)
+    base_factor:
+      value: 2
+      unit: '1'
+    bearing_temperature:
+      value: 70
+      unit: degC
+    ambient_temperature:
+      value: 23
+      unit: degC
+    oil_flow:
+      value: 0.25
+      unit: L/min
+    oil_temperature_rise:
+      value: 47
+      unit: delta_degC
+    reference_speed:
+      value: 13300
+      unit: rpm
+  expect:
+    results:
+      heat_through_seats:
+        value: 54.0
+        unit: W
+        rel_tol: 0.012
+      heat_by_oil:
+        value: 336.0
+        unit: W
+        rel_tol: 0.0005
+      total_heat_flow:
+        value: 390.0
+        unit: W
+        rel_tol: 0.002
+      lubricant_parameter:
+        value: 0.12
+        unit: '1'
+        rel_tol: 0.003
+      load_parameter:
+        value: 0.0123
+        unit: '1'
+        rel_tol: 0.008
+- id: M-3206-H1
+  title: Large roller bearing with cooling oil and a hot shaft
+  kind: hand_calculation
+  source: Heat transfer above 50 000 mm² from the reference heat flow density, 4 L/min of oil and 600 W from outside.
+    Balance solved by bisection.
+  inputs:
+    bore:
+      value: 200
+      unit: mm
+    outside_diameter:
+      value: 360
+      unit: mm
+    width:
+      value: 98
+      unit: mm
+    load:
+      value: 150
+      unit: kN
+    viscosity:
+      value: 18
+      unit: mm**2/s
+    base_factor:
+      value: 3.5
+      unit: '1'
+    load_factor:
+      value: 0.0003
+      unit: '1'
+    bearing_temperature:
+      value: 85
+      unit: degC
+    ambient_temperature:
+      value: 35
+      unit: degC
+    oil_flow:
+      value: 4
+      unit: L/min
+    oil_temperature_rise:
+      value: 15
+      unit: delta_degC
+    external_heat:
+      value: 600
+      unit: W
+  expect:
+    results:
+      permissible_speed:
+        value: 1444.87002
+        unit: rpm
+        rel_tol: 1.0e-06
+      total_heat_flow:
+        value: 2926.93144
+        unit: W
+        rel_tol: 1.0e-06
+      heat_transfer_used:
+        value: 210.071931
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      heat_by_oil:
+        value: 1716.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3206-H2
+  title: The same bearing too fast
+  kind: hand_calculation
+  source: '2000 rpm: friction power from both torques.'
+  inputs:
+    bore:
+      value: 200
+      unit: mm
+    outside_diameter:
+      value: 360
+      unit: mm
+    width:
+      value: 98
+      unit: mm
+    load:
+      value: 150
+      unit: kN
+    viscosity:
+      value: 18
+      unit: mm**2/s
+    base_factor:
+      value: 3.5
+      unit: '1'
+    load_factor:
+      value: 0.0003
+      unit: '1'
+    bearing_temperature:
+      value: 85
+      unit: degC
+    ambient_temperature:
+      value: 35
+      unit: degC
+    oil_flow:
+      value: 4
+      unit: L/min
+    oil_temperature_rise:
+      value: 15
+      unit: delta_degC
+    external_heat:
+      value: 600
+      unit: W
+    speed:
+      value: 2000
+      unit: rpm
+  expect:
+    warnings:
+    - too_fast
+    results:
+      friction_power:
+        value: 4393.36665
+        unit: W
+        rel_tol: 1.0e-06
+      speed_utilization:
+        value: 1.38420755
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3206-X1
+  title: Cooling from outside instead of oil
+  kind: cross_check
+  source: 1716 W carried away by the oil or by an outside cooler give the same speed.
+  inputs:
+    bore:
+      value: 200
+      unit: mm
+    outside_diameter:
+      value: 360
+      unit: mm
+    width:
+      value: 98
+      unit: mm
+    load:
+      value: 150
+      unit: kN
+    viscosity:
+      value: 18
+      unit: mm**2/s
+    base_factor:
+      value: 3.5
+      unit: '1'
+    load_factor:
+      value: 0.0003
+      unit: '1'
+    bearing_temperature:
+      value: 85
+      unit: degC
+    ambient_temperature:
+      value: 35
+      unit: degC
+    external_heat:
+      value: -1116
+      unit: W
+  expect:
+    results:
+      permissible_speed:
+        value: 1444.87002
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-3206-X2
+  title: Reference conditions
+  kind: cross_check
+  source: With 5 % of the static rating, 12 mm²/s and 50 K the speed is that of mechanical/M-3205.
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    load:
+      value: 0.765
+      unit: kN
+    viscosity:
+      value: 12
+      unit: mm**2/s
+  expect:
+    results:
+      permissible_speed:
+        value: 10341.1822
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-3206-R1
+  title: Bearing not hotter than the room
+  kind: reject
+  source: No heat can leave.
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    load:
+      value: 2.5
+      unit: kN
+    viscosity:
+      value: 27
+      unit: mm**2/s
+    ambient_temperature:
+      value: 80
+      unit: degC
+  expect_error: out_of_scope
+- id: M-3206-R2
+  title: Too much heat from outside
+  kind: reject
+  source: The heat from outside is larger than the cooling.
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    load:
+      value: 2.5
+      unit: kN
+    viscosity:
+      value: 27
+      unit: mm**2/s
+    external_heat:
+      value: 200
+      unit: W
+  expect_error: out_of_scope
+- id: M-3206-R3
+  title: No value for f_1
+  kind: reject
+  source: Neither f_1 nor the static load rating is given.
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    load:
+      value: 2.5
+      unit: kN
+    viscosity:
+      value: 27
+      unit: mm**2/s
+  expect_error: missing_input
+- id: M-3206-R4
+  title: Oil flow without its temperature rise
+  kind: reject
+  source: The heat in the oil needs both.
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    load:
+      value: 2.5
+      unit: kN
+    viscosity:
+      value: 27
+      unit: mm**2/s
+    oil_flow:
+      value: 1
+      unit: L/min
+  expect_error: missing_input

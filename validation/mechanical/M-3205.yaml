@@ -1,0 +1,255 @@
+calculation: mechanical/M-3205
+cases:
+- id: M-3205-P1
+  title: Bearing 6205 with the seat area as printed
+  kind: published
+  source: 'Parker 2022, page 44: 13 300 rpm with an area of 3157.3 mm². The author solved it with a pocket calculator.'
+  inputs:
+    bore:
+      value: 25
+      unit: mm
+    outside_diameter:
+      value: 52
+      unit: mm
+    width:
+      value: 15
+      unit: mm
+    static_load_rating:
+      value: 7.8
+      unit: kN
+    load_factor:
+      value: 0.0002
+      unit: '1'
+    seat_area:
+      value: 3157.3
+      unit: mm**2
+  expect:
+    results:
+      reference_speed:
+        value: 13300.0
+        unit: rpm
+        rel_tol: 0.006
+      reference_load:
+        value: 390.0
+        unit: N
+        rel_tol: 1.0e-06
+      reference_heat_flow:
+        value: 50.52
+        unit: W
+        rel_tol: 0.0002
+- id: M-3205-P2
+  title: Bearing 6205 with the right seat area
+  kind: published
+  source: 'Parker 2023, page 31: 3628.54 mm². Parker 2022, page 43 quotes a reference speed of 14 400 rpm from the
+    maker''s catalogue.'
+  inputs:
+    bore:
+      value: 25
+      unit: mm
+    outside_diameter:
+      value: 52
+      unit: mm
+    width:
+      value: 15
+      unit: mm
+    static_load_rating:
+      value: 7.8
+      unit: kN
+    load_factor:
+      value: 0.0002
+      unit: '1'
+  expect:
+    results:
+      seat_area_used:
+        value: 3628.54
+        unit: mm**2
+        rel_tol: 1.0e-05
+      reference_speed:
+        value: 14400.0
+        unit: rpm
+        rel_tol: 0.002
+- id: M-3205-P3
+  title: Bearing 6207
+  kind: published
+  source: 'Axomek guide: 10 345 rpm, 765 N, 5715 mm² and 91.4 W.'
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+  expect:
+    results:
+      reference_speed:
+        value: 10345.0
+        unit: rpm
+        rel_tol: 0.0005
+      reference_load:
+        value: 765.0
+        unit: N
+        rel_tol: 1.0e-06
+      seat_area_used:
+        value: 5715.0
+        unit: mm**2
+        rel_tol: 0.0001
+      reference_heat_flow:
+        value: 91.4
+        unit: W
+        rel_tol: 0.0004
+      cooling_factor:
+        value: 1.83
+        unit: W/K
+        rel_tol: 0.001
+- id: M-3205-H1
+  title: Large spherical roller bearing
+  kind: hand_calculation
+  source: 'Seat area above 50 000 mm²: the heat flow density falls with the exponent −0.34. Balance solved by bisection.
+    The factors are example values.'
+  inputs:
+    bore:
+      value: 200
+      unit: mm
+    outside_diameter:
+      value: 360
+      unit: mm
+    width:
+      value: 98
+      unit: mm
+    static_load_rating:
+      value: 2370
+      unit: kN
+    base_factor:
+      value: 3.5
+      unit: '1'
+    load_factor:
+      value: 0.0003
+      unit: '1'
+  expect:
+    results:
+      reference_speed:
+        value: 1193.78903
+        unit: rpm
+        rel_tol: 1.0e-06
+      heat_flow_density:
+        value: 0.0105035966
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      seat_area_used:
+        value: 172410.605
+        unit: mm**2
+        rel_tol: 1.0e-06
+      speed_factor:
+        value: 0.334260927
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3205-H2
+  title: Bearing of the 63 series
+  kind: hand_calculation
+  source: Both torques times the speed give the heat flow again.
+  inputs:
+    bore:
+      value: 50
+      unit: mm
+    outside_diameter:
+      value: 110
+      unit: mm
+    width:
+      value: 27
+      unit: mm
+    static_load_rating:
+      value: 38.5
+      unit: kN
+    base_factor:
+      value: 2.3
+      unit: '1'
+  expect:
+    results:
+      reference_speed:
+        value: 7657.5833
+        unit: rpm
+        rel_tol: 1.0e-06
+      torque_without_load:
+        value: 0.239798492
+        unit: N*m
+        rel_tol: 1.0e-06
+      torque_from_load:
+        value: 0.0309919022
+        unit: N*m
+        rel_tol: 1.0e-06
+      load_factor_used:
+        value: 0.000201246118
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3205-B1
+  title: Seat area exactly 50 000 mm²
+  kind: boundary
+  source: Both branches of the heat flow density give 0.016 W/mm².
+  inputs:
+    bore:
+      value: 35
+      unit: mm
+    outside_diameter:
+      value: 72
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+    seat_area:
+      value: 50000
+      unit: mm**2
+  expect:
+    results:
+      heat_flow_density:
+        value: 0.016
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      reference_heat_flow:
+        value: 800.0
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3205-R1
+  title: Outside diameter smaller than the bore
+  kind: reject
+  source: Mixed up diameters.
+  inputs:
+    bore:
+      value: 72
+      unit: mm
+    outside_diameter:
+      value: 35
+      unit: mm
+    width:
+      value: 17
+      unit: mm
+    static_load_rating:
+      value: 15.3
+      unit: kN
+  expect_error: invalid_value
+- id: M-3205-R2
+  title: Bore above 1000 mm
+  kind: reject
+  source: The method ends at a bore of 1000 mm.
+  inputs:
+    bore:
+      value: 1060
+      unit: mm
+    outside_diameter:
+      value: 1400
+      unit: mm
+    width:
+      value: 250
+      unit: mm
+    static_load_rating:
+      value: 30000
+      unit: kN
+  expect_error: out_of_scope

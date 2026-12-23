@@ -1,0 +1,372 @@
+calculation: mechanical/M-3121
+cases:
+- id: M-3121-P1
+  title: FCR-30 on a track of 50 HRC
+  kind: published
+  source: 'NSK, table 7: coefficient 1.9 at 50 HRC. 1.9·7800 N = 14 820 N.'
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    track_hardness: 50
+  expect:
+    no_warnings: true
+    results:
+      allowed_track_load:
+        value: 14820.0
+        unit: N
+        rel_tol: 1.0e-06
+      track_utilization:
+        value: 0.20242915
+        unit: '1'
+        rel_tol: 1.0e-06
+      roller_utilization:
+        value: 0.324324324
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3121-P2
+  title: Soft track
+  kind: published
+  source: 'NSK, table 7: coefficient 0.4 at 20 HRC.'
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    track_hardness: 20
+  expect:
+    no_warnings: true
+    results:
+      allowed_track_load:
+        value: 3120.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-3121-H1
+  title: Life at 1.5 m/s with shock
+  kind: hand_calculation
+  source: 3.6 kN with the shock factor. Life from (C_r/F)^(10/3), distance from the circumference, Hertz pressure
+    on a flat track over 12 mm.
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    shock_factor:
+      value: 1.2
+      unit: '1'
+    travel_speed:
+      value: 1.5
+      unit: m/s
+    contact_length:
+      value: 12
+      unit: mm
+  expect:
+    results:
+      design_load:
+        value: 3600.0
+        unit: N
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 63.390626
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_distance:
+        value: 5974.42575
+        unit: km
+        rel_tol: 1.0e-06
+      outer_ring_speed:
+        value: 954.929659
+        unit: rpm
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 1106.37514
+        unit: h
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 848.86373
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3121-X1
+  title: Speed of the ring instead of the track speed
+  kind: cross_check
+  source: The same life from the speed in rpm.
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    shock_factor:
+      value: 1.2
+      unit: '1'
+    speed:
+      value: 954.929658551
+      unit: rpm
+  expect:
+    results:
+      life_hours:
+        value: 1106.37514
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3121-X2
+  title: Pressure on a cam of 80 mm radius
+  kind: cross_check
+  source: Half contact width b = √[4·F/(L_w·π·E_r·Σk)], then p_0 = 2·F/(π·b·L_w).
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    shock_factor:
+      value: 1.2
+      unit: '1'
+    contact_length:
+      value: 12
+      unit: mm
+    track_radius:
+      value: 80
+      unit: mm
+  expect:
+    results:
+      contact_pressure:
+        value: 925.027804
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-3121-H2
+  title: Hardness between the lines
+  kind: hand_calculation
+  source: 'At 42 HRC: 1 + 2/5·0.4 = 1.16. For 9 kN the coefficient 9000/7800 needs 40 + (1.153846 − 1)/0.4·5 HRC.'
+  inputs:
+    load:
+      value: 9
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    track_hardness: 42
+  expect:
+    no_warnings: true
+    results:
+      allowed_track_load:
+        value: 9048.0
+        unit: N
+        rel_tol: 1.0e-06
+      required_hardness:
+        value: 41.9230769
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3121-B1
+  title: Load equal to the track load
+  kind: boundary
+  source: At 40 HRC the coefficient is 1.
+  inputs:
+    load:
+      value: 7.8
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      track_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_hardness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3121-H3
+  title: Everything overloaded
+  kind: hand_calculation
+  source: 12 kN is above 9250 N and above 7800 N. 9000 rpm is above the limiting speed.
+  inputs:
+    load:
+      value: 12
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    speed:
+      value: 9000
+      unit: rpm
+    limiting_speed:
+      value: 8000
+      unit: rpm
+  expect:
+    warnings:
+    - roller_overloaded
+    - track_overloaded
+    - over_speed
+    results:
+      roller_utilization:
+        value: 1.2972973
+        unit: '1'
+        rel_tol: 1.0e-06
+      track_utilization:
+        value: 1.53846154
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3121-H4
+  title: Harder than the table
+  kind: hand_calculation
+  source: Above 58 HRC the coefficient stays at 3.2.
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    track_hardness: 62
+  expect:
+    results:
+      allowed_track_load:
+        value: 24960.0
+        unit: N
+        rel_tol: 1.0e-06
+      required_hardness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3121-R1
+  title: Track softer than the table
+  kind: reject
+  source: The table starts at 20 HRC.
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    track_hardness: 15
+  expect_error: out_of_scope
+- id: M-3121-R2
+  title: Two speeds
+  kind: reject
+  source: Speed and travel speed exclude each other.
+  inputs:
+    load:
+      value: 3
+      unit: kN
+    roller_diameter:
+      value: 30
+      unit: mm
+    dynamic_load_rating:
+      value: 12.5
+      unit: kN
+    maximum_load:
+      value: 9250
+      unit: N
+    track_load_rating:
+      value: 7800
+      unit: N
+    speed:
+      value: 100
+      unit: rpm
+    travel_speed:
+      value: 1
+      unit: m/s
+  expect_error: conflicting_inputs

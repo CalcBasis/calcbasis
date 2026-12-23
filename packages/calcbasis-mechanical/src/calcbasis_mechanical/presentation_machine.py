@@ -204,6 +204,24 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "A_lim": r"A_{lim}",
+    "C_0r": r"C_{0r}",
+    "F_40": r"F_{40}",
+    "F_add": r"F_{add}",
+    "F_min": r"F_{min}",
+    "HRC_req": r"HRC_{req}",
+    "N_max": r"N_{max}",
+    "P_1r": r"P_{1r}",
+    "P_low": r"P_{low}",
+    "f_0r": r"f_{0r}",
+    "f_1r": r"f_{1r}",
+    "n_hs": r"n_{hs}",
+    "n_lim": r"n_{lim}",
+    "n_θ": r"n_{\theta}",
+    "n_θr": r"n_{\theta r}",
+    "s_10": r"s_{10}",
+    "Δθ_L": r"\Delta \theta_L",
+    "θ_A": r"\theta_A",
     "C_ch": r"C_{ch}",
     "P_ch": r"P_{ch}",
     "d_sh": r"d_{sh}",
@@ -673,6 +691,24 @@ MACHINE = {
             "other round flange take the bolt group calculations. It is part of the hosted service."
         ),
     },
+    "mechanical/M-3121": {
+        "group": "rolling-bearings",
+        "slug": "m-3121-track-roller-check",
+        "featured_case": "M-3121-H1",
+        "guidance": (
+            "Use this for a roller that runs on a rail or follows a cam. Three things can fail: the roller "
+            "with its stud, the track, and the bearing after many turns. Take the ratings from the catalogue "
+            "of the maker. A soft track is often the weak spot. If the track load is too high, harden the "
+            "track or take a larger roller."
+        ),
+        "formulas_latex": [
+            r"F = f_w P, \quad F \le P_{max}",
+            r"F \le F_t = f_H F_{40}, \quad f_H \text{ from the hardness of the track}",
+            r"L_{10} = \left(\frac{C_r}{F}\right)^{10/3} \text{ in } 10^6 \text{ turns}, \quad s_{10} = \pi D L_{10}",
+            r"n = \frac{v}{\pi D}, \quad L_{10h} = \frac{10^6 L_{10}}{60 \, n}",
+            r"p_0 = \sqrt{\frac{F E_r}{\pi L_w} \left(\frac{2}{D} + \frac{1}{R_t}\right)}, \quad E_r = \frac{E}{2 (1 - \nu^2)}",
+        ],
+    },
     "mechanical/M-3411": {
         "group": "plain-bearings",
         "slug": "m-3411-thick-walled-bush",
@@ -906,6 +942,24 @@ MACHINE = {
             "mechanical/M-2108. For the load zone under a radial load alone mechanical/M-3113 is enough. It "
             "is part of the hosted service."
         ),
+    },
+    "mechanical/M-3116": {
+        "group": "rolling-bearings",
+        "slug": "m-3116-bearing-minimum-load",
+        "featured_case": "M-3116-H1",
+        "guidance": (
+            "Use this when a bearing runs fast with little load. Then the balls or rollers can slide instead "
+            "of roll, and the raceways get smeared. Put in the lowest load of the whole duty, not the usual "
+            "one. If the load is too small, press the bearing with a spring, or take a smaller bearing. The "
+            "value of the maker of your bearing comes first."
+        ),
+        "formulas_latex": [
+            r"F_{min} = \frac{C_0}{100} \quad \text{(ball bearings, spherical roller bearings)}",
+            r"F_{min} = \frac{C_0}{60} \quad \text{(cylindrical, needle, tapered roller bearings)}",
+            r"F_{min} = \max\left[\frac{C_0}{100} \left(\frac{n}{N_{max}}\right)^2, \; \frac{C_0}{1000}\right] \quad \text{(thrust ball bearings)}",
+            r"F_{min} = \frac{C_0}{1000} \quad \text{(spherical thrust roller bearings)}",
+            r"F_C = 0.01 \, C \text{ (radial ball bearings)}, \quad F_C = 0.02 \, C \text{ (radial roller bearings)}",
+        ],
     },
     "mechanical/M-3310": {
         "group": "plain-bearings",
@@ -3993,6 +4047,64 @@ MACHINE = {
             r"M_{rr} = \varphi_{ish} \varphi_{rs} G_{rr} (n \nu)^{0.6}, \quad M_{sl} = G_{sl} \mu_{sl}",
             r"M = M_{rr} + M_{sl} + M_{seal}, \quad P_R = \frac{2 \pi n}{60} M, \quad M_{start} = 0.15 G_{sl} + M_{seal}",
             r"\mu = \frac{2 M}{d \sqrt{F_r^2 + F_a^2}}, \quad \mu_{EHL} = 0.05 \text{ mineral}, 0.04 \text{ synthetic}, 0.1 \text{ fluid}",
+        ],
+    },
+    "mechanical/M-3205": {
+        "group": "rolling-bearings",
+        "slug": "m-3205-thermal-reference-speed",
+        "featured_case": "M-3205-P3",
+        "guidance": (
+            "Use this to compare bearings by speed. It gives the speed at which the bearing warms up to 70 °C "
+            "with a light load and thin oil. The factor for oil friction comes from the catalogue. Do not use "
+            "this speed as the limit of your machine. For your own load, oil and cooling, go on with the "
+            "thermally permissible speed."
+        ),
+        "formulas_latex": [
+            r"\frac{\pi n_{\theta r}}{30000} (M_0 + M_1) = q_r A_r",
+            r"M_0 = 10^{-7} f_{0r} (\nu_r n_{\theta r})^{2/3} d_m^3, \quad \nu_r = 12 \, \text{mm}^2\text{/s}, \quad d_m = \frac{D + d}{2}",
+            r"M_1 = f_{1r} P_{1r} d_m, \quad P_{1r} = 0.05 \, C_{0r}",
+            r"A_r = \pi B (D + d)",
+            r"A_r \le 50000 \, \text{mm}^2: \; q_r = 0.016 \, \text{W/mm}^2",
+            r"A_r > 50000 \, \text{mm}^2: \; q_r = 0.016 \left(\frac{A_r}{50000}\right)^{-0.34}",
+            r"f_{1r} = 0.0009 \left(\frac{P_{1r}}{C_{0r}}\right)^{0.5} \quad \text{(deep groove ball bearings)}",
+        ],
+    },
+    "mechanical/M-3206": {
+        "group": "rolling-bearings",
+        "slug": "m-3206-thermally-permissible-speed",
+        "featured_case": "M-3206-P3",
+        "guidance": (
+            "Use this to see how fast a bearing may turn before it gets too hot. Friction heats it; the "
+            "shaft, the housing and the oil carry the heat away. Put in the thickness of the oil at the "
+            "bearing temperature, not at 40 °C. If the speed is too low, use thinner oil or let oil flow "
+            "through the bearing. The catalogue speed limit holds as well, so check both."
+        ),
+        "formulas_latex": [
+            r"\frac{\pi n_\theta}{30000} \left[10^{-7} f_0 (\nu n_\theta)^{2/3} d_m^3 + f_1 P_1 d_m\right] = \Phi",
+            r"\Phi = \Phi_S + \Phi_L - \Phi_E",
+            r"\Phi_S = k_q A_S (\theta - \theta_A), \quad A_S = \pi B (D + d)",
+            r"\Phi_L = 28.6 \, V_L \, \Delta\theta_L \text{ in W}, \quad V_L \text{ in L/min}",
+            r"K_L f_n^{5/3} + K_P f_n = 1, \quad n_\theta = f_n n_{\theta r}",
+            r"K_L = \frac{\pi n_{\theta r}}{30000} \cdot \frac{10^{-7} f_0 (\nu n_{\theta r})^{2/3} d_m^3}{\Phi}, \quad K_P = \frac{\pi n_{\theta r}}{30000} \cdot \frac{f_1 P_1 d_m}{\Phi}",
+            r"f_{n,a} = \frac{490.77}{1 + 498.78 K_L^{0.599} + 852.88 K_P^{0.963} - 504.5 K_L^{0.055} K_P^{0.832}}",
+            r"f_1 = 0.0009 \left(\frac{P_1}{C_0}\right)^{0.5} \quad \text{(deep groove ball bearings)}",
+        ],
+    },
+    "mechanical/M-3207": {
+        "group": "rolling-bearings",
+        "slug": "m-3207-bearing-limiting-speed",
+        "featured_case": "M-3207-H1",
+        "guidance": (
+            "Use this to check a fast bearing against the speed limit of the catalogue. Take the limit for "
+            "grease or for oil, as you use it. A heavy load or a large axial load lowers the limit. Above it, "
+            "only special cages, closer tolerances and a jet or mist of oil help. The speed factor helps to "
+            "choose the grease."
+        ),
+        "formulas_latex": [
+            r"n \le n_{lim} = f_P f_a N_{max}",
+            r"f_P \text{ from } C/P, \quad f_a \text{ from } F_a/F_r \quad \text{(charts of the maker)}",
+            r"n_{hs} = k_{hs} n_{lim}, \quad k_{hs} = 1.5, \; 2 \text{ or } 2.5 \text{ by kind of bearing}",
+            r"A_m = \frac{n (D + d) / 2}{10^6}, \quad A_d = \frac{n d}{10^6}",
         ],
     },
     "mechanical/M-3208": {
