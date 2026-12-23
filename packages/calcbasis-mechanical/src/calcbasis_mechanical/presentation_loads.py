@@ -945,6 +945,197 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-1101": {
+        "group": "load-basis",
+        "slug": "l-1101-building-material-weights",
+        "guidance": (
+            "Use this for the self-weight of a material, wall, roof, ceiling or floor finish after EN "
+            "1991-1-1, GB 50009 or ASCE 7. Send part of the name first, such as EN steel, to get the names "
+            "in the table. Add up layers with L-1102. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-1103": {
+        "group": "load-basis",
+        "slug": "l-1103-stored-material-weights",
+        "guidance": (
+            "Use this for the load of goods, bulk material or liquids on a floor, and for the height to "
+            "which a floor can be stacked. Send part of the name first, such as EN wheat, to get the names "
+            "in the table. Building materials are in L-1101. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2109": {
+        "group": "wind-asce",
+        "slug": "l-2109-asce-building-wind-set",
+        "guidance": (
+            "Use this to get pressures, floor forces, base shear, overturning moment and uplift of a whole "
+            "building in a US project from the wind speed in one call. For low-rise gable buildings the "
+            "envelope method in L-2110 often gives less. Single pressures are in L-2101. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/L-2202": {
+        "group": "wind-asce",
+        "slug": "l-2202-asce-wall-cladding",
+        "guidance": (
+            "Use this for windows, wall panels, girts and fasteners on a building up to 60 ft high in a US "
+            "project. Take the velocity pressure at mean roof height from L-2007. To find the zone from the "
+            "position as well, use L-2213. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2203": {
+        "group": "wind-asce",
+        "slug": "l-2203-asce-roof-cladding",
+        "guidance": (
+            "Use this for roofing, purlins, fasteners and overhangs of a flat, gable or hip roof up to 60 ft "
+            "high in a US project. Take the velocity pressure at mean roof height from L-2007. Other roof "
+            "shapes are in L-2204. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2204": {
+        "group": "wind-asce",
+        "slug": "l-2204-asce-other-roof-cladding",
+        "guidance": (
+            "Use this for roofing and purlins of a monoslope, multispan gable, sawtooth or stepped roof up "
+            "to 60 ft high in a US project. Single gable and hip roofs are in L-2203. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/L-2205": {
+        "group": "wind-asce",
+        "slug": "l-2205-asce-dome-cladding",
+        "guidance": (
+            "Use this for panels and fasteners on a dome with a circular base in a US project. Take the "
+            "velocity pressure at the top of the dome from L-2007. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2206": {
+        "group": "wind-asce",
+        "slug": "l-2206-asce-tall-building-cladding",
+        "guidance": (
+            "Use this for curtain walls, windows and roofing of a building higher than 60 ft in a US "
+            "project. Take the velocity pressures at roof height and at the component from L-2007. Lower "
+            "buildings are in L-2202 and L-2203. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2208": {
+        "group": "wind-asce",
+        "slug": "l-2208-asce-parapet-cladding",
+        "guidance": (
+            "Use this for the panels and fasteners of a parapet in a US project. Take the velocity pressure "
+            "at the top of the parapet from L-2007. The loads of the parapet on the main frame are in "
+            "L-2104. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2213": {
+        "group": "wind-asce",
+        "slug": "l-2213-asce-cladding-set",
+        "guidance": (
+            "Use this to go from wind speed, building size and position of a window, girt, purlin or "
+            "fastener to its design wind pressure in one call. It finds the zone, the effective wind area "
+            "and the figure. For a given zone use L-2202, L-2203 or L-2206. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-3108": {
+        "group": "wind-eurocode",
+        "slug": "l-3108-en-vault-dome",
+        "guidance": (
+            "Use this for a barrel roof, an arched hall or a dome in Eurocode countries. Take the velocity "
+            "pressure at height h + f from L-3005 and the walls from L-3101. Add the internal pressure with "
+            "L-3109. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-3112": {
+        "group": "wind-eurocode",
+        "slug": "l-3112-en-building-wind-set",
+        "guidance": (
+            "Use this to get wall and roof pressures, the total wind force, friction, overturning moment and "
+            "uplift of a whole building to Eurocode in one call. Run it for both wind directions. Pressures "
+            "of all zones are in L-3101, L-3103 and L-3105. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-3211": {
+        "group": "wind-eurocode",
+        "slug": "l-3211-en-lattice-scaffold",
+        "guidance": (
+            "Use this for trusses, lattice masts, bridges for pipes and scaffolds in Eurocode countries. "
+            "Take the velocity pressure from L-3005 and the end-effect factor from L-3213. A single member "
+            "is in L-3206 or L-3208. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-5018": {
+        "group": "snow-asce",
+        "slug": "l-5018-asce-roof-snow-set",
+        "guidance": (
+            "Use this to get balanced, unbalanced, drift, sliding and rain-on-snow loads of a roof in a US "
+            "project in one call. Give the step to add a lower roof. The ground snow load comes from the "
+            "map. Single rules are in L-5002, L-5008, L-5010 and L-5013. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6011": {
+        "group": "seismic-asce",
+        "slug": "l-6011-site-specific-spectrum",
+        "guidance": (
+            "Use this when a ground motion study gives its own spectra for the site and you need S_DS and "
+            "S_D1 for design after ASCE 7. The general procedure without a study is in L-6003. Scaling of "
+            "ground motions is in L-6215. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6215": {
+        "group": "seismic-asce",
+        "slug": "l-6215-response-history-rules",
+        "guidance": (
+            "Use this for a linear response history analysis under ASCE 7: the scale factor of the ground "
+            "motions, and the design values from the results of each motion. The Chinese rules are in "
+            "L-8117. The site spectrum is in L-6011. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6216": {
+        "group": "seismic-asce",
+        "slug": "l-6216-seismic-isolation",
+        "guidance": (
+            "Use this for a building on isolators under ASCE 7: displacement of the isolators and the shear "
+            "below and above them. Take S_DS and S_D1 from L-6003 or L-6011. Repeat with the stiffness and "
+            "damping at the displacement that comes out. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6217": {
+        "group": "seismic-asce",
+        "slug": "l-6217-soil-structure-interaction",
+        "guidance": (
+            "Use this to reduce the base shear of L-6104 for a building on flexible soil, or to get its "
+            "longer period. Give the stiffness of the foundation, or the shear wave velocity for a mat on "
+            "the soil surface. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-9009": {
+        "group": "load-dynamics",
+        "slug": "l-9009-damping-ratio-table",
+        "guidance": (
+            "Use this to find a damping ratio for wind, earthquake or floor vibration in European, Chinese "
+            "or Indian codes. Send part of the name first, such as EN wind or GB 50191, to get the names in "
+            "the table. Use the value in L-9005 or L-9001. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-9104": {
+        "group": "load-accidental",
+        "slug": "l-9104-surface-explosion-blast-wave",
+        "guidance": (
+            "Use this for the blast wave that a building must resist, from the TNT mass of the design "
+            "explosion and its distance. The loads on the faces of a building are in L-9108, the dynamic "
+            "factor of a member is in L-9006, and gas explosions inside a room are in L-9103. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-9108": {
+        "group": "load-accidental",
+        "slug": "l-9108-blast-loads-on-building",
+        "guidance": (
+            "Use this for blast resistant design of a closed rectangular building: front wall, roof or side "
+            "wall strip, and rear wall. Give the TNT mass and distance, or the pressure and impulse of the "
+            "design basis. The free wave alone is in L-9104. It is part of the hosted service."
+        ),
+    },
     "mechanical/L-1201": {
         "group": "load-basis",
         "slug": "l-1201-asce-floor-live-loads",

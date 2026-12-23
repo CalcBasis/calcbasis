@@ -4347,6 +4347,258 @@ _PLANNED = (
         keywords=("EN 1991-4 patch load", "eccentric discharge silo", "silo flow channel pressure", "silo outlet eccentricity", "discharge factor silo wall", "筒仓偏心卸料", "料仓局部附加压力", "筒仓卸料超压系数",),
         related=("mechanical/L-1304", "mechanical/T-9301", "mechanical/T-9303",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-1101",
+        name="Unit weight of construction materials and components (EN 1991-1-1, GB 50009, ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Self-weight of 660 materials, walls, roofs, ceilings and floor finishes as printed in EN 1991-1-1 Annex A, GB 50009-2012 Appendix A and ASCE 7-02 Tables C3-1 and C3-2: value or range, and the dead load per area for a thickness."
+        ),
+        methods=("EN 1991-1-1 Tables A.1 to A.6, GB 50009-2012 Appendix A, ASCE 7-02 Tables C3-1 and C3-2",),
+        keywords=("EN 1991-1-1 Annex A", "GB 50009 appendix A", "ASCE 7 Table C3-1", "ASCE 7 Table C3-2", "unit weight table", "density of building materials", "self-weight of materials", "dead load of partition roof ceiling", "常用材料和构件的自重", "材料重度表", "建筑材料容重", "隔墙自重",),
+        related=("mechanical/L-1102", "mechanical/L-1103", "mechanical/L-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-1103",
+        name="Unit weight and angle of repose of stored materials (EN 1991-1-1, GB 50009, ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Unit weight and, where printed, angle of repose of 324 stored materials, liquids, foods and fuels of EN 1991-1-1 Annex A, GB 50009-2012 Appendix A and ASCE 7-02 Table C3-2, with the floor load for a storage height, the height a floor can take and the size of a free cone."
+        ),
+        methods=("EN 1991-1-1 Tables A.7 to A.12, GB 50009-2012 Appendix A, ASCE 7-02 Table C3-2",),
+        keywords=("EN 1991-1-1 Table A.7", "EN 1991-1-1 Table A.8", "GB 50009 appendix A", "angle of repose", "stored material density", "bulk density table", "storage floor load", "stacking height", "储存物料重度", "内摩擦角", "休止角", "堆料荷载",),
+        related=("mechanical/L-1101", "mechanical/L-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2109",
+        name="Wind loads on a whole building, directional method (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wall and roof pressures, floor forces, storey shears, base shear, overturning moment, uplift and torsion of an enclosed building with a flat or gable roof, from the basic wind speed to ASCE 7-02 6.5.12.2.1 in one pass."
+        ),
+        methods=("ASCE 7-02 6.5.12.2.1 and Figure 6-6",),
+        keywords=("ASCE 7-02", "whole building wind load", "directional procedure", "MWFRS base shear", "wind floor forces", "wind overturning moment", "roof uplift gable", "美标风荷载", "整栋建筑风荷载", "楼层风力",),
+        related=("mechanical/L-2101", "mechanical/L-2105", "mechanical/L-2110", "mechanical/L-2111", "mechanical/L-2009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2202",
+        name="Wind pressure on wall cladding up to 60 ft (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net design wind pressures inward and outward on wall cladding, girts, windows and fasteners in zones 4 and 5 of a building up to 60 ft high, from the effective wind area to ASCE 7-02 Figure 6-11A."
+        ),
+        methods=("ASCE 7-02 Figure 6-11A",),
+        keywords=("ASCE 7-02", "components and cladding walls", "GCp zone 4 zone 5", "effective wind area", "window wind pressure", "girt wind load", "美标围护风压", "墙面围护", "幕墙风压",),
+        related=("mechanical/L-2007", "mechanical/L-2203", "mechanical/L-2206", "mechanical/L-2213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2203",
+        name="Wind pressure on gable and hip roof cladding up to 60 ft (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net design wind pressures on roofing, purlins and fasteners in zones 1, 2 and 3 and on overhangs of flat, gable and hip roofs of buildings up to 60 ft high, from slope and effective wind area to ASCE 7-02 Figure 6-11."
+        ),
+        methods=("ASCE 7-02 Figures 6-11B to 6-11D",),
+        keywords=("ASCE 7-02", "components and cladding roof", "GCp zone 1 zone 2 zone 3", "roof uplift purlin", "roof corner suction", "overhang wind pressure", "美标围护风压", "屋面围护", "檩条风吸力", "屋面角区",),
+        related=("mechanical/L-2007", "mechanical/L-2202", "mechanical/L-2204", "mechanical/L-2213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2204",
+        name="Wind pressure on stepped, multispan, monoslope and sawtooth roof cladding (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net design wind pressures on roofing and purlins of stepped, multispan gable, monoslope and sawtooth roofs of buildings up to 60 ft high, by zone and effective wind area, to ASCE 7-02 Figures 6-12 to 6-15."
+        ),
+        methods=("ASCE 7-02 Figures 6-12 to 6-15",),
+        keywords=("ASCE 7-02", "components and cladding monoslope roof", "sawtooth roof wind", "multispan gable roof cladding", "stepped roof wind pressure", "GCp roof zones", "美标围护风压", "单坡屋面", "锯齿形屋面", "多跨双坡",),
+        related=("mechanical/L-2007", "mechanical/L-2203", "mechanical/L-2202",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2205",
+        name="Wind pressure on dome cladding (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net design wind pressures inward and outward on the cladding of a dome with a circular base at any point between spring line and top, to ASCE 7-02 Figure 6-16."
+        ),
+        methods=("ASCE 7-02 Figure 6-16",),
+        keywords=("ASCE 7-02", "dome cladding wind", "domed roof GCp", "components and cladding dome", "美标围护风压", "穹顶风压", "球形屋面",),
+        related=("mechanical/L-2007", "mechanical/L-2102", "mechanical/L-2203",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2206",
+        name="Wind pressure on cladding of buildings above 60 ft (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net design wind pressures on wall cladding in zones 4 and 5 and on flat roofs in zones 1, 2 and 3 of buildings higher than 60 ft, from the effective wind area to ASCE 7-02 Figure 6-17."
+        ),
+        methods=("ASCE 7-02 Figure 6-17",),
+        keywords=("ASCE 7-02", "high-rise cladding wind pressure", "curtain wall wind load", "components and cladding h > 60 ft", "GCp tall building", "roof corner suction tall", "美标围护风压", "高层幕墙风压", "高层屋面风吸力",),
+        related=("mechanical/L-2007", "mechanical/L-2202", "mechanical/L-2208", "mechanical/L-2213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2208",
+        name="Wind pressure on parapet cladding (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Net wind pressure on a parapet for load cases A (windward) and B (leeward), and the pressures on each face of it, from wall and roof coefficients of ASCE 7-02 Figures 6-11 and 6-17."
+        ),
+        methods=("ASCE 7-02 6.5.12.4.4",),
+        keywords=("ASCE 7-02", "parapet wind pressure", "components and cladding parapet", "parapet load case A B", "parapet panel", "美标围护风压", "女儿墙风压", "女儿墙围护",),
+        related=("mechanical/L-2104", "mechanical/L-2202", "mechanical/L-2203", "mechanical/L-2206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2213",
+        name="Design wind pressure of a cladding component (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Zone, effective wind area, coefficients and net design pressures of one window, panel, girt, purlin or fastener from the wind speed, the building and its position on wall, roof or overhang, to ASCE 7-02 6.5.12.4."
+        ),
+        methods=("ASCE 7-02 6.5.12.4",),
+        keywords=("ASCE 7-02", "components and cladding", "cladding design pressure", "zone selection wall roof", "window design pressure", "purlin girt wind load", "roof overhang cladding", "美标围护风压", "围护构件成套计算", "门窗风压",),
+        related=("mechanical/L-2202", "mechanical/L-2203", "mechanical/L-2206", "mechanical/L-2109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3108",
+        name="Wind pressure on vaulted roofs and domes (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients c_pe,10 of zones A, B and C of a circular cylindrical roof or a dome with a circular base after EN 1991-1-4 Figures 7.11 and 7.12, with interpolation by wall height, the arc lengths of the zones and the wind pressures."
+        ),
+        methods=("EN 1991-1-4 Figures 7.11 and 7.12",),
+        keywords=("EN 1991-1-4 7.2.8", "EN 1991-1-4 Figure 7.11", "EN 1991-1-4 Figure 7.12", "vaulted roof wind", "barrel roof wind load", "arched roof wind pressure", "dome wind pressure", "tank dome roof wind", "欧标拱形屋面风压", "筒壳屋面", "穹顶风压系数",),
+        related=("mechanical/L-3101", "mechanical/L-3103", "mechanical/L-3109", "mechanical/L-3005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3112",
+        name="Wind loads on a whole building (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wall and roof pressures, total horizontal force, friction, overturning moment and uplift of a rectangular building with a flat or duopitch roof, from the basic wind velocity to EN 1991-1-4 in one pass."
+        ),
+        methods=("EN 1991-1-4 5.3, 7.2 and 7.5",),
+        keywords=("EN 1991-1-4", "whole building wind load", "total wind force building", "wind overturning moment", "duopitch roof wind force", "wind uplift roof", "wind friction", "欧标风荷载", "整栋建筑风荷载", "总风力",),
+        related=("mechanical/L-3101", "mechanical/L-3103", "mechanical/L-3105", "mechanical/L-3109", "mechanical/L-3204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-3211",
+        name="Wind force on lattice structures and scaffoldings (EN 1991-1-4)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force coefficient of plane, square and triangular lattices of angles or round members by solidity ratio and Reynolds number after EN 1991-1-4 Figures 7.33 to 7.35, with the end-effect factor, the reference area and the wind force."
+        ),
+        methods=("EN 1991-1-4 7.11, Figures 7.33 to 7.35",),
+        keywords=("EN 1991-1-4 7.11", "EN 1991-1-4 Figure 7.33", "EN 1991-1-4 Figure 7.34", "EN 1991-1-4 Figure 7.35", "lattice force coefficient", "scaffolding wind load Eurocode", "truss wind load", "solidity ratio", "lattice girder tubes Reynolds number", "欧标格构结构风荷载", "脚手架风荷载 欧标", "桁架力系数 实积比",),
+        related=("mechanical/L-3213", "mechanical/L-3208", "mechanical/L-3206", "mechanical/L-3005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-5018",
+        name="Roof snow loads in one pass (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Balanced, unbalanced and rain-on-snow loads of a gable or flat roof and, when a lower roof stands beside it, the balanced load, drift and sliding snow there, worked in one pass from the ground snow load to ASCE 7-02."
+        ),
+        methods=("ASCE 7-02 chapter 7",),
+        keywords=("ASCE 7-02", "roof snow load", "snow load package", "snow drift lower roof", "unbalanced snow gable", "sliding snow", "rain-on-snow", "美标雪荷载", "屋面雪荷载成套计算", "堆雪",),
+        related=("mechanical/L-5002", "mechanical/L-5005", "mechanical/L-5008", "mechanical/L-5010", "mechanical/L-5013",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6011",
+        name="Design values from a site-specific response spectrum (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "S_DS, S_D1 and the design spectrum from a site-specific ground motion study after ASCE 7-02 9.4.1.3: deterministic limit, two-thirds rule, the floor of 80 % of the general spectrum and the rules at 0.2, 1 and 2 s."
+        ),
+        methods=("ASCE 7-02 Section 9.4.1.3",),
+        keywords=("ASCE 7-02 9.4.1.3", "site-specific response spectrum", "site-specific ground motion", "deterministic limit", "maximum considered earthquake", "80 percent of general spectrum", "SDS SD1 site specific", "场地专项反应谱", "场地地震安全性评价", "美标地震", "设计反应谱",),
+        related=("mechanical/L-6003", "mechanical/L-6005", "mechanical/L-6215",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6215",
+        name="Response history analysis: scaling of motions and design values (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Scale factor for a suite of ground motions so that its average spectrum reaches the design spectrum from 0.2T to 1.5T, and the design base shear, member force and drift from the results of each motion, after ASCE 7-02 9.5.7."
+        ),
+        methods=("ASCE 7-02 Section 9.5.7",),
+        keywords=("ASCE 7-02 9.5.7", "linear response history analysis", "time history analysis", "ground motion scaling", "0.2T to 1.5T", "SRSS spectrum 1.3", "seven ground motions", "minimum base shear scaling", "美标时程分析", "地震波调幅", "地震动选取", "时程分析结果取值",),
+        related=("mechanical/L-6011", "mechanical/L-6104", "mechanical/L-8117",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6216",
+        name="Seismically isolated structure, equivalent lateral force (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design and maximum displacement of an isolation system with torsion, the shear below and above the isolators, the limits on the shear above and the force at each level, after ASCE 7-02 9.13.3."
+        ),
+        methods=("ASCE 7-02 Section 9.13.3",),
+        keywords=("ASCE 7-02 9.13", "seismic isolation", "base isolation", "isolator displacement", "design displacement DD", "maximum displacement DM", "damping coefficient BD", "lead rubber bearing", "friction pendulum", "美标隔震", "基础隔震", "隔震支座位移", "隔震层剪力",),
+        related=("mechanical/L-6104", "mechanical/L-6004", "mechanical/L-6217",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6217",
+        name="Soil-structure interaction, equivalent lateral force (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Longer period, foundation damping and reduced base shear of a building on flexible soil after ASCE 7-02 9.5.9.2, from foundation stiffnesses or for a mat on the soil surface, with the deflection of a level."
+        ),
+        methods=("ASCE 7-02 Section 9.5.9.2",),
+        keywords=("ASCE 7-02 9.5.9", "soil-structure interaction", "SSI", "foundation damping", "effective period", "base shear reduction", "rocking stiffness", "mat foundation", "土与结构相互作用", "地基与结构相互作用", "基础阻尼", "基底剪力折减", "美标地震",),
+        related=("mechanical/L-6104", "mechanical/L-6106", "mechanical/L-6216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-9009",
+        name="Damping ratios of structures (EN 1991-1-4, GB and IS codes)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "106 damping ratios for wind, earthquake and floor vibration as printed in EN 1991-1-4, nine Chinese codes and three Indian standards, with the logarithmic decrement and the amplification at resonance."
+        ),
+        methods=("EN 1991-1-4 Table F.2, nine Chinese codes, three Indian standards",),
+        keywords=("damping ratio table", "structural damping", "logarithmic decrement", "EN 1991-1-4 Table F.2", "damping of steel structure", "damping of concrete structure", "damping of chimney", "seismic damping", "阻尼比取值", "结构阻尼比表", "钢结构阻尼比", "烟囱阻尼比", "对数衰减率",),
+        related=("mechanical/L-9001", "mechanical/L-9005", "mechanical/L-9008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-9104",
+        name="Blast wave of a surface explosion for protective design (UFC 3-340-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Air-blast load that a building must resist when an explosion of a given TNT mass happens on the ground at a distance: incident and reflected pressure and impulse, arrival time, duration and equivalent triangle, from the curves of UFC 3-340-02, with the equivalent static pressure of GB 50009 10.2.2."
+        ),
+        methods=("UFC 3-340-02 Figure 2-15 and GB 50009-2012 Clause 10.2.2",),
+        keywords=("UFC 3-340-02", "blast load", "surface burst", "Kingery-Bulmash", "TNT equivalent", "reflected pressure", "blast impulse", "accidental explosion load", "GB 50009 10.2.2", "爆炸荷载", "空气冲击波超压", "地面爆炸", "等效静力荷载",),
+        related=("mechanical/L-9108", "mechanical/L-9006", "mechanical/L-9103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-9108",
+        name="Blast loads on a closed rectangular building (UFC 3-340-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design loads on the front wall, the roof or a side wall, and the rear wall of a closed rectangular building from an outside explosion after UFC 3-340-02 2-15.3: clearing of the reflected pressure, governing impulse, equivalent uniform pressure, rise time and duration."
+        ),
+        methods=("UFC 3-340-02 Section 2-15.3",),
+        keywords=("UFC 3-340-02", "blast load on building", "external explosion", "clearing time", "front wall reflected pressure", "equivalent uniform roof pressure", "side wall and rear wall blast load", "blast resistant design", "爆炸荷载 建筑物", "抗爆设计", "前墙 屋面 侧墙 后墙 爆炸荷载", "绕流时间",),
+        related=("mechanical/L-9104", "mechanical/L-9006",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
