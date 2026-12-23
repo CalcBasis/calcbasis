@@ -20,28 +20,32 @@ UNITOPS_GROUPS = {
         "description": (
             "Properties of seawater and salt brine, boiling points and heat of dilution, single effect "
             "and batch evaporators, plant data and end point, several effects with vapour bleeding, flash "
-            "and multistage flash evaporation, vapour recompression, forced circulation, cleaning, "
-            "product losses, blowdown, the condenser, and ponds."
+            "and multistage flash evaporation, vapour recompression, forced circulation, falling film, "
+            "submerged combustion, cleaning, product losses, blowdown, the condenser, ponds and open "
+            "water surfaces."
         ),
     },
     "crystallization": {
         "name": "Crystallization",
         "name_zh": "结晶",
         "description": (
-            "Solubility curve, yield of cooling, evaporative, vacuum, antisolvent and melt "
-            "crystallization also for hydrates, purity by recrystallization and washing, supersaturation, "
-            "growth, seeding, crystal size and its spread, circulation, purge, heat balance, cooling time "
-            "and scraped surface units."
+            "Solubility curve and that of small crystals, transition of hydrates and polymorphs, yield of "
+            "cooling, evaporative, vacuum, antisolvent and melt crystallization also for hydrates, purity "
+            "by recrystallization and washing, supersaturation, nucleation, growth, seeding, crystal "
+            "size, its spread and rates from a sieve analysis, circulation, purge, heat balance, cooling "
+            "time and scraped surface units."
         ),
     },
     "drying": {
         "name": "Drying",
         "name_zh": "干燥",
         "description": (
-            "Moisture on wet and dry basis, drying rate and time, scale-up of tests, drying by diffusion, "
-            "air flow, heat and leak air of dryers with recirculation, reheating, heat recovery, a heat "
-            "pump, direct firing or superheated steam, tray, belt, tunnel, bin, fluidized bed, flash, "
-            "steam tube, vacuum paddle, microwave and solar dryers, and solvent recovery."
+            "Moisture on wet and dry basis, wood in balance with air and its shrinkage, drying rate, "
+            "curve and time, air film coefficient, thin layer models and their fit, diffusivity, scale-up "
+            "of tests, air flow, heat and leak air of dryers with recirculation, reheating, heat "
+            "recovery, a heat pump, a desiccant, direct firing or superheated steam, tray, belt, tunnel, "
+            "bin, fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, and "
+            "solvent recovery."
         ),
     },
     "extraction-leaching": {
@@ -50,13 +54,28 @@ UNITOPS_GROUPS = {
         "description": (
             "Distribution ratio, loading of an extractant, effect of the pH, mixture point, single stage, "
             "crosscurrent, countercurrent and fractional liquid-liquid extraction also with a curved "
-            "equilibrium line, height of columns, best solvent flow and its loss, the leaching and "
-            "washing of solids, and supercritical extraction."
+            "equilibrium line, mixers and settlers with their efficiency, diameter and height of columns, "
+            "best solvent flow and its loss, the leaching, percolation and washing of solids, and "
+            "supercritical extraction."
         ),
     },
 }
 
 UNITOPS_SYMBOLS = {
+    "Δb_1": r"\Delta b_1",
+    "t_a1": r"t_{a1}",
+    "s_a1": r"s_{a1}",
+    "t_a2": r"t_{a2}",
+    "s_a2": r"s_{a2}",
+    "s_b1": r"s_{b1}",
+    "s_b2": r"s_{b2}",
+    "Δg": r"\Delta g",
+    "d_vs": r"d_{vs}",
+    "We": r"We",
+    "E_MD": r"E_{MD}",
+    "N_OD": r"N_{OD}",
+    "K_OD": r"K_{OD}",
+    "Sh": r"Sh",
     "Δt_c": r"\Delta t_c",
     "c_Ca": r"c_{Ca}",
     "c_SO4": r"c_{SO4}",
@@ -260,6 +279,40 @@ UNITOPS = {
             r"m_v = m_s\, \Delta X, \quad m_2 = m_s (1 + X_2)",
         ],
     },
+    "mechanical/D-1104": {
+        "group": "drying",
+        "slug": "d-1104-wood-equilibrium-moisture",
+        "featured_case": "D-1104-V1",
+        "guidance": (
+            "Use this to choose the climate of a kiln, a store or a room for wood. The moisture on the "
+            "wet and the dry basis is converted in mechanical/D-1101, the shrinkage follows in "
+            "mechanical/D-1105."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} A = 349 + 1.29 t + 0.0135 t^2 \\ K = 0.805 + 0.000736 t - 0.00000273 t^2 \end{gathered}",
+            r"\begin{gathered} K_1 = 6.27 - 0.00938 t - 0.000303 t^2 \\ K_2 = 1.91 + 0.0407 t - 0.000293 t^2 \end{gathered}",
+            r"X_e = \frac{18}{A} \left[ \frac{K \varphi}{1 - K \varphi} + \frac{K_1 K \varphi + 2 K_1 K_2 (K \varphi)^2}{1 + K_1 K \varphi + K_1 K_2 (K \varphi)^2} \right]",
+            r"X_e(t, \varphi_w) = X_w",
+            r"x_e = \frac{X_e}{1 + X_e}",
+        ],
+    },
+    "mechanical/D-1105": {
+        "group": "drying",
+        "slug": "d-1105-wood-shrinkage",
+        "featured_case": "D-1105-V1",
+        "guidance": (
+            "Use this for the oversize of green lumber and for gaps in floors and panels. Take the total "
+            "shrinkage of the species for the direction across the board. The moisture that the air gives "
+            "is in mechanical/D-1104."
+        ),
+        "formulas_latex": [
+            r"S(X) = S_0 \frac{\max (X_f - X, 0)}{X_f}, \quad S_2 = S(X_2)",
+            r"b_0 = \frac{b_1}{1 - S(X_1)}",
+            r"b_2 = b_0 (1 - S_2)",
+            r"\Delta b = b_2 - b_1, \quad y_b = \frac{b_2}{b_1} - 1",
+            r"\Delta b_1 = - \frac{b_0 S_0}{100 X_f}",
+        ],
+    },
     "mechanical/D-1201": {
         "group": "evaporators",
         "slug": "d-1201-seawater-properties",
@@ -439,6 +492,23 @@ UNITOPS = {
             r"U_m = U(t_o), \quad U_p = U(t_p)",
             r"y_c = \frac{U_m}{U_0}, \quad y_p = \frac{U_p}{U_m}",
             r"n_y = \frac{H_y}{t_o + t_c}",
+        ],
+    },
+    "mechanical/D-2007": {
+        "group": "evaporators",
+        "slug": "d-2007-water-surface-evaporation",
+        "featured_case": "D-2007-V1",
+        "guidance": (
+            "Use this for indoor pools, open tanks and basins with calm water. For the climate of the "
+            "hall take the water to a dehumidifier or to fresh air with mechanical/D-1009. For brine "
+            "under the sun use mechanical/D-2008."
+        ),
+        "formulas_latex": [
+            r"f_e = 25 + 19 v_a",
+            r"W_s = \frac{0.621945\, p_s(t_s)}{p - p_s(t_s)}, \quad \Delta W = W_s - W_a",
+            r"m_A = f_e\, \Delta W, \quad m_v = m_A A",
+            r"m_d = 24 m_v, \quad h_d = 24 m_A",
+            r"q = \frac{m_v\, r(t_s)}{3600}",
         ],
     },
     "mechanical/D-2008": {
@@ -712,6 +782,23 @@ UNITOPS = {
             r"M_m = \frac{m_t}{n_g + n_v}",
         ],
     },
+    "mechanical/D-2402": {
+        "group": "evaporators",
+        "slug": "d-2402-falling-film-distribution",
+        "featured_case": "D-2402-V1",
+        "guidance": (
+            "Use this before choosing the number of passes or a recirculation pump. The least wetting "
+            "rate and the film coefficient come from mechanical/V-9309, the surface from "
+            "mechanical/D-2001."
+        ),
+        "formulas_latex": [
+            r"n_1 = \frac{n_t}{n_p}",
+            r"\Gamma_1 = \frac{F}{3600 \pi \frac{d_i}{1000} n_1}, \quad \Gamma_2 = \frac{F - V}{3600 \pi \frac{d_i}{1000} n_1}",
+            r"R_{\Gamma} = \frac{\Gamma_2}{\Gamma_{min}}, \quad Re = \frac{4 \Gamma_2}{\mu / 1000}",
+            r"n_{max} = \frac{F - V}{3600\, \Gamma_{min} \pi d_i / 1000}, \quad n_r = \left\lceil \frac{n_t}{n_{max}} \right\rceil",
+            r"F_r = \max \left[ 3600\, \Gamma_{min} \pi \frac{d_i}{1000} n_1 - (F - V),\, 0 \right]",
+        ],
+    },
     "mechanical/D-2403": {
         "group": "evaporators",
         "slug": "d-2403-forced-circulation-evaporator",
@@ -761,6 +848,24 @@ UNITOPS = {
             r"M_y = \frac{m_l H_y}{1000}, \quad x_p = 10^6 x_c, \quad F_d = \frac{x_L}{x_c}",
             r"x_s = \frac{10^6 x_L\, e\, (1 - \eta_s)}{1 + e\, (1 - \eta_s)}",
             r"M_r = \eta_s M_y",
+        ],
+    },
+    "mechanical/D-2410": {
+        "group": "evaporators",
+        "slug": "d-2410-submerged-combustion",
+        "featured_case": "D-2410-V1",
+        "guidance": (
+            "Use this when burner gas or another hot gas bubbles through the liquid. The gas that a fuel "
+            "gives, with its water, follows from mechanical/D-4107. Boiling liquids with a heating "
+            "surface are in mechanical/D-2001."
+        ),
+        "formulas_latex": [
+            r"W_2 = \frac{0.621945\, a_w p_s(t)}{p - a_w p_s(t)}",
+            r"\begin{gathered} \frac{3600\, Q_f (1 - y_l)}{G} + h(t_0, W_1) + 4.186 (W_2 - W_1) t_f \\ = h(t, W_2) + \frac{L c_p (t - t_f)}{1000\, G} \end{gathered}",
+            r"h(t, W) = 1.006 t + W (2501 + 1.86 t)",
+            r"V = G (W_2 - W_1), \quad F = V + L",
+            r"e_w = \frac{3600\, Q_f}{V}, \quad \eta = \frac{V r(t)}{3600\, Q_f}",
+            r"y_v = \frac{W_2}{0.621945 + W_2}, \quad \Delta t = t_b(p / a_w) - t",
         ],
     },
     "mechanical/D-3001": {
@@ -902,6 +1007,40 @@ UNITOPS = {
             r"E_i = \frac{c_L w_F}{z_F}",
         ],
     },
+    "mechanical/D-3011": {
+        "group": "crystallization",
+        "slug": "d-3011-crystal-form-transition",
+        "featured_case": "D-3011-V1",
+        "guidance": (
+            "Use this to see whether a hydrate or the dry salt, or which polymorph, is stable at the "
+            "temperature of the crystallizer. Points between measured solubilities follow from "
+            "mechanical/D-3005."
+        ),
+        "formulas_latex": [
+            r"\ln s = A + \frac{B}{T}, \quad T = t + 273.15",
+            r"B = \frac{\ln s_2 - \ln s_1}{1 / T_2 - 1 / T_1}, \quad A = \ln s_1 - \frac{B}{T_1}",
+            r"t_x = \frac{B_b - B_a}{A_a - A_b} - 273.15, \quad s_x = \exp \left( A_a + \frac{B_a}{T_x} \right)",
+            r"n_s = \begin{cases} 1 & s_a \le s_b \\ 2 & s_a > s_b \end{cases}",
+            r"R_s = \frac{\max (s_a, s_b)}{\min (s_a, s_b)}",
+        ],
+    },
+    "mechanical/D-3101": {
+        "group": "crystallization",
+        "slug": "d-3101-nucleation-rate",
+        "featured_case": "D-3101-V1",
+        "guidance": (
+            "Use this to compare supersaturations or to turn a measured interfacial energy into a "
+            "nucleation rate. The supersaturation itself is in mechanical/D-3006. For plants with "
+            "crystals in the slurry use mechanical/D-3201 and mechanical/D-3202."
+        ),
+        "formulas_latex": [
+            r"v_1 = \frac{V_m}{N_A}, \quad \Delta g = \frac{\nu k T \ln S}{v_1}",
+            r"r_c = \frac{2 \gamma}{\Delta g}, \quad n_c = \frac{4 \pi r_c^3}{3 v_1}",
+            r"\beta_c = f_c \frac{16 \pi \gamma^3}{3\, \Delta g^2\, k T}, \quad E_c = N_A k T \beta_c",
+            r"J = A_J \exp (- \beta_c), \quad y_J = \log_{10} J",
+            r"\ln S_m = \frac{1}{\nu} \left[ \frac{f_c\, 16 \pi \gamma^3 v_1^2}{3 (k T)^3 \ln (A_J / J_n)} \right]^{1/2}",
+        ],
+    },
     "mechanical/D-3104": {
         "group": "crystallization",
         "slug": "d-3104-crystal-growth-rate",
@@ -921,6 +1060,22 @@ UNITOPS = {
             r"\eta_r = \frac{R_G}{3600\, k_1 \Delta c}, \ \text{or} \ \eta_r = \frac{R_G}{3600\, k_2 \Delta c^2}",
         ],
     },
+    "mechanical/D-3107": {
+        "group": "crystallization",
+        "slug": "d-3107-small-crystal-solubility",
+        "featured_case": "D-3107-V1",
+        "guidance": (
+            "Use this to judge whether fines dissolve while large crystals grow. The size where "
+            "nucleation begins is in mechanical/D-3101. Above about one micrometre the effect can be left "
+            "out."
+        ),
+        "formulas_latex": [
+            r"\ln R_s = \frac{4 \gamma V_m}{\nu R T L}",
+            r"L_c = \frac{4 \gamma V_m}{\nu R T \ln S}",
+            r"\sigma_s = R_s - 1, \quad c_L = c_s R_s",
+            r"L_1 = \frac{4 \gamma V_m}{\nu R T \ln 1.01}",
+        ],
+    },
     "mechanical/D-3201": {
         "group": "crystallization",
         "slug": "d-3201-msmpr-crystallizer",
@@ -937,6 +1092,23 @@ UNITOPS = {
             r"N_T = n_0\, G \tau, \quad A_T = 2\, k_a n_0 (G \tau)^3",
             r"M_T = 6\, \rho_c k_v n_0 (G \tau)^4, \quad \varphi_c = \frac{M_T}{\rho_c}",
             r"Q = \frac{P}{M_T}, \quad V = Q\, \tau",
+        ],
+    },
+    "mechanical/D-3202": {
+        "group": "crystallization",
+        "slug": "d-3202-msmpr-sieve-fit",
+        "featured_case": "D-3202-V1",
+        "guidance": (
+            "Use this on a slurry sample of a continuous crystallizer that has run steadily for several "
+            "residence times. With the rates, mechanical/D-3201 predicts the sizes for another residence "
+            "time."
+        ),
+        "formulas_latex": [
+            r"n_i = \frac{M_T w_i}{\rho_c k_v L_i^3\, \Delta L_i}",
+            r"\ln n = \ln n_0 - \frac{L}{G \tau}",
+            r"B_0 = \frac{n_0 G}{3600}",
+            r"L_D = 3 G \tau",
+            r"M_f = 6 k_v \rho_c n_0 (G \tau)^4, \quad R_M = \frac{M_f}{M_T}",
         ],
     },
     "mechanical/D-3206": {
@@ -1094,6 +1266,24 @@ UNITOPS = {
             r"R_m = \frac{q_s (X_1 - X_2)}{t}, \quad m_v = m_s (X_1 - X_2)",
         ],
     },
+    "mechanical/D-4005": {
+        "group": "drying",
+        "slug": "d-4005-drying-curve",
+        "featured_case": "D-4005-V1",
+        "guidance": (
+            "Use this on the weighings of a drying test. With the constant rate and the critical "
+            "moisture, mechanical/D-4004 gives the drying time for other moistures, and mechanical/D-4010 "
+            "scales the test."
+        ),
+        "formulas_latex": [
+            r"X_i = \frac{m_i}{m_s} - 1",
+            r"N_j = \frac{m_i - m_{i+1}}{A (t_{i+1} - t_i)}, \quad X_j = \frac{X_i + X_{i+1}}{2}",
+            r"N_c = \text{mean of } N_j \ge (1 - y_c) N_{max}",
+            r"N = a_N + b_N X",
+            r"X_c = \frac{N_c - a_N}{b_N}, \quad X_0 = - \frac{a_N}{b_N}",
+            r"m_w = m_1 - m_n, \quad N_2 = N_{n-1}",
+        ],
+    },
     "mechanical/D-4006": {
         "group": "drying",
         "slug": "d-4006-diffusion-drying-time",
@@ -1108,6 +1298,59 @@ UNITOPS = {
             r"\mathrm{MR} = \sum_{k=1}^{\infty} \frac{8}{(2k - 1)^2 \pi^2}\, e^{-(2k - 1)^2 \pi^2 \mathrm{Fo} / 4} \quad \text{(slab)}",
             r"\mathrm{MR} = \sum_{k=1}^{\infty} \frac{4}{\beta_k^2}\, e^{-\beta_k^2 \mathrm{Fo}}, \quad J_0(\beta_k) = 0 \quad \text{(cylinder)}",
             r"\mathrm{MR} = \sum_{k=1}^{\infty} \frac{6}{k^2 \pi^2}\, e^{-k^2 \pi^2 \mathrm{Fo}} \quad \text{(sphere)}",
+        ],
+    },
+    "mechanical/D-4007": {
+        "group": "drying",
+        "slug": "d-4007-thin-layer-drying-models",
+        "featured_case": "D-4007-V1",
+        "guidance": (
+            "Use this with constants from a paper or from mechanical/D-4008. Check the time unit of the "
+            "constants. For a deep bin use mechanical/D-4306, for a time from the diffusivity "
+            "mechanical/D-4006."
+        ),
+        "formulas_latex": [
+            r"M_R = \frac{X - X_e}{X_0 - X_e}",
+            r"M_R = \exp (-k t) \quad \text{(Newton)}, \quad M_R = \exp (-k t^n) \quad \text{(Page)}",
+            r"\begin{gathered} M_R = a \exp (-k t) \quad \text{(Henderson and Pabis)} \\ M_R = a \exp (-k t) + c \quad \text{(logarithmic)} \end{gathered}",
+            r"\begin{gathered} M_R = a \exp (-k t) + b \exp (-k_2 t) \quad \text{(two term)} \\ M_R = \exp (-k t^n) + b t \quad \text{(modified Midilli)} \end{gathered}",
+            r"X = X_e + M_R (X_0 - X_e)",
+            r"M_R(t_2) = \frac{X_2 - X_e}{X_0 - X_e}",
+        ],
+    },
+    "mechanical/D-4008": {
+        "group": "drying",
+        "slug": "d-4008-thin-layer-fit",
+        "featured_case": "D-4008-V1",
+        "guidance": (
+            "Use this on moistures measured in a thin layer test. The constants go into "
+            "mechanical/D-4007, and the k of Henderson and Pabis into mechanical/D-4009 for the "
+            "diffusivity."
+        ),
+        "formulas_latex": [
+            r"M_i = \frac{X_i - X_e}{X_0 - X_e}",
+            r"k_N = - \frac{\sum t_i \ln M_i}{\sum t_i^2}",
+            r"\ln (- \ln M) = \ln k_P + n_P \ln t",
+            r"\ln M = \ln a_H - k_H t",
+            r"E = \left[ \frac{1}{N} \sum (M_i - M(t_i))^2 \right]^{1/2}",
+            r"R_2 = 1 - \frac{E^2 N}{\sum (M_i - M_m)^2}",
+            r"t_h = \left( \frac{\ln 2}{k_P} \right)^{1 / n_P}",
+        ],
+    },
+    "mechanical/D-4009": {
+        "group": "drying",
+        "slug": "d-4009-moisture-diffusivity",
+        "featured_case": "D-4009-V1",
+        "guidance": (
+            "Use this to turn drying constants of a test into a diffusivity. With it, mechanical/D-4006 "
+            "gives the drying time of other thicknesses. The drying constant comes from "
+            "mechanical/D-4008."
+        ),
+        "formulas_latex": [
+            r"D = \frac{k (L / 1000)^2}{3600\, \beta^2}, \quad \beta = \frac{\pi}{2},\; 2.404826,\; \pi",
+            r"E_r = \frac{R \ln (k_2 / k_1)}{1000 (1 / T_1 - 1 / T_2)}",
+            r"D_3 = D_1 \exp \left[ \frac{1000 E_r}{R} \left( \frac{1}{T_1} - \frac{1}{T_3} \right) \right]",
+            r"k_3 = k_1 \frac{D_3}{D_1}",
         ],
     },
     "mechanical/D-4010": {
@@ -1125,6 +1368,23 @@ UNITOPS = {
             r"t_2 = R_t t_1",
             r"R_o = \frac{L_2 / L_1}{R_t}",
             r"L_e = \frac{L_1}{f_o} \ \text{(surface)}, \quad L_e = \frac{L_1}{f_o^{0.5}} \ \text{(diffusion)}",
+        ],
+    },
+    "mechanical/D-4011": {
+        "group": "drying",
+        "slug": "d-4011-air-film-coefficient",
+        "featured_case": "D-4011-V1",
+        "guidance": (
+            "Use this for trays, belts and sheets when no test is at hand. The coefficient goes into "
+            "mechanical/D-4001 for the drying rate with radiation, or into mechanical/D-4004 for the "
+            "time."
+        ),
+        "formulas_latex": [
+            r"G_a = 3600 \rho_a v_a, \quad \rho_a = \frac{1 + W_a}{v(t_a, W_a)}",
+            r"\alpha = 0.0204\, G_a^{0.8} \quad \text{(along the surface)}",
+            r"\alpha = 1.17\, G_a^{0.37} \quad \text{(at right angles)}",
+            r"j_q = \alpha (t_a - t_w)",
+            r"N_c = \frac{3.6\, j_q}{r(t_w)}",
         ],
     },
     "mechanical/D-4012": {
@@ -1488,6 +1748,24 @@ UNITOPS = {
             r"n_u = \left\lceil \frac{P_w}{P_u} \right\rceil",
         ],
     },
+    "mechanical/D-4601": {
+        "group": "drying",
+        "slug": "d-4601-desiccant-dryer",
+        "featured_case": "D-4601-V1",
+        "guidance": (
+            "Use this for a first balance of a desiccant wheel or a bed, with the outlet humidity from "
+            "the maker. Humidity ratios follow from mechanical/D-1001. Cooling below the dew point is in "
+            "mechanical/D-1009."
+        ),
+        "formulas_latex": [
+            r"m_v = G (W_1 - W_2)",
+            r"\begin{gathered} G (1.006 + 1.86 W_2) (t_2 - t_1) \\ = m_v f_s r(t_1) + 1.006\, y_h G_r (t_r - t_0) \end{gathered}",
+            r"Q_r = \frac{G_r (1.006 + 1.86 W_0) (t_r - t_0)}{3600}, \quad e_r = \frac{3600\, Q_r}{m_v}",
+            r"\begin{gathered} t_3 = t_r - \frac{m_v f_s r(t_1) + 1.006\, y_h G_r (t_r - t_0)}{G_r (1.006 + 1.86 W_0)} \\ W_3 = W_0 + \frac{m_v}{G_r} \end{gathered}",
+            r"G_m = G_r \frac{t_r - t_3}{t_r - t_0}",
+            r"m_b = \frac{m_v t_z}{X_d}",
+        ],
+    },
     "mechanical/D-4602": {
         "group": "drying",
         "slug": "d-4602-solvent-dilution-air",
@@ -1715,6 +1993,80 @@ UNITOPS = {
             r"z_S = \frac{E_f}{K R_v X_F z_c}",
         ],
     },
+    "mechanical/D-5201": {
+        "group": "extraction-leaching",
+        "slug": "d-5201-extraction-mixer",
+        "featured_case": "D-5201-V1",
+        "guidance": (
+            "Use this for the mixer of a mixer-settler. The drop size goes into mechanical/D-5205 for the "
+            "efficiency of the stage; the settler is in mechanical/D-5206. The number of stages comes "
+            "from mechanical/D-5103."
+        ),
+        "formulas_latex": [
+            r"V = \frac{(Q_C + Q_D) t_m}{60} = \frac{\pi}{4} D_T^2 H, \quad H = R_h D_T, \quad D_i = R_d D_T",
+            r"\varphi_r = \frac{Q_D}{Q_C + Q_D}",
+            r"\begin{gathered} \rho_M = \rho_C (1 - \varphi_r) + \rho_D \varphi_r \\ \mu_M = \frac{\mu_C}{1 - \varphi_r} \left( 1 + \frac{1.5 \mu_D \varphi_r}{\mu_C + \mu_D} \right) \end{gathered}",
+            r"\frac{N_{min}^2 \rho_M D_i}{g \Delta \rho} = 1.03 \left( \frac{D_T}{D_i} \right)^{2.76} \varphi_r^{0.106} \left( \frac{\mu_M^2 \sigma}{D_i^5 \rho_M g^2 \Delta \rho^2} \right)^{0.084}",
+            r"P = N_p N^3 D_i^5 \rho_M, \quad Re = \frac{D_i^2 N \rho_M}{\mu_M}, \quad n = 60 N",
+            r"We = \frac{D_i^3 N^2 \rho_C}{\sigma}",
+            r"d_{vs} = \begin{cases} 0.052 D_i We^{-0.6} \exp (4 \varphi_r) & We < 10\,000 \\ 0.39 D_i We^{-0.6} & We \ge 10\,000 \end{cases}",
+            r"a = \frac{6 \varphi_r}{d_{vs}}",
+        ],
+    },
+    "mechanical/D-5205": {
+        "group": "extraction-leaching",
+        "slug": "d-5205-mixer-stage-efficiency",
+        "featured_case": "D-5205-V1",
+        "guidance": (
+            "Use this after mechanical/D-5201, with the same speed, sizes and drops. Divide the number of "
+            "equilibrium stages by the efficiency for a first number of real stages, or step with it in "
+            "mechanical/D-5106."
+        ),
+        "formulas_latex": [
+            r"\begin{gathered} Sc = \frac{\mu_C}{\rho_C D_C}, \quad Re = \frac{D_i^2 N \rho_C}{\mu_C} \\ Fr = \frac{D_i N^2}{g}, \quad Eo = \frac{\rho_D d_{vs}^2 g}{\sigma} \end{gathered}",
+            r"\begin{gathered} Sh = 1.237 \cdot 10^{-5} Sc^{1/3} Re^{2/3} \varphi_D^{-1/2} \\ \cdot Fr^{5/12} \left( \frac{D_i}{d_{vs}} \right)^2 \left( \frac{d_{vs}}{D_T} \right)^{1/2} Eo^{5/4} \end{gathered}",
+            r"k_D = \frac{6.6 D_D}{d_{vs}}, \quad k_C = \frac{Sh\, D_C}{d_{vs}}",
+            r"\frac{1}{K_{OD}} = \frac{1}{k_D} + \frac{1}{m k_C}, \quad y_D = \frac{K_{OD}}{k_D}",
+            r"a = \frac{6 \varphi_D}{d_{vs}}, \quad N_{OD} = \frac{K_{OD}\, a V}{Q_D}",
+            r"E_{MD} = \frac{N_{OD}}{1 + N_{OD}}",
+            r"V_w = \frac{V E_w}{(1 - E_w) N_{OD}}",
+        ],
+    },
+    "mechanical/D-5206": {
+        "group": "extraction-leaching",
+        "slug": "d-5206-settler-area",
+        "featured_case": "D-5206-V1",
+        "guidance": (
+            "Use this for the settler of a mixer-settler with a specific flow from a test. If drops "
+            "settle one by one without a dense band, use mechanical/S-3002. The weirs are in "
+            "mechanical/S-3004."
+        ),
+        "formulas_latex": [
+            r"Q = Q_L + Q_H + Q_R, \quad A = \frac{Q}{v_s}",
+            r"B = \left( \frac{A}{R_L} \right)^{1/2}, \quad L = \frac{A}{B}, \quad q_B = \frac{Q}{B}",
+            r"u_L = \frac{Q_L}{60 B h_L / 1000}, \quad u_H = \frac{Q_H + Q_R}{60 B h_H / 1000}",
+            r"V_L = \frac{A h_L}{1000}, \quad t_L = \frac{60 V_L}{Q_L}",
+            r"y_b = \frac{h_b}{h_L + h_H}",
+            r"C_L = V_L c_L",
+        ],
+    },
+    "mechanical/D-5305": {
+        "group": "extraction-leaching",
+        "slug": "d-5305-rotating-disc-column",
+        "featured_case": "D-5305-V1",
+        "guidance": (
+            "Use this for a first diameter of a rotating disc contactor. Read the flooding ratio from a "
+            "chart for the ratio of the flows. The stages come from mechanical/D-5103; a height from "
+            "transfer units is in mechanical/D-5310."
+        ),
+        "formulas_latex": [
+            r"u_0 = \frac{0.01\, \sigma \Delta \rho}{\mu_C \rho_C}",
+            r"U_f = R_f u_0, \quad U = y_f U_f",
+            r"A = \frac{Q_C + Q_D}{3600\, U}, \quad D_T = \left( \frac{4 A}{\pi} \right)^{1/2}",
+            r"U_C = \frac{U Q_C}{Q_C + Q_D}, \quad U_D = U - U_C, \quad R_U = \frac{Q_D}{Q_C}",
+            r"H = N H_s, \quad V = A H",
+        ],
+    },
     "mechanical/D-5310": {
         "group": "extraction-leaching",
         "slug": "d-5310-extraction-column-height",
@@ -1802,6 +2154,24 @@ UNITOPS = {
             r"y_d = \frac{t_2 (1 - 3 c^2 + 2 c^3)}{t_x}",
         ],
     },
+    "mechanical/D-6007": {
+        "group": "extraction-leaching",
+        "slug": "d-6007-percolation-flow",
+        "featured_case": "D-6007-V1",
+        "guidance": (
+            "Use this to see whether a solvent runs through the solid fast enough and stays long enough. "
+            "The time that the leaching needs is in mechanical/D-6005. For a forced flow with a known "
+            "velocity use mechanical/S-6301."
+        ),
+        "formulas_latex": [
+            r"p_t = \frac{\rho g (H + h_o)}{1000} + \Delta p",
+            r"\frac{1000\, p_t}{H} = \frac{150 \mu (1 - \varepsilon)^2 u}{\varepsilon^3 (\psi d_p)^2} + \frac{1.75 \rho (1 - \varepsilon) u^2}{\varepsilon^3 \psi d_p}",
+            r"k_p = \frac{\varepsilon^3 (\psi d_p)^2}{150 (1 - \varepsilon)^2}, \quad y_v = \frac{150 \mu (1 - \varepsilon)^2 u H}{1000\, p_t\, \varepsilon^3 (\psi d_p)^2}",
+            r"u_{\varepsilon} = \frac{u}{\varepsilon}, \quad t_r = \frac{H \varepsilon}{u}",
+            r"Re_b = \frac{\rho u \psi d_p}{\mu (1 - \varepsilon)}, \quad Q = u A",
+            r"t_p = \frac{H (1 - \varepsilon) \rho_s R_s}{\rho u}",
+        ],
+    },
     "mechanical/D-6008": {
         "group": "extraction-leaching",
         "slug": "d-6008-leaching-time-scaling",
@@ -1818,6 +2188,24 @@ UNITOPS = {
             r"f_c = R_c^{-m}",
             r"f_t = f_T f_d f_c, \quad t_2 = f_t t_1",
             r"k_{10} = \exp \left[ \frac{E_u}{0.008314463} \left( \frac{1}{T_1} - \frac{1}{T_1 + 10} \right) \right], \ T \ \text{in K}",
+        ],
+    },
+    "mechanical/D-6101": {
+        "group": "extraction-leaching",
+        "slug": "d-6101-supercritical-solubility",
+        "featured_case": "D-6101-V1",
+        "guidance": (
+            "Use this with the three constants of a solute from a paper. Take the density of the gas at "
+            "its pressure and temperature from an equation of state. The size of the extractor is in "
+            "mechanical/D-6103."
+        ),
+        "formulas_latex": [
+            r"\ln c = k \ln \rho_f + \frac{a_C}{T} + b_C, \quad T = t + 273.15",
+            r"y_c = \frac{c}{\rho_f}, \quad E_{\rho} = k",
+            r"E_t = - \frac{a_C}{T^2}",
+            r"y_2 = \frac{c(\rho_2, t_2)}{\rho_2}, \quad y_s = 1 - \frac{y_2}{y_c}",
+            r"G_f = \frac{m_E}{y_c - y_2}",
+            r"\ln \rho_w = \frac{\ln c_w - a_C / T - b_C}{k}",
         ],
     },
     "mechanical/D-6103": {

@@ -1,0 +1,18 @@
+---
+/** A mixing tank followed by a settler. Slots: QC, QD (flows in), V (mixer), n, DT, Di, dvs (drops), L (length), hL, hH (layers), hb (band), uL, uH (speeds). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 270" role="img" aria-label="Two liquids are stirred in a tank, flow into a long settler and part into two layers.">
+  <Defs />
+
+  <rect x="60" y="60" width="110" height="140" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M170 92 H440 V200 H170" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="171" y="142" width="268" height="57" fill="#cfe3ee" /><rect x="171" y="93" width="268" height="49" fill="#f3d9cf" /><path d="M171 126 Q300 128 380 142 Q300 156 171 160 Z" fill="#e9dfc4" stroke="#8a7a4a" stroke-width="1" />
+  <line x1="170" y1="92" x2="170" y2="118" stroke="#14232b" stroke-width="2" /><line x1="170" y1="160" x2="170" y2="200" stroke="#14232b" stroke-width="2" /><path d="M170 92 H440 V200 H170" fill="none" stroke="#14232b" stroke-width="2" />
+  <line x1="115" y1="26" x2="115" y2="150" stroke="#14232b" stroke-width="2" /><rect x="95" y="144" width="40" height="10" fill="#14232b" />
+  <g fill="#f3d9cf" stroke="#b93a0a" stroke-width="1"><circle cx="78" cy="84" r="4" /><circle cx="98" cy="100" r="4" /><circle cx="140" cy="82" r="4" /><circle cx="152" cy="112" r="4" /><circle cx="80" cy="128" r="4" /><circle cx="150" cy="140" r="4" /><circle cx="76" cy="168" r="4" /><circle cx="100" cy="178" r="4" /><circle cx="134" cy="176" r="4" /><circle cx="156" cy="172" r="4" /><circle cx="132" cy="118" r="4" /></g><g fill="#f3d9cf" stroke="#b93a0a" stroke-width="1"><circle cx="196" cy="140" r="3" /><circle cx="218" cy="146" r="3" /><circle cx="240" cy="138" r="3" /><circle cx="262" cy="146" r="3" /><circle cx="286" cy="140" r="3" /><circle cx="310" cy="144" r="3" /><circle cx="334" cy="141" r="3" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="10" y1="180" x2="58" y2="180" marker-end="url(#ah)" /><line x1="440" y1="180" x2="474" y2="180" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="10" y1="90" x2="58" y2="90" marker-end="url(#af)" /><line x1="440" y1="110" x2="474" y2="110" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <line x1="172" y1="220" x2="438" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.DT && <line x1="62" y1="220" x2="168" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.hL && <line x1="410" y1="94" x2="410" y2="141" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.hH && <line x1="410" y1="143" x2="410" y2="198" marker-start="url(#ah)" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.QC} x={10} y={200} /><Sym s={l.QD} x={10} y={80} /><Sym s={l.QL} x={450} y={98} /><Sym s={l.QH} x={450} y={200} /><Sym s={l.n} x={124} y={34} /><Sym s={l.V} x={116} y={196} /><Sym s={l.DT} x={115} y={240} anchor="middle" /><Sym s={l.Di} x={140} y={154} /><Sym s={l.L} x={305} y={240} anchor="middle" /><Sym s={l.hL} x={402} y={122} anchor="end" /><Sym s={l.hH} x={402} y={178} anchor="end" /><Sym s={l.dvs} x={66} y={112} /><Sym s={l.KOD} x={64} y={196} /><Sym s={l.A} x={300} y={186} anchor="middle" /><Sym s={l.Q} x={186} y={112} /><Sym s={l.yb} x={330} y={122} /></g>
+</svg>

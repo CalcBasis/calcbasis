@@ -1,0 +1,195 @@
+calculation: mechanical/D-3202
+cases:
+- id: D-3202-V1
+  title: Made from known kinetics
+  kind: cross_check
+  source: The shares were made from a growth rate of 50 µm/h and 1e14 nuclei per m⁴.
+  inputs:
+    fractions:
+    - lower_size: 100 um
+      upper_size: 150 um
+      mass_share: 0.0466316401139632
+    - lower_size: 150 um
+      upper_size: 200 um
+      mass_share: 0.0776099773483108
+    - lower_size: 200 um
+      upper_size: 300 um
+      mass_share: 0.213763017249736
+    - lower_size: 300 um
+      upper_size: 400 um
+      mass_share: 0.215785469038651
+    - lower_size: 400 um
+      upper_size: 500 um
+      mass_share: 0.168717884924555
+    - lower_size: 500 um
+      upper_size: 600 um
+      mass_share: 0.113322766345743
+    magma_density: 62.8318530718 kg/m**3
+    crystal_density: 2000 kg/m**3
+    residence_time: 2 hour
+  expect:
+    no_warnings: true
+    results:
+      growth_rate:
+        value: 50.0
+        unit: um/h
+        rel_tol: 1.0e-06
+      nuclei_density:
+        value: 100000000000000.0
+        unit: 1/m**4
+        rel_tol: 1.0e-05
+      nucleation:
+        value: 1388888.89
+        unit: 1/(m**3*s)
+        rel_tol: 1.0e-05
+      dominant_size:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      magma_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-3202-V2
+  title: Sieve test with scatter
+  kind: cross_check
+  source: Line fitted with numpy; volume factor 0.8.
+  inputs:
+    fractions:
+    - lower_size: 0.0 um
+      upper_size: 100.0 um
+      mass_share: 0.05
+    - lower_size: 100.0 um
+      upper_size: 200.0 um
+      mass_share: 0.2
+    - lower_size: 200.0 um
+      upper_size: 300.0 um
+      mass_share: 0.3
+    - lower_size: 300.0 um
+      upper_size: 400.0 um
+      mass_share: 0.2
+    - lower_size: 400.0 um
+      upper_size: 600.0 um
+      mass_share: 0.2
+    magma_density: 50 kg/m**3
+    crystal_density: 2000 kg/m**3
+    residence_time: 1 hour
+    volume_factor: 0.8
+  expect:
+    no_warnings: true
+    results:
+      growth_rate:
+        value: 73.8623992
+        unit: um/h
+        rel_tol: 1.0e-06
+      nuclei_density:
+        value: 186036800000000.0
+        unit: 1/m**4
+        rel_tol: 1.0e-06
+      fit_quality:
+        value: 0.991410636
+        unit: '1'
+        rel_tol: 1.0e-06
+      share_given:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3202-B1
+  title: Half of the crystals lost
+  kind: boundary
+  source: 'All shares halved: same growth, half of the nuclei.'
+  inputs:
+    fractions:
+    - lower_size: 100 um
+      upper_size: 150 um
+      mass_share: 0.0233158200569816
+    - lower_size: 150 um
+      upper_size: 200 um
+      mass_share: 0.0388049886741554
+    - lower_size: 200 um
+      upper_size: 300 um
+      mass_share: 0.106881508624868
+    - lower_size: 300 um
+      upper_size: 400 um
+      mass_share: 0.107892734519325
+    - lower_size: 400 um
+      upper_size: 500 um
+      mass_share: 0.0843589424622775
+    - lower_size: 500 um
+      upper_size: 600 um
+      mass_share: 0.0566613831728716
+    magma_density: 62.8318530718 kg/m**3
+    crystal_density: 2000 kg/m**3
+    residence_time: 2 hour
+  expect:
+    results:
+      growth_rate:
+        value: 50.0
+        unit: um/h
+        rel_tol: 1.0e-06
+      nuclei_density:
+        value: 50000000000000.0
+        unit: 1/m**4
+        rel_tol: 1.0e-05
+      magma_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-3202-R1
+  title: Shares in percent
+  kind: reject
+  source: The shares add up to far more than 1.
+  inputs:
+    fractions:
+    - lower_size: 100 um
+      upper_size: 200 um
+      mass_share: 0.9
+    - lower_size: 200 um
+      upper_size: 300 um
+      mass_share: 0.9
+    - lower_size: 300 um
+      upper_size: 400 um
+      mass_share: 0.9
+    magma_density: 62.8318530718 kg/m**3
+    crystal_density: 2000 kg/m**3
+    residence_time: 2 hour
+  expect_error: invalid_value
+- id: D-3202-R2
+  title: Only large crystals
+  kind: reject
+  source: The number rises with the size.
+  inputs:
+    fractions:
+    - lower_size: 100 um
+      upper_size: 200 um
+      mass_share: 0.0001
+    - lower_size: 200 um
+      upper_size: 300 um
+      mass_share: 0.01
+    - lower_size: 300 um
+      upper_size: 400 um
+      mass_share: 0.9
+    magma_density: 62.8318530718 kg/m**3
+    crystal_density: 2000 kg/m**3
+    residence_time: 2 hour
+  expect_error: out_of_scope
+- id: D-3202-R3
+  title: Sieves exchanged
+  kind: reject
+  source: The upper size is below the lower one.
+  inputs:
+    fractions:
+    - &id001
+      lower_size: 200 um
+      upper_size: 100 um
+      mass_share: 0.1
+    - *id001
+    - *id001
+    magma_density: 62.8318530718 kg/m**3
+    crystal_density: 2000 kg/m**3
+    residence_time: 2 hour
+  expect_error: invalid_value

@@ -321,6 +321,121 @@ EQUILIBRIUM_STEPS = _own(
     "Stages stepped off between the operating line and the equilibrium line",
     "Derived from the balance of each stage for two liquids that do not mix.",
 )
+LAMM_JARBOE = Source(
+    title="Chemical Engineering Separations: A Handbook for Students, chapter 1.03 Liquid-liquid extraction",
+    publisher="M. Lamm and L. Jarboe, LibreTexts",
+    license_status="open_license",
+    section="Equations 5.1 to 5.9, 6.1 to 6.17 and 7.1 to 7.6",
+    url="https://eng.libretexts.org/Bookshelves/Chemical_Engineering/Chemical_Engineering_Separations%3A_A_Handbook_"
+    "for_Students_(Lamm_and_Jarboe)/01%3A_Chapters/1.03%3A_Liquid-liquid_Extraction",
+    note="Equation 6.9 stands on the page in two lines; they are read as one product.",
+)
+WOOD_MOISTURE = Source(
+    title="Equilibrium moisture content of wood in outdoor locations (FPL-RN-0268), as coded in the package ConSciR",
+    publisher="Forest Products Laboratory; ConSciR, open source",
+    license_status="method_cited",
+    section="Function calcEMC_wood",
+    url="https://rdrr.io/cran/ConSciR/src/R/calcEMC_wood.R",
+    note="The constants were read from the source of the package. The research note itself was not opened.",
+)
+DRY_KILN = Source(
+    title="Dry Kiln Operator's Manual, Agriculture Handbook 188",
+    publisher="USDA Forest Service, Forest Products Laboratory",
+    year=1991,
+    license_status="public_domain",
+    section="Shrinkage of wood",
+    url="https://eri.nau.edu/wp-content/uploads/2021/12/DryKilnOperatorsManual.pdf",
+    note="Read for the shrinkage that grows in a straight line from 30 % moisture down to dry wood.",
+)
+WATER_SURFACE = Source(
+    title="Water surface: evaporation rate",
+    publisher="The Engineering ToolBox",
+    license_status="method_cited",
+    section="Equation 1 and its example",
+    url="https://www.engineeringtoolbox.com/evaporation-water-surface-d_690.html",
+    note="An empirical relation without a named origin; the example of the page is used as a verification case.",
+)
+AIR_FILM = Source(
+    title="Chapter 9, Drying of process materials (lecture notes)",
+    publisher="Universiti Malaysia Pahang, OpenCourseWare",
+    license_status="method_cited",
+    section="Heat transfer coefficients for the constant rate period",
+    url="https://ocw.ump.edu.my/mod/resource/view.php?id=1356",
+    note="Read for the two relations and their ranges.",
+)
+THIN_LAYER = Source(
+    title="Thin-layer drying of parchment coffee: comparison of drying models",
+    license_status="open_license",
+    url="https://pmc.ncbi.nlm.nih.gov/articles/PMC6766561/",
+    note="Read for the form of the models and for fitted constants, which are used in a verification case.",
+)
+NUCLEATION = Source(
+    title="Classical nucleation theory in review form (arXiv 1611.06456)",
+    license_status="method_cited",
+    section="Work of a spherical nucleus and the nucleation rate",
+    url="https://arxiv.org/abs/1611.06456",
+    note="The numbers of an article on batch cooling (doi 10.1039/D5CE00467E) are used as a cross-check.",
+)
+MSMPR_FIT = Source(
+    title="MSMPR crystallizer (notebook on particle size distributions)",
+    publisher="M. Salvalaglio",
+    license_status="method_cited",
+    url="https://msalvalaglio.github.io/PSSP_notebook/MSMPR_crystallizer.html",
+    note="Read for the exponential population density and its moments.",
+)
+CHRASTIL = Source(
+    title="Solubility in supercritical carbon dioxide correlated with the equation of Chrastil",
+    license_status="open_license",
+    url="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6278496/",
+    note="Read for the form of the equation. The constants of a solute are inputs.",
+)
+SETTLER_RULE = Source(
+    title="Design of large scale mixer-settlers",
+    publisher="911 Metallurgist",
+    license_status="method_cited",
+    url="https://www.911metallurgist.com/design-large-scale-mixer-settlers/",
+    note="Read for the specific settler flow of 2.4 US gallons per minute and square foot.",
+)
+ERGUN_BED = Source(
+    title="Ergun (1952) equation, as documented in the fluids library",
+    publisher="C. Bell and contributors (open source, MIT licence)",
+    license_status="open_license",
+    section="fluids.packed_bed, function Ergun",
+    url="https://fluids.readthedocs.io/fluids.packed_bed.html",
+    note="The same relation as in mechanical/S-6301.",
+)
+WETTING = _own(
+    "Liquid per wetted perimeter of a falling film",
+    "Derived from the flow over the inner perimeter of the tubes of a pass and the balance of the liquid.",
+)
+SUBMERGED = _own(
+    "Heat balance of a submerged burner",
+    "Derived from the heat of the gas, which leaves the liquid saturated and with its temperature.",
+)
+TWO_FORMS = _own(
+    "Transition of two crystal forms",
+    "Derived from the two solubility lines, straight in ln s over 1/T, which cross at the transition.",
+)
+GIBBS_THOMSON = _own(
+    "Solubility of small crystals",
+    "Derived from the chemical potential of a sphere, raised by its surface, with an ideal solution.",
+)
+DRYING_CURVE = _own(
+    "Drying rate from weighings",
+    "Differences between weighings; the falling rate is a least squares line over the moisture.",
+)
+LEAST_SQUARES = _own(
+    "Straight lines by least squares",
+    "The models are brought into straight lines and fitted without weights.",
+)
+DESICCANT = _own(
+    "Balances of a desiccant dryer",
+    "Derived from the balances of water and heat of the process air and the regeneration air.",
+)
+SETTLER_SIZE = _own(
+    "Dimensions of a settler",
+    "Derived from the area, the shape and the depths of the layers.",
+)
 DIFFUSION = _own(
     "Diffusion in a slab, a long cylinder and a sphere",
     "Solution of Fick's second law by separation of variables for a constant diffusivity, an even content at the "
