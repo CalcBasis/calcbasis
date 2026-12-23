@@ -1,0 +1,462 @@
+calculation: mechanical/G-7689
+cases:
+- id: G-7689-V1
+  title: HP 14×117 with 10 ft of scour, manual Section 8.5.3
+  kind: published
+  source: 'FHWA-NHI-16-009, Design and Construction of Driven Pile Foundations, Volume I (2016), Section 8.5.3,
+    pages 454 to 458: buckling load 6120 kip, nominal resistance 1529 kip, factored 917 kip, weak axis moment 4555
+    kip·in and shear 332 kip.'
+  inputs:
+    shape: h_pile
+    axial_load: 600 kip
+    driving: good
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 1.2
+    free_length: 10 ft
+    weak_moment: 60 kip*ft
+    strong_moment: 150 kip*ft
+    strong_moment_resistance: 807 kip*ft
+    shear: 80 kip
+    driving_stress: 35 ksi
+    depth: 14.2 in
+    flange_width: 14.9 in
+    flange_thickness: 0.805 in
+    web_thickness: 0.805 in
+    area: 34.4 in^2
+    strong_inertia: 1220 in^4
+    weak_inertia: 443 in^4
+    weak_elastic_modulus: 59.5 in^3
+    weak_plastic_modulus: 91.4 in^3
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.654037
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_use:
+        value: 0.866334
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 4080.7
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_axial_resistance:
+        value: 4760.82
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 6801.17
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_moment_resistance:
+        value: 514.627
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 1474.58
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.241328
+        unit: '1'
+        rel_tol: 1.0e-05
+      driving_stress_limit:
+        value: 310.264
+        unit: MPa
+        rel_tol: 1.0e-05
+      driving_use:
+        value: 0.777778
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 40.1273
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 27199.6
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_buckling:
+        value: 44059.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7689-V2
+  title: HP 10×42 with a pile shoe, manual Table D-2
+  kind: published
+  source: 'FHWA-NHI-16-064, Comprehensive Design Examples (2016), Tables D-2 and D-3: nominal 618 kip, factored
+    309 kip and 433 kip with bending, 82 kip·ft about the weak axis and 118 kip in shear.'
+  inputs:
+    shape: h_pile
+    axial_load: 200 kip
+    driving: severe
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 1.2
+    free_length: 0 ft
+    weak_moment: 10 kip*ft
+    strong_moment: 30 kip*ft
+    strong_moment_resistance: 176 kip*ft
+    shear: 20 kip
+    depth: 9.7 in
+    flange_width: 10.1 in
+    flange_thickness: 0.42 in
+    web_thickness: 0.415 in
+    area: 12.4 in^2
+    strong_inertia: 210 in^4
+    weak_inertia: 71.7 in^4
+    weak_elastic_modulus: 14.2 in^3
+    weak_plastic_modulus: 21.8 in^3
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.645161
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_use:
+        value: 0.720166
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 1378.95
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_axial_resistance:
+        value: 1930.53
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 2757.9
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_moment_resistance:
+        value: 111.775
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 519.283
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.171322
+        unit: '1'
+        rel_tol: 1.0e-05
+      driving_stress_limit:
+        value: 310.264
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7689-V3
+  title: H-pile bent in water over soft clay
+  kind: hand_calculation
+  source: Twisting of the free length governs. Warning torsion_governs.
+  inputs:
+    shape: h_pile
+    axial_load: 350 kip
+    driving: good
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 0.65
+    free_length: 14 ft
+    weak_moment: 40 kip*ft
+    depth: 14.2 in
+    flange_width: 14.9 in
+    flange_thickness: 0.805 in
+    web_thickness: 0.805 in
+    area: 34.4 in^2
+    strong_inertia: 1220 in^4
+    weak_inertia: 443 in^4
+    weak_elastic_modulus: 59.5 in^3
+    weak_plastic_modulus: 91.4 in^3
+    soil: clay
+    undrained_strength: 23.94012949016792 kPa
+  expect:
+    warnings:
+    - torsion_governs
+    results:
+      axial_use:
+        value: 0.42634
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_use:
+        value: 0.459108
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 3651.72
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_axial_resistance:
+        value: 4260.35
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 6086.21
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_moment_resistance:
+        value: 514.627
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 1474.58
+        unit: kN
+        rel_tol: 1.0e-05
+      driving_stress_limit:
+        value: 310.264
+        unit: MPa
+        rel_tol: 1.0e-05
+      fixity_depth:
+        value: 3.06543
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 52.2898
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 13995.9
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_buckling:
+        value: 13995.9
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7689-V4
+  title: Pipe pile in submerged medium sand
+  kind: hand_calculation
+  source: The growth of the soil modulus is 0.556 ksi/ft.
+  inputs:
+    shape: pipe
+    axial_load: 250 kip
+    driving: good
+    yield_strength: 45.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 1.2
+    free_length: 20 ft
+    weak_moment: 40 kip*ft
+    strong_moment: 60 kip*ft
+    pipe_diameter: 16 in
+    pipe_wall: 0.5 in
+    soil: sand
+    modulus_rate: 12577.050705385856 kN/m^3
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.466435
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_use:
+        value: 0.550374
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 2384.16
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_axial_resistance:
+        value: 2724.76
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 3405.95
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_moment_resistance:
+        value: 610.965
+        unit: kN*m
+        rel_tol: 1.0e-05
+      driving_stress_limit:
+        value: 279.238
+        unit: MPa
+        rel_tol: 1.0e-05
+      fixity_depth:
+        value: 2.46776
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 73.7903
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 5692.95
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7689-V5
+  title: Thin pipe with little axial load
+  kind: boundary
+  source: Local buckling lowers the moment. The axial share is below 0.2.
+  inputs:
+    shape: pipe
+    axial_load: 60 kip
+    driving: severe
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 1.2
+    free_length: 0 ft
+    weak_moment: 200 kip*ft
+    pipe_diameter: 24 in
+    pipe_wall: 0.4 in
+    soil: sand
+    modulus_rate: 25108.860221183993 kN/m^3
+  expect:
+    no_warnings: true
+    results:
+      axial_use:
+        value: 0.0685529
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_use:
+        value: 0.257541
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 3893.24
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_axial_resistance:
+        value: 5190.99
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 6488.74
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_moment_resistance:
+        value: 1169.65
+        unit: kN*m
+        rel_tol: 1.0e-05
+      driving_stress_limit:
+        value: 310.264
+        unit: MPa
+        rel_tol: 1.0e-05
+      fixity_depth:
+        value: 2.64456
+        unit: m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 14.9717
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 168447.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7689-V6
+  title: Very long free pile
+  kind: boundary
+  source: Elastic buckling with 0.877·P_e. Warnings too_slender, overloaded and driving_damage.
+  inputs:
+    shape: h_pile
+    axial_load: 200 kip
+    driving: severe
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 2.0
+    free_length: 35 ft
+    weak_moment: 5 kip*ft
+    driving_stress: 47 ksi
+    depth: 9.7 in
+    flange_width: 10.1 in
+    flange_thickness: 0.42 in
+    web_thickness: 0.415 in
+    area: 12.4 in^2
+    strong_inertia: 210 in^4
+    weak_inertia: 71.7 in^4
+    weak_elastic_modulus: 14.2 in^3
+    weak_plastic_modulus: 21.8 in^3
+  expect:
+    warnings:
+    - driving_damage
+    - overloaded
+    - too_slender
+    results:
+      axial_use:
+        value: 15.682
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_use:
+        value: 11.2554
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 56.7302
+        unit: kN
+        rel_tol: 1.0e-05
+      combined_axial_resistance:
+        value: 79.4223
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 113.46
+        unit: kN
+        rel_tol: 1.0e-05
+      weak_moment_resistance:
+        value: 111.775
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 519.283
+        unit: kN
+        rel_tol: 1.0e-05
+      driving_stress_limit:
+        value: 310.264
+        unit: MPa
+        rel_tol: 1.0e-05
+      driving_use:
+        value: 1.04444
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 349.326
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 129.373
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_buckling:
+        value: 2064.35
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7689-V7
+  title: HP 12×53, a slender flange
+  kind: reject
+  source: The flange ratio of 13.8 is above the limit of 13.4.
+  inputs:
+    shape: h_pile
+    axial_load: 200 kip
+    driving: good
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 1.2
+    free_length: 0 ft
+    depth: 11.8 in
+    flange_width: 12 in
+    flange_thickness: 0.435 in
+    web_thickness: 0.435 in
+    area: 15.5 in^2
+    strong_inertia: 393 in^4
+    weak_inertia: 127 in^4
+    weak_elastic_modulus: 21.1 in^3
+    weak_plastic_modulus: 32.2 in^3
+  expect_error: out_of_scope
+- id: G-7689-V8
+  title: Clay without its strength
+  kind: reject
+  source: The undrained strength is missing.
+  inputs:
+    shape: pipe
+    axial_load: 250 kip
+    driving: good
+    yield_strength: 50.0 ksi
+    elastic_modulus: 29000 ksi
+    length_factor: 1.2
+    free_length: 20 ft
+    pipe_diameter: 16 in
+    pipe_wall: 0.5 in
+    soil: clay
+  expect_error: missing_input

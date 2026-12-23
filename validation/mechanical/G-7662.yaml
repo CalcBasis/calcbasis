@@ -1,0 +1,243 @@
+calculation: mechanical/G-7662
+cases:
+- id: G-7662-V1
+  title: 'Manual Example 7.1: W36x170 with the residual moment'
+  kind: published
+  source: 'FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges (1998), Example 7.1: factor of 0.858,
+    jacking moment of 20.6 ft-k and a force of 3.42 kip.'
+  inputs:
+    depth: 36.17 in
+    web_thickness: 0.68 in
+    flange_width: 12.03 in
+    flange_thickness: 1.1 in
+    yield_strength: 36 ksi
+    vee_angle: 30 deg
+    moment_per_force: 6.02 ft
+    residual_moment: 22 kip*ft
+    damage_angle: 4 deg
+  expect:
+    no_warnings: true
+    results:
+      jacking_force:
+        value: 15.3306
+        unit: kN
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.175638
+        unit: deg
+        rel_tol: 1.0e-05
+      rotation_mrad:
+        value: 3.06546
+        unit: '1'
+        rel_tol: 1.0e-05
+      heats:
+        value: 23.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      jacking_moment:
+        value: 28.13
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 24.1312
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 161.878
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.857845
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 1.3371
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7662-V2
+  title: Manual Example 7.1 without the residual moment
+  kind: published
+  source: 'FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges (1998), Example 7.1: 46.2 ft-k and
+    7.67 kip. Warning residual_moment_unknown.'
+  inputs:
+    depth: 36.17 in
+    web_thickness: 0.68 in
+    flange_width: 12.03 in
+    flange_thickness: 1.1 in
+    yield_strength: 36 ksi
+    vee_angle: 30 deg
+    moment_per_force: 6.02 ft
+  expect:
+    warnings:
+    - residual_moment_unknown
+    results:
+      jacking_force:
+        value: 34.2803
+        unit: kN
+        rel_tol: 1.0e-05
+      first_heats_force:
+        value: 17.1402
+        unit: kN
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.247706
+        unit: deg
+        rel_tol: 1.0e-05
+      rotation_mrad:
+        value: 4.32328
+        unit: '1'
+        rel_tol: 1.0e-05
+      jacking_moment:
+        value: 62.9009
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 53.9592
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 161.878
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.857845
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 1.3371
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7662-V3
+  title: Simple span of the flange with a jack in the middle
+  kind: hand_calculation
+  source: W24x76 as in the tests of the manual, flange span of 20 ft.
+  inputs:
+    depth: 23.92 in
+    web_thickness: 0.44 in
+    flange_width: 8.99 in
+    flange_thickness: 0.68 in
+    yield_strength: 36 ksi
+    vee_angle: 45 deg
+    span: 20 ft
+    residual_moment: 0 kip*ft
+    damage_angle: 3 deg
+  expect:
+    no_warnings: true
+    results:
+      jacking_force:
+        value: 13.6682
+        unit: kN
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.385656
+        unit: deg
+        rel_tol: 1.0e-05
+      rotation_mrad:
+        value: 6.73096
+        unit: '1'
+        rel_tol: 1.0e-05
+      heats:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      jacking_moment:
+        value: 20.8303
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 18.6281
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 55.8844
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 0.894282
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 1.39669
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7662-V4
+  title: Slender web beyond the tested range
+  kind: boundary
+  source: The flange takes the whole moment. Warning outside_tested_range.
+  inputs:
+    depth: 40 in
+    web_thickness: 0.5 in
+    flange_width: 14 in
+    flange_thickness: 1 in
+    yield_strength: 50 ksi
+    vee_angle: 30 deg
+    moment_per_force: 5 ft
+    residual_moment: 0 kip*ft
+    flange_ratio: 0.25
+    damage_angle: 5 deg
+  expect:
+    warnings:
+    - outside_tested_range
+    results:
+      jacking_force:
+        value: 45.4089
+        unit: kN
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.486594
+        unit: deg
+        rel_tol: 1.0e-05
+      rotation_mrad:
+        value: 8.49268
+        unit: '1'
+        rel_tol: 1.0e-05
+      heats:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      jacking_moment:
+        value: 69.2032
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 69.2032
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 276.813
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distribution_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 3.02457
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7662-V5
+  title: Residual moment above the limit
+  kind: reject
+  source: No room is left for the jacks.
+  inputs:
+    depth: 36.17 in
+    web_thickness: 0.68 in
+    flange_width: 12.03 in
+    flange_thickness: 1.1 in
+    yield_strength: 36 ksi
+    vee_angle: 30 deg
+    moment_per_force: 6.02 ft
+    residual_moment: 60 kN*m
+  expect_error: invalid_value
+- id: G-7662-V6
+  title: No link between force and moment
+  kind: reject
+  source: The span or the elastic analysis is missing.
+  inputs:
+    depth: 36.17 in
+    web_thickness: 0.68 in
+    flange_width: 12.03 in
+    flange_thickness: 1.1 in
+    yield_strength: 36 ksi
+    vee_angle: 30 deg
+  expect_error: missing_input

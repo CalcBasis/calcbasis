@@ -1,0 +1,432 @@
+calculation: mechanical/G-7683
+cases:
+- id: G-7683-V1
+  title: Throat of the inlet in manual Example D.3
+  kind: published
+  source: 'FHWA-IP-83-6, Structural Design Manual for Improved Inlets and Culverts (1983), Example D.3, pages D-41
+    to D-44: thrust of 3151 lb/ft, 0.191 in²/ft needed, 20 665 psi against buckling with a factor of 2, 3540 psi
+    in the wall and a seam of 9.45 kip/ft.'
+  inputs:
+    pressure: 46.421752629857906 kPa
+    span: 6.5 ft
+    wall_area: 1883.8333333333333 mm^2/m
+    wall_inertia: 141.91197423999998 mm^3
+    gyration_radius: 0.341 in
+    corrugation: pipe_25mm
+    seam: longitudinal
+    yield_strength: 33.0 ksi
+    tensile_strength: 45.0 ksi
+    elastic_modulus: 29000.0 ksi
+    seam_strength: 418.8450142978226 kN/m
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 45.9854
+        unit: kN/m
+        rel_tol: 1.0e-05
+      area_use:
+        value: 0.214573
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_needed:
+        value: 404.219
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      wall_stress:
+        value: 24.4105
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 113.763
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 284.864
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexibility_factor:
+        value: 0.138331
+        unit: mm/N
+        rel_tol: 1.0e-05
+      flexibility_use:
+        value: 0.734107
+        unit: '1'
+        rel_tol: 1.0e-05
+      seam_strength_needed:
+        value: 137.956
+        unit: kN/m
+        rel_tol: 1.0e-05
+      seam_use:
+        value: 0.329373
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 0.305
+        unit: m
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 0.914
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7683-V2
+  title: Face of the same inlet, an oval of 2.74 m
+  kind: cross_check
+  source: 'FHWA-IP-83-6, Structural Design Manual for Improved Inlets and Culverts (1983), Example D.3: 2743 lb/ft,
+    1115 psi and 8.23 kip/ft. The manual rounds the radius of gyration to 0.34 in and gets 15 032 psi against buckling,
+    not 15 415. It also keeps the wall area for yield, 0.166 in²/ft, although its own rule asks for the lower buckling
+    stress. The flexibility is 2 % above the limit, which the manual accepts because the head wall stiffens the
+    end.'
+  inputs:
+    pressure: 29.185677862902484 kPa
+    span: 9 ft
+    wall_area: 5206.999999999999 mm^2/m
+    wall_inertia: 411.15143575999997 mm^3
+    gyration_radius: 0.349 in
+    corrugation: pipe_25mm
+    seam: longitudinal
+    yield_strength: 33.0 ksi
+    tensile_strength: 45.0 ksi
+    elastic_modulus: 29000.0 ksi
+    seam_strength: 1031.7889376604899 kN/m
+    top_radius: 6.523333333333333 ft
+  expect:
+    warnings:
+    - buckling_governs
+    - too_flexible
+    results:
+      thrust:
+        value: 40.0311
+        unit: kN/m
+        rel_tol: 1.0e-05
+      area_use:
+        value: 0.0723326
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_needed:
+        value: 376.636
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      wall_stress:
+        value: 7.68793
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 106.286
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 212.572
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexibility_factor:
+        value: 0.192358
+        unit: mm/N
+        rel_tol: 1.0e-05
+      flexibility_use:
+        value: 1.02082
+        unit: '1'
+        rel_tol: 1.0e-05
+      seam_strength_needed:
+        value: 120.093
+        unit: kN/m
+        rel_tol: 1.0e-05
+      seam_use:
+        value: 0.116393
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 0.3429
+        unit: m
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 0.914
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7683-V3
+  title: Structural plate pipe with factored load
+  kind: hand_calculation
+  source: Load factor design with a bolted seam.
+  inputs:
+    pressure: 201.09708771741052 kPa
+    span: 12 ft
+    wall_area: 5183.716666666665 mm^2/m
+    wall_inertia: 1575.829235432 mm^3
+    gyration_radius: 0.686 in
+    corrugation: plate_pipe
+    seam: longitudinal
+    yield_strength: 33 ksi
+    tensile_strength: 45 ksi
+    elastic_modulus: 29000.0 ksi
+    method: load_factor
+    seam_strength: 1182.1061379137154 kN/m
+    cover: 6 ft
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 367.766
+        unit: kN/m
+        rel_tol: 1.0e-05
+      area_use:
+        value: 0.465396
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_needed:
+        value: 2412.48
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      wall_stress:
+        value: 70.9465
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 152.443
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 288.873
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexibility_factor:
+        value: 0.0424587
+        unit: mm/N
+        rel_tol: 1.0e-05
+      flexibility_use:
+        value: 0.371783
+        unit: '1'
+        rel_tol: 1.0e-05
+      seam_strength_needed:
+        value: 548.905
+        unit: kN/m
+        rel_tol: 1.0e-05
+      seam_use:
+        value: 0.464345
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 0.4572
+        unit: m
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 0.914
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7683-V4
+  title: Pipe arch of structural plate
+  kind: hand_calculation
+  source: Corner radius of 18 in.
+  inputs:
+    pressure: 71.82038847050374 kPa
+    span: 11 ft
+    wall_area: 4239.683333333333 mm^2/m
+    wall_inertia: 1281.0587282 mm^3
+    gyration_radius: 0.684 in
+    corrugation: plate_arch
+    seam: longitudinal
+    yield_strength: 33.0 ksi
+    tensile_strength: 45.0 ksi
+    elastic_modulus: 29000.0 ksi
+    seam_strength: 904.8219821067944 kN/m
+    top_radius: 6 ft
+    corner_radius: 1.5 ft
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 120.4
+        unit: kN/m
+        rel_tol: 1.0e-05
+      area_use:
+        value: 0.249626
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_needed:
+        value: 1058.33
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      wall_stress:
+        value: 28.3983
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 113.763
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 288.748
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexibility_factor:
+        value: 0.0522284
+        unit: mm/N
+        rel_tol: 1.0e-05
+      flexibility_use:
+        value: 0.304886
+        unit: '1'
+        rel_tol: 1.0e-05
+      seam_strength_needed:
+        value: 361.199
+        unit: kN/m
+        rel_tol: 1.0e-05
+      seam_use:
+        value: 0.399194
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 0.4191
+        unit: m
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 0.914
+        unit: m
+        rel_tol: 1.0e-05
+      corner_pressure:
+        value: 263.341
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7683-V5
+  title: Wide pipe with a shallow corrugation
+  kind: boundary
+  source: Elastic buckling governs. Warnings wall_too_thin, too_flexible, buckling_governs, seam_not_checked and
+    cover_too_small.
+  inputs:
+    pressure: 287.281553882015 kPa
+    span: 9 ft
+    wall_area: 1640.4166666666665 mm^2/m
+    wall_inertia: 31.004325087999998 mm^3
+    gyration_radius: 0.1712 in
+    corrugation: pipe_13mm
+    seam: longitudinal
+    yield_strength: 33.0 ksi
+    tensile_strength: 45.0 ksi
+    elastic_modulus: 29000.0 ksi
+    cover: 0.8 ft
+  expect:
+    warnings:
+    - buckling_governs
+    - cover_too_small
+    - seam_not_checked
+    - too_flexible
+    - wall_too_thin
+    results:
+      thrust:
+        value: 394.035
+        unit: kN/m
+        rel_tol: 1.0e-05
+      area_use:
+        value: 3.85654
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_needed:
+        value: 6326.34
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      wall_stress:
+        value: 240.204
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 62.2849
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 124.57
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexibility_factor:
+        value: 1.21388
+        unit: mm/N
+        rel_tol: 1.0e-05
+      flexibility_use:
+        value: 4.94379
+        unit: '1'
+        rel_tol: 1.0e-05
+      seam_strength_needed:
+        value: 1182.11
+        unit: kN/m
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 0.3429
+        unit: m
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 0.914
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7683-V6
+  title: Small helical pipe with factored load
+  kind: boundary
+  source: The least cover and spacing are the fixed values.
+  inputs:
+    pressure: 119.70064745083957 kPa
+    span: 3 ft
+    wall_area: 1640.4166666666665 mm^2/m
+    wall_inertia: 31.004325087999998 mm^3
+    gyration_radius: 0.1712 in
+    corrugation: pipe_13mm
+    seam: helical
+    yield_strength: 33.0 ksi
+    tensile_strength: 45.0 ksi
+    elastic_modulus: 29000.0 ksi
+    method: load_factor
+    cover: 2 ft
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 54.7271
+        unit: kN/m
+        rel_tol: 1.0e-05
+      area_use:
+        value: 0.146628
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_needed:
+        value: 240.53
+        unit: mm^2/m
+        rel_tol: 1.0e-05
+      wall_stress:
+        value: 33.3617
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 227.527
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_stress:
+        value: 288.798
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexibility_factor:
+        value: 0.134876
+        unit: mm/N
+        rel_tol: 1.0e-05
+      flexibility_use:
+        value: 0.54931
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_cover:
+        value: 0.305
+        unit: m
+        rel_tol: 1.0e-05
+      least_spacing:
+        value: 0.61
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-7683-V7
+  title: Span in millimetres
+  kind: reject
+  source: A span of 1800 m is out of range.
+  inputs:
+    pressure: 119.70064745083957 kPa
+    span: 1800 m
+    wall_area: 1640.4166666666665 mm^2/m
+    wall_inertia: 31.004325087999998 mm^3
+    gyration_radius: 0.1712 in
+    corrugation: pipe_13mm
+    seam: helical
+    yield_strength: 33.0 ksi
+    tensile_strength: 45.0 ksi
+    elastic_modulus: 29000.0 ksi
+  expect_error: out_of_scope

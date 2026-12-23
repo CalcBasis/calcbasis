@@ -1,0 +1,443 @@
+calculation: mechanical/G-7700
+cases:
+- id: G-7700-V1
+  title: Angle 4×3×1/2 on a 3/4 in plate, manual example 5A-7 (A)
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-7 (A), steps 16 to 18, pages 1601 to 1604: centroid 1.445
+    in, I = 24.88 in⁴, S = 7.54 in³, Z = 10.69 in³, V_p = 49.2 kips, r_u = 405 lb/in, stiffness 652.5 lb/in², T_N
+    = 23.2 ms, movement 0.522 in and rotation 0.69°. The angle has square corners here.'
+  inputs:
+    protection: personnel
+    peak_pressure: 14.8 psi
+    duration: 13 ms
+    span: 96 in
+    spacing: 18 in
+    plate_thickness: 0.75 in
+    plate_width: 8 in
+    web_height: 3.5 in
+    web_thickness: 0.5 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    density: 490 lb/ft^3
+    elastic_modulus: 29000 ksi
+    flange_width: 3 in
+    flange_thickness: 0.5 in
+  expect:
+    no_warnings: true
+    results:
+      deformation_use:
+        value: 0.308208
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.329391
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 0.834217
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.616416
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 13.1173
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 52.6442
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 70.8321
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 46.6538
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 23.1346
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 72.0418
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 218.712
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_shear_flow:
+        value: 731.47
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 57.5901
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inertia:
+        value: 10370700.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      elastic_section_modulus:
+        value: 123574.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 175361.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      centroid:
+        value: 36.727
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_axis:
+        value: 14.6844
+        unit: mm
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7700-V2
+  title: Flat bar with yielding, collapse prevention
+  kind: hand_calculation
+  source: Ductility above 3, so the full plastic modulus counts.
+  inputs:
+    protection: collapse
+    peak_pressure: 40 psi
+    duration: 20 ms
+    span: 72 in
+    spacing: 20 in
+    plate_thickness: 0.5 in
+    plate_width: 8 in
+    web_height: 4 in
+    web_thickness: 0.5 in
+    yield_strength: 50 ksi
+    dynamic_factor: 1.19
+    density: 490 lb/ft^3
+    elastic_modulus: 29000 ksi
+  expect:
+    warnings:
+    - plate_too_wide
+    results:
+      deformation_use:
+        value: 0.609397
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.246212
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 7.38708
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 7.31277
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 117.344
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 36.0499
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 86.2307
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 140.101
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 17.8379
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 78.8494
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 320.25
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_shear_flow:
+        value: 980.307
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 85.6671
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inertia:
+        value: 3954200.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      elastic_section_modulus:
+        value: 44479.2
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 79886.9
+        unit: mm^3
+        rel_tol: 1.0e-05
+      centroid:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_axis:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 451.262
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7700-V3
+  title: Tee under a long, strong pulse
+  kind: boundary
+  source: Warnings too_much_movement and plate_too_wide.
+  inputs:
+    protection: personnel
+    peak_pressure: 30 psi
+    duration: 40 ms
+    span: 96 in
+    spacing: 24 in
+    plate_thickness: 0.5 in
+    plate_width: 16 in
+    web_height: 4 in
+    web_thickness: 0.375 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    density: 490 lb/ft^3
+    elastic_modulus: 29000 ksi
+    flange_width: 4 in
+    flange_thickness: 0.5 in
+  expect:
+    warnings:
+    - plate_too_wide
+    - too_much_movement
+    results:
+      deformation_use:
+        value: 2.34892
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.665838
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 6.54381
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 4.69783
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 100.19
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 76.092
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 102.381
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 126.091
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 18.2659
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 124.823
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 187.467
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_shear_flow:
+        value: 1143.84
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 51.1904
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inertia:
+        value: 15394500.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      elastic_section_modulus:
+        value: 164970.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 216040.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      centroid:
+        value: 33.6826
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_axis:
+        value: 9.12813
+        unit: mm
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7700-V4
+  title: Short, deep web
+  kind: boundary
+  source: Warning shear_governs.
+  inputs:
+    protection: personnel
+    peak_pressure: 400 psi
+    duration: 15 ms
+    span: 20 in
+    spacing: 20 in
+    plate_thickness: 1 in
+    plate_width: 12 in
+    web_height: 3 in
+    web_thickness: 0.25 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    density: 490 lb/ft^3
+    elastic_modulus: 29000 ksi
+    flange_width: 3 in
+    flange_thickness: 0.5 in
+  expect:
+    warnings:
+    - shear_governs
+    results:
+      deformation_use:
+        value: 0.551247
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 3.96144
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 5.51247
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotation:
+        value: 0.856005
+        unit: deg
+        rel_tol: 1.0e-05
+      peak_deflection:
+        value: 3.79507
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 47.1577
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resistance:
+        value: 1461.89
+        unit: kN/m
+        rel_tol: 1.0e-05
+      load:
+        value: 1401.01
+        unit: kN/m
+        rel_tol: 1.0e-05
+      period:
+        value: 1.2281
+        unit: ms
+        rel_tol: 1.0e-05
+      shear:
+        value: 371.32
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 93.7336
+        unit: kN
+        rel_tol: 1.0e-05
+      weld_shear_flow:
+        value: 3964.45
+        unit: kN/m
+        rel_tol: 1.0e-05
+      rebound_resistance:
+        value: 730.946
+        unit: kN/m
+        rel_tol: 1.0e-05
+      inertia:
+        value: 9209120.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      elastic_section_modulus:
+        value: 103590.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 164191.0
+        unit: mm^3
+        rel_tol: 1.0e-05
+      centroid:
+        value: 25.4
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_axis:
+        value: 15.0813
+        unit: mm
+        rel_tol: 1.0e-05
+      dynamic_strength:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7700-V5
+  title: Outer flange without thickness
+  kind: reject
+  source: Both sizes are needed.
+  inputs:
+    protection: personnel
+    peak_pressure: 14.8 psi
+    duration: 13 ms
+    span: 96 in
+    spacing: 18 in
+    plate_thickness: 0.75 in
+    plate_width: 8 in
+    web_height: 3.5 in
+    web_thickness: 0.5 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    density: 490 lb/ft^3
+    elastic_modulus: 29000 ksi
+    flange_width: 3 in
+  expect_error: missing_input
+- id: G-7700-V6
+  title: Plate wider than the spacing
+  kind: reject
+  source: The plate between two stiffeners counts only once.
+  inputs:
+    protection: personnel
+    peak_pressure: 14.8 psi
+    duration: 13 ms
+    span: 96 in
+    spacing: 18 in
+    plate_thickness: 0.75 in
+    plate_width: 20 in
+    web_height: 3.5 in
+    web_thickness: 0.5 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    density: 490 lb/ft^3
+    elastic_modulus: 29000 ksi
+    flange_width: 3 in
+    flange_thickness: 0.5 in
+  expect_error: invalid_value

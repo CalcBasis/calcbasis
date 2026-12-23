@@ -1,0 +1,247 @@
+calculation: mechanical/G-7660
+cases:
+- id: G-7660-V1
+  title: 'Manual Example 3.1: flange bent sideways by an impact'
+  kind: published
+  source: 'FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges (1998), Example 3.1: damage angle
+    of 25.35°, radius of 57.1 in, yield radius of 5,647 in and a strain ratio of 98.9.'
+  inputs:
+    depth: 14.02 in
+    rise_left: 12 in
+    run_left: 60 in
+    rise_right: 12 in
+    run_right: 48 in
+    yield_strength: 36 ksi
+    elastic_modulus: 29000 ksi
+    offset_before: 4.4 in
+    offset_middle: 4.49 in
+    offset_after: 4.3 in
+    spacing: 4 in
+  expect:
+    no_warnings: true
+    results:
+      damage_angle:
+        value: 25.3462
+        unit: deg
+        rel_tol: 1.0e-05
+      radius:
+        value: 1451.43
+        unit: mm
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 98.8215
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.988215
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_strain:
+        value: 0.122675
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 143432.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7660-V2
+  title: Average radius from the chord of the bent zone
+  kind: hand_calculation
+  source: Radius from the chord and the angle.
+  inputs:
+    depth: 10 in
+    rise_left: 6 in
+    run_left: 60 in
+    rise_right: 5 in
+    run_right: 55 in
+    yield_strength: 50 ksi
+    elastic_modulus: 29000 ksi
+    zone_chord: 30 in
+  expect:
+    no_warnings: true
+    results:
+      damage_angle:
+        value: 10.905
+        unit: deg
+        rel_tol: 1.0e-05
+      radius:
+        value: 4009.65
+        unit: mm
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 18.3707
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.183707
+        unit: '1'
+        rel_tol: 1.0e-05
+      shortening:
+        value: 13.8494
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_strain:
+        value: 0.0316736
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 73660.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7660-V3
+  title: Small damage without a curvature
+  kind: hand_calculation
+  source: Below 12° and 12 in the manual asks for no strain check.
+  inputs:
+    depth: 10 in
+    rise_left: 4 in
+    run_left: 60 in
+    rise_right: 3 in
+    run_right: 60 in
+    yield_strength: 36 ksi
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      damage_angle:
+        value: 6.67648
+        unit: deg
+        rel_tol: 1.0e-05
+      shortening:
+        value: 8.47913
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7660-V4
+  title: Deep flange without a curvature
+  kind: boundary
+  source: Warning strain_check_needed.
+  inputs:
+    depth: 16 in
+    rise_left: 8 in
+    run_left: 60 in
+    rise_right: 8 in
+    run_right: 60 in
+    yield_strength: 36 ksi
+    elastic_modulus: 29000 ksi
+  expect:
+    warnings:
+    - strain_check_needed
+    results:
+      damage_angle:
+        value: 15.1893
+        unit: deg
+        rel_tol: 1.0e-05
+      shortening:
+        value: 30.8646
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7660-V5
+  title: Sharp bend beyond the limit
+  kind: boundary
+  source: Warning strain_limit.
+  inputs:
+    depth: 12 in
+    rise_left: 10 in
+    run_left: 48 in
+    rise_right: 10 in
+    run_right: 48 in
+    yield_strength: 36 ksi
+    elastic_modulus: 29000 ksi
+    offset_before: 4 in
+    offset_middle: 4.5 in
+    offset_after: 4.2 in
+    spacing: 4 in
+  expect:
+    warnings:
+    - strain_limit
+    results:
+      damage_angle:
+        value: 23.5366
+        unit: deg
+        rel_tol: 1.0e-05
+      radius:
+        value: 508.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 241.667
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 2.41667
+        unit: '1'
+        rel_tol: 1.0e-05
+      shortening:
+        value: 35.8697
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_strain:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 122767.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7660-V6
+  title: Wide curve within the elastic range
+  kind: boundary
+  source: Warning elastic.
+  inputs:
+    depth: 6 in
+    rise_left: 0.5 in
+    run_left: 60 in
+    rise_right: 0.5 in
+    run_right: 60 in
+    yield_strength: 36 ksi
+    elastic_modulus: 29000 ksi
+    offset_before: 1 in
+    offset_middle: 1.0005 in
+    offset_after: 1 in
+    spacing: 4 in
+  expect:
+    warnings:
+    - elastic
+    results:
+      damage_angle:
+        value: 0.954908
+        unit: deg
+        rel_tol: 1.0e-05
+      radius:
+        value: 406400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strain_ratio:
+        value: 0.151042
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.00151042
+        unit: '1'
+        rel_tol: 1.0e-05
+      shortening:
+        value: 0.72764
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_strain:
+        value: 0.0001875
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_radius:
+        value: 61383.3
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7660-V7
+  title: Offsets without their spacing
+  kind: reject
+  source: The curvature needs all four values.
+  inputs:
+    depth: 12 in
+    rise_left: 6 in
+    run_left: 60 in
+    rise_right: 6 in
+    run_right: 60 in
+    yield_strength: 36 ksi
+    elastic_modulus: 29000 ksi
+    offset_middle: 100 mm
+  expect_error: missing_input

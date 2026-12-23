@@ -1,0 +1,329 @@
+calculation: mechanical/G-7671
+cases:
+- id: G-7671-V1
+  title: Flange of a pier column
+  kind: hand_calculation
+  source: '12.5 against a limit of 7.2 for ductile members and 13.5 for elastic ones: warning limited_ductility.'
+  inputs:
+    element: i_flange
+    width: 250 mm
+    thickness: 20 mm
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - limited_ductility
+    results:
+      width_ratio:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 7.22315
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 13.4832
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 1.73055
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 144.463
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 1.78531
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 1.78531
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V2
+  title: Compact brace of rectangular tube
+  kind: hand_calculation
+  source: The slenderness of the member governs.
+  inputs:
+    element: rectangular_tube_wall
+    width: 200 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    member_role: ordinary
+    member_slenderness: 85
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 15.4094
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 33.708
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 0.811194
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 246.55
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 3.36933
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_ductility:
+        value: 3.36933
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 1.26278
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V3
+  title: Web with an axial load ratio of 0.10
+  kind: hand_calculation
+  source: First branch of the web limit.
+  inputs:
+    element: web
+    width: 900 mm
+    thickness: 14 mm
+    yield_strength: 345 MPa
+    axial_ratio: 0.1
+  expect:
+    warnings:
+    - limited_ductility
+    results:
+      width_ratio:
+        value: 64.2857
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 63.9596
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 127.084
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 1.0051
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 895.434
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 5.97417
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 5.97417
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V4
+  title: Web with an axial load ratio of 0.40
+  kind: hand_calculation
+  source: Second branch of the web limit.
+  inputs:
+    element: web
+    width: 900 mm
+    thickness: 25 mm
+    yield_strength: 250 MPa
+    axial_ratio: 0.4
+    member_slenderness: 60
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 61.1393
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 113.499
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 0.588819
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 1528.48
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_ductility:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 0.455945
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V5
+  title: Plate with longitudinal stiffeners
+  kind: hand_calculation
+  source: Plate with a buckling coefficient of 4.
+  inputs:
+    element: longitudinally_stiffened_plate
+    width: 500 mm
+    thickness: 12 mm
+    yield_strength: 345 MPa
+    buckling_coefficient: 4
+  expect:
+    warnings:
+    - slender_element
+    results:
+      width_ratio:
+        value: 41.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 21.1879
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 31.7819
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 1.96653
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 254.255
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V6
+  title: Thin round pipe in a slender member
+  kind: boundary
+  source: Warnings slender_element and elastic_member_buckling.
+  inputs:
+    element: round_tube
+    width: 1200 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    member_slenderness: 150
+  expect:
+    warnings:
+    - elastic_member_buckling
+    - slender_element
+    results:
+      width_ratio:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 25.5072
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 52.1739
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 4.70455
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 255.072
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_ductility:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 3.93253
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V7
+  title: Exactly at the largest axial ratio
+  kind: boundary
+  source: The lower limit of 1.49 governs the web.
+  inputs:
+    element: web
+    width: 600 mm
+    thickness: 20 mm
+    yield_strength: 345 MPa
+    axial_ratio: 0.9
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductile_limit:
+        value: 38.562
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 45.8381
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_use:
+        value: 0.777968
+        unit: '1'
+        rel_tol: 1.0e-05
+      greatest_width:
+        value: 771.24
+        unit: mm
+        rel_tol: 1.0e-05
+      local_ductility:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ductility:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7671-V8
+  title: Web without its axial load ratio
+  kind: reject
+  source: The limit depends on it.
+  inputs:
+    element: web
+    width: 900 mm
+    thickness: 14 mm
+    yield_strength: 345 MPa
+  expect_error: missing_input

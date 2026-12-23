@@ -50,6 +50,44 @@ _VOLUMES = {
         42864,
         "FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture, Reference Manual (2016)",
     ),
+    "heat_straightening": (
+        42045,
+        "FHWA-IF-99-004, Heat-Straightening Repairs of Damaged Steel Bridges, Technical Guide and Manual of Practice (1998)",
+    ),
+    "suspension_cables": (
+        42928,
+        "FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012)",
+    ),
+    "bridge_seismic": (
+        41377,
+        "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
+    ),
+    "seismic_retrofit": (
+        833,
+        "FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures: Part 1, Bridges (2006)",
+    ),
+    "culverts": (50527, "FHWA-IP-83-6, Structural Design Manual for Improved Inlets and Culverts (1983)"),
+    "extending_life": (
+        30241,
+        "FHWA-RD-78-133, Extending the Service Life of Existing Bridges by Increasing Their Load Carrying Capacity (1978)",
+    ),
+    "tunnels": (
+        50019,
+        "FHWA-NHI-10-034, Technical Manual for Design and Construction of Road Tunnels: Civil Elements (2009)",
+    ),
+    "driven_piles": (
+        39220,
+        "FHWA-NHI-16-009, Design and Construction of Driven Pile Foundations, Volume I (GEC 012, 2016)",
+    ),
+    "pile_examples": (
+        39219,
+        "FHWA-NHI-16-064, Design and Construction of Driven Pile Foundations: Comprehensive Design Examples (GEC 012, 2016)",
+    ),
+    "fatigue_repair": (
+        38780,
+        "FHWA-IF-13-020, Manual for Repair and Retrofit of Fatigue Cracks in Steel Bridges (2013)",
+    ),
+    "temporary_works": (68121, "FHWA-RD-93-032, Guide Design Specification for Bridge Temporary Works (1993)"),
     "curved_tub": (
         42896,
         "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
@@ -64,6 +102,55 @@ def fhwa(volume: str, section: str, note: str = "") -> Source:
         publisher="US Federal Highway Administration",
         url=f"https://rosap.ntl.bts.gov/view/dot/{number}",
         license_status="public_domain",
+        section=section,
+        note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
+    )
+
+
+def txdot_connectors(section: str, note: str = "") -> Source:
+    """Texas report on strengthening girders with post-installed connectors: not a federal work, so only the method is cited."""
+    return Source(
+        title="FHWA/TX-16/5-6719-01-1, Strengthening a Continuous Steel Girder Bridge in Lakeport, Texas with Post-Installed Shear Connectors: Phase 1 (2017)",
+        publisher="Center for Transportation Research, The University of Texas at Austin",
+        url="https://rosap.ntl.bts.gov/view/dot/31994",
+        license_status="method_cited",
+        section=section,
+        note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
+    )
+
+
+# State and university reports: not federal works, so only the method is cited
+_STATE_REPORTS = {
+    "signal_fatigue": (
+        34659,
+        "MD-17-SHA/UM/4-20, Fatigue Resistant Design Criteria for MD SHA Cantilevered Mast Arm Signal Structures (2017)",
+        "Maryland State Highway Administration and University of Maryland",
+    ),
+    "sign_lrfd": (
+        53580,
+        "MD-20-SHA/UM/5-01, The Calibration of the AASHTO ASD and LRFD for Maryland Sign and High Mast Lighting Structure Design (2020)",
+        "Maryland Department of Transportation and University of Maryland",
+    ),
+    "vms_fatigue": (
+        25439,
+        "UTCA Report 09203, Design of Overhead VMS Structures for Fatigue Loads (2011)",
+        "University of Alabama at Birmingham",
+    ),
+    "anchor_rods": (
+        53952,
+        "MN 2020-14, Implementation of New Guidelines for Tightening Large Anchor Rods of Support Structures for Signs and Luminaires (2020)",
+        "Minnesota Department of Transportation and Iowa State University",
+    ),
+}
+
+
+def state_report(report: str, section: str, note: str = "") -> Source:
+    number, title, publisher = _STATE_REPORTS[report]
+    return Source(
+        title=title,
+        publisher=publisher,
+        url=f"https://rosap.ntl.bts.gov/view/dot/{number}",
+        license_status="method_cited",
         section=section,
         note=("Read on 2026-12-23 from the copy in the US national transportation library. " + note).strip(),
     )

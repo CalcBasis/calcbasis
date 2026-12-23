@@ -1,0 +1,92 @@
+calculation: mechanical/G-7682
+cases:
+- id: G-7682-V1
+  title: Angle of 10 mm on a stringer of 6 m
+  kind: hand_calculation
+  source: 'Gauge of 75 mm: 12·75²/6000 = 11.25 mm.'
+  inputs:
+    gauge: 75 mm
+    span: 6 m
+    angle_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      greatest_thickness:
+        value: 11.25
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_use:
+        value: 0.888889
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gauge:
+        value: 70.7107
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7682-V2
+  title: Thick angle with a measured stress range
+  kind: hand_calculation
+  source: Warning angle_too_stiff.
+  inputs:
+    gauge: 65 mm
+    span: 7.5 m
+    angle_thickness: 13 mm
+    stress_range: 140 MPa
+  expect:
+    warnings:
+    - angle_too_stiff
+    results:
+      greatest_thickness:
+        value: 6.76
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_use:
+        value: 1.92308
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gauge:
+        value: 90.1388
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_use:
+        value: 0.848485
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7682-V3
+  title: Exactly at the limit
+  kind: boundary
+  source: Thickness at the greatest value, stress range at 165 MPa. Warning stress_range_too_high.
+  inputs:
+    gauge: 100 mm
+    span: 10 m
+    angle_thickness: 12 mm
+    stress_range: 165 MPa
+  expect:
+    warnings:
+    - stress_range_too_high
+    results:
+      greatest_thickness:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gauge:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7682-V4
+  title: No gauge
+  kind: reject
+  source: The gauge must be above zero.
+  inputs:
+    gauge: 0 mm
+    span: 6 m
+    angle_thickness: 10 mm
+  expect_error: out_of_scope
