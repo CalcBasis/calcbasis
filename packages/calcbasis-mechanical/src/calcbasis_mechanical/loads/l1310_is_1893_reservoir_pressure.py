@@ -140,7 +140,7 @@ register(
             indian(
                 "IS 1893:1984, Criteria for earthquake resistant design of structures",
                 "7.2.1, 7.2.1.1 to 7.2.1.3, 7.2.2, Figure 10",
-                "Pressure p = Cs αh w h, its variation with depth, and the resultants 0.726 p y and 0.299 p y².",
+                "Pressure p = Cs αh w h, its variation with depth, and the resultants 0.726 p y and 0.299 p y². IS 1893 (Part 1):2016 has no rule for this; its foreword lists the part on dams as still to be written.",
             ),
         ),
         related=(
