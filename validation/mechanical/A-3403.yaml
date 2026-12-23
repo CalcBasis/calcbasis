@@ -1,0 +1,180 @@
+calculation: mechanical/A-3403
+cases:
+- id: A-3403-V1
+  title: I-section, shear at 75 %
+  kind: hand_calculation
+  source: s_V = 1 − 0.5² = 0.75; flanges 42 kN·m, web 12·0.75.
+  inputs:
+    moment:
+      value: 25.0
+      unit: kN*m
+    shear:
+      value: 75.0
+      unit: kN
+    moment_resistance:
+      value: 54.0
+      unit: kN*m
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section: i_class_1_2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    depth:
+      value: 220.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_resistance:
+        value: 51.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      strength_share:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_strength:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3403-V2
+  title: The same in class 3
+  kind: hand_calculation
+  source: Web share 8·0.75 = 6 kN·m.
+  inputs:
+    moment:
+      value: 25.0
+      unit: kN*m
+    shear:
+      value: 75.0
+      unit: kN
+    moment_resistance:
+      value: 50.0
+      unit: kN*m
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section: i_class_3
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    depth:
+      value: 220.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    flange_thickness:
+      value: 10.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_resistance:
+        value: 48.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3403-V3
+  title: Hollow section
+  kind: hand_calculation
+  source: 0.64·30 for r_V = 0.8.
+  inputs:
+    moment:
+      value: 9.6
+      unit: kN*m
+    shear:
+      value: 80.0
+      unit: kN
+    moment_resistance:
+      value: 30.0
+      unit: kN*m
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section: other
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduced_resistance:
+        value: 19.2
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3403-B1
+  title: Shear at half its resistance
+  kind: boundary
+  source: No reduction.
+  inputs:
+    moment:
+      value: 25.0
+      unit: kN*m
+    shear:
+      value: 50.0
+      unit: kN
+    moment_resistance:
+      value: 54.0
+      unit: kN*m
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section: i_class_1_2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduced_resistance:
+        value: 54.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      shear_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3403-R1
+  title: No strength left
+  kind: reject
+  source: r_V = 1 in a hollow section.
+  inputs:
+    moment:
+      value: 5.0
+      unit: kN*m
+    shear:
+      value: 100.0
+      unit: kN
+    moment_resistance:
+      value: 30.0
+      unit: kN*m
+    shear_resistance:
+      value: 100.0
+      unit: kN
+    section: other
+    proof_strength:
+      value: 220.0
+      unit: MPa
+  expect_error: invalid_value

@@ -1,0 +1,18 @@
+---
+/** Two built-up columns, laced and battened. Slots: N, h0 (between the chords), a (panel). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="Left, a column of two chords joined by a zigzag of diagonal bars. Right, a column of two chords joined by flat plates. Both are pressed from above; the distance between the chords and the length of one panel are marked.">
+  <Defs />
+  <path d="M68 50 L152 90 M152 90 L68 130 M68 130 L152 170 M152 170 L68 210 M68 210 L152 250 " stroke="#14232b" stroke-width="3" fill="none" /><rect x="60" y="40" width="16" height="220" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="144" y="40" width="16" height="220" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="280" y="40" width="16" height="220" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="364" y="40" width="16" height="220" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="296" y="42" width="68" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="296" y="112" width="68" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="296" y="182" width="68" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="296" y="244" width="68" height="16" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <line x1="110" y1="4" x2="110" y2="34" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="330" y1="4" x2="330" y2="34" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M68 264 V290 M152 264 V290 M288 264 V290 M372 264 V290 M164 90 H196 M164 170 H196 M384 120 H414 M384 190 H414" /><line x1="70" y1="282" x2="150" y2="282" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="290" y1="282" x2="370" y2="282" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="188" y1="92" x2="188" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="406" y1="122" x2="406" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.h0} x={110} y={302} anchor="middle" /><Sym s={l.h0} x={330} y={302} anchor="middle" /><Sym s={l.a} x={196} y={134} /><Sym s={l.a} x={414} y={159} /></g>
+  <g class="sym load"><Sym s={l.N} x={120} y={20} /><Sym s={l.N} x={340} y={20} /></g>
+  <g class="note"><text x="28" y="150" text-anchor="middle">laced</text><text x="242" y="150" text-anchor="middle">battened</text></g>
+</svg>

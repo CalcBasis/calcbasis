@@ -1,0 +1,148 @@
+calculation: mechanical/A-2002
+cases:
+- id: A-2002-V1
+  title: Bar with bolt holes
+  kind: hand_calculation
+  source: 1000·220/1.1 = 200 kN; 0.9·800·250/1.25 = 144 kN.
+  inputs:
+    force:
+      value: 72.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    net_area:
+      value: 800.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 144.0
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2002-V2
+  title: Bar with a weld across
+  kind: hand_calculation
+  source: 600·250/1.25 = 120 kN.
+  inputs:
+    force:
+      value: 60.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    haz_effective_area:
+      value: 600.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2002-V3
+  title: Welds along the bar
+  kind: hand_calculation
+  source: 900·220/1.1 = 180 kN.
+  inputs:
+    force:
+      value: 90.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    yield_area:
+      value: 900.0
+      unit: mm**2
+  expect:
+    warnings:
+    - no_local_check
+    results:
+      resistance:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2002-B1
+  title: Force equal to the resistance
+  kind: boundary
+  source: 200 kN.
+  inputs:
+    force:
+      value: 200.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2002-R1
+  title: Net area above the gross area
+  kind: reject
+  source: 1200 above 1000 mm².
+  inputs:
+    force:
+      value: 72.0
+      unit: kN
+    gross_area:
+      value: 1000.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    net_area:
+      value: 1200.0
+      unit: mm**2
+  expect_error: invalid_value

@@ -1,0 +1,16 @@
+---
+/** Fatigue strength curve of aluminium on logarithmic axes. Slots: C (strength at 2 million cycles), D (constant amplitude limit), L (cut-off limit), m1 and m2 (slopes). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Stress range over number of cycles on logarithmic axes. The curve falls in a straight line past two million cycles, bends at the constant amplitude limit, falls more slowly to one hundred million cycles and is level from there.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.8"><line x1="84" y1="222" x2="418" y2="222" marker-end="url(#ah)" /><line x1="84" y1="222" x2="84" y2="24" marker-end="url(#ah)" /></g>
+  <path d="M104 50 L238 122 L338 158 H404" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none" stroke-dasharray="3 3"><path d="M84 100.4 H198 V222" /><path d="M84 122 H238 V222" /><path d="M84 158 H338 V222" /></g>
+  <g fill="#b93a0a"><circle cx="198" cy="100.4" r="4" /><circle cx="238" cy="122" r="4" /><circle cx="338" cy="158" r="4" /></g>
+  <g class="sym"><Sym s={l.C} x={76} y={102} anchor="end" /><Sym s={l.D} x={76} y={128} anchor="end" /><Sym s={l.L} x={76} y={163} anchor="end" /><Sym s={l.m1} x={158} y={66} /><Sym s={l.m2} x={296} y={130} /></g>
+  <g class="note"><text x="192" y="242" text-anchor="middle">2 million</text><text x="338" y="242" text-anchor="middle">100 million</text><text x="414" y="262" text-anchor="end">cycles</text><text x="94" y="34">stress range</text></g>
+</svg>

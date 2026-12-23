@@ -1,0 +1,21 @@
+---
+/** Screw through a thin sheet into a support. Slots: Ft (tension), Fv (shear), t (sheet), ts (support), dw (washer), d (screw). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Section through a thin sheet on a thicker support. A screw with a washer goes through both. One arrow lifts the sheet, another pulls it sideways.">
+  <Defs />
+  <rect x="60" y="126" width="270" height="12" fill="#f3d9cd" stroke="#14232b" stroke-width="1.6" />
+  <rect x="60" y="138" width="270" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.6" />
+  <rect x="184" y="126" width="22" height="100" fill="#fff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M184 146 l22 8 M184 158 l22 8 M184 178 l22 8 M184 194 l22 8 M184 210 l22 8" stroke="#14232b" stroke-width="1.1" />
+  <path d="M184 226 L195 244 L206 226" fill="#fff" stroke="#14232b" stroke-width="1.8" />
+  <rect x="155" y="118" width="80" height="8" fill="#b9c4c9" stroke="#14232b" stroke-width="1.6" />
+  <rect x="175" y="98" width="40" height="20" fill="#fff" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#b93a0a" stroke-width="2.4"><line x1="100" y1="120" x2="100" y2="72" marker-end="url(#af)" /><line x1="332" y1="132" x2="396" y2="132" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M155 114 V72 M235 114 V72 M155 78 H235 M56 126 H28 M56 138 H28 M56 172 H28 M34 112 V126 M34 138 V172 M184 252 V264 M206 252 V264 M172 258 H218" /></g>
+  <g class="sym"><Sym s={l.Ft} x={90} y={58} anchor="middle" /><Sym s={l.Fv} x={384} y={112} anchor="middle" /><Sym s={l.dw} x={195} y={70} anchor="middle" /><Sym s={l.t} x={20} y={122} anchor="middle" /><Sym s={l.ts} x={20} y={160} anchor="middle" /><Sym s={l.d} x={224} y={263} /></g>
+  <g class="note"><text x="256" y="112">sheet</text><text x="256" y="194">support</text></g>
+</svg>

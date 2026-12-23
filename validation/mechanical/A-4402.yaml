@@ -1,0 +1,215 @@
+calculation: mechanical/A-4402
+cases:
+- id: A-4402-V1
+  title: Frame without bracing
+  kind: hand_calculation
+  source: l_0 = 1.5·4 = 6 m, λ = 100; φ from the root of the Perry equation.
+  inputs:
+    frame: sway_first_order
+    height:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    sway_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      frame_class:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      effective_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.254227693
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4402-V2
+  title: Second-order moments
+  kind: published
+  source: 'GB 50429-2007, 4.5.2: μ = 1.0.'
+  inputs:
+    frame: sway_second_order
+    height:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 50.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.376835057
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4402-V3
+  title: Weak bracing
+  kind: hand_calculation
+  source: Needed 3·(1200 − 600) = 1800 kN; with 900 kN the factor lies half-way between λ = 100 and λ = 50.
+  inputs:
+    frame: braced
+    height:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    bracing_stiffness:
+      value: 900.0
+      unit: kN
+    sway_factor: 1.5
+    braced_factor: 0.75
+    resistance_braced:
+      value: 1000.0
+      unit: kN
+    resistance_sway:
+      value: 600.0
+      unit: kN
+  expect:
+    warnings:
+    - weak_bracing
+    results:
+      frame_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_stiffness:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_sway:
+        value: 0.254227693
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_braced:
+        value: 0.710190185
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.482208939
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4402-B1
+  title: Bracing just strong enough
+  kind: boundary
+  source: 1800 kN.
+  inputs:
+    frame: braced
+    height:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    bracing_stiffness:
+      value: 1800.0
+      unit: kN
+    sway_factor: 1.5
+    braced_factor: 0.75
+    resistance_braced:
+      value: 1000.0
+      unit: kN
+    resistance_sway:
+      value: 600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      frame_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.710190185
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4402-R1
+  title: Resistances swapped
+  kind: reject
+  source: The sway value is larger.
+  inputs:
+    frame: braced
+    height:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    sway_factor: 1.5
+    braced_factor: 0.75
+    bracing_stiffness:
+      value: 900.0
+      unit: kN
+    resistance_braced:
+      value: 600.0
+      unit: kN
+    resistance_sway:
+      value: 1000.0
+      unit: kN
+  expect_error: invalid_value
+- id: A-4402-R2
+  title: Sway frame without its factor
+  kind: reject
+  source: sway_factor is missing.
+  inputs:
+    frame: sway_first_order
+    height:
+      value: 4.0
+      unit: m
+    radius_of_gyration:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+  expect_error: missing_input

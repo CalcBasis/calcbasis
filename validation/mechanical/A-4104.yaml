@@ -1,0 +1,191 @@
+calculation: mechanical/A-4104
+cases:
+- id: A-4104-V1
+  title: Both moments, safe exponents
+  kind: hand_calculation
+  source: n = 0.4, m_y = 6/15 = 0.4, m_z = 0.2.
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    reduction_lateral:
+      value: 0.75
+      unit: '1'
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      interaction:
+        value: 1.15639571
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_ratio_y:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4104-V2
+  title: Refined exponents
+  kind: hand_calculation
+  source: η_c = 2·0.5 = 1, γ_c = 1.56 at most, ξ_zc = 0.8.
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    moment_resistance_z:
+      value: 5.0
+      unit: kN*m
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    reduction_lateral:
+      value: 0.75
+      unit: '1'
+    exponents: refined
+    shape_factor_y:
+      value: 1.25
+      unit: '1'
+    shape_factor_z:
+      value: 1.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.91539524
+        unit: '1'
+        rel_tol: 1.0e-06
+      strong_exponent:
+        value: 1.56
+        unit: '1'
+        rel_tol: 1.0e-06
+      axial_exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4104-V3
+  title: Weld across the member
+  kind: hand_calculation
+  source: 'ω = 0.5 on force and moment: n = 0.4, m_y = 0.4.'
+  inputs:
+    force:
+      value: 20.0
+      unit: kN
+    moment_y:
+      value: 3.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    reduction_lateral:
+      value: 0.75
+      unit: '1'
+    member_factor:
+      value: 0.5
+      unit: '1'
+    lateral_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.880449774
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4104-B1
+  title: Moment alone at the limit
+  kind: boundary
+  source: 15 kN·m = 0.75·20.
+  inputs:
+    force:
+      value: 0.0
+      unit: kN
+    moment_y:
+      value: 15.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    reduction_lateral:
+      value: 0.75
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4104-R1
+  title: Moment about z without a resistance
+  kind: reject
+  source: M_z,Rd is needed.
+  inputs:
+    force:
+      value: 40.0
+      unit: kN
+    moment_y:
+      value: 6.0
+      unit: kN*m
+    axial_resistance:
+      value: 200.0
+      unit: kN
+    moment_resistance_y:
+      value: 20.0
+      unit: kN*m
+    moment_z:
+      value: 1.0
+      unit: kN*m
+    reduction_z:
+      value: 0.5
+      unit: '1'
+    reduction_lateral:
+      value: 0.75
+      unit: '1'
+  expect_error: missing_input

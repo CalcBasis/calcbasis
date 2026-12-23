@@ -1,0 +1,123 @@
+calculation: mechanical/A-3701
+cases:
+- id: A-3701-V1
+  title: Half the proof strength in service
+  kind: hand_calculation
+  source: '100/200: I = 10 − 0.5·(10 − 8) = 9 million.'
+  inputs:
+    service_moment:
+      value: 10.0
+      unit: kN*m
+    compression_modulus:
+      value: 100000.0
+      unit: mm**3
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    effective_inertia:
+      value: 8000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    gross_deflection:
+      value: 9.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      service_inertia:
+        value: 9000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      deflection:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      service_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3701-V2
+  title: No local buckling
+  kind: hand_calculation
+  source: I_eff = I_gr.
+  inputs:
+    service_moment:
+      value: 10.0
+      unit: kN*m
+    compression_modulus:
+      value: 100000.0
+      unit: mm**3
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    effective_inertia:
+      value: 10000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      service_inertia:
+        value: 10000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      deflection_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3701-B1
+  title: Service stress at the proof strength
+  kind: boundary
+  source: I_ser = I_eff.
+  inputs:
+    service_moment:
+      value: 20.0
+      unit: kN*m
+    compression_modulus:
+      value: 100000.0
+      unit: mm**3
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    effective_inertia:
+      value: 8000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      service_inertia:
+        value: 8000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3701-R1
+  title: Stress above the proof strength
+  kind: reject
+  source: 250 MPa.
+  inputs:
+    service_moment:
+      value: 25.0
+      unit: kN*m
+    compression_modulus:
+      value: 100000.0
+      unit: mm**3
+    inertia:
+      value: 10000000.0
+      unit: mm**4
+    effective_inertia:
+      value: 8000000.0
+      unit: mm**4
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value

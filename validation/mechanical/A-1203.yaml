@@ -1,0 +1,120 @@
+calculation: mechanical/A-1203
+cases:
+- id: A-1203-V1
+  title: Half the strength left
+  kind: hand_calculation
+  source: 125/250 and 200/300; ω_0 = (200/1.25)/(250/1.1) = 0.704.
+  inputs:
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 300.0
+      unit: MPa
+    haz_proof_strength:
+      value: 125.0
+      unit: MPa
+    haz_ultimate_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      haz_proof_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      haz_ultimate_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      local_weld_factor:
+        value: 0.704
+        unit: '1'
+        rel_tol: 1.0e-06
+      haz_shear_strength:
+        value: 115.470054
+        unit: MPa
+        rel_tol: 1.0e-06
+      loss:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1203-V2
+  title: Soft alloy, large reserve above yield
+  kind: hand_calculation
+  source: (160/1.25)/(80/1.1) = 1.76, so ω_0 = 1.
+  inputs:
+    proof_strength:
+      value: 80.0
+      unit: MPa
+    ultimate_strength:
+      value: 190.0
+      unit: MPa
+    haz_proof_strength:
+      value: 80.0
+      unit: MPa
+    haz_ultimate_strength:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      haz_proof_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      haz_ultimate_factor:
+        value: 0.842105263
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1203-B1
+  title: No loss of strength
+  kind: boundary
+  source: 'Same values beside the weld: ω_0 = (250/1.25)/(220/1.1) = 1.'
+  inputs:
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    haz_proof_strength:
+      value: 220.0
+      unit: MPa
+    haz_ultimate_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      local_weld_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-1203-R1
+  title: Soft zone stronger than the metal
+  kind: reject
+  source: 260 above 250 MPa.
+  inputs:
+    proof_strength:
+      value: 250.0
+      unit: MPa
+    ultimate_strength:
+      value: 300.0
+      unit: MPa
+    haz_proof_strength:
+      value: 260.0
+      unit: MPa
+    haz_ultimate_strength:
+      value: 280.0
+      unit: MPa
+  expect_error: invalid_value

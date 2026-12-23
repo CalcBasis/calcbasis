@@ -1,0 +1,19 @@
+---
+/** T-shaped clip of a standing seam roof, end view and side view. Slots: t1 (thinnest web), t2 (thickest web), H (height), Ls (length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Left, the end view of a T-shaped clip: a wide foot, a tapered web and a rounded head. Right, its side view with its length.">
+  <Defs />
+  <path d="M50 210 H190 V226 H50 Z M108 210 L114 72 Q100 66 104 54 Q110 38 120 38 Q130 38 136 54 Q140 66 126 72 L132 210 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" stroke-linejoin="round" />
+  <path d="M280 38 H390 V226 H280 Z M280 72 H390 M280 210 H390" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="88" y1="88" x2="112" y2="88" marker-end="url(#ah)" /><line x1="152" y1="88" x2="128" y2="88" marker-end="url(#ah)" />
+    <line x1="84" y1="194" x2="108" y2="194" marker-end="url(#ah)" /><line x1="156" y1="194" x2="132" y2="194" marker-end="url(#ah)" />
+    <path d="M138 38 H240 M194 226 H240" /><line x1="232" y1="40" x2="232" y2="224" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d="M280 230 V254 M390 230 V254" /><line x1="282" y1="246" x2="388" y2="246" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.t1} x={158} y={92} /><Sym s={l.t2} x={162} y={198} /><Sym s={l.H} x={240} y={136} /><Sym s={l.Ls} x={335} y={264} anchor="middle" /></g>
+</svg>

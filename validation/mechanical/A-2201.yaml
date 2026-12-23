@@ -1,0 +1,113 @@
+calculation: mechanical/A-2201
+cases:
+- id: A-2201-V1
+  title: Section without holes
+  kind: hand_calculation
+  source: 1500·220/1.1 = 300 kN.
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    effective_area:
+      value: 1500.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2201-V2
+  title: Open holes decide
+  kind: hand_calculation
+  source: 1200·250/1.25 = 240 kN.
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    effective_area:
+      value: 1500.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    net_area:
+      value: 1200.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_resistance:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      net_resistance:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2201-B1
+  title: Holes just do not matter
+  kind: boundary
+  source: 1500 mm² net also gives 300 kN.
+  inputs:
+    force:
+      value: 300.0
+      unit: kN
+    effective_area:
+      value: 1500.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+    net_area:
+      value: 1500.0
+      unit: mm**2
+  expect:
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2201-R1
+  title: No area
+  kind: reject
+  source: 0 mm².
+  inputs:
+    force:
+      value: 150.0
+      unit: kN
+    effective_area:
+      value: 0.0
+      unit: mm**2
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    ultimate_strength:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope

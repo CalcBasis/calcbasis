@@ -1,0 +1,194 @@
+calculation: mechanical/A-1603
+cases:
+- id: A-1603-V1
+  title: Flange with a lip
+  kind: hand_calculation
+  source: 'b/t = 20, c/t = 5: η_s = 1 + 0.1·16 = 2.6.'
+  inputs:
+    stiffening: lip
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    rib_height:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stiffener_factor:
+        value: 2.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 174.774245
+        unit: MPa
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.17183618
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1603-V2
+  title: Web with one rib
+  kind: hand_calculation
+  source: 'b/t = 50, c/t = 5: η_s = 1 + 2.5·16/50 = 1.8.'
+  inputs:
+    stiffening: one_rib
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    rib_height:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stiffener_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      plain_stress:
+        value: 101.226712
+        unit: MPa
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 182.208081
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1603-V3
+  title: Web with two ribs given by their second moment of area
+  kind: hand_calculation
+  source: 'c = 10 mm on 2 mm: 2·10³/12 + 20·6² = 886.667 mm⁴; η_s = 1 + 4.5·16/50 = 2.44.'
+  inputs:
+    stiffening: two_ribs
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    rib_inertia:
+      value: 886.666666667
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      equivalent_height:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      stiffener_factor:
+        value: 2.44
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1603-V4
+  title: Other ribs, stress from a finite strip analysis
+  kind: hand_calculation
+  source: Twice the plain stress gives 2^0.8 = 1.741.
+  inputs:
+    stiffening: complex_both_edges
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    numerical_stress:
+      value: 202.453423612
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffener_factor:
+        value: 1.74110113
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 176.245942
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1603-B1
+  title: Rib as high as the plate is thick
+  kind: boundary
+  source: c = t gives no gain.
+  inputs:
+    stiffening: one_rib
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    rib_height:
+      value: 2.0
+      unit: mm
+  expect:
+    warnings:
+    - rib_too_low
+    results:
+      stiffener_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1603-R1
+  title: Both descriptions of the rib
+  kind: reject
+  source: Height and second moment of area.
+  inputs:
+    stiffening: lip
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    rib_height:
+      value: 10.0
+      unit: mm
+    rib_inertia:
+      value: 800.0
+      unit: mm**4
+  expect_error: invalid_value
+- id: A-1603-R2
+  title: Numerical stress missing
+  kind: reject
+  source: Other ribs need it.
+  inputs:
+    stiffening: complex_one_edge
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+  expect_error: missing_input

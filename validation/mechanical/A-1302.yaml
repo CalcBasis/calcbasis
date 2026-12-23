@@ -1,0 +1,133 @@
+calculation: mechanical/A-1302
+cases:
+- id: A-1302-V1
+  title: At the proof strength
+  kind: hand_calculation
+  source: 210/70000 + 0.002 = 0.005.
+  inputs:
+    stress:
+      value: 210.0
+      unit: MPa
+    proof_strength:
+      value: 210.0
+      unit: MPa
+    exponent:
+      value: 25.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      proof_strain:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-06
+      secant_modulus:
+        value: 42000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tangent_modulus:
+        value: 3962.26415
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1302-V2
+  title: Exponent from a second point
+  kind: hand_calculation
+  source: 'ε = 0.001 at 200 MPa, f_o = 220 MPa: n = ln 2/ln 1.1.'
+  inputs:
+    stress:
+      value: 242.0
+      unit: MPa
+    proof_strength:
+      value: 220.0
+      unit: MPa
+    second_stress:
+      value: 200.0
+      unit: MPa
+    second_residual_strain:
+      value: 0.001
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      exponent_used:
+        value: 7.2725409
+        unit: '1'
+        rel_tol: 1.0e-06
+      plastic_strain:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1302-V3
+  title: Slope of the curve
+  kind: cross_check
+  source: Central difference over 0.002 MPa at 230 MPa.
+  inputs:
+    stress:
+      value: 230.0
+      unit: MPa
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    exponent:
+      value: 12.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tangent_modulus:
+        value: 13003.6791
+        unit: MPa
+        rel_tol: 1.0e-05
+      strain:
+        value: 0.00448584659
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1302-B1
+  title: No stress
+  kind: boundary
+  source: The curve starts with the slope E.
+  inputs:
+    stress:
+      value: 0.0
+      unit: MPa
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    exponent:
+      value: 12.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tangent_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      secant_modulus:
+        value: 70000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1302-R1
+  title: No exponent and no second point
+  kind: reject
+  source: The curve is not fixed.
+  inputs:
+    stress:
+      value: 100.0
+      unit: MPa
+    proof_strength:
+      value: 240.0
+      unit: MPa
+  expect_error: invalid_value

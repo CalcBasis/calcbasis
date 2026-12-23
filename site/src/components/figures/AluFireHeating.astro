@@ -1,0 +1,17 @@
+---
+/** Temperature of the fire and of the metal over time. Slots: g (gas), a (metal), cr (critical temperature), tcr (time to it), t (duration). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Temperature over time. The gas curve rises steeply and then flattens. The curve of the metal starts slowly and rises below it. A dashed line marks the critical temperature and the time at which the metal reaches it.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.8"><line x1="80" y1="222" x2="418" y2="222" marker-end="url(#ah)" /><line x1="80" y1="222" x2="80" y2="24" marker-end="url(#ah)" /></g>
+  <path d="M80 214 C92 110 130 82 200 66 C270 52 320 47 370 43" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M80 214 C130 210 160 196 200 172 C260 136 310 112 370 94" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none" stroke-dasharray="3 3"><path d="M80 172 H200 V222" /><path d="M370 43 V222" /></g>
+  <circle cx="200" cy="172" r="4" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.g} x={378} y={48} /><Sym s={l.a} x={378} y={99} /><Sym s={l.cr} x={72} y={177} anchor="end" /><Sym s={l.tcr} x={200} y={243} anchor="middle" /><Sym s={l.t} x={370} y={243} anchor="middle" /></g>
+  <g class="note"><text x="90" y="34">temperature</text><text x="230" y="50">fire</text><text x="278" y="152">metal</text><text x="414" y="262" text-anchor="end">time</text></g>
+</svg>

@@ -1,0 +1,136 @@
+calculation: mechanical/A-4405
+cases:
+- id: A-4405-V1
+  title: Bracing of five beams
+  kind: cross_check
+  source: The deflection and the even load are found in turns until they agree.
+  inputs:
+    members:
+      value: 5
+      unit: '1'
+    length:
+      value: 12000.0
+      unit: mm
+    moment:
+      value: 18.0
+      unit: kN*m
+    depth:
+      value: 300.0
+      unit: mm
+    external_load:
+      value: 1.5
+      unit: kN/m
+    bracing_inertia:
+      value: 300000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      member_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      initial_bow:
+        value: 18.5903201
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection:
+        value: 29.6155418
+        unit: mm
+        rel_tol: 1.0e-06
+      stabilizing_load:
+        value: 0.803431032
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bracing_moment:
+        value: 41.4617586
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bracing_reaction:
+        value: 13.8205862
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-4405-V2
+  title: Two columns, deflection known
+  kind: hand_calculation
+  source: α_m = √0.75; e_0 = 13.856 mm; q_0 = 2·100·8·18.856/64 000.
+  inputs:
+    members:
+      value: 2
+      unit: '1'
+    length:
+      value: 8000.0
+      unit: mm
+    force:
+      value: 100.0
+      unit: kN
+    bracing_deflection:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stabilizing_load:
+        value: 0.471410162
+        unit: kN/m
+        rel_tol: 1.0e-06
+      splice_force:
+        value: 1.73205081
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-4405-B1
+  title: One member and a stiff bracing
+  kind: boundary
+  source: q_0·L = 8·N/500 = N/62.5.
+  inputs:
+    members:
+      value: 1
+      unit: '1'
+    length:
+      value: 8000.0
+      unit: mm
+    force:
+      value: 100.0
+      unit: kN
+  expect:
+    warnings:
+    - no_deflection
+    results:
+      stabilizing_load:
+        value: 0.2
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bracing_reaction:
+        value: 0.8
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-4405-R1
+  title: Bracing too soft
+  kind: reject
+  source: It cannot hold the members.
+  inputs:
+    members:
+      value: 5
+      unit: '1'
+    length:
+      value: 12000.0
+      unit: mm
+    force:
+      value: 60.0
+      unit: kN
+    bracing_inertia:
+      value: 1000000.0
+      unit: mm**4
+  expect_error: out_of_scope
+- id: A-4405-R2
+  title: No force
+  kind: reject
+  source: Force or moment is needed.
+  inputs:
+    members:
+      value: 5
+      unit: '1'
+    length:
+      value: 12000.0
+      unit: mm
+  expect_error: missing_input

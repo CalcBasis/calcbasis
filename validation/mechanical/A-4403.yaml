@@ -1,0 +1,161 @@
+calculation: mechanical/A-4403
+cases:
+- id: A-4403-V1
+  title: Frame 6 m high with four columns
+  kind: hand_calculation
+  source: α_h = 2/√6 = 0.8165, α_m = √0.625 = 0.7906.
+  inputs:
+    height:
+      value: 6.0
+      unit: m
+    columns:
+      value: 4
+      unit: '1'
+    member_length:
+      value: 6000.0
+      unit: mm
+    buckling_class: A
+    analysis: elastic
+    force:
+      value: 100.0
+      unit: kN
+    horizontal_load:
+      value: 20.0
+      unit: kN
+    vertical_load:
+      value: 400.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      sway:
+        value: 0.00322748612
+        unit: '1'
+        rel_tol: 1.0e-06
+      bow:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sway_force:
+        value: 0.322748612
+        unit: kN
+        rel_tol: 1.0e-06
+      bow_load:
+        value: 0.444444444
+        unit: kN/m
+        rel_tol: 1.0e-06
+      bow_end_force:
+        value: 1.33333333
+        unit: kN
+        rel_tol: 1.0e-06
+      sway_ignorable:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-4403-V2
+  title: Class B, plastic analysis
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, table 5.1: L/150.'
+  inputs:
+    height:
+      value: 9.0
+      unit: m
+    columns:
+      value: 1
+      unit: '1'
+    member_length:
+      value: 3000.0
+      unit: mm
+    buckling_class: B
+    analysis: plastic
+  expect:
+    no_warnings: true
+    results:
+      bow:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      sway:
+        value: 0.00333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4403-B1
+  title: Low frame
+  kind: boundary
+  source: α_h is at most 1 below 4 m; H = 0.15·V lets the sway be ignored.
+  inputs:
+    height:
+      value: 3.0
+      unit: m
+    columns:
+      value: 1
+      unit: '1'
+    member_length:
+      value: 3000.0
+      unit: mm
+    buckling_class: A
+    analysis: elastic
+    horizontal_load:
+      value: 15.0
+      unit: kN
+    vertical_load:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      height_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      sway:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-06
+      sway_ignorable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4403-B2
+  title: Tall frame
+  kind: boundary
+  source: α_h is at least 2/3 above 9 m.
+  inputs:
+    height:
+      value: 25.0
+      unit: m
+    columns:
+      value: 1
+      unit: '1'
+    member_length:
+      value: 3000.0
+      unit: mm
+    buckling_class: A
+    analysis: elastic
+  expect:
+    no_warnings: true
+    results:
+      height_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4403-R1
+  title: Vertical load missing
+  kind: reject
+  source: Needed with the horizontal load.
+  inputs:
+    height:
+      value: 3.0
+      unit: m
+    columns:
+      value: 1
+      unit: '1'
+    member_length:
+      value: 3000.0
+      unit: mm
+    buckling_class: A
+    analysis: elastic
+    horizontal_load:
+      value: 15.0
+      unit: kN
+  expect_error: missing_input
