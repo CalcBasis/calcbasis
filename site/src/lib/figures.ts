@@ -1215,7 +1215,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/M-3207': {
     figure: 'speed-over-load', title: 'Correction of the limiting speed over the load ratio',
-    labels: { f: 'f_P', x: 'C/P', b: 'f_P' },
+    labels: { f: 'f_P', b: 'f_P' },
     caption: 'With a light load (large C/P) the full limiting speed holds. The heavier the load, the more the limit drops.',
   },
   'mechanical/M-3208': {
