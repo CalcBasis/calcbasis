@@ -1,0 +1,176 @@
+calculation: mechanical/G-7630
+cases:
+- id: G-7630-V1
+  title: Spherical bearing with a horizontal load
+  kind: hand_calculation
+  source: The projected area of the cap in contact is summed over thin rings.
+  inputs:
+    shape: spherical
+    surface_radius: 20 in
+    projected_length: 18 in
+    contact_stress_limit: 4.5 ksi
+    service_load: 900 kip
+    permanent_load: 550 kip
+    horizontal_load: 60 kip
+    rotation: 0.015 rad
+  expect:
+    no_warnings: true
+    results:
+      vertical_ratio:
+        value: 0.78595
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_ratio:
+        value: 0.864503
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_resistance:
+        value: 5093.71
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_resistance:
+        value: 308.725
+        unit: kN
+        rel_tol: 1.0e-05
+      half_angle:
+        value: 26.7437
+        unit: deg
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 6.22583
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7630-V2
+  title: Cylindrical bearing with a horizontal load
+  kind: hand_calculation
+  source: The projected area is summed over thin strips.
+  inputs:
+    shape: cylindrical
+    surface_radius: 16 in
+    projected_length: 14 in
+    contact_stress_limit: 4.5 ksi
+    service_load: 800 kip
+    permanent_load: 500 kip
+    cylinder_length: 16 in
+    horizontal_load: 55 kip
+    rotation: 0.02 rad
+  expect:
+    no_warnings: true
+    results:
+      vertical_ratio:
+        value: 0.793651
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_ratio:
+        value: 0.687292
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_resistance:
+        value: 4483.81
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_resistance:
+        value: 355.965
+        unit: kN
+        rel_tol: 1.0e-05
+      half_angle:
+        value: 25.9445
+        unit: deg
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 6.2773
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7630-V3
+  title: Flat curve under a large horizontal load
+  kind: hand_calculation
+  source: 'Little of the surface stays in contact: the warning horizontal is given.'
+  inputs:
+    shape: spherical
+    surface_radius: 30 in
+    projected_length: 18 in
+    contact_stress_limit: 4.5 ksi
+    service_load: 700 kip
+    permanent_load: 500 kip
+    horizontal_load: 100 kip
+    rotation: 0.01 rad
+  expect:
+    warnings:
+    - horizontal
+    results:
+      vertical_ratio:
+        value: 0.611295
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_ratio:
+        value: 4.24671
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_resistance:
+        value: 5093.71
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_resistance:
+        value: 104.745
+        unit: kN
+        rel_tol: 1.0e-05
+      half_angle:
+        value: 17.4576
+        unit: deg
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 11.3099
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7630-V4
+  title: Vertical load only
+  kind: boundary
+  source: 'H_s = 0: only the contact stress is checked.'
+  inputs:
+    shape: cylindrical
+    surface_radius: 16 in
+    projected_length: 14 in
+    contact_stress_limit: 4.5 ksi
+    service_load: 800 kip
+    permanent_load: 500 kip
+    cylinder_length: 16 in
+  expect:
+    no_warnings: true
+    results:
+      vertical_ratio:
+        value: 0.793651
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_resistance:
+        value: 4483.81
+        unit: kN
+        rel_tol: 1.0e-05
+      half_angle:
+        value: 25.9445
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7630-V5
+  title: Resultant leaves the surface
+  kind: reject
+  source: atan(300/500) is above ψ.
+  inputs:
+    shape: spherical
+    surface_radius: 20 in
+    projected_length: 18 in
+    contact_stress_limit: 4.5 ksi
+    service_load: 900 kip
+    permanent_load: 500 kip
+    horizontal_load: 300 kip
+  expect_error: out_of_scope
+- id: G-7630-V6
+  title: Cylinder without length
+  kind: reject
+  source: cylinder_length is needed.
+  inputs:
+    shape: cylindrical
+    surface_radius: 16 in
+    projected_length: 14 in
+    contact_stress_limit: 4.5 ksi
+    service_load: 800 kip
+    permanent_load: 500 kip
+  expect_error: missing_input

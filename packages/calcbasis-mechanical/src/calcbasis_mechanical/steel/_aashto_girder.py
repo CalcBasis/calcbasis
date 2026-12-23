@@ -33,3 +33,10 @@ def moment_gradient(ratio: float) -> float:
 def onset_stress(fyc: float, fyw: float, tension: float | None = None) -> float:
     """Stress F_yr at the nominal onset of yielding (6.10.8.2.2 and A6.3.2)."""
     return max(min(0.7 * fyc, fyw, fyc if tension is None else tension), 0.5 * fyc)
+
+
+def column_strength(squash: float, elastic: float) -> float:
+    """Nominal compressive resistance P_n from P_o and the elastic buckling load P_e (6.9.4.1.1 and 6.9.5.1)."""
+    if elastic >= 0.44 * squash:
+        return 0.658 ** (squash / elastic) * squash
+    return 0.877 * elastic

@@ -1,0 +1,243 @@
+calculation: mechanical/G-7636
+cases:
+- id: G-7636-V1
+  title: 'Manual example: bottom of an interior girder'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.6.4.4: resultants −55.49 and −19.68 kip (dead), 18.12 and 6.73, −32.52 and
+    −12.43 (live) give −37.7 and −12.8 kip, and −126.3 and −46.4 kip. The angle of 35 degrees is assumed.'
+  inputs:
+    diagonal_angle: 35 deg
+    chord_dead: -27.384047227315186 kip
+    diagonal_dead: -34.311032937823214 kip
+    chord_live_1: 8.508563914625569 kip
+    diagonal_live_1: 11.733396934529992 kip
+    chord_live_2: -14.768120276195518 kip
+    diagonal_live_2: -21.67104366957025 kip
+  expect:
+    no_warnings: true
+    results:
+      joint_force:
+        value: 598.336
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal:
+        value: -561.688
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical:
+        value: -206.186
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_1:
+        value: -167.487
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_1:
+        value: -57.0373
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_2:
+        value: -561.688
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_2:
+        value: -206.186
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_dead:
+        value: -246.832
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_dead:
+        value: -87.541
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7636-V2
+  title: Live load that turns the force round
+  kind: hand_calculation
+  source: The smaller dead load factor governs the first case. Lateral reactions of a staggered curved bridge.
+  inputs:
+    diagonal_angle: 40 deg
+    chord_dead: -0.4659712592463201 kip
+    diagonal_dead: -12.4457906148833 kip
+    chord_live_1: 3.7814209629273776 kip
+    diagonal_live_1: 34.22592419092908 kip
+    chord_live_2: -1.2742176666521097 kip
+    diagonal_live_2: -14.001514441743712 kip
+    frame_spacing: 20 ft
+    lateral_moment: 15 kip*ft
+    girder_moment: 3000 kip*ft
+    radius: 700 ft
+    web_depth: 72 in
+  expect:
+    no_warnings: true
+    results:
+      joint_force:
+        value: 238.382
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal:
+        value: 193.498
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical:
+        value: 139.229
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_1:
+        value: 193.498
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_1:
+        value: 139.229
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_2:
+        value: -149.015
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_2:
+        value: -114.542
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_stagger:
+        value: 12.6648
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_curvature:
+        value: 69.9006
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_dead:
+        value: -44.4822
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_dead:
+        value: -35.5858
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7636-V3
+  title: One live load case
+  kind: hand_calculation
+  source: The second case holds dead load only.
+  inputs:
+    diagonal_angle: 30 deg
+    chord_dead: -0.7846096908265281 kip
+    diagonal_dead: 24.000000000000004 kip
+    chord_live_1: 7.679491924311225 kip
+    diagonal_live_1: 20.000000000000004 kip
+  expect:
+    no_warnings: true
+    results:
+      joint_force:
+        value: 338.264
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal:
+        value: 305.815
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical:
+        value: 144.567
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_1:
+        value: 305.815
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_1:
+        value: 144.567
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_2:
+        value: 111.206
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_2:
+        value: 66.7233
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_dead:
+        value: 88.9644
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_dead:
+        value: 53.3787
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7636-V4
+  title: No force in the chord from dead load and equal signs
+  kind: boundary
+  source: The horizontal dead load force is that of the diagonal alone.
+  inputs:
+    diagonal_angle: 45 deg
+    chord_dead: -1.7763568394002505e-15 kip
+    diagonal_dead: 19.79898987322333 kip
+    chord_live_1: -1.7763568394002505e-15 kip
+    diagonal_live_1: 14.142135623730951 kip
+    chord_live_2: 3.552713678800501e-15 kip
+    diagonal_live_2: -42.42640687119285 kip
+  expect:
+    no_warnings: true
+    results:
+      joint_force:
+        value: 251.0
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal:
+        value: -177.484
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical:
+        value: -177.484
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_1:
+        value: 155.688
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_1:
+        value: 155.688
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_2:
+        value: -177.484
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_2:
+        value: -177.484
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_dead:
+        value: 62.2751
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_dead:
+        value: 62.2751
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7636-V5
+  title: Curvature without radius
+  kind: reject
+  source: radius and web_depth are needed.
+  inputs:
+    diagonal_angle: 40 deg
+    chord_dead: -0.4659712592463201 kip
+    diagonal_dead: -12.4457906148833 kip
+    chord_live_1: 3.7814209629273776 kip
+    diagonal_live_1: 34.22592419092908 kip
+    frame_spacing: 20 ft
+    girder_moment: 3000 kip*ft
+    web_depth: 72 in
+  expect_error: missing_input
+- id: G-7636-V6
+  title: All forces zero
+  kind: reject
+  source: There is nothing to combine.
+  inputs:
+    diagonal_angle: 40 deg
+    chord_dead: 0 kN
+    diagonal_dead: 0 kN
+    chord_live_1: 0 kN
+    diagonal_live_1: 0 kN
+  expect_error: invalid_value

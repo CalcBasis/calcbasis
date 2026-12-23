@@ -1,0 +1,371 @@
+calculation: mechanical/G-7641
+cases:
+- id: G-7641-V1
+  title: 'Manual example: greatest moment in the end span'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.5.3.3.4, location A: 2,889 kip-ft on bare steel, 2,170 kip-ft at the end,
+    30.70 and 24.60 ksi. Reactions of the abutment from table 6.5.3.3.4-3.'
+  inputs:
+    stages:
+    - noncomposite_moment: 352 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 13 kip
+    - noncomposite_moment: 150 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 6 kip
+    - noncomposite_moment: 2387 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 80 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: -786 kip*ft
+      reaction: -13 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: 67 kip*ft
+      reaction: 1 kip
+    top_modulus: 1581 in^3
+    bottom_modulus: 1973 in^3
+    deck_distance: 21.73 in
+    composite_inertia: 166612 in^4
+    modular_ratio: 8
+    concrete_strength: 4 ksi
+  expect:
+    no_warnings: true
+    results:
+      steel_moment:
+        value: 5483.74
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_flange_stress:
+        value: 211.663
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 169.609
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_stress:
+        value: 1.48427
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_stress_limit:
+        value: 2.97854
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 0.498324
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_reaction:
+        value: 52.0442
+        unit: kN
+        rel_tol: 1.0e-05
+      final_moment:
+        value: 2942.12
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_sagging:
+        value: 3916.96
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_hogging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      deck_moment:
+        value: -1065.67
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7641-V2
+  title: 'Manual example: end of the first cast'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.5.3.3.4: deck stress 0.384 ksi against 0.432 ksi, deck force 394 kip over
+    57 in.'
+  inputs:
+    stages:
+    - noncomposite_moment: 21 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 13 kip
+    - noncomposite_moment: 4 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 6 kip
+    - noncomposite_moment: 1275 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 80 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: -1403 kip*ft
+      reaction: -13 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: 120 kip*ft
+      reaction: 1 kip
+    top_modulus: 1581 in^3
+    bottom_modulus: 1973 in^3
+    deck_distance: 21.73 in
+    composite_inertia: 166612 in^4
+    modular_ratio: 8
+    concrete_strength: 4 ksi
+    deck_width: 114 in
+    deck_thickness: 9 in
+    stud_resistance: 30.6 kip
+  expect:
+    no_warnings: true
+    results:
+      steel_moment:
+        value: 2467.59
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_flange_stress:
+        value: 95.2445
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 76.3211
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_stress:
+        value: 2.64941
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_stress_limit:
+        value: 2.97854
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 0.889501
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_force:
+        value: 1753.74
+        unit: kN
+        rel_tol: 1.0e-05
+      transfer_length:
+        value: 1447.8
+        unit: mm
+        rel_tol: 1.0e-05
+      studs_needed:
+        value: 12.8842
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_reaction:
+        value: 52.0442
+        unit: kN
+        rel_tol: 1.0e-05
+      final_moment:
+        value: 23.0489
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_sagging:
+        value: 1762.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_hogging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      deck_moment:
+        value: -1902.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7641-V3
+  title: Uplift and cracking of a short end span
+  kind: hand_calculation
+  source: Warnings deck_cracking and uplift.
+  inputs:
+    stages:
+    - noncomposite_moment: 60 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 9 kip
+    - noncomposite_moment: 500 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 22 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: -1900 kip*ft
+      reaction: -34 kip
+    top_modulus: 900 in^3
+    bottom_modulus: 1300 in^3
+    load_factor: 1.4
+    deck_distance: 22 in
+    composite_inertia: 90000 in^4
+    modular_ratio: 8
+    concrete_strength: 3 ksi
+    deck_width: 100 in
+    deck_thickness: 8 in
+  expect:
+    warnings:
+    - deck_cracking
+    - uplift
+    results:
+      steel_moment:
+        value: 1062.96
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_flange_stress:
+        value: 72.0732
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 49.8968
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_stress:
+        value: 6.72469
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_stress_limit:
+        value: 2.57949
+        unit: MPa
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 2.60699
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_force:
+        value: 3470.8
+        unit: kN
+        rel_tol: 1.0e-05
+      transfer_length:
+        value: 1270.0
+        unit: mm
+        rel_tol: 1.0e-05
+      least_reaction:
+        value: -27.1342
+        unit: kN
+        rel_tol: 1.0e-05
+      final_moment:
+        value: -1816.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_sagging:
+        value: 759.258
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_hogging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      deck_moment:
+        value: -2576.05
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7641-V4
+  title: Pier section in hogging, Strength I
+  kind: hand_calculation
+  source: No hardened deck is pulled, so no deck data are needed.
+  inputs:
+    stages:
+    - noncomposite_moment: -400 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 50 kip
+    - noncomposite_moment: -900 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 60 kip
+    - noncomposite_moment: 150 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 10 kip
+    top_modulus: 1500 in^3
+    bottom_modulus: 1600 in^3
+    load_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      steel_moment:
+        value: 2203.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_flange_stress:
+        value: 89.6318
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 84.0299
+        unit: MPa
+        rel_tol: 1.0e-05
+      least_reaction:
+        value: 200.17
+        unit: kN
+        rel_tol: 1.0e-05
+      final_moment:
+        value: -1559.19
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_sagging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      greatest_hogging:
+        value: -1762.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deck_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: G-7641-V5
+  title: One cast on the whole deck
+  kind: boundary
+  source: One stage and no reaction.
+  inputs:
+    stages:
+    - noncomposite_moment: 1850 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 0 kip
+    top_modulus: 1581 in^3
+    bottom_modulus: 1973 in^3
+  expect:
+    no_warnings: true
+    results:
+      steel_moment:
+        value: 3511.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_flange_stress:
+        value: 135.54
+        unit: MPa
+        rel_tol: 1.0e-05
+      bottom_flange_stress:
+        value: 108.611
+        unit: MPa
+        rel_tol: 1.0e-05
+      least_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      final_moment:
+        value: 2508.26
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_sagging:
+        value: 2508.26
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_hogging:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      deck_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: G-7641-V6
+  title: Hardened deck in tension without deck data
+  kind: reject
+  source: The composite section is needed.
+  inputs:
+    stages:
+    - noncomposite_moment: 352 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 13 kip
+    - noncomposite_moment: 150 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 6 kip
+    - noncomposite_moment: 2387 kip*ft
+      composite_moment: 0 kip*ft
+      reaction: 80 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: -786 kip*ft
+      reaction: -13 kip
+    - noncomposite_moment: 0 kip*ft
+      composite_moment: 67 kip*ft
+      reaction: 1 kip
+    top_modulus: 1581 in^3
+    bottom_modulus: 1973 in^3
+  expect_error: missing_input

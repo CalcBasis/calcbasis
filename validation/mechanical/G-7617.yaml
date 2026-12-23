@@ -1,0 +1,168 @@
+calculation: mechanical/G-7617
+cases:
+- id: G-7617-V1
+  title: 'Design example 5: radius of 700 ft at 35 mph'
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 25, section 5.3: C = 0.156, factors 1.212 and 0.788, for fatigue 0.117, 1.134 and
+    0.866.'
+  inputs:
+    design_speed: 56.327040000000004 km/h
+    radius: 213.36 m
+    superelevation: 0.05
+    axle_load: 142.343091688336 kN
+    gravity: 9.814560000000002 m/s^2
+  expect:
+    no_warnings: true
+    results:
+      centrifugal_factor:
+        value: 0.155878
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_wheel_factor:
+        value: 1.21176
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_wheel_factor:
+        value: 0.788245
+        unit: '1'
+        rel_tol: 1.0e-05
+      radial_force:
+        value: 22.1881
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_factor:
+        value: 0.116908
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_outer_factor:
+        value: 1.13382
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_inner_factor:
+        value: 0.866184
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7617-V2
+  title: Level deck, sharp curve
+  kind: hand_calculation
+  source: C = 4/3·(50/3.6)²/(9.81·80).
+  inputs:
+    design_speed: 50 km/h
+    radius: 80 m
+    axle_load: 142.3 kN
+  expect:
+    no_warnings: true
+    results:
+      centrifugal_factor:
+        value: 0.327729
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_wheel_factor:
+        value: 1.65546
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_wheel_factor:
+        value: 0.344542
+        unit: '1'
+        rel_tol: 1.0e-05
+      radial_force:
+        value: 46.6358
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_factor:
+        value: 0.245797
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_outer_factor:
+        value: 1.49159
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_inner_factor:
+        value: 0.508407
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7617-V3
+  title: High vehicle on a superelevated deck
+  kind: hand_calculation
+  source: h/s = 2.2/1.8.
+  inputs:
+    design_speed: 80 km/h
+    radius: 400 m
+    superelevation: 0.06
+    axle_load: 320 kN
+    force_height: 2.2 m
+    wheel_spacing: 1.8 m
+  expect:
+    no_warnings: true
+    results:
+      centrifugal_factor:
+        value: 0.167797
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_wheel_factor:
+        value: 1.2635
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_wheel_factor:
+        value: 0.736496
+        unit: '1'
+        rel_tol: 1.0e-05
+      radial_force:
+        value: 53.6951
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_factor:
+        value: 0.125848
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_outer_factor:
+        value: 1.16096
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_inner_factor:
+        value: 0.839038
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7617-V4
+  title: Steepest superelevation
+  kind: boundary
+  source: e = 0.15 is the limit of the input.
+  inputs:
+    design_speed: 60 km/h
+    radius: 300 m
+    superelevation: 0.15
+  expect:
+    no_warnings: true
+    results:
+      centrifugal_factor:
+        value: 0.125848
+        unit: '1'
+        rel_tol: 1.0e-05
+      outer_wheel_factor:
+        value: 0.951696
+        unit: '1'
+        rel_tol: 1.0e-05
+      inner_wheel_factor:
+        value: 1.0483
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_factor:
+        value: 0.0943859
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_outer_factor:
+        value: 0.888772
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_inner_factor:
+        value: 1.11123
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7617-V5
+  title: Vehicle would overturn
+  kind: reject
+  source: C·h/s is above 0.5.
+  inputs:
+    design_speed: 100 km/h
+    radius: 100 m
+  expect_error: out_of_scope

@@ -1,0 +1,328 @@
+calculation: mechanical/G-7652
+cases:
+- id: G-7652-V1
+  title: 'Manual example: four flanges from four plates'
+  kind: published
+  source: 'FHWA-NHI-15-047, figure 6.3.4.4.5-1: 49,832 lb of scrap, offset 27 in, plate of 48 in.'
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1 in
+    flange_length: 113 ft
+    radius: 700 ft
+    flanges: 4
+    rows: 1
+    pieces: 1
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect:
+    no_warnings: true
+    results:
+      scrap:
+        value: 22602.7
+        unit: kg
+        rel_tol: 1.0e-05
+      plate_width:
+        value: 1219.2
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_weight:
+        value: 33756.0
+        unit: kg
+        rel_tol: 1.0e-05
+      offset:
+        value: 696.134
+        unit: mm
+        rel_tol: 1.0e-05
+      scrap_share:
+        value: 0.669591
+        unit: '1'
+        rel_tol: 1.0e-05
+      plates:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_weight:
+        value: 2788.32
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7652-V2
+  title: 'Manual example: four flanges nested in one plate'
+  kind: published
+  source: 'FHWA-NHI-15-047, figure 6.3.4.4.5-2: 11,846 lb of scrap and a plate of 94 in. The manual rounds the offset
+    of 27.4 in to 27 in.'
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1 in
+    flange_length: 113 ft
+    radius: 700 ft
+    flanges: 4
+    rows: 4
+    pieces: 1
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect:
+    no_warnings: true
+    results:
+      scrap:
+        value: 5444.6
+        unit: kg
+        rel_tol: 1.0e-05
+      plate_width:
+        value: 2397.93
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_weight:
+        value: 16597.9
+        unit: kg
+        rel_tol: 1.0e-05
+      offset:
+        value: 696.134
+        unit: mm
+        rel_tol: 1.0e-05
+      scrap_share:
+        value: 0.32803
+        unit: '1'
+        rel_tol: 1.0e-05
+      plates:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_weight:
+        value: 2788.32
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7652-V3
+  title: 'Manual example: eight half-length flanges'
+  kind: published
+  source: 'FHWA-NHI-15-047, figure 6.3.4.4.5-3: 4,094 lb of scrap and 1,938 lb saved per splice. The manual rounds
+    the plate to 74 in.'
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1 in
+    flange_length: 113 ft
+    radius: 700 ft
+    flanges: 4
+    rows: 4
+    pieces: 2
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect:
+    no_warnings: true
+    results:
+      scrap:
+        value: 1829.28
+        unit: kg
+        rel_tol: 1.0e-05
+      plate_width:
+        value: 1875.62
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_weight:
+        value: 12982.6
+        unit: kg
+        rel_tol: 1.0e-05
+      offset:
+        value: 173.82
+        unit: mm
+        rel_tol: 1.0e-05
+      scrap_share:
+        value: 0.140903
+        unit: '1'
+        rel_tol: 1.0e-05
+      plates:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      splices:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      saving_per_splice:
+        value: 903.831
+        unit: kg
+        rel_tol: 1.0e-05
+      flange_weight:
+        value: 2788.32
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7652-V4
+  title: Ten flanges in plates of three
+  kind: hand_calculation
+  source: The fourth plate is not filled, but it counts in full.
+  inputs:
+    flange_width: 20 in
+    flange_thickness: 1.5 in
+    flange_length: 80 ft
+    radius: 450 ft
+    flanges: 10
+    rows: 3
+    pieces: 1
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect:
+    no_warnings: true
+    results:
+      scrap:
+        value: 26227.8
+        unit: kg
+        rel_tol: 1.0e-05
+      plate_width:
+        value: 2143.14
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_weight:
+        value: 63240.9
+        unit: kg
+        rel_tol: 1.0e-05
+      offset:
+        value: 542.941
+        unit: mm
+        rel_tol: 1.0e-05
+      scrap_share:
+        value: 0.414728
+        unit: '1'
+        rel_tol: 1.0e-05
+      plates:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_weight:
+        value: 3701.31
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7652-V5
+  title: Splice on a wide curve
+  kind: boundary
+  source: 'Warning splices_not_worth_it: the offset is small.'
+  inputs:
+    flange_width: 18 in
+    flange_thickness: 1 in
+    flange_length: 80 ft
+    radius: 3000 ft
+    flanges: 4
+    rows: 4
+    pieces: 2
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect:
+    warnings:
+    - splices_not_worth_it
+    results:
+      scrap:
+        value: 585.734
+        unit: kg
+        rel_tol: 1.0e-05
+      plate_width:
+        value: 1925.32
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_weight:
+        value: 9468.89
+        unit: kg
+        rel_tol: 1.0e-05
+      offset:
+        value: 20.3202
+        unit: mm
+        rel_tol: 1.0e-05
+      scrap_share:
+        value: 0.0618588
+        unit: '1'
+        rel_tol: 1.0e-05
+      plates:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      splices:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      saving_per_splice:
+        value: 74.9558
+        unit: kg
+        rel_tol: 1.0e-05
+      flange_weight:
+        value: 2220.79
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7652-V6
+  title: Too many rows
+  kind: boundary
+  source: Warning plate_too_wide.
+  inputs:
+    flange_width: 24 in
+    flange_thickness: 1 in
+    flange_length: 110 ft
+    radius: 500 ft
+    flanges: 6
+    rows: 6
+    pieces: 1
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect:
+    warnings:
+    - plate_too_wide
+    results:
+      scrap:
+        value: 6968.59
+        unit: kg
+        rel_tol: 1.0e-05
+      plate_width:
+        value: 4658.63
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_weight:
+        value: 31397.3
+        unit: kg
+        rel_tol: 1.0e-05
+      offset:
+        value: 924.826
+        unit: mm
+        rel_tol: 1.0e-05
+      scrap_share:
+        value: 0.221949
+        unit: '1'
+        rel_tol: 1.0e-05
+      plates:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_weight:
+        value: 4071.45
+        unit: kg
+        rel_tol: 1.0e-05
+- id: G-7652-V7
+  title: Flange longer than twice the radius
+  kind: reject
+  source: No arc of this kind exists.
+  inputs:
+    flange_width: 16 in
+    flange_thickness: 1 in
+    flange_length: 113 ft
+    radius: 50 ft
+    flanges: 4
+    rows: 1
+    pieces: 1
+    cutting_allowance: 3 in
+    end_allowance: 1 ft
+    least_plate_width: 48 in
+    density: 7842.639667890884 kg/m^3
+    splice_cost: 453.59237 kg
+  expect_error: out_of_scope

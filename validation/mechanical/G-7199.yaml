@@ -1,0 +1,582 @@
+calculation: mechanical/G-7199
+cases:
+- id: G-7199-V1
+  title: Welded box chord with stocky plates
+  kind: hand_calculation
+  source: b/t = 400/20 = 20 is below 1.40·√(E/F_y) = 33.7, so Q_a = 1. Own hand calculation after the formulas of
+    volume 4.
+  inputs:
+    section_type: box
+    gross_area: 33600 mm^2
+    inertia_x: 99000 cm^4
+    inertia_y: 99000 cm^4
+    effective_length_x: 9 m
+    effective_length_y: 9 m
+    yield_strength: 345 MPa
+    stiffened_plates:
+    - width: 400 mm
+      plate_thickness: 20 mm
+      number: 4
+    compression: 5500 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 8532.21
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 9480.23
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.644616
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.644616
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11592.0
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 52.4318
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 52.4318
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V2
+  title: Box with slender walls
+  kind: hand_calculation
+  source: b/t = 50 is above 33.7.
+  inputs:
+    section_type: box
+    gross_area: 24480 mm^2
+    inertia_x: 146000 cm^4
+    inertia_y: 146000 cm^4
+    effective_length_x: 10 m
+    effective_length_y: 10 m
+    yield_strength: 345 MPa
+    stiffened_plates:
+    - width: 600 mm
+      plate_thickness: 12 mm
+      number: 2
+    - width: 600 mm
+      plate_thickness: 12 mm
+      number: 2
+    compression: 3000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 4960.7
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 5511.89
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.604753
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.604753
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 28819.2
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 28819.2
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 28819.2
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 6015.06
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 0.712213
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 40.9477
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 40.9477
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V3
+  title: I-section with a slender web, long column
+  kind: hand_calculation
+  source: Elastic buckling about the y axis governs.
+  inputs:
+    section_type: other
+    gross_area: 22000 mm^2
+    inertia_x: 120000 cm^4
+    inertia_y: 14000 cm^4
+    effective_length_x: 12 m
+    effective_length_y: 12 m
+    yield_strength: 345 MPa
+    stiffened_plates:
+    - width: 700 mm
+      plate_thickness: 10 mm
+      number: 1
+    flange_slenderness: 10
+    flange_coefficient: 0.478
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1514.74
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1683.04
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 1919.09
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 16449.3
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 1919.09
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 6583.36
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 0.867373
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 51.3809
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 150.428
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V4
+  title: Tee with torsional-flexural buckling
+  kind: hand_calculation
+  source: C_w = 0 and y_o = 45 mm.
+  inputs:
+    section_type: other
+    gross_area: 6500 mm^2
+    inertia_x: 2300 cm^4
+    inertia_y: 1900 cm^4
+    effective_length_x: 3 m
+    effective_length_y: 3 m
+    yield_strength: 345 MPa
+    flange_slenderness: 8
+    flange_coefficient: 0.76
+    torsion_constant: 45 cm^4
+    shear_center_distance: 45 mm
+    compression: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1438.99
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1598.88
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.625439
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.625439
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 2774.54
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 5044.46
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 4167.17
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_load:
+        value: 2774.54
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 2242.5
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 50.4329
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 55.4883
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V5
+  title: Cruciform column with torsional buckling
+  kind: hand_calculation
+  source: 'y_o = 0 and C_w = 0: P_ez = G·J/r_o².'
+  inputs:
+    section_type: other
+    gross_area: 7600 mm^2
+    inertia_x: 4600 cm^4
+    inertia_y: 4600 cm^4
+    effective_length_x: 4 m
+    effective_length_y: 4 m
+    yield_strength: 345 MPa
+    torsion_constant: 91 cm^4
+    effective_length_z: 4 m
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1944.87
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 2160.97
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 5675.02
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 5675.02
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 5675.02
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_load:
+        value: 5803.43
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 2622.0
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 51.4148
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 51.4148
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V6
+  title: Two channels with connectors
+  kind: hand_calculation
+  source: The slenderness about y grows by the shear between the channels.
+  inputs:
+    section_type: other
+    gross_area: 7600 mm^2
+    inertia_x: 5400 cm^4
+    inertia_y: 1800 cm^4
+    effective_length_x: 4 m
+    effective_length_y: 4 m
+    yield_strength: 250 MPa
+    connector_spacing: 900 mm
+    component_radius: 22 mm
+    component_distance: 70 mm
+    compression: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1134.55
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1260.61
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.616984
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.616984
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 1938.41
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 6661.98
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 1938.41
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 1900.0
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 47.4537
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 87.9728
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V7
+  title: Compression with bending in both directions
+  kind: hand_calculation
+  source: P_u/(φ_c·P_n) is above 0.2, so the moments count 8/9.
+  inputs:
+    section_type: box
+    gross_area: 33600 mm^2
+    inertia_x: 99000 cm^4
+    inertia_y: 99000 cm^4
+    effective_length_x: 9 m
+    effective_length_y: 9 m
+    yield_strength: 345 MPa
+    compression: 4000 kN
+    moment_ratio_x: 0.35
+    moment_ratio_y: 0.1
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 8532.21
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 9480.23
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.868812
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.468812
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11592.0
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 52.4318
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 52.4318
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V8
+  title: Small compression with bending
+  kind: hand_calculation
+  source: Below 0.2 the compression counts half.
+  inputs:
+    section_type: box
+    gross_area: 33600 mm^2
+    inertia_x: 99000 cm^4
+    inertia_y: 99000 cm^4
+    effective_length_x: 9 m
+    effective_length_y: 9 m
+    yield_strength: 345 MPa
+    compression: 500 kN
+    moment_ratio_x: 0.7
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 8532.21
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 9480.23
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.729301
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0586015
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 24125.7
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11592.0
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 52.4318
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 52.4318
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V9
+  title: Flange slenderness just within the limit
+  kind: boundary
+  source: 0.64·√(0.35·200000/350) = 9.0510.
+  inputs:
+    section_type: other
+    gross_area: 22000 mm^2
+    inertia_x: 120000 cm^4
+    inertia_y: 14000 cm^4
+    effective_length_x: 6 m
+    effective_length_y: 6 m
+    yield_strength: 350 MPa
+    flange_slenderness: 9.05
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 4554.07
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 5060.07
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load:
+        value: 7676.36
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_x:
+        value: 65797.4
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_load_y:
+        value: 7676.36
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 7700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      form_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 25.6905
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 75.214
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7199-V10
+  title: Slender flange
+  kind: reject
+  source: b/t = 15 is above the limit.
+  inputs:
+    section_type: other
+    gross_area: 22000 mm^2
+    inertia_x: 120000 cm^4
+    inertia_y: 14000 cm^4
+    effective_length_x: 6 m
+    effective_length_y: 6 m
+    yield_strength: 350 MPa
+    flange_slenderness: 15
+  expect_error: out_of_scope
+- id: G-7199-V11
+  title: Built-up member without its parts
+  kind: reject
+  source: component_radius and component_distance are needed.
+  inputs:
+    section_type: other
+    gross_area: 7600 mm^2
+    inertia_x: 5400 cm^4
+    inertia_y: 1800 cm^4
+    effective_length_x: 4 m
+    effective_length_y: 4 m
+    yield_strength: 250 MPa
+    connector_spacing: 900 mm
+  expect_error: missing_input
