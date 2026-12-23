@@ -11535,4 +11535,59 @@ STEEL = {
             r"SF = \frac{R}{T}",
         ],
     },
+    "mechanical/G-7668": {
+        "group": "steel-systems",
+        "slug": "g-7668-isolated-bridge-response",
+        "featured_case": "G-7668-V1",
+        "guidance": (
+            "Add up the isolators of each abutment or pier in one row. Enter 0 for the stiffness of a rigid support."
+        ),
+        "formulas_latex": [
+            r"D_i = \frac{K_s D - Q_d}{K_s + K_d}, \quad D_i = D \text{ (rigid support)}",
+            r"K_j = \frac{Q_d + K_d D_i}{D}, \quad K_{eff} = \sum K_j",
+            r"T_{eff} = 2 \pi \sqrt{\frac{W}{g K_{eff}}}",
+            r"h = \frac{2 \sum Q_d (D_i - D_y)}{\pi K_{eff} D^2} \quad \text{(energy)}",
+            r"h = \frac{2 \sum Q_d (D - D_y)}{\pi K_{eff} D^2} \quad \text{(system)}",
+            r"B_L = \left( \frac{h}{0.05} \right)^{0.3} \le 1.7",
+            r"D = 254\ \text{mm} \cdot \frac{S_{D1} T_{eff}}{B_L}",
+            r"F = K_{eff} D, \quad F_j = K_j D",
+            r"\eta_r = \frac{0.025 W}{D \sum K_d}",
+        ],
+    },
+    "mechanical/G-7669": {
+        "group": "steel-systems",
+        "slug": "g-7669-lead-rubber-isolator",
+        "featured_case": "G-7669-V1",
+        "guidance": (
+            "Start from the displacement of the bridge calculation. Bolt the bearing if the rollover warning shows."
+        ),
+        "formulas_latex": [
+            r"Q_d = 0.9 f_{yL} \frac{\pi d_L^2}{4}",
+            r"K_d = 1.1 \frac{G A_b}{T_r}, \quad A_b = \frac{\pi (d_b^2 - d_L^2)}{4}, \quad T_r = n t_i",
+            r"F = Q_d + K_d D, \quad K_{eff} = \frac{F}{D}, \quad h = \frac{2 Q_d}{\pi F}",
+            r"S = \frac{d_b^2 - d_L^2}{4 d_b t_i}",
+            r"\gamma_c = \frac{P}{A_b G S}, \quad \gamma_s = \frac{D}{T_r}, \quad \gamma_r = \frac{0.375 d_b^2 \theta}{t_i T_r}",
+            r"\eta = \frac{\gamma_c + \gamma_s + 0.5 \gamma_r}{5.5}",
+            r"E_c = \left( \frac{1}{6 G S^2} + \frac{4}{3 \kappa} \right)^{-1}, \quad K_c = \frac{E_c A_b}{T_r}",
+            r"P_{cr} = \sqrt{\frac{\pi^2 E_c I G A}{3 T_r^2}}, \quad SF_1 = \frac{P_{cr}}{P}",
+            r"SF_2 = \frac{P_{cr} (\delta - \sin\delta)}{\pi P_E}, \quad \delta = 2 \arccos \frac{k_D D}{d_b}",
+            r"D_{cr} = \frac{P_E d_b - Q_d H}{P_E + K_d H}",
+        ],
+    },
+    "mechanical/G-7670": {
+        "group": "steel-systems",
+        "slug": "g-7670-concave-friction-isolator",
+        "featured_case": "G-7670-V1",
+        "guidance": ("Choose the radius for the wanted period. Repeat with the lowest and highest friction."),
+        "formulas_latex": [
+            r"Q_d = \mu W, \quad K_d = \frac{W}{R}",
+            r"F = \mu W + \frac{W D}{R}, \quad K_{eff} = \frac{F}{D}",
+            r"T_d = 2 \pi \sqrt{\frac{R}{g}}",
+            r"T_{eff} = 2 \pi \sqrt{\frac{W}{g K_{eff}}}",
+            r"h = \frac{2}{\pi} \cdot \frac{\mu}{\mu + D/R}",
+            r"\eta_r = \frac{0.025 R}{D}",
+            r"d_s = \sqrt{\frac{4 W}{\pi p}}, \quad d_o = d_s + 2 D + 2 s",
+            r"v = R - \sqrt{R^2 - D^2}",
+        ],
+    },
 }

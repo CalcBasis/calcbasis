@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2183,
+    "available": 2186,
     "hosted": 294,
     "planned": 0
   },
@@ -262608,7 +262608,7 @@
       "group": "steel-systems",
       "slug": "g-7665-cable-corrosion-map",
       "guidance": "Group neighbouring rings with the same observations into one row. The last row ends at the center.",
-      "updated": "2026-12-23T05:32:23+00:00",
+      "updated": "2026-12-23T05:34:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -262844,7 +262844,7 @@
       "group": "steel-systems",
       "slug": "g-7666-cable-wire-strength",
       "guidance": "Run it once for each sample wire. Then average the lowest strengths of each group.",
-      "updated": "2026-12-23T05:32:23+00:00",
+      "updated": "2026-12-23T05:34:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -263310,7 +263310,7 @@
       "group": "steel-systems",
       "slug": "g-7667-suspension-cable-strength",
       "guidance": "Take the wire counts from the corrosion map and the strengths from the wire tests. Run each inspected panel.",
-      "updated": "2026-12-23T05:32:23+00:00",
+      "updated": "2026-12-23T05:34:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -263327,6 +263327,1134 @@
         }
       ],
       "featured_case": "G-7667-V1"
+    },
+    {
+      "id": "mechanical/G-7668",
+      "name": "Seismic isolated bridge: displacement and base shear (simplified method)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Displacement, effective period, damping and base shear of a bridge on seismic isolators, with the share of each abutment and pier and the flexibility of the substructure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weight",
+          "description": "Weight of the superstructure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "spectral_acceleration",
+          "description": "Design spectral acceleration at a period of 1 s, as a fraction of gravity.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_D1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{D1}"
+        },
+        {
+          "name": "supports",
+          "description": "One row for each abutment or pier, with the sum of its isolators.",
+          "kind": "table",
+          "required": true,
+          "symbol": "n_s",
+          "row_fields": [
+            {
+              "name": "strength",
+              "description": "Characteristic strength of the isolators.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q_d",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "Q_{d}"
+            },
+            {
+              "name": "stiffness",
+              "description": "Stiffness of the isolators after yield.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_d",
+              "unit": "kN/mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN/mm"
+              },
+              "symbol_latex": "K_d"
+            },
+            {
+              "name": "support_stiffness",
+              "description": "Lateral stiffness of the pier or abutment. Enter 0 for a rigid one.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "K_s",
+              "unit": "kN/mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN/mm"
+              },
+              "symbol_latex": "K_s"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60,
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "yield_displacement",
+          "description": "Yield displacement of the isolators.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Neglected, as in the examples.",
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{y}"
+        },
+        {
+          "name": "damping_method",
+          "description": "'energy' adds up the energy of each support. 'system' uses the total strength and the displacement of the superstructure, as in the examples, and overstates the damping on soft piers.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "energy",
+            "system"
+          ],
+          "default": {
+            "value": "energy",
+            "reason": "Holds for soft piers as well."
+          }
+        },
+        {
+          "name": "corner_period",
+          "description": "Period where the flat part of the spectrum ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_S",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{S}"
+        },
+        {
+          "name": "support_number",
+          "description": "Row of the support to report.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "j"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "displacement",
+          "description": "Displacement of the superstructure.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "base_shear",
+          "description": "Total base shear.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Base shear over weight.",
+          "unit": "1",
+          "symbol": "C_s",
+          "symbol_latex": "C_s"
+        },
+        {
+          "name": "effective_period",
+          "description": "Effective period.",
+          "unit": "s",
+          "symbol": "T_eff",
+          "symbol_latex": "T_{\\mathrm{eff}}"
+        },
+        {
+          "name": "largest_support_shear",
+          "description": "Largest shear of one support.",
+          "unit": "kN",
+          "symbol": "F_max",
+          "symbol_latex": "F_{max}"
+        },
+        {
+          "name": "largest_isolator_displacement",
+          "description": "Largest displacement across an isolator.",
+          "unit": "mm",
+          "symbol": "D_i,max",
+          "symbol_latex": "D_{i,\\max}"
+        },
+        {
+          "name": "support_shear",
+          "description": "Shear of the chosen support.",
+          "unit": "kN",
+          "symbol": "F_j",
+          "symbol_latex": "F_{j}"
+        },
+        {
+          "name": "isolator_displacement",
+          "description": "Displacement across the isolators of the chosen support.",
+          "unit": "mm",
+          "symbol": "D_i",
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "support_displacement",
+          "description": "Displacement of the chosen pier or abutment.",
+          "unit": "mm",
+          "symbol": "D_s",
+          "symbol_latex": "D_s"
+        },
+        {
+          "name": "restoring_ratio",
+          "description": "Least stiffness after yield over the present one. At most 1.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "damping_ratio",
+          "description": "Equivalent damping ratio.",
+          "unit": "1",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "damping_factor",
+          "description": "Damping factor of the spectrum.",
+          "unit": "1",
+          "symbol": "B_L",
+          "symbol_latex": "B_{L}"
+        },
+        {
+          "name": "effective_stiffness",
+          "description": "Effective stiffness of the bridge.",
+          "unit": "kN/mm",
+          "symbol": "K_eff",
+          "symbol_latex": "K_{\\mathrm{eff}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D_i = (K_s·D − Q_d)/(K_s + K_d); D_i = D for a rigid support",
+          "latex": "D_i = \\frac{K_s D - Q_d}{K_s + K_d}, \\quad D_i = D \\text{ (rigid support)}"
+        },
+        {
+          "text": "K_j = (Q_d + K_d·D_i)/D; K_eff = Σ K_j",
+          "latex": "K_j = \\frac{Q_d + K_d D_i}{D}, \\quad K_{eff} = \\sum K_j"
+        },
+        {
+          "text": "T_eff = 2·π·√(W/(g·K_eff))",
+          "latex": "T_{eff} = 2 \\pi \\sqrt{\\frac{W}{g K_{eff}}}"
+        },
+        {
+          "text": "h = 2·Σ Q_d·(D_i − D_y)/(π·K_eff·D²) (energy)",
+          "latex": "h = \\frac{2 \\sum Q_d (D_i - D_y)}{\\pi K_{eff} D^2} \\quad \\text{(energy)}"
+        },
+        {
+          "text": "h = 2·Σ Q_d·(D − D_y)/(π·K_eff·D²) (system)",
+          "latex": "h = \\frac{2 \\sum Q_d (D - D_y)}{\\pi K_{eff} D^2} \\quad \\text{(system)}"
+        },
+        {
+          "text": "B_L = (h/0.05)^0.3 ≤ 1.7",
+          "latex": "B_L = \\left( \\frac{h}{0.05} \\right)^{0.3} \\le 1.7"
+        },
+        {
+          "text": "D = 254 mm·S_D1·T_eff/B_L, solved for D",
+          "latex": "D = 254\\ \\text{mm} \\cdot \\frac{S_{D1} T_{eff}}{B_L}"
+        },
+        {
+          "text": "F = K_eff·D; F_j = K_j·D",
+          "latex": "F = K_{eff} D, \\quad F_j = K_j D"
+        },
+        {
+          "text": "η_r = 0.025·W/(D·Σ K_d)",
+          "latex": "\\eta_r = \\frac{0.025 W}{D \\sum K_d}"
+        }
+      ],
+      "assumptions": [
+        "The superstructure moves as a rigid body and the bridge has one degree of freedom.",
+        "The isolators follow a bilinear loop and the piers stay elastic without damping of their own.",
+        "The spectral acceleration falls with 1/T in the range of the isolated bridge."
+      ],
+      "limitations": [
+        "Not for long, strongly curved or skewed bridges, where the supports do not move together.",
+        "The mass of the piers and vertical ground motion are left out.",
+        "The examples of the manual take the damping factor from an older table. Its values are 1 to 2 % lower than the printed equation, so their displacements are slightly larger.",
+        "Isolators must be proven by prototype and production tests, and the design repeated with the lowest and highest probable properties.",
+        "The manual follows the 2010 AASHTO guide specification for seismic isolation. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "9.3.1 and 9.4.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41377",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 9-2 to 9-24, Figure 9-11 and Examples 9-1 and 9-2."
+        }
+      ],
+      "related": [
+        "mechanical/G-7669",
+        "mechanical/G-7670",
+        "mechanical/G-7628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7668.yaml"
+      },
+      "name_zh": "隔震桥梁简化计算：位移、等效周期、等效阻尼与基底剪力",
+      "keywords": [
+        "seismic isolation bridge simplified method",
+        "isolated bridge displacement base shear effective period",
+        "isolators on flexible piers",
+        "equivalent damping bilinear isolator",
+        "隔震桥梁 位移 基底剪力",
+        "桥梁 减隔震 简化计算",
+        "隔震支座 等效刚度 等效阻尼"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7668-isolated-bridge-response",
+      "guidance": "Add up the isolators of each abutment or pier in one row. Enter 0 for the stiffness of a rigid support.",
+      "updated": "2026-12-23T05:38:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7668-V1"
+    },
+    {
+      "id": "mechanical/G-7669",
+      "name": "Lead rubber seismic isolator: strength, stiffness, strain and stability",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic strength and stiffness of a circular lead rubber bearing with steel shims, the shear strains of the rubber and the safety against buckling and rollover.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bonded_diameter",
+          "description": "Diameter of the bonded rubber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "lead_diameter",
+          "description": "Diameter of the lead core.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_L"
+        },
+        {
+          "name": "layers",
+          "description": "Number of rubber layers.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "layer_thickness",
+          "description": "Thickness of one rubber layer.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "shim_thickness",
+          "description": "Thickness of the steel shims between the layers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "Common shim, near the 1/8 in of the example.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the cover plate at each end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 13.0,
+            "reason": "Near the 1/2 in of the example.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the rubber.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus of the rubber. Without it the rubber is taken as incompressible.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "lead_yield",
+          "description": "Shear yield stress of the lead.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yL",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 9.0,
+            "reason": "Value of the manual, 1.3 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yL}}"
+        },
+        {
+          "name": "service_load",
+          "description": "Dead plus live load on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "seismic_load",
+          "description": "Vertical load for the seismic check: 1.2 times the dead load plus overturning. The service load is used without it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_E",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{E}"
+        },
+        {
+          "name": "displacement",
+          "description": "Seismic design displacement across the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rotation",
+          "description": "Design rotation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "rad",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1,
+            "unit": "rad"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Level bearing.",
+            "unit": "rad"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Multiple of the design displacement for the stability check: 1.5 for a 1000 year event with S_D1 above 0.3, 2 below it, 1.1 for the maximum considered event.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.5,
+            "reason": "Regions with strong earthquakes.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{D}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "characteristic_strength",
+          "description": "Characteristic strength.",
+          "unit": "kN",
+          "symbol": "Q_d",
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "stiffness_after_yield",
+          "description": "Stiffness after yield.",
+          "unit": "kN/mm",
+          "symbol": "K_d",
+          "symbol_latex": "K_d"
+        },
+        {
+          "name": "isolator_force",
+          "description": "Force at the design displacement.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "effective_stiffness",
+          "description": "Effective stiffness.",
+          "unit": "kN/mm",
+          "symbol": "K_eff",
+          "symbol_latex": "K_{\\mathrm{eff}}"
+        },
+        {
+          "name": "damping_ratio",
+          "description": "Equivalent damping ratio.",
+          "unit": "1",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "strain_ratio",
+          "description": "Sum of the shear strains over the limit of 5.5.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "shear_strain",
+          "description": "Shear strain from the displacement.",
+          "unit": "1",
+          "symbol": "γ_s",
+          "symbol_latex": "\\gamma_{s}"
+        },
+        {
+          "name": "service_stability",
+          "description": "Safety factor against buckling without displacement. At least 3.",
+          "unit": "1",
+          "symbol": "SF_1",
+          "symbol_latex": "\\mathrm{SF}_{1}"
+        },
+        {
+          "name": "displaced_stability",
+          "description": "Safety factor against buckling at the enlarged displacement. At least 1.",
+          "unit": "1",
+          "symbol": "SF_2",
+          "symbol_latex": "\\mathrm{SF}_{2}"
+        },
+        {
+          "name": "rollover_safety",
+          "description": "Rollover displacement over design displacement, for a bearing that is not bolted.",
+          "unit": "1",
+          "symbol": "SF_3",
+          "symbol_latex": "\\mathrm{SF}_{3}"
+        },
+        {
+          "name": "rollover_displacement",
+          "description": "Rollover displacement.",
+          "unit": "mm",
+          "symbol": "D_cr",
+          "symbol_latex": "D_{\\mathrm{cr}}"
+        },
+        {
+          "name": "height",
+          "description": "Height with the plates.",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "vertical_stiffness",
+          "description": "Vertical stiffness.",
+          "unit": "kN/mm",
+          "symbol": "K_c",
+          "symbol_latex": "K_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rubber_thickness",
+          "description": "Total rubber thickness.",
+          "unit": "mm",
+          "symbol": "T_r",
+          "symbol_latex": "T_r"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Shape factor of a layer.",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "compression_strain",
+          "description": "Shear strain from the vertical load.",
+          "unit": "1",
+          "symbol": "γ_c",
+          "symbol_latex": "\\gamma_c"
+        },
+        {
+          "name": "rotation_strain",
+          "description": "Shear strain from the rotation.",
+          "unit": "1",
+          "symbol": "γ_r",
+          "symbol_latex": "\\gamma_{r}"
+        },
+        {
+          "name": "buckling_load",
+          "description": "Buckling load without displacement.",
+          "unit": "kN",
+          "symbol": "P_cr",
+          "symbol_latex": "P_{\\mathrm{cr}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Q_d = 0.9·f_yL·π·d_L²/4",
+          "latex": "Q_d = 0.9 f_{yL} \\frac{\\pi d_L^2}{4}"
+        },
+        {
+          "text": "K_d = 1.1·G·A_b/T_r; A_b = π·(d_b² − d_L²)/4; T_r = n·t_i",
+          "latex": "K_d = 1.1 \\frac{G A_b}{T_r}, \\quad A_b = \\frac{\\pi (d_b^2 - d_L^2)}{4}, \\quad T_r = n t_i"
+        },
+        {
+          "text": "F = Q_d + K_d·D; K_eff = F/D; h = 2·Q_d/(π·F)",
+          "latex": "F = Q_d + K_d D, \\quad K_{eff} = \\frac{F}{D}, \\quad h = \\frac{2 Q_d}{\\pi F}"
+        },
+        {
+          "text": "S = (d_b² − d_L²)/(4·d_b·t_i)",
+          "latex": "S = \\frac{d_b^2 - d_L^2}{4 d_b t_i}"
+        },
+        {
+          "text": "γ_c = P/(A_b·G·S); γ_s = D/T_r; γ_r = 0.375·d_b²·θ/(t_i·T_r)",
+          "latex": "\\gamma_c = \\frac{P}{A_b G S}, \\quad \\gamma_s = \\frac{D}{T_r}, \\quad \\gamma_r = \\frac{0.375 d_b^2 \\theta}{t_i T_r}"
+        },
+        {
+          "text": "η = (γ_c + γ_s + 0.5·γ_r)/5.5",
+          "latex": "\\eta = \\frac{\\gamma_c + \\gamma_s + 0.5 \\gamma_r}{5.5}"
+        },
+        {
+          "text": "E_c = 1/(1/(6·G·S²) + 4/(3·κ)); K_c = E_c·A_b/T_r",
+          "latex": "E_c = \\left( \\frac{1}{6 G S^2} + \\frac{4}{3 \\kappa} \\right)^{-1}, \\quad K_c = \\frac{E_c A_b}{T_r}"
+        },
+        {
+          "text": "P_cr = √(π²·E_c·I·G·A/(3·T_r²)); SF_1 = P_cr/P",
+          "latex": "P_{cr} = \\sqrt{\\frac{\\pi^2 E_c I G A}{3 T_r^2}}, \\quad SF_1 = \\frac{P_{cr}}{P}"
+        },
+        {
+          "text": "SF_2 = P_cr·(δ − sin δ)/(π·P_E); δ = 2·acos(k_D·D/d_b)",
+          "latex": "SF_2 = \\frac{P_{cr} (\\delta - \\sin\\delta)}{\\pi P_E}, \\quad \\delta = 2 \\arccos \\frac{k_D D}{d_b}"
+        },
+        {
+          "text": "D_cr = (P_E·d_b − Q_d·H)/(P_E + K_d·H)",
+          "latex": "D_{cr} = \\frac{P_E d_b - Q_d H}{P_E + K_d H}"
+        }
+      ],
+      "assumptions": [
+        "Round bearing of low damping natural rubber with one lead core.",
+        "The yield displacement is neglected in the damping ratio. The factor 1.1 counts the lead after yield.",
+        "Buckling uses the full bonded circle for area and inertia, as in the printed short form."
+      ],
+      "limitations": [
+        "Service strains with cyclic live load follow the bearing article of the bridge code and are a separate check.",
+        "The buckling load of a displaced bearing rests on an intuitive reduction with the overlap area.",
+        "Isolators must be proven by prototype and production tests, and the design repeated with the lowest and highest probable properties.",
+        "The manual follows the 2010 AASHTO guide specification for seismic isolation. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "9.5.1 and 9.4.6",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41377",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 9-25 to 9-46, Figure 9-14 and Example 9-3."
+        }
+      ],
+      "related": [
+        "mechanical/G-7668",
+        "mechanical/G-7670",
+        "mechanical/G-7628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7669.yaml"
+      },
+      "name_zh": "铅芯橡胶隔震支座：特征强度、屈服后刚度、剪应变与稳定",
+      "keywords": [
+        "lead rubber bearing isolator design",
+        "characteristic strength lead core Qd Kd",
+        "elastomeric isolator buckling displaced overlap area",
+        "rubber shear strain limit isolator",
+        "铅芯橡胶支座 隔震 设计",
+        "铅芯隔震支座 屈服后刚度 特征强度",
+        "橡胶隔震支座 稳定 剪应变"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7669-lead-rubber-isolator",
+      "guidance": "Start from the displacement of the bridge calculation. Bolt the bearing if the rollover warning shows.",
+      "updated": "2026-12-23T05:38:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7669-V1"
+    },
+    {
+      "id": "mechanical/G-7670",
+      "name": "Concave friction isolator (friction pendulum bearing)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength, stiffness, period, damping and main dimensions of a concave sliding isolator from its load, friction coefficient, radius and displacement.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Vertical load on the isolator.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "friction",
+          "description": "Dynamic friction coefficient.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.3,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "radius",
+          "description": "Effective radius of the concave surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "displacement",
+          "description": "Design displacement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Contact pressure on the slider.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 20.7,
+            "reason": "3,000 psi, the value of the example for filled PTFE.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "shoulder",
+          "description": "Width of the rim outside the sliding surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 25.4,
+            "reason": "1 in, as in the example.",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "isolator_force",
+          "description": "Horizontal force at the design displacement.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "characteristic_strength",
+          "description": "Friction force, the characteristic strength.",
+          "unit": "kN",
+          "symbol": "Q_d",
+          "symbol_latex": "Q_{d}"
+        },
+        {
+          "name": "stiffness_after_sliding",
+          "description": "Stiffness while sliding.",
+          "unit": "kN/mm",
+          "symbol": "K_d",
+          "symbol_latex": "K_d"
+        },
+        {
+          "name": "effective_stiffness",
+          "description": "Effective stiffness.",
+          "unit": "kN/mm",
+          "symbol": "K_eff",
+          "symbol_latex": "K_{\\mathrm{eff}}"
+        },
+        {
+          "name": "effective_period",
+          "description": "Effective period at the design displacement.",
+          "unit": "s",
+          "symbol": "T_eff",
+          "symbol_latex": "T_{\\mathrm{eff}}"
+        },
+        {
+          "name": "sliding_period",
+          "description": "Period from the radius alone.",
+          "unit": "s",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "damping_ratio",
+          "description": "Equivalent damping ratio.",
+          "unit": "1",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "restoring_ratio",
+          "description": "Least stiffness over the present one. At most 1.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "slider_diameter",
+          "description": "Diameter of the slider.",
+          "unit": "mm",
+          "symbol": "d_s",
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "overall_diameter",
+          "description": "Diameter of the isolator.",
+          "unit": "mm",
+          "symbol": "d_o",
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "uplift",
+          "description": "Rise of the bridge at the design displacement.",
+          "unit": "mm",
+          "symbol": "v",
+          "symbol_latex": "v"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_d = μ·W; K_d = W/R",
+          "latex": "Q_d = \\mu W, \\quad K_d = \\frac{W}{R}"
+        },
+        {
+          "text": "F = μ·W + W·D/R; K_eff = F/D",
+          "latex": "F = \\mu W + \\frac{W D}{R}, \\quad K_{eff} = \\frac{F}{D}"
+        },
+        {
+          "text": "T_d = 2·π·√(R/g)",
+          "latex": "T_d = 2 \\pi \\sqrt{\\frac{R}{g}}"
+        },
+        {
+          "text": "T_eff = 2·π·√(W/(g·K_eff))",
+          "latex": "T_{eff} = 2 \\pi \\sqrt{\\frac{W}{g K_{eff}}}"
+        },
+        {
+          "text": "h = 2·μ/(π·(μ + D/R))",
+          "latex": "h = \\frac{2}{\\pi} \\cdot \\frac{\\mu}{\\mu + D/R}"
+        },
+        {
+          "text": "η_r = 0.025·R/D",
+          "latex": "\\eta_r = \\frac{0.025 R}{D}"
+        },
+        {
+          "text": "d_s = √(4·W/(π·p)); d_o = d_s + 2·D + 2·s",
+          "latex": "d_s = \\sqrt{\\frac{4 W}{\\pi p}}, \\quad d_o = d_s + 2 D + 2 s"
+        },
+        {
+          "text": "v = R − √(R² − D²)",
+          "latex": "v = R - \\sqrt{R^2 - D^2}"
+        }
+      ],
+      "assumptions": [
+        "Small angles: the displacement is far below the radius.",
+        "The slider has yielded at once: the elastic movement before sliding is neglected."
+      ],
+      "limitations": [
+        "Friction changes with speed, pressure, temperature, wear and dirt. Repeat the calculation with the lowest and highest values.",
+        "One sliding surface. Double and triple pendulum bearings need their own model.",
+        "Strength of the plates, uplift and the restrainer rim are not checked.",
+        "Isolators must be proven by prototype and production tests, and the design repeated with the lowest and highest probable properties.",
+        "The manual follows the 2010 AASHTO guide specification for seismic isolation. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "9.6.1 and 9.4.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/41377",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 9-50 to 9-59 and 9-23 with Example 9-3. The rise follows from the circle."
+        }
+      ],
+      "related": [
+        "mechanical/G-7668",
+        "mechanical/G-7669",
+        "mechanical/G-7629"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7670.yaml"
+      },
+      "name_zh": "摩擦摆隔震支座：等效刚度、周期、阻尼与尺寸",
+      "keywords": [
+        "friction pendulum bearing design",
+        "concave friction isolator stiffness period",
+        "sliding isolator radius of curvature",
+        "PTFE slider contact pressure isolator diameter",
+        "摩擦摆支座 隔震 计算",
+        "摩擦摆 曲率半径 周期 等效刚度",
+        "滑动隔震支座 摩擦系数"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7670-concave-friction-isolator",
+      "guidance": "Choose the radius for the wanted period. Repeat with the lowest and highest friction.",
+      "updated": "2026-12-23T05:38:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7670-V1"
     },
     {
       "id": "mechanical/G-8001",

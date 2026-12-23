@@ -58,6 +58,10 @@ _VOLUMES = {
         42928,
         "FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012)",
     ),
+    "bridge_seismic": (
+        41377,
+        "FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges, Reference Manual (2014)",
+    ),
     "curved_tub": (
         42896,
         "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
