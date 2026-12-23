@@ -1,0 +1,265 @@
+calculation: mechanical/K-5101
+cases:
+- id: K-5101-V1
+  title: Trolley to the end of 50 m
+  kind: hand_calculation
+  source: 'Moment about the root: 1·50²/2 + 20·50 = 2250 kN·m. Over 30 m: 75 kN upright pull. Beyond the tie 200
+    + 400 kN·m.'
+  inputs:
+    jib_length:
+      value: 50.0
+      unit: m
+    tie_distance:
+      value: 30.0
+      unit: m
+    apex_height:
+      value: 7.5
+      unit: m
+    jib_weight:
+      value: 1.0
+      unit: kN/m
+    trolley_load:
+      value: 20.0
+      unit: kN
+  expect:
+    warnings:
+    - root_lifts
+    results:
+      tie_force:
+        value: 309.232922
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_force_empty:
+        value: 171.796068
+        unit: kN
+        rel_tol: 1.0e-06
+      jib_compression:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_moment:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      root_down:
+        value: 28.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      root_up:
+        value: -5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_angle:
+        value: 14.0362435
+        unit: deg
+        rel_tol: 1.0e-06
+- id: K-5101-V2
+  title: Worst trolley place in the span
+  kind: cross_check
+  source: Moment below the trolley scanned over 2.8 million places. Upper end of the tie 1.5 m behind the root.
+  inputs:
+    jib_length:
+      value: 45.0
+      unit: m
+    tie_distance:
+      value: 28.0
+      unit: m
+    apex_height:
+      value: 8.0
+      unit: m
+    jib_weight:
+      value: 1.2
+      unit: kN/m
+    trolley_load:
+      value: 60.0
+      unit: kN
+    apex_offset:
+      value: 1.5
+      unit: m
+    trolley_reach:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 454.395578
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_position:
+        value: 12.87109
+        unit: m
+        rel_tol: 1.0e-05
+      tie_moment:
+        value: 173.4
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 329.534334
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5101-V3
+  title: No weight of the jib
+  kind: hand_calculation
+  source: 'A simple beam of 30 m: 20·30/4 = 150 kN·m in the middle.'
+  inputs:
+    jib_length:
+      value: 50.0
+      unit: m
+    tie_distance:
+      value: 30.0
+      unit: m
+    apex_height:
+      value: 7.5
+      unit: m
+    jib_weight:
+      value: 0.0
+      unit: kN/m
+    trolley_load:
+      value: 20.0
+      unit: kN
+    trolley_reach:
+      value: 30.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_position:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      tie_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      root_up:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tie_force_empty:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tie_force:
+        value: 82.4621125
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-5101-B1
+  title: Tie at the end
+  kind: boundary
+  source: 'No part beyond the tie: q·L²/8 + P·L/4 at the middle.'
+  inputs:
+    jib_length:
+      value: 50.0
+      unit: m
+    tie_distance:
+      value: 50.0
+      unit: m
+    apex_height:
+      value: 7.5
+      unit: m
+    jib_weight:
+      value: 1.0
+      unit: kN/m
+    trolley_load:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      tie_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      span_moment:
+        value: 562.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_position:
+        value: 25.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-5101-V4
+  title: Trolley that stays near the mast
+  kind: hand_calculation
+  source: 'With at most 6 m the largest moment is at the end of the way: 6·(50 − 41.667 + 20) − 36·(20/30 + 0.5)
+    = 128 kN·m.'
+  inputs:
+    jib_length:
+      value: 50.0
+      unit: m
+    tie_distance:
+      value: 30.0
+      unit: m
+    apex_height:
+      value: 7.5
+      unit: m
+    jib_weight:
+      value: 1.0
+      unit: kN/m
+    trolley_load:
+      value: 20.0
+      unit: kN
+    trolley_reach:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 128.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_position:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: K-5101-R1
+  title: Tie beyond the jib
+  kind: reject
+  source: 60 m on a jib of 50 m.
+  inputs:
+    jib_length:
+      value: 50.0
+      unit: m
+    tie_distance:
+      value: 60.0
+      unit: m
+    apex_height:
+      value: 7.5
+      unit: m
+    jib_weight:
+      value: 1.0
+      unit: kN/m
+    trolley_load:
+      value: 20.0
+      unit: kN
+  expect_error: invalid_value
+- id: K-5101-R2
+  title: Trolley beyond the jib
+  kind: reject
+  source: 55 m on a jib of 50 m.
+  inputs:
+    jib_length:
+      value: 50.0
+      unit: m
+    tie_distance:
+      value: 30.0
+      unit: m
+    apex_height:
+      value: 7.5
+      unit: m
+    jib_weight:
+      value: 1.0
+      unit: kN/m
+    trolley_load:
+      value: 20.0
+      unit: kN
+    trolley_reach:
+      value: 55.0
+      unit: m
+  expect_error: invalid_value

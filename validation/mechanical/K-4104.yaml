@@ -1,0 +1,257 @@
+calculation: mechanical/K-4104
+cases:
+- id: K-4104-V1
+  title: Box
+  kind: hand_calculation
+  source: A = 2·4000 + 2·4800 mm². I_y = 2·4000·300² + 2·8·600³/12. I_z = 2·10·400³/12 + 2·4800·200². I_t = 4·(400·600)²/(2·40
+    + 2·75).
+  inputs:
+    bottom: flat
+    width:
+      value: 400.0
+      unit: mm
+    side_height:
+      value: 600.0
+      unit: mm
+    top_thickness:
+      value: 10.0
+      unit: mm
+    side_thickness:
+      value: 8.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 176.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      center_depth:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 100800.0
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_side:
+        value: 49066.6667
+        unit: cm**4
+        rel_tol: 1.0e-06
+      modulus_top:
+        value: 3304.91803
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_bottom:
+        value: 3304.91803
+        unit: cm**3
+        rel_tol: 1.0e-06
+      modulus_side:
+        value: 2405.22876
+        unit: cm**3
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 100173.913
+        unit: cm**4
+        rel_tol: 1.0e-06
+      enclosed_area:
+        value: 2400.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      mass_per_length:
+        value: 138.16
+        unit: kg/m
+        rel_tol: 1.0e-06
+- id: K-4104-V2
+  title: Folded bottom
+  kind: cross_check
+  source: Sum over 120 000 small pieces of the mid-line.
+  inputs:
+    bottom: folded
+    width:
+      value: 500.0
+      unit: mm
+    side_height:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 8.0
+      unit: mm
+    side_thickness:
+      value: 6.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    fold_depth:
+      value: 150.0
+      unit: mm
+    flat_width:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 162.426407
+        unit: cm**2
+        rel_tol: 1.0e-06
+      center_depth:
+        value: 322.577991
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 106552.471
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_side:
+        value: 60288.5822
+        unit: cm**4
+        rel_tol: 1.0e-06
+      modulus_bottom:
+        value: 3205.33744
+        unit: cm**3
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 125525.958
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: K-4104-V3
+  title: Round bottom
+  kind: cross_check
+  source: Half circle as 3000 straight pieces.
+  inputs:
+    bottom: round
+    width:
+      value: 400.0
+      unit: mm
+    side_height:
+      value: 400.0
+      unit: mm
+    top_thickness:
+      value: 7.0
+      unit: mm
+    side_thickness:
+      value: 6.0
+      unit: mm
+    bottom_thickness:
+      value: 9.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 132.548665
+        unit: cm**2
+        rel_tol: 1.0e-06
+      center_depth:
+        value: 297.396168
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 67755.6088
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_side:
+        value: 34243.0643
+        unit: cm**4
+        rel_tol: 1.0e-06
+      torsion_constant:
+        value: 76305.9009
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: K-4104-B1
+  title: Folds that are almost flat
+  kind: boundary
+  source: With a depth of nearly zero the folded bottom turns into the box.
+  inputs:
+    bottom: folded
+    width:
+      value: 400.0
+      unit: mm
+    side_height:
+      value: 600.0
+      unit: mm
+    top_thickness:
+      value: 10.0
+      unit: mm
+    side_thickness:
+      value: 8.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    fold_depth:
+      value: 1.0e-05
+      unit: mm
+    flat_width:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 176.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 100800.0
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_side:
+        value: 49066.6667
+        unit: cm**4
+        rel_tol: 1.0e-06
+- id: K-4104-R1
+  title: Folded bottom without its sizes
+  kind: reject
+  source: The folds need a depth and a flat width.
+  inputs:
+    bottom: folded
+    width:
+      value: 400.0
+      unit: mm
+    side_height:
+      value: 600.0
+      unit: mm
+    top_thickness:
+      value: 10.0
+      unit: mm
+    side_thickness:
+      value: 8.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input
+- id: K-4104-R2
+  title: Flat part wider than the boom
+  kind: reject
+  source: The bottom must get narrower.
+  inputs:
+    bottom: folded
+    width:
+      value: 400.0
+      unit: mm
+    side_height:
+      value: 600.0
+      unit: mm
+    top_thickness:
+      value: 10.0
+      unit: mm
+    side_thickness:
+      value: 8.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    fold_depth:
+      value: 100.0
+      unit: mm
+    flat_width:
+      value: 400.0
+      unit: mm
+  expect_error: invalid_value
