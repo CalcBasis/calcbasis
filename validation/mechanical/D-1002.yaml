@@ -1,0 +1,96 @@
+calculation: mechanical/D-1002
+cases:
+- id: D-1002-V1
+  title: Warm air
+  kind: cross_check
+  source: PsychroLib 2.5.0 gives these values. The slope is the difference over ±0.05 °C.
+  inputs:
+    temperature: 30 degC
+    total_pressure: 101.325 kPa
+  expect:
+    no_warnings: true
+    results:
+      saturation_pressure:
+        value: 4.24603024
+        unit: kPa
+        rel_tol: 1.0e-06
+      saturation_humidity:
+        value: 0.027202568
+        unit: '1'
+        rel_tol: 1.0e-06
+      vapor_density:
+        value: 0.0303481376
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      pressure_slope:
+        value: 0.24374356
+        unit: kPa/K
+        rel_tol: 1.0e-05
+- id: D-1002-X1
+  title: Against the steam tables
+  kind: cross_check
+  source: IAPWS-IF97 gives the pressure at 150 °C; the two formulas agree within 0.1 %.
+  inputs:
+    temperature: 150 degC
+  expect:
+    no_warnings: true
+    results:
+      saturation_pressure:
+        value: 476.101381
+        unit: kPa
+        rel_tol: 0.001
+- id: D-1002-V2
+  title: Temperature from the pressure
+  kind: hand_calculation
+  source: The way back from 30 °C.
+  inputs:
+    vapor_pressure: 4.24603024359 kPa
+  expect:
+    no_warnings: true
+    results:
+      saturation_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-1002-V3
+  title: Over ice
+  kind: cross_check
+  source: PsychroLib 2.5.0 gives these values.
+  inputs:
+    temperature: -20 degC
+  expect:
+    warnings:
+    - over_ice
+    results:
+      saturation_pressure:
+        value: 0.103260379
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: D-1002-B1
+  title: Boiling at the total pressure
+  kind: boundary
+  source: 'At 120 °C water boils at 101 kPa: there is no saturated air.'
+  inputs:
+    temperature: 120 degC
+    total_pressure: 101.325 kPa
+  expect:
+    warnings:
+    - above_boiling
+    results:
+      saturation_pressure:
+        value: 198.685157
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: D-1002-R1
+  title: Pressure outside the range
+  kind: reject
+  source: 2000 kPa belongs to 212 °C.
+  inputs:
+    vapor_pressure: 2000 kPa
+  expect_error: out_of_scope
+- id: D-1002-R2
+  title: Nothing given
+  kind: reject
+  source: Temperature or pressure is needed.
+  inputs: {}
+  expect_error: missing_input

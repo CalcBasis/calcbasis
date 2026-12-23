@@ -1,0 +1,19 @@
+---
+/** Chart of humid air with one state. Slots: t (temperature), tw (wet bulb), td (dew point), W (humidity). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Chart of humid air: water content over temperature with the saturation line and one state, its dew point to the left and its wet bulb along a falling line.">
+  <Defs />
+  <g stroke="#c9d3d8" stroke-width="1" fill="none"><path d="M50 220.2 L63 219.3 L76 218.2 L88 217.1 L101 215.8 L114 214.3 L127 212.6 L140 210.7 L152 208.6 L165 206.3 L178 203.6 L191 200.7 L204 197.4 L216 193.7 L229 189.7 L242 185.2 L255 180.2 L268 174.7 L280 168.6 L293 161.9 L306 154.4 L319 146.3 L332 137.3 L344 127.5 L357 116.7 L370 104.8" /><path d="M50 214.3 L63 212.5 L76 210.5 L88 208.1 L101 205.5 L114 202.5 L127 199.1 L140 195.3 L152 191.1 L165 186.3 L178 181.0 L191 175.0 L204 168.3 L216 160.9 L229 152.7 L242 143.5 L255 133.3 L268 122.0 L280 109.4 L293 95.5 L306 80.2 L319 63.2 L332 44.5" /><path d="M50 208.5 L63 205.7 L76 202.6 L88 199.1 L101 195.1 L114 190.6 L127 185.5 L140 179.8 L152 173.4 L165 166.2 L178 158.1 L191 149.0 L204 138.9 L216 127.6 L229 114.9 L242 100.9 L255 85.2 L268 67.8 L280 48.5" /></g>
+  <path d="M50 202.6 L63 198.9 L76 194.8 L88 190.1 L101 184.7 L114 178.7 L127 171.9 L140 164.2 L152 155.5 L165 145.8 L178 134.9 L191 122.7 L204 108.9 L216 93.6 L229 76.5 L242 57.3 L255 36.0" stroke="#14232b" stroke-width="2" fill="none" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="50" y1="226" x2="392" y2="226" marker-end="url(#ah)" /><line x1="372" y1="226" x2="372" y2="24" marker-end="url(#ah)" /></g>
+  <g class="note"><text x="130" y="248">temperature</text><text x="364" y="22" text-anchor="end">water content</text><text x="120" y="110">saturated</text></g>
+
+  <g stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="5 4" fill="none"><line x1="293" y1="161" x2="144" y2="161" /><line x1="293" y1="161" x2="188" y2="125" /></g>
+  <g stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 3" fill="none"><line x1="293" y1="161" x2="293" y2="226" /><line x1="144" y1="161" x2="144" y2="226" /><line x1="188" y1="125" x2="188" y2="226" /><line x1="293" y1="161" x2="372" y2="161" /></g>
+  <circle cx="293" cy="161" r="5" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.t} x={293} y={242} anchor="middle" /><Sym s={l.td} x={141} y={216} anchor="end" /><Sym s={l.tw} x={193} y={216} /><Sym s={l.W} x={380} y={165} /></g>
+</svg>

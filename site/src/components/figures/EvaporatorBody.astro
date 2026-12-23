@@ -1,0 +1,19 @@
+---
+/** An evaporator with a heating chamber. Slots: F (feed), V (vapour), S (steam), L (concentrate), t1 (boiling temperature), tS (steam temperature), A (surface), H (depth), p0, pb (pressures). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 340" role="img" aria-label="Section through an evaporator: steam heats tubes in the lower part, vapour leaves at the top, concentrate at the bottom.">
+  <Defs />
+  <path d="M150 90 A70 34 0 0 1 290 90 V250 L236 292 H204 L150 250 Z" fill="#eef4f7" /><path d="M150 138 H290 V250 L236 292 H204 L150 250 Z" fill="#cfe3ee" /><line x1="150" y1="138" x2="290" y2="138" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M150 90 A70 34 0 0 1 290 90 V250 L236 292 H204 L150 250 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <g fill="#f3d9cf" stroke="#14232b" stroke-width="1.5"><rect x="151" y="170" width="20" height="66" /><rect x="183" y="170" width="16" height="66" /><rect x="241" y="170" width="16" height="66" /><rect x="269" y="170" width="20" height="66" /></g>
+  <g fill="#fff" stroke="#2f6f8f" stroke-width="1"><circle cx="177" cy="160" r="3" /><circle cx="205" cy="152" r="3.5" /><circle cx="236" cy="156" r="3" /><circle cx="263" cy="150" r="3.5" /><circle cx="177" cy="190" r="2.5" /><circle cx="263" cy="196" r="2.5" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">{l.F && <line x1="70" y1="118" x2="148" y2="118" marker-end="url(#ah)" />}{l.V && <line x1="220" y1="54" x2="220" y2="16" marker-end="url(#ah)" />}{l.L && <line x1="220" y1="294" x2="220" y2="328" marker-end="url(#ah)" />}</g>
+  <line x1="70" y1="190" x2="148" y2="190" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <><line x1="290" y1="138" x2="346" y2="138" /><line x1="236" y1="292" x2="346" y2="292" /><line x1="338" y1="140" x2="338" y2="290" marker-start="url(#ah)" marker-end="url(#ah)" /></>}{l.A && <line x1="257" y1="206" x2="318" y2="222" />}</g>
+  <g class="sym"><Sym s={l.F} x={74} y={110} /><Sym s={l.V} x={230} y={28} /><Sym s={l.S} x={74} y={182} /><Sym s={l.tS} x={74} y={208} /><Sym s={l.L} x={230} y={324} /><Sym s={l.t1} x={220} y={l.pb ? 128 : 264} anchor="middle" /><Sym s={l.p0} x={220} y={100} anchor="middle" /><Sym s={l.pb} x={220} y={276} anchor="middle" /><Sym s={l.H} x={346} y={219} /><Sym s={l.A} x={324} y={227} /></g>
+  <g class="note"><text x="70" y="224">steam</text></g>
+</svg>

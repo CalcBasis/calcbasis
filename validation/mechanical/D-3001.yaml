@@ -1,0 +1,168 @@
+calculation: mechanical/D-3001
+cases:
+- id: D-3001-P1
+  title: Washing soda cooled to 20 °C
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.11-1: 6361.7 kg of Na2CO3·10H2O and 3638.3 kg of mother liquor.'
+  inputs:
+    feed_mass: 10000 kg
+    feed_fraction: 0.3
+    solubility: 0.215
+    hydration_water: 10
+    salt_molar_mass: 106 g/mol
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 6361.7
+        unit: kg
+        rel_tol: 0.001
+      mother_liquor:
+        value: 3638.3
+        unit: kg
+        rel_tol: 0.002
+- id: D-3001-P2
+  title: The same with 3 % of evaporation
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.11-1: 6636.2 and 3063.8 kg.'
+  inputs:
+    feed_mass: 10000 kg
+    feed_fraction: 0.3
+    solubility: 0.215
+    hydration_water: 10
+    salt_molar_mass: 106 g/mol
+    water_evaporated: 300 kg
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 6636.2
+        unit: kg
+        rel_tol: 0.001
+      mother_liquor:
+        value: 3063.8
+        unit: kg
+        rel_tol: 0.002
+- id: D-3001-P3
+  title: Epsom salt
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.11-2: 2268 kg with 48.2 kg per 100 kg of water, cooled to a solubility
+    of 35.5: 633.65 and 1634.35 kg.'
+  inputs:
+    feed_mass: 2268 kg
+    feed_ratio: 0.482
+    solubility: 0.355
+    hydration_water: 7
+    salt_molar_mass: 120.368 g/mol
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 633.65
+        unit: kg
+        rel_tol: 0.001
+      mother_liquor:
+        value: 1634.35
+        unit: kg
+        rel_tol: 0.001
+- id: D-3001-V1
+  title: Salt without water, evaporation only
+  kind: hand_calculation
+  source: 1000 kg with 200 kg of salt; 400 kg of water leave 400 kg that hold 144 kg.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.2
+    solubility: 0.36
+    water_evaporated: 400 kg
+  expect:
+    no_warnings: true
+    results:
+      crystal_mass:
+        value: 56.0
+        unit: kg
+        rel_tol: 1.0e-06
+      mother_liquor:
+        value: 544.0
+        unit: kg
+        rel_tol: 1.0e-06
+      salt_yield:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-06
+      solids_share:
+        value: 0.0933333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_in_liquor:
+        value: 400.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-3001-V2
+  title: Not saturated
+  kind: hand_calculation
+  source: 200 kg of salt need 555.6 kg of water; 244.4 kg must evaporate.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.2
+    solubility: 0.36
+  expect:
+    warnings:
+    - no_crystals
+    results:
+      crystal_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+      evaporation_to_saturation:
+        value: 244.444444
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-3001-B1
+  title: Insoluble at the end
+  kind: boundary
+  source: With no solubility all of the salt crystallizes.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.2
+    solubility: 0
+  expect:
+    results:
+      crystal_mass:
+        value: 200.0
+        unit: kg
+        rel_tol: 1.0e-06
+      salt_yield:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-3001-R1
+  title: More evaporated than there is
+  kind: reject
+  source: The feed holds 800 kg of water.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.2
+    solubility: 0.36
+    water_evaporated: 900 kg
+  expect_error: invalid_value
+- id: D-3001-R2
+  title: Hydrate without molar mass
+  kind: reject
+  source: The ratio cannot be formed.
+  inputs:
+    feed_mass: 10000 kg
+    feed_fraction: 0.3
+    solubility: 0.215
+    hydration_water: 10
+  expect_error: missing_input
+- id: D-3001-R3
+  title: Crystals bind all water
+  kind: reject
+  source: 60 % of soda as decahydrate leaves no liquor.
+  inputs:
+    feed_mass: 10000 kg
+    feed_fraction: 0.6
+    solubility: 0.215
+    hydration_water: 10
+    salt_molar_mass: 106 g/mol
+  expect_error: out_of_scope

@@ -1,0 +1,105 @@
+calculation: mechanical/D-4001
+cases:
+- id: D-4001-P1
+  title: Sand in a tray
+  kind: published
+  source: 'Python companion of Geankoplis, example 9.6-3: air of 65.6 °C with 0.010 kg/kg at 6.1 m/s over 0.457 x 0.457
+    m; 0.708 kg/h.'
+  inputs:
+    air_temperature: 65.6 degC
+    air_humidity_ratio: 0.01
+    air_velocity: 6.1 m/s
+    area: 0.208849 m**2
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 0.708
+        unit: kg/h
+        rel_tol: 0.01
+      surface_temperature:
+        value: 28.9
+        unit: degC
+        rel_tol: 0.01
+      latent_heat:
+        value: 2433.0
+        unit: kJ/kg
+        rel_tol: 0.002
+- id: D-4001-V1
+  title: Coefficient given
+  kind: cross_check
+  source: 'PsychroLib: wet bulb 34.0172 °C; IAPWS-IF97: 2420.281 kJ/kg.'
+  inputs:
+    air_temperature: 80 degC
+    air_relative_humidity: 0.05
+    heat_transfer_coefficient: 50 W/(m**2*K)
+    area: 10 m**2
+  expect:
+    no_warnings: true
+    results:
+      surface_temperature:
+        value: 34.0172117
+        unit: degC
+        rel_tol: 1.0e-05
+      drying_rate:
+        value: 3.41980965
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-05
+      heat_flux:
+        value: 2.29913941
+        unit: kW/m**2
+        rel_tol: 1.0e-05
+      evaporation:
+        value: 34.1980965
+        unit: kg/h
+        rel_tol: 1.0e-05
+- id: D-4001-V2
+  title: Coefficient from the velocity
+  kind: cross_check
+  source: G = 10699.84 kg/(m² h), h = 0.0204 G^0.8.
+  inputs:
+    air_temperature: 80 degC
+    air_relative_humidity: 0.05
+    air_velocity: 3 m/s
+  expect:
+    no_warnings: true
+    results:
+      mass_velocity:
+        value: 10699.8413
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 34.1296659
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+- id: D-4001-B1
+  title: Almost saturated air
+  kind: boundary
+  source: The rate goes to zero with the difference to the wet bulb.
+  inputs:
+    air_temperature: 40 degC
+    air_relative_humidity: 0.999
+    heat_transfer_coefficient: 50 W/(m**2*K)
+  expect:
+    results:
+      surface_temperature:
+        value: 39.9838547
+        unit: degC
+        rel_tol: 1.0e-05
+- id: D-4001-R1
+  title: Saturated air
+  kind: reject
+  source: Nothing dries.
+  inputs:
+    air_temperature: 40 degC
+    air_relative_humidity: 1
+    air_velocity: 3 m/s
+  expect_error: out_of_scope
+- id: D-4001-R2
+  title: No velocity, no coefficient
+  kind: reject
+  source: One is needed.
+  inputs:
+    air_temperature: 40 degC
+    air_relative_humidity: 0.2
+  expect_error: missing_input

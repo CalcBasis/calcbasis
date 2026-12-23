@@ -1,0 +1,16 @@
+---
+/** A duct with a heater, a cooler or a spray. Slots: t1, W1 (inlet), t2, W2 (outlet), q (heat in), qc (heat out), mw (water out), ms (water in). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 230" role="img" aria-label="Air flows through a duct from left to right and passes a coil or a spray.">
+  <Defs />
+  <path d="M30 60 H410 M30 150 H410" stroke="#14232b" stroke-width="2.5" fill="none" />
+  {(l.q || l.qc) && <path d="M212 40 V146 H224 V64 H236 V146 H248 V40" stroke={l.q ? '#b93a0a' : '#2f6f8f'} stroke-width="3" fill="none" />}
+  {l.ms && <><path d="M190 40 V76 H250 M210 76 V82 M230 76 V82 M250 76 V82 M190 76 V82" stroke="#14232b" stroke-width="2.5" fill="none" /><g fill="#2f6f8f">{[188, 200, 212, 224, 236, 248, 260].flatMap((x, i) => [96, 114, 132].map((y, j) => <circle cx={x + j * 5} cy={y + (i % 2) * 7} r="1.8" />))}</g></>}
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="50" y1="105" x2="120" y2="105" marker-end="url(#ah)" /><line x1="310" y1="105" x2="380" y2="105" marker-end="url(#ah)" />{l.mw && <line x1="230" y1="152" x2="230" y2="196" marker-end="url(#ah)" />}{l.ms && <line x1="190" y1="14" x2="190" y2="38" marker-end="url(#ah)" />}{l.qc && <line x1="248" y1="38" x2="248" y2="14" marker-end="url(#ah)" />}</g>
+  {l.q && <line x1="212" y1="14" x2="212" y2="38" stroke="#b93a0a" stroke-width="1.5" marker-end="url(#af)" />}
+  <g class="sym"><Sym s={l.t1} x={60} y={94} /><Sym s={l.W1} x={94} y={94} /><Sym s={l.t2} x={320} y={94} /><Sym s={l.W2} x={354} y={94} /><Sym s={l.q} x={202} y={28} anchor="end" /><Sym s={l.qc} x={258} y={28} /><Sym s={l.ms} x={200} y={28} /><Sym s={l.mw} x={240} y={188} /></g>
+</svg>

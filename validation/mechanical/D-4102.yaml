@@ -1,0 +1,90 @@
+calculation: mechanical/D-4102
+cases:
+- id: D-4102-P1
+  title: Potato dryer
+  kind: published
+  source: 'INFLIBNET, module 16, dryer example: 1.81e5 kJ for the water, 1.97e5 kJ with the product, 5.71e5 kJ of steam;
+    32 and 36 %, and 16 % from the air (24, 80 and 71 °C). The water leaves at 71 °C.'
+  inputs:
+    water_evaporated: 77.8 kg
+    heat_supplied: 571000 kJ
+    evaporation_temperature: 71 degC
+    product_heat: 16000 kJ
+    air_inlet_temperature: 80 degC
+    air_outlet_temperature: 71 degC
+    ambient_temperature: 24 degC
+  expect:
+    no_warnings: true
+    results:
+      evaporation_heat:
+        value: 181000.0
+        unit: kJ
+        rel_tol: 0.005
+      evaporation_efficiency:
+        value: 0.32
+        unit: '1'
+        rel_tol: 0.015
+      thermal_efficiency:
+        value: 0.36
+        unit: '1'
+        rel_tol: 0.05
+      air_efficiency:
+        value: 0.16
+        unit: '1'
+        rel_tol: 0.01
+- id: D-4102-V1
+  title: Energy per kg of water
+  kind: cross_check
+  source: 'IAPWS-IF97: 2381.974 kJ/kg at 50 °C.'
+  inputs:
+    water_evaporated: 100 kg
+    heat_supplied: 400000 kJ
+    evaporation_temperature: 50 degC
+  expect:
+    no_warnings: true
+    results:
+      latent_heat:
+        value: 2381.97406
+        unit: kJ/kg
+        rel_tol: 1.0e-05
+      evaporation_efficiency:
+        value: 0.595493516
+        unit: '1'
+        rel_tol: 1.0e-05
+      specific_heat_use:
+        value: 4000.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: D-4102-B1
+  title: All heat evaporates water
+  kind: boundary
+  source: The efficiency is 1 at most.
+  inputs:
+    water_evaporated: 100 kg
+    heat_supplied: 238199.788 kJ
+    evaporation_temperature: 50 degC
+  expect:
+    results:
+      evaporation_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-05
+- id: D-4102-R1
+  title: More than all heat
+  kind: reject
+  source: 100 kg of water need 238 MJ.
+  inputs:
+    water_evaporated: 100 kg
+    heat_supplied: 200000 kJ
+    evaporation_temperature: 50 degC
+  expect_error: out_of_scope
+- id: D-4102-R2
+  title: One air temperature missing
+  kind: reject
+  source: All three are needed.
+  inputs:
+    water_evaporated: 100 kg
+    heat_supplied: 400000 kJ
+    evaporation_temperature: 50 degC
+    air_inlet_temperature: 80 degC
+  expect_error: missing_input

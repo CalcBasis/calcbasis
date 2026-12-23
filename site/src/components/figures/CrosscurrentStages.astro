@@ -1,0 +1,15 @@
+---
+/** Three stages, each with fresh solvent. Slots: XF (feed), XR (raffinate), S1 (solvent), Y1 (first extract), Ym (all extracts). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Three stages in a row: the feed passes all of them, each gets fresh solvent and gives off its extract.">
+  <Defs />
+  <rect x="70" y="100" width="70" height="60" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="190" y="100" width="70" height="60" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="310" y="100" width="70" height="60" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="16" y1="130" x2="66" y2="130" marker-end="url(#ah)" /><line x1="142" y1="130" x2="186" y2="130" marker-end="url(#ah)" /><line x1="262" y1="130" x2="306" y2="130" marker-end="url(#ah)" /><line x1="382" y1="130" x2="430" y2="130" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{[105, 225, 345].map((x) => <><line x1={x} y1="50" x2={x} y2="96" marker-end="url(#af)" /><line x1={x} y1="162" x2={x} y2="208" marker-end="url(#af)" /></>)}</g>
+  <g class="sym"><Sym s={l.XF} x={18} y={121} /><Sym s={l.XR} x={394} y={121} />{[105, 225, 345].map((x) => <Sym s={l.S1} x={x} y={42} anchor="middle" />)}<Sym s={l.Y1} x={105} y={226} anchor="middle" /><Sym s={l.Ym} x={225} y={246} anchor="middle" /></g>
+  <g class="note"><text x="105" y="135" text-anchor="middle">1</text><text x="225" y="135" text-anchor="middle">2</text><text x="345" y="135" text-anchor="middle">3</text><text x="120" y="78">fresh solvent</text></g>
+</svg>

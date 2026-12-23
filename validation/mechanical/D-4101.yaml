@@ -1,0 +1,189 @@
+calculation: mechanical/D-4101
+cases:
+- id: D-4101-P1
+  title: Rotary dryer
+  kind: published
+  source: 'NPTEL 103103027, module 4, example 2.1: 296.4 kg/h of water, 10560 kg/h of dry air, outlet humidity 0.04306.'
+  inputs:
+    feed_flow: 1500 kg/h
+    feed_moisture: 0.2
+    product_moisture: 0.003
+    air_inlet_temperature: 135 degC
+    air_outlet_temperature: 60 degC
+    air_humidity_ratio: 0.015
+    feed_temperature: 26 degC
+    product_temperature: 100 degC
+    solid_heat: 850 J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      water_evaporated:
+        value: 296.4
+        unit: kg/h
+        rel_tol: 0.001
+      dry_air:
+        value: 10560.0
+        unit: kg/h
+        rel_tol: 0.003
+      outlet_humidity:
+        value: 0.04306
+        unit: '1'
+        rel_tol: 0.003
+- id: D-4101-V1
+  title: Belt dryer with heater
+  kind: cross_check
+  source: 'Balances by hand: 333.333 kg/h of water, 12579.64 kg/h of air; PsychroLib gives volumes and the humidity at the
+    outlet.'
+  inputs:
+    feed_flow: 1000 kg/h
+    feed_moisture: 0.4
+    product_moisture: 0.1
+    air_inlet_temperature: 120 degC
+    air_outlet_temperature: 50 degC
+    air_humidity_ratio: 0.01
+    feed_temperature: 20 degC
+    product_temperature: 45 degC
+    solid_heat: 1500 J/(kg*K)
+    heat_loss: 10 kW
+    ambient_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      dry_solid:
+        value: 600.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      water_evaporated:
+        value: 333.333333
+        unit: kg/h
+        rel_tol: 1.0e-06
+      product_flow:
+        value: 666.666667
+        unit: kg/h
+        rel_tol: 1.0e-06
+      evaporation_heat:
+        value: 232.433333
+        unit: kW
+        rel_tol: 1.0e-06
+      solid_heating:
+        value: 8.18796296
+        unit: kW
+        rel_tol: 1.0e-06
+      dry_air:
+        value: 12579.6362
+        unit: kg/h
+        rel_tol: 1.0e-06
+      outlet_humidity:
+        value: 0.0364978516
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_relative_humidity:
+        value: 0.45478268
+        unit: '1'
+        rel_tol: 1.0e-06
+      outlet_dew_point:
+        value: 34.9636049
+        unit: degC
+        rel_tol: 1.0e-05
+      outlet_volume_flow:
+        value: 12191.7813
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      heater_duty:
+        value: 358.030423
+        unit: kW
+        rel_tol: 1.0e-06
+      specific_heat_use:
+        value: 3866.72857
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.649199951
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4101-B1
+  title: No heater asked
+  kind: boundary
+  source: Without the ambient temperature there is no heater duty; the solid leaves as cold as it came.
+  inputs:
+    feed_flow: 1000 kg/h
+    feed_moisture: 0.4
+    product_moisture: 0.1
+    air_inlet_temperature: 120 degC
+    air_outlet_temperature: 50 degC
+    air_humidity_ratio: 0.01
+    feed_temperature: 20 degC
+    product_temperature: 20 degC
+    solid_heat: 1500 J/(kg*K)
+  expect:
+    results:
+      solid_heating:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      dry_air:
+        value: 11666.7131
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-4101-R1
+  title: Air would be oversaturated
+  kind: reject
+  source: Air that leaves at 30 °C cannot carry the water.
+  inputs:
+    feed_flow: 1000 kg/h
+    feed_moisture: 0.4
+    product_moisture: 0.1
+    air_inlet_temperature: 120 degC
+    air_outlet_temperature: 30 degC
+    air_humidity_ratio: 0.01
+    feed_temperature: 20 degC
+    product_temperature: 45 degC
+    solid_heat: 1500 J/(kg*K)
+    heat_loss: 10 kW
+    ambient_temperature: 20 degC
+  expect_error: out_of_scope
+- id: D-4101-R2
+  title: Air leaves hotter
+  kind: reject
+  source: The two temperatures are swapped.
+  inputs:
+    feed_flow: 1000 kg/h
+    feed_moisture: 0.4
+    product_moisture: 0.1
+    air_inlet_temperature: 120 degC
+    air_outlet_temperature: 130 degC
+    air_humidity_ratio: 0.01
+    feed_temperature: 20 degC
+    product_temperature: 45 degC
+    solid_heat: 1500 J/(kg*K)
+    heat_loss: 10 kW
+    ambient_temperature: 20 degC
+  expect_error: invalid_value
+- id: D-4101-V2
+  title: Humid outlet air
+  kind: cross_check
+  source: The outlet is above 80 %.
+  inputs:
+    feed_flow: 1000 kg/h
+    feed_moisture: 0.4
+    product_moisture: 0.1
+    air_inlet_temperature: 120 degC
+    air_outlet_temperature: 39.2 degC
+    air_humidity_ratio: 0.01
+    feed_temperature: 20 degC
+    product_temperature: 45 degC
+    solid_heat: 1500 J/(kg*K)
+    heat_loss: 10 kW
+    ambient_temperature: 20 degC
+  expect:
+    warnings:
+    - humid_exhaust
+    results:
+      outlet_relative_humidity:
+        value: 0.882056386
+        unit: '1'
+        rel_tol: 1.0e-05
+      dry_air:
+        value: 10817.3181
+        unit: kg/h
+        rel_tol: 1.0e-06

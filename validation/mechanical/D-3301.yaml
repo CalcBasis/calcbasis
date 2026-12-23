@@ -1,0 +1,111 @@
+calculation: mechanical/D-3301
+cases:
+- id: D-3301-P1
+  title: Epsom salt from 327.6 to 293.2 K
+  kind: published
+  source: 'Python companion of Geankoplis, example 12.11-2: 2268 kg, 2.93 kJ/(kg K), 13310 kJ/kmol of MgSO4·7H2O (246.475);
+    262 814 kJ, here within one hour.'
+  inputs:
+    feed_flow: 2268 kg/h
+    feed_heat: 2930 J/(kg*K)
+    feed_temperature: 327.6 K
+    final_temperature: 293.2 K
+    crystal_flow: 633.65 kg/h
+    heat_of_crystallization: 54.00142 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      heat_removed:
+        value: 73.0038889
+        unit: kW
+        rel_tol: 0.001
+- id: D-3301-V1
+  title: Vacuum crystallizer with some vapour
+  kind: cross_check
+  source: 'IAPWS-IF97: 2406.001 kJ/kg at 40 °C.'
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_heat: 3500 J/(kg*K)
+    feed_temperature: 70 degC
+    final_temperature: 40 degC
+    crystal_flow: 2000 kg/h
+    heat_of_crystallization: 50 kJ/kg
+    water_evaporated: 300 kg/h
+    stirrer_power: 15 kW
+  expect:
+    no_warnings: true
+    results:
+      solution_heat:
+        value: 291.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      crystallization_heat:
+        value: 27.7777778
+        unit: kW
+        rel_tol: 1.0e-06
+      evaporation_heat:
+        value: 200.500114
+        unit: kW
+        rel_tol: 1.0e-05
+      heat_removed:
+        value: 133.94433
+        unit: kW
+        rel_tol: 1.0e-05
+      adiabatic_evaporation:
+        value: 500.415343
+        unit: kg/h
+        rel_tol: 1.0e-05
+- id: D-3301-B1
+  title: Without a cooler
+  kind: boundary
+  source: Just the adiabatic amount evaporates.
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_heat: 3500 J/(kg*K)
+    feed_temperature: 70 degC
+    final_temperature: 40 degC
+    crystal_flow: 2000 kg/h
+    heat_of_crystallization: 50 kJ/kg
+    water_evaporated: 477.971465 kg/h
+  expect:
+    results:
+      solution_heat:
+        value: 291.666667
+        unit: kW
+        rel_tol: 1.0e-06
+      evaporation_heat:
+        value: 319.444444
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-3301-V2
+  title: Evaporative crystallizer
+  kind: cross_check
+  source: 1000 kg/h of vapour need heating.
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_heat: 3500 J/(kg*K)
+    feed_temperature: 70 degC
+    final_temperature: 40 degC
+    crystal_flow: 2000 kg/h
+    heat_of_crystallization: 50 kJ/kg
+    water_evaporated: 1000 kg/h
+  expect:
+    warnings:
+    - heating_needed
+    results:
+      heat_removed:
+        value: -348.889269
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-3301-R1
+  title: Final temperature below freezing
+  kind: reject
+  source: The latent heat is not defined there.
+  inputs:
+    feed_flow: 10000 kg/h
+    feed_heat: 3500 J/(kg*K)
+    feed_temperature: 70 degC
+    final_temperature: -5 degC
+    crystal_flow: 2000 kg/h
+    heat_of_crystallization: 50 kJ/kg
+  expect_error: out_of_scope

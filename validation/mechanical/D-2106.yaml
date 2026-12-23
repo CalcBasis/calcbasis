@@ -1,0 +1,119 @@
+calculation: mechanical/D-2106
+cases:
+- id: D-2106-V1
+  title: Four effects with 0.8 each
+  kind: cross_check
+  source: 16000 kg/h of water, economy 3.2, 5000 kg/h of steam, 15 °C each; latent heats from IAPWS-IF97.
+  inputs:
+    feed_flow: 20000 kg/h
+    feed_fraction: 0.1
+    product_fraction: 0.5
+    effects: 4
+    steam_temperature: 120 degC
+    condenser_temperature: 50 degC
+    total_rise: 10 delta_degC
+    economy_per_effect: 0.8
+    heat_transfer_coefficient: 1500 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      water_evaporated:
+        value: 16000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      product_flow:
+        value: 4000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      steam_flow:
+        value: 5000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      steam_economy:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      difference_per_effect:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      effect_area:
+        value: 113.352091
+        unit: m**2
+        rel_tol: 1.0e-05
+      total_area:
+        value: 453.408365
+        unit: m**2
+        rel_tol: 1.0e-05
+      condenser_duty:
+        value: 2646.63785
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-2106-B1
+  title: One effect
+  kind: boundary
+  source: All water in one effect.
+  inputs:
+    feed_flow: 20000 kg/h
+    feed_fraction: 0.1
+    product_fraction: 0.5
+    effects: 1
+    steam_temperature: 120 degC
+    condenser_temperature: 50 degC
+    total_rise: 10 delta_degC
+  expect:
+    results:
+      effect_evaporation:
+        value: 16000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      difference_per_effect:
+        value: 60.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: D-2106-V2
+  title: Too many effects
+  kind: hand_calculation
+  source: '60 °C over 15 effects: 4 °C.'
+  inputs:
+    feed_flow: 20000 kg/h
+    feed_fraction: 0.1
+    product_fraction: 0.5
+    effects: 15
+    steam_temperature: 120 degC
+    condenser_temperature: 50 degC
+    total_rise: 10 delta_degC
+  expect:
+    warnings:
+    - small_difference
+    results:
+      difference_per_effect:
+        value: 4.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: D-2106-R1
+  title: No difference left
+  kind: reject
+  source: The rises take all.
+  inputs:
+    feed_flow: 20000 kg/h
+    feed_fraction: 0.1
+    product_fraction: 0.5
+    effects: 4
+    steam_temperature: 120 degC
+    condenser_temperature: 50 degC
+    total_rise: 70 delta_degC
+  expect_error: out_of_scope
+- id: D-2106-R2
+  title: Fractions swapped
+  kind: reject
+  source: The product would be thinner.
+  inputs:
+    feed_flow: 20000 kg/h
+    feed_fraction: 0.1
+    product_fraction: 0.05
+    effects: 4
+    steam_temperature: 120 degC
+    condenser_temperature: 50 degC
+    total_rise: 10 delta_degC
+  expect_error: invalid_value
