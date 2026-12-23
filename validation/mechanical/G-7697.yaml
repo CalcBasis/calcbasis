@@ -1,0 +1,325 @@
+calculation: mechanical/G-7697
+cases:
+- id: G-7697-V1
+  title: Four bays with pinned bases, manual example 5A-6
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-6, pages 1592 and 1593: C_2 = 4.65, K = 50.2 kip/in, T_N =
+    276 ms, elastic limit 2.68 in, ductility 1.40, sidesway 3.75 in or H/48.5. The example measures the girder over
+    16.8 ft for the stiffness ratio.'
+  inputs:
+    frame: pinned_bases
+    bays: 4
+    bay_width: 16.8 ft
+    height: 15.166666666666666 ft
+    peak_push: 215.3 kip
+    duration: 78 ms
+    sway_resistance: 134.6 kip
+    roof_mass: 9320.416018760001 kg
+    wall_mass: 0.0 kg
+    height_over_sway: 50
+    elastic_modulus: 30000.0 ksi
+    girder_inertia: 285 in^4
+    column_inertia: 702 in^4
+  expect:
+    no_warnings: true
+    results:
+      sidesway:
+        value: 92.2263
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.997516
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.3374
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 277.586
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 101.003
+        unit: ms
+        rel_tol: 1.0e-05
+      frame_stiffness:
+        value: 8.68234
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.488683
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 4.57802
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 68.9596
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7697-V2
+  title: Rigid frame with fixed bases and walls
+  kind: hand_calculation
+  source: The stiffness factor lies between two lines of the table.
+  inputs:
+    frame: fixed_bases
+    bays: 3
+    bay_width: 20 ft
+    height: 14 ft
+    peak_push: 260 kip
+    duration: 60 ms
+    sway_resistance: 180 kip
+    roof_mass: 9979.032140000001 kg
+    wall_mass: 4082.33133 kg
+    height_over_sway: 25
+    elastic_modulus: 29000.0 ksi
+    girder_inertia: 420 in^4
+    column_inertia: 500 in^4
+  expect:
+    no_warnings: true
+    results:
+      sidesway:
+        value: 31.0084
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.181667
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 1.50267
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 167.243
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 67.2846
+        unit: ms
+        rel_tol: 1.0e-05
+      frame_stiffness:
+        value: 38.8011
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.588
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 32.9328
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 20.6355
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7697-V3
+  title: Rigid frame with pinned bases and braces
+  kind: hand_calculation
+  source: Braces in two of three bays.
+  inputs:
+    frame: pinned_bases
+    bays: 3
+    bay_width: 20 ft
+    height: 14 ft
+    peak_push: 300 kip
+    duration: 50 ms
+    sway_resistance: 170 kip
+    roof_mass: 9979.032140000001 kg
+    wall_mass: 4082.33133 kg
+    height_over_sway: 25
+    elastic_modulus: 29000.0 ksi
+    girder_inertia: 420 in^4
+    column_inertia: 500 in^4
+    braced_bays: 2
+    brace_area: 1.5 in^2
+    brace_strength: 47 ksi
+  expect:
+    no_warnings: true
+    results:
+      sidesway:
+        value: 54.1304
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.31713
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 2.7738
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 107.485
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 57.4162
+        unit: ms
+        rel_tol: 1.0e-05
+      frame_stiffness:
+        value: 6.99141
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 34.9045
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      brace_ductility:
+        value: 3.67714
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_brace_radius:
+        value: 12.4019
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.784
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 5.43952
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 19.5149
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7697-V4
+  title: Hinged girders, braces alone
+  kind: boundary
+  source: The frame itself has no stiffness.
+  inputs:
+    frame: pinned_girders
+    bays: 2
+    bay_width: 20 ft
+    height: 14 ft
+    peak_push: 180 kip
+    duration: 40 ms
+    sway_resistance: 90 kip
+    roof_mass: 6803.88555 kg
+    wall_mass: 2721.55422 kg
+    height_over_sway: 25
+    elastic_modulus: 29000.0 ksi
+    braced_bays: 2
+    brace_area: 1.0 in^2
+    brace_strength: 47 ksi
+  expect:
+    no_warnings: true
+    results:
+      sidesway:
+        value: 41.1026
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 0.240805
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 2.38908
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 114.378
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 53.4603
+        unit: ms
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 23.2697
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      brace_ductility:
+        value: 2.79214
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_brace_radius:
+        value: 12.4019
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 17.2044
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7697-V5
+  title: Weak frame under a long pulse
+  kind: boundary
+  source: Warning too_much_sway.
+  inputs:
+    frame: pinned_bases
+    bays: 1
+    bay_width: 20 ft
+    height: 14 ft
+    peak_push: 90 kip
+    duration: 150 ms
+    sway_resistance: 40 kip
+    roof_mass: 5443.10844 kg
+    wall_mass: 1360.77711 kg
+    height_over_sway: 25
+    elastic_modulus: 29000.0 ksi
+    girder_inertia: 300 in^4
+    column_inertia: 300 in^4
+  expect:
+    warnings:
+    - too_much_sway
+    results:
+      sidesway:
+        value: 240.164
+        unit: mm
+        rel_tol: 1.0e-05
+      use:
+        value: 1.40703
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility:
+        value: 2.53926
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 474.329
+        unit: ms
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 221.337
+        unit: ms
+        rel_tol: 1.0e-05
+      frame_stiffness:
+        value: 1.88125
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.933333
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 5.85467
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_limit:
+        value: 94.5802
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7697-V6
+  title: Very stiff girder
+  kind: reject
+  source: The stiffness ratio is outside the table.
+  inputs:
+    frame: pinned_bases
+    bays: 1
+    bay_width: 20 ft
+    height: 14 ft
+    peak_push: 60 kip
+    duration: 150 ms
+    sway_resistance: 40 kip
+    roof_mass: 5443.10844 kg
+    wall_mass: 1360.77711 kg
+    height_over_sway: 25
+    elastic_modulus: 29000.0 ksi
+    girder_inertia: 900 in^4
+    column_inertia: 300 in^4
+  expect_error: out_of_scope

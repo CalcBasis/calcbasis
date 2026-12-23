@@ -1,0 +1,309 @@
+calculation: mechanical/G-7693
+cases:
+- id: G-7693-V1
+  title: Beam W10×39 with braces at 36 in, manual example 5A-2
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-2, page 1557: greatest distance 39.2 in with a correction
+    of 1.36 read from the figure. Its line gives 1.347 and 39.6 in.'
+  inputs:
+    brace_spacing: 36 in
+    ductility: 5
+    weak_radius: 1.98 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    flange_width: 7.985 in
+    flange_thickness: 0.53 in
+    depth: 9.92 in
+    web_thickness: 0.315 in
+    axial_ratio: 0.0
+    bending_coefficient: 1.0
+    moment_ratio: -0.5
+  expect:
+    no_warnings: true
+    results:
+      greatest_spacing:
+        value: 1004.96
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_use:
+        value: 0.909886
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.886238
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.458622
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 7.53302
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 31.4921
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 68.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_correction:
+        value: 1.347
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7693-V2
+  title: Purlin W12×26 with small ductility and a rebound check
+  kind: published
+  source: 'UFC 3-340-02 (5 December 2008), example 5A-1, page 1554: flange ratio 8.5 against 8.5 and web ratio 53.1
+    against 68.7. With the sizes entered here the flange ratio is 8.54, so the page warns. The bracing check is
+    worked by hand.'
+  inputs:
+    brace_spacing: 60 in
+    ductility: 2.1
+    weak_radius: 1.51 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    flange_width: 6.49 in
+    flange_thickness: 0.38 in
+    depth: 12.22 in
+    web_thickness: 0.23 in
+    axial_ratio: 0.0
+    bending_coefficient: 1.0
+    flange_radius: 1.72 in
+    rebound_stress: 20 ksi
+  expect:
+    warnings:
+    - local_buckling
+    results:
+      greatest_spacing:
+        value: 1952.18
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_use:
+        value: 0.780666
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 1.00464
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.773744
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 8.53947
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 53.1304
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 68.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebound_stress_limit:
+        value: 352.212
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7693-V3
+  title: Moment that changes sign, higher strength steel
+  kind: hand_calculation
+  source: The flange limit is interpolated between 50 and 55 ksi, and the axial share is above 0.27.
+  inputs:
+    brace_spacing: 48 in
+    ductility: 8
+    weak_radius: 1.98 in
+    yield_strength: 52.0 ksi
+    dynamic_factor: 1.19
+    flange_width: 7.985 in
+    flange_thickness: 0.53 in
+    depth: 9.92 in
+    web_thickness: 0.315 in
+    axial_ratio: 0.35
+    bending_coefficient: 1.0
+    moment_ratio: 0.3
+  expect:
+    warnings:
+    - local_buckling
+    results:
+      greatest_spacing:
+        value: 1448.76
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_use:
+        value: 0.841546
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 1.10132
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.883628
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 7.53302
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 6.84
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 31.4921
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 35.6395
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_correction:
+        value: 1.6392
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7693-V4
+  title: Greatest ductility
+  kind: boundary
+  source: Ductility 20 and constant moment. Warning braces_too_far.
+  inputs:
+    brace_spacing: 48 in
+    ductility: 20
+    weak_radius: 1.98 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    flange_width: 7.985 in
+    flange_thickness: 0.53 in
+    depth: 9.92 in
+    web_thickness: 0.315 in
+    axial_ratio: 0.0
+    bending_coefficient: 1.0
+  expect:
+    warnings:
+    - braces_too_far
+    results:
+      greatest_spacing:
+        value: 482.081
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_use:
+        value: 2.52904
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 0.886238
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.458622
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 7.53302
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 31.4921
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 68.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_correction:
+        value: 2.808
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7693-V5
+  title: Thin flange and widely set braces
+  kind: boundary
+  source: The rebound stress limit falls to zero. Warnings braces_too_far, rebound_bracing and local_buckling.
+  inputs:
+    brace_spacing: 260 in
+    ductility: 3
+    weak_radius: 1.51 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    flange_width: 6.49 in
+    flange_thickness: 0.3 in
+    depth: 12.22 in
+    web_thickness: 0.23 in
+    axial_ratio: 0.0
+    bending_coefficient: 1.0
+    flange_radius: 1.72 in
+    rebound_stress: 10 ksi
+  expect:
+    warnings:
+    - braces_too_far
+    - local_buckling
+    - rebound_bracing
+    results:
+      greatest_spacing:
+        value: 1952.18
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_use:
+        value: 3.38289
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_use:
+        value: 1.27255
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_use:
+        value: 0.773744
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 10.8167
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 8.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 53.1304
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 68.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebound_stress_limit:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: G-7693-V6
+  title: Small ductility without the flange radius
+  kind: reject
+  source: The radius of gyration of the flange is missing.
+  inputs:
+    brace_spacing: 60 in
+    ductility: 2.1
+    weak_radius: 1.51 in
+    yield_strength: 36.0 ksi
+    dynamic_factor: 1.29
+    flange_width: 6.49 in
+    flange_thickness: 0.38 in
+    depth: 12.22 in
+    web_thickness: 0.23 in
+    axial_ratio: 0.0
+    bending_coefficient: 1.0
+  expect_error: missing_input

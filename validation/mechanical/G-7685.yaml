@@ -1,0 +1,389 @@
+calculation: mechanical/G-7685
+cases:
+- id: G-7685-V1
+  title: Signal mast arm of 12 m, report Example C2, galloping
+  kind: published
+  source: 'MD-20-SHA/UM/5-01 (2020), Example C2 (NCHRP Report 796, Example 2): 0.852 kip and 21.22 kip·ft from galloping
+    on the seven signs and signals (frame program). For natural gusts the example uses a factor of 1.0 (0.389 kip),
+    not the 0.80 of the table for category II.'
+  inputs:
+    structure: signal
+    category: II
+    items:
+    - front_area: 12 ft^2
+      drag: 1.2
+      distance: 5.67 ft
+      galloping_area: 12 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 7.5 ft^2
+      drag: 1.2
+      distance: 17.5 ft
+      galloping_area: 7.5 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 8.7 ft^2
+      drag: 1.2
+      distance: 20.83 ft
+      galloping_area: 8.7 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 7.5 ft^2
+      drag: 1.2
+      distance: 27.5 ft
+      galloping_area: 7.5 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 8.7 ft^2
+      drag: 1.2
+      distance: 29.75 ft
+      galloping_area: 8.7 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 5 ft^2
+      drag: 1.2
+      distance: 37.75 ft
+      galloping_area: 5 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 13 ft^2
+      drag: 1.2
+      distance: 40 ft
+      galloping_area: 13 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+  expect:
+    warnings:
+    - no_truck_gust
+    results:
+      greatest_moment:
+        value: 28.766
+        unit: kN*m
+        rel_tol: 1.0e-05
+      galloping_force:
+        value: 3.78882
+        unit: kN
+        rel_tol: 1.0e-05
+      natural_force:
+        value: 1.38562
+        unit: kN
+        rel_tol: 1.0e-05
+      truck_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      galloping_moment:
+        value: 28.766
+        unit: kN*m
+        rel_tol: 1.0e-05
+      natural_moment:
+        value: 10.5201
+        unit: kN*m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      galloping_pressure:
+        value: 0.653566
+        unit: kPa
+        rel_tol: 1.0e-05
+      natural_pressure:
+        value: 0.199182
+        unit: kPa
+        rel_tol: 1.0e-05
+      truck_pressure:
+        value: 0.765127
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7685-V2
+  title: Message sign, report Example C3
+  kind: published
+  source: 'MD-20-SHA/UM/5-01 (2020), Example C3 (NCHRP Report 796, Example 9): natural gust of 1.192 kip and 23.8
+    kip·ft on the sign, truck gust of 1.083 kip. The report has a truck lever of 24 ft, to the middle of the outer
+    12 ft; here the sign is entered in one piece at 20 ft.'
+  inputs:
+    structure: sign
+    category: I
+    items:
+    - front_area: 192 ft^2
+      drag: 1.2
+      distance: 20 ft
+      galloping_area: 0 ft^2
+      under_area: 48 ft^2
+      height: 19 ft
+  expect:
+    no_warnings: true
+    results:
+      greatest_moment:
+        value: 32.4876
+        unit: kN*m
+        rel_tol: 1.0e-05
+      galloping_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      natural_force:
+        value: 5.32933
+        unit: kN
+        rel_tol: 1.0e-05
+      truck_force:
+        value: 4.81689
+        unit: kN
+        rel_tol: 1.0e-05
+      galloping_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      natural_moment:
+        value: 32.4876
+        unit: kN*m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 29.3638
+        unit: kN*m
+        rel_tol: 1.0e-05
+      galloping_pressure:
+        value: 1.00549
+        unit: kPa
+        rel_tol: 1.0e-05
+      natural_pressure:
+        value: 0.248977
+        unit: kPa
+        rel_tol: 1.0e-05
+      truck_pressure:
+        value: 0.900149
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7685-V3
+  title: Sign with separate truck strip
+  kind: hand_calculation
+  source: The outer 12 ft of the sign is a second row at 24 ft, so the truck moment is 26 kip·ft as in Example C3.
+  inputs:
+    structure: sign
+    category: I
+    items:
+    - front_area: 192 ft^2
+      drag: 1.2
+      distance: 20 ft
+      galloping_area: 192 ft^2
+      under_area: 0 ft^2
+      height: 19 ft
+    - front_area: 0 ft^2
+      drag: 1.2
+      distance: 24 ft
+      galloping_area: 0 ft^2
+      under_area: 48 ft^2
+      height: 19 ft
+    section_modulus: 299 in^3
+    threshold: 4.5 ksi
+  expect:
+    no_warnings: true
+    results:
+      greatest_moment:
+        value: 109.333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      galloping_force:
+        value: 17.9352
+        unit: kN
+        rel_tol: 1.0e-05
+      natural_force:
+        value: 5.32933
+        unit: kN
+        rel_tol: 1.0e-05
+      truck_force:
+        value: 4.81689
+        unit: kN
+        rel_tol: 1.0e-05
+      galloping_moment:
+        value: 109.333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      natural_moment:
+        value: 32.4876
+        unit: kN*m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 35.2365
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 22.3141
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_use:
+        value: 0.719197
+        unit: '1'
+        rel_tol: 1.0e-05
+      galloping_pressure:
+        value: 1.00549
+        unit: kPa
+        rel_tol: 1.0e-05
+      natural_pressure:
+        value: 0.248977
+        unit: kPa
+        rel_tol: 1.0e-05
+      truck_pressure:
+        value: 0.900149
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7685-V4
+  title: Low category sign, underside at 8 m
+  kind: hand_calculation
+  source: Half of the truck gust acts. Warning above_threshold.
+  inputs:
+    structure: sign
+    category: III
+    items:
+    - front_area: 60 ft^2
+      drag: 1.2
+      distance: 22 ft
+      galloping_area: 60 ft^2
+      under_area: 30 ft^2
+      height: 26.246719160104984 ft
+    - front_area: 18 ft^2
+      drag: 1.1
+      distance: 14 ft
+      galloping_area: 0 ft^2
+      under_area: 10 ft^2
+      height: 26.246719160104984 ft
+    section_modulus: 40 in^3
+    threshold: 2.6 ksi
+  expect:
+    warnings:
+    - above_threshold
+    results:
+      greatest_moment:
+        value: 15.0333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      galloping_force:
+        value: 2.2419
+        unit: kN
+        rel_tol: 1.0e-05
+      natural_force:
+        value: 1.48638
+        unit: kN
+        rel_tol: 1.0e-05
+      truck_force:
+        value: 1.57218
+        unit: kN
+        rel_tol: 1.0e-05
+      galloping_moment:
+        value: 15.0333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      natural_moment:
+        value: 9.18535
+        unit: kN*m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 9.64518
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 22.9347
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_use:
+        value: 1.27938
+        unit: '1'
+        rel_tol: 1.0e-05
+      galloping_pressure:
+        value: 0.402194
+        unit: kPa
+        rel_tol: 1.0e-05
+      natural_pressure:
+        value: 0.174284
+        unit: kPa
+        rel_tol: 1.0e-05
+      truck_pressure:
+        value: 0.720119
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7685-V5
+  title: Underside above 10 m, damper fitted
+  kind: boundary
+  source: The truck gust has vanished. Warnings galloping_left_out and no_truck_gust.
+  inputs:
+    structure: signal
+    category: III
+    items:
+    - front_area: 20 ft^2
+      drag: 1.2
+      distance: 30 ft
+      galloping_area: 20 ft^2
+      under_area: 8 ft^2
+      height: 33.46456692913385 ft
+    section_modulus: 52.0 in^3
+    threshold: 7 ksi
+    galloping: 'no'
+  expect:
+    warnings:
+    - galloping_left_out
+    - no_truck_gust
+    results:
+      greatest_moment:
+        value: 2.7919
+        unit: kN*m
+        rel_tol: 1.0e-05
+      galloping_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      natural_force:
+        value: 0.305326
+        unit: kN
+        rel_tol: 1.0e-05
+      truck_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      galloping_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      natural_moment:
+        value: 2.7919
+        unit: kN*m
+        rel_tol: 1.0e-05
+      truck_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      stress_range:
+        value: 3.27639
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_use:
+        value: 0.0678857
+        unit: '1'
+        rel_tol: 1.0e-05
+      galloping_pressure:
+        value: 0.301646
+        unit: kPa
+        rel_tol: 1.0e-05
+      natural_pressure:
+        value: 0.136938
+        unit: kPa
+        rel_tol: 1.0e-05
+      truck_pressure:
+        value: 0.630104
+        unit: kPa
+        rel_tol: 1.0e-05
+- id: G-7685-V6
+  title: Drag coefficient of zero
+  kind: reject
+  source: The drag coefficient must be positive.
+  inputs:
+    structure: sign
+    category: I
+    items:
+    - front_area: 10 m^2
+      drag: 0
+      distance: 5 m
+      galloping_area: 0 m^2
+      under_area: 0 m^2
+      height: 6 m
+  expect_error: out_of_scope

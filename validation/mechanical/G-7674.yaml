@@ -1,0 +1,296 @@
+calculation: mechanical/G-7674
+cases:
+- id: G-7674-V1
+  title: Bent of 24 ft in a light wind zone
+  kind: hand_calculation
+  source: 'One height zone. The empty bent needs bracing: warnings wind_governs and external_bracing_needed.'
+  inputs:
+    height: 24 ft
+    face_width: 30 ft
+    system_width: 10 ft
+    base_width: 10 ft
+    falsework_weight: 15 kip
+    supported_weight: 200 kip
+    wind_speed: 80_mph
+  expect:
+    warnings:
+    - external_bracing_needed
+    - wind_governs
+    results:
+      least_ratio:
+        value: 0.72338
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_ratio:
+        value: 10.3684
+        unit: '1'
+        rel_tol: 1.0e-05
+      unloaded_ratio:
+        value: 0.72338
+        unit: '1'
+        rel_tol: 1.0e-05
+      wind_force:
+        value: 19.2163
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_design_load:
+        value: 19.1274
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 140.571
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unloaded_overturning_moment:
+        value: 140.571
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_moment:
+        value: 140.571
+        unit: kN*m
+        rel_tol: 1.0e-05
+      greatest_wind_pressure:
+        value: 0.287282
+        unit: kPa
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7674-V2
+  title: Wide tower that stands without bracing
+  kind: hand_calculation
+  source: Two height zones and a wide base.
+  inputs:
+    height: 40 ft
+    face_width: 20 ft
+    system_width: 30 ft
+    base_width: 30 ft
+    falsework_weight: 90 kip
+    supported_weight: 600 kip
+    wind_speed: 70_mph
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 3.70879
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_ratio:
+        value: 18.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      unloaded_ratio:
+        value: 3.70879
+        unit: '1'
+        rel_tol: 1.0e-05
+      wind_force:
+        value: 40.4788
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_design_load:
+        value: 61.3855
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 748.412
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unloaded_overturning_moment:
+        value: 493.518
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      greatest_wind_pressure:
+        value: 0.670324
+        unit: kPa
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7674-V3
+  title: All four height zones beside a road
+  kind: hand_calculation
+  source: Wind of 100 mph on 120 ft, with 5 psf more.
+  inputs:
+    height: 110 ft
+    face_width: 12 ft
+    system_width: 25 ft
+    base_width: 40 ft
+    falsework_weight: 300 kip
+    supported_weight: 900 kip
+    wind_speed: 100_mph
+    structure_depth: 10 ft
+    at_traffic_opening: 'yes'
+  expect:
+    warnings:
+    - wind_governs
+    results:
+      least_ratio:
+        value: 1.37741
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_ratio:
+        value: 5.50964
+        unit: '1'
+        rel_tol: 1.0e-05
+      unloaded_ratio:
+        value: 1.37741
+        unit: '1'
+        rel_tol: 1.0e-05
+      wind_force:
+        value: 176.15
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_design_load:
+        value: 106.757
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 5905.94
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unloaded_overturning_moment:
+        value: 5905.94
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      greatest_wind_pressure:
+        value: 1.53217
+        unit: kPa
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7674-V4
+  title: Horizontal load from equipment governs
+  kind: hand_calculation
+  source: Low and heavy falsework.
+  inputs:
+    height: 12 ft
+    face_width: 10 ft
+    system_width: 20 ft
+    base_width: 20 ft
+    falsework_weight: 40 kip
+    supported_weight: 500 kip
+    wind_speed: 70_mph
+    horizontal_load: 14 kip
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 2.38095
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_ratio:
+        value: 32.1429
+        unit: '1'
+        rel_tol: 1.0e-05
+      unloaded_ratio:
+        value: 2.38095
+        unit: '1'
+        rel_tol: 1.0e-05
+      wind_force:
+        value: 4.0034
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_design_load:
+        value: 62.2751
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 227.777
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unloaded_overturning_moment:
+        value: 227.777
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      greatest_wind_pressure:
+        value: 0.359102
+        unit: kPa
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7674-V5
+  title: Width factor at its upper limit
+  kind: boundary
+  source: A width of 60 ft gives 13, held at 10.
+  inputs:
+    height: 30 ft
+    face_width: 40 ft
+    system_width: 60 ft
+    base_width: 60 ft
+    falsework_weight: 120 kip
+    supported_weight: 1500 kip
+    wind_speed: 90_mph
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_ratio:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unloaded_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      wind_force:
+        value: 133.447
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_design_load:
+        value: 144.122
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 1317.86
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unloaded_overturning_moment:
+        value: 1220.24
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bracing_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      greatest_wind_pressure:
+        value: 1.19701
+        unit: kPa
+        rel_tol: 1.0e-05
+      width_factor:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7674-V6
+  title: Falsework without a base
+  kind: reject
+  source: Without a base there is no resisting moment.
+  inputs:
+    height: 24 ft
+    face_width: 30 ft
+    system_width: 10 ft
+    base_width: 0 ft
+    falsework_weight: 15 kip
+    supported_weight: 200 kip
+    wind_speed: 80_mph
+  expect_error: out_of_scope

@@ -1,0 +1,224 @@
+calculation: mechanical/G-7687
+cases:
+- id: G-7687-V1
+  title: Rod of 2.5 in, grade 55, sign truss
+  kind: published
+  source: 'MN 2020-14, Table 1.1: verification torque of 3300 ft·lb and retightening torque of 3630 ft·lb. The report
+    asks for 1/12 turn because it adjusts the turn to the grip; the general rule gives 1/6.'
+  inputs:
+    rod_diameter: 2.5 in
+    tensile_area: 4.0 in^2
+    grade: F1554_55
+    elastic_modulus: 29000 ksi
+    plate_thickness: 2 in
+    nut_width: 3.875 in
+    washer_thickness: 0.28 in
+    thread_pitch: 6.35 mm
+  expect:
+    no_warnings: true
+    results:
+      pretension:
+        value: 587.165
+        unit: kN
+        rel_tol: 1.0e-05
+      verification_torque:
+        value: 4474.2
+        unit: N*m
+        rel_tol: 1.0e-05
+      retightening_torque:
+        value: 4921.62
+        unit: N*m
+        rel_tol: 1.0e-05
+      nut_turn:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-05
+      load_share:
+        value: 0.246628
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_turn:
+        value: 5.09324
+        unit: deg
+        rel_tol: 1.0e-05
+      rod_stiffness:
+        value: 7229.44
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      plate_stiffness:
+        value: 22083.7
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7687-V2
+  title: Rod of 1 in, grade 105, thin plate
+  kind: hand_calculation
+  source: Torque only partly applied. Warning too_loose.
+  inputs:
+    rod_diameter: 1 in
+    tensile_area: 0.606 in^2
+    grade: F1554_105
+    elastic_modulus: 29000 ksi
+    applied_torque: 406.74538449942014 N*m
+    plate_thickness: 1.25 in
+    nut_width: 1.625 in
+    washer_thickness: 0.15 in
+    thread_pitch: 3.175 mm
+  expect:
+    warnings:
+    - too_loose
+    results:
+      pretension:
+        value: 169.824
+        unit: kN
+        rel_tol: 1.0e-05
+      verification_torque:
+        value: 517.624
+        unit: N*m
+        rel_tol: 1.0e-05
+      retightening_torque:
+        value: 569.387
+        unit: N*m
+        rel_tol: 1.0e-05
+      nut_turn:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-05
+      reached_pretension:
+        value: 133.447
+        unit: kN
+        rel_tol: 1.0e-05
+      reached_ratio:
+        value: 0.785793
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_share:
+        value: 0.191907
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_turn:
+        value: 10.8071
+        unit: deg
+        rel_tol: 1.0e-05
+      rod_stiffness:
+        value: 1837.42
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      plate_stiffness:
+        value: 7737.11
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7687-V3
+  title: Rod of 1.25 in, grade 36, dry nut
+  kind: hand_calculation
+  source: Nut factor of 0.20.
+  inputs:
+    rod_diameter: 1.25 in
+    tensile_area: 0.969 in^2
+    grade: F1554_36
+    elastic_modulus: 29000 ksi
+    nut_factor: 0.2
+  expect:
+    no_warnings: true
+    results:
+      pretension:
+        value: 77.5859
+        unit: kN
+        rel_tol: 1.0e-05
+      verification_torque:
+        value: 492.67
+        unit: N*m
+        rel_tol: 1.0e-05
+      retightening_torque:
+        value: 541.937
+        unit: N*m
+        rel_tol: 1.0e-05
+      nut_turn:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7687-V4
+  title: Rod of exactly 1.5 in
+  kind: boundary
+  source: The larger turn still holds.
+  inputs:
+    rod_diameter: 1.5 in
+    tensile_area: 1.41 in^2
+    grade: F1554_55
+    elastic_modulus: 29000 ksi
+  expect:
+    no_warnings: true
+    results:
+      pretension:
+        value: 206.976
+        unit: kN
+        rel_tol: 1.0e-05
+      verification_torque:
+        value: 946.293
+        unit: N*m
+        rel_tol: 1.0e-05
+      retightening_torque:
+        value: 1040.92
+        unit: N*m
+        rel_tol: 1.0e-05
+      nut_turn:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7687-V5
+  title: Large grade 105 rod with a thick plate
+  kind: boundary
+  source: High pretension with a long grip.
+  inputs:
+    rod_diameter: 2.5 in
+    tensile_area: 4.0 in^2
+    grade: F1554_105
+    elastic_modulus: 29000 ksi
+    plate_thickness: 6 in
+    nut_width: 3.875 in
+    washer_thickness: 0.28 in
+    thread_pitch: 6.35 mm
+  expect:
+    no_warnings: true
+    results:
+      pretension:
+        value: 1120.95
+        unit: kN
+        rel_tol: 1.0e-05
+      verification_torque:
+        value: 8541.65
+        unit: N*m
+        rel_tol: 1.0e-05
+      retightening_torque:
+        value: 9395.82
+        unit: N*m
+        rel_tol: 1.0e-05
+      nut_turn:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-05
+      load_share:
+        value: 0.181621
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_turn:
+        value: 21.6928
+        unit: deg
+        rel_tol: 1.0e-05
+      rod_stiffness:
+        value: 2983.07
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      plate_stiffness:
+        value: 13441.6
+        unit: kN/mm
+        rel_tol: 1.0e-05
+- id: G-7687-V6
+  title: Area of several rods
+  kind: reject
+  source: The area is that of one rod.
+  inputs:
+    rod_diameter: 1.5 in
+    tensile_area: 8 in^2
+    grade: F1554_55
+    elastic_modulus: 29000 ksi
+  expect_error: invalid_value

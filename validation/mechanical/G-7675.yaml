@@ -1,0 +1,407 @@
+calculation: mechanical/G-7675
+cases:
+- id: G-7675-V1
+  title: 'Manual Example 8.3: single step method'
+  kind: published
+  source: 'FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures, Part 1 (2006), Example 8.3: 116
+    and 176 mm, 161 mm between the frames, 28.9 kN/mm and 13.0, so 14 cables by the single step method. The iterative
+    method asks for 17 cables here.'
+  inputs:
+    stiffness_1: 357 kN/mm
+    stiffness_2: 160 kN/mm
+    weight_1: 22300 kN
+    weight_2: 22300 kN
+    ductility: 4
+    long_period_acceleration: 0.7
+    seat_width: 125 mm
+    length: 3000 mm
+    slack: 25 mm
+    short_period_acceleration: 1.75
+  expect:
+    no_warnings: true
+    results:
+      restrainers:
+        value: 17.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      restrainer_stiffness:
+        value: 37.8173
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      unrestrained_displacement:
+        value: 162.767
+        unit: mm
+        rel_tol: 1.0e-05
+      permitted_displacement:
+        value: 83.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainer_displacement:
+        value: 77.7826
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_elongation:
+        value: 52.7826
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainers_exact:
+        value: 16.9441
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_ratio:
+        value: 0.669462
+        unit: '1'
+        rel_tol: 1.0e-05
+      single_step_stiffness:
+        value: 29.5106
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      single_step_restrainers:
+        value: 13.2222
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_1:
+        value: 1.00292
+        unit: s
+        rel_tol: 1.0e-05
+      period_2:
+        value: 1.4981
+        unit: s
+        rel_tol: 1.0e-05
+      displacement_1:
+        value: 118.296
+        unit: mm
+        rel_tol: 1.0e-05
+      displacement_2:
+        value: 176.703
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_damping:
+        value: 0.185282
+        unit: '1'
+        rel_tol: 1.0e-05
+      spectrum_factor:
+        value: 0.678332
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7675-V2
+  title: 'Data of manual Example 8.1: iterative method'
+  kind: cross_check
+  source: FHWA-HRT-06-032, Seismic Retrofitting Manual for Highway Structures, Part 1 (2006), Example 8.1 stops
+    its hand iteration at 122 mm with 31.1 kN/mm and 22 cables. Carried on until the joint opens by 120 mm, the
+    same method gives 34.8 kN/mm and 25 cables.
+  inputs:
+    stiffness_1: 357 kN/mm
+    stiffness_2: 89.3 kN/mm
+    weight_1: 22300 kN
+    weight_2: 22300 kN
+    ductility: 4
+    long_period_acceleration: 0.7
+    seat_width: 180 mm
+    length: 5400 mm
+    slack: 25 mm
+    short_period_acceleration: 1.75
+  expect:
+    no_warnings: true
+    results:
+      restrainers:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      restrainer_stiffness:
+        value: 34.7836
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      unrestrained_displacement:
+        value: 241.997
+        unit: mm
+        rel_tol: 1.0e-05
+      permitted_displacement:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainer_displacement:
+        value: 120.009
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_elongation:
+        value: 95.0087
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainers_exact:
+        value: 24.0455
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_ratio:
+        value: 0.50014
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_1:
+        value: 1.00292
+        unit: s
+        rel_tol: 1.0e-05
+      period_2:
+        value: 2.00529
+        unit: s
+        rel_tol: 1.0e-05
+      displacement_1:
+        value: 118.296
+        unit: mm
+        rel_tol: 1.0e-05
+      displacement_2:
+        value: 236.525
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_damping:
+        value: 0.185282
+        unit: '1'
+        rel_tol: 1.0e-05
+      spectrum_factor:
+        value: 0.678332
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7675-V3
+  title: Bars at a skewed joint of unequal frames
+  kind: hand_calculation
+  source: High strength bars of 32 mm, skew of 30 degrees.
+  inputs:
+    stiffness_1: 200 kN/mm
+    stiffness_2: 70 kN/mm
+    weight_1: 15000 kN
+    weight_2: 9000 kN
+    ductility: 3
+    long_period_acceleration: 0.8
+    seat_width: 150 mm
+    length: 9000 mm
+    slack: 20 mm
+    elastic_modulus: 200000.0 MPa
+    yield_stress: 827.0 MPa
+    area: 807.0 mm^2
+    skew: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      restrainers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      restrainer_stiffness:
+        value: 26.4144
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      unrestrained_displacement:
+        value: 141.358
+        unit: mm
+        rel_tol: 1.0e-05
+      permitted_displacement:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainer_displacement:
+        value: 57.215
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_elongation:
+        value: 37.215
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainers_exact:
+        value: 2.61482
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_ratio:
+        value: 0.763763
+        unit: '1'
+        rel_tol: 1.0e-05
+      single_step_stiffness:
+        value: 22.9974
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      single_step_restrainers:
+        value: 2.27656
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_1:
+        value: 0.951723
+        unit: s
+        rel_tol: 1.0e-05
+      period_2:
+        value: 1.2461
+        unit: s
+        rel_tol: 1.0e-05
+      displacement_1:
+        value: 131.668
+        unit: mm
+        rel_tol: 1.0e-05
+      displacement_2:
+        value: 172.394
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_damping:
+        value: 0.166156
+        unit: '1'
+        rel_tol: 1.0e-05
+      spectrum_factor:
+        value: 0.696175
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7675-V4
+  title: Seat that is wide enough
+  kind: hand_calculation
+  source: No restrainers are needed.
+  inputs:
+    stiffness_1: 357 kN/mm
+    stiffness_2: 160 kN/mm
+    weight_1: 22300 kN
+    weight_2: 22300 kN
+    ductility: 4
+    long_period_acceleration: 0.3
+    seat_width: 200 mm
+    length: 3000 mm
+    slack: 25 mm
+    short_period_acceleration: 0.75
+  expect:
+    no_warnings: true
+    results:
+      restrainers:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      restrainer_stiffness:
+        value: 0.0
+        unit: kN/mm
+        abs_tol: 1.0e-09
+      unrestrained_displacement:
+        value: 69.7572
+        unit: mm
+        rel_tol: 1.0e-05
+      permitted_displacement:
+        value: 133.333
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainer_displacement:
+        value: 77.7826
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_elongation:
+        value: 52.7826
+        unit: mm
+        rel_tol: 1.0e-05
+      period_ratio:
+        value: 0.669462
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_1:
+        value: 1.00292
+        unit: s
+        rel_tol: 1.0e-05
+      period_2:
+        value: 1.4981
+        unit: s
+        rel_tol: 1.0e-05
+      displacement_1:
+        value: 50.6982
+        unit: mm
+        rel_tol: 1.0e-05
+      displacement_2:
+        value: 75.7298
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_damping:
+        value: 0.185282
+        unit: '1'
+        rel_tol: 1.0e-05
+      spectrum_factor:
+        value: 0.678332
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7675-V5
+  title: Frames without ductility
+  kind: boundary
+  source: The damping stays at 5 % and the factor at 1. Warning restrainer_too_long.
+  inputs:
+    stiffness_1: 150 kN/mm
+    stiffness_2: 90 kN/mm
+    weight_1: 20000 kN
+    weight_2: 20000 kN
+    ductility: 1
+    long_period_acceleration: 0.7
+    seat_width: 90 mm
+    length: 5000 mm
+    slack: 25 mm
+  expect:
+    warnings:
+    - restrainer_too_long
+    results:
+      restrainers:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      restrainer_stiffness:
+        value: 36.1265
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      unrestrained_displacement:
+        value: 194.369
+        unit: mm
+        rel_tol: 1.0e-05
+      permitted_displacement:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainer_displacement:
+        value: 112.971
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_elongation:
+        value: 87.971
+        unit: mm
+        rel_tol: 1.0e-05
+      restrainers_exact:
+        value: 23.5092
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_ratio:
+        value: 0.774597
+        unit: '1'
+        rel_tol: 1.0e-05
+      period_1:
+        value: 0.732637
+        unit: s
+        rel_tol: 1.0e-05
+      period_2:
+        value: 0.94583
+        unit: s
+        rel_tol: 1.0e-05
+      displacement_1:
+        value: 127.394
+        unit: mm
+        rel_tol: 1.0e-05
+      displacement_2:
+        value: 164.465
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_damping:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      spectrum_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7675-V6
+  title: One frame far softer than the other
+  kind: reject
+  source: The period ratio is below 0.3.
+  inputs:
+    stiffness_1: 357 kN/mm
+    stiffness_2: 20 kN/mm
+    weight_1: 22300 kN
+    weight_2: 22300 kN
+    ductility: 4
+    long_period_acceleration: 0.7
+    seat_width: 180 mm
+    length: 5400 mm
+    slack: 25 mm
+    short_period_acceleration: 1.75
+  expect_error: out_of_scope

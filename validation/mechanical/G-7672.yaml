@@ -1,0 +1,277 @@
+calculation: mechanical/G-7672
+cases:
+- id: G-7672-V1
+  title: Beam of 40 ft held at the third points
+  kind: hand_calculation
+  source: Depth of 30 in, every check within its limit.
+  inputs:
+    span: 40 ft
+    total_load: 1.5 kip/ft
+    concrete_load: 1.1 kip/ft
+    depth: 30 in
+    flange_width: 10.5 in
+    flange_thickness: 0.76 in
+    web_thickness: 0.564 in
+    section_modulus: 329 in^3
+    inertia: 4930 in^4
+    unbraced_length: 13.333333333333334 ft
+    web_bearing_length: 6 in
+  expect:
+    no_warnings: true
+    results:
+      governing_use:
+        value: 0.554078
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 75.4442
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 137.55
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_use:
+        value: 0.548484
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 12.2247
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.122279
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_stress:
+        value: 61.1237
+        unit: MPa
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 0.554078
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 11.2536
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.221527
+        unit: '1'
+        rel_tol: 1.0e-05
+      reaction:
+        value: 133.447
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 406.745
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7672-V2
+  title: The same beam without any bracing of its flange
+  kind: hand_calculation
+  source: 'Lateral buckling cuts the allowable stress by more than half: warning overstressed.'
+  inputs:
+    span: 40 ft
+    total_load: 1.5 kip/ft
+    concrete_load: 1.1 kip/ft
+    depth: 30 in
+    flange_width: 10.5 in
+    flange_thickness: 0.76 in
+    web_thickness: 0.564 in
+    section_modulus: 329 in^3
+    inertia: 4930 in^4
+    web_bearing_length: 6 in
+  expect:
+    warnings:
+    - overstressed
+    results:
+      governing_use:
+        value: 1.64545
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 75.4442
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 45.8501
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_use:
+        value: 1.64545
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 12.2247
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.122279
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_stress:
+        value: 61.1237
+        unit: MPa
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 0.554078
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 11.2536
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.221527
+        unit: '1'
+        rel_tol: 1.0e-05
+      reaction:
+        value: 133.447
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 406.745
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7672-V3
+  title: Shallow beam where the deflection governs
+  kind: hand_calculation
+  source: Depth of 12 in over 30 ft.
+  inputs:
+    span: 30 ft
+    total_load: 0.55 kip/ft
+    concrete_load: 0.5 kip/ft
+    depth: 12 in
+    flange_width: 8 in
+    flange_thickness: 0.515 in
+    web_thickness: 0.295 in
+    section_modulus: 51.5 in^3
+    inertia: 307 in^4
+    unbraced_length: 6 ft
+    web_bearing_length: 4 in
+  expect:
+    no_warnings: true
+    results:
+      governing_use:
+        value: 0.682177
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 99.405
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 151.685
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_use:
+        value: 0.65534
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 16.0683
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.160725
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_stress:
+        value: 48.2049
+        unit: MPa
+        rel_tol: 1.0e-05
+      crippling_use:
+        value: 0.43697
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 25.9909
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.682177
+        unit: '1'
+        rel_tol: 1.0e-05
+      reaction:
+        value: 36.6978
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 83.8912
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7672-V4
+  title: Exactly at the stress limit and without web data
+  kind: boundary
+  source: L·d/(b·t) of 545.45 marks the end of the constant stress. Warning web_crippling_open.
+  inputs:
+    span: 20 ft
+    total_load: 2 kip/ft
+    concrete_load: 1.5 kip/ft
+    depth: 24 in
+    flange_width: 12 in
+    flange_thickness: 1 in
+    web_thickness: 0.5 in
+    section_modulus: 250 in^3
+    inertia: 3000 in^4
+    unbraced_length: 22.7272727272 ft
+  expect:
+    warnings:
+    - web_crippling_open
+    results:
+      governing_use:
+        value: 0.218182
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 33.0948
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 151.685
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_use:
+        value: 0.218182
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 11.4913
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_use:
+        value: 0.114943
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 1.57614
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_use:
+        value: 0.0620528
+        unit: '1'
+        rel_tol: 1.0e-05
+      reaction:
+        value: 88.9644
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 135.582
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7672-V5
+  title: Concrete heavier than the whole load
+  kind: reject
+  source: The total holds the concrete.
+  inputs:
+    span: 40 ft
+    total_load: 1.5 kip/ft
+    concrete_load: 2 kip/ft
+    depth: 30 in
+    flange_width: 10.5 in
+    flange_thickness: 0.76 in
+    web_thickness: 0.564 in
+    section_modulus: 329 in^3
+    inertia: 4930 in^4
+  expect_error: invalid_value
