@@ -10457,4 +10457,132 @@ STEEL = {
             r"\text{No check is needed for } f_{DC} > 1.5 f_{LL,t}",
         ],
     },
+    "mechanical/G-7196": {
+        "group": "steel-plates",
+        "slug": "g-7196-longitudinal-web-stiffener",
+        "featured_case": "G-7196-V1",
+        "guidance": (
+            "Use this for deep webs with D/t_w above 150. Put the stiffener at 0.4·D_c from the compression flange first. Then take R_b from mechanical/G-7185 and size the transverse stiffeners with mechanical/G-7186."
+        ),
+        "formulas_latex": [
+            r"F_{crw} = \frac{0.9 E k}{(D / t_w)^2} \le \min\left( R_h F_{yc},\ \frac{F_{yw}}{0.7} \right)",
+            r"\frac{d_s}{D_c} \ge 0.4: \quad k = \frac{5.17}{(d_s / D)^2} \ge \frac{9}{(D_c / D)^2}",
+            r"\frac{d_s}{D_c} < 0.4: \quad k = \frac{11.64}{[(D_c - d_s) / D]^2}",
+            r"f_s = f_{bu} \left( 1 - \frac{d_s}{D_c} \right) \le \phi_f R_h F_{ys}",
+            r"b_l \le 0.48 t_s \sqrt{\frac{E}{F_{ys}}}",
+            r"I_l \ge D t_w^3 \left[ 2.4 \left( \frac{d_o}{D} \right)^2 - 0.13 \right] \beta",
+            r"r \ge \frac{0.16 d_o \sqrt{F_{ys} / E}}{\sqrt{1 - 0.6 \frac{F_{yc}}{R_h F_{ys}}}}",
+            r"\text{Web strip for } I_l, r: \quad 18 t_w \min\left( \frac{F_{yw}}{F_{ys}},\ 1 \right)",
+            r"\text{Straight: } \beta = 1. \quad \text{Curved: } Z = \frac{0.95 d_o^2}{R t_w} \le 10",
+            r"\text{Outer side: } \beta = \frac{Z}{6} + 1. \quad \text{Inner side: } \beta = \frac{Z}{12} + 1",
+        ],
+    },
+    "mechanical/G-7197": {
+        "group": "steel-joints",
+        "slug": "g-7197-bridge-tension-member",
+        "featured_case": "G-7197-V1",
+        "guidance": (
+            "Use this for truss diagonals, cross-frame members and tie plates of bridges. Check fatigue with mechanical/G-7195 as well, because it often decides the size."
+        ),
+        "formulas_latex": [
+            r"\phi_y P_{ny} = 0.95 F_y A_g",
+            r"\phi_u P_{nu} = 0.80 F_u A_n R_p U_e",
+            r"A_n = A_g - n_h d_e t + \frac{n_z t s^2}{4 g} \le A_g",
+            r"U_e = U \ \text{or}\ 1 - \frac{x_e}{l_c}, \quad U_e \ge \frac{A_{con}}{A_g}",
+            r"R_p = 0.90 \ \text{for holes punched to full size, otherwise } 1.0",
+            r"\frac{L}{r} \le 140 \ \text{(stress reversal)},\ 200 \ \text{(main)},\ 240 \ \text{(bracing)}",
+        ],
+    },
+    "mechanical/G-7198": {
+        "group": "steel-joints",
+        "slug": "g-7198-eyebar-pin-plate",
+        "featured_case": "G-7198-V1",
+        "guidance": (
+            "Use this for pin-and-hanger details, links and old eyebar trusses. Check the pin itself for bending and shear separately. Pin plates may be counted only when they are fully connected."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &\text{Both: } P_{ry} = 0.95 F_y w t_m, \quad P_{rb} = d_p T F_y, \\ &w \le 8 t_m \end{aligned}",
+            r"\text{Eyebar: } D \ge 1.35 w, \quad a \ge 0.75 w, \quad r \ge D, \quad T = t_m",
+            r"\text{Pin plate: } T = t_m + 2 t_p, \quad c = 1.6\ \text{mm}",
+            r"P_{rn} = \frac{0.80 F_u [w - (d_h + c) - 2 (d_{h2} + c)] T}{1.4}",
+            r"P_{re} = 0.80 F_u [a - (d_{h2} + c)] T",
+            r"T \ge 0.12 \left[ \frac{w}{2} - \frac{d_h + c}{2} - (d_{h2} + c) \right]",
+            r"F_y > 485\ \text{MPa: } d_h \le 5 T",
+        ],
+    },
+    "mechanical/G-7199": {
+        "group": "steel-columns",
+        "slug": "g-7199-bridge-compression-member",
+        "featured_case": "G-7199-V1",
+        "guidance": (
+            "Use this for truss chords, cross-frame members and steel towers. For a box member with bending take M_n from mechanical/G-7609. For a concrete-filled tube use mechanical/G-7608."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &P_e \ge 0.44 P_o: \quad P_n = 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_n = 0.877 P_e \end{aligned}",
+            r"P_o = Q_a F_y A_g, \quad Q_a = 1 - \frac{\sum n (b - b_e) t}{A_g}",
+            r"\begin{aligned} &\text{Box: } b_e = 1.92 t \sqrt{\frac{E}{F_y}} \left( 1 - \frac{0.38}{b / t} \sqrt{\frac{E}{F_y}} \right), \\ &\frac{b}{t} \ge 1.40 \sqrt{\frac{E}{F_y}} \end{aligned}",
+            r"\begin{aligned} &\text{Other: } b_e = 1.92 t \sqrt{\frac{E}{F_y}} \left( 1 - \frac{0.34}{b / t} \sqrt{\frac{E}{F_y}} \right), \\ &\frac{b}{t} \ge 1.49 \sqrt{\frac{E}{F_y}} \end{aligned}",
+            r"\text{Plates held on one edge: } \frac{b}{t} \le 0.64 \sqrt{\frac{k_c E}{F_y}}",
+            r"P_{ex} = \frac{\pi^2 E A_g}{\lambda_x^2}, \quad P_{ey} = \frac{\pi^2 E A_g}{\lambda_y^2}",
+            r"\begin{aligned} &\text{Built-up: } \lambda_y^2 = \left( \frac{K L_y}{r_y} \right)^2 + \frac{0.82 \alpha^2}{1 + \alpha^2} \left( \frac{a}{r_{ib}} \right)^2, \\ &\alpha = \frac{h}{2 r_{ib}} \end{aligned}",
+            r"\begin{aligned} &P_{ez} = \frac{1}{r_o^2} \left[ \frac{\pi^2 E C_w}{(K L_z)^2} + G J \right], \\ &r_o^2 = y_o^2 + \frac{I_x + I_y}{A_g} \end{aligned}",
+            r"P_{eTF} = \frac{P_{ey} + P_{ez}}{2 H} \left[ 1 - \sqrt{1 - \frac{4 P_{ey} P_{ez} H}{(P_{ey} + P_{ez})^2}} \right]",
+            r"H = 1 - \frac{y_o^2}{r_o^2}, \quad P_{eTF} = P_{ez} \ \text{for } y_o = 0",
+            r"\frac{P_u}{\phi_c P_n} < 0.2: \quad U = \frac{P_u}{2 \phi_c P_n} + m_x + m_y",
+            r"\text{Otherwise } U = \frac{P_u}{\phi_c P_n} + \frac{8}{9} (m_x + m_y)",
+        ],
+    },
+    "mechanical/G-7608": {
+        "group": "steel-composite",
+        "slug": "g-7608-bridge-composite-column",
+        "featured_case": "G-7608-V1",
+        "guidance": (
+            "Use this for composite piers and arch ribs in axial compression under AASHTO. For buildings use the AISC calculations of composite columns instead."
+        ),
+        "formulas_latex": [
+            r"F_{my} = F_y + c_1 F_{yrs} \frac{A_{rs}}{A_s} + c_2 f'_c \frac{A_c}{A_s}",
+            r"E_m = E + c_3 E_c \frac{A_c}{A_s}, \quad r_m = \max(r_s,\ 0.3 B_c)",
+            r"\text{Encased: } c_1 = 0.7, \quad c_2 = 0.6, \quad c_3 = 0.2",
+            r"\text{Filled: } c_1 = 1.0, \quad c_2 = 0.85, \quad c_3 = 0.4",
+            r"P_o = F_{my} A_s, \quad P_e = \frac{\pi^2 E_m A_s}{(K L / r_m)^2}",
+            r"\begin{aligned} &P_e \ge 0.44 P_o: \quad P_n = 0.658^{P_o / P_e} P_o, \\ &\text{otherwise } P_n = 0.877 P_e \end{aligned}",
+            r"A_s \ge 0.04 (A_s + A_c)",
+            r"\text{Filled: } \frac{b}{t} \le 1.7 \sqrt{\frac{E}{F_y}}, \quad \frac{D}{t} \le 2.8 \sqrt{\frac{E}{F_y}}",
+        ],
+    },
+    "mechanical/G-7609": {
+        "group": "steel-beams",
+        "slug": "g-7609-box-member-bending",
+        "featured_case": "G-7609-V1",
+        "guidance": (
+            "Use this for box chords, arch ribs and tie girders. Take the axial part from mechanical/G-7199 and add the two there with the moment ratio."
+        ),
+        "formulas_latex": [
+            r"M_n = M_{yc} (1 - \delta), \quad M_{yc} = F_y S_x",
+            r"\delta = \frac{0.064 M_{yc} L_b}{A_o E} \sqrt{\frac{\sum (b / t)}{I_y}}",
+            r"\begin{aligned} &A_o = (b + t_w)(D + t_f), \quad \sum \frac{b}{t} = 2 \left( \frac{b}{t_f} + \frac{D}{t_w} \right), \\ &J = \frac{4 A_o^2}{\sum (b / t)} \end{aligned}",
+            r"\frac{D}{t_w} \le 1.25 \sqrt{\frac{E}{f_a}}",
+            r"\frac{b}{t_f} \le 1.06 \sqrt{\frac{E}{f_a + f_b}}",
+            r"\frac{b_o}{t_f} \le 0.41 \sqrt{\frac{E}{f_a + f_b}} \le 12",
+        ],
+    },
+    "mechanical/G-7610": {
+        "group": "steel-stability",
+        "slug": "g-7610-nonprismatic-member",
+        "featured_case": "G-7610-V1",
+        "guidance": (
+            "Use this for tapered or stepped members when a program gives the elastic buckling load factors. Give one row for each section where the stress may be largest. For one flange step between braces use mechanical/G-7193."
+        ),
+        "formulas_latex": [
+            r"\rho_o = \max_i \frac{P_u}{Q F_y A_g}, \quad \rho_b = \max_i \frac{M_u}{S_{xc} F_y}",
+            r"\kappa_a = \rho_o \gamma_e, \quad \kappa_b = \rho_b \gamma_{eLTB}",
+            r"\kappa_a \ge 0.44: \quad U_P = \frac{\rho_o}{\phi_c \cdot 0.658^{1 / \kappa_a}}",
+            r"\kappa_a < 0.44: \quad U_P = \frac{1}{0.877 \gamma_e \phi_c}",
+            r"\kappa_b \ge \pi^2: \quad \nu = R_b R_h",
+            r"\begin{aligned} &\kappa_r < \kappa_b < \pi^2: \\ &\nu = \left[ 1 - \left( 1 - \frac{\kappa_r}{R_h} \right) \frac{\pi / \sqrt{\kappa_b} - 1}{\pi / \sqrt{\kappa_r} - 1} \right] R_b R_h \end{aligned}",
+            r"\kappa_b \le \kappa_r: \quad \nu = R_b \kappa_b, \quad \kappa_r = \min\left( 0.7,\ \frac{F_{yw}}{F_y} \right) \ge 0.5",
+            r"U_M = \frac{\rho_b}{\phi_f \nu}",
+            r"\begin{aligned} &U_P < 0.2: \quad U = \frac{U_P}{2} + U_M, \\ &\text{otherwise } U = U_P + \frac{8}{9} U_M \end{aligned}",
+        ],
+    },
 }

@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2114,
+    "available": 2121,
     "hosted": 259,
     "planned": 0
   },
@@ -221980,7 +221980,7 @@
       "group": "steel-systems",
       "slug": "g-7190-bridge-load-rating",
       "guidance": "Use this for an existing bridge. Take the resistances from mechanical/G-7191, mechanical/G-7188 and mechanical/G-7182 with the section as inspected. Rate for the design load first, then for legal loads when the rating factor is below 1.",
-      "updated": "2026-12-23T03:38:44+00:00",
+      "updated": "2026-12-23T03:39:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -222586,7 +222586,7 @@
       "group": "steel-stability",
       "slug": "g-7191-compact-web-bending",
       "guidance": "Use this at the pier of a straight bridge when the web is not slender. It gives more than mechanical/G-7184. When the pier section is still too weak, go on with mechanical/G-7192.",
-      "updated": "2026-12-23T03:38:44+00:00",
+      "updated": "2026-12-23T03:39:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223044,7 +223044,7 @@
       "group": "steel-composite",
       "slug": "g-7192-pier-moment-redistribution",
       "guidance": "Use this when the pier section of a continuous straight girder is a little too weak. Take M_n from mechanical/G-7191. Then add the moved moment to the spans and check them with mechanical/G-7188.",
-      "updated": "2026-12-23T03:38:44+00:00",
+      "updated": "2026-12-23T03:39:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223588,7 +223588,7 @@
       "group": "steel-stability",
       "slug": "g-7193-stepped-flange-buckling",
       "guidance": "Use this when the bottom flange changes size between the pier and the first brace. For a uniform flange use mechanical/G-7184. Take R_b and R_h of both sections from mechanical/G-7185.",
-      "updated": "2026-12-23T03:38:44+00:00",
+      "updated": "2026-12-23T03:39:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -223999,7 +223999,7 @@
       "group": "steel-composite",
       "slug": "g-7194-bridge-service-stress",
       "guidance": "Use this after the strength check of mechanical/G-7188. It often decides the bottom flange of compact composite sections. Leave out the web stress for positive bending with D/t_w up to 150.",
-      "updated": "2026-12-23T03:38:44+00:00",
+      "updated": "2026-12-23T03:39:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -224356,7 +224356,7 @@
       "group": "steel-systems",
       "slug": "g-7195-bridge-fatigue-check",
       "guidance": "Use this for welds of stiffeners and connection plates, studs and bolted joints in tension. Take the threshold and the constant A from the detail category table. Check infinite life first.",
-      "updated": "2026-12-23T03:38:44+00:00",
+      "updated": "2026-12-23T03:39:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -224373,6 +224373,2021 @@
         }
       ],
       "featured_case": "G-7195-V1"
+    },
+    {
+      "id": "mechanical/G-7196",
+      "name": "Longitudinal web stiffener of a bridge girder (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bend-buckling resistance of a web with one longitudinal stiffener, and the size of the stiffener: width, inertia, radius of gyration and stress, for straight and curved girders.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Web depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "web_compression_depth",
+          "description": "Depth of the web in compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "stiffener_position",
+          "description": "Distance from the compression flange to the stiffener. The best place is 0.4·D_c.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Projecting width of the stiffener plate, on one side of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_l"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Thickness of the stiffener plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "transverse_spacing",
+          "description": "Distance between the transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web. Without it, that of the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yw}"
+        },
+        {
+          "name": "stiffener_yield_strength",
+          "description": "Yield strength of the stiffener. Without it, that of the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_ys",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ys}}"
+        },
+        {
+          "name": "flange_stress",
+          "description": "Factored stress in the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_bu",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{bu}}"
+        },
+        {
+          "name": "curve_radius",
+          "description": "Radius of the girder. For curved girders.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "stiffener_side",
+          "description": "Side of the stiffener on a curved girder: outer (away from the centre of curvature) or inner.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "outer",
+            "inner"
+          ],
+          "default": {
+            "value": "outer",
+            "reason": "The side with the larger inertia."
+          }
+        },
+        {
+          "name": "hybrid_factor",
+          "description": "Hybrid factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Same strength in web and flanges.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "web_buckling_stress",
+          "description": "Bend-buckling resistance of the web.",
+          "unit": "MPa",
+          "symbol": "F_crw",
+          "symbol_latex": "F_{\\mathrm{crw}}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest ratio of the stiffener rules.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "web_buckling_ratio",
+          "description": "Flange stress over the bend-buckling resistance.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_{w}"
+        },
+        {
+          "name": "width_ratio",
+          "description": "Width over its limit.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_{b}"
+        },
+        {
+          "name": "inertia_ratio",
+          "description": "Needed over present moment of inertia.",
+          "unit": "1",
+          "symbol": "U_I",
+          "symbol_latex": "U_{I}"
+        },
+        {
+          "name": "radius_ratio",
+          "description": "Needed over present radius of gyration.",
+          "unit": "1",
+          "symbol": "U_r",
+          "symbol_latex": "U_{r}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Stress in the stiffener over its resistance.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stiffener_stress",
+          "description": "Bending stress at the stiffener.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        },
+        {
+          "name": "buckling_coefficient",
+          "description": "Bend-buckling coefficient.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the stiffener with its web strip.",
+          "unit": "cm^4",
+          "symbol": "I_l",
+          "symbol_latex": "I_{l}"
+        },
+        {
+          "name": "required_inertia",
+          "description": "Needed moment of inertia.",
+          "unit": "cm^4",
+          "symbol": "I_l,req",
+          "symbol_latex": "I_{l,\\mathrm{req}}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration of the stiffener with its web strip.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "required_radius",
+          "description": "Needed radius of gyration.",
+          "unit": "mm",
+          "symbol": "r_req",
+          "symbol_latex": "r_{\\mathrm{req}}"
+        },
+        {
+          "name": "width_limit",
+          "description": "Largest width of the stiffener.",
+          "unit": "mm",
+          "symbol": "b_l,max",
+          "symbol_latex": "b_{l,\\max}"
+        },
+        {
+          "name": "curvature_factor",
+          "description": "Factor for curved girders.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "curvature_parameter",
+          "description": "Curvature parameter.",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_crw = 0.9·E·k/(D/t_w)² ≤ R_h·F_yc and F_yw/0.7",
+          "latex": "F_{crw} = \\frac{0.9 E k}{(D / t_w)^2} \\le \\min\\left( R_h F_{yc},\\ \\frac{F_{yw}}{0.7} \\right)"
+        },
+        {
+          "text": "d_s/D_c ≥ 0.4: k = 5.17/(d_s/D)² ≥ 9/(D_c/D)²",
+          "latex": "\\frac{d_s}{D_c} \\ge 0.4: \\quad k = \\frac{5.17}{(d_s / D)^2} \\ge \\frac{9}{(D_c / D)^2}"
+        },
+        {
+          "text": "d_s/D_c < 0.4: k = 11.64/((D_c − d_s)/D)²",
+          "latex": "\\frac{d_s}{D_c} < 0.4: \\quad k = \\frac{11.64}{[(D_c - d_s) / D]^2}"
+        },
+        {
+          "text": "f_s = f_bu·(1 − d_s/D_c) ≤ φ_f·R_h·F_ys",
+          "latex": "f_s = f_{bu} \\left( 1 - \\frac{d_s}{D_c} \\right) \\le \\phi_f R_h F_{ys}"
+        },
+        {
+          "text": "b_l ≤ 0.48·t_s·√(E/F_ys)",
+          "latex": "b_l \\le 0.48 t_s \\sqrt{\\frac{E}{F_{ys}}}"
+        },
+        {
+          "text": "I_l ≥ D·t_w³·[2.4·(d_o/D)² − 0.13]·β",
+          "latex": "I_l \\ge D t_w^3 \\left[ 2.4 \\left( \\frac{d_o}{D} \\right)^2 - 0.13 \\right] \\beta"
+        },
+        {
+          "text": "r ≥ 0.16·d_o·√(F_ys/E)/√(1 − 0.6·F_yc/(R_h·F_ys))",
+          "latex": "r \\ge \\frac{0.16 d_o \\sqrt{F_{ys} / E}}{\\sqrt{1 - 0.6 \\frac{F_{yc}}{R_h F_{ys}}}}"
+        },
+        {
+          "text": "I_l, r: plate b_l × t_s with a web strip 18·t_w·min(F_yw/F_ys, 1)",
+          "latex": "\\text{Web strip for } I_l, r: \\quad 18 t_w \\min\\left( \\frac{F_{yw}}{F_{ys}},\\ 1 \\right)"
+        },
+        {
+          "text": "Straight: β = 1. Curved: Z = 0.95·d_o²/(R·t_w) ≤ 10",
+          "latex": "\\text{Straight: } \\beta = 1. \\quad \\text{Curved: } Z = \\frac{0.95 d_o^2}{R t_w} \\le 10"
+        },
+        {
+          "text": "Outer side: β = Z/6 + 1. Inner side: β = Z/12 + 1",
+          "latex": "\\text{Outer side: } \\beta = \\frac{Z}{6} + 1. \\quad \\text{Inner side: } \\beta = \\frac{Z}{12} + 1"
+        }
+      ],
+      "assumptions": [
+        "There is one flat stiffener on one side of the web.",
+        "The stress varies in a straight line over the web.",
+        "Transverse stiffeners hold the longitudinal one at the spacing d_o."
+      ],
+      "limitations": [
+        "Girders with axial force are not covered.",
+        "The transverse stiffeners need more inertia when there is a longitudinal stiffener. That rule is not included here.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.3.2 and 5.3.10.2 to 5.3.10.3 (equations 5.3.10-2 to 5.3.10-10)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7184",
+        "mechanical/G-7185",
+        "mechanical/G-7186"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7196.yaml"
+      },
+      "name_zh": "钢桥主梁纵向加劲肋与腹板弯曲屈曲（AASHTO LRFD）",
+      "keywords": [
+        "longitudinal stiffener bridge girder web",
+        "web bend-buckling coefficient with longitudinal stiffener",
+        "AASHTO 6.10.11.3 stiffener inertia",
+        "deep plate girder longitudinally stiffened web",
+        "钢桥 主梁 纵向加劲肋",
+        "腹板 纵向加劲肋 惯性矩 弯曲屈曲",
+        "高腹板 钢板梁 水平加劲肋"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7196-longitudinal-web-stiffener",
+      "guidance": "Use this for deep webs with D/t_w above 150. Put the stiffener at 0.4·D_c from the compression flange first. Then take R_b from mechanical/G-7185 and size the transverse stiffeners with mechanical/G-7186.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7196-V1"
+    },
+    {
+      "id": "mechanical/G-7197",
+      "name": "Tension member of a steel bridge (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design tension resistance of a bridge member from yielding of the gross section and fracture of the net section, with staggered holes, shear lag and punched holes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gross_area",
+          "description": "Gross area of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "holes_in_path",
+          "description": "Number of holes in the fracture path.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "Welded member.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{e}"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the part with the holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No holes.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "diagonals",
+          "description": "Number of diagonals in a zigzag path.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 0.0,
+            "reason": "Straight path.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{z}"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch of the staggered holes along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "gage",
+          "description": "Gage of the staggered holes across the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "shear_lag_factor",
+          "description": "Shear lag factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "U",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "All parts of the section are connected.",
+            "unit": "1"
+          },
+          "symbol_latex": "U"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance from the connected face to the centroid of the member. Replaces the shear lag factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x_e"
+        },
+        {
+          "name": "connection_length",
+          "description": "Length of the connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{c}"
+        },
+        {
+          "name": "connected_area",
+          "description": "Gross area of the connected parts. Gives the lower limit of U for open sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_con",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{con}}"
+        },
+        {
+          "name": "hole_making",
+          "description": "How the holes are made: drilled (also subpunched and reamed) or punched to full size.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "drilled",
+            "punched"
+          ],
+          "default": {
+            "value": "drilled",
+            "reason": "Usual in bridge work."
+          }
+        },
+        {
+          "name": "tension",
+          "description": "Factored tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "length",
+          "description": "Unbraced length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Smallest radius of gyration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "member_type",
+          "description": "Member for the slenderness limit: main_reversal (main member with stress reversal, 140), main (200) or bracing (240).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "main_reversal",
+            "main",
+            "bracing"
+          ],
+          "default": {
+            "value": "main",
+            "reason": "Main member in tension only."
+          }
+        },
+        {
+          "name": "yield_factor",
+          "description": "Resistance factor for yielding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "fracture_factor",
+          "description": "Resistance factor for fracture.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{u}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_resistance",
+          "description": "Design tension resistance.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "utilisation",
+          "description": "Tension over the design resistance.",
+          "unit": "1",
+          "symbol": "U_P",
+          "symbol_latex": "U_{P}"
+        },
+        {
+          "name": "yield_resistance",
+          "description": "Design resistance to yielding of the gross section.",
+          "unit": "kN",
+          "symbol": "φ_y·P_ny",
+          "symbol_latex": "\\varphi_{\\mathrm{y·P_ny}}"
+        },
+        {
+          "name": "fracture_resistance",
+          "description": "Design resistance to fracture of the net section.",
+          "unit": "kN",
+          "symbol": "φ_u·P_nu",
+          "symbol_latex": "\\varphi_{\\mathrm{u·P_nu}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "net_area",
+          "description": "Net area.",
+          "unit": "mm^2",
+          "symbol": "A_n",
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "shear_lag",
+          "description": "Shear lag factor used.",
+          "unit": "1",
+          "symbol": "U_e",
+          "symbol_latex": "U_{e}"
+        },
+        {
+          "name": "hole_factor",
+          "description": "Reduction factor for punched holes.",
+          "unit": "1",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the member.",
+          "unit": "1",
+          "symbol": "L/r",
+          "symbol_latex": "L/r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ_y·P_ny = 0.95·F_y·A_g",
+          "latex": "\\phi_y P_{ny} = 0.95 F_y A_g"
+        },
+        {
+          "text": "φ_u·P_nu = 0.80·F_u·A_n·R_p·U_e",
+          "latex": "\\phi_u P_{nu} = 0.80 F_u A_n R_p U_e"
+        },
+        {
+          "text": "A_n = A_g − n_h·d_e·t + n_z·t·s²/(4·g) ≤ A_g",
+          "latex": "A_n = A_g - n_h d_e t + \\frac{n_z t s^2}{4 g} \\le A_g"
+        },
+        {
+          "text": "U_e = U, or 1 − x_e/l_c, and at least A_con/A_g",
+          "latex": "U_e = U \\ \\text{or}\\ 1 - \\frac{x_e}{l_c}, \\quad U_e \\ge \\frac{A_{con}}{A_g}"
+        },
+        {
+          "text": "R_p = 0.90 for holes punched to full size, otherwise 1.0",
+          "latex": "R_p = 0.90 \\ \\text{for holes punched to full size, otherwise } 1.0"
+        },
+        {
+          "text": "L/r ≤ 140 (stress reversal), 200 (main) or 240 (bracing)",
+          "latex": "\\frac{L}{r} \\le 140 \\ \\text{(stress reversal)},\\ 200 \\ \\text{(main)},\\ 240 \\ \\text{(bracing)}"
+        }
+      ],
+      "assumptions": [
+        "The hole diameter is the nominal one. AASHTO adds nothing for damage at the edge.",
+        "All holes in the path have the same size, thickness and stagger."
+      ],
+      "limitations": [
+        "Block shear and the connection itself must be checked separately.",
+        "Fatigue often governs tension members in bridges. See mechanical/G-7195.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.1.1 (equations 5.1.1-1 to 5.1.1-5 and Table 1)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7198",
+        "mechanical/G-7199",
+        "mechanical/G-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7197.yaml"
+      },
+      "name_zh": "钢桥受拉构件承载力：毛截面屈服与净截面断裂（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO tension member resistance 6.8.2",
+        "bridge truss diagonal tension net section fracture",
+        "shear lag factor cross-frame angle",
+        "punched hole reduction factor R_p",
+        "钢桥 受拉构件 承载力",
+        "净截面 断裂 剪力滞系数 桥梁桁架",
+        "横联 角钢 受拉 AASHTO"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7197-bridge-tension-member",
+      "guidance": "Use this for truss diagonals, cross-frame members and tie plates of bridges. Check fatigue with mechanical/G-7195 as well, because it often decides the size.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7197-V1"
+    },
+    {
+      "id": "mechanical/G-7198",
+      "name": "Eyebar or pin-connected plate of a steel bridge (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design tension resistance of an eyebar or of a plate with a pin hole, with or without pin plates, and the dimension rules that keep the hole from tearing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Kind of member.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "eyebar",
+            "pin_plate"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width of the body or of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the eyebar or of the main plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{m}"
+        },
+        {
+          "name": "pin_diameter",
+          "description": "Pin diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Diameter of the pin hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the edge of the hole to the end of the member, along the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the main plate. For a pin-connected plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "head_diameter",
+          "description": "Diameter of the eyebar head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "transition_radius",
+          "description": "Radius between the head and the body of the eyebar.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "pin_plate_thickness",
+          "description": "Thickness of each of two pin plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No pin plates.",
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "bolt_hole_diameter",
+          "description": "Diameter of the bolt holes that fix the pin plates, one on each side of the pin hole and one behind it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_h2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Welded pin plates or none.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{h2}}"
+        },
+        {
+          "name": "tension",
+          "description": "Factored tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "yield_factor",
+          "description": "Resistance factor for yielding.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.95,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "fracture_factor",
+          "description": "Resistance factor for fracture.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{u}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_resistance",
+          "description": "Design tension resistance.",
+          "unit": "kN",
+          "symbol": "P_r",
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "utilisation",
+          "description": "Tension over the design resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "dimension_ratio",
+          "description": "Largest ratio of the dimension rules.",
+          "unit": "1",
+          "symbol": "U_d",
+          "symbol_latex": "U_{d}"
+        },
+        {
+          "name": "yield_resistance",
+          "description": "Resistance to yielding of the body.",
+          "unit": "kN",
+          "symbol": "P_ry",
+          "symbol_latex": "P_{\\mathrm{ry}}"
+        },
+        {
+          "name": "net_resistance",
+          "description": "Resistance of the net section across the pin hole.",
+          "unit": "kN",
+          "symbol": "P_rn",
+          "symbol_latex": "P_{\\mathrm{rn}}"
+        },
+        {
+          "name": "end_resistance",
+          "description": "Resistance of the net section behind the pin hole.",
+          "unit": "kN",
+          "symbol": "P_re",
+          "symbol_latex": "P_{\\mathrm{re}}"
+        },
+        {
+          "name": "bearing_resistance",
+          "description": "Bearing resistance on the pin.",
+          "unit": "kN",
+          "symbol": "P_rb",
+          "symbol_latex": "P_{\\mathrm{rb}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "width_thickness_ratio",
+          "description": "Width over 8 thicknesses.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "head_ratio",
+          "description": "Needed over present head diameter.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "end_ratio",
+          "description": "Needed over present end distance.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_3"
+        },
+        {
+          "name": "transition_ratio",
+          "description": "Head diameter over the transition radius.",
+          "unit": "1",
+          "symbol": "U_4",
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "reinforcement_ratio",
+          "description": "Needed over present total thickness.",
+          "unit": "1",
+          "symbol": "U_5",
+          "symbol_latex": "U_5"
+        },
+        {
+          "name": "high_strength_ratio",
+          "description": "Hole diameter over 5 thicknesses.",
+          "unit": "1",
+          "symbol": "U_6",
+          "symbol_latex": "U_{6}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Both: P_ry = 0.95·F_y·w·t_m, P_rb = d_p·T·F_y, w ≤ 8·t_m",
+          "latex": "\\begin{aligned} &\\text{Both: } P_{ry} = 0.95 F_y w t_m, \\quad P_{rb} = d_p T F_y, \\\\ &w \\le 8 t_m \\end{aligned}"
+        },
+        {
+          "text": "Eyebar: D ≥ 1.35·w, a ≥ 0.75·w, r ≥ D, T = t_m",
+          "latex": "\\text{Eyebar: } D \\ge 1.35 w, \\quad a \\ge 0.75 w, \\quad r \\ge D, \\quad T = t_m"
+        },
+        {
+          "text": "Pin plate: T = t_m + 2·t_p, c = 1.6 mm (1/16 in)",
+          "latex": "\\text{Pin plate: } T = t_m + 2 t_p, \\quad c = 1.6\\ \\text{mm}"
+        },
+        {
+          "text": "P_rn = 0.80·F_u·[w − (d_h + c) − 2·(d_h2 + c)]·T/1.4",
+          "latex": "P_{rn} = \\frac{0.80 F_u [w - (d_h + c) - 2 (d_{h2} + c)] T}{1.4}"
+        },
+        {
+          "text": "P_re = 0.80·F_u·[a − (d_h2 + c)]·T",
+          "latex": "P_{re} = 0.80 F_u [a - (d_{h2} + c)] T"
+        },
+        {
+          "text": "T ≥ 0.12·[w/2 − (d_h + c)/2 − (d_h2 + c)]",
+          "latex": "T \\ge 0.12 \\left[ \\frac{w}{2} - \\frac{d_h + c}{2} - (d_{h2} + c) \\right]"
+        },
+        {
+          "text": "F_y > 485 MPa: d_h ≤ 5·T",
+          "latex": "F_y > 485\\ \\text{MPa: } d_h \\le 5 T"
+        }
+      ],
+      "assumptions": [
+        "The pin hole is on the axis of the member.",
+        "The pin plates have the width and the end distance of the main plate, and the same steel.",
+        "The weakest steel is entered for bearing on the pin plates."
+      ],
+      "limitations": [
+        "The welds or bolts of the pin plates, the net section of the main plate at those bolts and the pin itself are separate checks.",
+        "Without bolt holes the terms with d_h2 are left out.",
+        "Pin-connected plates should be avoided where possible, says the standard.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.1.2 (equation 5.1.2-1, Figures 45 and 46)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7197",
+        "mechanical/G-7195"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7198.yaml"
+      },
+      "name_zh": "钢桥眼杆与销接板承载力及尺寸要求（AASHTO LRFD）",
+      "keywords": [
+        "eyebar design AASHTO",
+        "pin-connected plate pin plates bridge",
+        "pin hole net section tear out hanger plate",
+        "suspension bridge eyebar chain dimensions",
+        "眼杆 设计 桥梁",
+        "销接板 销孔 净截面 端距",
+        "吊杆 销轴 连接板 AASHTO"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7198-eyebar-pin-plate",
+      "guidance": "Use this for pin-and-hanger details, links and old eyebar trusses. Check the pin itself for bending and shear separately. Pin plates may be counted only when they are fully connected.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7198-V1"
+    },
+    {
+      "id": "mechanical/G-7199",
+      "name": "Compression member of a steel bridge, also with bending (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design compression resistance of a bridge member from flexural, torsional and torsional-flexural buckling, with slender webs or box walls and built-up members, and the check with bending.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "Section for the plates held on both edges: box (box section of uniform thickness) or other (such as a web).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "box",
+            "other"
+          ]
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Moment of inertia about the x axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_x",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_x"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Moment of inertia about the y axis, the axis of symmetry of a singly symmetric section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "effective_length_x",
+          "description": "Effective length for buckling about the x axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K·L_x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{K·L}_{x}"
+        },
+        {
+          "name": "effective_length_y",
+          "description": "Effective length for buckling about the y axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K·L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{K·L}_{y}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "stiffened_plates",
+          "description": "Plates held on both long edges, such as webs and box walls.",
+          "kind": "table",
+          "required": false,
+          "symbol": "b_i",
+          "row_fields": [
+            {
+              "name": "width",
+              "description": "Clear width.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "b",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "b"
+            },
+            {
+              "name": "plate_thickness",
+              "description": "Thickness.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "t"
+            },
+            {
+              "name": "number",
+              "description": "Number of equal plates.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "n",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "symbol_latex": "n"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 6,
+          "symbol_latex": "b_i"
+        },
+        {
+          "name": "flange_slenderness",
+          "description": "Largest b/t of a plate held on one edge only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "flange_coefficient",
+          "description": "Buckling coefficient of that plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.4,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.35,
+            "reason": "Lowest value for flanges of built-up sections. Rolled flanges: 0.76.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St. Venant torsion constant. Enter it to check torsional buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_w",
+          "unit": "cm^6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "cm^6"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Tees, double angles and cruciform sections.",
+            "unit": "cm^6"
+          },
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "shear_center_distance",
+          "description": "Distance from the centroid to the shear centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Doubly symmetric section.",
+            "unit": "mm"
+          },
+          "symbol_latex": "y_o"
+        },
+        {
+          "name": "effective_length_z",
+          "description": "Effective length for torsional buckling. Without it, the larger of the other two.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K·L_z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{K·L}_{z}"
+        },
+        {
+          "name": "connector_spacing",
+          "description": "Distance between the connectors of a built-up member that bends about the y axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "component_radius",
+          "description": "Radius of gyration of one component, about its axis parallel to y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_ib",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{\\mathrm{ib}}"
+        },
+        {
+          "name": "component_distance",
+          "description": "Distance between the centroids of the components.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "compression",
+          "description": "Factored compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "moment_ratio_x",
+          "description": "Factored second-order moment over the design moment resistance, about the x axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No bending.",
+            "unit": "1"
+          },
+          "symbol_latex": "m_x"
+        },
+        {
+          "name": "moment_ratio_y",
+          "description": "The same about the y axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No bending.",
+            "unit": "1"
+          },
+          "symbol_latex": "m_{y}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 77200.0,
+            "reason": "Steel, 11,200 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "compression_factor",
+          "description": "Resistance factor for compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "Value in the handbook.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_resistance",
+          "description": "Design compression resistance.",
+          "unit": "kN",
+          "symbol": "φ_c·P_n",
+          "symbol_latex": "\\varphi_{\\mathrm{c·P_n}}"
+        },
+        {
+          "name": "nominal_resistance",
+          "description": "Nominal compression resistance.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "utilisation",
+          "description": "Ratio of the member check, with bending if given.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Compression over the design resistance.",
+          "unit": "1",
+          "symbol": "U_P",
+          "symbol_latex": "U_{P}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "elastic_load",
+          "description": "Governing elastic buckling load.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "elastic_load_x",
+          "description": "Elastic buckling load about the x axis.",
+          "unit": "kN",
+          "symbol": "P_ex",
+          "symbol_latex": "P_{\\mathrm{ex}}"
+        },
+        {
+          "name": "elastic_load_y",
+          "description": "Elastic buckling load about the y axis.",
+          "unit": "kN",
+          "symbol": "P_ey",
+          "symbol_latex": "P_{\\mathrm{ey}}"
+        },
+        {
+          "name": "torsional_load",
+          "description": "Elastic torsional or torsional-flexural buckling load.",
+          "unit": "kN",
+          "symbol": "P_eTF",
+          "symbol_latex": "P_{\\mathrm{eTF}}"
+        },
+        {
+          "name": "squash_load",
+          "description": "Stub column strength.",
+          "unit": "kN",
+          "symbol": "P_o",
+          "symbol_latex": "P_{o}"
+        },
+        {
+          "name": "form_factor",
+          "description": "Form factor for slender plates.",
+          "unit": "1",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "slenderness_x",
+          "description": "Slenderness about the x axis.",
+          "unit": "1",
+          "symbol": "λ_x",
+          "symbol_latex": "\\lambda_x"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Slenderness about the y axis, with the effect of connectors.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_e ≥ 0.44·P_o: P_n = 0.658^(P_o/P_e)·P_o, otherwise P_n = 0.877·P_e",
+          "latex": "\\begin{aligned} &P_e \\ge 0.44 P_o: \\quad P_n = 0.658^{P_o / P_e} P_o, \\\\ &\\text{otherwise } P_n = 0.877 P_e \\end{aligned}"
+        },
+        {
+          "text": "P_o = Q_a·F_y·A_g, Q_a = 1 − Σ n·(b − b_e)·t/A_g",
+          "latex": "P_o = Q_a F_y A_g, \\quad Q_a = 1 - \\frac{\\sum n (b - b_e) t}{A_g}"
+        },
+        {
+          "text": "Box: b_e = 1.92·t·√(E/F_y)·[1 − 0.38/(b/t)·√(E/F_y)], b/t ≥ 1.40·√(E/F_y)",
+          "latex": "\\begin{aligned} &\\text{Box: } b_e = 1.92 t \\sqrt{\\frac{E}{F_y}} \\left( 1 - \\frac{0.38}{b / t} \\sqrt{\\frac{E}{F_y}} \\right), \\\\ &\\frac{b}{t} \\ge 1.40 \\sqrt{\\frac{E}{F_y}} \\end{aligned}"
+        },
+        {
+          "text": "Other: b_e = 1.92·t·√(E/F_y)·[1 − 0.34/(b/t)·√(E/F_y)], b/t ≥ 1.49·√(E/F_y)",
+          "latex": "\\begin{aligned} &\\text{Other: } b_e = 1.92 t \\sqrt{\\frac{E}{F_y}} \\left( 1 - \\frac{0.34}{b / t} \\sqrt{\\frac{E}{F_y}} \\right), \\\\ &\\frac{b}{t} \\ge 1.49 \\sqrt{\\frac{E}{F_y}} \\end{aligned}"
+        },
+        {
+          "text": "Plates held on one edge: b/t ≤ 0.64·√(k_c·E/F_y)",
+          "latex": "\\text{Plates held on one edge: } \\frac{b}{t} \\le 0.64 \\sqrt{\\frac{k_c E}{F_y}}"
+        },
+        {
+          "text": "P_ex = π²·E·A_g/λ_x², P_ey = π²·E·A_g/λ_y²",
+          "latex": "P_{ex} = \\frac{\\pi^2 E A_g}{\\lambda_x^2}, \\quad P_{ey} = \\frac{\\pi^2 E A_g}{\\lambda_y^2}"
+        },
+        {
+          "text": "Built-up: λ_y² = (K·L_y/r_y)² + 0.82·α²/(1 + α²)·(a/r_ib)², α = h/(2·r_ib)",
+          "latex": "\\begin{aligned} &\\text{Built-up: } \\lambda_y^2 = \\left( \\frac{K L_y}{r_y} \\right)^2 + \\frac{0.82 \\alpha^2}{1 + \\alpha^2} \\left( \\frac{a}{r_{ib}} \\right)^2, \\\\ &\\alpha = \\frac{h}{2 r_{ib}} \\end{aligned}"
+        },
+        {
+          "text": "P_ez = [π²·E·C_w/(K·L_z)² + G·J]/r_o², r_o² = y_o² + (I_x + I_y)/A_g",
+          "latex": "\\begin{aligned} &P_{ez} = \\frac{1}{r_o^2} \\left[ \\frac{\\pi^2 E C_w}{(K L_z)^2} + G J \\right], \\\\ &r_o^2 = y_o^2 + \\frac{I_x + I_y}{A_g} \\end{aligned}"
+        },
+        {
+          "text": "P_eTF = (P_ey + P_ez)/(2·H)·[1 − √(1 − 4·P_ey·P_ez·H/(P_ey + P_ez)²)]",
+          "latex": "P_{eTF} = \\frac{P_{ey} + P_{ez}}{2 H} \\left[ 1 - \\sqrt{1 - \\frac{4 P_{ey} P_{ez} H}{(P_{ey} + P_{ez})^2}} \\right]"
+        },
+        {
+          "text": "H = 1 − y_o²/r_o², P_eTF = P_ez for y_o = 0",
+          "latex": "H = 1 - \\frac{y_o^2}{r_o^2}, \\quad P_{eTF} = P_{ez} \\ \\text{for } y_o = 0"
+        },
+        {
+          "text": "P_u/(φ_c·P_n) < 0.2: U = P_u/(2·φ_c·P_n) + m_x + m_y",
+          "latex": "\\frac{P_u}{\\phi_c P_n} < 0.2: \\quad U = \\frac{P_u}{2 \\phi_c P_n} + m_x + m_y"
+        },
+        {
+          "text": "Otherwise U = P_u/(φ_c·P_n) + 8/9·(m_x + m_y)",
+          "latex": "\\text{Otherwise } U = \\frac{P_u}{\\phi_c P_n} + \\frac{8}{9} (m_x + m_y)"
+        }
+      ],
+      "assumptions": [
+        "The member is straight and has the same section and compression over its length.",
+        "The edge stress of slender plates is taken as F_y.",
+        "The connectors of a built-up member are welded or fully tensioned bolts, and its ends cannot slip."
+      ],
+      "limitations": [
+        "Slender plates that are held on one edge only are refused.",
+        "Single angles, laced and battened members need other rules.",
+        "Later editions of the standard may use another resistance factor and another rule for slender plates.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.2.1 to 5.2.5 and 5.6.2 (equations 5.2.1-1 to 5.2.5-1 and 5.6.2-1)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7197",
+        "mechanical/G-7609",
+        "mechanical/G-7610"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 8,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7199.yaml"
+      },
+      "name_zh": "钢桥受压构件与压弯验算：整体、扭转与板件屈曲（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO compression member resistance 6.9.4",
+        "bridge truss chord buckling",
+        "slender element form factor Q_a box chord",
+        "built-up member modified slenderness",
+        "beam-column interaction bridge AASHTO",
+        "钢桥 受压构件 稳定承载力",
+        "桁架桥 弦杆 压弯",
+        "组合构件 换算长细比 AASHTO"
+      ],
+      "group": "steel-columns",
+      "slug": "g-7199-bridge-compression-member",
+      "guidance": "Use this for truss chords, cross-frame members and steel towers. For a box member with bending take M_n from mechanical/G-7609. For a concrete-filled tube use mechanical/G-7608.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7199-V1"
     },
     {
       "id": "mechanical/G-7201",
@@ -239458,6 +241473,1210 @@
           "references": []
         }
       ]
+    },
+    {
+      "id": "mechanical/G-7608",
+      "name": "Composite column of a bridge: concrete-filled tube or encased section (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design compression resistance of a concrete-filled steel tube or a steel section encased in concrete, with a modified yield strength, modulus and radius of gyration.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "kind",
+          "description": "Kind of column.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "encased",
+            "filled"
+          ]
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel section or tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "concrete_area",
+          "description": "Area of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Area of the continuous longitudinal bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_rs",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No bars.",
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{rs}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel section, at most 415 MPa (60 ksi).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 415.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "rebar_yield_strength",
+          "description": "Yield strength of the bars, at most 415 MPa (60 ksi).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yrs",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 415.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 415.0,
+            "reason": "Upper limit of the method.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yrs}}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the concrete, 20 to 56 MPa (3 to 8 ksi).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 56.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Short-term modulus of elasticity of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_c"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration of the steel section in the plane of buckling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "overall_width",
+          "description": "Overall width of the composite section in the plane of buckling.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_c"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K·L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\mathrm{K·L}"
+        },
+        {
+          "name": "wall_slenderness",
+          "description": "b/t or D/t of a filled tube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "shape",
+          "description": "Shape of a filled tube.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangular",
+            "circular"
+          ],
+          "default": {
+            "value": "rectangular",
+            "reason": "Gives the lower limit."
+          }
+        },
+        {
+          "name": "compression",
+          "description": "Factored compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "compression_factor",
+          "description": "Resistance factor for compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "Value in the handbook.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_resistance",
+          "description": "Design compression resistance.",
+          "unit": "kN",
+          "symbol": "φ_c·P_n",
+          "symbol_latex": "\\varphi_{\\mathrm{c·P_n}}"
+        },
+        {
+          "name": "nominal_resistance",
+          "description": "Nominal compression resistance.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "utilisation",
+          "description": "Compression over the design resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "squash_load",
+          "description": "Stub column strength.",
+          "unit": "kN",
+          "symbol": "P_o",
+          "symbol_latex": "P_{o}"
+        },
+        {
+          "name": "elastic_load",
+          "description": "Elastic buckling load.",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        },
+        {
+          "name": "modified_yield_strength",
+          "description": "Modified yield strength.",
+          "unit": "MPa",
+          "symbol": "F_my",
+          "symbol_latex": "F_{\\mathrm{my}}"
+        },
+        {
+          "name": "modified_modulus",
+          "description": "Modified modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E_m",
+          "symbol_latex": "E_{m}"
+        },
+        {
+          "name": "modified_radius",
+          "description": "Modified radius of gyration.",
+          "unit": "mm",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        },
+        {
+          "name": "slenderness",
+          "description": "Modified slenderness.",
+          "unit": "1",
+          "symbol": "K·L/r_m",
+          "symbol_latex": "\\mathrm{K·L/r}_{m}"
+        },
+        {
+          "name": "steel_share",
+          "description": "Steel section over the total area.",
+          "unit": "1",
+          "symbol": "ρ_s",
+          "symbol_latex": "\\rho_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_my = F_y + c_1·F_yrs·A_rs/A_s + c_2·f'_c·A_c/A_s",
+          "latex": "F_{my} = F_y + c_1 F_{yrs} \\frac{A_{rs}}{A_s} + c_2 f'_c \\frac{A_c}{A_s}"
+        },
+        {
+          "text": "E_m = E + c_3·E_c·A_c/A_s, r_m = max(r_s, 0.3·B_c)",
+          "latex": "E_m = E + c_3 E_c \\frac{A_c}{A_s}, \\quad r_m = \\max(r_s,\\ 0.3 B_c)"
+        },
+        {
+          "text": "Encased: c_1 = 0.7, c_2 = 0.6, c_3 = 0.2",
+          "latex": "\\text{Encased: } c_1 = 0.7, \\quad c_2 = 0.6, \\quad c_3 = 0.2"
+        },
+        {
+          "text": "Filled: c_1 = 1.0, c_2 = 0.85, c_3 = 0.4",
+          "latex": "\\text{Filled: } c_1 = 1.0, \\quad c_2 = 0.85, \\quad c_3 = 0.4"
+        },
+        {
+          "text": "P_o = F_my·A_s, P_e = π²·E_m·A_s/(K·L/r_m)²",
+          "latex": "P_o = F_{my} A_s, \\quad P_e = \\frac{\\pi^2 E_m A_s}{(K L / r_m)^2}"
+        },
+        {
+          "text": "P_e ≥ 0.44·P_o: P_n = 0.658^(P_o/P_e)·P_o, otherwise P_n = 0.877·P_e",
+          "latex": "\\begin{aligned} &P_e \\ge 0.44 P_o: \\quad P_n = 0.658^{P_o / P_e} P_o, \\\\ &\\text{otherwise } P_n = 0.877 P_e \\end{aligned}"
+        },
+        {
+          "text": "A_s ≥ 4 % of the total area",
+          "latex": "A_s \\ge 0.04 (A_s + A_c)"
+        },
+        {
+          "text": "Filled: b/t ≤ 1.7·√(E/F_y), D/t ≤ 2.8·√(E/F_y)",
+          "latex": "\\text{Filled: } \\frac{b}{t} \\le 1.7 \\sqrt{\\frac{E}{F_y}}, \\quad \\frac{D}{t} \\le 2.8 \\sqrt{\\frac{E}{F_y}}"
+        }
+      ],
+      "assumptions": [
+        "Steel and concrete act together over the whole length.",
+        "The concrete has normal weight.",
+        "Longitudinal bars, ties and cover meet the rules of the standard."
+      ],
+      "limitations": [
+        "Bending is not included.",
+        "The transfer of load between steel and concrete is a separate check.",
+        "Newer AISC rules give other values. See mechanical/G-7601 and mechanical/G-7602.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.2.7.1 (equations 5.2.7-1 to 5.2.7-7)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7601",
+        "mechanical/G-7602",
+        "mechanical/G-7199"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7608.yaml"
+      },
+      "name_zh": "桥梁组合柱轴压承载力：钢管混凝土与外包混凝土（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO composite column 6.9.5",
+        "concrete-filled tube bridge pier column",
+        "encased steel section column bridge",
+        "modified yield strength F_my modified modulus E_m",
+        "钢混组合柱 桥墩 AASHTO",
+        "钢管混凝土 桥梁 轴压承载力",
+        "型钢混凝土柱 折算屈服强度"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7608-bridge-composite-column",
+      "guidance": "Use this for composite piers and arch ribs in axial compression under AASHTO. For buildings use the AISC calculations of composite columns instead.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7608-V1"
+    },
+    {
+      "id": "mechanical/G-7609",
+      "name": "Bending of a closed box member or arch rib (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moment resistance of a doubly symmetric steel box member without a concrete deck, such as an arch rib or a truss chord, with lateral torsional buckling and plate slenderness limits.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the webs between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_width",
+          "description": "Clear width of the flanges between the webs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of each flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "flange_overhang",
+          "description": "Overhang of the flanges outside the webs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No overhang.",
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{o}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between the lateral braces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "moment",
+          "description": "Factored moment about the horizontal axis, with second-order effects.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_u",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_u"
+        },
+        {
+          "name": "compression",
+          "description": "Factored compression. For the plate limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_resistance",
+          "description": "Design moment resistance.",
+          "unit": "kN*m",
+          "symbol": "φ_f·M_n",
+          "symbol_latex": "\\varphi_{\\mathrm{f·M_n}}"
+        },
+        {
+          "name": "nominal_resistance",
+          "description": "Nominal moment resistance.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_n"
+        },
+        {
+          "name": "utilisation",
+          "description": "Moment over the design resistance.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "web_plate_ratio",
+          "description": "D/t_w over its limit.",
+          "unit": "1",
+          "symbol": "U_w",
+          "symbol_latex": "U_{w}"
+        },
+        {
+          "name": "flange_plate_ratio",
+          "description": "b/t_f over its limit.",
+          "unit": "1",
+          "symbol": "U_f",
+          "symbol_latex": "U_{f}"
+        },
+        {
+          "name": "overhang_ratio",
+          "description": "b_o/t_f over its limit.",
+          "unit": "1",
+          "symbol": "U_o",
+          "symbol_latex": "U_{o}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_moment",
+          "description": "Yield moment.",
+          "unit": "kN*m",
+          "symbol": "M_yc",
+          "symbol_latex": "M_{\\mathrm{yc}}"
+        },
+        {
+          "name": "buckling_loss",
+          "description": "Part of the yield moment lost by lateral torsional buckling.",
+          "unit": "1",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "enclosed_area",
+          "description": "Area within the centre lines of the plates.",
+          "unit": "cm^2",
+          "symbol": "A_o",
+          "symbol_latex": "A_o"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant.",
+          "unit": "cm^4",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Moment of inertia about the vertical axis.",
+          "unit": "cm^4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus.",
+          "unit": "cm^3",
+          "symbol": "S_x",
+          "symbol_latex": "S_x"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_n = M_yc·(1 − δ), M_yc = F_y·S_x",
+          "latex": "M_n = M_{yc} (1 - \\delta), \\quad M_{yc} = F_y S_x"
+        },
+        {
+          "text": "δ = 0.064·M_yc·L_b/(A_o·E)·√(Σ(b/t)/I_y)",
+          "latex": "\\delta = \\frac{0.064 M_{yc} L_b}{A_o E} \\sqrt{\\frac{\\sum (b / t)}{I_y}}"
+        },
+        {
+          "text": "A_o = (b + t_w)·(D + t_f), Σ(b/t) = 2·(b/t_f + D/t_w), J = 4·A_o²/Σ(b/t)",
+          "latex": "\\begin{aligned} &A_o = (b + t_w)(D + t_f), \\quad \\sum \\frac{b}{t} = 2 \\left( \\frac{b}{t_f} + \\frac{D}{t_w} \\right), \\\\ &J = \\frac{4 A_o^2}{\\sum (b / t)} \\end{aligned}"
+        },
+        {
+          "text": "D/t_w ≤ 1.25·√(E/f_a)",
+          "latex": "\\frac{D}{t_w} \\le 1.25 \\sqrt{\\frac{E}{f_a}}"
+        },
+        {
+          "text": "b/t_f ≤ 1.06·√(E/(f_a + f_b))",
+          "latex": "\\frac{b}{t_f} \\le 1.06 \\sqrt{\\frac{E}{f_a + f_b}}"
+        },
+        {
+          "text": "b_o/t_f ≤ 0.41·√(E/(f_a + f_b)) ≤ 12",
+          "latex": "\\frac{b_o}{t_f} \\le 0.41 \\sqrt{\\frac{E}{f_a + f_b}} \\le 12"
+        }
+      ],
+      "assumptions": [
+        "The box is doubly symmetric and of one steel, without longitudinal stiffeners.",
+        "The moment is uniform between the braces.",
+        "Local buckling of the plates does not govern. The arch rib limits show whether that holds."
+      ],
+      "limitations": [
+        "Box girders of bridges during construction need other rules. See mechanical/G-5405.",
+        "The method is stopped where more than half of the yield moment is lost, because the formula then leaves the inelastic range.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.5.3 (equations 5.5.3-1 to 5.5.3-4) and 5.2.4.6 (equations 5.2.4-18 to 5.2.4-21)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7199",
+        "mechanical/G-5405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7609.yaml"
+      },
+      "name_zh": "闭口箱形构件与拱肋受弯承载力（AASHTO LRFD）",
+      "keywords": [
+        "noncomposite box section bending AASHTO",
+        "arch rib plate slenderness limit",
+        "box member lateral torsional buckling",
+        "steel box chord moment resistance",
+        "箱形构件 受弯承载力 桥梁",
+        "拱肋 板件 宽厚比 限值",
+        "箱形截面 侧扭屈曲 钢拱"
+      ],
+      "group": "steel-beams",
+      "slug": "g-7609-box-member-bending",
+      "guidance": "Use this for box chords, arch ribs and tie girders. Take the axial part from mechanical/G-7199 and add the two there with the moment ratio.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7609-V1"
+    },
+    {
+      "id": "mechanical/G-7610",
+      "name": "Tapered or stepped steel member by the buckling load factor method",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Check of a nonprismatic steel member in compression, bending or both, from its forces at several sections and the elastic buckling load factors of an eigenvalue analysis.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Sections along the unbraced length, with the factored forces.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "compression",
+              "description": "Factored compression.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "P_u",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "P_u"
+            },
+            {
+              "name": "area",
+              "description": "Area.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "A_g",
+              "unit": "mm^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm^2"
+              },
+              "symbol_latex": "A_g"
+            },
+            {
+              "name": "form_factor",
+              "description": "Form factor for slender plates. 1 without slender plates.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "symbol_latex": "Q"
+            },
+            {
+              "name": "moment",
+              "description": "Factored moment, as a positive value.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "M_u",
+              "unit": "kN*m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN*m"
+              },
+              "symbol_latex": "M_u"
+            },
+            {
+              "name": "section_modulus",
+              "description": "Section modulus for the compression flange.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "S_xc",
+              "unit": "cm^3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm^3"
+              },
+              "symbol_latex": "S_{xc}"
+            },
+            {
+              "name": "yield_strength",
+              "description": "Yield strength.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F_y",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "F_y"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "axial_load_factor",
+          "description": "Elastic buckling load over the factored load, for compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{e}"
+        },
+        {
+          "name": "bending_load_factor",
+          "description": "Elastic lateral torsional buckling moment over the factored moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_eLTB",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{eLTB}}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web. Without it, that of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yw}"
+        },
+        {
+          "name": "load_shedding_factor",
+          "description": "Smallest web load-shedding factor along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The web is not slender.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "hybrid_factor",
+          "description": "Hybrid factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Same strength in web and flanges.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_h"
+        },
+        {
+          "name": "compression_factor",
+          "description": "Resistance factor for compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "Value in the handbook.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{c}"
+        },
+        {
+          "name": "bending_factor",
+          "description": "Resistance factor for bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Ratio of the member check.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Compression over the design resistance.",
+          "unit": "1",
+          "symbol": "U_P",
+          "symbol_latex": "U_{P}"
+        },
+        {
+          "name": "bending_ratio",
+          "description": "Moment over the design resistance.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_yield_ratio",
+          "description": "Largest compression over the stub column strength.",
+          "unit": "1",
+          "symbol": "ρ_o",
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "axial_buckling_ratio",
+          "description": "Elastic buckling load over the stub column strength.",
+          "unit": "1",
+          "symbol": "κ_a",
+          "symbol_latex": "κ_{a}"
+        },
+        {
+          "name": "bending_yield_ratio",
+          "description": "Largest flange stress over the yield strength.",
+          "unit": "1",
+          "symbol": "ρ_b",
+          "symbol_latex": "\\rho_{b}"
+        },
+        {
+          "name": "bending_buckling_ratio",
+          "description": "Elastic buckling stress over the yield strength.",
+          "unit": "1",
+          "symbol": "κ_b",
+          "symbol_latex": "κ_{b}"
+        },
+        {
+          "name": "bending_strength_ratio",
+          "description": "Nominal flange stress over the yield strength.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ρ_o = max[P_u/(Q·F_y·A_g)], ρ_b = max[M_u/(S_xc·F_y)]",
+          "latex": "\\rho_o = \\max_i \\frac{P_u}{Q F_y A_g}, \\quad \\rho_b = \\max_i \\frac{M_u}{S_{xc} F_y}"
+        },
+        {
+          "text": "κ_a = ρ_o·γ_e, κ_b = ρ_b·γ_eLTB",
+          "latex": "\\kappa_a = \\rho_o \\gamma_e, \\quad \\kappa_b = \\rho_b \\gamma_{eLTB}"
+        },
+        {
+          "text": "κ_a ≥ 0.44: U_P = ρ_o·0.658^(−1/κ_a)/φ_c",
+          "latex": "\\kappa_a \\ge 0.44: \\quad U_P = \\frac{\\rho_o}{\\phi_c \\cdot 0.658^{1 / \\kappa_a}}"
+        },
+        {
+          "text": "κ_a < 0.44: U_P = 1/(0.877·γ_e·φ_c)",
+          "latex": "\\kappa_a < 0.44: \\quad U_P = \\frac{1}{0.877 \\gamma_e \\phi_c}"
+        },
+        {
+          "text": "κ_b ≥ π²: ν = R_b·R_h",
+          "latex": "\\kappa_b \\ge \\pi^2: \\quad \\nu = R_b R_h"
+        },
+        {
+          "text": "κ_r < κ_b < π²: ν = {1 − (1 − κ_r/R_h)·(π/√κ_b − 1)/(π/√κ_r − 1)}·R_b·R_h",
+          "latex": "\\begin{aligned} &\\kappa_r < \\kappa_b < \\pi^2: \\\\ &\\nu = \\left[ 1 - \\left( 1 - \\frac{\\kappa_r}{R_h} \\right) \\frac{\\pi / \\sqrt{\\kappa_b} - 1}{\\pi / \\sqrt{\\kappa_r} - 1} \\right] R_b R_h \\end{aligned}"
+        },
+        {
+          "text": "κ_b ≤ κ_r: ν = R_b·κ_b, κ_r = min(0.7, F_yw/F_y) ≥ 0.5",
+          "latex": "\\kappa_b \\le \\kappa_r: \\quad \\nu = R_b \\kappa_b, \\quad \\kappa_r = \\min\\left( 0.7,\\ \\frac{F_{yw}}{F_y} \\right) \\ge 0.5"
+        },
+        {
+          "text": "U_M = ρ_b/(φ_f·ν)",
+          "latex": "U_M = \\frac{\\rho_b}{\\phi_f \\nu}"
+        },
+        {
+          "text": "U_P < 0.2: U = U_P/2 + U_M, otherwise U = U_P + 8/9·U_M",
+          "latex": "\\begin{aligned} &U_P < 0.2: \\quad U = \\frac{U_P}{2} + U_M, \\\\ &\\text{otherwise } U = U_P + \\frac{8}{9} U_M \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The buckling load factors are for the same factored loads as the table, with the real shape of the member and of the load.",
+        "Moments include second-order effects.",
+        "The bending rule is the one for slender webs. It is on the safe side for compact webs."
+      ],
+      "limitations": [
+        "Local buckling of the compression flange and yielding of the tension flange must be checked at each section, such as with mechanical/G-7184.",
+        "The result is only as good as the eigenvalue analysis.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 4, Steel Bridge Design Handbook: Structural Behavior of Steel (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.2.6, 5.3.6 and 5.6.2 (equations 5.2.6-1 to 5.2.6-4 and 5.3.6-1 to 5.3.6-10)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42892",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7193",
+        "mechanical/G-7199",
+        "mechanical/G-7184"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7610.yaml"
+      },
+      "name_zh": "楔形与阶形钢构件：屈曲荷载系数法（AASHTO LRFD）",
+      "keywords": [
+        "tapered column buckling load ratio method",
+        "nonprismatic member eigenvalue analysis check",
+        "web-tapered beam lateral torsional buckling",
+        "stepped column varying axial force",
+        "变截面 柱 稳定 屈曲荷载系数",
+        "楔形构件 特征值屈曲 验算",
+        "变截面梁 弹性屈曲 等效"
+      ],
+      "group": "steel-stability",
+      "slug": "g-7610-nonprismatic-member",
+      "guidance": "Use this for tapered or stepped members when a program gives the elastic buckling load factors. Give one row for each section where the stress may be largest. For one flange step between braces use mechanical/G-7193.",
+      "updated": "2026-12-23T03:47:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7610-V1"
     },
     {
       "id": "mechanical/G-8001",
