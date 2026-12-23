@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import math
 import re
+import sys
 import unicodedata
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
@@ -226,17 +227,28 @@ def within_one_edit(a: str, b: str) -> bool:
     return a[i:] == b[i + 1 :]
 
 
-@dataclass
+@dataclass(slots=True)
 class _Field:
+    """The text of one field, as plain strings.
+
+    There are five fields per calculation, and the hosted engine has to fit into the memory snapshot of its
+    Worker, so a set or a list of words per field is not affordable. Words stand between single spaces, with a
+    space at both ends: a whole word is found as " word ", the start of a word as " word".
+    """
+
     name: str
     weight: float
-    words: set[str]
-    cjk: str
-    bigrams: set[str]
-    sequence: tuple[str, ...]
+    words: str  # every different word once
+    cjk: str  # Chinese runs, joined by a space
+    sequence: str  # the words in order, without stop words; empty if that is less than two words
 
 
-@dataclass
+def _spaced(words: Iterable[str]) -> str:
+    joined = " ".join(words)
+    return f" {joined} " if joined else ""
+
+
+@dataclass(slots=True)
 class Document:
     """One searchable calculation."""
 
@@ -260,7 +272,8 @@ def _field(name: str, weight: float, texts: Iterable[str]) -> _Field:
         if toks.cjk:
             cjk.append(toks.cjk)
     joined = " ".join(cjk)
-    return _Field(name, weight, set(words), joined, _bigrams(joined), tuple(w for w in words if w not in _STOP))
+    sequence = [w for w in words if w not in _STOP]
+    return _Field(name, weight, _spaced(dict.fromkeys(words)), joined, _spaced(sequence) if len(sequence) > 1 else "")
 
 
 @dataclass
@@ -298,7 +311,7 @@ class SearchIndex:
         for doc in self.documents:
             seen: set[str] = set()
             for fld in doc.fields:
-                seen |= fld.words
+                seen.update(fld.words.split())
             for word in seen:
                 self.vocabulary[word] = self.vocabulary.get(word, 0) + 1
         for group in self.synonyms:
@@ -476,9 +489,9 @@ class SearchIndex:
     # -- scoring ---------------------------------------------------------------------------------------
 
     def _word_hit(self, word: str, fld: _Field) -> float:
-        if word in fld.words:
+        if f" {word} " in fld.words:
             return Q_EXACT
-        if len(word) >= 4 and any(w.startswith(word) for w in fld.words):
+        if len(word) >= 4 and f" {word}" in fld.words:
             return Q_PREFIX
         return 0.0
 
@@ -489,7 +502,7 @@ class SearchIndex:
             return Q_EXACT
         grams = _bigrams(run)
         total = sum(idf.get(g, 1.0) for g in grams)
-        hit = sum(idf.get(g, 1.0) for g in grams if g in fld.bigrams)
+        hit = sum(idf.get(g, 1.0) for g in grams if g in fld.cjk)
         share = hit / total if total else 0.0
         return 0.8 * share if share >= 0.5 else 0.0
 
@@ -500,11 +513,10 @@ class SearchIndex:
             return 0.0
         if len(words) == 1:
             return self._word_hit(words[0], fld)
-        if not all(w in fld.words for w in words):
+        if not all(f" {w} " in fld.words for w in words):
             return 0.0
         # The words next to each other, in order, are the phrase; scattered over the field they are not.
-        n, seq = len(words), fld.sequence
-        if any(seq[i : i + n] == words for i in range(len(seq) - n + 1)):
+        if _spaced(words) in fld.sequence:
             return Q_EXACT
         return Q_SCATTERED
 
@@ -603,7 +615,7 @@ class SearchIndex:
         for doc in self.documents:
             grams: set[str] = set()
             for fld in doc.fields:
-                grams |= fld.bigrams
+                grams |= _bigrams(fld.cjk)
             for g in grams:
                 df[g] = df.get(g, 0) + 1
         n = max(1, len(self.documents))
@@ -719,7 +731,7 @@ def build_index(
         ):
             for text in texts:
                 for key in tokenize(text).codes:
-                    codes[key] = max(codes.get(key, 0.0), weight)
+                    codes[sys.intern(key)] = max(codes.get(key, 0.0), weight)
         id_key = _SEP.sub(".", short_id.lower())
         parts = id_key.split(".")
         for i in range(2, len(parts) + 1):  # "b.02.long" is also found as "b.02"

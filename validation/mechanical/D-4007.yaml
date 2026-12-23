@@ -1,0 +1,159 @@
+calculation: mechanical/D-4007
+cases:
+- id: D-4007-V1
+  title: Coffee at 50 °C
+  kind: cross_check
+  source: Published constants for 50 °C and 10 % humidity (time in hours); the time is found by steps of 0.0001 h.
+  inputs:
+    model: midilli
+    constant_k: 0.08243
+    constant_n: 1.249165
+    constant_b: 0.001647
+    initial_moisture: 1.0
+    equilibrium_moisture: 0.05
+    drying_time: 10 hour
+    final_moisture: 0.145
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.248005951
+        unit: '1'
+        rel_tol: 1.0e-06
+      moisture:
+        value: 0.285605653
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_needed:
+        value: 15.8732
+        unit: hour
+        rel_tol: 2.0e-05
+      wanted_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4007-V2
+  title: Page model in minutes
+  kind: hand_calculation
+  source: 'With k = ln 2/60 and n = 1 the ratio halves every hour: 1/8 after three.'
+  inputs:
+    model: page
+    constant_k: 0.011552453009332421
+    constant_n: 1
+    time_unit: minute
+    initial_moisture: 0.8
+    drying_time: 3 hour
+    final_moisture: 0.2
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      moisture:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_needed:
+        value: 2.0
+        unit: hour
+        rel_tol: 1.0e-06
+- id: D-4007-V3
+  title: Two terms
+  kind: hand_calculation
+  source: 0.6/2 + 0.4/4 after one time step.
+  inputs:
+    model: two_term
+    constant_k: 0.6931471805599453
+    constant_a: 0.6
+    constant_k2: 1.3862943611198906
+    constant_b: 0.4
+    initial_moisture: 1
+    drying_time: 1 hour
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      start_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4007-V4
+  title: Logarithmic model
+  kind: hand_calculation
+  source: 1.1/4 - 0.1 after two hours.
+  inputs:
+    model: logarithmic
+    constant_k: 0.6931471805599453
+    constant_a: 1.1
+    constant_c: -0.1
+    initial_moisture: 1
+    drying_time: 2 hour
+    final_moisture: 0.175
+  expect:
+    no_warnings: true
+    results:
+      moisture_ratio:
+        value: 0.175
+        unit: '1'
+        rel_tol: 1.0e-06
+      time_needed:
+        value: 2.0
+        unit: hour
+        rel_tol: 1.0e-06
+- id: D-4007-B1
+  title: At the start
+  kind: boundary
+  source: No time, no drying; the factor 0.9 shows at once.
+  inputs:
+    model: henderson_pabis
+    constant_k: 0.5
+    constant_a: 0.9
+    initial_moisture: 1
+    drying_time: 0 hour
+  expect:
+    warnings:
+    - start
+    results:
+      moisture_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4007-R1
+  title: Constant missing
+  kind: reject
+  source: Page needs n.
+  inputs:
+    model: page
+    constant_k: 0.1
+    initial_moisture: 1
+    drying_time: 1 hour
+  expect_error: missing_input
+- id: D-4007-R2
+  title: Neither time nor moisture
+  kind: reject
+  source: Nothing to find.
+  inputs:
+    model: midilli
+    constant_k: 0.08243
+    constant_n: 1.249165
+    constant_b: 0.001647
+    initial_moisture: 1.0
+    equilibrium_moisture: 0.05
+  expect_error: missing_input
+- id: D-4007-R3
+  title: Never this dry
+  kind: reject
+  source: The logarithmic model ends at 0.2.
+  inputs:
+    model: logarithmic
+    constant_k: 0.5
+    constant_a: 0.8
+    constant_c: 0.2
+    initial_moisture: 1
+    final_moisture: 0.1
+  expect_error: out_of_scope

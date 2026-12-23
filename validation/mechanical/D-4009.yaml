@@ -1,0 +1,113 @@
+calculation: mechanical/D-4009
+cases:
+- id: D-4009-V1
+  title: Published law for coffee
+  kind: cross_check
+  source: The two slopes were made from D = 8.0e-7·exp(-2179.9/T) for spheres of 4 mm radius.
+  inputs:
+    shape: sphere
+    diffusion_path: 4 mm
+    drying_constant: 1.68407410475403 1/hour
+    temperature: 40 degC
+    second_drying_constant: 2.55772401969477 1/hour
+    second_temperature: 60 degC
+    wanted_temperature: 50 degC
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 7.58366141e-10
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      second_diffusivity:
+        value: 1.151785e-09
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      activation_energy_result:
+        value: 18.1246971
+        unit: kJ/mol
+        rel_tol: 1.0e-06
+      wanted_diffusivity:
+        value: 9.40661466e-10
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      wanted_drying_constant:
+        value: 2.08889022
+        unit: 1/hour
+        rel_tol: 1.0e-06
+- id: D-4009-V2
+  title: Slab of 10 mm dried from both sides
+  kind: cross_check
+  source: The slope comes from a finite difference solution of Fick's law with D = 1e-9 m²/s.
+  inputs:
+    shape: slab
+    diffusion_path: 5 mm
+    drying_constant: 0.355345129353 1/hour
+    temperature: 50 degC
+  expect:
+    no_warnings: true
+    results:
+      diffusivity:
+        value: 1.0e-09
+        unit: m**2/s
+        rel_tol: 0.0002
+- id: D-4009-B1
+  title: No activation energy
+  kind: boundary
+  source: The diffusivity stays the same at all temperatures.
+  inputs:
+    shape: cylinder
+    diffusion_path: 2 mm
+    drying_constant: 1 1/hour
+    temperature: 50 degC
+    activation_energy: 0 kJ/mol
+    wanted_temperature: 90 degC
+  expect:
+    results:
+      diffusivity:
+        value: 1.92127854e-10
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      wanted_diffusivity:
+        value: 1.92127854e-10
+        unit: m**2/s
+        rel_tol: 1.0e-06
+- id: D-4009-R1
+  title: Second test without its temperature
+  kind: reject
+  source: Half of the data.
+  inputs:
+    shape: sphere
+    diffusion_path: 4 mm
+    drying_constant: 1.68407410475403 1/hour
+    temperature: 40 degC
+    second_drying_constant: 2.55772401969477 1/hour
+    wanted_temperature: 50 degC
+  expect_error: missing_input
+- id: D-4009-R2
+  title: Same temperature twice
+  kind: reject
+  source: No slope over the temperature.
+  inputs:
+    shape: sphere
+    diffusion_path: 4 mm
+    drying_constant: 1.68407410475403 1/hour
+    temperature: 40 degC
+    second_drying_constant: 2.55772401969477 1/hour
+    second_temperature: 40 degC
+    wanted_temperature: 50 degC
+  expect_error: invalid_value
+- id: D-4009-R3
+  title: Energy and second test
+  kind: reject
+  source: The same thing twice.
+  inputs:
+    shape: sphere
+    diffusion_path: 4 mm
+    drying_constant: 1.68407410475403 1/hour
+    temperature: 40 degC
+    second_drying_constant: 2.55772401969477 1/hour
+    second_temperature: 60 degC
+    wanted_temperature: 50 degC
+    activation_energy: 20 kJ/mol
+  expect_error: invalid_value

@@ -1,3 +1,5 @@
+import math
+
 import calcbasis_mechanical  # noqa: F401
 import pytest
 from calcbasis import api
@@ -310,3 +312,69 @@ def test_recompression_takes_more_power_for_a_greater_lift():
     given = dict(vapor_flow="1000 kg/h", boiling_temperature="90 degC", isentropic_efficiency=0.75)
     power = [_run("D-2301", condensing_temperature=f"{t} degC", **given)["shaft_power"] for t in (95, 100, 110)]
     assert 0 < power[0] < power[1] < power[2]
+
+
+def test_wood_holds_its_moisture_at_the_humidity_found_for_it():
+    for t in (5, 40, 90):
+        found = _run("D-1104", air_temperature=f"{t} degC", relative_humidity=0.5, wanted_moisture=0.12)
+        again = _run("D-1104", air_temperature=f"{t} degC", relative_humidity=found["needed_humidity"])
+        assert again["equilibrium_moisture"] == pytest.approx(0.12)
+
+
+def test_nucleus_and_small_crystal_of_the_same_size_agree():
+    solid = dict(temperature="30 degC", interfacial_energy="25 mJ/m**2", molar_volume="90 cm**3/mol", ion_count=2)
+    nucleus = _run("D-3101", supersaturation_ratio=3, **solid)
+    crystal = _run("D-3107", solubility_ratio=3, **solid)
+    assert crystal["size_result"] == pytest.approx(2 * nucleus["critical_radius"] / 1000)
+
+
+def test_sieve_analysis_gives_back_the_nucleation_of_the_mixed_crystallizer():
+    known = _run(
+        "D-3201", growth_rate="60 um/h", residence_time="1.5 h", nucleation_rate="2e6 1/(m**3*s)",
+        crystal_density="1500 kg/m**3", volume_factor=0.7,
+    )  # fmt: skip
+    size, magma = 90e-6, known["magma_density_result"]
+    edges = (100, 140, 200, 280, 400)
+    shares = []
+    for a, b in zip(edges, edges[1:], strict=False):
+        middle = (a + b) / 2e6
+        mass = known["nuclei_density"] * math.exp(-middle / size) * 1500 * 0.7 * middle**3 * (b - a) * 1e-6
+        shares.append({"lower_size": f"{a} um", "upper_size": f"{b} um", "mass_share": mass / magma})
+    fit = _run(
+        "D-3202", fractions=shares, magma_density=f"{magma} kg/m**3", crystal_density="1500 kg/m**3",
+        residence_time="1.5 h", volume_factor=0.7,
+    )  # fmt: skip
+    assert fit["growth_rate"] == pytest.approx(60, rel=1e-6)
+    assert fit["nucleation"] == pytest.approx(2e6, rel=1e-6)
+
+
+def test_fitted_thin_layer_model_gives_back_the_readings():
+    readings = [{"time": f"{t} h", "moisture": x} for t, x in ((1, 0.62), (2, 0.4), (4, 0.17), (6, 0.08))]
+    fit = _run("D-4008", readings=readings, initial_moisture=0.9)
+    page = dict(model="page", constant_k=fit["page_k"], constant_n=fit["page_n"], initial_moisture=0.9)
+    half = _run("D-4007", final_moisture=0.45, **page)
+    assert half["time_needed"] == pytest.approx(fit["half_time"])
+    assert _run("D-4007", drying_time="2 h", **page)["moisture"] == pytest.approx(0.4, rel=0.05)
+
+
+def test_longer_mixing_raises_the_stage_efficiency():
+    liquids = dict(
+        continuous_density="1000 kg/m**3", dispersed_density="850 kg/m**3", continuous_viscosity="1 mPa*s",
+        interfacial_tension="20 mN/m",
+    )  # fmt: skip
+    efficiency = []
+    for minutes in (1, 3):
+        tank = _run(
+            "D-5201", continuous_flow="20 m**3/h", dispersed_flow="10 m**3/h", residence_time=f"{minutes} min",
+            dispersed_viscosity="2 mPa*s", power_number=4, **liquids,
+        )  # fmt: skip
+        stage = _run(
+            "D-5205", mixer_volume=f"{tank['mixer_volume']} m**3", dispersed_flow="10 m**3/h",
+            dispersed_share=tank["dispersed_share_result"], drop_size=f"{tank['drop_size']} um",
+            impeller_diameter=f"{tank['impeller_diameter']} mm", tank_diameter=f"{tank['tank_diameter']} mm",
+            speed=f"{tank['speed_result']} rpm", continuous_diffusivity="1e-9 m**2/s",
+            dispersed_diffusivity="1e-9 m**2/s", distribution_ratio=1, **liquids,
+        )  # fmt: skip
+        assert stage["interfacial_area"] == pytest.approx(tank["interfacial_area"])
+        efficiency.append(stage["stage_efficiency"])
+    assert 0 < efficiency[0] < efficiency[1] < 1

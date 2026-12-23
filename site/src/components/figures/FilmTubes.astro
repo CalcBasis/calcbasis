@@ -1,0 +1,17 @@
+---
+/** Tubes with a falling film. Slots: F (feed), V (vapour), G1, G2 (flow per perimeter, top and bottom), di (tube), nt (tubes), Fr (recirculation). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="Liquid is spread over a tube plate and runs down inside the tubes as a thin film.">
+  <Defs />
+
+  <path d="M100 40 H280 V290 H100 Z" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="101" y="60" width="178" height="18" fill="#cfe3ee" /><rect x="101" y="268" width="178" height="21" fill="#cfe3ee" />
+  <rect x="118" y="78" width="34" height="170" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="119" y="78" width="5" height="170" fill="#2f6f8f" /><rect x="146" y="78" width="5" height="170" fill="#2f6f8f" /><rect x="173" y="78" width="34" height="170" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="174" y="78" width="5" height="170" fill="#2f6f8f" /><rect x="201" y="78" width="5" height="170" fill="#2f6f8f" /><rect x="228" y="78" width="34" height="170" fill="#fff" stroke="#14232b" stroke-width="2" /><rect x="229" y="78" width="5" height="170" fill="#2f6f8f" /><rect x="256" y="78" width="5" height="170" fill="#2f6f8f" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M190 8 V56" marker-end="url(#ah)" /><line x1="190" y1="290" x2="190" y2="322" marker-end="url(#ah)" /><line x1="135" y1="120" x2="135" y2="196" marker-end="url(#ah)" /><line x1="190" y1="120" x2="190" y2="196" marker-end="url(#ah)" /><line x1="245" y1="120" x2="245" y2="196" marker-end="url(#ah)" /></g>
+  {l.Fr && <path d="M190 306 H52 V26 H184" stroke="#2f6f8f" stroke-width="1.5" fill="none" marker-end="url(#ah)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="228" y1="256" x2="262" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.F} x={198} y={22} /><Sym s={l.V} x={290} y={136} /><Sym s={l.G1} x={290} y={98} /><Sym s={l.G2} x={290} y={234} /><Sym s={l.di} x={290} y={264} /><Sym s={l.nt} x={290} y={176} /><Sym s={l.Fr} x={44} y={170} anchor="end" /></g>
+</svg>
