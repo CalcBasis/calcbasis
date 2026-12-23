@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,116** in total: 2,701 open source, 415 closed source in the hosted service |
-| **Verification cases** | **18,029**: 1,479 from published literature, 7,628 hand calculations, 871 cross-checks, 3,511 boundary and 4,540 reject cases |
+| **Calculations** | **3,197** in total: 2,782 open source, 415 closed source in the hosted service |
+| **Verification cases** | **18,512**: 1,552 from published literature, 7,824 hand calculations, 919 cross-checks, 3,592 boundary and 4,625 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -298,9 +298,11 @@ and fillet welds and the metal beside them, plates with ribs, section properties
 frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
 with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
 bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, sheeting, shells, curtain walls, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
-sheeting (EN 1999-1-4). To the US
-specification of 1967, for existing structures: allowable stresses for members, beams, webs, rivets and welds. These are marked as
-an old edition.
+sheeting (EN 1999-1-4). To the Indian code IS 8147:1976: permissible stresses for ties, struts, beams, thin plates, bolts, rivets and
+welds, fatigue, and acceptance tests. To JGJ 102 and JGJ 386: curtain wall profiles, joints and brackets, and aluminium formwork
+with its walers, ties and overall stability. To the US specification of 1967, for existing structures: allowable stresses for
+members, beams, webs, rivets and welds. These are marked as an old edition. Also flat sheet at large deflection, multi-cell
+extrusions, profiles with thermal breaks, aluminium fixed to steel, lattice domes and stage trusses.
 
 </details>
 
@@ -649,7 +651,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,701 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,782 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
