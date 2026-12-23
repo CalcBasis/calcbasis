@@ -1,0 +1,85 @@
+calculation: mechanical/D-1106
+cases:
+- id: D-1106-V1
+  title: Corn of 15 % on dry basis at 50 °C
+  kind: hand_calculation
+  source: 'T = 122 °F: 1094 - 69.54 = 1024.46 Btu/lb = 2382.9 kJ/kg; exp(-4.2375) = 0.014443, so the ratio is 1.06283.'
+  inputs:
+    temperature: 50 degC
+    moisture: 0.15
+  expect:
+    no_warnings: true
+    results:
+      pure_water_heat:
+        value: 2382.9
+        unit: kJ/kg
+        rel_tol: 0.0001
+      heat_ratio:
+        value: 1.06283
+        unit: '1'
+        rel_tol: 1.0e-05
+      heat_of_vaporization:
+        value: 2532.61096
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      binding_heat:
+        value: 149.716997
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+- id: D-1106-V2
+  title: From the isotherm
+  kind: cross_check
+  source: The vapour pressure over the corn is differentiated numerically with the isotherm in °F and PsychroLib for pure
+    water.
+  inputs:
+    method: isotherm
+    temperature: 40 degC
+    moisture: 0.12
+  expect:
+    no_warnings: true
+    results:
+      heat_ratio:
+        value: 1.13932435
+        unit: '1'
+        rel_tol: 0.0001
+      pure_water_heat:
+        value: 2406.00137
+        unit: kJ/kg
+        rel_tol: 0.0001
+- id: D-1106-B1
+  title: Wet solid
+  kind: boundary
+  source: Far above bound water the heat is that of free water.
+  inputs:
+    temperature: 50 degC
+    moisture: 1
+  expect:
+    warnings:
+    - outside_data
+    results:
+      heat_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1106-B2
+  title: Wet solid on the isotherm
+  kind: boundary
+  source: The air in balance is saturated, so the slope of the isotherm is zero.
+  inputs:
+    method: isotherm
+    temperature: 50 degC
+    moisture: 1
+  expect:
+    results:
+      heat_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-1106-R1
+  title: Moisture in percent
+  kind: reject
+  source: 15 instead of 0.15.
+  inputs:
+    temperature: 50 degC
+    moisture: 15
+  expect_error: out_of_scope

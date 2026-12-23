@@ -1,0 +1,127 @@
+calculation: mechanical/D-4201
+cases:
+- id: D-4201-P1
+  title: Granular solid at 1500 kg/h
+  kind: published
+  source: 'NPTEL course 103103027, example 2.1: 12490 m³/h of gas and 80 % of 1.5 m/s. The source gives 1.98 m and takes
+    2.0 m; its own numbers lead to 1.92 m, 3 % less.'
+  inputs:
+    dry_gas_flow: 10560 kg/h
+    gas_temperature: 135 degC
+    humidity_ratio: 0.015
+    largest_velocity: 1.5 m/s
+  expect:
+    no_warnings: true
+    results:
+      gas_volume_flow:
+        value: 12490.0
+        unit: m**3/h
+        rel_tol: 0.005
+      diameter:
+        value: 1.98
+        unit: m
+        rel_tol: 0.035
+- id: D-4201-V1
+  title: The same with a shell of 2 m
+  kind: cross_check
+  source: Volume from PsychroLib. The source finds a mean of 0.961 kg/(m²·s) between both ends; the hot end has 0.948.
+  inputs:
+    dry_gas_flow: 10560 kg/h
+    gas_temperature: 135 degC
+    humidity_ratio: 0.015
+    largest_velocity: 1.5 m/s
+    chosen_diameter: 2 m
+  expect:
+    no_warnings: true
+    results:
+      diameter:
+        value: 1.91974893
+        unit: m
+        rel_tol: 1.0e-05
+      gas_velocity:
+        value: 1.10563079
+        unit: m/s
+        rel_tol: 1.0e-05
+      mass_velocity:
+        value: 3411.77268
+        unit: kg/(m**2*hour)
+        rel_tol: 1.0e-06
+      cross_section:
+        value: 3.14159265
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-4201-P2
+  title: Limit of the mass velocity
+  kind: published
+  source: 'NPTEL course 103103027, example 2.2: 51836.93 lb/h of gas at 1000 lb/(h·ft²) need 51.837 ft².'
+  inputs:
+    dry_gas_flow: 23512.83593 kg/h
+    gas_temperature: 156 degC
+    largest_mass_velocity: 4882.4276 kg/(m**2*hour)
+    velocity_share: 1
+  expect:
+    no_warnings: true
+    results:
+      cross_section:
+        value: 4.81581488
+        unit: m**2
+        rel_tol: 1.0e-05
+      diameter:
+        value: 2.47622413
+        unit: m
+        rel_tol: 1.0e-05
+- id: D-4201-B1
+  title: Shell too narrow
+  kind: boundary
+  source: The gas is faster than allowed.
+  inputs:
+    dry_gas_flow: 10560 kg/h
+    gas_temperature: 135 degC
+    humidity_ratio: 0.015
+    largest_velocity: 1.5 m/s
+    chosen_diameter: 1.6 m
+  expect:
+    warnings:
+    - too_fast
+    results:
+      gas_velocity:
+        value: 1.72754811
+        unit: m/s
+        rel_tol: 1.0e-05
+- id: D-4201-B2
+  title: Slow gas
+  kind: boundary
+  source: Below the usual mass velocity.
+  inputs:
+    dry_gas_flow: 10560 kg/h
+    gas_temperature: 135 degC
+    humidity_ratio: 0.015
+    largest_velocity: 0.3 m/s
+  expect:
+    warnings:
+    - mass_velocity
+    results:
+      diameter:
+        value: 4.29268912
+        unit: m
+        rel_tol: 1.0e-05
+- id: D-4201-R1
+  title: No limit
+  kind: reject
+  source: A velocity or a mass velocity is needed.
+  inputs:
+    dry_gas_flow: 10560 kg/h
+    gas_temperature: 135 degC
+    humidity_ratio: 0.015
+  expect_error: missing_input
+- id: D-4201-R2
+  title: No free cross section
+  kind: reject
+  source: It would divide by zero.
+  inputs:
+    dry_gas_flow: 10560 kg/h
+    gas_temperature: 135 degC
+    humidity_ratio: 0.015
+    largest_velocity: 1.5 m/s
+    free_share: 0
+  expect_error: out_of_scope

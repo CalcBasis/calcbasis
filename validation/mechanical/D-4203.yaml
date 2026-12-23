@@ -1,0 +1,196 @@
+calculation: mechanical/D-4203
+cases:
+- id: D-4203-P1
+  title: Granular solid at 1500 kg/h
+  kind: published
+  source: 'NPTEL course 103103027, example 2.1: 129 and 63 °C between the zones, 59.6 °C at the outlet with 0.04306 kg/kg,
+    0.104 + 1.386 + 0.109 units, which are 1.6 (the source adds them to 1.53 and uses 1.56), 13.8 m.'
+  inputs: &id001
+    dry_solid_flow: 1200 kg/h
+    solid_specific_heat: 850 J/(kg*K)
+    inlet_moisture: 0.25
+    outlet_moisture: 0.00301
+    solid_inlet_temperature: 26 degC
+    solid_outlet_temperature: 100 degC
+    drying_temperature: 41 degC
+    dry_gas_flow: 10560 kg/h
+    gas_inlet_temperature: 135 degC
+    gas_inlet_humidity: 0.015
+    transfer_unit_length: 8.84 m
+    diameter: 2 m
+  expect:
+    no_warnings: true
+    results:
+      gas_after_heating:
+        value: 129.0
+        unit: degC
+        rel_tol: 0.005
+      gas_after_drying:
+        value: 63.0
+        unit: degC
+        rel_tol: 0.015
+      gas_outlet_temperature:
+        value: 59.6
+        unit: degC
+        rel_tol: 0.015
+      gas_outlet_humidity:
+        value: 0.04306
+        unit: '1'
+        rel_tol: 0.001
+      drying_units:
+        value: 1.386
+        unit: '1'
+        rel_tol: 0.025
+      length:
+        value: 13.7904
+        unit: m
+        rel_tol: 0.04
+      evaporation:
+        value: 296.4
+        unit: kg/h
+        rel_tol: 0.001
+- id: D-4203-V1
+  title: The same, integrated in small steps
+  kind: cross_check
+  source: The gas is followed through 12000 steps with dn = dt/(t - t_S). The mean difference of the drying zone neglects
+    that the humid heat rises, so it differs a little.
+  inputs: *id001
+  expect:
+    no_warnings: true
+    results:
+      transfer_units:
+        value: 1.59636263
+        unit: '1'
+        rel_tol: 0.006
+      heating_units:
+        value: 0.0970504971
+        unit: '1'
+        rel_tol: 0.0001
+      preheating_units:
+        value: 0.107971336
+        unit: '1'
+        rel_tol: 0.001
+      gas_after_heating:
+        value: 129.406287
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_after_drying:
+        value: 62.990318
+        unit: degC
+        rel_tol: 0.001
+      gas_outlet_temperature:
+        value: 60.0139286
+        unit: degC
+        rel_tol: 0.001
+      length_ratio:
+        value: 7.05592284
+        unit: '1'
+        rel_tol: 0.006
+- id: D-4203-B1
+  title: Product leaves at the drying temperature
+  kind: boundary
+  source: The heating zone disappears.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    solid_specific_heat: 850 J/(kg*K)
+    inlet_moisture: 0.25
+    outlet_moisture: 0.00301
+    solid_inlet_temperature: 26 degC
+    solid_outlet_temperature: 41 degC
+    drying_temperature: 41 degC
+    dry_gas_flow: 10560 kg/h
+    gas_inlet_temperature: 135 degC
+    gas_inlet_humidity: 0.015
+    transfer_unit_length: 8.84 m
+    diameter: 2 m
+  expect:
+    warnings:
+    - transfer_units
+    results:
+      heating_units:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      gas_after_heating:
+        value: 135.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: D-4203-B2
+  title: Much gas
+  kind: boundary
+  source: Few transfer units, much heat lost with the gas.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    solid_specific_heat: 850 J/(kg*K)
+    inlet_moisture: 0.25
+    outlet_moisture: 0.00301
+    solid_inlet_temperature: 26 degC
+    solid_outlet_temperature: 100 degC
+    drying_temperature: 41 degC
+    dry_gas_flow: 30000 kg/h
+    gas_inlet_temperature: 135 degC
+    gas_inlet_humidity: 0.015
+    transfer_unit_length: 8.84 m
+    diameter: 2 m
+  expect:
+    warnings:
+    - transfer_units
+    results:
+      gas_outlet_humidity:
+        value: 0.0248796
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4203-R1
+  title: Too little gas
+  kind: reject
+  source: The gas would cool below the material.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    solid_specific_heat: 850 J/(kg*K)
+    inlet_moisture: 0.25
+    outlet_moisture: 0.00301
+    solid_inlet_temperature: 26 degC
+    solid_outlet_temperature: 100 degC
+    drying_temperature: 41 degC
+    dry_gas_flow: 5000 kg/h
+    gas_inlet_temperature: 135 degC
+    gas_inlet_humidity: 0.015
+    transfer_unit_length: 8.84 m
+    diameter: 2 m
+  expect_error: out_of_scope
+- id: D-4203-R2
+  title: Moisture rises
+  kind: reject
+  source: This is no drying.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    solid_specific_heat: 850 J/(kg*K)
+    inlet_moisture: 0.25
+    outlet_moisture: 0.3
+    solid_inlet_temperature: 26 degC
+    solid_outlet_temperature: 100 degC
+    drying_temperature: 41 degC
+    dry_gas_flow: 10560 kg/h
+    gas_inlet_temperature: 135 degC
+    gas_inlet_humidity: 0.015
+    transfer_unit_length: 8.84 m
+    diameter: 2 m
+  expect_error: invalid_value
+- id: D-4203-R3
+  title: Product hotter than the gas
+  kind: reject
+  source: Not possible in counter flow.
+  inputs:
+    dry_solid_flow: 1200 kg/h
+    solid_specific_heat: 850 J/(kg*K)
+    inlet_moisture: 0.25
+    outlet_moisture: 0.00301
+    solid_inlet_temperature: 26 degC
+    solid_outlet_temperature: 140 degC
+    drying_temperature: 41 degC
+    dry_gas_flow: 10560 kg/h
+    gas_inlet_temperature: 135 degC
+    gas_inlet_humidity: 0.015
+    transfer_unit_length: 8.84 m
+    diameter: 2 m
+  expect_error: out_of_scope
