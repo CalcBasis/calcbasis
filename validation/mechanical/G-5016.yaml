@@ -1,0 +1,335 @@
+calculation: mechanical/G-5016
+cases:
+- id: G-5016-V1
+  title: Welded girder with a wheel load
+  kind: hand_calculation
+  source: 'Hand calculation: the reduction factor from its quadratic equation, the 2006 value as half the geometric
+    mean of yield and critical force. Method of EN 1993-1-5.'
+  inputs:
+    web_depth: 1200.0 mm
+    web_thickness: 8.0 mm
+    web_yield_strength: 355.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 20.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 200.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    stiffener_spacing: 2400.0 mm
+    design_force: 400.0 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 431.236
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.927566
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_2006:
+        value: 450.059
+        unit: kN
+        rel_tol: 1.0e-05
+      change:
+        value: -0.0418223
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.344424
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.62097
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_length_effective:
+        value: 484.949
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 524.16
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_2006:
+        value: 1.88898
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5016-V2
+  title: Bridge girder at launching with a longitudinal stiffener
+  kind: hand_calculation
+  source: 'Hand calculation: the reduction factor from its quadratic equation, the 2006 value as half the geometric
+    mean of yield and critical force. Method of EN 1993-1-5.'
+  inputs:
+    web_depth: 3000.0 mm
+    web_thickness: 15.0 mm
+    web_yield_strength: 355.0 MPa
+    flange_width: 700.0 mm
+    flange_thickness: 40.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 1000.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    stiffener_spacing: 4000.0 mm
+    stiffener_position: 800.0 mm
+    stiffener_inertia: 6000.0 cm^4
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 2530.4
+        unit: kN
+        rel_tol: 1.0e-05
+      resistance_2006:
+        value: 2563.45
+        unit: kN
+        rel_tol: 1.0e-05
+      change:
+        value: -0.0128951
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.321371
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.7406
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_length_effective:
+        value: 1626.5
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 2858.76
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 13.4451
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_2006:
+        value: 1.97274
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_ratio:
+        value: 51.8148
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5016-V3
+  title: Stocky web that yields
+  kind: hand_calculation
+  source: 'Hand calculation: the reduction factor from its quadratic equation, the 2006 value as half the geometric
+    mean of yield and critical force. Method of EN 1993-1-5.'
+  inputs:
+    web_depth: 500.0 mm
+    web_thickness: 20.0 mm
+    web_yield_strength: 235.0 MPa
+    flange_width: 200.0 mm
+    flange_thickness: 20.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 100.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 1262.45
+        unit: kN
+        rel_tol: 1.0e-05
+      resistance_2006:
+        value: 1262.45
+        unit: kN
+        rel_tol: 1.0e-05
+      change:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.276654
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_length_effective:
+        value: 295.468
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 18144.0
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_2006:
+        value: 0.276654
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5016-B1
+  title: Bearing longer than the web is deep, length cut to the panel
+  kind: boundary
+  source: 'Hand calculation: the reduction factor from its quadratic equation, the 2006 value as half the geometric
+    mean of yield and critical force. Method of EN 1993-1-5.'
+  inputs:
+    web_depth: 800.0 mm
+    web_thickness: 10.0 mm
+    web_yield_strength: 355.0 MPa
+    flange_width: 250.0 mm
+    flange_thickness: 16.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 900.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    stiffener_spacing: 1000.0 mm
+    design_force: 1500.0 kN
+  expect:
+    warnings:
+    - bearing_length_limited
+    - resistance_exceeded
+    results:
+      resistance:
+        value: 1244.25
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.20554
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_2006:
+        value: 1123.16
+        unit: kN
+        rel_tol: 1.0e-05
+      change:
+        value: 0.107811
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.388652
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.43093
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_length_effective:
+        value: 992.0
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 1719.9
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 7.28
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_2006:
+        value: 1.43669
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5016-B2
+  title: 'Very stiff stiffener: the ratio stops at its limit'
+  kind: boundary
+  source: 'Hand calculation: the reduction factor from its quadratic equation, the 2006 value as half the geometric
+    mean of yield and critical force. Method of EN 1993-1-5.'
+  inputs:
+    web_depth: 1000.0 mm
+    web_thickness: 10.0 mm
+    web_yield_strength: 355.0 MPa
+    flange_width: 300.0 mm
+    flange_thickness: 20.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 100.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    stiffener_spacing: 1500.0 mm
+    stiffener_position: 300.0 mm
+    stiffener_inertia: 200000.0 cm^4
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 883.748
+        unit: kN
+        rel_tol: 1.0e-05
+      resistance_2006:
+        value: 981.502
+        unit: kN
+        rel_tol: 1.0e-05
+      change:
+        value: -0.0995968
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.762589
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.695072
+        unit: '1'
+        rel_tol: 1.0e-05
+      loaded_length_effective:
+        value: 359.089
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 2638.58
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 13.9607
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_2006:
+        value: 0.818359
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_ratio:
+        value: 64.875
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5016-R1
+  title: Stiffener too far from the flange
+  kind: reject
+  source: The distance is above 0.3 times the web depth.
+  inputs:
+    web_depth: 3000.0 mm
+    web_thickness: 15.0 mm
+    web_yield_strength: 355.0 MPa
+    flange_width: 700.0 mm
+    flange_thickness: 40.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 1000.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    stiffener_spacing: 4000.0 mm
+    stiffener_position: 950 mm
+    stiffener_inertia: 6000.0 cm^4
+  expect_error: out_of_scope
+- id: G-5016-R2
+  title: Stiffener without its stiffness
+  kind: reject
+  source: The second moment of area is missing.
+  inputs:
+    web_depth: 3000.0 mm
+    web_thickness: 15.0 mm
+    web_yield_strength: 355.0 MPa
+    flange_width: 700.0 mm
+    flange_thickness: 40.0 mm
+    flange_yield_strength: 355.0 MPa
+    loaded_length: 1000.0 mm
+    elastic_modulus: 210000.0 MPa
+    partial_factor: 1.1
+    stiffener_spacing: 4000.0 mm
+    stiffener_position: 800.0 mm
+  expect_error: missing_input

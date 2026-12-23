@@ -1,0 +1,335 @@
+calculation: mechanical/G-9410
+cases:
+- id: G-9410-V1
+  title: Test rack 1 of FEMA 460
+  kind: published
+  source: 'FEMA 460, table A-1 and figure A-3: beam end 6686 kip·in/rad, post end 7057 kip·in/rad. The connector
+    stiffness of 3000 kip·in/rad is assumed here; the measured period was 1.08 s.'
+  inputs:
+    levels:
+    - weight: 58.716525321438596 kN
+      height: 2.3622 m
+    - weight: 58.716525321438596 kN
+      height: 3.8861999999999997 m
+    - weight: 58.716525321438596 kN
+      height: 5.4102 m
+    connector_stiffness: 338.9544870828501 kN*m/rad
+    connections: 24
+    bases: 6
+    beam_inertia: 151.92447034399999 cm^4
+    beam_span: 2.413 m
+    post_inertia: 151.92447034399999 cm^4
+    first_level: 1.524 m
+    elastic_modulus: 199947.96150187202 MPa
+    mass_share: 1.0
+  expect:
+    no_warnings: true
+    results:
+      second_order_ratio:
+        value: 0.0972075
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load_factor:
+        value: 10.2873
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.09721
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 1.29487
+        unit: s
+        rel_tol: 1.0e-05
+      rack_stiffness:
+        value: 7042.18
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_joint_stiffness:
+        value: 233.964
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_joint_stiffness:
+        value: 237.841
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_end_stiffness:
+        value: 755.333
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      post_end_stiffness:
+        value: 797.296
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_moment_ratio:
+        value: 1.01657
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9410-V2
+  title: Four levels with soft bases in an earthquake
+  kind: hand_calculation
+  source: Hand calculation with the flexibilities of the joints added in series. Method of FEMA 460, appendix A.
+  inputs:
+    levels:
+    - weight: 80.0 kN
+      height: 1.9 m
+    - weight: 80.0 kN
+      height: 3.5 m
+    - weight: 80.0 kN
+      height: 5.1 m
+    - weight: 80.0 kN
+      height: 6.7 m
+    connector_stiffness: 60.0 kN*m/rad
+    connections: 32
+    bases: 10
+    beam_inertia: 95.0 cm^4
+    beam_span: 2.7 m
+    post_inertia: 70.0 cm^4
+    first_level: 1.6 m
+    elastic_modulus: 200000.0 MPa
+    mass_share: 0.67
+    base_stiffness: 25.0 kN*m/rad
+    spectral_acceleration: 0.6
+    damping_factor: 1.35
+    rotation_capacity: 0.12 rad
+  expect:
+    warnings:
+    - rotation_exceeded
+    - second_order
+    results:
+      second_order_ratio:
+        value: 0.718748
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load_factor:
+        value: 1.39131
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.71875
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 3.12709
+        unit: s
+        rel_tol: 1.0e-05
+      displacement:
+        value: 593.378
+        unit: mm
+        rel_tol: 1.0e-05
+      rotation_demand:
+        value: 0.123005
+        unit: rad
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 1.02505
+        unit: '1'
+        rel_tol: 1.0e-05
+      rack_stiffness:
+        value: 1914.44
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_joint_stiffness:
+        value: 52.5346
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_joint_stiffness:
+        value: 23.3333
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_end_stiffness:
+        value: 422.222
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      post_end_stiffness:
+        value: 350.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_moment_ratio:
+        value: 0.444152
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9410-V3
+  title: Heavy pallets on soft connectors
+  kind: hand_calculation
+  source: Hand calculation with the flexibilities of the joints added in series. Method of FEMA 460, appendix A.
+  inputs:
+    levels:
+    - weight: 120.0 kN
+      height: 2.0 m
+    - weight: 120.0 kN
+      height: 3.8 m
+    - weight: 120.0 kN
+      height: 5.6 m
+    connector_stiffness: 20.0 kN*m/rad
+    connections: 24
+    bases: 8
+    beam_inertia: 60.0 cm^4
+    beam_span: 2.7 m
+    post_inertia: 45.0 cm^4
+    first_level: 1.7 m
+    elastic_modulus: 200000.0 MPa
+    mass_share: 0.67
+    base_stiffness: 5.0 kN*m/rad
+  expect:
+    warnings:
+    - unstable
+    results:
+      second_order_ratio:
+        value: 2.8172
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load_factor:
+        value: 0.354963
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 3.8172
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 5.7614
+        unit: s
+        rel_tol: 1.0e-05
+      rack_stiffness:
+        value: 485.589
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_joint_stiffness:
+        value: 18.6047
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_joint_stiffness:
+        value: 4.88467
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_end_stiffness:
+        value: 266.667
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      post_end_stiffness:
+        value: 211.765
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_moment_ratio:
+        value: 0.262551
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9410-B1
+  title: One level, one bay
+  kind: boundary
+  source: Hand calculation with the flexibilities of the joints added in series. Method of FEMA 460, appendix A.
+  inputs:
+    levels:
+    - weight: 20.0 kN
+      height: 1.5 m
+    connector_stiffness: 80.0 kN*m/rad
+    connections: 4
+    bases: 4
+    beam_inertia: 60.0 cm^4
+    beam_span: 1.8 m
+    post_inertia: 45.0 cm^4
+    first_level: 1.2 m
+    elastic_modulus: 200000.0 MPa
+    mass_share: 0.67
+    spectral_acceleration: 0.9
+    damping_factor: 1.7
+    rotation_capacity: 0.2 rad
+  expect:
+    no_warnings: true
+    results:
+      second_order_ratio:
+        value: 0.0577703
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_load_factor:
+        value: 17.3099
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.05777
+        unit: '1'
+        rel_tol: 1.0e-05
+      period:
+        value: 0.483454
+        unit: s
+        rel_tol: 1.0e-05
+      displacement:
+        value: 67.2513
+        unit: mm
+        rel_tol: 1.0e-05
+      rotation_demand:
+        value: 0.0622697
+        unit: rad
+        rel_tol: 1.0e-05
+      rotation_use:
+        value: 0.311349
+        unit: '1'
+        rel_tol: 1.0e-05
+      rack_stiffness:
+        value: 519.298
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_joint_stiffness:
+        value: 66.6667
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_joint_stiffness:
+        value: 63.1579
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      beam_end_stiffness:
+        value: 400.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      post_end_stiffness:
+        value: 300.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-05
+      base_moment_ratio:
+        value: 0.947368
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9410-R1
+  title: Levels not in order
+  kind: reject
+  source: The second level is below the first.
+  inputs:
+    levels:
+    - weight: 20 kN
+      height: 3 m
+    - weight: 20 kN
+      height: 1.5 m
+    connector_stiffness: 80.0 kN*m/rad
+    connections: 4
+    bases: 4
+    beam_inertia: 60.0 cm^4
+    beam_span: 1.8 m
+    post_inertia: 45.0 cm^4
+    first_level: 1.2 m
+    elastic_modulus: 200000.0 MPa
+    mass_share: 0.67
+    spectral_acceleration: 0.9
+    damping_factor: 1.7
+    rotation_capacity: 0.2 rad
+  expect_error: invalid_value
+- id: G-9410-R2
+  title: Rotation check without an earthquake
+  kind: reject
+  source: No spectral acceleration.
+  inputs:
+    levels:
+    - weight: 20.0 kN
+      height: 1.5 m
+    connector_stiffness: 80.0 kN*m/rad
+    connections: 4
+    bases: 4
+    beam_inertia: 60.0 cm^4
+    beam_span: 1.8 m
+    post_inertia: 45.0 cm^4
+    first_level: 1.2 m
+    elastic_modulus: 200000.0 MPa
+    mass_share: 0.67
+    damping_factor: 1.7
+    rotation_capacity: 0.2 rad
+  expect_error: missing_input
