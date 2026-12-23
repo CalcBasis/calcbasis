@@ -3036,8 +3036,9 @@ MACHINE = {
             "bearing maker comes first."
         ),
         "formulas_latex": [
+            r"\theta_{g,p} = 5,\ 3,\ 1.5 \text{ or } 1 \text{ mrad}",
+            r"\theta_{b,p} = 1,\ 3.5 \ldots 4.7,\ 8.7 \text{ mrad or } \frac{s}{B}",
             r"\Delta a_p = \min\left( 0.02 \, a,\ \frac{h_w}{4} \right), \quad h_w = 2 m",
-            r"\theta_{b,p} = \frac{s}{B} \text{ (plain bearing)}",
             r"\varphi_p = 1^\circ \cdot \frac{L}{\max(20 d,\ 3.05 \text{ m})}",
             r"u = \max\left( \frac{\theta_g}{\theta_{g,p}},\ \frac{\theta_b}{\theta_{b,p}},\ \frac{\Delta a}{\Delta a_p},\ \frac{\varphi}{\varphi_p} \right)",
         ],
