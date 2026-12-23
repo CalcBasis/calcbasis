@@ -1,0 +1,233 @@
+calculation: mechanical/A-6401
+cases:
+- id: A-6401-V1
+  title: Plate 200 × 8 with run-off plates
+  kind: hand_calculation
+  source: 160 kN on 1600 mm² give 100 MPa.
+  inputs:
+    normal_force:
+      value: 160.0
+      unit: kN
+    shear_force:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    length:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    runoff_plates: 'yes'
+    weld_strength:
+      value: 145.0
+      unit: MPa
+    weld_shear_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.689655172
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_resistance:
+        value: 232.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6401-V2
+  title: Without run-off plates
+  kind: hand_calculation
+  source: l_w = 184 mm.
+  inputs:
+    normal_force:
+      value: 160.0
+      unit: kN
+    shear_force:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    length:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    runoff_plates: 'no'
+    weld_strength:
+      value: 145.0
+      unit: MPa
+    weld_shear_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 184.0
+        unit: mm
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: 108.695652
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6401-V3
+  title: Normal force, shear and moment
+  kind: hand_calculation
+  source: σ = 80 + 30 = 110 MPa, τ = 1.5·30 = 45 MPa.
+  inputs:
+    normal_force:
+      value: 128.0
+      unit: kN
+    shear_force:
+      value: 48.0
+      unit: kN
+    moment:
+      value: 1.6
+      unit: kN*m
+    length:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    runoff_plates: 'yes'
+    weld_strength:
+      value: 145.0
+      unit: MPa
+    weld_shear_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      normal_stress:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 45.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 134.814688
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.929756466
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6401-V4
+  title: Shear alone
+  kind: hand_calculation
+  source: 136 kN on 1600 mm² give 85 MPa. The combined stress 147.2 MPa is a little above 145 MPa.
+  inputs:
+    normal_force:
+      value: 0.0
+      unit: kN
+    shear_force:
+      value: 136.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    length:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    runoff_plates: 'yes'
+    weld_strength:
+      value: 145.0
+      unit: MPa
+    weld_shear_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      shear_stress:
+        value: 85.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.01534013
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6401-B1
+  title: Weld fully used
+  kind: boundary
+  source: 232 kN.
+  inputs:
+    normal_force:
+      value: 232.0
+      unit: kN
+    shear_force:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    length:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    runoff_plates: 'yes'
+    weld_strength:
+      value: 145.0
+      unit: MPa
+    weld_shear_strength:
+      value: 85.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6401-R1
+  title: Weld shorter than its two ends
+  kind: reject
+  source: 15 mm of 8 mm plate.
+  inputs:
+    normal_force:
+      value: 10.0
+      unit: kN
+    shear_force:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    length:
+      value: 15.0
+      unit: mm
+    thickness:
+      value: 8.0
+      unit: mm
+    runoff_plates: 'no'
+    weld_strength:
+      value: 145.0
+      unit: MPa
+    weld_shear_strength:
+      value: 85.0
+      unit: MPa
+  expect_error: invalid_value

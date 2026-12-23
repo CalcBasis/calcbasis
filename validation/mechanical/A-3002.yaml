@@ -1,0 +1,142 @@
+calculation: mechanical/A-3002
+cases:
+- id: A-3002-V1
+  title: 6061-T6 beam with λ_b = 1
+  kind: hand_calculation
+  source: 'η_b = 0.128: φ_b = 1.064 − √(1.064² − 1) = 0.7004.'
+  inputs:
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    critical_moment:
+      value: 20.0
+      unit: kN*m
+    modulus:
+      value: 100000.0
+      unit: mm**3
+    moment:
+      value: 10.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      relative_slenderness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      imperfection:
+        value: 0.128
+        unit: '1'
+        rel_tol: 1.0e-06
+      beam_factor:
+        value: 0.700549866
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance:
+        value: 14.0109973
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: A-3002-V2
+  title: 5083 beam
+  kind: hand_calculation
+  source: Root of (1 − φ)·(1 − φ·λ²) = η·φ with 0.25 and 0.30.
+  inputs:
+    hardening: strong
+    design_strength:
+      value: 90.0
+      unit: MPa
+    critical_moment:
+      value: 6.0
+      unit: kN*m
+    modulus:
+      value: 100000.0
+      unit: mm**3
+    moment:
+      value: 5.0
+      unit: kN*m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      beam_factor:
+        value: 0.50771299
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.09423152
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3002-V3
+  title: Slender beam nears the elastic moment
+  kind: hand_calculation
+  source: λ_b = 3.
+  inputs:
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    critical_moment:
+      value: 2.22222222222
+      unit: kN*m
+    modulus:
+      value: 100000.0
+      unit: mm**3
+    moment:
+      value: 1.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      beam_factor:
+        value: 0.104281043
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3002-B1
+  title: λ_b = 0.36
+  kind: boundary
+  source: 'No reduction yet: M_cr = 20/0.36² kN·m.'
+  inputs:
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    critical_moment:
+      value: 154.320987654
+      unit: kN*m
+    modulus:
+      value: 100000.0
+      unit: mm**3
+    moment:
+      value: 20.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3002-R1
+  title: Critical moment of zero
+  kind: reject
+  source: M_cr = 0.
+  inputs:
+    hardening: weak
+    design_strength:
+      value: 200.0
+      unit: MPa
+    critical_moment:
+      value: 0.0
+      unit: kN*m
+    modulus:
+      value: 100000.0
+      unit: mm**3
+    moment:
+      value: 20.0
+      unit: kN*m
+  expect_error: out_of_scope

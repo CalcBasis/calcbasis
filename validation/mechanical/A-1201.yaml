@@ -1,0 +1,121 @@
+calculation: mechanical/A-1201
+cases:
+- id: A-1201-V1
+  title: 6061-T6
+  kind: published
+  source: 'GB 50429-2007, table 3.3.1: 0.50.'
+  inputs:
+    alloy: 6061_6063_T5_T6
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    tensile_strength:
+      value: 265.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      haz_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      haz_proof_strength:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      haz_tensile_strength:
+        value: 132.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_loss:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: A-1201-V2
+  title: 5083-H112
+  kind: published
+  source: 'GB 50429-2007, table 3.3.1: 0.80.'
+  inputs:
+    alloy: 5083_H112
+    tensile_strength:
+      value: 275.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      haz_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      haz_tensile_strength:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1201-V3
+  title: 3004-H36 roof sheet
+  kind: published
+  source: 'GB 50429-2007, table 3.3.1: 0.20.'
+  inputs:
+    alloy: 3004_H34_H36
+  expect:
+    no_warnings: true
+    results:
+      haz_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_loss:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: A-1201-B1
+  title: Annealed 5083 loses nothing
+  kind: boundary
+  source: 'GB 50429-2007, table 3.3.1: 1.00.'
+  inputs:
+    alloy: 5083_O_F
+    proof_strength:
+      value: 110.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      haz_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_loss:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      haz_proof_strength:
+        value: 110.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1201-B2
+  title: Exactly 3 days after welding
+  kind: boundary
+  source: The rule asks for more than 3 days.
+  inputs:
+    alloy: 6061_6063_T5_T6
+    storage_time:
+      value: 3.0
+      unit: day
+    storage_temperature:
+      value: 20.0
+      unit: degC
+  expect:
+    warnings:
+    - ageing_too_short
+    results:
+      haz_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1201-R1
+  title: Alloy that the table does not hold
+  kind: reject
+  source: 7020-T6 is not in table 3.3.1.
+  inputs:
+    alloy: 7020_T6
+  expect_error: invalid_value

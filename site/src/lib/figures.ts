@@ -10,6 +10,8 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
@@ -29,6 +31,81 @@ export interface FigureSpec { figure: FigureName; title: string; labels: Record<
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
 const joint = 'Section through the joint. Symbols match the input and output tables.';
 export const FIGURES: Record<string, FigureSpec> = {
+  'mechanical/A-1003': {
+    figure: 'column-buckling', title: 'Buckling length of a member',
+    labels: { Le: 'l_0' },
+    caption: 'The slenderness is the buckling length over the radius of gyration of the section.',
+  },
+  'mechanical/A-1202': {
+    figure: 'alu-haz', title: 'Soft zone next to a fillet weld',
+    labels: { b: 'b_haz', t1: 't_1', t2: 't_2', e: 'e' },
+    caption: 'The hatched metal has lost strength. The width counts from the face of the upright plate, not from the edge of the weld.',
+  },
+  'mechanical/A-1501': {
+    figure: 'alu-plates', title: 'Width and thickness of a plate',
+    labels: { b: 'b', t: 't' },
+    caption: 'On the left an outstand held along one edge, on the right a wall held along both edges. The corners do not count in the width.',
+  },
+  'mechanical/A-1502': {
+    figure: 'pipe-section', title: 'Section of the tube',
+    labels: { D: 'D', t: 't' },
+    caption: 'The outside diameter counts.',
+  },
+  'mechanical/A-1601': {
+    figure: 'alu-plates', title: 'Plates that can buckle locally',
+    labels: { b: 'b', t: 't' },
+    caption: 'On the left an outstand held along one edge, on the right a wall held along both edges. The effective thickness replaces t in the part under compression.',
+  },
+  'mechanical/A-1602': {
+    figure: 'alu-plate-stress', title: 'Stress over the width of a web in bending',
+    labels: { b: 'b', hi: 'σ_max', lo: 'σ_min', t: 't' },
+    caption: 'Compression counts as positive. Here the lower edge is in tension, so the stress ratio is negative.',
+  },
+  'mechanical/A-2102': {
+    figure: 'column-buckling', title: 'Column in axial compression',
+    labels: { Le: 'l_0x', N: 'N' },
+    caption: 'The buckling length is the distance between the points where the buckled shape has no curvature. It can differ for the two axes of the section.',
+  },
+  'mechanical/A-2103': {
+    figure: 'alu-channel', title: 'Centroid and shear centre of a channel',
+    labels: { y0: 'y_0', far: 'y_max', near: 'y_min' },
+    caption: 'The force acts at the centroid O. The section twists about the shear centre S, which lies outside the web. The y-axis is the axis of symmetry.',
+  },
+  'mechanical/A-3003': {
+    figure: 'alu-load-height', title: 'Height of the load',
+    labels: { e: 'e_a' },
+    caption: 'S is the shear centre. The load on the top flange points at it, so the distance counts as negative. The load hung below points away from it and counts as positive.',
+  },
+  'mechanical/A-3004': {
+    figure: 'beam-ltb', title: 'Free length of the flange in compression',
+    labels: { Lb: 'l' },
+    caption: 'Seen from above. The supports of the beam and all side supports count as points that hold the flange.',
+  },
+  'mechanical/A-3401': {
+    figure: 'built-up-beam', title: 'Shear in the web',
+    labels: { V: 'V', Q: 'S' },
+    caption: 'S is the first moment of the area above the neutral axis. The shear stress is largest there.',
+  },
+  'mechanical/A-6001': {
+    figure: 'lap-shear', title: 'Bolt or rivet in shear',
+    labels: { F: 'N_v', d: 'd', t: 't_s' },
+    caption: 'With one shear plane the thinner of the two parts counts for bearing.',
+  },
+  'mechanical/A-6401': {
+    figure: 'butt-weld', title: 'Forces on the butt weld',
+    labels: { t: 't', L: 'L', N: 'N', V: 'V', M: 'M' },
+    caption: 'The soft zones lie on both sides of the weld and need a check of their own.',
+  },
+  'mechanical/A-6402': {
+    figure: 'fillet-section', title: 'Section of the fillet weld',
+    labels: { leg: 'h_f' },
+    caption: 'The code takes the throat as 0.7 times the leg.',
+  },
+  'mechanical/A-6403': {
+    figure: 'alu-haz', title: 'Where the soft metal can break',
+    labels: { leg: 'h_f', t1: 't', N: 'N' },
+    caption: 'The dashed line 1 is the section through the plate at the weld toe. Line 2 is the leg face where the weld joins the plate.',
+  },
   'mechanical/D-1001': {
     figure: 'humidity-chart', title: 'State of humid air',
     labels: { t: 't', tw: 't_w', td: 't_d', W: 'W' },
