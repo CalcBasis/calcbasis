@@ -945,6 +945,255 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-1201": {
+        "group": "load-basis",
+        "slug": "l-1201-asce-floor-live-loads",
+        "guidance": (
+            "Use this to get the least uniform and concentrated floor live load of a room in a US project. "
+            "Then reduce it for the influence area with L-1205. Roof live loads are in L-1208. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-1203": {
+        "group": "load-basis",
+        "slug": "l-1203-floor-live-loads",
+        "guidance": (
+            "Use this to pick the floor live load of a building in China. Choose the use of the room; for "
+            "car parks and fire lanes also give the slab system and its short span. Then reduce the load for "
+            "beams and columns with mechanical/L-1207. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2106": {
+        "group": "wind-asce",
+        "slug": "l-2106-asce-low-rise-pressures",
+        "guidance": (
+            "Use this for the frame of a building up to 60 ft high to get the wind pressure on each zone of "
+            "walls and roof. Take the velocity pressure at mean roof height from L-2007. For total shear, "
+            "uplift and torsion use L-2110. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2110": {
+        "group": "wind-asce",
+        "slug": "l-2110-asce-low-rise-forces",
+        "guidance": (
+            "Use this to get the total wind shear, uplift and torsional moment of a low-rise gable or flat "
+            "roof building in one call. Take the velocity pressure at mean roof height from L-2007. The "
+            "pressures of single zones are in L-2106. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2302": {
+        "group": "wind-asce",
+        "slug": "l-2302-asce-chimney-tank-force",
+        "guidance": (
+            "Use this for the wind force on a chimney, tank, stack or rooftop unit in a US project. Take the "
+            "velocity pressure from L-2007 and the gust factor from L-2008 or L-2009. Split tall structures "
+            "into parts and give the area of each part. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-2303": {
+        "group": "wind-asce",
+        "slug": "l-2303-asce-open-sign-lattice",
+        "guidance": (
+            "Use this for the wind force on an open sign or a single plane lattice frame in a US project. "
+            "For signs with less than 30 % openings use L-2301, and for trussed towers L-2304. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-4101": {
+        "group": "wind-gb",
+        "slug": "l-4101-open-roof-shape-coefficients",
+        "guidance": (
+            "Use this for sheds, canopies, petrol station roofs, domes, stay cables and fences in China. "
+            "Open roofs feel pressure and suction in turn, so check both signs. Multiply the coefficient by "
+            "the pressure in mechanical/L-4005. Enclosed buildings are in mechanical/L-4102. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-4102": {
+        "group": "wind-gb",
+        "slug": "l-4102-enclosed-roof-shape-coefficients",
+        "guidance": (
+            "Use this for factory halls and houses in China with walls on all sides. Choose the roof type "
+            "and give the slope or the rise of the arch. A windward slope near 30 degrees can go either way, "
+            "so check both signs. For purlins and cladding use mechanical/L-4006. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4103": {
+        "group": "wind-gb",
+        "slug": "l-4103-tall-building-shape-coefficients",
+        "guidance": (
+            "Use this for the wind on tall buildings in China by the shape of the plan. The overall "
+            "coefficient gives the total force, the face values give the pressure on each side. For all "
+            "storeys of a rectangular building in one run use mechanical/L-4211. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4104": {
+        "group": "wind-gb",
+        "slug": "l-4104-circular-section-shape-coefficients",
+        "guidance": (
+            "Use this for stacks, silos, tanks, poles and overhead pipes in China. Give the ribs or ladders "
+            "as roughness, because they can double the coefficient. The local value at an angle is for ring "
+            "bending of the shell. Check vortex shedding with mechanical/L-4205. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4105": {
+        "group": "wind-gb",
+        "slug": "l-4105-truss-tower-shape-coefficients",
+        "guidance": (
+            "Use this for roof trusses, pipe bridges, signs and lattice towers in China. Measure the net "
+            "area of the members of one face and the area inside the outline. Tubes catch less wind than "
+            "angles. Transmission and TV towers follow GB 50135, see mechanical/L-4210. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/L-5201": {
+        "group": "load-basis",
+        "slug": "l-5201-china-city-climate-loads",
+        "guidance": (
+            "Use this first for any building in China to look up the wind pressure, snow pressure and air "
+            "temperature of the city. Give the city in Chinese as the code prints it. Carry the wind "
+            "pressure to mechanical/L-4005, the snow pressure to mechanical/L-5202 and the temperatures to "
+            "mechanical/L-5402. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6003": {
+        "group": "seismic-asce",
+        "slug": "l-6003-asce-site-coefficients",
+        "guidance": (
+            "Use this to turn the mapped accelerations and the site class into the design values S_DS and "
+            "S_D1. It replaces L-6004 when you do not have the site coefficients. The site class comes from "
+            "L-6001. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6101": {
+        "group": "seismic-asce",
+        "slug": "l-6101-asce-system-factors",
+        "guidance": (
+            "Use this to look up R, the overstrength factor and C_d of a building system before the base "
+            "shear in L-6104 or the full lateral force set in L-6112, and to check whether the system and "
+            "height are allowed. Tanks, stacks and racks are in L-6401. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6112": {
+        "group": "seismic-asce",
+        "slug": "l-6112-equivalent-lateral-force-complete",
+        "guidance": (
+            "Use this for the whole equivalent lateral force procedure in one run, from S_DS, S_D1 and a "
+            "storey table to shears, drifts and the P-delta check. Read R, C_d and the allowable drift from "
+            "the tables of the standard. The single steps are in mechanical/L-6103, L-6104, L-6106, L-6109 "
+            "and L-6110. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6214": {
+        "group": "seismic-asce",
+        "slug": "l-6214-modal-analysis-procedure",
+        "guidance": (
+            "Use this when the equivalent lateral force procedure is not permitted or too heavy, for example "
+            "for tall frames with an even plan. The results already contain the factor that lifts the base "
+            "shear to 85 percent of the static value. The static procedure is in mechanical/L-6112. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/L-6305": {
+        "group": "seismic-asce",
+        "slug": "l-6305-asce-equipment-factors",
+        "guidance": (
+            "Use this for equipment, piping, ducts and cable trays to look up a_p and R_p. Give S_DS and the "
+            "height ratio as well to get the seismic force at once. For shallow anchors use L-6301. "
+            "Partitions and ceilings are in L-6306. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6306": {
+        "group": "seismic-asce",
+        "slug": "l-6306-asce-architectural-factors",
+        "guidance": (
+            "Use this for partitions, parapets, cladding, ceilings and signs to look up a_p and R_p. Give "
+            "S_DS and the height ratio as well to get the seismic force at once. Equipment and piping are in "
+            "L-6305. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-6401": {
+        "group": "seismic-asce",
+        "slug": "l-6401-asce-nonbuilding-factors",
+        "guidance": (
+            "Use this to look up R, the overstrength factor and C_d of a tank, vessel, stack, tower, rack or "
+            "sign before the base shear in L-6402. Building systems are in L-6101. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-7113": {
+        "group": "seismic-eurocode",
+        "slug": "l-7113-modal-response-spectrum",
+        "guidance": (
+            "Use this for buildings in Europe whose period is too long for the lateral force method or that "
+            "are irregular over the height. Leave out modes_used to combine all modes. Multiply the results "
+            "by the torsion factor of mechanical/L-7106. The simpler method is in mechanical/L-7116. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/L-7114": {
+        "group": "seismic-eurocode",
+        "slug": "l-7114-pushover-target-displacement",
+        "guidance": (
+            "Use this after a pushover analysis to find how far the building moves in the design earthquake. "
+            "Give the curve up to about 1.5 times the expected displacement and run it for both lateral load "
+            "patterns. Then check the member rotations of your model at that displacement. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/L-7116": {
+        "group": "seismic-eurocode",
+        "slug": "l-7116-lateral-force-complete",
+        "guidance": (
+            "Use this for regular buildings in Europe when you want the lateral force method in one run: "
+            "from ground type and storey table to forces, shears, drifts and both checks. The single steps "
+            "are in mechanical/L-7104, L-7105, L-7110 and L-7111. Above the period limit use "
+            "mechanical/L-7113. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-8001": {
+        "group": "seismic-gb",
+        "slug": "l-8001-china-town-seismic-intensity",
+        "guidance": (
+            "Use this first for any seismic design in China to look up the intensity, the design basic "
+            "acceleration and the earthquake group of the town. If you do not know the exact name, pass a "
+            "part of it, and the reply lists the towns that contain it. Add the site class to get the "
+            "characteristic period as well. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-8110": {
+        "group": "seismic-gb",
+        "slug": "l-8110-elastoplastic-drift",
+        "guidance": (
+            "Use this to check that a concrete frame in China does not collapse in the rare earthquake. Get "
+            "the shear capacity of every storey from the actual reinforcement and characteristic strengths. "
+            "A storey much weaker than its neighbours gets up to 1.5 times the drift. The elastic check in "
+            "the frequent earthquake is in mechanical/L-8113. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-8113": {
+        "group": "seismic-gb",
+        "slug": "l-8113-modal-response-spectrum",
+        "guidance": (
+            "Use this for buildings above 40 m or with uneven stiffness in China, where the base shear "
+            "method no longer applies. Leave out modes_used to combine all modes. The storey values are in "
+            "the message storey_values. For regular low buildings mechanical/L-8115 is enough. It is part of "
+            "the hosted service."
+        ),
+    },
+    "mechanical/L-8116": {
+        "group": "seismic-gb",
+        "slug": "l-8116-seismic-grade",
+        "guidance": (
+            "Use this at the start of a design in China to find the seismic grade that sets the detailing. "
+            "Grade 1 is the strictest. Give the local intensity; the step up for key buildings is made for "
+            "you. Close to a height limit decide the grade with the regularity and the ground. It is part of "
+            "the hosted service."
+        ),
+    },
     "mechanical/L-3101": {
         "group": "wind-eurocode",
         "slug": "l-3101-building-wall-pressure",
