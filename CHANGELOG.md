@@ -16,6 +16,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-23
 
+- **Engine** · Inputs with more than 200 choices, such as the cities of a code, are described with the first 12 and the total. A name that is not in the list returns the closest ones.
 - `mechanical/G-1315` 1.0.0 · added · First release.
 - `mechanical/G-4608` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-5405` 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))
@@ -173,6 +174,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-1007` 1.0.0 · added · First release.
 - `mechanical/M-1008` 1.0.0 · added · First release.
 - `mechanical/M-1012` 1.0.0 · added · First release.
+- `mechanical/M-1103` 1.0.0 · added · First release.
+- `mechanical/M-1104` 1.0.0 · added · First release.
+- `mechanical/M-1105` 1.0.0 · added · First release.
+- `mechanical/M-1116` 1.0.0 · added · First release.
+- `mechanical/M-1117` 1.0.0 · added · First release.
 - `mechanical/M-1207` 1.0.0 · added · First release.
 - `mechanical/M-1310` 1.0.0 · added · First release.
 - `mechanical/M-2019` 1.0.0 · added · First release.
@@ -196,10 +202,16 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-3013` 1.0.0 · added · First release.
 - `mechanical/M-3014` 1.0.0 · added · First release.
 - `mechanical/M-3015` 1.0.0 · added · First release.
+- `mechanical/M-3112` 1.0.0 · added · First release.
+- `mechanical/M-3115` 1.0.0 · added · First release.
 - `mechanical/M-3213` 1.0.0 · added · First release.
 - `mechanical/M-3309` 1.0.0 · added · First release.
+- `mechanical/M-3310` 1.0.0 · added · First release.
+- `mechanical/M-3311` 1.0.0 · added · First release.
+- `mechanical/M-3312` 1.0.0 · added · First release.
 - `mechanical/M-3315` 1.0.0 · added · First release.
 - `mechanical/M-3316` 1.0.0 · added · First release.
+- `mechanical/M-3402` 1.0.0 · added · First release.
 - `mechanical/M-3408` 1.0.0 · added · First release.
 - `mechanical/M-4022` 1.0.0 · added · First release.
 - `mechanical/M-4023` 1.0.0 · added · First release.
@@ -212,6 +224,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-4212` 1.0.0 · added · First release.
 - `mechanical/M-4213` 1.0.0 · added · First release.
 - `mechanical/M-4214` 1.0.0 · added · First release.
+- `mechanical/M-4401` 1.0.0 · added · First release.
 - `mechanical/M-4611` 1.0.0 · added · First release.
 - `mechanical/M-5002` 1.0.0 · added · First release.
 - `mechanical/M-5003` 1.0.0 · added · First release.
@@ -228,9 +241,14 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-6201` 1.0.0 · added · First release.
 - `mechanical/M-6205` 1.0.0 · added · First release.
 - `mechanical/M-6301` 1.0.0 · added · First release.
+- `mechanical/M-6315` 1.0.0 · added · First release.
+- `mechanical/M-6409` 1.0.0 · added · First release.
+- `mechanical/M-6410` 1.0.0 · added · First release.
+- `mechanical/M-6411` 1.0.0 · added · First release.
 - `mechanical/M-7007` 1.0.0 · added · First release.
 - `mechanical/M-8012` 1.0.0 · added · First release.
 - `mechanical/M-8201` 1.0.0 · added · First release.
+- `mechanical/M-8206` 1.0.0 · added · First release.
 - `mechanical/S-2104` 1.0.0 · added · First release.
 - `mechanical/S-2105` 1.0.0 · added · First release.
 - `mechanical/S-2205` 1.0.0 · added · First release.

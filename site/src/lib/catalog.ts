@@ -13,7 +13,7 @@ export interface Range {
 export interface Param {
   name: string; description: string; kind?: 'quantity' | 'choice' | 'table'; required?: boolean;
   symbol?: string; symbol_latex?: string; unit?: string; range?: Range; default?: unknown;
-  choices?: string[]; row_fields?: Param[]; min_rows?: number; max_rows?: number;
+  choices?: string[]; choices_total?: number; row_fields?: Param[]; min_rows?: number; max_rows?: number;
 }
 export interface Source { title: string; publisher?: string; year?: number; url?: string; license_status: string; note?: string }
 export interface Check { id: string; severity: 'hard' | 'soft'; description: string; hint?: string }

@@ -390,3 +390,34 @@ def test_all_input_problems_are_reported_at_once(reg):
     with pytest.raises(CalcError) as exc:
         run("test/rect", {"width": [1, 2], "height": "5 mm"}, registry=reg)
     assert "problems" not in exc.value.details
+
+
+def test_long_choice_lists_are_shortened_and_suggest_close_names():
+    cities = tuple(f"Town {i:03d}" for i in range(300)) + ("North Harbour", "South Harbour")
+    calc = dataclasses.replace(
+        _rect(),
+        inputs=(Param("city", "City.", kind="choice", choices=cities),),
+        checks=(),
+        formula=lambda v, ctx: {"area": 1.0},
+    )
+    registry = Registry()
+    registry.register(calc)
+    described = calc.inputs[0].to_dict()
+    assert described["choices"] == list(cities[:12])
+    assert described["choices_total"] == 302
+    assert run("test/rect", {"city": "South Harbour"}, registry=registry)["results"]["area"]["value"] == 1.0
+    for given, first in (
+        ("Harbour", "North Harbour"),
+        ("Harbour South", "South Harbour"),
+        ("Sout Harbor", "South Harbour"),
+    ):
+        with pytest.raises(CalcError) as exc:
+            run("test/rect", {"city": given}, registry=registry)
+        assert exc.value.code == "invalid_value"
+        assert exc.value.details["closest"][0] == first
+        assert "Town 200" not in str(exc.value)
+    for given in (5, "", "zzz"):
+        with pytest.raises(CalcError) as exc:
+            run("test/rect", {"city": given}, registry=registry)
+        assert exc.value.details["closest"] == []
+        assert "Examples: Town 000" in str(exc.value)
