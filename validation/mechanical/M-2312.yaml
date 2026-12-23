@@ -1,0 +1,680 @@
+calculation: mechanical/M-2312
+cases:
+- id: M-2312-X1
+  title: Straight-sided spline 6 × 28 × 32
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 7
+      unit: mm
+    teeth:
+      value: 6
+      unit: '1'
+    major_diameter:
+      value: 32
+      unit: mm
+    minor_diameter:
+      value: 28
+      unit: mm
+    fillet_radius:
+      value: 0.3
+      unit: mm
+    torque:
+      value: 200.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 70260.5956
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 2078.78219
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 21.9580127
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 29.0855971
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 2.07345683
+        unit: '1'
+        rel_tol: 0.005
+      max_stress:
+        value: 96.210176
+        unit: MPa
+        rel_tol: 0.005
+      twist_rate:
+        value: 2.03868822
+        unit: deg/m
+        rel_tol: 0.003
+- id: M-2312-X2
+  title: Straight-sided spline with deep teeth and a large fillet
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 15.6
+      unit: mm
+    teeth:
+      value: 8
+      unit: '1'
+    major_diameter:
+      value: 100
+      unit: mm
+    minor_diameter:
+      value: 82.8
+      unit: mm
+    fillet_radius:
+      value: 2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 5392529.9
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 66141.853
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 69.5796365
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 86.0890999
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 1.6851732
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-X3
+  title: Hollow straight-sided spline
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 9
+      unit: mm
+    teeth:
+      value: 6
+      unit: '1'
+    major_diameter:
+      value: 60
+      unit: mm
+    minor_diameter:
+      value: 46
+      unit: mm
+    fillet_radius:
+      value: 1
+      unit: mm
+    bore:
+      value: 30
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 425070.982
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 9063.24243
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 35.8716403
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 47.6140621
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 1.72724273
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-X4
+  title: Hollow spline with a small fillet
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 16
+      unit: mm
+    teeth:
+      value: 8
+      unit: '1'
+    major_diameter:
+      value: 112
+      unit: mm
+    minor_diameter:
+      value: 102
+      unit: mm
+    fillet_radius:
+      value: 0.5
+      unit: mm
+    bore:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 10224727.4
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 76458.19
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 73.0238468
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 104.027184
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 2.39895506
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-X5
+  title: Hollow involute spline with 22 teeth
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: involute
+    module:
+      value: 2
+      unit: mm
+    pressure_angle:
+      value: 30
+      unit: deg
+    tooth_thickness:
+      value: 4.0
+      unit: mm
+    teeth:
+      value: 22
+      unit: '1'
+    major_diameter:
+      value: 47.6
+      unit: mm
+    minor_diameter:
+      value: 43.6
+      unit: mm
+    fillet_radius:
+      value: 0.4
+      unit: mm
+    bore:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 369154.372
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 8371.41063
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 34.9346383
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 44.4965541
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 1.8579026
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-X6
+  title: Involute spline whose root lies below the base circle
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: involute
+    module:
+      value: 1
+      unit: mm
+    pressure_angle:
+      value: 30
+      unit: deg
+    tooth_thickness:
+      value: 1.57079632679
+      unit: mm
+    teeth:
+      value: 10
+      unit: '1'
+    major_diameter:
+      value: 11
+      unit: mm
+    minor_diameter:
+      value: 7.6
+      unit: mm
+    fillet_radius:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 465.14953
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 56.6277049
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 6.60692977
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 8.29656219
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 1.52209481
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-X7
+  title: Involute spline with 20° pressure angle
+  kind: cross_check
+  source: Own finite element model of one half tooth (six-node triangles, about 10 000 of them, separate geometry
+    and program). Agreement within 0.5 %.
+  inputs:
+    profile: involute
+    module:
+      value: 2.5
+      unit: mm
+    pressure_angle:
+      value: 20
+      unit: deg
+    tooth_thickness:
+      value: 3.6
+      unit: mm
+    teeth:
+      value: 19
+      unit: '1'
+    major_diameter:
+      value: 50
+      unit: mm
+    minor_diameter:
+      value: 41
+      unit: mm
+    fillet_radius:
+      value: 0.6
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 306069.727
+        unit: mm**4
+        rel_tol: 0.003
+      torsion_modulus:
+        value: 7701.74631
+        unit: mm**3
+        rel_tol: 0.005
+      strength_diameter:
+        value: 33.9771103
+        unit: mm
+        rel_tol: 0.002
+      stiffness_diameter:
+        value: 42.0199102
+        unit: mm
+        rel_tol: 0.001
+      stress_factor:
+        value: 1.75708289
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-R1
+  title: Teeth lower than the fillet
+  kind: reject
+  source: A fillet of 0.05 mm does not fit on a flank of 0.0005 mm.
+  inputs:
+    profile: straight_sided
+    teeth:
+      value: 12
+      unit: '1'
+    tooth_width:
+      value: 6
+      unit: mm
+    major_diameter:
+      value: 50.001
+      unit: mm
+    minor_diameter:
+      value: 50
+      unit: mm
+    fillet_radius:
+      value: 0.05
+      unit: mm
+  expect_error: invalid_value
+- id: M-2312-H1
+  title: Area of a spline with deep teeth
+  kind: hand_calculation
+  source: Root circle, eight strips up to the tip circle and sixteen fillet corners, with circle sectors and triangles.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 15.6
+      unit: mm
+    teeth:
+      value: 8
+      unit: '1'
+    major_diameter:
+      value: 100
+      unit: mm
+    minor_diameter:
+      value: 82.8
+      unit: mm
+    fillet_radius:
+      value: 2
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 6471.31553
+        unit: mm**2
+        rel_tol: 0.001
+- id: M-2312-H2
+  title: A small bore in the same spline
+  kind: hand_calculation
+  source: A bore of 30 mm is so far from the teeth that it only takes away its own π·30⁴/32 from the solid shaft
+    (case X2), and the stress factor of the root stays the same.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 15.6
+      unit: mm
+    teeth:
+      value: 8
+      unit: '1'
+    major_diameter:
+      value: 100
+      unit: mm
+    minor_diameter:
+      value: 82.8
+      unit: mm
+    fillet_radius:
+      value: 2
+      unit: mm
+    bore:
+      value: 30
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 5313008.34
+        unit: mm**4
+        rel_tol: 0.003
+      stress_factor:
+        value: 1.68092031
+        unit: '1'
+        rel_tol: 0.005
+- id: M-2312-H3
+  title: Torque above the allowable stress
+  kind: hand_calculation
+  source: T_allow = 80 MPa × W_t of case X1.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 7
+      unit: mm
+    teeth:
+      value: 6
+      unit: '1'
+    major_diameter:
+      value: 32
+      unit: mm
+    minor_diameter:
+      value: 28
+      unit: mm
+    fillet_radius:
+      value: 0.3
+      unit: mm
+    torque:
+      value: 200
+      unit: N*m
+    allowable_stress:
+      value: 80
+      unit: MPa
+  expect:
+    warnings:
+    - stress_high
+    results:
+      torque_capacity:
+        value: 166.302575
+        unit: N*m
+        rel_tol: 0.005
+      max_stress:
+        value: 96.210176
+        unit: MPa
+        rel_tol: 0.005
+- id: M-2312-B1
+  title: 'Very low teeth: nearly a round shaft'
+  kind: boundary
+  source: Teeth of 0.2 mm on 50 mm. The torsion constant lies between the round shafts of 50 and 50.4 mm, here checked
+    against the middle.
+  inputs:
+    profile: straight_sided
+    teeth:
+      value: 12
+      unit: '1'
+    tooth_width:
+      value: 6
+      unit: mm
+    major_diameter:
+      value: 50.4
+      unit: mm
+    minor_diameter:
+      value: 50
+      unit: mm
+    fillet_radius:
+      value: 0.05
+      unit: mm
+    bore:
+      value: 20
+      unit: mm
+    torque:
+      value: 1000
+      unit: N*m
+    allowable_stress:
+      value: 100
+      unit: MPa
+  expect:
+    results:
+      stiffness_diameter:
+        value: 50.15
+        unit: mm
+        rel_tol: 0.003
+- id: M-2312-B2
+  title: Only the geometry
+  kind: boundary
+  source: Without a torque there is no stress and no twist, only the section values of case X1.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 7
+      unit: mm
+    teeth:
+      value: 6
+      unit: '1'
+    major_diameter:
+      value: 32
+      unit: mm
+    minor_diameter:
+      value: 28
+      unit: mm
+    fillet_radius:
+      value: 0.3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_modulus:
+        value: 2078.78219
+        unit: mm**3
+        rel_tol: 0.005
+- id: M-2312-B3
+  title: Bore at the limit of 0.9 times the minor diameter
+  kind: boundary
+  source: For a thin ring the stiffness comes close to that of the ring with the minor diameter, and the teeth add
+    a little.
+  inputs:
+    profile: straight_sided
+    teeth:
+      value: 16
+      unit: '1'
+    tooth_width:
+      value: 4
+      unit: mm
+    major_diameter:
+      value: 50.4
+      unit: mm
+    minor_diameter:
+      value: 50
+      unit: mm
+    fillet_radius:
+      value: 0.1
+      unit: mm
+    bore:
+      value: 45
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 211014.397
+        unit: mm**4
+        rel_tol: 0.05
+- id: M-2312-R2
+  title: Fillets that meet
+  kind: reject
+  source: With 31 teeth and 37.5° the spaces are too narrow for a radius of 0.8 mm.
+  inputs:
+    profile: involute
+    module:
+      value: 3
+      unit: mm
+    pressure_angle:
+      value: 37.5
+      unit: deg
+    tooth_thickness:
+      value: 5.2
+      unit: mm
+    teeth:
+      value: 31
+      unit: '1'
+    major_diameter:
+      value: 96
+      unit: mm
+    minor_diameter:
+      value: 86.5
+      unit: mm
+    fillet_radius:
+      value: 0.8
+      unit: mm
+    bore:
+      value: 70
+      unit: mm
+  expect_error: invalid_value
+- id: M-2312-R3
+  title: Sharp corner
+  kind: reject
+  source: A radius of 0.01 mm on 28 mm has no useful elastic stress.
+  inputs:
+    profile: straight_sided
+    tooth_width:
+      value: 7
+      unit: mm
+    teeth:
+      value: 6
+      unit: '1'
+    major_diameter:
+      value: 32
+      unit: mm
+    minor_diameter:
+      value: 28
+      unit: mm
+    fillet_radius:
+      value: 0.01
+      unit: mm
+  expect_error: out_of_scope
+- id: M-2312-R4
+  title: Straight-sided spline without its tooth width
+  kind: reject
+  source: The width is missing.
+  inputs:
+    profile: straight_sided
+    teeth:
+      value: 6
+      unit: '1'
+    major_diameter:
+      value: 32
+      unit: mm
+    minor_diameter:
+      value: 28
+      unit: mm
+    fillet_radius:
+      value: 0.3
+      unit: mm
+  expect_error: missing_input
+- id: M-2312-R5
+  title: Bore too close to the root
+  kind: reject
+  source: 47 of 50 mm.
+  inputs:
+    profile: straight_sided
+    teeth:
+      value: 12
+      unit: '1'
+    tooth_width:
+      value: 6
+      unit: mm
+    major_diameter:
+      value: 50.4
+      unit: mm
+    minor_diameter:
+      value: 50
+      unit: mm
+    fillet_radius:
+      value: 0.05
+      unit: mm
+    bore:
+      value: 47
+      unit: mm
+    torque:
+      value: 1000
+      unit: N*m
+    allowable_stress:
+      value: 100
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,143 @@
+calculation: mechanical/A-9004
+cases:
+- id: A-9004-V1
+  title: Inner support 50 mm, upright webs
+  kind: hand_calculation
+  source: 0.12·√(130·70000)·(0.5 + 1)·3.4 = 1846 N.
+  inputs:
+    support: inner
+    reaction:
+      value: 2.0
+      unit: kN
+    webs: 2
+    thickness:
+      value: 1.0
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 90.0
+      unit: deg
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_resistance:
+        value: 1.84617182
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.541661392
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9004-V2
+  title: End support, webs at 60°
+  kind: hand_calculation
+  source: Only 10 mm of the 50 mm count.
+  inputs:
+    support: end
+    reaction:
+      value: 0.5
+      unit: kN
+    webs: 2
+    thickness:
+      value: 0.9
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_resistance:
+        value: 0.405092816
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9004-B1
+  title: Flattest web and shortest support
+  kind: boundary
+  source: 45° and 10 mm.
+  inputs:
+    support: inner
+    reaction:
+      value: 0.1
+      unit: kN
+    webs: 1
+    thickness:
+      value: 1.0
+      unit: mm
+    bearing_length:
+      value: 10.0
+      unit: mm
+    web_angle:
+      value: 45.0
+      unit: deg
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      web_resistance:
+        value: 0.908648134
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9004-R1
+  title: Flat web
+  kind: reject
+  source: 40°.
+  inputs:
+    support: inner
+    reaction:
+      value: 0.1
+      unit: kN
+    webs: 1
+    thickness:
+      value: 1.0
+      unit: mm
+    bearing_length:
+      value: 50.0
+      unit: mm
+    web_angle:
+      value: 40.0
+      unit: deg
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: A-9004-R2
+  title: Very long support
+  kind: reject
+  source: 250 mm.
+  inputs:
+    support: inner
+    reaction:
+      value: 0.1
+      unit: kN
+    webs: 1
+    thickness:
+      value: 1.0
+      unit: mm
+    bearing_length:
+      value: 250.0
+      unit: mm
+    web_angle:
+      value: 60.0
+      unit: deg
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect_error: out_of_scope

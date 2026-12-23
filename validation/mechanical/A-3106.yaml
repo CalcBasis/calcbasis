@@ -1,0 +1,184 @@
+calculation: mechanical/A-3106
+cases:
+- id: A-3106-V1
+  title: Span of a box girder
+  kind: hand_calculation
+  source: 'κ = 0.1: 1/(1 + 0.064) = 0.93985; edge 1.25·0.73985 = 0.92481.'
+  inputs:
+    region: sagging
+    flange_width:
+      value: 800.0
+      unit: mm
+    effective_length:
+      value: 8000.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_lag_parameter:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.939849624
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 751.879699
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_stress_ratio:
+        value: 0.92481203
+        unit: '1'
+        rel_tol: 1.0e-06
+      negligible:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      negligible_ultimate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-3106-V2
+  title: Inner support with stiffeners
+  kind: hand_calculation
+  source: 'A_st/(b·t) = 0.44: κ = 1.2·0.1 = 0.12; stress at 300 mm by the fourth power curve.'
+  inputs:
+    region: hogging
+    flange_width:
+      value: 800.0
+      unit: mm
+    effective_length:
+      value: 8000.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    stiffener_area:
+      value: 3520.0
+      unit: mm**2
+    stress_distance:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_lag_parameter:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.580369579
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.555500125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3106-V3
+  title: End support
+  kind: hand_calculation
+  source: (0.55 + 0.25)/1.064.
+  inputs:
+    region: end_support
+    flange_width:
+      value: 800.0
+      unit: mm
+    effective_length:
+      value: 8000.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_factor:
+        value: 0.751879699
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3106-V4
+  title: Very wide flange over a support
+  kind: hand_calculation
+  source: 'κ = 1: 1/8.6 = 0.1163, no stress at the far edge.'
+  inputs:
+    region: cantilever
+    flange_width:
+      value: 4000.0
+      unit: mm
+    effective_length:
+      value: 4000.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    stress_distance:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_factor:
+        value: 0.11627907
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stress_ratio:
+        value: 0.10556001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3106-B1
+  title: Narrow flange
+  kind: boundary
+  source: 'κ = 0.02: the whole width counts.'
+  inputs:
+    region: sagging
+    flange_width:
+      value: 160.0
+      unit: mm
+    effective_length:
+      value: 8000.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      negligible_ultimate:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3106-R1
+  title: Point outside the flange
+  kind: reject
+  source: 900 mm on 800 mm.
+  inputs:
+    region: sagging
+    flange_width:
+      value: 800.0
+      unit: mm
+    effective_length:
+      value: 8000.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    stress_distance:
+      value: 900.0
+      unit: mm
+  expect_error: invalid_value

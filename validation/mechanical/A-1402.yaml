@@ -1,0 +1,311 @@
+calculation: mechanical/A-1402
+cases:
+- id: A-1402-V1
+  title: Channel
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines.
+  inputs:
+    section: channel
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 482954545.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+      shear_centre:
+        value: 20.4545455
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1402-V2
+  title: Channel with lips in
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines.
+  inputs:
+    section: channel_lips_in
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    lip_depth:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 617390487.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+      shear_centre:
+        value: 25.4777754
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1402-V3
+  title: Channel with lips out
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines.
+  inputs:
+    section: channel_lips_out
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    lip_depth:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 358415913.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+      shear_centre:
+        value: 22.8304791
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1402-V4
+  title: I-section with unequal flanges
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines. The shear centre lies towards the wider
+    flange.
+  inputs:
+    section: i_unequal
+    centre_height:
+      value: 150.0
+      unit: mm
+    flange_width:
+      value: 100.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_thickness:
+      value: 8.0
+      unit: mm
+    second_width:
+      value: 60.0
+      unit: mm
+    second_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 2091222030.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+      shear_centre:
+        value: 36.8102928
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1402-V5
+  title: Z-section
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines.
+  inputs:
+    section: zed
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 687500000.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+      shear_centre:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: A-1402-V6
+  title: Z-section with lips
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines.
+  inputs:
+    section: zed_lipped
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    lip_depth:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 791039402.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+- id: A-1402-V7
+  title: I-section with four lips
+  kind: cross_check
+  source: Own program with sectorial coordinates along the centre lines.
+  inputs:
+    section: i_lipped
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 80.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    lip_depth:
+      value: 15.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 1597600000.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+- id: A-1402-V8
+  title: I-section
+  kind: hand_calculation
+  source: I_w = I_z·h²/4 with I_z = 2·6·80³/12.
+  inputs:
+    section: i_equal
+    centre_height:
+      value: 150.0
+      unit: mm
+    flange_width:
+      value: 80.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 2880000000.0
+        unit: mm**6
+        rel_tol: 1.0e-06
+- id: A-1402-V9
+  title: Tee and its twin, the angle
+  kind: hand_calculation
+  source: 100³·5³/36 + 2·40³·6³/36.
+  inputs:
+    section: tee
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 80.0
+      unit: mm
+    web_thickness:
+      value: 5.0
+      unit: mm
+    flange_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 4240222.22
+        unit: mm**6
+        rel_tol: 1.0e-06
+- id: A-1402-B1
+  title: Angle with equal legs
+  kind: boundary
+  source: '2·50³·4³/36: a tiny value, because the shear centre sits at the corner.'
+  inputs:
+    section: angle
+    centre_height:
+      value: 50.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_constant:
+        value: 444444.444
+        unit: mm**6
+        rel_tol: 1.0e-06
+- id: A-1402-R1
+  title: Lips deeper than the section
+  kind: reject
+  source: 2·60 mm above 100 mm.
+  inputs:
+    section: channel_lips_in
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+    lip_depth:
+      value: 60.0
+      unit: mm
+  expect_error: invalid_value
+- id: A-1402-R2
+  title: Lip depth missing
+  kind: reject
+  source: A lipped section needs it.
+  inputs:
+    section: zed_lipped
+    centre_height:
+      value: 100.0
+      unit: mm
+    flange_width:
+      value: 50.0
+      unit: mm
+    web_thickness:
+      value: 3.0
+      unit: mm
+  expect_error: missing_input

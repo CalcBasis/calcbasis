@@ -1,0 +1,180 @@
+calculation: mechanical/A-2006
+cases:
+- id: A-2006-V1
+  title: Plate with one hole between two rows
+  kind: hand_calculation
+  source: '200 × 10 mm, holes 22 mm: straight 2 × 220 = 440 mm²; zigzag 3 × 220 − 2·10·40²/(4·60) = 526.7 mm².'
+  inputs:
+    gross_area:
+      value: 2000.0
+      unit: mm**2
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 22.0
+      unit: mm
+    straight_holes:
+      value: 2
+      unit: '1'
+    steps:
+    - stagger:
+        value: 40.0
+        unit: mm
+      gauge:
+        value: 60.0
+        unit: mm
+    - stagger:
+        value: 40.0
+        unit: mm
+      gauge:
+        value: 60.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_area:
+        value: 1473.33333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deduction_straight:
+        value: 440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      zigzag_holes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2006-V2
+  title: Wide stagger
+  kind: hand_calculation
+  source: 's = 100 mm: the zigzag line loses less than the straight one.'
+  inputs:
+    gross_area:
+      value: 2000.0
+      unit: mm**2
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 22.0
+      unit: mm
+    straight_holes:
+      value: 2
+      unit: '1'
+    steps:
+    - stagger:
+        value: 100.0
+        unit: mm
+      gauge:
+        value: 60.0
+        unit: mm
+    - stagger:
+        value: 100.0
+        unit: mm
+      gauge:
+        value: 60.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_area:
+        value: 1560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deduction_zigzag:
+        value: -173.333333
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-2006-V3
+  title: Very wide stagger
+  kind: hand_calculation
+  source: s²/(4p) = 100 is above 0.65·s = 65 mm, so 65 counts.
+  inputs:
+    gross_area:
+      value: 3000.0
+      unit: mm**2
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 22.0
+      unit: mm
+    straight_holes:
+      value: 1
+      unit: '1'
+    steps:
+    - stagger:
+        value: 100.0
+        unit: mm
+      gauge:
+        value: 25.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stagger_gain:
+        value: 650.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_area:
+        value: 2780.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-2006-B1
+  title: No stagger
+  kind: boundary
+  source: Both lines are the same.
+  inputs:
+    gross_area:
+      value: 2000.0
+      unit: mm**2
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 22.0
+      unit: mm
+    straight_holes:
+      value: 2
+      unit: '1'
+    steps:
+    - stagger:
+        value: 0.0
+        unit: mm
+      gauge:
+        value: 60.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_area:
+        value: 1560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      deduction_zigzag:
+        value: 440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      net_ratio:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2006-R1
+  title: Holes larger than the plate
+  kind: reject
+  source: Ten holes of 220 mm² in 2000 mm².
+  inputs:
+    gross_area:
+      value: 2000.0
+      unit: mm**2
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 22.0
+      unit: mm
+    straight_holes:
+      value: 10
+      unit: '1'
+  expect_error: invalid_value

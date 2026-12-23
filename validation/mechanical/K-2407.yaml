@@ -1,0 +1,354 @@
+calculation: mechanical/K-2407
+cases:
+- id: K-2407-V1
+  title: Lattice boom, narrow at both ends
+  kind: hand_calculation
+  source: r = 0.5, m = 0.25.
+  inputs:
+    shape: tapered_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 5.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 10000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      depth_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.817830086
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_inertia:
+        value: 32713.2034
+        unit: cm**4
+        rel_tol: 1.0e-06
+      equivalent_radius:
+        value: 285.977287
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 69.935624
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.10577931
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_force:
+        value: 1662.76184
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-2407-V2
+  title: Tapered both ends against a beam model, r = 0.5
+  kind: cross_check
+  source: 'Beam model with 200 parts, eigenvalue of the buckling force: C = 0.8147.'
+  inputs:
+    shape: tapered_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 5.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 10000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.814677301
+        unit: '1'
+        rel_tol: 0.02
+- id: K-2407-V3
+  title: Tapered both ends against a beam model, r = 0.25
+  kind: cross_check
+  source: 'Beam model with 200 parts, eigenvalue of the buckling force: C = 0.8612.'
+  inputs:
+    shape: tapered_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 10.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 2500.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.861159152
+        unit: '1'
+        rel_tol: 0.02
+- id: K-2407-V4
+  title: Tapered one end against a beam model, r = 0.5
+  kind: cross_check
+  source: 'Beam model with 200 parts, eigenvalue of the buckling force: C = 0.6284.'
+  inputs:
+    shape: tapered_one_end
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 5.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 10000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.628353415
+        unit: '1'
+        rel_tol: 0.05
+- id: K-2407-V5
+  title: Tapered one end against a beam model, r = 0.25
+  kind: cross_check
+  source: 'Beam model with 200 parts, eigenvalue of the buckling force: C = 0.3069.'
+  inputs:
+    shape: tapered_one_end
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 0.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 2500.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.306935917
+        unit: '1'
+        rel_tol: 0.02
+- id: K-2407-V6
+  title: Curved both ends against a beam model, r = 0.25
+  kind: cross_check
+  source: 'Beam model with 200 parts, eigenvalue of the buckling force: C = 0.7364.'
+  inputs:
+    shape: curved_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 0.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 2500.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.736357024
+        unit: '1'
+        rel_tol: 0.01
+- id: K-2407-V7
+  title: Curved one end against a beam model, r = 0.5
+  kind: cross_check
+  source: 'Beam model with 200 parts, eigenvalue of the buckling force: C = 0.6943.'
+  inputs:
+    shape: curved_one_end
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 0.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 10000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.694306154
+        unit: '1'
+        rel_tol: 0.01
+- id: K-2407-V8
+  title: Straight part of 65 % of the length
+  kind: hand_calculation
+  source: Halfway between the value at 0.5·l and 1.
+  inputs:
+    shape: tapered_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 13.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 10000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.973553391
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2407-B1
+  title: Member without taper
+  kind: boundary
+  source: r = 1 gives C = 1.
+  inputs:
+    shape: tapered_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 5.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 40000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2407-B2
+  title: End with 1 % of the largest moment of inertia
+  kind: boundary
+  source: r = 0.1.
+  inputs:
+    shape: tapered_one_end
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 0.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 400.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.172
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-2407-R1
+  title: Pointed end
+  kind: reject
+  source: 0.5 % of the largest moment of inertia.
+  inputs:
+    shape: tapered_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 5.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 200.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect_error: out_of_scope
+- id: K-2407-R2
+  title: Curved member with a straight part
+  kind: reject
+  source: Not in table 29.
+  inputs:
+    shape: curved_both_ends
+    length:
+      value: 20.0
+      unit: m
+    straight_length:
+      value: 5.0
+      unit: m
+    largest_inertia:
+      value: 40000.0
+      unit: cm**4
+    end_inertia:
+      value: 10000.0
+      unit: cm**4
+    area:
+      value: 40.0
+      unit: cm**2
+  expect_error: invalid_value

@@ -1,0 +1,193 @@
+calculation: mechanical/A-1504
+cases:
+- id: A-1504-V1
+  title: Web in pure bending
+  kind: published
+  source: 'EN 1999-1-1:2007+A1:2009, 6.1.4.3: η = 0.70 − 0.30 = 0.40; b/t = 50.'
+  inputs:
+    shape: internal
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+  expect:
+    results:
+      slenderness_parameter:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-V2
+  title: Neutral axis near the compressed edge
+  kind: hand_calculation
+  source: 'ψ = −3: η = 0.80/4 = 0.2.'
+  inputs:
+    shape: internal
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    stress_ratio:
+      value: -3.0
+      unit: '1'
+  expect:
+    results:
+      slenderness_parameter:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-V3
+  title: Flange with a lip
+  kind: hand_calculation
+  source: 'c/t = 6: 1 + 0.1·25 = 3.5.'
+  inputs:
+    shape: lip
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    rib_height:
+      value: 12.0
+      unit: mm
+  expect:
+    results:
+      factor:
+        value: 0.534522484
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-V4
+  title: Web with one rib
+  kind: hand_calculation
+  source: 'c/t = 5, b/t = 40: 1 + 2.5·16/40 = 2.'
+  inputs:
+    shape: one_rib
+    width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    rib_height:
+      value: 10.0
+      unit: mm
+  expect:
+    results:
+      factor:
+        value: 0.707106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_parameter:
+        value: 28.2842712
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-V5
+  title: Curved part
+  kind: hand_calculation
+  source: 'b²/(R·t) = 10⁴/(500·4) = 5: 1 + 0.006·25.'
+  inputs:
+    shape: curved
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    radius:
+      value: 500.0
+      unit: mm
+  expect:
+    results:
+      factor:
+        value: 0.932504808
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-V6
+  title: Stress from a numerical analysis
+  kind: hand_calculation
+  source: (100/3200)^0.4 = 2^−2.
+  inputs:
+    shape: numerical
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    critical_stress:
+      value: 3200.0
+      unit: MPa
+    critical_stress_plain:
+      value: 100.0
+      unit: MPa
+  expect:
+    results:
+      factor:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_parameter:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-B1
+  title: Very stiff rib
+  kind: boundary
+  source: 'EN 1999-1-1:2007+A1:2009, figure 6.3: η is not below 0.5 with one rib.'
+  inputs:
+    shape: one_rib
+    width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    rib_height:
+      value: 60.0
+      unit: mm
+  expect:
+    results:
+      factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1504-R1
+  title: Lip without a height
+  kind: reject
+  source: The height is needed.
+  inputs:
+    shape: lip
+    width:
+      value: 40.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+  expect_error: missing_input
+- id: A-1504-R2
+  title: Deeply curved part
+  kind: reject
+  source: R/b = 0.5 is below 0.1·25.
+  inputs:
+    shape: curved
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    radius:
+      value: 50.0
+      unit: mm
+  expect_error: out_of_scope

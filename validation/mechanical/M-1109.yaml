@@ -1,0 +1,328 @@
+calculation: mechanical/M-1109
+cases:
+- id: M-1109-P1
+  title: Size factor of the grooved shaft
+  kind: published
+  source: 'McKelvey, Lee, Barkey 2012, example 1: quenched and tempered steel, net diameter 25.5 mm: C_D = 0.949.'
+  inputs:
+    diameter:
+      value: 25.5
+      unit: mm
+    rule: fkm
+    tensile_strength:
+      value: 1400
+      unit: MPa
+  expect:
+    results:
+      tensile_factor:
+        value: 0.949
+        unit: '1'
+        rel_tol: 0.001
+- id: M-1109-P2
+  title: Size factor of the axle
+  kind: published
+  source: 'McKelvey, Lee, Barkey 2012, example 3: net diameter 78.5 mm, 690 MPa: C_D = 0.828.'
+  inputs:
+    diameter:
+      value: 78.5
+      unit: mm
+    rule: fkm
+    tensile_strength:
+      value: 690
+      unit: MPa
+  expect:
+    results:
+      tensile_factor:
+        value: 0.828
+        unit: '1'
+        rel_tol: 0.001
+- id: M-1109-H1
+  title: Quenched and tempered shaft of 50 mm
+  kind: hand_calculation
+  source: 'DIN 743: K_1B = 1 − 0.26·lg(50/16), K_1S = 1 − 0.34·lg(50/16), K_2 = 1 − 0.2·lg(50/7.5)/lg 20; 42CrMo4
+    with 1100 and 900 MPa.'
+  inputs:
+    diameter:
+      value: 50
+      unit: mm
+    tensile_strength:
+      value: 1100
+      unit: MPa
+    yield_strength:
+      value: 900
+      unit: MPa
+  expect:
+    results:
+      tensile_factor:
+        value: 0.871338994
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.831750993
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 0.873345158
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_at_size:
+        value: 958.472894
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_at_size:
+        value: 748.575893
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1109-H2
+  title: Keyway factor moved from 40 to 100 mm
+  kind: hand_calculation
+  source: 'β = 2.2 measured on 40 mm: K_3 at both diameters. Structural steel of 100 mm: K_1B = 1, K_1S = 1 − 0.26·lg(100/32).'
+  inputs:
+    diameter:
+      value: 100
+      unit: mm
+    steel_type: structural
+    notch_factor: 2.2
+    test_diameter:
+      value: 40
+      unit: mm
+  expect:
+    results:
+      notch_size_factor:
+        value: 0.94078468
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_factor_at_size:
+        value: 2.24898411
+        unit: '1'
+        rel_tol: 1.0e-06
+      tensile_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.871338994
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-H3
+  title: Cast aluminium
+  kind: hand_calculation
+  source: 'FKM: 1.1·(100/7.5)^−0.2.'
+  inputs:
+    diameter:
+      value: 100
+      unit: mm
+    rule: fkm
+    fkm_material: cast_aluminium
+  expect:
+    warnings:
+    - large_loss
+    results:
+      tensile_factor:
+        value: 0.655246844
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B1
+  title: Very thick part, structural
+  kind: boundary
+  source: 400 mm is beyond the slope; K_2 = 0.8.
+  inputs:
+    diameter:
+      value: 400
+      unit: mm
+    steel_type: structural
+  expect:
+    results:
+      tensile_factor:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B2
+  title: Very thick part, quenched tempered
+  kind: boundary
+  source: 400 mm is beyond the slope; K_2 = 0.8.
+  inputs:
+    diameter:
+      value: 400
+      unit: mm
+    steel_type: quenched_tempered
+  expect:
+    results:
+      tensile_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.57
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B3
+  title: Very thick part, nitriding
+  kind: boundary
+  source: 400 mm is beyond the slope; K_2 = 0.8.
+  inputs:
+    diameter:
+      value: 400
+      unit: mm
+    steel_type: nitriding
+  expect:
+    results:
+      tensile_factor:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.89
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B4
+  title: Very thick part, case hardening
+  kind: boundary
+  source: 400 mm is beyond the slope; K_2 = 0.8.
+  inputs:
+    diameter:
+      value: 400
+      unit: mm
+    steel_type: case_hardening
+  expect:
+    results:
+      tensile_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B5
+  title: Very thick part, case hardening crnimo
+  kind: boundary
+  source: 400 mm is beyond the slope; K_2 = 0.8.
+  inputs:
+    diameter:
+      value: 400
+      unit: mm
+    steel_type: case_hardening_crnimo
+  expect:
+    results:
+      tensile_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-X1
+  title: Curves meet at the end of the slope
+  kind: cross_check
+  source: At 300 mm the slope gives 1 − 0.26·lg(300/16) = 0.669; the constant above is 0.67.
+  inputs:
+    diameter:
+      value: 300
+      unit: mm
+  expect:
+    warnings:
+    - large_loss
+    results:
+      tensile_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 0.003
+      yield_factor:
+        value: 0.57
+        unit: '1'
+        rel_tol: 0.005
+- id: M-1109-B6
+  title: Thin bar
+  kind: boundary
+  source: '7.5 mm: all factors 1.'
+  inputs:
+    diameter:
+      value: 7.5
+      unit: mm
+    notch_factor: 3
+  expect:
+    no_warnings: true
+    results:
+      tensile_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      geometric_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      notch_size_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B7
+  title: Thin grey iron
+  kind: boundary
+  source: 1.207 up to 7.5 mm.
+  inputs:
+    diameter:
+      value: 5
+      unit: mm
+    rule: fkm
+    fkm_material: grey_iron
+  expect:
+    results:
+      tensile_factor:
+        value: 1.207
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-B8
+  title: Wrought aluminium
+  kind: boundary
+  source: No size factor.
+  inputs:
+    diameter:
+      value: 80
+      unit: mm
+    rule: fkm
+    fkm_material: wrought_aluminium
+  expect:
+    results:
+      tensile_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1109-R1
+  title: Too thick for DIN 743
+  kind: reject
+  source: 600 mm.
+  inputs:
+    diameter:
+      value: 600
+      unit: mm
+  expect_error: out_of_scope

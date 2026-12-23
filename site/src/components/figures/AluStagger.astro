@@ -1,0 +1,19 @@
+---
+/** Plate in tension with staggered holes. Slots: s (offset along the member), p (distance across), d (hole). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="A plate seen from above and pulled to both sides. Three holes lie on a zigzag line across it. The offset along the plate and the distance across it from hole to hole are marked.">
+  <Defs />
+  <rect x="60" y="30" width="300" height="200" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <circle cx="130" cy="70" r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="200" cy="130" r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="130" cy="190" r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="270" cy="70" r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.8" /><circle cx="270" cy="190" r="13" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M130 30 V57 M139 78 L191 122 M191 138 L139 182 M130 203 V230" stroke="#b93a0a" stroke-width="2" stroke-dasharray="6 4" fill="none" />
+  <line x1="56" y1="130" x2="14" y2="130" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="364" y1="130" x2="406" y2="130" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M130 234 V260 M200 146 V260 M213 130 H250 M283 70 H336 M200 130 H336" /><line x1="132" y1="252" x2="198" y2="252" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="328" y1="72" x2="328" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="300" y1="164" x2="280" y2="181" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.s} x={210} y={256} /><Sym s={l.p} x={336} y={104} /><Sym s={l.d} x={304} y={162} /></g>
+  <g class="note"><text x="178" y="52" text-anchor="start">crack</text></g>
+</svg>

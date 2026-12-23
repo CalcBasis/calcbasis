@@ -1,0 +1,369 @@
+calculation: mechanical/K-3007
+cases:
+- id: K-3007-V1
+  title: Girder of a 24 m bridge crane
+  kind: cross_check
+  source: Section values from thin strips. Stresses M·y/I, shear V/(2·h·t) and Bredt's formula for the closed box.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 900.0
+      unit: kN*m
+    horizontal_moment:
+      value: 80.0
+      unit: kN*m
+    shear_force:
+      value: 200.0
+      unit: kN
+    torsion_moment:
+      value: 40.0
+      unit: kN*m
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 254.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      axis_height:
+        value: 634.055118
+        unit: mm
+        rel_tol: 1.0e-06
+      inertia_vertical:
+        value: 574695.688
+        unit: cm**4
+        rel_tol: 1.0e-06
+      inertia_horizontal:
+        value: 95820.9852
+        unit: cm**4
+        rel_tol: 1.0e-06
+      tension_stress:
+        value: 120.168216
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 112.94714
+        unit: MPa
+        rel_tol: 1.0e-06
+      enclosed_area:
+        value: 5449.5
+        unit: cm**2
+        rel_tol: 1.0e-06
+      torsion_shear:
+        value: 6.11676912
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 20.005658
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_compression:
+        value: 139.130435
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_shear:
+        value: 92.3760431
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 81.1807566
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3007-V2
+  title: Torsion only, with the twist from strain energy
+  kind: cross_check
+  source: M·θ/2 = ∮τ²·t/(2G) ds along the four plates.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 0.0
+      unit: kN*m
+    horizontal_moment:
+      value: 0.0
+      unit: kN*m
+    shear_force:
+      value: 0.0
+      unit: kN
+    torsion_moment:
+      value: 40.0
+      unit: kN*m
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      twist_rate:
+        value: 0.0118731897
+        unit: deg/m
+        rel_tol: 1.0e-06
+      governing:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 6.62159681
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-3007-V3
+  title: Bolt holes in the bottom flange
+  kind: hand_calculation
+  source: The tension grows by 1/0.8.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 900.0
+      unit: kN*m
+    horizontal_moment:
+      value: 80.0
+      unit: kN*m
+    shear_force:
+      value: 200.0
+      unit: kN
+    torsion_moment:
+      value: 40.0
+      unit: kN*m
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    net_ratio:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tension_stress:
+        value: 150.210269
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 112.94714
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3007-V4
+  title: Load of 1.8 times the moment
+  kind: hand_calculation
+  source: The top edge is overstressed.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 1620.0
+      unit: kN*m
+    horizontal_moment:
+      value: 80.0
+      unit: kN*m
+    shear_force:
+      value: 200.0
+      unit: kN
+    torsion_moment:
+      value: 40.0
+      unit: kN*m
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      compression_stress:
+        value: 186.607048
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-3007-B1
+  title: Compression exactly at its limit
+  kind: boundary
+  source: Allowable stress of 1.15 times the compression.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 900.0
+      unit: kN*m
+    horizontal_moment:
+      value: 80.0
+      unit: kN*m
+    shear_force:
+      value: 200.0
+      unit: kN
+    torsion_moment:
+      value: 40.0
+      unit: kN*m
+    allowable_stress:
+      value: 129.889210489
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 2.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-3007-R1
+  title: Webs outside the flanges
+  kind: reject
+  source: 450 mm between the webs on a flange of 400 mm.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 400.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 900.0
+      unit: kN*m
+    horizontal_moment:
+      value: 80.0
+      unit: kN*m
+    shear_force:
+      value: 200.0
+      unit: kN
+    torsion_moment:
+      value: 40.0
+      unit: kN*m
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect_error: invalid_value
+- id: K-3007-R2
+  title: No load
+  kind: reject
+  source: All forces are zero.
+  inputs:
+    web_depth:
+      value: 1200.0
+      unit: mm
+    web_thickness:
+      value: 6.0
+      unit: mm
+    web_spacing:
+      value: 450.0
+      unit: mm
+    flange_width:
+      value: 500.0
+      unit: mm
+    top_thickness:
+      value: 12.0
+      unit: mm
+    bottom_thickness:
+      value: 10.0
+      unit: mm
+    vertical_moment:
+      value: 0.0
+      unit: kN*m
+    horizontal_moment:
+      value: 0.0
+      unit: kN*m
+    shear_force:
+      value: 0.0
+      unit: kN
+    torsion_moment:
+      value: 0.0
+      unit: kN*m
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+  expect_error: invalid_value

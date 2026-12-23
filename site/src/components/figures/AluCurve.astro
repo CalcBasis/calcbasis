@@ -1,0 +1,17 @@
+---
+/** Stress-strain curve of aluminium. Slots: s (stress axis), fo (proof strength), eo (strain there), E (first slope), Et (slope of the tangent). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Stress over strain. The curve starts as a straight line, bends smoothly near the proof strength and goes on rising slowly. A dashed line parallel to the first slope, moved by 0.2 % strain, cuts the curve at the proof strength.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.8"><line x1="70" y1="222" x2="414" y2="222" marker-end="url(#ah)" /><line x1="70" y1="222" x2="70" y2="26" marker-end="url(#ah)" /></g>
+  <path d="M70 222 L118 126 C132 98 148 92 168 86 C230 72 300 62 380 54" fill="none" stroke="#b93a0a" stroke-width="2.6" />
+  <path d="M100 222 L168 86" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M70 86 H164 M168 90 V222" stroke-dasharray="3 3" /><path d="M206 76 L400 49.4" stroke="#14232b" stroke-width="1.5" /></g>
+  <circle cx="168" cy="86" r="4" fill="#b93a0a" />
+  <g class="sym"><Sym s={l.s} x={44} y={40} /><Sym s={l.fo} x={60} y={92} anchor="end" /><Sym s={l.eo} x={168} y={244} anchor="middle" /><Sym s={l.E} x={80} y={146} /><Sym s={l.Et} x={330} y={44} /></g>
+  <g class="note"><text x="100" y="242" text-anchor="middle">0.2 %</text><text x="410" y="244" text-anchor="end">strain</text></g>
+</svg>

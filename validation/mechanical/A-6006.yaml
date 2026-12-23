@@ -1,0 +1,237 @@
+calculation: mechanical/A-6006
+cases:
+- id: A-6006-V1
+  title: Long joint
+  kind: hand_calculation
+  source: '600/20 = 30: 1.1 − 0.2 = 0.9.'
+  inputs:
+    fastener: bolt
+    force:
+      value: 300.0
+      unit: kN
+    resistance:
+      value: 30.0
+      unit: kN
+    joint_length:
+      value: 600.0
+      unit: mm
+    hole_diameter:
+      value: 20.0
+      unit: mm
+    one_sided: 'no'
+    bolt_diameter:
+      value: 18.0
+      unit: mm
+    count: 12
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_resistance:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.925925926
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6006-V2
+  title: Packing plate of 12 mm
+  kind: hand_calculation
+  source: 9·12/(8·12 + 36) = 0.818.
+  inputs:
+    fastener: bolt
+    force:
+      value: 100.0
+      unit: kN
+    resistance:
+      value: 30.0
+      unit: kN
+    joint_length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    one_sided: 'no'
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+    packing_thickness:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      packing_factor:
+        value: 0.818181818
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_resistance:
+        value: 24.5454545
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6006-V3
+  title: Lap joint on one side, long grip
+  kind: hand_calculation
+  source: 1.1·100/30 = 3.67, so 4 bolts; 60/12 = 5.
+  inputs:
+    fastener: bolt
+    force:
+      value: 100.0
+      unit: kN
+    resistance:
+      value: 30.0
+      unit: kN
+    joint_length:
+      value: 100.0
+      unit: mm
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    one_sided: 'yes'
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+    grip:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - grip_too_long
+    results:
+      count_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grip_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6006-B1
+  title: Joint of 15 hole diameters
+  kind: boundary
+  source: No reduction yet.
+  inputs:
+    fastener: rivet
+    force:
+      value: 10.0
+      unit: kN
+    resistance:
+      value: 4.0
+      unit: kN
+    joint_length:
+      value: 90.0
+      unit: mm
+    hole_diameter:
+      value: 6.0
+      unit: mm
+    one_sided: 'no'
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6006-B2
+  title: Joint of more than 60 hole diameters
+  kind: boundary
+  source: The factor stays at 0.7.
+  inputs:
+    fastener: rivet
+    force:
+      value: 10.0
+      unit: kN
+    resistance:
+      value: 4.0
+      unit: kN
+    joint_length:
+      value: 480.0
+      unit: mm
+    hole_diameter:
+      value: 6.0
+      unit: mm
+    one_sided: 'no'
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6006-B3
+  title: Packing just a third of the diameter
+  kind: boundary
+  source: No reduction.
+  inputs:
+    fastener: bolt
+    force:
+      value: 10.0
+      unit: kN
+    resistance:
+      value: 30.0
+      unit: kN
+    joint_length:
+      value: 50.0
+      unit: mm
+    hole_diameter:
+      value: 13.0
+      unit: mm
+    one_sided: 'no'
+    bolt_diameter:
+      value: 12.0
+      unit: mm
+    packing_thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      packing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6006-R1
+  title: Rivets on one side
+  kind: reject
+  source: The code does not allow it.
+  inputs:
+    fastener: rivet
+    force:
+      value: 10.0
+      unit: kN
+    resistance:
+      value: 4.0
+      unit: kN
+    joint_length:
+      value: 50.0
+      unit: mm
+    hole_diameter:
+      value: 6.0
+      unit: mm
+    one_sided: 'yes'
+  expect_error: invalid_value

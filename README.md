@@ -80,9 +80,9 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,846** in total: 2,446 open source, 400 closed source in the hosted service |
-| **Verification cases** | **16,285**: 1,275 from published literature, 7,038 hand calculations, 671 cross-checks, 3,147 boundary and 4,154 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **3,016** in total: 2,601 open source, 415 closed source in the hosted service |
+| **Verification cases** | **17,341**: 1,428 from published literature, 7,409 hand calculations, 793 cross-checks, 3,335 boundary and 4,376 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
@@ -219,20 +219,27 @@ automatic bleeder vents, the boil-off of cold tanks, and hopper pressures (EN 19
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 14 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 42 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 6 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 3 |
-| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 5 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 8 |
+| [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 7 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 11 |
+| [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 6 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 3 |
+| [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 7 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
 the crane, its hook load, girders, frames and lattice towers with shielding (ISO 4302), wheel loads of bridge cranes,
 proportions, deflection and camber of box girders (IS 807), outrigger loads and pads, stability of fixed cranes (ISO 4304)
 and mobile cranes (ISO 4305), and rail clamps against the wind.
+Inertia and slewing forces, allowable stresses, welds, fatigue, plate buckling, single, built-up and tapered struts, box
+girder stresses, wheel load below the rail, rail diaphragms, wheel base and end carriages (IS 807).
+Equalizer beams, gantry frames and overhangs, lattice and telescopic booms, luffing cylinders, A-frames, wall jibs, cable
+cranes, tower crane masts, ties and tie rods, crawler ground pressure and lifts with two cranes, from statics.
 
 </details>
 
@@ -264,22 +271,31 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 25 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 132 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 5 |
-| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 5 |
-| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 5 |
-| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 5 |
-| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 5 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 13 |
+| [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 11 |
+| [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 19 |
+| [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 17 |
+| [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 12 |
+| [Aluminium: plate girders and flat panels](https://calcbasis.com/calculations/mechanical/aluminium-girders/) | 12 |
+| [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 20 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 12 |
+| [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 9 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 7 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
 bending and shear strength, elastic critical moment and lateral buckling, bolts and rivets, punching under bolt heads, butt
-and fillet welds and the metal beside them, to GB 50429-2007.
+and fillet welds and the metal beside them, plates with ribs, section properties after welding, buckling lengths in trusses,
+frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
+with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
+bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
+sheeting (EN 1999-1-4).
 
 </details>
 
@@ -318,7 +334,7 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 </details>
 
 <details>
-<summary><b>⚙️ Machine elements</b> · 363 open, more being added</summary>
+<summary><b>⚙️ Machine elements</b> · 383 open, more being added</summary>
 
 <br>
 
@@ -326,19 +342,19 @@ and Chinese codes. Snow, seismic and imposed loads follow.
 | --- | ---: |
 | [Fits, tolerances and dimension chains](https://calcbasis.com/calculations/mechanical/fits-tolerances/) | 10 |
 | [Interference fits](https://calcbasis.com/calculations/mechanical/interference-fits/) | 11 |
-| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 30 |
+| [Shafts and shaft-hub connections](https://calcbasis.com/calculations/mechanical/shafts/) | 32 |
 | [Critical speeds and shaft vibration](https://calcbasis.com/calculations/mechanical/shaft-vibration/) | 10 |
-| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 24 |
+| [Strength and fatigue of machine parts](https://calcbasis.com/calculations/mechanical/machine-fatigue/) | 29 |
 | [Contact stress and lubrication](https://calcbasis.com/calculations/mechanical/contact-lubrication/) | 14 |
-| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 29 |
+| [Rolling bearings](https://calcbasis.com/calculations/mechanical/rolling-bearings/) | 34 |
 | [Linear guides](https://calcbasis.com/calculations/mechanical/linear-motion/) | 3 |
 | [Plain bearings](https://calcbasis.com/calculations/mechanical/plain-bearings/) | 14 |
-| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 28 |
+| [Cylindrical gears](https://calcbasis.com/calculations/mechanical/cylindrical-gears/) | 33 |
 | [Gear measurement](https://calcbasis.com/calculations/mechanical/gear-measurement/) | 5 |
 | [Gear trains and planetary gears](https://calcbasis.com/calculations/mechanical/gear-trains/) | 14 |
 | [Bevel and worm gears](https://calcbasis.com/calculations/mechanical/bevel-worm-gears/) | 9 |
 | [Belt drives](https://calcbasis.com/calculations/mechanical/belt-drives/) | 18 |
-| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 7 |
+| [Chain drives](https://calcbasis.com/calculations/mechanical/chain-drives/) | 10 |
 | [Springs](https://calcbasis.com/calculations/mechanical/springs/) | 40 |
 | [Vibration isolation and buffers](https://calcbasis.com/calculations/mechanical/isolation-buffers/) | 6 |
 | [Shaft couplings and universal joints](https://calcbasis.com/calculations/mechanical/couplings/) | 13 |
@@ -620,7 +636,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,446 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,601 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

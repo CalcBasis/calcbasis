@@ -1,0 +1,259 @@
+calculation: mechanical/K-2101
+cases:
+- id: K-2101-V1
+  title: Bracket welded to a wall, end of the web weld
+  kind: hand_calculation
+  source: 'σ = M·y/I. The two web welds carry the shear force: τ = 150 kN/3360 mm².'
+  inputs:
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 40.0
+      unit: kN*m
+    shear_force:
+      value: 150.0
+      unit: kN
+    weld_inertia:
+      value: 7595.2
+      unit: cm**4
+    weld_area:
+      value: 57.6
+      unit: cm**2
+    shear_area:
+      value: 33.6
+      unit: cm**2
+    point_distance:
+      value: 140.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 73.7307773
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 44.6428571
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 97.0680015
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 60.6675009
+        unit: percent
+        rel_tol: 1.0e-06
+      allowable_shear:
+        value: 113.137085
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 39.4590838
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2101-V2
+  title: Pull and shear without a moment
+  kind: hand_calculation
+  source: 100 kN and 50 kN on 20 cm².
+  inputs:
+    allowable_stress:
+      value: 100.0
+      unit: MPa
+    axial_force:
+      value: 100.0
+      unit: kN
+    shear_force:
+      value: 50.0
+      unit: kN
+    weld_inertia:
+      value: 1000.0
+      unit: cm**4
+    weld_area:
+      value: 20.0
+      unit: cm**2
+    point_distance:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 61.2372436
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2101-V3
+  title: Weld between flange and web of a plate girder
+  kind: hand_calculation
+  source: τ = V·S/(I·a) with two throats of 5 mm, σ = M·500/I.
+  inputs:
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 600.0
+      unit: kN*m
+    shear_force:
+      value: 500.0
+      unit: kN
+    weld_inertia:
+      value: 395493.333333
+      unit: cm**4
+    weld_area:
+      value: 340.0
+      unit: cm**2
+    point_distance:
+      value: 500.0
+      unit: mm
+    first_moment:
+      value: 3060.0
+      unit: cm**3
+    throat:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 38.6858607
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 75.8546288
+        unit: MPa
+        rel_tol: 1.0e-06
+      combined_stress:
+        value: 93.5260196
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2101-B1
+  title: Shear stress exactly at its limit
+  kind: boundary
+  source: τ = σ_a/√2 gives a combined stress of σ_a.
+  inputs:
+    allowable_stress:
+      value: 100.0
+      unit: MPa
+    shear_force:
+      value: 141.421356237
+      unit: kN
+    weld_inertia:
+      value: 1000.0
+      unit: cm**4
+    weld_area:
+      value: 20.0
+      unit: cm**2
+    point_distance:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-2101-V4
+  title: Bracket with twice the moment
+  kind: hand_calculation
+  source: The weld is overstressed.
+  inputs:
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 80.0
+      unit: kN*m
+    shear_force:
+      value: 150.0
+      unit: kN
+    weld_inertia:
+      value: 7595.2
+      unit: cm**4
+    weld_area:
+      value: 57.6
+      unit: cm**2
+    shear_area:
+      value: 33.6
+      unit: cm**2
+    point_distance:
+      value: 140.0
+      unit: mm
+  expect:
+    warnings:
+    - weld_overstressed
+    results:
+      bending_stress:
+        value: 147.461555
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-2101-R1
+  title: First moment without throat
+  kind: reject
+  source: The shear flow needs both.
+  inputs:
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 40.0
+      unit: kN*m
+    shear_force:
+      value: 150.0
+      unit: kN
+    weld_inertia:
+      value: 7595.2
+      unit: cm**4
+    weld_area:
+      value: 57.6
+      unit: cm**2
+    shear_area:
+      value: 33.6
+      unit: cm**2
+    point_distance:
+      value: 140.0
+      unit: mm
+    first_moment:
+      value: 1000.0
+      unit: cm**3
+  expect_error: missing_input
+- id: K-2101-R2
+  title: No load
+  kind: reject
+  source: All forces are zero.
+  inputs:
+    allowable_stress:
+      value: 160.0
+      unit: MPa
+    moment:
+      value: 0.0
+      unit: kN*m
+    shear_force:
+      value: 0.0
+      unit: kN
+    weld_inertia:
+      value: 7595.2
+      unit: cm**4
+    weld_area:
+      value: 57.6
+      unit: cm**2
+    shear_area:
+      value: 33.6
+      unit: cm**2
+    point_distance:
+      value: 140.0
+      unit: mm
+  expect_error: invalid_value

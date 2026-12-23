@@ -10,7 +10,7 @@ import { GITHUB_REPO } from '../../i18n';
 import { MCP_LIVE, MCP_ENDPOINT } from '../../site.config';
 import { SEO } from '../../lib/seo';
 import {
-  type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId,
+  type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId, editionNotice, oldEdition,
   tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, CHANGE_KIND, date, linkIds, firstSentence, relatedTo,
 } from '../../lib/catalog';
 
@@ -51,6 +51,8 @@ const outputs = calc.outputs ?? [];
 const intermediates = calc.intermediates ?? [];
 const checks = calc.applicability_checks ?? [];
 const sources = calc.sources ?? [];
+const edition = editionNotice(calc);
+const old = oldEdition(calc);
 const v = calc.verification!;
 const kinds = Object.entries(v.by_kind).map(([k, n]) => `${n} ${KIND[k].toLowerCase()}`).join(', ');
 const related = relatedTo(calc);
@@ -150,9 +152,17 @@ const graph = [
   <div class="calc-meta">
     {open ? <span class="badge solid">Open source</span> : <span class="badge">Cloud · closed source</span>}
     <span class="badge">v{calc.version}</span>
+    {old && <span class="badge old">{old} · reference only</span>}
     <a class="review" href={`${GITHUB_REPO}/issues/new/choose`}>Checked in the open · report a problem</a>
   </div>
   <h1 class="calc-title">{calc.name}</h1>
+  {edition && (
+    <aside class:list={['edition', { old: !!old }]} aria-label="Edition of the standard">
+      <strong>{old ? `${old} of the standard: for reference only` : 'First-generation Eurocode'}</strong>
+      <p>{edition.message}</p>
+      <p class="small">Edition status: {edition.editions.map((e, i) => <>{i > 0 && ', '}<a href={e.source}>{e.cited}</a></>)}. Checked on {date(edition.editions[0].checked)}.</p>
+    </aside>
+  )}
   <p class="calc-lead" set:html={linkIds(calc.summary, domain)} />
   {!open && <p class="closed-note">The method, formulas, limits and sources of this calculation are public and listed here. Its code is closed source, and it runs only on the hosted CalcBasis service.</p>}
 

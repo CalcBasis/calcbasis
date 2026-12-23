@@ -1,0 +1,199 @@
+calculation: mechanical/M-1203
+cases:
+- id: M-1203-H1
+  title: Shaft of 60 mm with a hole of 6 mm
+  kind: hand_calculation
+  source: x = 0.1; net sections 2467.4 mm², 17605.8 and 38811.5 mm³. 20 kN, 500 N·m of bending and 800 N·m of torque,
+    R_e = 400 MPa.
+  inputs:
+    shaft_diameter:
+      value: 60
+      unit: mm
+    hole_diameter:
+      value: 6
+      unit: mm
+    axial_force:
+      value: 20
+      unit: kN
+    bending_moment:
+      value: 500
+      unit: N*m
+    torque:
+      value: 800
+      unit: N*m
+    yield_strength:
+      value: 400
+      unit: MPa
+  expect:
+    results:
+      tension_factor:
+        value: 2.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 2.25456226
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.66724376
+        unit: '1'
+        rel_tol: 1.0e-06
+      tension_nominal:
+        value: 8.10558862
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_nominal:
+        value: 28.3998119
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_nominal:
+        value: 20.6124469
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_peak:
+        value: 64.029144
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsion_peak:
+        value: 34.3659735
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 3.77871736
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1203-X1
+  title: Net section by adding strips
+  kind: cross_check
+  source: '40 mm shaft, 4 mm hole: the circle without a strip 4 mm wide, added up numerically, in tension and bending.'
+  inputs:
+    shaft_diameter:
+      value: 40
+      unit: mm
+    hole_diameter:
+      value: 4
+      unit: mm
+    axial_force:
+      value: 10
+      unit: kN
+    bending_moment:
+      value: 100
+      unit: N*m
+  expect:
+    results:
+      tension_nominal:
+        value: 9.1187872
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_nominal:
+        value: 19.1698727
+        unit: MPa
+        rel_tol: 0.001
+- id: M-1203-X2
+  title: Tiny hole against the theory of elasticity
+  kind: cross_check
+  source: 'A hole much smaller than the shaft sees a plate: 3 in tension; in pure shear the edge has 4·τ as normal
+    stress, which is 2·τ as largest shear stress.'
+  inputs:
+    shaft_diameter:
+      value: 1000
+      unit: mm
+    hole_diameter:
+      value: 0.01
+      unit: mm
+  expect:
+    results:
+      tension_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.001
+      bending_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.005
+      torsion_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.02
+- id: M-1203-B1
+  title: Largest hole
+  kind: boundary
+  source: d_h = 0.3·d.
+  inputs:
+    shaft_diameter:
+      value: 20
+      unit: mm
+    hole_diameter:
+      value: 6
+      unit: mm
+  expect:
+    results:
+      tension_factor:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_factor:
+        value: 1.88637684
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_factor:
+        value: 1.40681212
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsion_gross_factor:
+        value: 1.8874464
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1203-B2
+  title: Yields at the hole
+  kind: boundary
+  source: The first shaft with R_e = 100 MPa.
+  inputs:
+    shaft_diameter:
+      value: 60
+      unit: mm
+    hole_diameter:
+      value: 6
+      unit: mm
+    bending_moment:
+      value: 1000
+      unit: N*m
+    yield_strength:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - yields_at_hole
+    results: {}
+- id: M-1203-B3
+  title: Torque backwards
+  kind: boundary
+  source: The sign of the torque does not matter.
+  inputs:
+    shaft_diameter:
+      value: 60
+      unit: mm
+    hole_diameter:
+      value: 6
+      unit: mm
+    torque:
+      value: -800
+      unit: N*m
+  expect:
+    results:
+      torsion_nominal:
+        value: 20.6124469
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1203-R1
+  title: Hole too wide
+  kind: reject
+  source: 10 mm in 30 mm.
+  inputs:
+    shaft_diameter:
+      value: 30
+      unit: mm
+    hole_diameter:
+      value: 10
+      unit: mm
+  expect_error: out_of_scope
