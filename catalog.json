@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 2017,
+    "available": 2020,
     "hosted": 230,
     "planned": 0
   },
@@ -199699,7 +199699,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7131-steel-deck-diaphragm-strength",
       "guidance": "Use this for a roof or wall of bare steel deck that carries wind or seismic shear. List the place of every end fastener across one panel, then the side lap connections along its length. Take the fastener strengths from mechanical/G-7121, mechanical/G-7120 or the product report. Stiffness is in mechanical/G-7132.",
-      "updated": "2026-12-23T01:05:22+00:00",
+      "updated": "2026-12-23T01:06:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -200216,7 +200216,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7132-steel-deck-diaphragm-stiffness",
       "guidance": "Use this for the stiffness G' of a bare steel deck roof, to find its deflection or to tell a flexible diaphragm from a rigid one. Use the same panel and fastener pattern as in mechanical/G-7131. Add the span, depth and load of the diaphragm to get the deflection at midspan.",
-      "updated": "2026-12-23T01:05:22+00:00",
+      "updated": "2026-12-23T01:06:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -200233,6 +200233,1228 @@
         }
       ],
       "featured_case": "G-7132-V1"
+    },
+    {
+      "id": "mechanical/G-7133",
+      "name": "Cold-formed steel shear wall with steel sheet: effective strip method (AISI S400)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of a wall of cold-formed steel studs with thin steel sheet on one face, from the diagonal tension strip, with the expected strength for the chords and hold-downs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads) or ASD (service loads). The method is for the USA and Mexico only.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.61,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "sheet_thickness",
+          "description": "Design thickness of the steel sheet (18 to 33 mil sheet).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.457,
+            "hard_min_exclusive": false,
+            "hard_max": 0.89,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "framing_thickness",
+          "description": "Smallest design thickness of studs, track and blocking.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.838,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "sheet_yield",
+          "description": "Yield stress of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 345.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "sheet_tensile",
+          "description": "Tensile strength of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ush",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ush}}"
+        },
+        {
+          "name": "framing_tensile",
+          "description": "Tensile strength of the framing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_uf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{uf}}"
+        },
+        {
+          "name": "screw_spacing",
+          "description": "Spacing of the screws at the panel edges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 152.4,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "screw_strength",
+          "description": "Nominal shear strength of one sheathing screw (no. 8 or larger), from mechanical/G-7120.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_ns",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{ns}}"
+        },
+        {
+          "name": "screw_count",
+          "description": "Number of screws at one end of the strip. Left out: counted from the strip width around the corner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "finish_strength",
+          "description": "Mean shear strength of the wall finish, for the expected strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_fin",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{\\mathrm{fin}}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force on the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "utilisation",
+          "description": "Shear force over available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "nominal_unit_strength",
+          "description": "Nominal shear strength per length.",
+          "unit": "kN/m",
+          "symbol": "v_n",
+          "symbol_latex": "v_n"
+        },
+        {
+          "name": "expected_strength",
+          "description": "Expected shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_E",
+          "symbol_latex": "V_E"
+        },
+        {
+          "name": "chord_force",
+          "description": "Force in the end stud and hold-down at the expected strength.",
+          "unit": "kN",
+          "symbol": "C_E",
+          "symbol_latex": "C_{E}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strip_width",
+          "description": "Effective strip width.",
+          "unit": "mm",
+          "symbol": "w_e",
+          "symbol_latex": "w_{e}"
+        },
+        {
+          "name": "strip_slenderness",
+          "description": "Variable λ of the strip width.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "screws_in_strip",
+          "description": "Screws at one end of the strip.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "strength_by_screws",
+          "description": "v_n from the screws.",
+          "unit": "kN/m",
+          "symbol": "v_ns",
+          "symbol_latex": "v_{\\mathrm{ns}}"
+        },
+        {
+          "name": "strength_by_yield",
+          "description": "v_n from yielding of the strip.",
+          "unit": "kN/m",
+          "symbol": "v_ny",
+          "symbol_latex": "v_{\\mathrm{ny}}"
+        },
+        {
+          "name": "expected_factor",
+          "description": "Expected strength factor.",
+          "unit": "1",
+          "symbol": "Ω_E",
+          "symbol_latex": "\\Omega_{E}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_n = min(1.33·P_n·cos α/w, 1.33·w_e·t·F_y·cos α/w), α = arctan(h/w)",
+          "latex": "v_n = \\min \\left( \\frac{1.33 P_n \\cos \\alpha}{w}, \\frac{1.33 w_e t F_y \\cos \\alpha}{w} \\right), \\quad \\alpha = \\arctan \\frac{h}{w}"
+        },
+        {
+          "text": "w_e = ρ·w/sin α, ρ = 1 for λ ≤ 0.0819",
+          "latex": "w_e = \\rho \\frac{w}{\\sin \\alpha}, \\quad \\rho = 1\\ \\text{for}\\ \\lambda \\le 0.0819"
+        },
+        {
+          "text": "ρ = (1 − 0.55·(λ − 0.08)^0.12)/λ^0.12",
+          "latex": "\\rho = \\frac{1 - 0.55 (\\lambda - 0.08)^{0.12}}{\\lambda^{0.12}}"
+        },
+        {
+          "text": "λ = 1.736·α_1·α_2/(β_1·β_2·β_3²·h/w)",
+          "latex": "\\lambda = 1.736 \\frac{\\alpha_1 \\alpha_2}{\\beta_1 \\beta_2 \\beta_3^2 (h/w)}"
+        },
+        {
+          "text": "α_1 = F_ush/310.3, α_2 = F_uf/310.3, β_1 = t/0.457, β_2 = t_f/0.457, β_3 = s/152.4",
+          "latex": "\\begin{aligned} &\\alpha_1 = \\frac{F_{ush}}{310.3}, \\quad \\alpha_2 = \\frac{F_{uf}}{310.3} \\\\ &\\beta_1 = \\frac{t}{0.457}, \\quad \\beta_2 = \\frac{t_f}{0.457}, \\quad \\beta_3 = \\frac{s}{152.4} \\end{aligned}"
+        },
+        {
+          "text": "P_n = n·P_ns, n = 1 + ⌊w_e/(2·s·sin α)⌋ + ⌊w_e/(2·s·cos α)⌋",
+          "latex": "P_n = n P_{ns}, \\quad n = 1 + \\left\\lfloor \\frac{w_e}{2 s \\sin \\alpha} \\right\\rfloor + \\left\\lfloor \\frac{w_e}{2 s \\cos \\alpha} \\right\\rfloor"
+        },
+        {
+          "text": "V_n = v_n·w·min(1, 2·w/h)",
+          "latex": "V_n = v_n w \\min \\left( 1, \\frac{2 w}{h} \\right)"
+        },
+        {
+          "text": "V_a = 0.60·V_n (LRFD) or V_n/2.50 (ASD)",
+          "latex": "V_a = 0.60 V_n\\ \\text{(LRFD)}\\ \\text{or}\\ \\frac{V_n}{2.50}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "Ω_E = (1.1·v_n + v_fin)/v_n ≤ 1.8, v_fin ≥ 0.1·v_n",
+          "latex": "\\Omega_E = \\frac{1.1 v_n + v_{fin}}{v_n} \\le 1.8, \\quad v_{fin} \\ge 0.1 v_n"
+        },
+        {
+          "text": "V_E = Ω_E·V_n, C_E = V_E·h/w",
+          "latex": "V_E = \\Omega_E V_n, \\quad C_E = V_E \\frac{h}{w}"
+        }
+      ],
+      "assumptions": [
+        "Sheet on one face, all edges on framing or blocking. The strip runs from corner to corner.",
+        "The standard asks for the strength of the screws at one end of the strip. The count of those screws follows from geometry: the strip is centred on the corner, and one screw stands in the corner.",
+        "The chord force is the overturning moment over the wall length, without gravity load."
+      ],
+      "limitations": [
+        "h/w from 1 to 4, wall at least 610 mm long, screws no. 8 or larger at 50 to 152 mm.",
+        "The result can be above the tested values in table E2.3-1: 7 % at 152 mm and 33 % at 51 mm screw spacing for 33 mil sheet on 43 mil studs with no. 8 screws and h/w = 2.",
+        "Studs of at least 33 mil, sheet of 18 to 33 mil, F_y of the sheet up to 345 MPa.",
+        "Chords, hold-downs, collectors and anchors need their own check at the expected strength. Forces need not be above those with overstrength in the building code.",
+        "Walls with openings (Type II) and sheet on both faces are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S400-20, North American Standard for Seismic Design of Cold-Formed Steel Structural Systems",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "E2.3.1.1, E2.3.1.1.1, E2.3.2, E2.3.3",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7120",
+        "mechanical/G-7134",
+        "mechanical/G-7135",
+        "mechanical/G-7118"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7133.yaml"
+      },
+      "name_zh": "美标冷弯型钢剪力墙（薄钢板覆面，AISI S400 有效板带法）",
+      "keywords": [
+        "cold-formed steel shear wall steel sheet sheathing",
+        "effective strip method CFS shear wall",
+        "AISI S400 E2 Type I shear wall",
+        "light gauge steel shear wall strength hold-down force",
+        "冷弯薄壁型钢 剪力墙 钢板 抗剪承载力",
+        "轻钢龙骨 剪力墙 有效板带法",
+        "AISI S400 薄钢板 剪力墙"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7133-steel-sheet-shear-wall",
+      "guidance": "Use this for a stud wall with thin steel sheet on one face that carries wind or seismic shear. Take the strength of one sheathing screw from mechanical/G-7120. Compare the result with the tabulated value of the standard when your assembly is in its table. The deflection is in mechanical/G-7134.",
+      "updated": "2026-12-23T01:10:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7133-V1"
+    },
+    {
+      "id": "mechanical/G-7134",
+      "name": "Cold-formed steel shear wall with wood panels or steel sheet: deflection (AISI S400)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lateral deflection at the top of a blocked shear wall of cold-formed steel studs, with its four parts: chords, sheathing, fastener slip and hold-downs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sheathing",
+          "description": "Steel sheet, plywood other than Canadian softwood plywood, or OSB and Canadian softwood plywood.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_sheet",
+            "plywood",
+            "osb_or_canadian_softwood_plywood"
+          ]
+        },
+        {
+          "name": "shear_force",
+          "description": "Lateral force on the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_length",
+          "description": "Length of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "chord_area",
+          "description": "Gross area of one chord (end stud).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "stud_thickness",
+          "description": "Designation thickness of the studs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_st",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{st}}"
+        },
+        {
+          "name": "sheathing_thickness",
+          "description": "Nominal thickness of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "fastener_spacing",
+          "description": "Greatest fastener spacing at the panel edges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "anchor_deformation",
+          "description": "Vertical deformation of the hold-down and anchorage at this load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{a}"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the sheathing. Needed for wood panels; 78 000 MPa when left out for steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "sheet_yield",
+          "description": "Yield stress of the steel sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "nominal_unit_strength",
+          "description": "Nominal shear strength per length, to check that the equation holds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_n",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_n"
+        },
+        {
+          "name": "amplification",
+          "description": "Deflection amplification factor of the building code, over the importance factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection",
+          "description": "Lateral deflection at the top.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "drift_ratio",
+          "description": "Deflection over height.",
+          "unit": "1",
+          "symbol": "δ/h",
+          "symbol_latex": "\\mathrm{\\delta/h}"
+        },
+        {
+          "name": "amplified_deflection",
+          "description": "Deflection times the amplification factor.",
+          "unit": "mm",
+          "symbol": "δ_x",
+          "symbol_latex": "\\delta_{x}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "unit_shear",
+          "description": "Shear per length.",
+          "unit": "kN/m",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "bending_part",
+          "description": "Part from the chords.",
+          "unit": "mm",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_1"
+        },
+        {
+          "name": "shear_part",
+          "description": "Part from shear in the sheathing.",
+          "unit": "mm",
+          "symbol": "δ_2",
+          "symbol_latex": "\\delta_2"
+        },
+        {
+          "name": "nonlinear_part",
+          "description": "Part from slip and other nonlinear effects.",
+          "unit": "mm",
+          "symbol": "δ_3",
+          "symbol_latex": "\\delta_{3}"
+        },
+        {
+          "name": "anchorage_part",
+          "description": "Part from the hold-down.",
+          "unit": "mm",
+          "symbol": "δ_4",
+          "symbol_latex": "\\delta_{4}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = δ_1 + δ_2 + δ_3 + δ_4, v = V/b",
+          "latex": "\\delta = \\delta_1 + \\delta_2 + \\delta_3 + \\delta_4, \\quad v = \\frac{V}{b}"
+        },
+        {
+          "text": "δ_1 = 2·v·h³/(3·E·A_c·b)",
+          "latex": "\\delta_1 = \\frac{2 v h^3}{3 E A_c b}"
+        },
+        {
+          "text": "δ_2 = ω_1·ω_2·v·h/(ρ·G·t_s)",
+          "latex": "\\delta_2 = \\omega_1 \\omega_2 \\frac{v h}{\\rho G t_s}"
+        },
+        {
+          "text": "δ_3 = ω_1^1.25·ω_2·ω_3·ω_4·(v/β)²",
+          "latex": "\\delta_3 = \\omega_1^{5/4} \\omega_2 \\omega_3 \\omega_4 \\left( \\frac{v}{\\beta} \\right)^2"
+        },
+        {
+          "text": "δ_4 = (h/b)·δ_a",
+          "latex": "\\delta_4 = \\frac{h}{b} \\delta_a"
+        },
+        {
+          "text": "ω_1 = s/152.4, ω_2 = 0.838/t_st, ω_3 = √((h/b)/2)",
+          "latex": "\\omega_1 = \\frac{s}{152.4}, \\quad \\omega_2 = \\frac{0.838}{t_{st}}, \\quad \\omega_3 = \\sqrt{\\frac{h/b}{2}}"
+        },
+        {
+          "text": "Steel: ω_4 = √(227.5/F_y), β = 1.01·t_s/0.457, ρ = 0.075·t_s/0.457",
+          "latex": "\\text{Steel:}\\ \\omega_4 = \\sqrt{\\frac{227.5}{F_y}}, \\quad \\beta = 1.01 \\frac{t_s}{0.457}, \\quad \\rho = 0.075 \\frac{t_s}{0.457}"
+        },
+        {
+          "text": "Wood: ω_4 = 1; plywood β = 2.35, ρ = 1.85; OSB and CSP β = 1.91, ρ = 1.05",
+          "latex": "\\begin{aligned} &\\text{Wood:}\\ \\omega_4 = 1 \\\\ &\\text{plywood}\\ \\beta = 2.35,\\ \\rho = 1.85 \\\\ &\\text{OSB and CSP}\\ \\beta = 1.91,\\ \\rho = 1.05 \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa. Lengths in mm, v in N/mm and β in N/mm^1.5 give δ in mm.",
+        "The factors ω, β and ρ come from tests on single walls (Type I), as the commentary to the standard states."
+      ],
+      "limitations": [
+        "Blocked walls without openings, and shear up to the nominal strength.",
+        "Not for walls with openings (Type II), gypsum board or strap bracing.",
+        "The hold-down deformation is an input from its product report."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S400-20, North American Standard for Seismic Design of Cold-Formed Steel Structural Systems",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "E1.4.1.4, E2.4.1.4",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7133",
+        "mechanical/G-7135",
+        "mechanical/G-7114"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7134.yaml"
+      },
+      "name_zh": "美标冷弯型钢剪力墙（AISI S400）：侧移",
+      "keywords": [
+        "cold-formed steel shear wall deflection",
+        "shear wall drift light frame wood structural panel steel studs",
+        "AISI S400 E1.4.1.4 design deflection",
+        "hold-down deformation shear wall drift",
+        "冷弯薄壁型钢 剪力墙 侧移",
+        "轻钢龙骨 剪力墙 OSB 胶合板 位移",
+        "AISI S400 剪力墙 变形计算"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7134-cold-formed-shear-wall-deflection",
+      "guidance": "Use this for the drift of a stud wall sheathed with wood panels or thin steel sheet. Take the hold-down deformation from its product report at the force of the wall. Check the strength first, because the equation holds only up to the nominal strength.",
+      "updated": "2026-12-23T01:10:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7134-V1"
+    },
+    {
+      "id": "mechanical/G-7135",
+      "name": "Strap braced wall of cold-formed steel (AISI S400)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of a stud wall with diagonal flat straps, with the expected strength, the forces in end studs and strap connections, the net section rule and the stud moments of a narrow wall.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of the braced panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wall_length",
+          "description": "Length of the braced panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "strap_width",
+          "description": "Width of one strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "strap_thickness",
+          "description": "Design thickness of the strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "strap_faces",
+          "description": "Faces of the wall with a strap in tension: 1 or 2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "strap_yield",
+          "description": "Yield stress of the strap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "strap_tensile",
+          "description": "Tensile strength of the strap, for the net section rule.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "net_width",
+          "description": "Strap width less the screw holes across it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{n}"
+        },
+        {
+          "name": "yield_ratio",
+          "description": "Expected over specified yield stress. Left out: from F_y for sheet and strip steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "tensile_ratio",
+          "description": "Expected over specified tensile strength. Left out: from F_y for sheet and strip steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{t}"
+        },
+        {
+          "name": "finish_strength",
+          "description": "Mean shear strength of the wall finish, for the expected strength (USA and Mexico).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_fin",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{\\mathrm{fin}}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force on the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "track_inertia",
+          "description": "Second moment of area of the track, for bending in the wall plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_b",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{b}"
+        },
+        {
+          "name": "stud_inertia",
+          "description": "Second moment of area of the end stud, for bending in the wall plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_c",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_c"
+        },
+        {
+          "name": "stud_area",
+          "description": "Area of the end stud.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_c",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_c"
+        },
+        {
+          "name": "holddown_height",
+          "description": "Height of the top of the hold-down above the base.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Without a stiffening hold-down the moment at the base counts.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Available shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "utilisation",
+          "description": "Shear force over available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "expected_strength",
+          "description": "Expected shear strength of the wall.",
+          "unit": "kN",
+          "symbol": "V_E",
+          "symbol_latex": "V_E"
+        },
+        {
+          "name": "strap_connection_force",
+          "description": "Force for the strap connections (all faces).",
+          "unit": "kN",
+          "symbol": "T_E",
+          "symbol_latex": "T_{E}"
+        },
+        {
+          "name": "chord_force",
+          "description": "Force in the end stud and hold-down at the expected strength.",
+          "unit": "kN",
+          "symbol": "C_E",
+          "symbol_latex": "C_{E}"
+        },
+        {
+          "name": "stud_moment",
+          "description": "Moment in the end stud above the hold-down.",
+          "unit": "kN*m",
+          "symbol": "M_h",
+          "symbol_latex": "M_{h}"
+        },
+        {
+          "name": "ductility_ratio",
+          "description": "Expected tensile over expected yield stress, at least 1.2.",
+          "unit": "1",
+          "symbol": "r_1",
+          "symbol_latex": "r_1"
+        },
+        {
+          "name": "net_section_ratio",
+          "description": "Expected net section over gross yield strength, above 1.",
+          "unit": "1",
+          "symbol": "r_2",
+          "symbol_latex": "r_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strap_strength",
+          "description": "Yield strength of the straps in tension.",
+          "unit": "kN",
+          "symbol": "T_n",
+          "symbol_latex": "T_{n}"
+        },
+        {
+          "name": "expected_factor",
+          "description": "Expected strength factor.",
+          "unit": "1",
+          "symbol": "Ω_E",
+          "symbol_latex": "\\Omega_{E}"
+        },
+        {
+          "name": "yield_ratio_used",
+          "description": "R_y used.",
+          "unit": "1",
+          "symbol": "R_y",
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "tensile_ratio_used",
+          "description": "R_t used.",
+          "unit": "1",
+          "symbol": "R_t",
+          "symbol_latex": "R_{t}"
+        },
+        {
+          "name": "frame_shear",
+          "description": "Shear carried by frame action.",
+          "unit": "kN",
+          "symbol": "V_F",
+          "symbol_latex": "V_{F}"
+        },
+        {
+          "name": "base_moment",
+          "description": "Moment at the base of the end stud.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_n = T_n·w/√(h² + w²), T_n = A_g·F_y, A_g = n_f·b_s·t_s",
+          "latex": "V_n = \\frac{T_n w}{\\sqrt{h^2 + w^2}}, \\quad T_n = A_g F_y, \\quad A_g = n_f b_s t_s"
+        },
+        {
+          "text": "V_a = 0.90·V_n (LRFD, LSD) or V_n/1.67 (ASD)",
+          "latex": "V_a = 0.90 V_n\\ \\text{(LRFD, LSD)}\\ \\text{or}\\ \\frac{V_n}{1.67}\\ \\text{(ASD)}"
+        },
+        {
+          "text": "Ω_E = R_y + v_fin·w/V_n ≤ 1.8, v_fin ≥ 0.2·V_n/w; Canada: Ω_E = R_y",
+          "latex": "\\begin{aligned} &\\Omega_E = R_y + \\frac{v_{fin} w}{V_n} \\le 1.8, \\quad v_{fin} \\ge \\frac{0.2 V_n}{w} \\\\ &\\text{Canada:}\\ \\Omega_E = R_y \\end{aligned}"
+        },
+        {
+          "text": "V_E = Ω_E·V_n, T_E = R_y·T_n, C_E = V_E·h/w",
+          "latex": "V_E = \\Omega_E V_n, \\quad T_E = R_y T_n, \\quad C_E = V_E \\frac{h}{w}"
+        },
+        {
+          "text": "r_1 = R_t·F_u/(R_y·F_y) ≥ 1.2, r_2 = R_t·A_n·F_u/(R_y·A_g·F_y) > 1",
+          "latex": "r_1 = \\frac{R_t F_u}{R_y F_y} \\ge 1.2, \\quad r_2 = \\frac{R_t A_n F_u}{R_y A_g F_y} > 1"
+        },
+        {
+          "text": "k_T = 1/(h³/(w²·E·A_c) + (h² + w²)^1.5/(w²·E·A_g))",
+          "latex": "k_T = \\left[ \\frac{h^3}{w^2 E A_c} + \\frac{(h^2 + w^2)^{1.5}}{w^2 E A_g} \\right]^{-1}"
+        },
+        {
+          "text": "k_F = 24·E·I_c/h³·(6·I_b/I_c + w/h)/(6·I_b/I_c + 4·w/h)",
+          "latex": "k_F = \\frac{24 E I_c}{h^3} \\cdot \\frac{6 I_b / I_c + w / h}{6 I_b / I_c + 4 w / h}"
+        },
+        {
+          "text": "V_F = R_y·V_n·k_F/(k_F + k_T)",
+          "latex": "V_F = R_y V_n \\frac{k_F}{k_F + k_T}"
+        },
+        {
+          "text": "M_b = V_F·h/2·(3·i + 1)/(6·i + 1), i = I_b·h/(I_c·w)",
+          "latex": "M_b = \\frac{V_F h}{2} \\cdot \\frac{3 i + 1}{6 i + 1}, \\quad i = \\frac{I_b h}{I_c w}"
+        },
+        {
+          "text": "M_h = M_b − 0.5·V_F·h_0",
+          "latex": "M_h = M_b - 0.5 V_F h_0"
+        }
+      ],
+      "assumptions": [
+        "Only the straps in tension work, and the joints are pinned for the strength.",
+        "R_y and R_t for sheet and strip steel: 1.5 and 1.2 below 255 MPa, 1.4 and 1.1 below 275 MPa, 1.3 and 1.1 below 340 MPa, 1.1 and 1.1 from 340 MPa.",
+        "The stud moments come from a frame with fixed joints beside the strap truss, E = 203 000 MPa.",
+        "The chord force is the overturning moment over the wall length, without gravity load."
+      ],
+      "limitations": [
+        "The end studs, connections, hold-downs and anchors need their own check at the expected strength.",
+        "The straps need pretension or another way to keep them taut.",
+        "The deflection of the wall is not given; the frame model is only for the stud moments."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S400-20, North American Standard for Seismic Design of Cold-Formed Steel Structural Systems",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "A3.2, E3.3, E3.4.1 and commentary to E3.4.1",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7133",
+        "mechanical/G-7134",
+        "mechanical/G-7118",
+        "mechanical/G-7120",
+        "mechanical/G-7128"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7135.yaml"
+      },
+      "name_zh": "美标冷弯型钢扁钢带支撑墙（AISI S400）：承载力与构件内力",
+      "keywords": [
+        "strap braced wall cold-formed steel",
+        "flat strap X-bracing light gauge shear wall",
+        "AISI S400 E3 strap bracing expected strength",
+        "hold-down force strap braced wall",
+        "chord stud moment narrow strap braced wall",
+        "冷弯薄壁型钢 扁钢带 交叉支撑 墙体",
+        "轻钢龙骨 钢带支撑 抗剪承载力",
+        "AISI S400 拉条支撑 抗拔件"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7135-strap-braced-wall",
+      "guidance": "Use this for a stud wall braced by flat diagonal straps. Size the strap from the shear force, then use the expected strength for the end studs, the hold-downs and the strap connections. For a wall higher than 1.9 times its length, add the track and stud properties to get the stud moments.",
+      "updated": "2026-12-23T01:10:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 516,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/516"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7135-V1"
     },
     {
       "id": "mechanical/G-7201",

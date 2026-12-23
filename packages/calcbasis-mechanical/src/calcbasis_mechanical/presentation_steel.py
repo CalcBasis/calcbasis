@@ -9332,4 +9332,62 @@ STEEL = {
             r"\delta_v = \frac{q L_d^2}{8 B G'}, \quad \delta_b = \frac{5 q L_d^4}{384 E A_c B^2 / 2}",
         ],
     },
+    "mechanical/G-7133": {
+        "group": "steel-cold-formed",
+        "slug": "g-7133-steel-sheet-shear-wall",
+        "featured_case": "G-7133-V1",
+        "guidance": (
+            "Use this for a stud wall with thin steel sheet on one face that carries wind or seismic shear. Take the strength of one sheathing screw from mechanical/G-7120. Compare the result with the tabulated value of the standard when your assembly is in its table. The deflection is in mechanical/G-7134."
+        ),
+        "formulas_latex": [
+            r"v_n = \min \left( \frac{1.33 P_n \cos \alpha}{w}, \frac{1.33 w_e t F_y \cos \alpha}{w} \right), \quad \alpha = \arctan \frac{h}{w}",
+            r"w_e = \rho \frac{w}{\sin \alpha}, \quad \rho = 1\ \text{for}\ \lambda \le 0.0819",
+            r"\rho = \frac{1 - 0.55 (\lambda - 0.08)^{0.12}}{\lambda^{0.12}}",
+            r"\lambda = 1.736 \frac{\alpha_1 \alpha_2}{\beta_1 \beta_2 \beta_3^2 (h/w)}",
+            r"\begin{aligned} &\alpha_1 = \frac{F_{ush}}{310.3}, \quad \alpha_2 = \frac{F_{uf}}{310.3} \\ &\beta_1 = \frac{t}{0.457}, \quad \beta_2 = \frac{t_f}{0.457}, \quad \beta_3 = \frac{s}{152.4} \end{aligned}",
+            r"P_n = n P_{ns}, \quad n = 1 + \left\lfloor \frac{w_e}{2 s \sin \alpha} \right\rfloor + \left\lfloor \frac{w_e}{2 s \cos \alpha} \right\rfloor",
+            r"V_n = v_n w \min \left( 1, \frac{2 w}{h} \right)",
+            r"V_a = 0.60 V_n\ \text{(LRFD)}\ \text{or}\ \frac{V_n}{2.50}\ \text{(ASD)}",
+            r"\Omega_E = \frac{1.1 v_n + v_{fin}}{v_n} \le 1.8, \quad v_{fin} \ge 0.1 v_n",
+            r"V_E = \Omega_E V_n, \quad C_E = V_E \frac{h}{w}",
+        ],
+    },
+    "mechanical/G-7134": {
+        "group": "steel-cold-formed",
+        "slug": "g-7134-cold-formed-shear-wall-deflection",
+        "featured_case": "G-7134-V1",
+        "guidance": (
+            "Use this for the drift of a stud wall sheathed with wood panels or thin steel sheet. Take the hold-down deformation from its product report at the force of the wall. Check the strength first, because the equation holds only up to the nominal strength."
+        ),
+        "formulas_latex": [
+            r"\delta = \delta_1 + \delta_2 + \delta_3 + \delta_4, \quad v = \frac{V}{b}",
+            r"\delta_1 = \frac{2 v h^3}{3 E A_c b}",
+            r"\delta_2 = \omega_1 \omega_2 \frac{v h}{\rho G t_s}",
+            r"\delta_3 = \omega_1^{5/4} \omega_2 \omega_3 \omega_4 \left( \frac{v}{\beta} \right)^2",
+            r"\delta_4 = \frac{h}{b} \delta_a",
+            r"\omega_1 = \frac{s}{152.4}, \quad \omega_2 = \frac{0.838}{t_{st}}, \quad \omega_3 = \sqrt{\frac{h/b}{2}}",
+            r"\text{Steel:}\ \omega_4 = \sqrt{\frac{227.5}{F_y}}, \quad \beta = 1.01 \frac{t_s}{0.457}, \quad \rho = 0.075 \frac{t_s}{0.457}",
+            r"\begin{aligned} &\text{Wood:}\ \omega_4 = 1 \\ &\text{plywood}\ \beta = 2.35,\ \rho = 1.85 \\ &\text{OSB and CSP}\ \beta = 1.91,\ \rho = 1.05 \end{aligned}",
+        ],
+    },
+    "mechanical/G-7135": {
+        "group": "steel-cold-formed",
+        "slug": "g-7135-strap-braced-wall",
+        "featured_case": "G-7135-V1",
+        "guidance": (
+            "Use this for a stud wall braced by flat diagonal straps. Size the strap from the shear force, then use the expected strength for the end studs, the hold-downs and the strap connections. For a wall higher than 1.9 times its length, add the track and stud properties to get the stud moments."
+        ),
+        "formulas_latex": [
+            r"V_n = \frac{T_n w}{\sqrt{h^2 + w^2}}, \quad T_n = A_g F_y, \quad A_g = n_f b_s t_s",
+            r"V_a = 0.90 V_n\ \text{(LRFD, LSD)}\ \text{or}\ \frac{V_n}{1.67}\ \text{(ASD)}",
+            r"\begin{aligned} &\Omega_E = R_y + \frac{v_{fin} w}{V_n} \le 1.8, \quad v_{fin} \ge \frac{0.2 V_n}{w} \\ &\text{Canada:}\ \Omega_E = R_y \end{aligned}",
+            r"V_E = \Omega_E V_n, \quad T_E = R_y T_n, \quad C_E = V_E \frac{h}{w}",
+            r"r_1 = \frac{R_t F_u}{R_y F_y} \ge 1.2, \quad r_2 = \frac{R_t A_n F_u}{R_y A_g F_y} > 1",
+            r"k_T = \left[ \frac{h^3}{w^2 E A_c} + \frac{(h^2 + w^2)^{1.5}}{w^2 E A_g} \right]^{-1}",
+            r"k_F = \frac{24 E I_c}{h^3} \cdot \frac{6 I_b / I_c + w / h}{6 I_b / I_c + 4 w / h}",
+            r"V_F = R_y V_n \frac{k_F}{k_F + k_T}",
+            r"M_b = \frac{V_F h}{2} \cdot \frac{3 i + 1}{6 i + 1}, \quad i = \frac{I_b h}{I_c w}",
+            r"M_h = M_b - 0.5 V_F h_0",
+        ],
+    },
 }
