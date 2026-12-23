@@ -1,0 +1,243 @@
+calculation: mechanical/T-5105
+cases:
+- id: T-5105-V1
+  title: Twelve straps in an earthquake
+  kind: hand_calculation
+  source: 75 kN on 1200 mm² against 0.8·250 MPa. The weld for the yield force of 300 kN governs.
+  inputs:
+    net_uplift:
+      value: 900.0
+      unit: kN
+    straps: 12
+    load_case: seismic
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    strap_yield:
+      value: 250.0
+      unit: MPa
+    weld_size:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strap_load:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+      strap_stress:
+        value: 62.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 31.25
+        unit: percent
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 3.75
+        unit: mm
+        rel_tol: 1.0e-06
+      embedment_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      yield_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      weld_length:
+        value: 243.998199
+        unit: mm
+        rel_tol: 1.0e-06
+      side_weld_length:
+        value: 71.9990996
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-5105-V2
+  title: Gas pressure with corrosion
+  kind: hand_calculation
+  source: '2 mm off thickness and width: 10 × 98 mm.'
+  inputs:
+    net_uplift:
+      value: 900.0
+      unit: kN
+    straps: 12
+    load_case: design_pressure
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    strap_yield:
+      value: 250.0
+      unit: MPa
+    weld_size:
+      value: 8.0
+      unit: mm
+    corrosion_allowance:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_area:
+        value: 980.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      strap_stress:
+        value: 76.5306122
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 105.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 9.28862974
+        unit: mm
+        rel_tol: 1.0e-06
+      yield_force:
+        value: 245.0
+        unit: kN
+        rel_tol: 1.0e-06
+      embedment_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-5105-V3
+  title: 'Failure pressure: full yield strength'
+  kind: hand_calculation
+  source: σ_all = 250 MPa. With 2700 kN the weld for the load needs 2·225 kN, more than 300/0.75.
+  inputs:
+    net_uplift:
+      value: 2700.0
+      unit: kN
+    straps: 12
+    load_case: failure_pressure
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    strap_yield:
+      value: 250.0
+      unit: MPa
+    weld_size:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      weld_length:
+        value: 274.497974
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-5105-B1
+  title: Stress equal to the limit
+  kind: boundary
+  source: 140 MPa on 1200 mm² is 168 kN per strap.
+  inputs:
+    net_uplift:
+      value: 2016.0
+      unit: kN
+    straps: 12
+    load_case: test_pressure
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    strap_yield:
+      value: 250.0
+      unit: MPa
+    weld_size:
+      value: 8.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-5105-B2
+  title: Three straps, overloaded
+  kind: boundary
+  source: 300 kN on 1200 mm².
+  inputs:
+    net_uplift:
+      value: 900.0
+      unit: kN
+    straps: 3
+    load_case: seismic
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    strap_yield:
+      value: 250.0
+      unit: MPa
+    weld_size:
+      value: 8.0
+      unit: mm
+  expect:
+    warnings:
+    - too_few_straps
+    - strap_overstressed
+    results:
+      strap_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-5105-R1
+  title: Weld larger than the strap
+  kind: reject
+  source: 15 mm weld on a strap of 12 mm.
+  inputs:
+    net_uplift:
+      value: 900.0
+      unit: kN
+    straps: 12
+    load_case: seismic
+    width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 12.0
+      unit: mm
+    strap_yield:
+      value: 250.0
+      unit: MPa
+    weld_size:
+      value: 15.0
+      unit: mm
+  expect_error: invalid_value
