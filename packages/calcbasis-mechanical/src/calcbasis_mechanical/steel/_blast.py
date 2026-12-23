@@ -121,3 +121,29 @@ def average_factor(yield_strength: float, given: float | None) -> float:
     if given is not None:
         return given
     return 1.1 if yield_strength <= 345.0 else 1.0
+
+
+KSI = 6.894757293168361  # MPa
+# Greatest half width over thickness of a rolled flange, by yield strength in ksi (Section 5-24)
+_FLANGE = ((36.0, 8.5), (42.0, 8.0), (45.0, 7.4), (50.0, 7.0), (55.0, 6.6), (60.0, 6.3), (65.0, 6.0))
+
+
+def flange_limit(calc_id: str, yield_strength: float) -> float:
+    """Greatest half width over thickness of a flange in plastic design, for a yield strength in MPa."""
+    strength = round(yield_strength / KSI, 2)
+    if strength <= _FLANGE[0][0]:
+        return _FLANGE[0][1]
+    for (low, first), (high, second) in zip(_FLANGE, _FLANGE[1:], strict=False):
+        if strength <= high:
+            return first + (second - first) * (strength - low) / (high - low)
+    raise CalcError(
+        "out_of_scope",
+        f"{calc_id}: the yield strength is above 65 ksi (448 MPa). No result is returned.",
+        hint="The manual gives flange limits for plastic design only up to this strength.",
+    )
+
+
+def axial_stress(strength: float, modulus: float, slenderness: float) -> float:
+    """Allowable buckling stress by equation 5-43 with the dynamic strength, 1/8 in the last term."""
+    ratio = slenderness / sqrt(2.0 * pi**2 * modulus / strength)
+    return (1.0 - ratio**2 / 2.0) * strength / (5.0 / 3.0 + 3.0 * ratio / 8.0 - ratio**3 / 8.0)

@@ -533,6 +533,8 @@ from . import (  # noqa: F401
     g7696_blast_frame_mechanisms,
     g7697_blast_frame_sidesway,
     g7698_inclined_blast_beam,
+    g7699_blast_steel_joist,
+    g7700_blast_door_stiffener,
     g8001_gb_deflection_limits,
     g8002_gb_drift_limits,
     g8003_en_deflection_definitions,

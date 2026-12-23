@@ -564,7 +564,7 @@
     }
   },
   "counts": {
-    "available": 2214,
+    "available": 2216,
     "hosted": 294,
     "planned": 0
   },
@@ -273388,7 +273388,7 @@
       "group": "steel-stability",
       "slug": "g-7693-blast-beam-bracing",
       "guidance": "Take the ductility from the dynamic analysis, for example G-7690. For a ductility up to 3, enter the radius of gyration of the compression flange as well.",
-      "updated": "2026-12-23T06:43:30+00:00",
+      "updated": "2026-12-23T06:54:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -274545,7 +274545,7 @@
       "group": "steel-systems",
       "slug": "g-7696-blast-frame-mechanisms",
       "guidance": "Start with a ratio of 2 for the inner columns and more than 2 for the outer ones. Then change both until a frame mechanism governs.",
-      "updated": "2026-12-23T06:47:44+00:00",
+      "updated": "2026-12-23T06:49:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -274991,7 +274991,7 @@
       "group": "steel-systems",
       "slug": "g-7697-blast-frame-sidesway",
       "guidance": "Take the resistance from G-7696 or from a plastic analysis with the sections that you have chosen.",
-      "updated": "2026-12-23T06:47:44+00:00",
+      "updated": "2026-12-23T06:49:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -275504,7 +275504,7 @@
       "group": "steel-beams",
       "slug": "g-7698-inclined-blast-beam",
       "guidance": "For a purlin on a sloped roof, the angle is that between the normal of the roof and the web. A small angle already costs much strength.",
-      "updated": "2026-12-23T06:47:44+00:00",
+      "updated": "2026-12-23T06:49:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -275521,6 +275521,1097 @@
         }
       ],
       "featured_case": "G-7698-V1"
+    },
+    {
+      "id": "mechanical/G-7699",
+      "name": "Open-web steel joist under blast: movement, chords and rebound",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Peak movement, ductility and end rotation of an open-web steel joist under a triangular blast pulse, from its table load, with the check of the top chord and of the bottom chord in the rebound.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joist_governed_by",
+          "description": "What limits the load in the joist table: bending, or the greatest end reaction.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "flexure",
+            "end_reaction"
+          ]
+        },
+        {
+          "name": "chords",
+          "description": "Chords of hot-rolled or of cold-formed steel. The latter must stay elastic.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "hot_rolled",
+            "cold_formed"
+          ],
+          "default": {
+            "value": "hot_rolled",
+            "reason": "Usual for long joists."
+          }
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak pressure of the blast on the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "span",
+          "description": "Clear span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Spacing of the joists.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "safe_load",
+          "description": "Total safe load of the joist from its table, dead load included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_s",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_s"
+        },
+        {
+          "name": "joist_mass",
+          "description": "Mass of the joist per metre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_b",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "carried_mass",
+          "description": "Mass of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_c",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Joist alone.",
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength of the chords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The example takes 1.19 for chords of 50 ksi steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "chord_distance",
+          "description": "Distance between the centroids of the chords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "panel_length",
+          "description": "Distance between panel points of the chords.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "top_area",
+          "description": "Area of the top chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_t",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "top_radius",
+          "description": "Radius of gyration of the top chord, bending in the plane of the joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{t}"
+        },
+        {
+          "name": "top_plastic_modulus",
+          "description": "Plastic section modulus of the top chord. Entered: the bending between the panel points counts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_t",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_{t}"
+        },
+        {
+          "name": "bottom_area",
+          "description": "Area of the bottom chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "bottom_radius_x",
+          "description": "Radius of gyration of the bottom chord, bending in the plane of the joist.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_x"
+        },
+        {
+          "name": "bottom_radius_y",
+          "description": "Radius of gyration of the bottom chord, sideways.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_y"
+        },
+        {
+          "name": "bottom_brace_spacing",
+          "description": "Distance between sideways braces of the bottom chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deformation_use",
+          "description": "Greater of rotation and ductility over their limits. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "top_chord_use",
+          "description": "Check of the top chord. At most 1.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "rebound_use",
+          "description": "Force in the bottom chord in the rebound over its buckling strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "η_{b}"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak movement over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "rotation",
+          "description": "Rotation at the supports.",
+          "unit": "deg",
+          "symbol": "Θ",
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "peak_deflection",
+          "description": "Peak movement at midspan.",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "resistance",
+          "description": "Ultimate resistance.",
+          "unit": "kN/m",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "load",
+          "description": "Peak load.",
+          "unit": "kN/m",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "period",
+          "description": "Natural period.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "end_reaction",
+          "description": "End reaction at the peak.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "chord_force",
+          "description": "Greatest force in the chords.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "rebound_chord_force",
+          "description": "Compression in the bottom chord in the rebound.",
+          "unit": "kN",
+          "symbol": "N_r",
+          "symbol_latex": "N_r"
+        },
+        {
+          "name": "top_chord_strength",
+          "description": "Buckling strength of the top chord.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "bottom_chord_strength",
+          "description": "Buckling strength of the bottom chord.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_{b}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "panel_moment",
+          "description": "Moment in the top chord between panel points.",
+          "unit": "kN*m",
+          "symbol": "M_t",
+          "symbol_latex": "M_t"
+        },
+        {
+          "name": "panel_moment_strength",
+          "description": "Moment strength of the top chord.",
+          "unit": "kN*m",
+          "symbol": "M_m",
+          "symbol_latex": "M_m"
+        },
+        {
+          "name": "dynamic_strength",
+          "description": "Dynamic design stress of the chords.",
+          "unit": "MPa",
+          "symbol": "f_ds",
+          "symbol_latex": "f_{\\mathrm{ds}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ds = c·a·f_y; m = m_b + m_c·b; P = p·b",
+          "latex": "f_{ds} = c a f_y, \\quad m = m_b + m_c b, \\quad P = p b"
+        },
+        {
+          "text": "r_u = 1.7·a·c·(w_s − m·g)",
+          "latex": "r_u = 1.7 a c (w_s - m g)"
+        },
+        {
+          "text": "K_E = 384·E·I/(5·L⁴); T_N = 2·π·√(K_LM·m/K_E); K_LM = 0.72 or 0.78",
+          "latex": "K_E = \\frac{384 E I}{5 L^4}, \\quad T_N = 2 \\pi \\sqrt{\\frac{K_{LM} m}{K_E}}, \\quad K_{LM} = 0.72 \\text{ or } 0.78"
+        },
+        {
+          "text": "P/r_u and T/T_N give μ, t_m and t_E: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{r_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m, t_E"
+        },
+        {
+          "text": "X_m = μ·r_u/K_E; tan Θ = 2·X_m/L; V = min(1; μ)·r_u·L/2",
+          "latex": "X_m = \\mu \\frac{r_u}{K_E}, \\quad \\tan \\Theta = \\frac{2 X_m}{L}, \\quad V = \\frac{\\min(1; \\mu) r_u L}{2}"
+        },
+        {
+          "text": "N = min(1; μ)·r_u·L²/(8·d); N_r = r_r·L²/(8·d)",
+          "latex": "N = \\frac{\\min(1; \\mu) r_u L^2}{8 d}, \\quad N_r = \\frac{r_r L^2}{8 d}"
+        },
+        {
+          "text": "C_c = √(2·π²·E/f_ds) ≥ λ; s = λ/C_c",
+          "latex": "C_c = \\sqrt{\\frac{2 \\pi^2 E}{f_{ds}}} \\ge \\lambda, \\quad s = \\frac{\\lambda}{C_c}"
+        },
+        {
+          "text": "F_a = (1 − s²/2)·f_ds/(5/3 + 3·s/8 − s³/8); N_t = 1.7·A_t·F_a; N_b = 1.7·A_b·F_a",
+          "latex": "F_a = \\frac{(1 - s^2 / 2) f_{ds}}{5/3 + 3 s / 8 - s^3 / 8}, \\quad N_t = 1.7 A_t F_a, \\quad N_b = 1.7 A_b F_a"
+        },
+        {
+          "text": "λ_t = l/r_t; λ_b = max(l/r_x; l_b/r_y)",
+          "latex": "\\lambda_t = \\frac{l}{r_t}, \\quad \\lambda_b = \\max \\left( \\frac{l}{r_x}; \\frac{l_b}{r_y} \\right)"
+        },
+        {
+          "text": "M_t = min(1; μ)·r_u·l²/12; M_m = f_ds·Z_t·min(1; 1.07 − λ_t·√f_ds/3160), f_ds in ksi",
+          "latex": "M_t = \\frac{\\min(1; \\mu) r_u l^2}{12}, \\quad M_m = f_{ds} Z_t \\min \\left( 1; 1.07 - \\frac{\\lambda_t \\sqrt{f_{ds}}}{3160} \\right)"
+        },
+        {
+          "text": "η_t = N/N_t + 0.85·M_t/((1 − N/N_e)·M_m); N_e = π²·E·A_t/λ_t²",
+          "latex": "\\eta_t = \\frac{N}{N_t} + \\frac{0.85 M_t}{(1 - N / N_e) M_m}, \\quad N_e = \\frac{\\pi^2 E A_t}{\\lambda_t^2}"
+        }
+      ],
+      "assumptions": [
+        "The joist is simply supported and carries an even load.",
+        "The deck holds the top chord sideways.",
+        "The joist follows the rules of its maker, so its web bars and joints carry the load that the table gives."
+      ],
+      "limitations": [
+        "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
+        "Joists limited by bending may reach a ductility of 4 and 2 degrees, joists limited by the end reaction only 1 and 1 degree. Cold-formed chords stay elastic.",
+        "The table load must hold for the same span. Its safety factor of 1.7 belongs to the older allowable stress tables.",
+        "The example of the manual finds r_u = 1215 lb/ft and goes on with 1105. It also scales buckling stresses from a table for 50 ksi steel, which gives about 6 % more than the formula used here.",
+        "Check the web bars near the supports for the reversed load as well.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-33 and 5-35 to 5-39, pages 1479 to 1480 and 1507 to 1510, Table 5-8, page 1496; examples 5A-5 (A) and (B), pages 1572 to 1586",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690",
+        "mechanical/G-7694"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7699.yaml"
+      },
+      "name_zh": "抗爆空腹钢托梁：延性比、弦杆与回弹",
+      "keywords": [
+        "open-web steel joist blast design",
+        "bar joist explosion pressure",
+        "steel joist rebound bottom chord bracing",
+        "UFC 3-340-02 open web joist",
+        "抗爆 空腹钢托梁",
+        "钢托梁 爆炸荷载 回弹 下弦",
+        "轻型钢桁架 檩条 抗爆 计算"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7699-blast-steel-joist",
+      "guidance": "Look first at what limits the table load of the joist. One that is limited by its end reaction must stay elastic.",
+      "updated": "2026-12-23T06:54:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7699-V1"
+    },
+    {
+      "id": "mechanical/G-7700",
+      "name": "Stiffener of a built-up steel blast door, acting with the door plate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Section values, peak movement, end rotation, support shear and weld shear flow of a flat bar, angle or tee that is welded to the plate of a blast door, under a triangular blast pulse.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "protection",
+          "description": "personnel: people are protected, 2 degrees and ductility 10. collapse: collapse is prevented, 12 degrees and ductility 20.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "personnel",
+            "collapse"
+          ]
+        },
+        {
+          "name": "peak_pressure",
+          "description": "Peak pressure of the blast on the surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "duration",
+          "description": "Duration of the pressure, which falls linearly to zero.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "ms",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "ms"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "span",
+          "description": "Span of the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "spacing",
+          "description": "Width of the door that loads the stiffener. For an edge member, half the plate span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the door plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the plate that acts with the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_p"
+        },
+        {
+          "name": "web_height",
+          "description": "Height of the bar or leg that stands on the plate, without the outer flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of this bar or leg.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the outer flange or leg of an angle or tee.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the outer flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Minimum yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic increase factor of the yield strength. The manual gives A36 steel in bending 1.29 at low and 1.36 at high pressure, and A588 1.19 and 1.24.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "average_strength_factor",
+          "description": "Average over minimum yield strength. Left out: 1.1 up to 345 MPa (50 ksi), else 1.0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "attached_mass",
+          "description": "Mass of other parts fixed to the door, per area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_c",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Plate and stiffener alone.",
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m_c"
+        },
+        {
+          "name": "density",
+          "description": "Density of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 7850.0,
+            "reason": "Structural steel, 490 lb/ft³.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, 29,000 ksi rounded.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deformation_use",
+          "description": "Greater of rotation and ductility over their limits. At most 1.",
+          "unit": "1",
+          "symbol": "η_D",
+          "symbol_latex": "η_{D}"
+        },
+        {
+          "name": "shear_use",
+          "description": "Support shear over the shear strength. At most 1.",
+          "unit": "1",
+          "symbol": "η_V",
+          "symbol_latex": "\\eta_V"
+        },
+        {
+          "name": "ductility",
+          "description": "Peak movement over the elastic limit.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "rotation",
+          "description": "Rotation at the supports.",
+          "unit": "deg",
+          "symbol": "Θ",
+          "symbol_latex": "\\Theta"
+        },
+        {
+          "name": "peak_deflection",
+          "description": "Peak movement at midspan.",
+          "unit": "mm",
+          "symbol": "X_m",
+          "symbol_latex": "X_{m}"
+        },
+        {
+          "name": "moment",
+          "description": "Design plastic moment.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "resistance",
+          "description": "Ultimate resistance.",
+          "unit": "kN/m",
+          "symbol": "r_u",
+          "symbol_latex": "r_u"
+        },
+        {
+          "name": "load",
+          "description": "Peak load.",
+          "unit": "kN/m",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "period",
+          "description": "Natural period.",
+          "unit": "ms",
+          "symbol": "T_N",
+          "symbol_latex": "T_{N}"
+        },
+        {
+          "name": "shear",
+          "description": "Support shear at the peak.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Shear strength of the web.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        },
+        {
+          "name": "weld_shear_flow",
+          "description": "Shear per length in the welds between stiffener and plate.",
+          "unit": "kN/m",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "rebound_resistance",
+          "description": "Load in the rebound, at least half of the peak response.",
+          "unit": "kN/m",
+          "symbol": "r_r",
+          "symbol_latex": "r_{r}"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of stiffener and plate.",
+          "unit": "mm^4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "elastic_section_modulus",
+          "description": "Smaller elastic section modulus.",
+          "unit": "mm^3",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus.",
+          "unit": "mm^3",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "centroid",
+          "description": "Distance of the centroid from the outer face of the plate.",
+          "unit": "mm",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "plastic_axis",
+          "description": "Distance of the plastic axis from the outer face of the plate.",
+          "unit": "mm",
+          "symbol": "y_p",
+          "symbol_latex": "y_{p}"
+        },
+        {
+          "name": "dynamic_strength",
+          "description": "Dynamic design stress.",
+          "unit": "MPa",
+          "symbol": "f_ds",
+          "symbol_latex": "f_{\\mathrm{ds}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_i, y_i, I_i: area, centroid and inertia of plate, web and flange",
+          "latex": "A_i, y_i, I_i \\ (i = p, w, f)"
+        },
+        {
+          "text": "y = ΣA_i·y_i/ΣA_i; I = Σ(I_i + A_i·(y_i − y)²); S = I/max(y; h_t − y)",
+          "latex": "y = \\frac{\\sum A_i y_i}{\\sum A_i}, \\quad I = \\sum \\left( I_i + A_i (y_i - y)^2 \\right), \\quad S = \\frac{I}{\\max(y; h_t - y)}"
+        },
+        {
+          "text": "Z = ∫|z − y_p| dA, with equal areas on both sides of y_p",
+          "latex": "Z = \\int |z - y_p| \\, dA"
+        },
+        {
+          "text": "f_ds = c·a·f_y; μ ≤ 3: M_p = f_ds·(S + Z)/2; else M_p = f_ds·Z",
+          "latex": "\\mu \\le 3: M_p = \\frac{c a f_y (S + Z)}{2}, \\quad \\mu > 3: M_p = c a f_y Z"
+        },
+        {
+          "text": "r_u = 8·M_p/L²; P = p·b",
+          "latex": "r_u = \\frac{8 M_p}{L^2}, \\quad P = p b"
+        },
+        {
+          "text": "m = ρ·(h·t_w + b_f·t_f + t_p·b) + m_c·b",
+          "latex": "m = \\rho (h t_w + b_f t_f + t_p b) + m_c b"
+        },
+        {
+          "text": "K_E = 384·E·I/(5·L⁴); T_N = 2·π·√(0.72·m/K_E)",
+          "latex": "K_E = \\frac{384 E I}{5 L^4}, \\quad T_N = 2 \\pi \\sqrt{\\frac{0.72 m}{K_E}}"
+        },
+        {
+          "text": "P/r_u and T/T_N give μ, t_m and t_E: exact response of an elastic-plastic system",
+          "latex": "\\frac{P}{r_u}, \\frac{T}{T_N} \\rightarrow \\mu, t_m, t_E"
+        },
+        {
+          "text": "X_m = μ·r_u/K_E; tan Θ = 2·X_m/L; V = min(1; μ)·r_u·L/2",
+          "latex": "X_m = \\mu \\frac{r_u}{K_E}, \\quad \\tan \\Theta = \\frac{2 X_m}{L}, \\quad V = \\frac{\\min(1; \\mu) r_u L}{2}"
+        },
+        {
+          "text": "V_p = 0.55·f_ds·h·t_w; q_w = V·b_p·t_p·(y − t_p/2)/I",
+          "latex": "V_p = 0.55 f_{ds} h t_w, \\quad q_w = \\frac{V b_p t_p (y - t_p / 2)}{I}"
+        }
+      ],
+      "assumptions": [
+        "The stiffener is simply supported and welded to the plate along its length.",
+        "Fillets and rounded corners are left out."
+      ],
+      "limitations": [
+        "The pressure jumps to its peak and falls in a straight line. A long gas pressure after it needs a step-by-step analysis.",
+        "An angle has no axis of symmetry, so it also wants to move sideways. The plate prevents this only at the weld.",
+        "In the rebound, the free edge or the outer flange is in compression. Check it for buckling sideways.",
+        "Check the plate between the stiffeners with G-7691.",
+        "The example of the manual takes the static load for the support shear. Here the load at the peak movement is used, which is higher.",
+        "This is the 2008 edition of the manual. A later change exists, so check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "UFC 3-340-02, Structures to Resist the Effects of Accidental Explosions (5 December 2008)",
+          "license_status": "public_domain",
+          "publisher": "US Department of Defense",
+          "section": "Sections 5-22 to 5-24 and 5-36, pages 1461 to 1501; example 5A-7 (A), pages 1598 to 1604",
+          "url": "https://www.wbdg.org/FFC/DOD/UFC/ARCHIVES/ufc_3_340_02.pdf",
+          "note": "Approved for public release; distribution unlimited. Read on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/G-7690",
+        "mechanical/G-7691"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7700.yaml"
+      },
+      "name_zh": "组合式抗爆门加劲肋：与门板共同受弯、延性比与焊缝剪力",
+      "keywords": [
+        "built-up blast door stiffener",
+        "blast door frame member composite plate angle",
+        "stiffened steel plate door explosion",
+        "weld shear flow stiffener blast",
+        "抗爆门 加劲肋",
+        "组合式 防爆门 骨架 角钢 钢板",
+        "加劲钢板门 爆炸荷载"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7700-blast-door-stiffener",
+      "guidance": "Choose the plate thickness with G-7691 first. Then size the stiffeners and the edge members here.",
+      "updated": "2026-12-23T06:54:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 530,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/530"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7700-V1"
     },
     {
       "id": "mechanical/G-8001",

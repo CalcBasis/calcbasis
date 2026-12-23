@@ -12080,4 +12080,45 @@ STEEL = {
             r"V = \frac{r_u \min(1, \mu) L}{2}, \quad V_p = 0.55 f_{ds} (d - 2 t_f) t_w, \quad f_{ds} = c a f_y",
         ],
     },
+    "mechanical/G-7699": {
+        "group": "steel-systems",
+        "slug": "g-7699-blast-steel-joist",
+        "featured_case": "G-7699-V1",
+        "guidance": (
+            "Look first at what limits the table load of the joist. One that is limited by its end reaction must stay elastic."
+        ),
+        "formulas_latex": [
+            r"f_{ds} = c a f_y, \quad m = m_b + m_c b, \quad P = p b",
+            r"r_u = 1.7 a c (w_s - m g)",
+            r"K_E = \frac{384 E I}{5 L^4}, \quad T_N = 2 \pi \sqrt{\frac{K_{LM} m}{K_E}}, \quad K_{LM} = 0.72 \text{ or } 0.78",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \mu \frac{r_u}{K_E}, \quad \tan \Theta = \frac{2 X_m}{L}, \quad V = \frac{\min(1; \mu) r_u L}{2}",
+            r"N = \frac{\min(1; \mu) r_u L^2}{8 d}, \quad N_r = \frac{r_r L^2}{8 d}",
+            r"C_c = \sqrt{\frac{2 \pi^2 E}{f_{ds}}} \ge \lambda, \quad s = \frac{\lambda}{C_c}",
+            r"F_a = \frac{(1 - s^2 / 2) f_{ds}}{5/3 + 3 s / 8 - s^3 / 8}, \quad N_t = 1.7 A_t F_a, \quad N_b = 1.7 A_b F_a",
+            r"\lambda_t = \frac{l}{r_t}, \quad \lambda_b = \max \left( \frac{l}{r_x}; \frac{l_b}{r_y} \right)",
+            r"M_t = \frac{\min(1; \mu) r_u l^2}{12}, \quad M_m = f_{ds} Z_t \min \left( 1; 1.07 - \frac{\lambda_t \sqrt{f_{ds}}}{3160} \right)",
+            r"\eta_t = \frac{N}{N_t} + \frac{0.85 M_t}{(1 - N / N_e) M_m}, \quad N_e = \frac{\pi^2 E A_t}{\lambda_t^2}",
+        ],
+    },
+    "mechanical/G-7700": {
+        "group": "steel-plates",
+        "slug": "g-7700-blast-door-stiffener",
+        "featured_case": "G-7700-V1",
+        "guidance": (
+            "Choose the plate thickness with G-7691 first. Then size the stiffeners and the edge members here."
+        ),
+        "formulas_latex": [
+            r"A_i, y_i, I_i \ (i = p, w, f)",
+            r"y = \frac{\sum A_i y_i}{\sum A_i}, \quad I = \sum \left( I_i + A_i (y_i - y)^2 \right), \quad S = \frac{I}{\max(y; h_t - y)}",
+            r"Z = \int |z - y_p| \, dA",
+            r"\mu \le 3: M_p = \frac{c a f_y (S + Z)}{2}, \quad \mu > 3: M_p = c a f_y Z",
+            r"r_u = \frac{8 M_p}{L^2}, \quad P = p b",
+            r"m = \rho (h t_w + b_f t_f + t_p b) + m_c b",
+            r"K_E = \frac{384 E I}{5 L^4}, \quad T_N = 2 \pi \sqrt{\frac{0.72 m}{K_E}}",
+            r"\frac{P}{r_u}, \frac{T}{T_N} \rightarrow \mu, t_m, t_E",
+            r"X_m = \mu \frac{r_u}{K_E}, \quad \tan \Theta = \frac{2 X_m}{L}, \quad V = \frac{\min(1; \mu) r_u L}{2}",
+            r"V_p = 0.55 f_{ds} h t_w, \quad q_w = \frac{V b_p t_p (y - t_p / 2)}{I}",
+        ],
+    },
 }

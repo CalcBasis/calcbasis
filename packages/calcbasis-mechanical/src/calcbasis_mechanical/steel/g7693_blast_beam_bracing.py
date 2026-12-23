@@ -6,39 +6,24 @@ from math import sqrt
 
 from calcbasis import CalcError, Calculation, Output, Param, register
 
-from ._blast import average_factor, blast_manual
+from ._blast import average_factor, blast_manual, flange_limit
 
 CALC_ID = "mechanical/G-7693"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 KSI = 6.894757293168361  # MPa
-# Greatest half width over thickness of a rolled flange, by yield strength in ksi (Section 5-24)
-_FLANGE = ((36.0, 8.5), (42.0, 8.0), (45.0, 7.4), (50.0, 7.0), (55.0, 6.6), (60.0, 6.3), (65.0, 6.0))
-
-
-def _flange_limit(strength: float) -> float:
-    if strength <= _FLANGE[0][0]:
-        return _FLANGE[0][1]
-    for (low, first), (high, second) in zip(_FLANGE, _FLANGE[1:], strict=False):
-        if strength <= high:
-            return first + (second - first) * (strength - low) / (high - low)
-    raise CalcError(
-        "out_of_scope",
-        f"{CALC_ID}: the yield strength is above 65 ksi (448 MPa). No result is returned.",
-        hint="The manual gives flange limits for plastic design only up to this strength.",
-    )
 
 
 def _formula(v, ctx):
     static = v["yield_strength"] / KSI
     dynamic = static * v["dynamic_factor"] * average_factor(v["yield_strength"], v["average_strength_factor"])
     ductility, between = v["ductility"], v["brace_spacing"]
-    flange_limit = _flange_limit(round(static, 2))
+    flange_most = flange_limit(CALC_ID, v["yield_strength"])
     share = v["axial_ratio"]
     web_limit = 412.0 / sqrt(static) * (1.0 - 1.4 * share) if share <= 0.27 else 257.0 / sqrt(static)
     out = {
         "flange_ratio": v["flange_width"] / (2.0 * v["flange_thickness"]),
-        "flange_limit": flange_limit,
+        "flange_limit": flange_most,
         "web_ratio": v["depth"] / v["web_thickness"],
         "web_limit": web_limit,
     }
@@ -61,7 +46,7 @@ def _formula(v, ctx):
     out |= {
         "greatest_spacing": allowed,
         "bracing_use": between / allowed,
-        "flange_use": out["flange_ratio"] / flange_limit,
+        "flange_use": out["flange_ratio"] / flange_most,
         "web_use": out["web_ratio"] / web_limit,
     }
     if v["rebound_stress"] is not None:

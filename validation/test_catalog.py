@@ -1316,6 +1316,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-7699": "g-7699-blast-steel-joist",
+        "mechanical/G-7700": "g-7700-blast-door-stiffener",
         "mechanical/G-7696": "g-7696-blast-frame-mechanisms",
         "mechanical/G-7697": "g-7697-blast-frame-sidesway",
         "mechanical/G-7698": "g-7698-inclined-blast-beam",
