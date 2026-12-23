@@ -3555,6 +3555,318 @@ _PLANNED = (
         keywords=("elastic response spectrum", "Newmark method", "accelerogram", "time history SDOF", "spectral acceleration from record", "pseudo acceleration", "弹性反应谱", "地震波反应谱", "Newmark法", "加速度时程",),
         related=("mechanical/L-9001", "mechanical/L-9008", "mechanical/L-8117", "mechanical/L-9004",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-1201",
+        name="Floor live loads by occupancy or use (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least uniform live load L_0 and least concentrated live load for 61 occupancies and uses after ASCE 7-02 Table 4-1, with the area of the concentrated load."
+        ),
+        methods=("ASCE 7-02 Table 4-1",),
+        keywords=("ASCE 7-02", "Table 4-1", "minimum uniform live load", "concentrated live load", "office live load psf", "garage live load", "occupancy or use", "美标楼面活荷载", "均布活荷载", "集中活荷载",),
+        related=("mechanical/L-1205", "mechanical/L-1208", "mechanical/L-1202", "mechanical/L-1203",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-1203",
+        name="Floor live loads by use of the building (GB 55001)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Least characteristic floor live load and its combination, frequent and quasi-permanent factors by use of the room, for civil buildings, car parks, fire lanes and light industry, after GB 55001-2021 Tables 4.2.2, 4.2.3 and 4.2.7."
+        ),
+        methods=("GB 55001-2021 Tables 4.2.2, 4.2.3 and 4.2.7",),
+        keywords=("GB 55001 Table 4.2.2", "GB 50009 Table 5.1.1", "floor live load", "car park live load", "fire truck live load", "楼面活荷载标准值", "民用建筑楼面均布活荷载", "消防车活荷载", "停车库活荷载", "准永久值系数",),
+        related=("mechanical/L-1207", "mechanical/L-1209", "mechanical/L-1204", "mechanical/L-1202",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2106",
+        name="Wind pressures on low-rise buildings by zone, main frame (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressure coefficients GC_pf and pressures of the ten zones of a low-rise building (mean roof height up to 60 ft) after ASCE 7-02 Figure 6-10, with the end zone width and the largest net wall pressure and roof suction."
+        ),
+        methods=("ASCE 7-02 Figure 6-10",),
+        keywords=("ASCE 7-02", "low-rise building wind", "GCpf", "envelope procedure", "Figure 6-10", "MWFRS low-rise", "end zone 2a", "美标低矮房屋风荷载", "包络法", "门式刚架风压",),
+        related=("mechanical/L-2110", "mechanical/L-2101", "mechanical/L-2007", "mechanical/L-2012", "mechanical/L-2108",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2110",
+        name="Total wind forces on a low-rise gable building (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear in both directions, roof uplift, torsional moment and load per metre on the main frames of a low-rise building with a gable or flat roof, worked in one pass after ASCE 7-02 Figure 6-10 with end zones and least loads."
+        ),
+        methods=("ASCE 7-02 Figure 6-10, summed over the surfaces",),
+        keywords=("ASCE 7-02", "low-rise building base shear", "wind force gable building", "metal building wind load", "roof uplift total", "torsional load case", "envelope procedure", "美标低矮房屋", "整栋风荷载", "基底剪力",),
+        related=("mechanical/L-2106", "mechanical/L-2108", "mechanical/L-2101", "mechanical/L-2007", "mechanical/L-2105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2302",
+        name="Wind force on chimneys, tanks and rooftop equipment (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force coefficient C_f of round, square, hexagonal and octagonal chimneys, tanks, rooftop equipment and similar structures after ASCE 7-02 Figure 6-19, and the wind force on the whole structure or on a part of it."
+        ),
+        methods=("ASCE 7-02 Figure 6-19",),
+        keywords=("ASCE 7-02", "force coefficient Cf", "chimney wind load", "tank wind load", "rooftop equipment wind", "stack wind force", "Figure 6-19", "美标烟囱风荷载", "储罐风荷载", "屋顶设备风力",),
+        related=("mechanical/L-2007", "mechanical/L-2008", "mechanical/L-2303", "mechanical/L-2304", "mechanical/L-3208",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-2303",
+        name="Wind force on open signs and lattice frameworks (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Force coefficient C_f of open signs and single plane lattice frames with flat-sided or round members after ASCE 7-02 Figure 6-21, and the wind force on the solid area."
+        ),
+        methods=("ASCE 7-02 Figure 6-21",),
+        keywords=("ASCE 7-02", "open sign wind load", "lattice framework wind", "solidity ratio", "force coefficient Cf", "Figure 6-21", "round members", "美标风荷载", "格构框架风力", "开敞标志牌",),
+        related=("mechanical/L-2301", "mechanical/L-2302", "mechanical/L-2304", "mechanical/L-2007",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4101",
+        name="Shape coefficients of open roofs, canopies, domes, cables and walls (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind shape coefficients μs of open and partly open duopitch buildings, canopies on columns, domes, stay cables, free-standing walls and section bars after GB 50009-2012 Table 8.3.1, items 26 to 29, 32, 34, 36, 39."
+        ),
+        methods=("GB 50009-2012 Table 8.3.1, items 26 to 29, 32, 34, 36 and 39",),
+        keywords=("GB 50009 Table 8.3.1", "open building wind coefficient", "canopy shape coefficient", "dome wind coefficient", "stay cable wind", "风荷载体型系数", "开敞式屋面体型系数", "雨棚体型系数", "旋转壳顶", "拉索体型系数", "围墙体型系数",),
+        related=("mechanical/L-4005", "mechanical/L-4102", "mechanical/L-4104", "mechanical/L-4109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4102",
+        name="Shape coefficients of enclosed buildings by roof type (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind shape coefficients μs of the walls and roof of enclosed duopitch, monopitch, stepped, arched, monitor, two-span, parapet and sunken-skylight buildings after GB 50009-2012 Table 8.3.1, items 1 to 8, 15 and 18."
+        ),
+        methods=("GB 50009-2012 Table 8.3.1, items 1 to 8, 15 and 18",),
+        keywords=("GB 50009 Table 8.3.1", "shape coefficient", "enclosed duopitch roof wind", "arched roof wind coefficient", "风荷载体型系数", "封闭式双坡屋面", "拱形屋面体型系数", "单坡屋面体型系数", "带天窗屋面",),
+        related=("mechanical/L-4005", "mechanical/L-4101", "mechanical/L-4103", "mechanical/L-4109",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4103",
+        name="Shape coefficients of tall buildings by plan (GB 50009, JGJ 3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind shape coefficients of each face of tall buildings with rectangular, polygonal, Y, L, U, cross and cut triangle plans after GB 50009-2012 Table 8.3.1 items 30 and 31, and the overall coefficient of JGJ 3-2010 4.2.3."
+        ),
+        methods=("GB 50009-2012 Table 8.3.1, items 30 and 31; JGJ 3-2010 4.2.3",),
+        keywords=("GB 50009 Table 8.3.1", "JGJ 3 4.2.3", "tall building shape coefficient", "Y-shaped plan wind", "高层建筑体型系数", "矩形高层体型系数", "Y形平面体型系数", "L形平面体型系数", "十字形平面体型系数", "正多边形体型系数",),
+        related=("mechanical/L-4005", "mechanical/L-4102", "mechanical/L-4206", "mechanical/L-4211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4104",
+        name="Shape coefficients of circular structures and pipes (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Overall and local wind shape coefficients of chimneys, towers, tanks and overhead pipes with a circular section, from μz·w0·d², surface roughness and slenderness, after GB 50009-2012 Table 8.3.1 items 37 and 38, with the force per metre."
+        ),
+        methods=("GB 50009-2012 Table 8.3.1, items 37 and 38",),
+        keywords=("GB 50009 Table 8.3.1", "circular section wind coefficient", "chimney shape coefficient", "overhead pipe wind load", "two pipes in tandem wind", "圆截面构筑物体型系数", "烟囱体型系数", "架空管道体型系数", "管道风荷载",),
+        related=("mechanical/L-4005", "mechanical/L-4105", "mechanical/L-4205", "mechanical/L-4409",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4105",
+        name="Shape coefficients of trusses and lattice towers (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind shape coefficients of single and parallel trusses and of square and triangular lattice towers from the solidity ratio, with angle or round members, after GB 50009-2012 Table 8.3.1 items 33 and 35, and the wind force."
+        ),
+        methods=("GB 50009-2012 Table 8.3.1, items 33 and 35",),
+        keywords=("GB 50009 Table 8.3.1", "truss wind coefficient", "lattice tower shape coefficient", "solidity ratio shielding factor", "parallel trusses wind", "桁架体型系数", "塔架体型系数", "挡风系数", "平行桁架", "角钢塔架",),
+        related=("mechanical/L-4005", "mechanical/L-4101", "mechanical/L-4104", "mechanical/L-4210",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-5201",
+        name="Basic wind pressure, snow pressure and air temperature by Chinese city (GB 50009)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Climate data of 667 cities and stations of GB 50009-2012 Table E.5: basic wind pressure and basic snow pressure for a return period of 10 to 100 years, highest and lowest basic air temperature, altitude, and the quasi-permanent factor of the snow load."
+        ),
+        methods=("GB 50009-2012 Table E.5 and E.3.4",),
+        keywords=("GB 50009 Table E.5", "GB 50009 appendix E", "basic wind pressure by city", "basic snow pressure by city", "basic air temperature by city", "Chinese city wind pressure", "全国各城市风压雪压", "基本风压查询", "基本雪压查询", "基本气温查询", "重现期换算", "雪荷载准永久值系数分区",),
+        related=("mechanical/L-4001", "mechanical/L-4005", "mechanical/L-5202", "mechanical/L-5402",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6003",
+        name="Site coefficients F_a and F_v with S_DS and S_D1 (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Site coefficients F_a and F_v from the site class and the mapped accelerations after ASCE 7-02 Tables 9.4.1.2.4a and b, with straight-line interpolation, and the design spectral accelerations S_DS and S_D1."
+        ),
+        methods=("ASCE 7-02 Tables 9.4.1.2.4a and 9.4.1.2.4b",),
+        keywords=("ASCE 7-02", "site coefficient Fa", "site coefficient Fv", "Table 9.4.1.2.4a", "site class", "SDS SD1", "SMS SM1", "美标场地系数", "场地类别", "设计谱加速度",),
+        related=("mechanical/L-6001", "mechanical/L-6004", "mechanical/L-6005", "mechanical/L-6008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6101",
+        name="Seismic system factors R, Ω_0, C_d and height limits (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Response modification factor R, overstrength factor Ω_0, deflection amplification factor C_d and height limit of 72 seismic force-resisting systems after ASCE 7-02 Table 9.5.2.2, for the Seismic Design Category."
+        ),
+        methods=("ASCE 7-02 Table 9.5.2.2",),
+        keywords=("ASCE 7-02", "response modification factor R", "overstrength factor", "deflection amplification factor Cd", "Table 9.5.2.2", "seismic force resisting system", "building height limit", "美标结构体系系数", "反应修正系数", "高度限制",),
+        related=("mechanical/L-6104", "mechanical/L-6112", "mechanical/L-6109", "mechanical/L-6401", "mechanical/L-6008",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6112",
+        name="Equivalent lateral force procedure, complete (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete equivalent lateral force procedure of ASCE 7-02 9.5.5: period with its upper limit, base shear, forces and shears of the storeys, overturning moment, design drifts with C_d and the P-delta check in one run."
+        ),
+        methods=("ASCE 7-02 Section 9.5.5",),
+        keywords=("ASCE 7-02 equivalent lateral force procedure", "ELF complete building", "seismic storey forces and drifts", "P-delta stability", "allowable story drift", "美标等效侧力法成套计算", "美标地震全流程", "美标层间位移",),
+        related=("mechanical/L-6103", "mechanical/L-6104", "mechanical/L-6106", "mechanical/L-6110",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6214",
+        name="Modal analysis procedure on a storey model (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete modal analysis procedure of ASCE 7-02 9.5.6 in one direction: modes from the storey table, C_sm of every mode, storey shears, moment and drifts by SRSS or CQC, scaling to 85 % of the equivalent lateral force base shear and the P-delta check."
+        ),
+        methods=("ASCE 7-02 Section 9.5.6",),
+        keywords=("ASCE 7-02 modal analysis procedure", "modal response spectrum analysis", "85 percent base shear scaling", "modal seismic design coefficient Csm", "90 percent mass participation", "美标振型分解反应谱", "美标多振型分析", "85% 基底剪力调整",),
+        related=("mechanical/L-6005", "mechanical/L-6112", "mechanical/L-9004", "mechanical/L-9010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6305",
+        name="Seismic factors a_p and R_p of mechanical and electrical equipment (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Component amplification factor a_p and response modification factor R_p of mechanical and electrical equipment, piping, ducts and machinery after ASCE 7-02 Table 9.6.3.2, and on request the seismic design force."
+        ),
+        methods=("ASCE 7-02 Table 9.6.3.2",),
+        keywords=("ASCE 7-02", "component amplification factor ap", "component response modification factor Rp", "Table 9.6.3.2", "equipment seismic factors", "piping seismic Rp", "cable tray seismic", "美标设备抗震系数", "机电设备", "管道抗震",),
+        related=("mechanical/L-6301", "mechanical/L-6306", "mechanical/L-6310", "mechanical/L-6004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6306",
+        name="Seismic factors a_p and R_p of architectural components (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Component amplification factor a_p and response modification factor R_p of partitions, parapets, cladding, ceilings, access floors and other architectural components after ASCE 7-02 Table 9.6.2.2, and on request the seismic force."
+        ),
+        methods=("ASCE 7-02 Table 9.6.2.2",),
+        keywords=("ASCE 7-02", "component amplification factor ap", "component response modification factor Rp", "Table 9.6.2.2", "parapet seismic", "curtain wall seismic", "ceiling seismic", "美标非结构构件系数", "隔墙女儿墙抗震", "吊顶幕墙",),
+        related=("mechanical/L-6301", "mechanical/L-6305", "mechanical/L-6310", "mechanical/L-6004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-6401",
+        name="Seismic factors R, Ω_0 and C_d of nonbuilding structures (ASCE 7-02)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Response modification factor R, overstrength factor Ω_0, deflection amplification factor C_d and height limit of tanks, vessels, stacks, towers, racks, signs and other nonbuilding structures after ASCE 7-02 Table 9.14.5.1.1."
+        ),
+        methods=("ASCE 7-02 Table 9.14.5.1.1",),
+        keywords=("ASCE 7-02", "nonbuilding structure R factor", "tank seismic response factor", "chimney seismic R", "storage rack seismic", "Table 9.14.5.1.1", "cooling tower seismic", "美标非建筑结构", "储罐抗震系数", "烟囱塔架反应修正系数",),
+        related=("mechanical/L-6402", "mechanical/L-6101", "mechanical/L-6404", "mechanical/L-6407", "mechanical/L-6305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-7113",
+        name="Modal response spectrum analysis on a storey model (EN 1998-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete modal response spectrum analysis of EN 1998-1 4.3.3.3 for a building in one direction: modes from the storey table, design spectrum with q, storey shears, base moment and displacements by SRSS or CQC, the 90 % mass rule, second-order effects and damage limitation."
+        ),
+        methods=("EN 1998-1 4.3.3.3",),
+        keywords=("EN 1998-1 modal response spectrum analysis", "Eurocode 8 modal analysis", "90 % effective modal mass", "SRSS CQC Eurocode", "multi-mode seismic analysis", "欧标振型分解反应谱", "欧标多振型地震分析", "有效振型质量 90%",),
+        related=("mechanical/L-7006", "mechanical/L-7116", "mechanical/L-9004", "mechanical/L-9010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-7114",
+        name="Target displacement of a pushover analysis, N2 method (EN 1998-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Target displacement of the control point of a pushover analysis by EN 1998-1 Annex B: equivalent single mass, elastic-perfectly plastic curve of equal energy, its period, and the displacement demand of the elastic spectrum for short and long periods."
+        ),
+        methods=("EN 1998-1 Annex B",),
+        keywords=("pushover target displacement", "N2 method", "EN 1998-1 Annex B", "nonlinear static analysis", "capacity curve bilinear", "equivalent SDOF", "推覆分析目标位移", "静力弹塑性分析", "能力曲线", "等效单自由度",),
+        related=("mechanical/L-7004", "mechanical/L-7113", "mechanical/L-8110",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-7116",
+        name="Lateral force method from ground data to storey drifts (EN 1998-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete lateral force method of EN 1998-1 4.3.3.2: period from the storey table or given, design spectrum, base shear with λ, storey forces and shears, overturning moment, design drifts, second-order effects and damage limitation in one run."
+        ),
+        methods=("EN 1998-1 4.3.3.2 and 4.4",),
+        keywords=("EN 1998-1 lateral force method set", "Eurocode 8 equivalent static analysis", "seismic storey forces and drifts", "complete Eurocode 8 building check", "欧标侧向力法成套计算", "欧标底部剪力全流程", "欧标层间位移验算",),
+        related=("mechanical/L-7104", "mechanical/L-7105", "mechanical/L-7110", "mechanical/L-7111",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8001",
+        name="Seismic intensity, design acceleration and earthquake group by Chinese town (GB 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Fortification intensity, design basic acceleration and design earthquake group of 2884 Chinese counties, districts and towns after GB/T 50011-2010 Appendix A, with the largest seismic influence coefficients and the characteristic period of the site class."
+        ),
+        methods=("GB/T 50011-2010 Appendix A",),
+        keywords=("GB 50011 Appendix A", "seismic fortification intensity by city", "design basic acceleration by city", "design earthquake group", "Chinese city seismic intensity", "抗震设防烈度查询", "全国主要城镇抗震设防烈度", "设计基本地震加速度", "设计地震分组", "地震分组查询",),
+        related=("mechanical/L-8002", "mechanical/L-8003", "mechanical/L-8004", "mechanical/L-8101", "mechanical/L-8116",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8110",
+        name="Elastoplastic storey drift in the rare earthquake (GB 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Simplified check of a reinforced concrete frame of up to 12 storeys in the rare earthquake by GB/T 50011-2010 5.5.4: elastic storey shears, yield strength coefficients, weak storeys, increase factor η_p and the elastoplastic drift against 1/50."
+        ),
+        methods=("GB/T 50011-2010 5.5.4",),
+        keywords=("elastoplastic storey drift", "rare earthquake deformation check", "yield strength coefficient", "weak storey", "GB 50011 5.5.4", "弹塑性层间位移", "罕遇地震变形验算", "楼层屈服强度系数", "薄弱层验算", "大震不倒",),
+        related=("mechanical/L-8109", "mechanical/L-8113", "mechanical/L-9004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8113",
+        name="Modal response spectrum method on a storey model (GB 50011)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete modal response spectrum method of GB/T 50011-2010 5.2.2 for the frequent earthquake: modes from the storey table, α of every mode, storey shears, base moment, roof displacement and drifts by SRSS or CQC, with the least storey shear of GB 55002."
+        ),
+        methods=("GB/T 50011-2010 5.2.2",),
+        keywords=("GB 50011 modal response spectrum", "mode superposition response spectrum method", "Chinese seismic modal analysis", "SRSS storey shear", "振型分解反应谱法", "振型分解法成套计算", "多振型地震剪力", "剪重比", "平方和开方组合",),
+        related=("mechanical/L-8005", "mechanical/L-8115", "mechanical/L-9004", "mechanical/L-9010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8116",
+        name="Seismic grade of concrete and steel buildings (GB 55002)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Seismic grade (1 to 4) of frames, walls, transfer frames and tubes of concrete buildings and of steel buildings, from structural system, height, intensity and protection category, after GB 55002-2021 Tables 5.2.1 and 5.3.1."
+        ),
+        methods=("GB 55002-2021 Tables 5.2.1 and 5.3.1",),
+        keywords=("GB 55002 Table 5.2.1", "GB 50011 Table 6.1.2", "seismic grade", "steel seismic grade", "抗震等级", "混凝土结构抗震等级", "钢结构抗震等级", "框架抗震等级", "剪力墙抗震等级",),
+        related=("mechanical/L-1004", "mechanical/L-8110", "mechanical/L-8113", "mechanical/L-8115",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
