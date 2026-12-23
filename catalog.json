@@ -679,7 +679,7 @@
     }
   },
   "counts": {
-    "available": 2602,
+    "available": 2604,
     "hosted": 433,
     "planned": 0
   },
@@ -480648,6 +480648,343 @@
       ]
     },
     {
+      "id": "mechanical/M-1108",
+      "name": "Properties of engineering plastics (POM, PA 6, PA 66, PET, PEEK), dry and damp",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength, stiffness, expansion, temperature limits and moisture of six engineering plastics from their data sheets, with the strain under your stress and the growth of a part by heat and moisture.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Plastic without fillers: acetal copolymer or homopolymer, extruded PA 66 or PA 6, PET, PEEK.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "POM_C",
+            "POM_H",
+            "PA66",
+            "PA6",
+            "PET",
+            "PEEK"
+          ]
+        },
+        {
+          "name": "condition",
+          "description": "Dry, in balance with air of 23 °C and 50 % humidity (polyamides only), or soaked in water.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "dry",
+            "air_50_percent",
+            "soaked"
+          ],
+          "default": {
+            "value": "dry",
+            "reason": "the state of the data sheets"
+          }
+        },
+        {
+          "name": "stress",
+          "description": "Tensile stress in the part, for a short time at 23 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "temperature",
+          "description": "Temperature of the part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "length",
+          "description": "Length of the part when it is dry, at 23 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity at 23 °C.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "strength",
+          "description": "Tensile strength at 23 °C; for damp polyamide the yield stress.",
+          "unit": "MPa",
+          "symbol": "σ_u",
+          "symbol_latex": "\\sigma_u"
+        },
+        {
+          "name": "compressive_stress",
+          "description": "Compressive stress at 1 % strain, dry.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "unit": "g/cm**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "expansion",
+          "description": "Mean linear expansion from 23 °C to T, or to 100 °C without T.",
+          "unit": "um/(m*K)",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "conductivity",
+          "description": "Thermal conductivity.",
+          "unit": "W/(m*K)",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "lowest_temperature",
+          "description": "Lowest temperature in service.",
+          "unit": "degC",
+          "symbol": "T_min",
+          "symbol_latex": "T_{\\min}"
+        },
+        {
+          "name": "highest_temperature",
+          "description": "Highest temperature for 20 000 hours in air.",
+          "unit": "degC",
+          "symbol": "T_max",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "melting_temperature",
+          "description": "Melting temperature.",
+          "unit": "degC",
+          "symbol": "T_m",
+          "symbol_latex": "T_m"
+        },
+        {
+          "name": "moisture",
+          "description": "Water in the plastic, share of the mass.",
+          "unit": "percent",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "moisture_day",
+          "description": "Water that a thin test piece takes up in 24 hours under water.",
+          "unit": "percent",
+          "symbol": "w_24",
+          "symbol_latex": "w_{24}"
+        },
+        {
+          "name": "strain",
+          "description": "Elastic strain under your stress.",
+          "unit": "percent",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "strength_use",
+          "description": "Stress over strength.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "moisture_growth",
+          "description": "Upper estimate of the growth by water.",
+          "unit": "mm",
+          "symbol": "Δl_w",
+          "symbol_latex": "\\Delta l_w"
+        },
+        {
+          "name": "heat_growth",
+          "description": "Growth from 23 °C to T, negative in the cold.",
+          "unit": "mm",
+          "symbol": "Δl_T",
+          "symbol_latex": "\\Delta l_T"
+        },
+        {
+          "name": "total_growth",
+          "description": "Both together.",
+          "unit": "mm",
+          "symbol": "Δl",
+          "symbol_latex": "\\Delta l"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E, σ_u, α, w and the other properties from the data sheets",
+          "latex": "E, \\sigma_u, \\alpha, w \\text{ from the data sheets}"
+        },
+        {
+          "text": "ε = σ/E, u = σ/σ_u",
+          "latex": "\\varepsilon = \\frac{\\sigma}{E}, \\quad u = \\frac{\\sigma}{\\sigma_u}"
+        },
+        {
+          "text": "Δl_w = l·((1 + w·ρ/ρ_w)^(1/3) − 1), ρ_w = 1 g/cm³",
+          "latex": "\\Delta l_w = l \\left( \\sqrt[3]{1 + w \\frac{\\rho}{\\rho_w}} - 1 \\right)"
+        },
+        {
+          "text": "Δl_T = l·α·(T − 23 °C), Δl = Δl_w + Δl_T",
+          "latex": "\\Delta l_T = l \\, \\alpha \\, (T - 23), \\quad \\Delta l = \\Delta l_w + \\Delta l_T"
+        }
+      ],
+      "assumptions": [
+        "Extruded stock shapes, natural color, without fibers or lubricants.",
+        "Water adds its full volume, the same in all directions."
+      ],
+      "limitations": [
+        "The values are averages of one maker, not minimum values. Take the data sheet of your grade for the final design.",
+        "The strength falls fast with temperature and with time under load. The values here are for short loads at 23 °C.",
+        "Thick parts need months to take up their water. The growth by water is an upper estimate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Ertacetal C (POM-C), product data sheet",
+          "license_status": "method_cited",
+          "publisher": "Mitsubishi Chemical Advanced Materials",
+          "url": "https://www.mcam.com/mam/37337/GEP-Ertacetal%C2%AE%20C%20POM-C_en_US.pdf",
+          "note": "Read on 2026-12-23: ISO values of dry specimens at 23 °C."
+        },
+        {
+          "title": "Ertacetal H (POM-H), product data sheet",
+          "license_status": "method_cited",
+          "publisher": "Mitsubishi Chemical Advanced Materials",
+          "url": "https://www.mcam.com/mam/37348/GEP-Ertacetal%C2%AE%20H%20POM-H_en_US.pdf",
+          "note": "Read on 2026-12-23: ISO values of dry specimens at 23 °C."
+        },
+        {
+          "title": "Ertalon 66 SA (PA 66), product data sheet",
+          "license_status": "method_cited",
+          "publisher": "Mitsubishi Chemical Advanced Materials",
+          "url": "https://mcam.com/mam/51899/GEP-Ertalon%C2%AE%2066%20SA%20PA66_de_DE.pdf",
+          "note": "Read on 2026-12-23: ISO values of dry specimens at 23 °C."
+        },
+        {
+          "title": "Ertalon 6 SA (PA 6), product data sheet",
+          "license_status": "method_cited",
+          "publisher": "Mitsubishi Chemical Advanced Materials",
+          "url": "https://mcam.com/mam/51011/Bronymec-GEP-Ertalon%C2%AE%206%20SA%20PA6_en_US.pdf",
+          "note": "Read on 2026-12-23: ISO values of dry specimens at 23 °C."
+        },
+        {
+          "title": "Ertalyte (PET), product data sheet",
+          "license_status": "method_cited",
+          "publisher": "Mitsubishi Chemical Advanced Materials",
+          "url": "https://www.mcam.com/mam/54370/GEP-Ertalyte%E2%84%A2%20PET_en_US.pdf",
+          "note": "Read on 2026-12-23: ISO values of dry specimens at 23 °C."
+        },
+        {
+          "title": "Ketron 1000 (PEEK), product data sheet",
+          "license_status": "method_cited",
+          "publisher": "Mitsubishi Chemical Advanced Materials",
+          "url": "https://www.mcam.com/mam/54294/AEP-Ketron%E2%84%A2%201000%20PEEK_en_US.pdf",
+          "note": "Read on 2026-12-23: ISO values of dry specimens at 23 °C."
+        },
+        {
+          "title": "Ertalon 66 SA and Ertalon 6 SA, product data sheets of Quadrant (now Mitsubishi Chemical Advanced Materials)",
+          "license_status": "method_cited",
+          "publisher": "Quadrant EPP, reprinted by Susheng",
+          "url": "https://sushengpolymer.com/media/pdf/1gZfZK_Quadrant-EPP-ERTALON-66-SA.pdf",
+          "note": "Read on 2026-12-23: modulus, yield stress and moisture in balance with air of 23 °C and 50 % humidity. PA 6: https://sushengpolymer.com/media/pdf/IQX6Ag_Quadrant-EPP-ERTALON-6-SA.pdf"
+        },
+        {
+          "title": "Swelling of a plastic by water that adds its own volume (own derivation)",
+          "license_status": "own_derivation",
+          "note": "1 + 3·Δl/l ≈ 1 + w·ρ/ρ_w. Some of the water fills free space, so the real growth is smaller."
+        }
+      ],
+      "related": [
+        "mechanical/M-1111",
+        "mechanical/M-1014",
+        "mechanical/M-8204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1108.yaml"
+      },
+      "name_zh": "工程塑料性能数据（POM、PA6、PA66、PET、PEEK）",
+      "keywords": [
+        "engineering plastic properties",
+        "POM acetal tensile modulus",
+        "PA66 nylon strength conditioned",
+        "PEEK properties",
+        "nylon moisture swelling",
+        "plastic thermal expansion",
+        "plastic gear material data",
+        "工程塑料性能",
+        "POM 弹性模量",
+        "尼龙 PA66 吸水 尺寸变化",
+        "PEEK 许用温度",
+        "塑料 线膨胀系数",
+        "what temperature can PEEK take for years",
+        "POM 零件长期能用到多少度"
+      ],
+      "group": "plastic-joints",
+      "slug": "m-1108-engineering-plastics",
+      "guidance": "Use this to compare plastics for a part, or to find out how much a part grows. Polyamides take up water from the air, so use the damp values for parts that have been in service. Keep the strain well below 1 % if the load stays on for long.",
+      "updated": "2026-12-23T22:04:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1108-H1"
+    },
+    {
       "id": "mechanical/M-1109",
       "name": "Size factors of strength",
       "version": "1.0.0",
@@ -490010,6 +490347,271 @@
         }
       ],
       "featured_case": "M-1404-X3"
+    },
+    {
+      "id": "mechanical/M-1405",
+      "name": "Track capacity of cam followers and track rollers for the hardness of the track",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Load that a steel track takes under a cam follower, from its hardness and the catalog capacity at 40 HRC, with the contact pressure and the hardness that your load needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outer_ring",
+          "description": "Shape of the outer ring: crowned rings take tilting, cylindrical ones more load.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "crowned",
+            "cylindrical"
+          ]
+        },
+        {
+          "name": "load",
+          "description": "Radial load on the follower.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "track_hardness",
+          "description": "Rockwell C hardness of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "1",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 58.0,
+            "unit": "1",
+            "reason": "the table runs from 20 to 58 HRC"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "track_capacity",
+          "description": "Track capacity from the catalog, for a track of 40 HRC.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_40",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "C_{40}"
+        },
+        {
+          "name": "outer_diameter",
+          "description": "Outside diameter of the outer ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "contact_length",
+          "description": "Length on which a cylindrical ring touches the track.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of steel with this hardness.",
+          "unit": "MPa",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "capacity_factor",
+          "description": "Track capacity factor for this hardness.",
+          "unit": "1",
+          "symbol": "f_H",
+          "symbol_latex": "f_{H}"
+        },
+        {
+          "name": "allowed_load",
+          "description": "Load that the track takes.",
+          "unit": "kN",
+          "symbol": "F_a",
+          "symbol_latex": "F_a"
+        },
+        {
+          "name": "load_use",
+          "description": "Load over the load that the track takes.",
+          "unit": "1",
+          "symbol": "u_F",
+          "symbol_latex": "u_{F}"
+        },
+        {
+          "name": "needed_hardness",
+          "description": "Hardness (HRC) at which the track capacity equals the load.",
+          "unit": "1",
+          "symbol": "H_F",
+          "symbol_latex": "H_{F}"
+        },
+        {
+          "name": "contact_pressure",
+          "description": "Largest contact pressure under a cylindrical ring.",
+          "unit": "MPa",
+          "symbol": "p_0",
+          "symbol_latex": "p_0"
+        },
+        {
+          "name": "pressure_use",
+          "description": "Contact pressure over the tensile strength of the track.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        },
+        {
+          "name": "pressure_load",
+          "description": "Load at which the pressure reaches the tensile strength.",
+          "unit": "kN",
+          "symbol": "F_p",
+          "symbol_latex": "F_p"
+        },
+        {
+          "name": "pressure_hardness",
+          "description": "Hardness (HRC) whose tensile strength equals the pressure.",
+          "unit": "1",
+          "symbol": "H_p",
+          "symbol_latex": "H_{p}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "R_m and f_H from the table for the hardness H, straight lines between the rows",
+          "latex": "R_m, f_H = \\text{table}(H)"
+        },
+        {
+          "text": "F_a = f_H·C_40, u_F = F/F_a",
+          "latex": "F_a = f_H C_{40}, \\quad u_F = \\frac{F}{F_a}"
+        },
+        {
+          "text": "p_0 = √(F·E*/(π·R·l)), R = D/2, E* = E/(2·(1 − ν²)), E = 206 000 MPa, ν = 0.3",
+          "latex": "p_0 = \\sqrt{\\frac{F E^*}{\\pi R l}}, \\quad R = \\frac{D}{2}, \\quad E^* = \\frac{E}{2 (1 - \\nu^2)}"
+        },
+        {
+          "text": "u_p = p_0/R_m, F_p = F·(R_m/p_0)²",
+          "latex": "u_p = \\frac{p_0}{R_m}, \\quad F_p = F \\left( \\frac{R_m}{p_0} \\right)^2"
+        }
+      ],
+      "assumptions": [
+        "Steel ring on a flat steel track. The ring is hardened, so the track is the weaker part.",
+        "Many passes: the largest contact pressure stays below the tensile strength of the track."
+      ],
+      "limitations": [
+        "Check the follower itself too: its load ratings and the bending of its stud.",
+        "Makers give different factors. RBC allows about a tenth less at 50 HRC and a fifth less at 58 HRC.",
+        "A thin hard layer on a soft core can break through. The layer has to reach below the largest shear stress (M-1404)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IKO Cam Followers: track capacity and track capacity factor",
+          "license_status": "method_cited",
+          "publisher": "Nippon Thompson (IKO), reprinted by Acomee",
+          "section": "Track capacity, table 6",
+          "url": "https://acomee.com.mx/catalogos/catalogosi/IKO%20CAM%20FOLLOWERS.pdf",
+          "note": "Read on 2026-12-23: tensile strength and factors for 20 to 58 HRC. The catalog capacity is for a track of 40 HRC."
+        },
+        {
+          "title": "RBC cam followers and track rollers, technical information: track capacity",
+          "license_status": "method_cited",
+          "publisher": "RBC Bearings, reprinted by Rodavigo",
+          "section": "Contact stress, example 1",
+          "url": "https://rodavigo.net/catalogos/RBC/06%20Rodillos%20de%20levas%20y%20de%20apoyo/03%20Informaci%C3%B3n%20t%C3%A9cnica.pdf",
+          "note": "Read on 2026-12-23: the tensile strength of the track must reach the largest contact stress. RBC gives other factors than IKO, 1.78 instead of 1.99 at 50 HRC and 2.78 instead of 3.39 at 58 HRC."
+        },
+        {
+          "title": "Line contact of a steel cylinder on a steel plane (own arithmetic with the formula of Hertz)",
+          "license_status": "own_derivation",
+          "note": "E = 206 000 MPa and ν = 0.3 for both bodies."
+        }
+      ],
+      "related": [
+        "mechanical/M-1402",
+        "mechanical/M-1403",
+        "mechanical/M-1404",
+        "mechanical/M-1406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-1405.yaml"
+      },
+      "name_zh": "滚轮轨道的许用载荷与硬度",
+      "keywords": [
+        "track capacity",
+        "cam follower track hardness",
+        "track capacity factor",
+        "allowable rolling contact pressure",
+        "track roller load on soft track",
+        "track load capacity",
+        "滚动接触许用压力",
+        "滚轮轨道 许用载荷",
+        "凸轮随动器 轨道硬度",
+        "轨道负荷能力",
+        "轨道承载系数",
+        "how much load can a roller carry on a soft steel rail",
+        "滚轮在软钢轨道上能承多大载荷"
+      ],
+      "group": "contact-lubrication",
+      "slug": "m-1405-track-capacity",
+      "guidance": "Use this when a cam follower or track roller runs on a rail or cam that is softer than the roller. The catalog gives the track capacity for 40 HRC. If your load needs more, harden the track or take a larger follower. A crowned ring gains the most from a harder track.",
+      "updated": "2026-12-23T22:04:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 551,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/551"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-1405-P1"
     },
     {
       "id": "mechanical/M-1406",

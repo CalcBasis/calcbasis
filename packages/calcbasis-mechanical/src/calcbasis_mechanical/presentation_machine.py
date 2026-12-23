@@ -204,6 +204,14 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "C_40": r"C_{40}",
+    "T_min": r"T_{min}",
+    "w_24": r"w_{24}",
+    "Δl": r"\Delta l",
+    "Δl_T": r"\Delta l_T",
+    "Δl_w": r"\Delta l_w",
+    "σ": r"\sigma",
+    "σ_u": r"\sigma_u",
     "F_ll": r"F_{ll}",
     "L_req": r"L_{req}",
     "d_calc": r"d_{calc}",
@@ -611,6 +619,22 @@ MACHINE = {
             "a thin one. The values are typical, so use the standard or the certificate for the final check. "
             "It is part of the hosted service."
         ),
+    },
+    "mechanical/M-1108": {
+        "group": "plastic-joints",
+        "slug": "m-1108-engineering-plastics",
+        "featured_case": "M-1108-H1",
+        "guidance": (
+            "Use this to compare plastics for a part, or to find out how much a part grows. Polyamides take "
+            "up water from the air, so use the damp values for parts that have been in service. Keep the "
+            "strain well below 1 % if the load stays on for long."
+        ),
+        "formulas_latex": [
+            r"E, \sigma_u, \alpha, w \text{ from the data sheets}",
+            r"\varepsilon = \frac{\sigma}{E}, \quad u = \frac{\sigma}{\sigma_u}",
+            r"\Delta l_w = l \left( \sqrt[3]{1 + w \frac{\rho}{\rho_w}} - 1 \right)",
+            r"\Delta l_T = l \, \alpha \, (T - 23), \quad \Delta l = \Delta l_w + \Delta l_T",
+        ],
     },
     "mechanical/M-2207": {
         "group": "shafts",
@@ -2795,6 +2819,22 @@ MACHINE = {
             r"\sigma_v = \sqrt{\tfrac{1}{2} \left[ (\sigma_x - \sigma_y)^2 + (\sigma_y - \sigma_z)^2 + (\sigma_z - \sigma_x)^2 \right]}",
             r"\tau_0 = 0.25\, p_0 \ \text{at} \ z_0 = 0.5\, b \quad \text{(line)}",
             r"\sigma_v(z_h) = \frac{R_c}{S}",
+        ],
+    },
+    "mechanical/M-1405": {
+        "group": "contact-lubrication",
+        "slug": "m-1405-track-capacity",
+        "featured_case": "M-1405-P1",
+        "guidance": (
+            "Use this when a cam follower or track roller runs on a rail or cam that is softer than the "
+            "roller. The catalog gives the track capacity for 40 HRC. If your load needs more, harden the "
+            "track or take a larger follower. A crowned ring gains the most from a harder track."
+        ),
+        "formulas_latex": [
+            r"R_m, f_H = \text{table}(H)",
+            r"F_a = f_H C_{40}, \quad u_F = \frac{F}{F_a}",
+            r"p_0 = \sqrt{\frac{F E^*}{\pi R l}}, \quad R = \frac{D}{2}, \quad E^* = \frac{E}{2 (1 - \nu^2)}",
+            r"u_p = \frac{p_0}{R_m}, \quad F_p = F \left( \frac{R_m}{p_0} \right)^2",
         ],
     },
     "mechanical/M-1406": {

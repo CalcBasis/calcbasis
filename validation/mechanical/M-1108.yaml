@@ -1,0 +1,283 @@
+calculation: mechanical/M-1108
+cases:
+- id: M-1108-P1
+  title: Acetal copolymer, dry
+  kind: published
+  source: 'Mitsubishi Chemical data sheet: Ertacetal C: 3000 MPa, 66 MPa, 110 millionths per K up to 60 °C, 100
+    °C in air, 0.31 W/(m·K).'
+  inputs:
+    material: POM_C
+    temperature:
+      value: 60
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 3000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 66.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      expansion:
+        value: 110.0
+        unit: um/(m*K)
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 100.0
+        unit: degC
+        rel_tol: 1.0e-06
+      lowest_temperature:
+        value: -50.0
+        unit: degC
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 0.31
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      melting_temperature:
+        value: 165.0
+        unit: degC
+        rel_tol: 1.0e-06
+      compressive_stress:
+        value: 23.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      density:
+        value: 1.41
+        unit: g/cm**3
+        rel_tol: 1.0e-06
+- id: M-1108-P2
+  title: Damp nylon 66
+  kind: published
+  source: 'Quadrant data sheet, Ertalon 66 SA: 1650 MPa and 55 MPa at 2.4 % water in balance with air of 50 % humidity.'
+  inputs:
+    material: PA66
+    condition: air_50_percent
+  expect:
+    no_warnings: true
+    results:
+      modulus:
+        value: 1650.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength:
+        value: 55.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      moisture:
+        value: 2.4
+        unit: percent
+        rel_tol: 1.0e-06
+      expansion:
+        value: 95.0
+        unit: um/(m*K)
+        rel_tol: 1.0e-06
+- id: M-1108-H1
+  title: Nylon 66 housing of 100 mm in a warm room
+  kind: hand_calculation
+  source: 'Water: 100·((1 + 0.024·1.14)^(1/3) − 1) = 0.904 mm at the most; heat: 100·80·10⁻⁶·27 = 0.216 mm; ε =
+    10/1650.'
+  inputs:
+    material: PA66
+    condition: air_50_percent
+    stress:
+      value: 10
+      unit: MPa
+    temperature:
+      value: 50
+      unit: degC
+    length:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moisture_growth:
+        value: 0.903806724
+        unit: mm
+        rel_tol: 1.0e-06
+      heat_growth:
+        value: 0.216
+        unit: mm
+        rel_tol: 1.0e-06
+      total_growth:
+        value: 1.11980672
+        unit: mm
+        rel_tol: 1.0e-06
+      strain:
+        value: 0.606060606
+        unit: percent
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.181818182
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1108-H2
+  title: PEEK above its glass transition
+  kind: hand_calculation
+  source: 200·(55·127 + 130·50)·10⁻⁶ = 2.70 mm from 23 to 200 °C.
+  inputs:
+    material: PEEK
+    temperature:
+      value: 200
+      unit: degC
+    length:
+      value: 200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      heat_growth:
+        value: 2.697
+        unit: mm
+        rel_tol: 1.0e-06
+      moisture_growth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_growth:
+        value: 2.697
+        unit: mm
+        rel_tol: 1.0e-06
+      expansion:
+        value: 76.1864407
+        unit: um/(m*K)
+        rel_tol: 1.0e-06
+- id: M-1108-H3
+  title: PET in the cold, stretched too far
+  kind: hand_calculation
+  source: ε = 40/3500 = 1.14 %; 500·60·10⁻⁶·(−53) = −1.59 mm.
+  inputs:
+    material: PET
+    stress:
+      value: 40
+      unit: MPa
+    temperature:
+      value: -30
+      unit: degC
+    length:
+      value: 500
+      unit: mm
+  expect:
+    warnings:
+    - strain_high
+    - temperature_low
+    results:
+      strain:
+        value: 1.14285714
+        unit: percent
+        rel_tol: 1.0e-06
+      strength_use:
+        value: 0.444444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_growth:
+        value: -1.59
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1108-H4
+  title: Nylon 6 that lies in water
+  kind: hand_calculation
+  source: 50·((1 + 0.09·1.14)^(1/3) − 1) = 1.65 mm at the most.
+  inputs:
+    material: PA6
+    condition: soaked
+    length:
+      value: 50
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      moisture:
+        value: 9.0
+        unit: percent
+        rel_tol: 1.0e-06
+      moisture_growth:
+        value: 1.65463936
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1108-B1
+  title: Exactly at 23 °C and at the full strength
+  kind: boundary
+  source: No growth by heat; u = 1.
+  inputs:
+    material: POM_H
+    stress:
+      value: 78
+      unit: MPa
+    temperature:
+      value: 23
+      unit: degC
+    length:
+      value: 10
+      unit: mm
+  expect:
+    warnings:
+    - strain_high
+    results:
+      heat_growth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      strength_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 110.0
+        unit: um/(m*K)
+        rel_tol: 1.0e-06
+- id: M-1108-B2
+  title: Just above the strength and the temperature limit
+  kind: boundary
+  source: 80.1 MPa on dry PA 6 with 80 MPa, 71 °C against 70 °C.
+  inputs:
+    material: PA6
+    stress:
+      value: 80.1
+      unit: MPa
+    temperature:
+      value: 71
+      unit: degC
+  expect:
+    warnings:
+    - stress_high
+    - temperature_high
+    results:
+      strength_use:
+        value: 1.00125
+        unit: '1'
+        rel_tol: 1.0e-06
+      expansion:
+        value: 105.0
+        unit: um/(m*K)
+        rel_tol: 1.0e-06
+- id: M-1108-R1
+  title: Damp acetal
+  kind: reject
+  source: The data sheets give damp values for polyamides only.
+  inputs:
+    material: POM_C
+    condition: air_50_percent
+  expect_error: out_of_scope
+- id: M-1108-R2
+  title: Stress in soaked nylon
+  kind: reject
+  source: There is no strength for the soaked state.
+  inputs:
+    material: PA66
+    condition: soaked
+    stress:
+      value: 5
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1108-R3
+  title: Plastic that is not in the table
+  kind: reject
+  source: Only six plastics are listed.
+  inputs:
+    material: ABS
+  expect_error: invalid_value
