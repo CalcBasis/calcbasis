@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,044** in total: 2,629 open source, 415 closed source in the hosted service |
-| **Verification cases** | **17,529**: 1,432 from published literature, 7,486 hand calculations, 831 cross-checks, 3,363 boundary and 4,417 reject cases |
+| **Calculations** | **3,097** in total: 2,682 open source, 415 closed source in the hosted service |
+| **Verification cases** | **18,094**: 1,477 from published literature, 7,651 hand calculations, 898 cross-checks, 3,520 boundary and 4,548 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -307,17 +307,25 @@ sheeting (EN 1999-1-4).
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 14 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 95 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 7 |
-| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 7 |
+| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 7 |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 19 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 6 |
+| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 6 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 3 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 11 |
+| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 13 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 30 |
 
-Soil pressure below single and strip footings with one edge lifting off, bearing capacity corrected for width and depth,
-from the shear strength and on rock, weak layers below the footing, the height of footings without reinforcement, and
+Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
+from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,
+with neighbours, on sand and on clay, consolidation over time, tilt and its limits for towers, safety against sliding,
+overturning, uplift and floating, the check in an earthquake and a first check for liquefaction, the least depth and the frost depth, the strength of concrete and bars with bending, shear, local pressure, anchorage and laps to GB/T 50010, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, the height of footings without reinforcement, and
 punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, to GB 50007-2011 and
 GB 55003-2021.
 
@@ -643,7 +651,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,629 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,682 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

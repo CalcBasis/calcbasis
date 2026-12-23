@@ -1,0 +1,419 @@
+calculation: mechanical/C-1405
+cases:
+- id: C-1405-V1
+  title: Footing strip to EN 1992
+  kind: cross_check
+  source: Equilibrium of the stress block by bisection.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 400.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tension_steel:
+        value: 1766.51738
+        unit: mm**2
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 48.0031898
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 813.328258
+        unit: mm**2
+        rel_tol: 1.0e-06
+      lever_arm:
+        value: 520.798724
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1405-V2
+  title: Largest single moment to IS 456, Fe 415
+  kind: published
+  source: SP 16, Table D prints 2.07 N/mm² for M15, so 196.5 kN·m for 300 × 562.5 mm; Table 49 leads to 18.85 cm²
+    of tension steel.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 15.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    moment:
+      value: 320.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 37.5
+      unit: mm
+    member: beam
+    compression_cover:
+      value: 56.25
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      singly_moment:
+        value: 196.5
+        unit: kN*m
+        rel_tol: 0.005
+      tension_steel:
+        value: 1885.0
+        unit: mm**2
+        rel_tol: 0.005
+      compression_stress:
+        value: 353.0
+        unit: MPa
+        rel_tol: 0.003
+- id: C-1405-V3
+  title: Stress of the compression steel, Fe 500
+  kind: published
+  source: SP 16, Table F prints 412 and Table D 2.66 N/mm² for M20.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 350.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 50.0
+      unit: mm
+    member: beam
+    compression_cover:
+      value: 55.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      compression_stress:
+        value: 412.0
+        unit: MPa
+        rel_tol: 0.003
+      singly_moment:
+        value: 241.395
+        unit: kN*m
+        rel_tol: 0.004
+- id: C-1405-V4
+  title: Compression steel at a fifth of the depth, Fe 500
+  kind: published
+  source: SP 16, Table F prints 370.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 350.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 50.0
+      unit: mm
+    member: beam
+    compression_cover:
+      value: 110.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      compression_stress:
+        value: 370.0
+        unit: MPa
+        rel_tol: 0.003
+- id: C-1405-V5
+  title: Footing strip to the Hong Kong code
+  kind: hand_calculation
+  source: Equations 6.7, 6.10 and 6.12.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 400.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      lever_arm:
+        value: 513.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 1792.47608
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 780.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1405-V6
+  title: Beam with compression steel to the Hong Kong code
+  kind: hand_calculation
+  source: Equations 6.13 to 6.16.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 600.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    member: beam
+    compression_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      singly_moment:
+        value: 477.6408
+        unit: kN*m
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 267.735045
+        unit: mm
+        rel_tol: 1.0e-06
+      compression_steel:
+        value: 574.052076
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 3191.39295
+        unit: mm**2
+        rel_tol: 1.0e-06
+      compression_stress:
+        value: 435.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-1405-V7
+  title: Beam with compression steel to EN 1992
+  kind: hand_calculation
+  source: x = 0.448·d; the concrete stress is taken off the steel at the top.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 700.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    member: beam
+    compression_cover:
+      value: 50.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      singly_moment:
+        value: 514.68809
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_steel:
+        value: 911.77297
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 3540.62821
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1405-B1
+  title: Thick raft to IS 456
+  kind: boundary
+  source: 0.12 % of 1000 × 1000 mm.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      tension_steel:
+        value: 1200.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1405-B2
+  title: Small moment to the Hong Kong code
+  kind: boundary
+  source: z may not be above 0.95·d.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      lever_arm:
+        value: 513.0
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_by_moment:
+        value: 224.05951
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1405-R1
+  title: Moment too large for the concrete
+  kind: reject
+  source: No compression_cover given.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    moment:
+      value: 700.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-1405-R2
+  title: 460 MPa bars to the Hong Kong code
+  kind: reject
+  source: Table 3.3 has 250 and 500 MPa only.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 460.0
+      unit: MPa
+    moment:
+      value: 400.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+  expect_error: out_of_scope

@@ -1,0 +1,259 @@
+calculation: mechanical/C-3301
+cases:
+- id: C-3301-V1
+  title: Two frame columns
+  kind: hand_calculation
+  source: 6 mm over 6 m is 0.001; 0.002 is allowed.
+  inputs:
+    structure: frame
+    ground: medium_or_low_compressibility
+    settlement_1:
+      value: 24.0
+      unit: mm
+    settlement_2:
+      value: 18.0
+      unit: mm
+    distance:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      tilt:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_tilt:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      difference:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3301-V2
+  title: Edge columns with masonry
+  kind: hand_calculation
+  source: 'The same difference is too much: 0.0007.'
+  inputs:
+    structure: infilled_edge_columns
+    ground: medium_or_low_compressibility
+    settlement_1:
+      value: 18.0
+      unit: mm
+    settlement_2:
+      value: 24.0
+      unit: mm
+    distance:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 142.857143
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_difference:
+        value: 4.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3301-V3
+  title: Building of 80 m
+  kind: hand_calculation
+  source: 0.0025 up to 100 m.
+  inputs:
+    structure: whole_building
+    ground: high_compressibility
+    settlement_1:
+      value: 120.0
+      unit: mm
+    settlement_2:
+      value: 90.0
+      unit: mm
+    distance:
+      value: 20.0
+      unit: m
+    building_height:
+      value: 80.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_tilt:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 60.0
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_settlement:
+        value: 105.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3301-V4
+  title: Masonry wall on soft ground
+  kind: hand_calculation
+  source: 0.003 over 8 m is 24 mm.
+  inputs:
+    structure: masonry_wall
+    ground: high_compressibility
+    settlement_1:
+      value: 60.0
+      unit: mm
+    settlement_2:
+      value: 48.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_difference:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3301-B1
+  title: Building of exactly 24 m
+  kind: boundary
+  source: 0.004 still counts, and 200 mm of mean settlement.
+  inputs:
+    structure: whole_building
+    ground: medium_or_low_compressibility
+    settlement_1:
+      value: 240.0
+      unit: mm
+    settlement_2:
+      value: 160.0
+      unit: mm
+    distance:
+      value: 20.0
+      unit: m
+    building_height:
+      value: 24.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed_tilt:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      mean_settlement:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3301-B2
+  title: Tower block just above 100 m with large settlement
+  kind: boundary
+  source: 0.002 counts.
+  inputs:
+    structure: whole_building
+    ground: medium_or_low_compressibility
+    settlement_1:
+      value: 230.0
+      unit: mm
+    settlement_2:
+      value: 210.0
+      unit: mm
+    distance:
+      value: 20.0
+      unit: m
+    building_height:
+      value: 101.0
+      unit: m
+  expect:
+    warnings:
+    - mean_settlement
+    results:
+      allowed_tilt:
+        value: 0.002
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3301-B3
+  title: Wall points 12 m apart
+  kind: boundary
+  source: The rule is for 6 to 10 m.
+  inputs:
+    structure: masonry_wall
+    ground: medium_or_low_compressibility
+    settlement_1:
+      value: 20.0
+      unit: mm
+    settlement_2:
+      value: 8.0
+      unit: mm
+    distance:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - wall_length
+    results:
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3301-B4
+  title: Structure that does not mind
+  kind: boundary
+  source: 0.005 on any ground.
+  inputs:
+    structure: free_structure
+    ground: high_compressibility
+    settlement_1:
+      value: 30.0
+      unit: mm
+    settlement_2:
+      value: 0.0
+      unit: mm
+    distance:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3301-R1
+  title: Whole building without its height
+  kind: reject
+  source: The limit follows the height.
+  inputs:
+    structure: whole_building
+    ground: medium_or_low_compressibility
+    settlement_1:
+      value: 20.0
+      unit: mm
+    settlement_2:
+      value: 10.0
+      unit: mm
+    distance:
+      value: 20.0
+      unit: m
+  expect_error: missing_input

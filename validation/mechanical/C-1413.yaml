@@ -1,0 +1,318 @@
+calculation: mechanical/C-1413
+cases:
+- id: C-1413-V1
+  title: GB 50007, bars of 12 mm
+  kind: hand_calculation
+  source: 0.15 % of 600 mm is 900 mm²/m.
+  inputs:
+    code: gb50007
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    bar_diameter:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 0.15
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 125.663706
+        unit: mm
+        rel_tol: 1.0e-06
+      main_spacing:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_size:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_share:
+        value: 15.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1413-V2
+  title: EN 1992-1-1
+  kind: hand_calculation
+  source: 0.26·f_ctm/f_yk governs above 0.0013.
+  inputs:
+    code: en1992
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    needed_steel:
+      value: 1500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 828.389892
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_spacing:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_size:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_share:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 134.041287
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1413-V3
+  title: ACI 318-95, bars of 40 ksi
+  kind: hand_calculation
+  source: 0.0020 for the weaker steel, 3h = 750 mm above 18 in.
+  inputs:
+    code: aci318_95
+    height:
+      value: 250.0
+      unit: mm
+    effective_depth:
+      value: 180.0
+      unit: mm
+    yield_strength:
+      value: 275.8
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+      second_spacing:
+        value: 457.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1413-V4
+  title: IS 456, ribbed bars
+  kind: hand_calculation
+  source: 0.12 % of 400 mm.
+  inputs:
+    code: is456
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 340.0
+      unit: mm
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 480.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_spacing:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_spacing:
+        value: 163.624617
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1413-V5
+  title: Hong Kong, strong concrete
+  kind: hand_calculation
+  source: 40·60^(2/3)/500 = 1.226 raises 0.13 %.
+  inputs:
+    code: hk2013
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 440.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_steel:
+        value: 796.96181
+        unit: mm**2
+        rel_tol: 1.0e-06
+      main_spacing:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1413-B1
+  title: Thin slab to EN 1992-1-1
+  kind: boundary
+  source: 3h = 390 mm and 3.5h = 455 mm lie on both sides of their limits.
+  inputs:
+    code: en1992
+    height:
+      value: 130.0
+      unit: mm
+    effective_depth:
+      value: 90.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      main_spacing:
+        value: 390.0
+        unit: mm
+        rel_tol: 1.0e-06
+      second_spacing:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1413-B2
+  title: Thin bars in a heavy footing
+  kind: boundary
+  source: The spacing falls below 100 mm.
+  inputs:
+    code: gb50007
+    height:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 940.0
+      unit: mm
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    bar_diameter:
+      value: 8.0
+      unit: mm
+  expect:
+    warnings:
+    - thin_bars
+    - bars_too_close
+    results:
+      bar_spacing:
+        value: 33.5103216
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1413-B3
+  title: IS 456 above 1 m
+  kind: boundary
+  source: 34.5.2 adds a rule for thick footings.
+  inputs:
+    code: is456
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1130.0
+      unit: mm
+    yield_strength:
+      value: 415.0
+      unit: MPa
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    warnings:
+    - thick_footing
+    results:
+      minimum_steel:
+        value: 1440.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1413-R1
+  title: Code that needs the concrete
+  kind: reject
+  source: No strength given.
+  inputs:
+    code: en1992
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-1413-R2
+  title: Effective depth above the height
+  kind: reject
+  source: Swapped inputs.
+  inputs:
+    code: gb50007
+    height:
+      value: 550.0
+      unit: mm
+    effective_depth:
+      value: 600.0
+      unit: mm
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect_error: invalid_value

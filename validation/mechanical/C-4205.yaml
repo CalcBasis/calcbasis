@@ -1,0 +1,250 @@
+calculation: mechanical/C-4205
+cases:
+- id: C-4205-V1
+  title: Bars of 20 mm in a 3 m footing
+  kind: hand_calculation
+  source: l_a = (3000 − 450)/2 − 75 = 1200 mm.
+  inputs:
+    footing_side:
+      value: 3.0
+      unit: m
+    column_side:
+      value: 450.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    cover:
+      value: 75.0
+      unit: mm
+    spacing:
+      value: 180.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      available_length:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 578.07175
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 385.381166
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_utilization:
+        value: 48.1726458
+        unit: percent
+        rel_tol: 1.0e-06
+      bar_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4205-V2
+  title: Small footing with thick bars
+  kind: hand_calculation
+  source: Straight bars are too long, hooks fit.
+  inputs:
+    footing_side:
+      value: 2.0
+      unit: m
+    column_side:
+      value: 400.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    warnings:
+    - hook_needed
+    results:
+      available_length:
+        value: 725.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_length:
+        value: 1806.47422
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 481.726458
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_end:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4205-V3
+  title: Very short overhang
+  kind: hand_calculation
+  source: Not even hooks fit.
+  inputs:
+    footing_side:
+      value: 1.2
+      unit: m
+    column_side:
+      value: 500.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    warnings:
+    - not_anchored
+    results:
+      available_length:
+        value: 275.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_end:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hook_utilization:
+        value: 175.173257
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4205-B1
+  title: Little stress in the bars
+  kind: boundary
+  source: 12 in and 8·φ are the least lengths.
+  inputs:
+    footing_side:
+      value: 2.0
+      unit: m
+    column_side:
+      value: 400.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+    stress_share:
+      value: 10.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      straight_length:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-06
+      hook_length:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4205-B2
+  title: Bar of 19 mm, the last thin one
+  kind: boundary
+  source: 'No. 6: factor 0.8.'
+  inputs:
+    footing_side:
+      value: 3.0
+      unit: m
+    column_side:
+      value: 400.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 19.05
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    results:
+      straight_length:
+        value: 1101.22668
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4205-R1
+  title: No room for the bar
+  kind: reject
+  source: The cover eats the overhang.
+  inputs:
+    footing_side:
+      value: 0.6
+      unit: m
+    column_side:
+      value: 500.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-4205-R2
+  title: Bar of 40 mm
+  kind: reject
+  source: No standard hook.
+  inputs:
+    footing_side:
+      value: 3.0
+      unit: m
+    column_side:
+      value: 400.0
+      unit: mm
+    side_cover:
+      value: 75.0
+      unit: mm
+    bar_diameter:
+      value: 40.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 400.0
+      unit: MPa
+  expect_error: out_of_scope

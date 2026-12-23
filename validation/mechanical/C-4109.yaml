@@ -1,0 +1,176 @@
+calculation: mechanical/C-4109
+cases:
+- id: C-4109-V1
+  title: Square tower footing
+  kind: hand_calculation
+  source: Moment of an even load on the trapezoid beside the pedestal, integrated in strips.
+  inputs:
+    holding_weight:
+      value: 900.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 500.0
+      unit: mm
+    effective_depth:
+      value: 450.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    results:
+      top_pressure:
+        value: 135.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 228.515625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 228.515625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_steel_1:
+        value: 522.440843
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_1:
+        value: 750.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-4109-V2
+  title: Rectangular footing with a heavy soil body
+  kind: hand_calculation
+  source: Both trapezoids integrated in strips.
+  inputs:
+    holding_weight:
+      value: 3000.0
+      unit: kN
+    width:
+      value: 4.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_width:
+      value: 0.6
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_1:
+        value: 1056.65625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 755.859375
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_1:
+        value: 2013.13872
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_2:
+        value: 1080.04597
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-4109-B1
+  title: 'Light footing: the smallest steel decides'
+  kind: boundary
+  source: 0.15 % of 600 mm by 1 m.
+  inputs:
+    holding_weight:
+      value: 100.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    warnings:
+    - minimum_steel
+    results:
+      steel_1:
+        value: 900.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      steel_2:
+        value: 900.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-4109-R1
+  title: Pedestal as wide as the base
+  kind: reject
+  source: No overhang.
+  inputs:
+    holding_weight:
+      value: 100.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_width:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 550.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect_error: invalid_value

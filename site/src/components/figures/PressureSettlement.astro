@@ -1,0 +1,14 @@
+---
+/** Settlement against pressure. Slots: p1, p2, s1, s2, sa, qs. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="A curve of settlement that grows with the pressure, with two trial points and the permissible settlement.">
+  <Defs />
+  <path d="M60 40 H410" stroke="#14232b" stroke-width="2" marker-end="url(#ah)" /><path d="M60 40 V250" stroke="#14232b" stroke-width="2" marker-end="url(#ah)" /><path d="M60 40 L180 92 L330 206" fill="none" stroke="#b93a0a" stroke-width="2.5" /><circle cx="180" cy="92" r="5" fill="#b93a0a" /><circle cx="330" cy="206" r="5" fill="#b93a0a" />
+  <path d="M60 150 H256 V40" fill="none" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="7 4" /><text x="376" y="62" text-anchor="middle" font-size="13" fill="#3a4a52">pressure</text><text x="110" y="266" text-anchor="middle" font-size="13" fill="#3a4a52">settlement</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M180 88 V40 M176 92 H60 M330 202 V40 M326 206 H60" stroke-dasharray="3 3" /></g>
+  <g class="sym"><Sym s={l.p1} x={172} y={30} /><Sym s={l.p2} x={322} y={30} /><Sym s={l.s1} x={34} y={98} /><Sym s={l.s2} x={34} y={212} /><Sym s={l.sa} x={34} y={156} /><Sym s={l.qs} x={246} y={30} /></g>
+</svg>

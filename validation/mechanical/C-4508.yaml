@@ -1,0 +1,277 @@
+calculation: mechanical/C-4508
+cases:
+- id: C-4508-V1
+  title: Shear, tension and moment
+  kind: hand_calculation
+  source: α_v = 2.72·√(14.3/300) = 0.594, α_b = 0.85.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 16.0
+      unit: mm
+    concrete: C30
+    bar_distance:
+      value: 150.0
+      unit: mm
+    shear:
+      value: 100.0
+      unit: kN
+    tension:
+      value: 50.0
+      unit: kN
+    moment:
+      value: 10.0
+      unit: kN*m
+    bar_count:
+      value: 4.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_few_bars
+    results:
+      shear_factor:
+        value: 0.593849364
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_with_shear:
+        value: 1007.5137
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_without_shear:
+        value: 898.69281
+        unit: mm**2
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 1007.5137
+        unit: mm**2
+        rel_tol: 1.0e-06
+      given_area:
+        value: 804.247719
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.274051
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4508-V2
+  title: Compression with a moment, three layers
+  kind: hand_calculation
+  source: M − 0.4·N·z = 20 − 16 = 4 kN·m; V − 0.3·N = 90 kN.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    plate_thickness:
+      value: 16.0
+      unit: mm
+    concrete: C30
+    bar_distance:
+      value: 200.0
+      unit: mm
+    shear:
+      value: 150.0
+      unit: kN
+    compression:
+      value: 200.0
+      unit: kN
+    moment:
+      value: 20.0
+      unit: kN*m
+    layers: three
+    bar_count:
+      value: 6.0
+      unit: '1'
+    plate_area:
+      value: 90000.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      layer_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      area_with_shear:
+        value: 707.375922
+        unit: mm**2
+        rel_tol: 1.0e-06
+      area_without_shear:
+        value: 231.481481
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 31.0800311
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4508-V3
+  title: Shear alone with inclined bars
+  kind: hand_calculation
+  source: A_sb = 1.4·V/f_y − 1.25·α_v·A.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 12.0
+      unit: mm
+    concrete: C30
+    shear:
+      value: 180.0
+      unit: kN
+    bar_count:
+      value: 4.0
+      unit: '1'
+  expect:
+    warnings:
+    - too_few_bars
+    results:
+      needed_area:
+        value: 1010.35723
+        unit: mm**2
+        rel_tol: 1.0e-06
+      inclined_area:
+        value: 242.997505
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4508-B1
+  title: Thin bars in strong concrete, stiff plate
+  kind: boundary
+  source: α_v stops at 0.7 and α_b is 1.
+  inputs:
+    bar_diameter:
+      value: 8.0
+      unit: mm
+    plate_thickness:
+      value: 10.0
+      unit: mm
+    concrete: C60
+    shear:
+      value: 30.0
+      unit: kN
+    tension:
+      value: 30.0
+      unit: kN
+    stiffened: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      shear_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      plate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 267.857143
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4508-B2
+  title: Moment below 0.4·N·z
+  kind: boundary
+  source: The moment counts as zero and friction carries the shear.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 16.0
+      unit: mm
+    concrete: C30
+    bar_distance:
+      value: 150.0
+      unit: mm
+    shear:
+      value: 30.0
+      unit: kN
+    compression:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 5.0
+      unit: kN*m
+    plate_area:
+      value: 10000.0
+      unit: mm**2
+  expect:
+    warnings:
+    - plate_too_small
+    results:
+      needed_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: C-4508-B3
+  title: Thick bars in a thin plate
+  kind: boundary
+  source: 28 mm is above 25 mm; 0.6·28 = 16.8 mm.
+  inputs:
+    bar_diameter:
+      value: 28.0
+      unit: mm
+    plate_thickness:
+      value: 14.0
+      unit: mm
+    concrete: C30
+    tension:
+      value: 100.0
+      unit: kN
+    steel: HPB300
+  expect:
+    warnings:
+    - bar_size
+    - thin_plate
+    results:
+      steel_strength:
+        value: 270.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 638.569604
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4508-R1
+  title: Moment without the distance of the bars
+  kind: reject
+  source: The lever arm is unknown.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 16.0
+      unit: mm
+    concrete: C30
+    moment:
+      value: 5.0
+      unit: kN*m
+  expect_error: missing_input
+- id: C-4508-R2
+  title: Tension and compression together
+  kind: reject
+  source: One load case at a time.
+  inputs:
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    plate_thickness:
+      value: 16.0
+      unit: mm
+    concrete: C30
+    bar_distance:
+      value: 150.0
+      unit: mm
+    tension:
+      value: 5.0
+      unit: kN
+    compression:
+      value: 5.0
+      unit: kN
+  expect_error: invalid_value

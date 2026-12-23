@@ -1,0 +1,182 @@
+calculation: mechanical/C-3101
+cases:
+- id: C-3101-V1
+  title: Square, factors of the code
+  kind: published
+  source: 'IS 8009 (Part 1):1976, Table 2: 1.12, 0.56 and 0.95 for a square.'
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 10.0
+      unit: MPa
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      centre_factor:
+        value: 1.12
+        unit: '1'
+        rel_tol: 0.003
+      corner_factor:
+        value: 0.56
+        unit: '1'
+        rel_tol: 0.003
+      mean_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 0.005
+      centre_settlement:
+        value: 16.8
+        unit: mm
+        rel_tol: 0.003
+- id: C-3101-V2
+  title: Rectangle of 1 to 5, factors of the code
+  kind: published
+  source: 'IS 8009 (Part 1):1976, Table 2: 2.10, 1.05 and 1.83.'
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 10.0
+      unit: MPa
+    length:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      centre_factor:
+        value: 2.1
+        unit: '1'
+        rel_tol: 0.003
+      corner_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 0.003
+      mean_factor:
+        value: 1.83
+        unit: '1'
+        rel_tol: 0.006
+- id: C-3101-V3
+  title: Circle, factors of the code
+  kind: published
+  source: 'IS 8009 (Part 1):1976, Table 2: 1.00, 0.64 and 0.85.'
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 15.0
+      unit: MPa
+    shape: circle
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+  expect:
+    results:
+      centre_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_factor:
+        value: 0.64
+        unit: '1'
+        rel_tol: 0.006
+      mean_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 0.002
+      centre_settlement:
+        value: 18.2
+        unit: mm
+        rel_tol: 1.0e-06
+      rigid_settlement:
+        value: 14.56
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3101-V4
+  title: Mean settlement by averaging over the base
+  kind: cross_check
+  source: Settlement at 9,216 points of a 2 m by 3 m base.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 10.0
+      unit: MPa
+    length:
+      value: 3.0
+      unit: m
+    depth_factor:
+      value: 0.8
+      unit: '1'
+  expect:
+    results:
+      mean_factor:
+        value: 1.14763406
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_settlement:
+        value: 13.7716087
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-3101-B1
+  title: Sides swapped
+  kind: boundary
+  source: The shorter side counts as the width.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 10.0
+      unit: MPa
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    results:
+      mean_factor:
+        value: 1.14763406
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: C-3101-R1
+  title: Poisson's ratio too large
+  kind: reject
+  source: 0.6 is above 0.5.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 10.0
+      unit: MPa
+    length:
+      value: 2.0
+      unit: m
+    poisson_ratio:
+      value: 0.6
+      unit: '1'
+  expect_error: out_of_scope

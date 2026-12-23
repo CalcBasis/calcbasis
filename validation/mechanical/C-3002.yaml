@@ -1,0 +1,106 @@
+calculation: mechanical/C-3002
+cases:
+- id: C-3002-V1
+  title: Square base of 2 m
+  kind: cross_check
+  source: 2·(2.5 − 0.4·ln 2); the test of 5.3.7 solved by bisection on the integrated stress.
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      simple_depth:
+        value: 4.44548226
+        unit: m
+        rel_tol: 1.0e-06
+      slice_height:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      tested_depth:
+        value: 3.55593135
+        unit: m
+        rel_tol: 0.0001
+- id: C-3002-V2
+  title: Raft of 10 m by 20 m
+  kind: cross_check
+  source: 10·(2.5 − 0.4·ln 10) = 15.79 m.
+  inputs:
+    width:
+      value: 20.0
+      unit: m
+    length:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      simple_depth:
+        value: 15.7896596
+        unit: m
+        rel_tol: 1.0e-06
+      simple_depth_ratio:
+        value: 1.57896596
+        unit: '1'
+        rel_tol: 1.0e-06
+      slice_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      tested_depth:
+        value: 16.9761351
+        unit: m
+        rel_tol: 0.0001
+- id: C-3002-B1
+  title: Width of 1 m
+  kind: boundary
+  source: 'ln 1 = 0: 2.5 times the width.'
+  inputs:
+    width:
+      value: 1.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      simple_depth:
+        value: 2.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3002-B2
+  title: Wider than the short formula allows
+  kind: boundary
+  source: 40 m is above 30 m.
+  inputs:
+    width:
+      value: 40.0
+      unit: m
+    length:
+      value: 60.0
+      unit: m
+  expect:
+    warnings:
+    - width_outside_rule
+    results:
+      simple_depth:
+        value: 40.9779287
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3002-R1
+  title: No width
+  kind: reject
+  source: Zero is not allowed.
+  inputs:
+    width:
+      value: 0.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope

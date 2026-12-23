@@ -1,0 +1,207 @@
+calculation: mechanical/C-2003
+cases:
+- id: C-2003-V1
+  title: Lift-off at e/r_1 = 0.35
+  kind: published
+  source: 'GB 50135-2019, Table H.0.1, row 0.35, column 0.00: τ = 1.661, ξ = 1.279; the table is rounded to 0.001.'
+  inputs:
+    column_load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 17500.0
+      unit: kN*m
+    diameter:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      contact_width:
+        value: 8.305
+        unit: m
+        rel_tol: 0.001
+      pressure_factor:
+        value: 1.279
+        unit: '1'
+        rel_tol: 0.002
+      maximum_pressure:
+        value: 312.744332
+        unit: kPa
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2003-V2
+  title: Lift-off at e/r_1 = 0.43
+  kind: published
+  source: 'GB 50135-2019, Table H.0.1, row 0.43, column 0.00: τ = 1.427, ξ = 1.063; the table is rounded to 0.001.'
+  inputs:
+    column_load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 21500.0
+      unit: kN*m
+    diameter:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      contact_width:
+        value: 7.135
+        unit: m
+        rel_tol: 0.001
+      pressure_factor:
+        value: 1.063
+        unit: '1'
+        rel_tol: 0.002
+      maximum_pressure:
+        value: 376.293509
+        unit: kPa
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2003-V3
+  title: Lift-off at e/r_1 = 0.52
+  kind: published
+  source: 'GB 50135-2019, Table H.0.1, row 0.52, column 0.00: τ = 1.181, ξ = 0.833; the table is rounded to 0.001.'
+  inputs:
+    column_load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 26000.0
+      unit: kN*m
+    diameter:
+      value: 10.0
+      unit: m
+  expect:
+    results:
+      contact_width:
+        value: 5.905
+        unit: m
+        rel_tol: 0.001
+      pressure_factor:
+        value: 0.833
+        unit: '1'
+        rel_tol: 0.002
+      maximum_pressure:
+        value: 480.192077
+        unit: kPa
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2003-V4
+  title: Small moment, whole base in contact
+  kind: hand_calculation
+  source: N/A ± M/W with r = 3 m.
+  inputs:
+    column_load:
+      value: 2500.0
+      unit: kN
+    moment:
+      value: 1500.0
+      unit: kN*m
+    diameter:
+      value: 6.0
+      unit: m
+    footing_weight:
+      value: 500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 106.103295
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 176.838826
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 35.3677651
+        unit: kPa
+        rel_tol: 1.0e-06
+      kern_radius:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2003-B1
+  title: Resultant at the edge of the kern
+  kind: boundary
+  source: 'e = d/8: twice the mean pressure and zero at the other side.'
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 750.0
+      unit: kN*m
+    diameter:
+      value: 6.0
+      unit: m
+  expect:
+    results:
+      maximum_pressure:
+        value: 70.7355303
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      contact_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2003-B2
+  title: Half of the base lifts off
+  kind: boundary
+  source: 'Contact edge through the centre: e = 3·π·r/16, V = 2·r³/3.'
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 1767.14586764
+      unit: kN*m
+    diameter:
+      value: 6.0
+      unit: m
+  expect:
+    warnings:
+    - large_lift_off
+    results:
+      contact_width:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      contact_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 166.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2003-R1
+  title: Resultant outside the base
+  kind: reject
+  source: e = 3.2 m with r = 3 m.
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 3200.0
+      unit: kN*m
+    diameter:
+      value: 6.0
+      unit: m
+  expect_error: out_of_scope
