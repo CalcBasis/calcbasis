@@ -3384,11 +3384,6 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { b: 'β', hh: 'h_h', x: 'x', pv: 'p_vf', pn: 'p_n', pt: 'p_te' },
     caption: 'The solid presses on the wall and rubs along it on its way down.',
   },
-  'mechanical/K-8001': {
-    figure: 'crane-slewing-ring', title: 'Loads on the ring of a slewing crane',
-    labels: { mQ: 'm_Q', R: 'R', mb: 'm_b', xb: 'x_b', mc: 'm_c', xc: 'x_c', V: 'V', M: 'M' },
-    caption: 'All weights above the ring meet in one axial load and one tilting moment.',
-  },
   'mechanical/V-1002': {
     figure: 'vessel-level', title: 'Liquid column above a component',
     labels: { h: 'h', Ptop: 'P_top', Pc: 'P_c' },
@@ -3778,6 +3773,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'crane-drift', title: 'Gantry crane in the wind',
     labels: { Fw: 'F_w', Rb: 'R_b', Rf: 'R_f', N: 'N_req' },
     caption: 'The red wheel is braked. The clamp on the right squeezes the rail head from both sides.',
+  },
+  'mechanical/K-8001': {
+    figure: 'crane-slewing-ring', title: 'Loads on the ring of a slewing crane',
+    labels: { mQ: 'm_Q', R: 'R', mb: 'm_b', xb: 'x_b', mc: 'm_c', xc: 'x_c', V: 'V', M: 'M' },
+    caption: 'All weights above the ring meet in one axial load and one tilting moment.',
   },
   'mechanical/L-2006': {
     figure: 'wind-profile', title: 'Wind profile and the height z',
