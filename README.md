@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,860** in total: 2,462 open source, 398 closed source in the hosted service |
-| **Verification cases** | **16,330**: 1,255 from published literature, 7,098 hand calculations, 668 cross-checks, 3,151 boundary and 4,158 reject cases |
+| **Calculations** | **2,882** in total: 2,484 open source, 398 closed source in the hosted service |
+| **Verification cases** | **16,441**: 1,277 from published literature, 7,134 hand calculations, 673 cross-checks, 3,176 boundary and 4,181 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -264,7 +264,7 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 76 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 98 open, more being added</summary>
 
 <br>
 
@@ -276,7 +276,9 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 | [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 12 |
 | [Aluminium: beam-columns and frames](https://calcbasis.com/calculations/mechanical/aluminium-combined/) | 7 |
 | [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 16 |
-| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 6 |
+| [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 12 |
+| [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 9 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 7 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
@@ -284,7 +286,8 @@ bending and shear strength, elastic critical moment and lateral buckling, bolts 
 and fillet welds and the metal beside them, plates with ribs, section properties after welding, buckling lengths in trusses,
 frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
 with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
-bending, shear, beam-columns, bolts, rivets and welds.
+bending, shear, beam-columns, bolts, rivets and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
+sheeting (EN 1999-1-4).
 
 </details>
 
@@ -606,7 +609,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,462 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,484 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

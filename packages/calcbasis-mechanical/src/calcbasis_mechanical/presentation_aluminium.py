@@ -53,6 +53,22 @@ ALUMINIUM_GROUPS = {
             "welds, and the heat-affected zone beside them."
         ),
     },
+    "aluminium-fatigue": {
+        "name": "Aluminium: fatigue",
+        "name_zh": "铝合金疲劳",
+        "description": (
+            "Fatigue categories of plain, welded, bolted, cast and glued aluminium, strength curves, stress "
+            "ratio, few cycles, hot spot stress, and the check itself."
+        ),
+    },
+    "aluminium-fire": {
+        "name": "Aluminium: fire",
+        "name_zh": "铝合金抗火",
+        "description": (
+            "Strength, stiffness and thermal properties of hot aluminium, heating of bare and insulated "
+            "members, and the resistance of ties, beams and columns in a fire."
+        ),
+    },
     "aluminium-panels": {
         "name": "Aluminium: roof and wall panels",
         "name_zh": "铝合金屋面板与墙面板",
@@ -1176,6 +1192,347 @@ ALUMINIUM = {
             r"U = \frac{\sigma_c \gamma_{Mw}}{f_{u,haz}}",
         ],
     },
+    "mechanical/A-7001": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7001-en-fatigue-plain-members",
+        "featured_case": "A-7001-V1",
+        "guidance": (
+            "Use this for parts of a member away from any weld or bolt. At holes and notches, use the peak "
+            "stress at the edge. Welds nearby almost always decide first, so check them before you refine "
+            "this."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma_{tab} = 90 \text{ (machined)}, \; 71 \text{ (as delivered)}, \; 100 \text{ (holes, notches)}; \quad m_1 = m_2 = 7",
+            r"\text{alloy 7020: } \Delta\sigma_{tab} = 125, \; 80, \; 140",
+            r"\Delta\sigma_C = \Delta\sigma_{tab} \text{ moved } n_s \text{ steps in } 140, 125, 112, 100, 90, 80, 71, 63, 56, \ldots, 12",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}",
+            r"\Delta\sigma_L = \Delta\sigma_D \left( \frac{N_D}{10^8} \right)^{1/m_2}",
+        ],
+    },
+    "mechanical/A-7002": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7002-en-fatigue-attachments",
+        "featured_case": "A-7002-V1",
+        "guidance": (
+            "Use this where a bracket, cleat or stiffener is welded to a loaded member. Even a small plate "
+            "welded on halves the fatigue strength. Move it to a place with low stress, or give it a ground "
+            "radius of 50 mm."
+        ),
+        "formulas_latex": [
+            r"\text{3.1, 3.3, 3.5 to 3.8: } \Delta\sigma_{tab} = 32, 28, 18, 36, 36, 23; \quad m_1 = 3.4",
+            r"\text{3.2: } 25, 23, 20; \quad \text{3.4: } 23, 20, 18 \quad \text{for } t \le 4, 10, 15 \text{ mm}",
+            r"\text{5.1 to 5.7: } \Delta\sigma_{tab} = 63, 56, 45, 45, 40, 36, 28; \quad m_1 = 4.3",
+            r"n_s = 2 \text{ up: plate in bending, } t \le 15 \text{ mm}",
+            r"\Delta\sigma_C = \Delta\sigma_{tab} \text{ moved } n_s \text{ steps in } 140, 125, 112, 100, 90, 80, 71, 63, 56, \ldots, 12",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}",
+            r"\Delta\sigma_L = \Delta\sigma_D \left( \frac{N_D}{10^8} \right)^{1/m_2}",
+        ],
+    },
+    "mechanical/A-7003": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7003-en-fatigue-welded-joints",
+        "featured_case": "A-7003-V1",
+        "guidance": (
+            "Use this for joints that the stress has to cross. Grinding the weld flush and welding from both "
+            "sides help most. Avoid fillet welds on one side only: their root cracks early and out of sight."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} \Delta\sigma_{tab}\text{-}m_1 = {} & 56\text{-}7, \; 45\text{-}7 \text{ (7.1)}; \\ & 50\text{-}4.3, \; 40\text{-}3.4, \; 36\text{-}3.4 \text{ (7.2)} \end{aligned}",
+            r"\begin{aligned} & 40\text{-}4.3, \; 32\text{-}3.4 \text{ (7.3)}; \\ & 45\text{-}4.3, \; 40\text{-}4.3, \; 32\text{-}3.4 \text{ (7.4)} \end{aligned}",
+            r"\begin{aligned} & 18\text{-}3.4 \text{ (7.5)}, \; 36\text{-}3.4 \text{ (7.6)}; \\ & 28, 25, 12, 23, 18, 14\text{-}3.4 \text{ (9.1 to 9.6)} \end{aligned}",
+            r"\Delta\sigma_C = \Delta\sigma_{tab} \text{ moved } n_s \text{ steps in } 140, 125, 112, 100, 90, 80, 71, 63, 56, \ldots, 12",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}",
+            r"\Delta\sigma_L = \Delta\sigma_D \left( \frac{N_D}{10^8} \right)^{1/m_2}",
+        ],
+    },
+    "mechanical/A-7004": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7004-en-built-beam-fatigue",
+        "featured_case": "A-7004-V1",
+        "guidance": (
+            "Use this for girders welded from plates. The end of a cover plate and the splice of the tension "
+            "flange are the usual weak spots. Place splices where the moment changes little."
+        ),
+        "formulas_latex": [
+            r"\text{11.1 to 11.4: } \Delta\sigma_{tab} = 40, 40, 36, 32; \quad m_1 = 3.4",
+            r"\text{13.1, 13.2: } \Delta\sigma_{tab} = 23, 18; \quad m_1 = 3.4",
+            r"\text{13.3 to 13.5: } \Delta\sigma_{tab} = 32, 25, 20; \quad m_1 = 4.3",
+            r"\Delta\sigma_C = \Delta\sigma_{tab} \text{ moved } n_s \text{ steps in } 140, 125, 112, 100, 90, 80, 71, 63, 56, \ldots, 12",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}",
+            r"\Delta\sigma_L = \Delta\sigma_D \left( \frac{N_D}{10^8} \right)^{1/m_2}",
+        ],
+    },
+    "mechanical/A-7005": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7005-en-fatigue-bolted-joints",
+        "featured_case": "A-7005-V1",
+        "guidance": (
+            "Use this for the aluminium plates at the bolts. Preloaded bolts pass the force by friction, so "
+            "the full section counts. Without preload the net section counts, and the bolts can work loose."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma_{tab} = 56, \quad m_1 = m_2 = 4",
+            r"\Delta\sigma = \frac{\Delta N}{A} \text{ (preloaded)}, \quad \frac{\Delta N}{A_{net}} \text{ (not preloaded)}",
+            r"\Delta\sigma_C = \Delta\sigma_{tab} \text{ moved } n_s \text{ steps in } 140, 125, 112, 100, 90, 80, 71, 63, 56, \ldots, 12",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}",
+            r"\Delta\sigma_L = \Delta\sigma_D \left( \frac{N_D}{10^8} \right)^{1/m_2}",
+        ],
+    },
+    "mechanical/A-7006": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7006-en-fatigue-curve",
+        "featured_case": "A-7006-V1",
+        "guidance": (
+            "Use this to read the curve of a detail: how many cycles it lasts, or what stress it stands. Get "
+            "the category first. Halving the stress range of a welded detail makes it last about ten times as "
+            "long, and more beyond the knee."
+        ),
+        "formulas_latex": [
+            r"m_2 = m_1 + 2 \text{ (welded)}, \quad m_2 = m_1 \text{ (plain, bolted)}",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}, \quad \Delta\sigma_L = \Delta\sigma_D \left( \frac{N_D}{10^8} \right)^{1/m_2}",
+            r"\Delta\sigma_R = \begin{cases} \Delta\sigma_C (2 \cdot 10^6 / N)^{1/m_1} & N \le N_D \\ \Delta\sigma_D (N_D / N)^{1/m_2} & N_D < N \le 10^8 \\ \Delta\sigma_L & N > 10^8 \end{cases}",
+            r"\Delta\sigma_d = \gamma_{Ff} \gamma_{Mf} \Delta\sigma, \quad \Delta\sigma_{Rd} = \frac{\Delta\sigma_R}{\gamma_{Mf}}",
+            r"N_i = \begin{cases} 2 \cdot 10^6 (\Delta\sigma_C / \Delta\sigma_d)^{m_1} & \Delta\sigma_d \ge \Delta\sigma_D \\ N_D (\Delta\sigma_D / \Delta\sigma_d)^{m_2} & \Delta\sigma_d < \Delta\sigma_D \end{cases}",
+        ],
+    },
+    "mechanical/A-7007": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7007-en-fatigue-check",
+        "featured_case": "A-7007-V1",
+        "guidance": (
+            "Use this as the last step of a fatigue design, with the category from mechanical/A-7001 to "
+            "A-7005. If all cycles stay below the constant amplitude limit, the life has no end. A part that "
+            "nobody inspects needs the higher factor."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma_{Ed} = \gamma_{Ff} K_{gt} \Delta\sigma_E",
+            r"\Delta\sigma_R = \Delta\sigma_C \text{ (equivalent)}, \; \Delta\sigma_D \text{ (unlimited)}, \; \Delta\sigma_C \left( \frac{2 \cdot 10^6}{n} \right)^{1/m_1} \ge \Delta\sigma_D \text{ (cycles)}",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2 \cdot 10^6}{N_D} \right)^{1/m_1}",
+            r"\begin{aligned} \gamma_{Mf} = {} & 1.1, 1.2, 1.3 \text{ (safe life 1)}, \; 1.0, 1.1, 1.2 \text{ (safe life 2)}, \\ & 1.0, 1.0, 1.1 \text{ (damage tolerant)} \end{aligned}",
+            r"\Delta\sigma_{Rd} = \frac{\Delta\sigma_R}{\gamma_{Mf}}, \quad U = \frac{\Delta\sigma_{Ed}}{\Delta\sigma_{Rd}}",
+        ],
+    },
+    "mechanical/A-7009": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7009-en-fatigue-stress-ratio",
+        "featured_case": "A-7009-V1",
+        "guidance": (
+            "Use this when part of the cycle is compression, which hardly opens a crack. Near welds, residual "
+            "stress keeps the crack open anyway, so there is no bonus. Leave the bonus out when you are not "
+            "sure."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma = \sigma_{max} - \sigma_{min}",
+            r"\text{base metal: } R = \frac{\sigma_{min} + \sigma_{res}}{\sigma_{max} + \sigma_{res}}",
+            r"\text{simple joint: } R = \frac{2 \sigma_{res} - \Delta\sigma}{2 \sigma_{res} + \Delta\sigma}",
+            r"\text{base metal: } f_R = 1.2 - 0.4 R, \quad 1.0 \, (R \ge 0.5) \text{ to } 1.6 \, (R \le -1)",
+            r"\text{simple joint: } f_R = 0.9 - 0.4 R, \quad 1.0 \, (R \ge -0.25) \text{ to } 1.3 \, (R \le -1); \quad \text{complex: } 1",
+            r"\Delta\sigma_{C,R} = f_R \Delta\sigma_C",
+        ],
+    },
+    "mechanical/A-7010": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7010-en-hot-spot-reference",
+        "featured_case": "A-7010-V1",
+        "guidance": (
+            "Use this for a welded detail that no table shows. Model your detail and a similar one from the "
+            "tables in the same way, with the same mesh near the weld. The ratio of the two hot spot stresses "
+            "then gives the category."
+        ),
+        "formulas_latex": [
+            r"r_{HS} = \frac{\sigma_{HS,ref}}{\sigma_{HS}}, \quad \Delta\sigma_C = r_{HS} \Delta\sigma_{ref}",
+            r"\Delta\sigma_D = \Delta\sigma_C \left( \frac{2}{5} \right)^{1/m_1}, \quad \Delta\sigma_L = \Delta\sigma_D \left( \frac{1}{20} \right)^{1/(m_1 + 2)}",
+            r"U = \frac{\gamma_{Ff} \Delta\sigma_E \gamma_{Mf}}{\Delta\sigma_C}",
+        ],
+    },
+    "mechanical/A-7011": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7011-en-low-cycle-fatigue",
+        "featured_case": "A-7011-V1",
+        "guidance": (
+            "Use this for parts with few but heavy cycles, such as test rigs and parts loaded a few times a "
+            "day. The normal curve is too cautious there. The peak stress must still stay below the static "
+            "strength."
+        ),
+        "formulas_latex": [
+            r"m_0 = m_1 \; (R \ge 0); \quad m_r = 5, 4, 4, 4, 3, 3.3 \text{ at } R = -1 \text{ by detail}",
+            r"\frac{1}{m_0} = \frac{-R}{m_r} + \frac{1 + R}{m_1}, \quad -1 \le R \le 0",
+            r"\Delta\sigma_5 = \Delta\sigma_C \cdot 20^{1/m_1}",
+            r"N_i = 10^5 \left( \frac{\Delta\sigma_5}{\gamma_{Ff} \gamma_{Mf} \Delta\sigma} \right)^{m_0}",
+            r"\Delta\sigma_{Rd} = \frac{\Delta\sigma_5}{\gamma_{Mf}} \left( \frac{10^5}{N} \right)^{1/m_0}",
+        ],
+    },
+    "mechanical/A-7012": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7012-en-fatigue-castings",
+        "featured_case": "A-7012-V1",
+        "guidance": (
+            "Use this for cast nodes and brackets. The largest pore decides the strength, so agree on it with "
+            "the foundry and have it tested. Fine pores cost more to make."
+        ),
+        "formulas_latex": [
+            r"d_{max} = 0.2, 0.5, 0.9, 1.5, 2.0 \text{ mm: } \Delta\sigma_C = 71, 50, 40, 32, 25 \text{ (plain)}, \; m_1 = 7",
+            r"\Delta\sigma_C = 45, 40, 25, 20, 16 \text{ (at bolts)}, \; m_1 = 4",
+            r"\Delta\sigma_D = \Delta\sigma_C \text{ (plain)}, \quad \Delta\sigma_C \left( \frac{2}{5} \right)^{1/4} \text{ (at bolts)}",
+            r"\Delta\sigma_L = \Delta\sigma_C \left( \frac{1}{50} \right)^{1/m_1}, \quad \Delta\sigma_5 = \Delta\sigma_C \cdot 20^{1/m_1}",
+        ],
+    },
+    "mechanical/A-7013": {
+        "group": "aluminium-fatigue",
+        "slug": "a-7013-en-fatigue-bonded-joints",
+        "featured_case": "A-7013-V2",
+        "guidance": (
+            "Use this for glued double lap joints. A lap longer than 15 mm does not help, because the ends "
+            "carry most of the force. Glue ages in heat and moisture, so test important joints."
+        ),
+        "formulas_latex": [
+            r"L_a = \min(L, 15 \text{ mm}), \quad \Delta\tau = \frac{\Delta q}{L_a}",
+            r"\Delta\tau_C = 0.11 f_v, \quad f_v = 35, 25, 20 \text{ MPa if not given}",
+            r"\Delta\tau_{Rd} = \frac{\Delta\tau_C}{\gamma_{Mf}} \left( \frac{2 \cdot 10^6}{n} \right)^{1/6}, \quad n \le 10^8",
+            r"U = \frac{\gamma_{Ff} \Delta\tau}{\Delta\tau_{Rd}}",
+        ],
+    },
+    "mechanical/A-8001": {
+        "group": "aluminium-fire",
+        "slug": "a-8001-en-hot-strength",
+        "featured_case": "A-8001-V1",
+        "guidance": (
+            "Use this to see how fast an alloy loses strength in a fire. At 200 °C many tempered alloys have "
+            "lost a third or more, and at 350 °C almost everything is gone. Get the temperature of the metal "
+            "from mechanical/A-8101 or A-8102."
+        ),
+        "formulas_latex": [
+            r"k_o(\theta_{al}) \text{ from the tables at } 20, 100, 150, 200, 250, 300, 350, 550 \, ^\circ\text{C}",
+            r"f_{o,\theta} = k_o f_o, \quad f_{fi,d} = \frac{f_{o,\theta}}{\gamma_{M,fi}}",
+        ],
+    },
+    "mechanical/A-8002": {
+        "group": "aluminium-fire",
+        "slug": "a-8002-en-hot-modulus",
+        "featured_case": "A-8002-V1",
+        "guidance": (
+            "Use this for deflections and elastic buckling loads of hot members. Stiffness falls more slowly "
+            "than strength. At 300 °C about two thirds are left."
+        ),
+        "formulas_latex": [
+            r"E_\theta = 70, \; 69.3, \; 67.9, \; 65.1, \; 60.2 \text{ GPa at } 20, 50, 100, 150, 200 \, ^\circ\text{C}",
+            r"E_\theta = 54.6, \; 47.6, \; 37.8, \; 28, \; 0 \text{ GPa at } 250, 300, 350, 400, 550 \, ^\circ\text{C}",
+            r"k_E = \frac{E_\theta}{70000 \text{ MPa}}",
+        ],
+    },
+    "mechanical/A-8003": {
+        "group": "aluminium-fire",
+        "slug": "a-8003-en-thermal-properties",
+        "featured_case": "A-8003-V1",
+        "guidance": (
+            "Use this for a thermal model of an aluminium part, or to see how far a member grows in a fire. "
+            "Aluminium grows about twice as much as steel. It also spreads heat quickly, so a section heats "
+            "evenly."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_{th} = 0.1 \cdot 10^{-7} \theta_{al}^2 + 22.5 \cdot 10^{-6} \theta_{al} - 4.5 \cdot 10^{-4}, \quad \Delta L = \varepsilon_{th} L",
+            r"c_{al} = 0.41 \theta_{al} + 903",
+            r"\lambda_{al} = \begin{cases} 0.07 \theta_{al} + 190 & \text{3xxx, 6xxx} \\ 0.1 \theta_{al} + 140 & \text{5xxx, 7xxx} \end{cases}",
+            r"\rho_{al} = 2700 \text{ kg/m}^3, \quad a_{al} = \frac{\lambda_{al}}{c_{al} \rho_{al}}",
+        ],
+    },
+    "mechanical/A-8101": {
+        "group": "aluminium-fire",
+        "slug": "a-8101-en-bare-member-heating",
+        "featured_case": "A-8101-V1",
+        "guidance": (
+            "Use this first when a structure has no fire protection. Most bare aluminium members reach their "
+            "critical temperature within a few minutes. Stocky parts heat more slowly than thin ones."
+        ),
+        "formulas_latex": [
+            r"\Delta\theta_{al} = \frac{k_{sh}}{c_{al} \rho_{al}} \frac{A_m}{V} \dot{h}_{net} \Delta t, \quad \frac{A_m}{V} \ge 10 \text{ m}^{-1}, \; \Delta t \le 5 \text{ s}",
+            r"\dot{h}_{net} = \alpha_c (\theta_g - \theta_{al}) + \Phi \varepsilon_m \sigma_{SB} \left( (\theta_g + 273)^4 - (\theta_{al} + 273)^4 \right)",
+            r"c_{al} = 0.41 \theta_{al} + 903, \quad \rho_{al} = 2700, \quad \sigma_{SB} = 5.67 \cdot 10^{-8}",
+            r"\alpha_c = 25 \text{ W/(m}^2\text{K)}, \; 50 \text{ (hydrocarbon)}",
+        ],
+    },
+    "mechanical/A-8102": {
+        "group": "aluminium-fire",
+        "slug": "a-8102-en-insulated-member-heating",
+        "featured_case": "A-8102-V1",
+        "guidance": (
+            "Use this to choose the thickness of the fire protection. Aluminium must stay much cooler than "
+            "steel, so it needs far more insulation. Check with the maker that the boards stay fixed: the "
+            "metal below grows twice as much as steel."
+        ),
+        "formulas_latex": [
+            r"\Delta\theta_w = \frac{\lambda_p / d_p}{c_{al} \rho_{al}} \frac{A_p}{V} \frac{1}{1 + \varphi / 3} (\theta_g - \theta_{al}) \Delta t",
+            r"\Delta\theta_{al} = \Delta\theta_w - (e^{\varphi / 10} - 1) \Delta\theta_g \ge 0, \quad \Delta t \le 30 \text{ s}",
+            r"\varphi = \frac{c_p \rho_p}{c_{al} \rho_{al}} d_p \frac{A_p}{V}",
+            r"c_{al} = 0.41 \theta_{al} + 903, \quad \rho_{al} = 2700",
+        ],
+    },
+    "mechanical/A-8103": {
+        "group": "aluminium-fire",
+        "slug": "a-8103-en-section-factor",
+        "featured_case": "A-8103-V2",
+        "guidance": (
+            "Use this before the heating calculation. The factor says how much surface takes up heat for each "
+            "volume of metal. A low factor means slow heating. The flanges of an I-section shade its web, "
+            "which the shadow factor counts."
+        ),
+        "formulas_latex": [
+            r"\text{contour: } \frac{A_m}{V} = \frac{P - b_c}{A}",
+            r"\text{box: } \frac{A_m}{V} = \frac{2 (b + h)}{A} \text{ (four sides)}, \; \frac{2 h + b}{A} \text{ (three sides)}",
+            r"\text{thin: } \frac{A_m}{V} = \frac{1}{t} \text{ (closed)}, \; \frac{2}{t} \text{ (open)}",
+            r"\text{flat: } \frac{A_m}{V} = \frac{2 b + 2 t}{b t} \text{ (four sides)}, \; \frac{b + 2 t}{b t} \text{ (three sides)}",
+            r"k_{sh} = \frac{F_b}{A_m / V} \le 1, \quad \text{with } 0.9 F_b \text{ for I-sections}",
+        ],
+    },
+    "mechanical/A-8202": {
+        "group": "aluminium-fire",
+        "slug": "a-8202-en-fire-tension",
+        "featured_case": "A-8202-V1",
+        "guidance": (
+            "Use this for ties and hangers in a fire. Take the cold resistance from mechanical/A-2002 and the "
+            "temperature of the metal from a heating calculation. Loads in a fire are lower than in the "
+            "normal design."
+        ),
+        "formulas_latex": [
+            r"N_{fi,Rd} = \frac{k_o \min(N_{o,Rd} \gamma_{M1}, N_{u,Rd} \gamma_{M2})}{\gamma_{M,fi}}",
+            r"N_{fi,Rd} = \frac{f_o}{\gamma_{M,fi}} \sum A_i k_i \text{ (several temperatures)}",
+            r"k_o = k_o(\theta_{al}), \quad k_i = k_o(\theta_i)",
+            r"U = \frac{N_{fi,Ed}}{N_{fi,Rd}}",
+        ],
+    },
+    "mechanical/A-8203": {
+        "group": "aluminium-fire",
+        "slug": "a-8203-en-fire-beams",
+        "featured_case": "A-8203-V1",
+        "guidance": (
+            "Use this for beams in a fire. A floor slab on top keeps the upper flange cooler, so enter the "
+            "parts with their own temperatures. A beam that can buckle sideways needs that resistance as "
+            "well."
+        ),
+        "formulas_latex": [
+            r"M_{fi,Rd} = \frac{k_o \min(M_{c,Rd} \gamma_{M1}, M_{u,Rd} \gamma_{M2})}{\gamma_{M,fi}}",
+            r"M_{fi,Rd} = \frac{f_o}{\gamma_{M,fi}} \sum A_i z_i k_i \text{ (class 1, 2, several temperatures)}",
+            r"M_{b,fi,Rd} = \frac{k_o M_{b,Rd} \gamma_{M1}}{\gamma_{M,fi}}",
+            r"V_{fi,Rd} = \frac{k_w V_{Rd} \gamma_{M1}}{\gamma_{M,fi}}",
+            r"k_o = k_o(\theta_{al}), \quad k_i = k_o(\theta_i), \quad k_w = k_o(\theta_w)",
+        ],
+    },
+    "mechanical/A-8204": {
+        "group": "aluminium-fire",
+        "slug": "a-8204-en-fire-columns",
+        "featured_case": "A-8204-V1",
+        "guidance": (
+            "Use this for posts and struts in a fire. Hot aluminium creeps, which costs another sixth of the "
+            "buckling strength. A column that goes on through cooler storeys is held better, so its buckling "
+            "length is shorter."
+        ),
+        "formulas_latex": [
+            r"N_{b,fi,Rd} = \frac{k_o N_{b,Rd} \gamma_{M1}}{1.2 \, \gamma_{M,fi}}",
+            r"k_o = k_o(\theta_{al})",
+            r"l_{fi} = 0.5 L \text{ (intermediate storey)}, \; 0.7 L \text{ (top storey)}",
+            r"U = \frac{N_{fi,Ed}}{N_{b,fi,Rd}}",
+        ],
+    },
     "mechanical/A-8303": {
         "group": "aluminium-basis",
         "slug": "a-8303-gb-anodic-coating",
@@ -1288,6 +1645,28 @@ ALUMINIUM = {
             r"U = \max \left( r_M, r_R, \sqrt{K_{MR}}, \sqrt{K_{MV}} \right)",
         ],
     },
+    "mechanical/A-9107": {
+        "group": "aluminium-panels",
+        "slug": "a-9107-en-sheeting-fasteners",
+        "featured_case": "A-9107-V1",
+        "guidance": (
+            "Use this for cladding and roofing sheets on purlins. Wind suction pulls the sheet over the screw "
+            "head or the screw out of the purlin, so check both. Larger washers and more screws help most."
+        ),
+        "formulas_latex": [
+            r"F_{b,Rd} = \frac{2.5 f_m \sqrt{t^3 d}}{\gamma_{M3}} \le F_{b2} \; (t_s = t), \quad \text{linear up to } t_s = 2.5 t",
+            r"F_{b2} = \frac{1.5 f_m t d}{\gamma_{M3}} = F_{b,Rd} \; (t_s \ge 2.5 t \text{ or timber})",
+            r"F_{net,Rd} = \frac{A_{net} f_u}{\gamma_{M3}}",
+            r"\text{screw: } F_{v,Rd} = \frac{380 A_s}{\gamma_{M3}}, \quad F_{t,Rd} = \frac{560 A_s}{\gamma_{M3}}",
+            r"\text{rivet: } F_{v,Rd} = \frac{38 d^2}{\gamma_{M3}}, \quad F_{t,Rd} = \frac{47 d^2}{\gamma_{M3}}",
+            r"F_{p,Rd} = \begin{cases} 6.1 \alpha_L \alpha_E \alpha_M t f_u \sqrt{d_w / 22} / \gamma_{M3} & \text{screw} \\ 2.35 \alpha_E t f_o / \gamma_{M3} & \text{rivet} \end{cases}",
+            r"\alpha_L = 1 \; (f_u < 215 \text{ MPa or } L < 1.5 \text{ m}), \; 1.25 - \frac{L}{6} \text{ up to } 4.5 \text{ m}, \; 0.5",
+            r"\text{screw: } F_{o,Rd} = \frac{0.95 f_{u,s} \sqrt{t_s^3 d}}{\gamma_{M3}}",
+            r"\text{rivet: } F_{o,Rd} = \frac{0.47 \, t_s d f_{o,s}}{\gamma_{M3}} \text{ (steel)}, \; \frac{0.20 \, t_s d f_{o,s}}{\gamma_{M3}} \text{ (aluminium)}",
+            r"U_1 = \frac{F_{t,Ed}}{\min(F_{p,Rd}, F_{o,Rd})} + \frac{F_{v,Ed}}{\min(F_{b,Rd}, F_{net,Rd})}",
+            r"U = \max \left( U_1, \frac{F_{v,Ed}}{F_{v,Rd}}, \frac{F_{t,Ed}}{F_{t,Rd}} \right)",
+        ],
+    },
     "mechanical/A-9305": {
         "group": "aluminium-members",
         "slug": "a-9305-gb-grid-shell-lengths",
@@ -1317,11 +1696,17 @@ ALUMINIUM_SYMBOLS = {
     "A_nv": r"A_{nv}",
     "A_pe": r"A_{pe}",
     "B_p,Rd": r"B_{p,Rd}",
+    "E_θ": r"E_{\theta}",
     "F_Ed": r"F_{Ed}",
     "F_Rd": r"F_{Rd}",
     "F_b,Rd": r"F_{b,Rd}",
     "F_cr": r"F_{cr}",
+    "F_net,Rd": r"F_{net,Rd}",
+    "F_o,Rd": r"F_{o,Rd}",
+    "F_p,Rd": r"F_{p,Rd}",
+    "F_t,Ed": r"F_{t,Ed}",
     "F_t,Rd": r"F_{t,Rd}",
+    "F_v,Ed": r"F_{v,Ed}",
     "F_v,Rd": r"F_{v,Rd}",
     "I_eff": r"I_{eff}",
     "I_gr": r"I_{gr}",
@@ -1329,6 +1714,7 @@ ALUMINIUM_SYMBOLS = {
     "I_ω": r"I_{\omega}",
     "K_MR": r"K_{MR}",
     "K_MV": r"K_{MV}",
+    "K_gt": r"K_{gt}",
     "K_yz": r"K_{yz}",
     "L_cr": r"L_{cr}",
     "L_eff": r"L_{eff}",
@@ -1342,8 +1728,12 @@ ALUMINIUM_SYMBOLS = {
     "M_Rd": r"M_{Rd}",
     "M_Rx": r"M_{Rx}",
     "M_b,Rd": r"M_{b,Rd}",
+    "M_b,fi,Rd": r"M_{b,fi,Rd}",
+    "M_c,Rd": r"M_{c,Rd}",
     "M_cr": r"M_{cr}",
     "M_eq": r"M_{eq}",
+    "M_fi,Ed": r"M_{fi,Ed}",
+    "M_fi,Rd": r"M_{fi,Rd}",
     "M_mF": r"M_{mF}",
     "M_max": r"M_{max}",
     "M_mq": r"M_{mq}",
@@ -1360,10 +1750,13 @@ ALUMINIUM_SYMBOLS = {
     "N_Rd": r"N_{Rd}",
     "N_Rr": r"N_{Rr}",
     "N_b,Rd": r"N_{b,Rd}",
+    "N_b,fi,Rd": r"N_{b,fi,Rd}",
     "N_c,Rd": r"N_{c,Rd}",
     "N_cb": r"N_{cb}",
     "N_cr": r"N_{cr}",
     "N_eff": r"N_{eff}",
+    "N_fi,Ed": r"N_{fi,Ed}",
+    "N_fi,Rd": r"N_{fi,Rd}",
     "N_o,Rd": r"N_{o,Rd}",
     "N_t,Rd": r"N_{t,Rd}",
     "N_tb": r"N_{tb}",
@@ -1378,6 +1771,8 @@ ALUMINIUM_SYMBOLS = {
     "V_Ed": r"V_{Ed}",
     "V_Rd": r"V_{Rd}",
     "V_eff,Rd": r"V_{eff,Rd}",
+    "V_fi,Ed": r"V_{fi,Ed}",
+    "V_fi,Rd": r"V_{fi,Rd}",
     "W_1ex": r"W_{1ex}",
     "W_2ex": r"W_{2ex}",
     "W_eff": r"W_{eff}",
@@ -1390,10 +1785,13 @@ ALUMINIUM_SYMBOLS = {
     "W_pl,h": r"W_{pl,h}",
     "W_x1": r"W_{x1}",
     "W_x2": r"W_{x2}",
+    "a_al": r"a_{al}",
     "a_req": r"a_{req}",
     "b_haz": r"b_{haz}",
     "b_min": r"b_{min}",
+    "c_al": r"c_{al}",
     "d_max": r"d_{max}",
+    "d_pore": r"d_{pore}",
     "e_1,max": r"e_{1,max}",
     "e_1,min": r"e_{1,min}",
     "e_1min": r"e_{1min}",
@@ -1406,14 +1804,18 @@ ALUMINIUM_SYMBOLS = {
     "f_02": r"f_{0.2}",
     "f_02haz": r"f_{0.2,haz}",
     "f_cb": r"f_{cb}",
+    "f_fi,d": r"f_{fi,d}",
     "f_fw": r"f_{fw}",
     "f_o,V": r"f_{o,V}",
     "f_o,haz": r"f_{o,haz}",
+    "f_o,s": r"f_{o,s}",
+    "f_o,θ": r"f_{o,\theta}",
     "f_of": r"f_{of}",
     "f_ow": r"f_{ow}",
     "f_tb": r"f_{tb}",
     "f_tw": r"f_{tw}",
     "f_u,haz": r"f_{u,haz}",
+    "f_u,s": r"f_{u,s}",
     "f_ub": r"f_{ub}",
     "f_ud": r"f_{ud}",
     "f_uhaz": r"f_{u,haz}",
@@ -1430,9 +1832,11 @@ ALUMINIUM_SYMBOLS = {
     "h_req": r"h_{req}",
     "i_II": r"i_{II}",
     "i_min": r"i_{min}",
+    "k_sh": r"k_{sh}",
     "l_0u": r"l_{0u}",
     "l_0x": r"l_{0x}",
     "l_0y": r"l_{0y}",
+    "l_fi": r"l_{fi}",
     "l_max": r"l_{max}",
     "l_wmax": r"l_{wmax}",
     "l_wmin": r"l_{wmin}",
@@ -1444,6 +1848,7 @@ ALUMINIUM_SYMBOLS = {
     "p_2,max": r"p_{2,max}",
     "p_2,min": r"p_{2,min}",
     "q_re": r"q_{re}",
+    "r_HS": r"r_{HS}",
     "r_lim": r"r_{lim}",
     "r_μ": r"r_{\mu}",
     "r_σ": r"r_{\sigma}",
@@ -1452,6 +1857,7 @@ ALUMINIUM_SYMBOLS = {
     "s_am": r"s_{am}",
     "s_lm": r"s_{lm}",
     "s_min": r"s_{min}",
+    "t_cr": r"t_{cr}",
     "t_eff": r"t_{eff}",
     "t_eff,haz": r"t_{eff,haz}",
     "t_ehaz": r"t_{e,haz}",
@@ -1462,14 +1868,36 @@ ALUMINIUM_SYMBOLS = {
     "y_max": r"y_{max}",
     "y_min": r"y_{min}",
     "ΔA": r"\Delta A",
+    "ΔL": r"\Delta L",
+    "ΔN": r"\Delta N",
     "Δ_f": r"\Delta_f",
+    "Δq": r"\Delta q",
+    "Δt": r"\Delta t",
     "Δu": r"\Delta u",
     "Δy": r"\Delta y",
+    "Δσ": r"\Delta \sigma",
+    "Δσ_5": r"\Delta \sigma_5",
+    "Δσ_C": r"\Delta \sigma_C",
+    "Δσ_C,R": r"\Delta \sigma_{C,R}",
+    "Δσ_D": r"\Delta \sigma_D",
+    "Δσ_E": r"\Delta \sigma_E",
+    "Δσ_Ed": r"\Delta \sigma_{Ed}",
+    "Δσ_L": r"\Delta \sigma_L",
+    "Δσ_R": r"\Delta \sigma_R",
+    "Δσ_Rd": r"\Delta \sigma_{Rd}",
+    "Δσ_ref": r"\Delta \sigma_{ref}",
+    "Δσ_tab": r"\Delta \sigma_{tab}",
+    "Δτ": r"\Delta \tau",
+    "Δτ_C": r"\Delta \tau_C",
+    "Δτ_D": r"\Delta \tau_D",
+    "Δτ_L": r"\Delta \tau_L",
+    "Δτ_Rd": r"\Delta \tau_{Rd}",
     "ΣH": r"\Sigma H",
     "ΣN": r"\Sigma N",
     "ΣN_0": r"\Sigma N_0",
     "ΣN_b": r"\Sigma N_b",
     "Σd": r"\Sigma d",
+    "Φ": r"\Phi",
     "α": r"\alpha",
     "α_2": r"\alpha_2",
     "α_T": r"\alpha_T",
@@ -1489,9 +1917,13 @@ ALUMINIUM_SYMBOLS = {
     "β_p": r"\beta_p",
     "β_w": r"\beta_w",
     "β_y": r"\beta_y",
+    "γ_Ff": r"\gamma_{Ff}",
     "γ_M": r"\gamma_M",
+    "γ_M,fi": r"\gamma_{M,fi}",
     "γ_M1": r"\gamma_{M1}",
     "γ_M2": r"\gamma_{M2}",
+    "γ_M3": r"\gamma_{M3}",
+    "γ_Mf": r"\gamma_{Mf}",
     "γ_Mw": r"\gamma_{Mw}",
     "γ_NA": r"\gamma_{NA}",
     "γ_c": r"\gamma_c",
@@ -1501,8 +1933,10 @@ ALUMINIUM_SYMBOLS = {
     "γ_y": r"\gamma_y",
     "ε": r"\varepsilon",
     "ε_0x": r"\varepsilon_{0x}",
+    "ε_m": r"\varepsilon_m",
     "ε_o": r"\varepsilon_o",
     "ε_p": r"\varepsilon_p",
+    "ε_th": r"\varepsilon_{th}",
     "ζ_g": r"\zeta_g",
     "η": r"\eta",
     "η_0": r"\eta_0",
@@ -1516,6 +1950,13 @@ ALUMINIUM_SYMBOLS = {
     "η_hy": r"\eta_{hy}",
     "η_s": r"\eta_s",
     "θ": r"\theta",
+    "θ_0": r"\theta_0",
+    "θ_al": r"\theta_{al}",
+    "θ_cr": r"\theta_{cr}",
+    "θ_g": r"\theta_g",
+    "θ_i": r"\theta_i",
+    "θ_max": r"\theta_{max}",
+    "θ_w": r"\theta_w",
     "κ": r"\kappa",
     "κ_N": r"\kappa_N",
     "κ_wt": r"\kappa_{wt}",
@@ -1523,6 +1964,7 @@ ALUMINIUM_SYMBOLS = {
     "λ_F": r"\lambda_F",
     "λ_LT": r"\lambda_{LT}",
     "λ_T": r"\lambda_T",
+    "λ_al": r"\lambda_{al}",
     "λ_b": r"\lambda_b",
     "λ_lim": r"\lambda_{lim}",
     "λ_p": r"\lambda_p",
@@ -1540,16 +1982,20 @@ ALUMINIUM_SYMBOLS = {
     "ξ_zc": r"\xi_{zc}",
     "ρ": r"\rho",
     "ρ_A": r"\rho_A",
+    "ρ_al": r"\rho_{al}",
     "ρ_c": r"\rho_c",
     "ρ_e": r"\rho_e",
     "ρ_haz": r"\rho_{haz}",
     "ρ_o": r"\rho_o",
+    "ρ_p": r"\rho_p",
     "ρ_r": r"\rho_r",
     "ρ_s": r"\rho_s",
     "ρ_u": r"\rho_u",
     "ρ_w": r"\rho_w",
     "σ": r"\sigma",
     "σ_Ed": r"\sigma_{Ed}",
+    "σ_HS": r"\sigma_{HS}",
+    "σ_HS,ref": r"\sigma_{HS,ref}",
     "σ_b": r"\sigma_b",
     "σ_c": r"\sigma_c",
     "σ_cr": r"\sigma_{cr}",
@@ -1562,6 +2008,7 @@ ALUMINIUM_SYMBOLS = {
     "σ_min": r"\sigma_{min}",
     "σ_n": r"\sigma_n",
     "σ_num": r"\sigma_{num}",
+    "σ_res": r"\sigma_{res}",
     "σ_t": r"\sigma_t",
     "σ_v": r"\sigma_v",
     "σ_x": r"\sigma_x",

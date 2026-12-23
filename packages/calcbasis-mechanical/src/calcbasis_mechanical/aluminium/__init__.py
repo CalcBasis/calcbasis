@@ -1,6 +1,6 @@
 """Aluminium structures (IDs A-1xxx to A-9xxx)."""
 
-from . import (  # noqa: F401
+from . import (  # noqa: F401  (import registers the calculations)
     a1001_design_strength,
     a1002_deflection_limit,
     a1003_slenderness_limit,
@@ -69,6 +69,27 @@ from . import (  # noqa: F401
     a6405_en_butt_weld,
     a6406_en_fillet_weld,
     a6407_en_weld_haz,
+    a7001_fatigue_plain,
+    a7002_fatigue_attachments,
+    a7003_fatigue_joints,
+    a7004_fatigue_built_up,
+    a7005_fatigue_bolted,
+    a7006_fatigue_curve,
+    a7007_fatigue_check,
+    a7009_fatigue_mean_stress,
+    a7010_fatigue_hot_spot,
+    a7011_fatigue_low_cycle,
+    a7012_fatigue_castings,
+    a7013_fatigue_bonded,
+    a8001_fire_strength,
+    a8002_fire_modulus,
+    a8003_fire_thermal,
+    a8101_fire_bare,
+    a8102_fire_protected,
+    a8103_fire_section_factor,
+    a8202_fire_tension,
+    a8203_fire_beam,
+    a8204_fire_column,
     a8303_anodizing,
     a9001_panel_flange,
     a9002_panel_strength,
@@ -76,5 +97,6 @@ from . import (  # noqa: F401
     a9004_panel_crushing,
     a9005_panel_clip,
     a9006_panel_interaction,
+    a9107_sheet_fasteners,
     a9305_grid_shell_length,
 )

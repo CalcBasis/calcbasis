@@ -309,3 +309,33 @@ def test_the_shear_reduction_has_no_step_at_half_the_resistance():
     at, above, full = (out("A-3403", shear=q(v, "kN"), **beam)["reduced_resistance"] for v in (50.0, 50.1, 100.0))
     assert above == pytest.approx(at, rel=1e-4)
     assert full == pytest.approx(42.0)
+
+
+def test_a_joint_that_is_checked_at_its_own_life_is_fully_used():
+    curve = {"category": q(36.0, "MPa"), "slope": q(3.4, "1"), "curve_type": "welded"}
+    stress = q(40.0, "MPa")
+    life = out("A-7006", stress_range=stress, gamma_mf=q(1.2, "1"), **curve)["life"]
+    check = {"approach": "safe_life_1", "consequence_class": "CC2", "check": "cycles"}
+    use = out("A-7007", stress_range=stress, cycles=q(life, "1"), **check, **curve)["utilization"]
+    assert use == pytest.approx(1.0)
+
+
+def test_the_low_cycle_curve_meets_the_normal_curve():
+    curve = {"category": q(36.0, "MPa"), "slope": q(3.4, "1"), "gamma_mf": q(1.0, "1"), "cycles": q(1.0e5, "1")}
+    normal = out("A-7006", curve_type="welded", **curve)["design_strength"]
+    for ratio in (-1.0, -0.5, 0.0):
+        few = out("A-7011", detail="7.6_or_9.1_to_9.4_welded", stress_ratio=q(ratio, "1"), **curve)
+        assert few["design_strength"] == pytest.approx(normal)
+
+
+def test_insulation_and_stocky_sections_slow_the_heating():
+    fire = {"curve": "standard", "duration": q(6.0, "min")}
+    thin, stocky = (out("A-8101", section_factor=q(f, "1/m"), **fire)["metal_temperature"] for f in (120.0, 60.0))
+    board = {
+        "protection_thickness": q(20.0, "mm"),
+        "protection_conductivity": q(0.12, "W/(m*K)"),
+        "protection_specific_heat": q(1000.0, "J/(kg*K)"),
+        "protection_density": q(300.0, "kg/m**3"),
+    }
+    covered = out("A-8102", section_factor=q(120.0, "1/m"), **board, **fire)["metal_temperature"]
+    assert covered < stocky < thin

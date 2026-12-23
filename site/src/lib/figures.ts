@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
@@ -227,6 +227,66 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { leg: 'g', N: 'N_Ed' },
     caption: 'The soft metal can break through the plate at the weld toe or along the leg of the weld.',
   },
+  'mechanical/A-7001': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'On logarithmic axes the curve is a straight line. Plain members have the same slope on both sides of the limit, so there the bend disappears.',
+  },
+  'mechanical/A-7002': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'The category is the stress range that the detail stands for two million cycles. Beyond the limit the curve is flatter.',
+  },
+  'mechanical/A-7003': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'The category is the stress range that the joint stands for two million cycles. Beyond the limit the curve is flatter.',
+  },
+  'mechanical/A-7004': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1', m2: 'm_2' },
+    caption: 'The category is the stress range that the flange stands for two million cycles. Beyond the limit the curve is flatter.',
+  },
+  'mechanical/A-7005': {
+    figure: 'lap-shear', title: 'Plates at the bolt',
+    labels: { F: 'Δ N' },
+    caption: 'The force in the plates goes up and down. With preload it passes by friction, without preload through the bolt. The sketch shows one lap.',
+  },
+  'mechanical/A-7006': {
+    figure: 'alu-sn', title: 'Fatigue strength curve',
+    labels: { C: 'Δσ_C', D: 'Δσ_D', L: 'Δσ_L', m1: 'm_1' },
+    caption: 'Read from the stress range to the number of cycles, or back. Below the cut-off limit a cycle does no damage.',
+  },
+  'mechanical/A-7013': {
+    figure: 'bonded-lap', title: 'Glued lap joint',
+    labels: { F: 'Δ q', l: 'L', t: 't' },
+    caption: 'The glue at the ends of the lap carries most of the force. The sketch shows one lap and a scarf joint. This check is for plates glued on both sides, taken one bond line at a time.',
+  },
+  'mechanical/A-8001': {
+    figure: 'alu-hot-strength', title: 'Strength over the temperature',
+    labels: { f: 'f_o', h: 'f_o,θ', T: 'θ_al' },
+    caption: 'Up to about 100 °C little changes. Then the strength falls quickly, and at 550 °C nothing is left.',
+  },
+  'mechanical/A-8101': {
+    figure: 'alu-fire-heating', title: 'Fire and metal',
+    labels: { g: 'θ_g', a: 'θ_al', cr: 'θ_cr', tcr: 't_cr', t: 't' },
+    caption: 'The metal follows the hot gas. The time to the critical temperature is the fire resistance.',
+  },
+  'mechanical/A-8102': {
+    figure: 'alu-fire-heating', title: 'Fire and insulated metal',
+    labels: { g: 'θ_g', a: 'θ_al', cr: 'θ_cr', tcr: 't_cr', t: 't' },
+    caption: 'The protection slows the heat down. The time to the critical temperature is the fire resistance.',
+  },
+  'mechanical/A-8103': {
+    figure: 'alu-fire-section', title: 'Outline and box',
+    labels: { b: 'b', h: 'h' },
+    caption: 'The fire heats the whole outline of a bare section. The dashed box is the surface of a casing, and also the part of the outline that the fire can see.',
+  },
+  'mechanical/A-8204': {
+    figure: 'column-buckling', title: 'Column in a fire',
+    labels: { N: 'N_fi,Ed' },
+    caption: 'The hot column bows sideways under a lower force than the cold one.',
+  },
   'mechanical/A-9001': {
     figure: 'alu-ribs', title: 'Lip and rib of a flange',
     labels: { b: 'b', t: 't', c: 'c' },
@@ -251,6 +311,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'alu-clip', title: 'Clip of a standing seam roof',
     labels: { t1: 't_1', t2: 't_2', H: 'H', Ls: 'L_s' },
     caption: 'On the left the clip seen along the seam, on the right from the side.',
+  },
+  'mechanical/A-9107': {
+    figure: 'alu-sheet-screw', title: 'Screw through the sheet',
+    labels: { Ft: 'F_t,Ed', Fv: 'F_v,Ed', t: 't', ts: 't_s', dw: 'd_w', d: 'd' },
+    caption: 'Wind suction lifts the sheet. It can tear over the washer, or the screw can come out of the support.',
   },
   'mechanical/D-1001': {
     figure: 'humidity-chart', title: 'State of humid air',

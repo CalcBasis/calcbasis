@@ -1,0 +1,99 @@
+calculation: mechanical/A-8003
+cases:
+- id: A-8003-V1
+  title: 6xxx alloy at 200 °C
+  kind: hand_calculation
+  source: 0.0004 + 0.0045 − 0.00045 = 0.00445; 82 + 903; 14 + 190; 5 m grow by 22.25 mm.
+  inputs:
+    temperature:
+      value: 200.0
+      unit: degC
+    alloy_series: 3xxx_6xxx
+    length:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      thermal_strain:
+        value: 0.00445
+        unit: '1'
+        rel_tol: 1.0e-06
+      elongation:
+        value: 22.25
+        unit: mm
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 985.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 204.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      density:
+        value: 2700.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      diffusivity:
+        value: 76.7061478
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: A-8003-V2
+  title: 5xxx alloy at 300 °C
+  kind: hand_calculation
+  source: 0.0009 + 0.00675 − 0.00045 = 0.0072; 30 + 140 = 170.
+  inputs:
+    temperature:
+      value: 300.0
+      unit: degC
+    alloy_series: 5xxx_7xxx
+  expect:
+    no_warnings: true
+    results:
+      thermal_strain:
+        value: 0.0072
+        unit: '1'
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 170.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 1026.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+- id: A-8003-B1
+  title: End of the data
+  kind: boundary
+  source: EN 1999-1-2:2007, figures 3 to 5 end at 500 °C.
+  inputs:
+    temperature:
+      value: 500.0
+      unit: degC
+    alloy_series: 5xxx_7xxx
+  expect:
+    no_warnings: true
+    results:
+      thermal_strain:
+        value: 0.0133
+        unit: '1'
+        rel_tol: 1.0e-06
+      specific_heat:
+        value: 1108.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      conductivity:
+        value: 190.0
+        unit: W/(m*K)
+        rel_tol: 1.0e-06
+- id: A-8003-R1
+  title: Above 500 °C
+  kind: reject
+  source: No data.
+  inputs:
+    temperature:
+      value: 520.0
+      unit: degC
+    alloy_series: 5xxx_7xxx
+  expect_error: out_of_scope
