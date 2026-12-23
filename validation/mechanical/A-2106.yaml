@@ -1,0 +1,187 @@
+calculation: mechanical/A-2106
+cases:
+- id: A-2106-V1
+  title: Web member with gussets
+  kind: published
+  source: 'GB 50429-2007, table 4.5.1: 0.8·l in the plane, l out of it, 0.9·l about the oblique axis.'
+  inputs:
+    member: other_web
+    length:
+      value: 2.0
+      unit: m
+    gusset: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 1.6
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      oblique_length:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-2106-V2
+  title: Chord held at every second joint
+  kind: hand_calculation
+  source: 0.75 + 0.25·60/100 = 0.9 of 4 m.
+  inputs:
+    member: chord
+    length:
+      value: 2.0
+      unit: m
+    gusset: 'no'
+    side_support_spacing:
+      value: 4.0
+      unit: m
+    larger_compression:
+      value: 100.0
+      unit: kN
+    other_force:
+      value: 60.0
+      unit: kN
+    radius_in_plane:
+      value: 25.0
+      unit: mm
+    radius_out_of_plane:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      force_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_in_plane:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_out_of_plane:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2106-V3
+  title: Post of a K panel
+  kind: hand_calculation
+  source: '100 kN compression in one half, 40 kN tension in the other: 0.75 − 0.10 = 0.65.'
+  inputs:
+    member: through_web
+    length:
+      value: 1.5
+      unit: m
+    gusset: 'no'
+    side_support_spacing:
+      value: 3.0
+      unit: m
+    larger_compression:
+      value: 100.0
+      unit: kN
+    other_force:
+      value: -40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 1.95
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-2106-V4
+  title: Diagonal at the support
+  kind: published
+  source: 'GB 50429-2007, table 4.5.1: l in all directions.'
+  inputs:
+    member: support_web
+    length:
+      value: 2.0
+      unit: m
+    gusset: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      in_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      oblique_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-2106-B1
+  title: Lower limit of the factor
+  kind: boundary
+  source: N_2 = −N_1 gives just 0.5; more tension does not lower it.
+  inputs:
+    member: chord
+    length:
+      value: 2.0
+      unit: m
+    gusset: 'no'
+    side_support_spacing:
+      value: 4.0
+      unit: m
+    larger_compression:
+      value: 100.0
+      unit: kN
+    other_force:
+      value: -150.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      force_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      out_of_plane_length:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: A-2106-R1
+  title: Chord without its side supports
+  kind: reject
+  source: side_support_spacing is missing.
+  inputs:
+    member: chord
+    length:
+      value: 2.0
+      unit: m
+    gusset: 'no'
+  expect_error: missing_input
+- id: A-2106-R2
+  title: Two forces, supports three panels apart
+  kind: reject
+  source: The rule needs two panels.
+  inputs:
+    member: chord
+    length:
+      value: 2.0
+      unit: m
+    gusset: 'no'
+    side_support_spacing:
+      value: 6.0
+      unit: m
+    larger_compression:
+      value: 100.0
+      unit: kN
+    other_force:
+      value: 60.0
+      unit: kN
+  expect_error: invalid_value

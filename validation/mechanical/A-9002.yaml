@@ -1,0 +1,229 @@
+calculation: mechanical/A-9002
+cases:
+- id: A-9002-V1
+  title: One span of 1.2 m, pitch 400 mm
+  kind: hand_calculation
+  source: q_re = 0.5·1/0.4 = 1.25 kN/m; 0.5·1.2/4 = 0.15 kN·m and 0.04·0.4·1.2²/8.
+  inputs:
+    spans: one
+    span:
+      value: 1.2
+      unit: m
+    pitch:
+      value: 400.0
+      unit: mm
+    design_load:
+      value: 2.0
+      unit: kPa
+    self_weight:
+      value: 0.04
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN
+    modulus_span:
+      value: 3000.0
+      unit: mm**3
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_line_load:
+        value: 1.25
+        unit: kN/m
+        rel_tol: 1.0e-06
+      span_moment_even:
+        value: 0.144
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment_point:
+        value: 0.15288
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_resistance:
+        value: 0.39
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.392
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9002-V2
+  title: 2 spans of 1.5 m
+  kind: hand_calculation
+  source: Moments from a stiffness solution of the continuous beam.
+  inputs:
+    spans: two
+    span:
+      value: 1.5
+      unit: m
+    pitch:
+      value: 400.0
+      unit: mm
+    design_load:
+      value: 3.0
+      unit: kPa
+    self_weight:
+      value: 0.04
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN
+    modulus_span:
+      value: 3000.0
+      unit: mm**3
+    design_strength:
+      value: 130.0
+      unit: MPa
+    modulus_support:
+      value: 2500.0
+      unit: mm**3
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      span_moment_even:
+        value: 0.18984375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment_even:
+        value: 0.3375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_moment_point:
+        value: 0.154875
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment_point:
+        value: 0.0748125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_resistance:
+        value: 0.325
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.03846154
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: A-9002-V3
+  title: 3 spans of 1.5 m
+  kind: hand_calculation
+  source: Moments from a stiffness solution of the continuous beam.
+  inputs:
+    spans: three
+    span:
+      value: 1.5
+      unit: m
+    pitch:
+      value: 400.0
+      unit: mm
+    design_load:
+      value: 3.0
+      unit: kPa
+    self_weight:
+      value: 0.04
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN
+    modulus_span:
+      value: 3000.0
+      unit: mm**3
+    design_strength:
+      value: 130.0
+      unit: MPa
+    modulus_support:
+      value: 2500.0
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      span_moment_even:
+        value: 0.216
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment_even:
+        value: 0.27
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_moment_point:
+        value: 0.15288
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment_point:
+        value: 0.0786
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_resistance:
+        value: 0.325
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.830769231
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: A-9002-B1
+  title: Panel fully used
+  kind: boundary
+  source: 8·0.39/(0.4·1.44) = 5.4167 kPa.
+  inputs:
+    spans: one
+    span:
+      value: 1.2
+      unit: m
+    pitch:
+      value: 400.0
+      unit: mm
+    design_load:
+      value: 5.41666666667
+      unit: kPa
+    self_weight:
+      value: 0.04
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN
+    modulus_span:
+      value: 3000.0
+      unit: mm**3
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9002-R1
+  title: Two spans without the support modulus
+  kind: reject
+  source: modulus_support is missing.
+  inputs:
+    spans: two
+    span:
+      value: 1.5
+      unit: m
+    pitch:
+      value: 400.0
+      unit: mm
+    design_load:
+      value: 3.0
+      unit: kPa
+    self_weight:
+      value: 0.04
+      unit: kPa
+    point_load:
+      value: 1.0
+      unit: kN
+    modulus_span:
+      value: 3000.0
+      unit: mm**3
+    design_strength:
+      value: 130.0
+      unit: MPa
+  expect_error: missing_input

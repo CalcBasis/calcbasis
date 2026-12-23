@@ -1,0 +1,197 @@
+calculation: mechanical/A-9005
+cases:
+- id: A-9005-V1
+  title: Clip 100 mm high under pressure
+  kind: hand_calculation
+  source: 'Web 3 to 5 mm, 60 mm long: λ = 100·√12/4 = 86.6; φ from the root of the Perry equation.'
+  inputs:
+    direction: pressure
+    reaction:
+      value: 10.0
+      unit: kN
+    least_thickness:
+      value: 3.0
+      unit: mm
+    largest_thickness:
+      value: 5.0
+      unit: mm
+    clip_height:
+      value: 100.0
+      unit: mm
+    clip_length:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_resistance:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 86.6025404
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_factor:
+        value: 0.328768648
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 15.7808951
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.633677617
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9005-V2
+  title: Wind lifts the roof
+  kind: hand_calculation
+  source: 3·60·200 = 36 kN; no buckling.
+  inputs:
+    direction: lift
+    reaction:
+      value: 9.0
+      unit: kN
+    least_thickness:
+      value: 3.0
+      unit: mm
+    largest_thickness:
+      value: 5.0
+      unit: mm
+    clip_height:
+      value: 100.0
+      unit: mm
+    clip_length:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9005-V3
+  title: Head not held
+  kind: hand_calculation
+  source: μ = 2.
+  inputs:
+    direction: pressure
+    reaction:
+      value: 15.0
+      unit: kN
+    least_thickness:
+      value: 3.0
+      unit: mm
+    largest_thickness:
+      value: 5.0
+      unit: mm
+    clip_height:
+      value: 100.0
+      unit: mm
+    clip_length:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+    length_factor: 2.0
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      effective_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      buckling_resistance:
+        value: 4.32501635
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-9005-B1
+  title: Thinnest section fully used
+  kind: boundary
+  source: 36 kN.
+  inputs:
+    direction: lift
+    reaction:
+      value: 36.0
+      unit: kN
+    least_thickness:
+      value: 3.0
+      unit: mm
+    largest_thickness:
+      value: 5.0
+      unit: mm
+    clip_height:
+      value: 100.0
+      unit: mm
+    clip_length:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9005-R1
+  title: Thicknesses swapped
+  kind: reject
+  source: 5 and 3 mm.
+  inputs:
+    direction: lift
+    reaction:
+      value: 9.0
+      unit: kN
+    least_thickness:
+      value: 5.0
+      unit: mm
+    largest_thickness:
+      value: 3.0
+      unit: mm
+    clip_height:
+      value: 100.0
+      unit: mm
+    clip_length:
+      value: 60.0
+      unit: mm
+    hardening: weak
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    design_strength:
+      value: 200.0
+      unit: MPa
+  expect_error: invalid_value

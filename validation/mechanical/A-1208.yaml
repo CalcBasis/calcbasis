@@ -1,0 +1,269 @@
+calculation: mechanical/A-1208
+cases:
+- id: A-1208-V1
+  title: I-section, webs softened at both flanges
+  kind: hand_calculation
+  source: Direct sum over five rectangles with a web of 3 mm instead of 6 mm over 30 mm at each flange.
+  inputs:
+    area:
+      value: 3080
+      unit: mm**2
+    inertia:
+      value: 20982666.6667
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+    centroid_height:
+      value: 100.0
+      unit: mm
+    haz_factor: 0.5
+    zones:
+    - zone_width:
+        value: 6.0
+        unit: mm
+      zone_height:
+        value: 30.0
+        unit: mm
+      zone_level:
+        value: 25.0
+        unit: mm
+    - zone_width:
+        value: 6.0
+        unit: mm
+      zone_height:
+        value: 30.0
+        unit: mm
+      zone_level:
+        value: 175.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 2900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 19956666.7
+        unit: mm**4
+        rel_tol: 1.0e-06
+      modulus_top:
+        value: 199566.667
+        unit: mm**3
+        rel_tol: 1.0e-06
+      effective_centroid:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      haz_area:
+        value: 360.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-1208-V2
+  title: Weld at the lower flange only
+  kind: hand_calculation
+  source: Direct sum over four rectangles; the centroid moves up.
+  inputs:
+    area:
+      value: 3080
+      unit: mm**2
+    inertia:
+      value: 20982666.6667
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+    centroid_height:
+      value: 100.0
+      unit: mm
+    haz_factor: 0.5
+    zones:
+    - zone_width:
+        value: 6.0
+        unit: mm
+      zone_height:
+        value: 30.0
+        unit: mm
+      zone_level:
+        value: 25.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 2990.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 20454428.4
+        unit: mm**4
+        rel_tol: 1.0e-06
+      effective_centroid:
+        value: 102.257525
+        unit: mm
+        rel_tol: 1.0e-06
+      centroid_shift:
+        value: 2.25752508
+        unit: mm
+        rel_tol: 1.0e-06
+      modulus_top:
+        value: 209268.574
+        unit: mm**3
+        rel_tol: 1.0e-06
+      modulus_bottom:
+        value: 200028.588
+        unit: mm**3
+        rel_tol: 1.0e-06
+      effective_radius:
+        value: 82.7100111
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-1208-V3
+  title: Plate on edge, soft over its full depth
+  kind: hand_calculation
+  source: 'Everything scales with ρ_haz: 0.5·10·100 = 500 mm² and 0.5·10·100³/12 mm⁴.'
+  inputs:
+    area:
+      value: 1000.0
+      unit: mm**2
+    inertia:
+      value: 833333.333333
+      unit: mm**4
+    depth:
+      value: 100.0
+      unit: mm
+    centroid_height:
+      value: 50.0
+      unit: mm
+    haz_factor: 0.5
+    zones:
+    - zone_width:
+        value: 10.0
+        unit: mm
+      zone_height:
+        value: 100.0
+        unit: mm
+      zone_level:
+        value: 50.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 416666.667
+        unit: mm**4
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      inertia_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1208-B1
+  title: No loss of strength
+  kind: boundary
+  source: 'ρ_haz = 1, as for temper T4: nothing changes.'
+  inputs:
+    area:
+      value: 3080
+      unit: mm**2
+    inertia:
+      value: 20982666.6667
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+    centroid_height:
+      value: 100.0
+      unit: mm
+    haz_factor: 1.0
+    zones:
+    - zone_width:
+        value: 6.0
+        unit: mm
+      zone_height:
+        value: 30.0
+        unit: mm
+      zone_level:
+        value: 25.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 3080.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      effective_inertia:
+        value: 20982666.7
+        unit: mm**4
+        rel_tol: 1.0e-06
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: A-1208-R1
+  title: Zone below the section
+  kind: reject
+  source: 30 mm high around level 10 mm.
+  inputs:
+    area:
+      value: 3080
+      unit: mm**2
+    inertia:
+      value: 20982666.6667
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+    centroid_height:
+      value: 100.0
+      unit: mm
+    haz_factor: 0.5
+    zones:
+    - zone_width:
+        value: 6.0
+        unit: mm
+      zone_height:
+        value: 30.0
+        unit: mm
+      zone_level:
+        value: 10.0
+        unit: mm
+  expect_error: invalid_value
+- id: A-1208-R2
+  title: Zones larger than the section
+  kind: reject
+  source: 40 × 200 mm.
+  inputs:
+    area:
+      value: 3080
+      unit: mm**2
+    inertia:
+      value: 20982666.6667
+      unit: mm**4
+    depth:
+      value: 200.0
+      unit: mm
+    centroid_height:
+      value: 100.0
+      unit: mm
+    haz_factor: 0.5
+    zones:
+    - zone_width:
+        value: 40.0
+        unit: mm
+      zone_height:
+        value: 200.0
+        unit: mm
+      zone_level:
+        value: 100.0
+        unit: mm
+  expect_error: invalid_value

@@ -133,3 +133,60 @@ def test_the_needed_leg_of_a_fillet_weld_gives_full_use():
     leg = first["needed_leg"]
     again = out("A-6402", leg=q(leg, "mm"), length=q(100.0 + 2 * leg, "mm"), **weld)
     assert again["utilization"] == pytest.approx(1.0)
+
+
+ALLOY = {"hardening": "strong", "proof_strength": q(200.0, "MPa")}
+
+
+@pytest.mark.parametrize(("flange", "plate"), [("between_webs", "supported"), ("one_web", "outstand")])
+def test_a_flat_panel_flange_follows_the_plate_calculation(flange, plate):
+    size = {"width": q(80.0, "mm"), "thickness": q(1.0, "mm")}
+    panel = out("A-9001", flange=flange, **size, **ALLOY)
+    single = out("A-1601", plate=plate, welded="no", section_symmetry="other", **size, **ALLOY)
+    assert panel["effective_thickness"] == pytest.approx(single["effective_thickness"])
+
+
+def test_the_stiffener_factor_carries_over_to_the_panel_flange():
+    size = {"width": q(120.0, "mm"), "thickness": q(1.0, "mm"), "rib_height": q(6.0, "mm")}
+    rib = out("A-1603", stiffening="one_rib", proof_strength=ALLOY["proof_strength"], **size)
+    panel = out("A-9001", flange="between_webs_one_rib", **size, **ALLOY)
+    assert panel["critical_stress"] == pytest.approx(rib["critical_stress"])
+
+
+def test_two_halves_of_a_soft_zone_give_the_whole_zone():
+    section = {
+        "area": q(3080.0, "mm**2"),
+        "inertia": q(2.1e7, "mm**4"),
+        "depth": q(200.0, "mm"),
+        "centroid_height": q(100.0, "mm"),
+        "haz_factor": 0.5,
+    }
+
+    def zone(height, level):
+        return {"zone_width": q(6.0, "mm"), "zone_height": q(height, "mm"), "zone_level": q(level, "mm")}
+
+    whole = out("A-1208", zones=[zone(40.0, 30.0)], **section)
+    halves = out("A-1208", zones=[zone(20.0, 20.0), zone(20.0, 40.0)], **section)
+    assert halves["effective_inertia"] == pytest.approx(whole["effective_inertia"])
+    assert halves["centroid_shift"] == pytest.approx(whole["centroid_shift"])
+
+
+def test_weak_bracing_moves_the_frame_column_from_sway_to_braced():
+    column = {
+        "frame": "braced",
+        "height": q(4.0, "m"),
+        "radius_of_gyration": q(60.0, "mm"),
+        "sway_factor": 1.6,
+        "braced_factor": 0.8,
+        "resistance_braced": q(1000.0, "kN"),
+        "resistance_sway": q(600.0, "kN"),
+        **ALLOY,
+    }
+    factors = [
+        out("A-4402", bracing_stiffness=q(stiffness, "kN"), **column)["column_factor"]
+        for stiffness in (0.0, 600.0, 1200.0, 1799.0, 1800.0)
+    ]
+    assert factors == sorted(factors)
+    sway = {name: column[name] for name in ("height", "radius_of_gyration", "sway_factor")}
+    assert factors[0] == pytest.approx(out("A-4402", frame="sway_first_order", **sway, **ALLOY)["column_factor"])
+    assert factors[-1] == pytest.approx(factors[-2], rel=1e-3)

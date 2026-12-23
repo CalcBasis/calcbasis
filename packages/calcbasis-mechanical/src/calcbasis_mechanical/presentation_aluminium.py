@@ -37,12 +37,28 @@ ALUMINIUM_GROUPS = {
             "length that needs no check."
         ),
     },
+    "aluminium-combined": {
+        "name": "Aluminium: beam-columns and frames",
+        "name_zh": "铝合金压弯构件与框架",
+        "description": (
+            "Members in compression and bending, equivalent moment factors, second-order effects and buckling "
+            "lengths of columns in frames."
+        ),
+    },
     "aluminium-joints": {
         "name": "Aluminium: bolts, rivets and welds",
         "name_zh": "铝合金连接",
         "description": (
             "Bolts and rivets in shear, bearing and tension, punching under bolt heads, butt and fillet "
             "welds, and the heat-affected zone beside them."
+        ),
+    },
+    "aluminium-panels": {
+        "name": "Aluminium: roof and wall panels",
+        "name_zh": "铝合金屋面板与墙面板",
+        "description": (
+            "Thin aluminium panels: local buckling of flanges, bending with point loads, shear buckling and "
+            "crushing of webs, combined checks at supports, and the clips of standing seam roofs."
         ),
     },
 }
@@ -123,6 +139,23 @@ ALUMINIUM = {
             r"e_{lim} = 3 b_{haz}, \quad \text{the zone reaches the end if } e < e_{lim}",
         ],
     },
+    "mechanical/A-1208": {
+        "group": "aluminium-plates",
+        "slug": "a-1208-gb-welded-section",
+        "featured_case": "A-1208-V1",
+        "guidance": (
+            "Use this to get the section moduli for the bending checks of a welded beam. Welds near the "
+            "neutral axis cost little, welds at the flanges cost a lot. Mark each soft zone as a rectangle: "
+            "its size along the axis, its size across it, and its level."
+        ),
+        "formulas_latex": [
+            r"A_i = b_i h_i, \quad A_{haz} = \sum A_i, \quad r = 1 - \rho_{haz}",
+            r"A_e = A - r A_{haz}",
+            r"y_e = \frac{A y_c - r \sum A_i y_i}{A_e}, \quad \Delta y = y_e - y_c",
+            r"I_e = I + A (y_c - y_e)^2 - r \sum A_i \left( \frac{h_i^2}{12} + (y_i - y_e)^2 \right)",
+            r"W_t = \frac{I_e}{h - y_e}, \quad W_b = \frac{I_e}{y_e}, \quad i_e = \sqrt{\frac{I_e}{A_e}}",
+        ],
+    },
     "mechanical/A-1501": {
         "group": "aluminium-plates",
         "slug": "a-1501-gb-plate-slenderness",
@@ -186,6 +219,24 @@ ALUMINIUM = {
             r"\text{peak at the held edge: } k = \begin{cases} \frac{0.578}{\psi + 0.34} & \psi > 0 \\ 1.7 - 5 \psi + 17.1 \psi^2 & -1 \le \psi \le 0 \end{cases}",
             r"\text{peak at the free edge: } k = 0.425",
             r"\sigma_{cr} = \frac{k \pi^2 E}{12 (1 - \nu^2) (b / t)^2}, \quad k_r = \frac{k}{k_0}",
+        ],
+    },
+    "mechanical/A-1603": {
+        "group": "aluminium-plates",
+        "slug": "a-1603-gb-stiffened-plate",
+        "featured_case": "A-1603-V1",
+        "guidance": (
+            "Use this when you shape an extrusion: a small lip or rib costs little metal and can double the "
+            "buckling stress of a thin wall. Give the factor to mechanical/A-1501 or mechanical/A-1601 as "
+            "stiffener_factor."
+        ),
+        "formulas_latex": [
+            r"\sigma_{cr0} = \frac{k_0 \pi^2 E}{12 (1 - \nu^2) \beta^2}, \quad \beta = \frac{b}{t}, \quad k_0 = 4 \text{ or } 0.425",
+            r"\text{lip: } \eta_s = 1 + 0.1 \left( \frac{c}{t} - 1 \right)^2",
+            r"\text{ribs: } \eta_s = 1 + \frac{k (c / t - 1)^2}{\beta}, \quad k = 2.5 \text{ (one)}, \; 4.5 \text{ (two)}",
+            r"\text{other ribs: } \eta_s = \left( \frac{\sigma_{num}}{\sigma_{cr0}} \right)^{0.8}",
+            r"\frac{t c^3}{12} + t c \left( \frac{c + t}{2} \right)^2 = I_s",
+            r"\sigma_{cr} = \eta_s \sigma_{cr0}, \quad \lambda_p = \sqrt{\frac{f_{0.2}}{\sigma_{cr}}}",
         ],
     },
     "mechanical/A-1604": {
@@ -271,6 +322,22 @@ ALUMINIUM = {
             r"\varphi_t = \eta_e \eta_a \varphi, \quad N_R = \min(\varphi_{tx}, \varphi_{ty \omega}) A f",
         ],
     },
+    "mechanical/A-2104": {
+        "group": "aluminium-members",
+        "slug": "a-2104-gb-welded-ends",
+        "featured_case": "A-2104-V1",
+        "guidance": (
+            "Use this before the column check whenever a strut or post is welded at its ends. The heat "
+            "softens the metal just where a stiff joint needs it. Bolted ends, or an alloy in temper T4, keep "
+            "the shorter buckling length."
+        ),
+        "formulas_latex": [
+            r"l_0 = \mu l, \quad \lambda = \frac{l_0}{i}",
+            r"\mu = 0.5 \text{ (fixed, fixed)}, \; 0.699 \text{ (fixed, pinned)}, \; 1 \text{ (pinned)}, \; 2 \text{ (fixed, free)}",
+            r"\text{welded end counts as pinned unless the temper is O, F or T4}",
+            r"r_\mu = \frac{\mu}{\mu_0}",
+        ],
+    },
     "mechanical/A-2105": {
         "group": "aluminium-members",
         "slug": "a-2105-gb-compression-strength",
@@ -285,6 +352,23 @@ ALUMINIUM = {
             r"\sigma_n = \frac{\kappa_N N}{A_{en}} \le f, \quad \sigma_g = \frac{N}{A} \le f",
             r"\kappa_N = 1, \text{ or } 1 - 0.5 \frac{n_1}{n} \text{ with friction-type bolts}",
             r"N_R = f \min \left( \frac{A_{en}}{\kappa_N}, A \right), \quad U = \frac{\max(\sigma_n, \sigma_g)}{f}",
+        ],
+    },
+    "mechanical/A-2106": {
+        "group": "aluminium-members",
+        "slug": "a-2106-gb-truss-lengths",
+        "featured_case": "A-2106-V2",
+        "guidance": (
+            "Use this for roof trusses, towers and stage trusses of aluminium. Out of the plane the chord "
+            "buckles between the points held by purlins or bracing, not between the joints. Then go on with "
+            "the column check in mechanical/A-2102."
+        ),
+        "formulas_latex": [
+            r"\text{chord, through web member: } l_{0x} = l, \quad l_{0y} = k_N l_1",
+            r"k_N = 0.75 + 0.25 \frac{N_2}{N_1} \ge 0.5 \text{ over two panels, otherwise } 1",
+            r"\text{support web member, or no gussets: } l_{0x} = l_{0y} = l_{0u} = l",
+            r"\text{other web member with gussets: } l_{0x} = 0.8 l, \; l_{0y} = l, \; l_{0u} = 0.9 l",
+            r"\lambda_x = \frac{l_{0x}}{i_x}, \quad \lambda_y = \frac{l_{0y}}{i_y}",
         ],
     },
     "mechanical/A-3001": {
@@ -361,6 +445,71 @@ ALUMINIUM = {
             r"V_R = \frac{f_v I t_w}{S}, \quad t_{req} = t_w U",
         ],
     },
+    "mechanical/A-4002": {
+        "group": "aluminium-combined",
+        "slug": "a-4002-gb-beam-column",
+        "featured_case": "A-4002-V1",
+        "guidance": (
+            "Use this for a channel or tee that carries its load off centre, such as a bracket post or a "
+            "frame member. If the free tips are in tension, both edges are checked. For bending about both "
+            "axes use mechanical/G-7407."
+        ),
+        "formulas_latex": [
+            r"\lambda_x = \frac{l_{0x}}{i_x}, \quad N_E = \frac{\pi^2 E A}{1.2 \lambda_x^2}",
+            r"\sigma_x = \frac{N}{\varphi_{tx} A} + \frac{\beta_m M_x}{\gamma_1 W_{1ex} (1 - \eta_1 N / N_E)}, \quad U_x = \frac{\sigma_x}{f}",
+            r"\sigma_t = \left| \frac{N}{A_e} - \frac{\beta_m M_x}{\gamma_2 W_{2ex} (1 - \eta_2 N / N_E)} \right|",
+            r"U_t = \frac{\sigma_t}{f}, \quad (\eta_1, \eta_2) = (0.75, 1.15) \text{ weak}, \; (0.9, 1.25) \text{ strong}",
+            r"U_y = \frac{1}{f} \left( \frac{N}{\varphi_{ty} A} + \frac{\eta M_x}{\varphi_b W_{1ex}} \right), \quad \eta = 1 \text{ (I)}, \; 0.7 \text{ (closed)}",
+        ],
+    },
+    "mechanical/A-4004": {
+        "group": "aluminium-combined",
+        "slug": "a-4004-gb-moment-factor",
+        "featured_case": "A-4004-V2",
+        "guidance": (
+            "Use this to bring down the moment in the column check when it is large at one end only. Mind the "
+            "signs: moments that bend the member to the same side have the same sign. When in doubt take 1."
+        ),
+        "formulas_latex": [
+            r"\text{end moments alone: } \beta_m = 0.65 + 0.35 \psi_M, \quad \psi_M = \frac{M_2}{M_1}, \; |M_1| \ge |M_2|",
+            r"\text{with a load across: } \beta_m = \begin{cases} 1 & \psi_M \ge 0 \\ 0.85 & \psi_M < 0 \end{cases}",
+            r"\text{load alone, cantilever or sway frame: } \beta_m = 1",
+            r"M_{eq} = \beta_m M_a, \quad M_a = |M_1|",
+        ],
+    },
+    "mechanical/A-4401": {
+        "group": "aluminium-combined",
+        "slug": "a-4401-gb-second-order",
+        "featured_case": "A-4401-V1",
+        "guidance": (
+            "Use this first for every aluminium frame without bracing. Aluminium frames sway three times as "
+            "far as steel frames of the same section, so second-order effects come early. Bracing is often "
+            "cheaper than larger columns."
+        ),
+        "formulas_latex": [
+            r"\theta = \frac{\Sigma N \, \Delta u}{\Sigma H \, h}, \quad \text{second-order analysis for } \theta > 0.1",
+            r"H_n = \frac{k_c k_s Q_i}{200}",
+            r"k_s = \sqrt{0.5 + \frac{1}{n_s}} \le 1, \quad k_c = \sqrt{0.5 + \frac{1}{n_c}} \le 1",
+            r"\alpha_2 = \frac{1}{1 - \theta}, \quad M_{II} = M_{Ib} + \alpha_2 M_{Is}",
+        ],
+    },
+    "mechanical/A-4402": {
+        "group": "aluminium-combined",
+        "slug": "a-4402-gb-frame-column",
+        "featured_case": "A-4402-V3",
+        "guidance": (
+            "Use this to find the buckling length of a column in its frame. Take the two length factors from "
+            "mechanical/G-2503, which needs the stiffness of the beams. For a braced frame, first add up the "
+            "column resistances of the storey for both cases."
+        ),
+        "formulas_latex": [
+            r"l_0 = \mu h, \quad \lambda = \frac{l_0}{i}",
+            r"\text{no bracing: } \mu = \mu_0 \text{ (first order)}, \; 1 \text{ (second order with notional force)}",
+            r"S_{req} = 3 (1.2 \, \Sigma N_b - \Sigma N_0)",
+            r"S_b \ge S_{req}: \; \mu = \mu_1",
+            r"S_b < S_{req}: \; \varphi = \varphi_0 + (\varphi_1 - \varphi_0) \frac{S_b}{S_{req}}",
+        ],
+    },
     "mechanical/A-6001": {
         "group": "aluminium-joints",
         "slug": "a-6001-gb-bolts-rivets",
@@ -388,6 +537,86 @@ ALUMINIUM = {
         "formulas_latex": [
             r"d_m = \frac{s + e}{2}, \text{ or } d_w \text{ with a washer}",
             r"N_{tpb} = 0.8 \pi d_m t_p f_v, \quad U = \frac{N_t}{N_{tpb}}, \quad t_{req} = \frac{N_t}{0.8 \pi d_m f_v}",
+        ],
+    },
+    "mechanical/A-6004": {
+        "group": "aluminium-joints",
+        "slug": "a-6004-gb-friction-bolts",
+        "featured_case": "A-6004-V2",
+        "guidance": (
+            "Use this where the joint must not slip, such as in splices under changing load. The slip factor "
+            "must come from tests on the real surfaces; do not take a value for blasted steel. Below the "
+            "head, check punching with mechanical/A-6002."
+        ),
+        "formulas_latex": [
+            r"N_{vb} = 0.8 \, n_f \mu P",
+            r"N_{tb} = \min(0.8 P, N_{tpb})",
+            r"U = U_v + U_t = \frac{N_v}{N_{vb}} + \frac{N_t}{N_{tb}} \le 1",
+        ],
+    },
+    "mechanical/A-6005": {
+        "group": "aluminium-joints",
+        "slug": "a-6005-gb-bearing-bolts",
+        "featured_case": "A-6005-V2",
+        "guidance": (
+            "Use this for high-strength bolts that may slip into bearing. The soft aluminium nearly always "
+            "gives way before the bolt, so thicker plates help more than a higher bolt class. With tension in "
+            "the bolt, bearing is cut by a factor of 1.2."
+        ),
+        "formulas_latex": [
+            r"N_{vb} = n_v \frac{\pi d_s^2}{4} f_{vb}, \quad d_s = d \text{ (shank)}, \; d_e \text{ (thread)}",
+            r"N_{cb} = d \, t_s f_{cb}, \quad N_{tb} = \frac{\pi d_e^2}{4} f_{tb}, \quad N_R = \min(N_{vb}, N_{cb})",
+            r"U_{vt} = \sqrt{\left( \frac{N_v}{N_{vb}} \right)^2 + \left( \frac{N_t}{N_{tb}} \right)^2} \le 1",
+            r"U_c = \frac{c \, N_v}{N_{cb}} \le 1, \quad c = 1.2 \text{ with tension}, \; 1 \text{ without}; \quad N_t \le N_{tpb}",
+        ],
+    },
+    "mechanical/A-6006": {
+        "group": "aluminium-joints",
+        "slug": "a-6006-gb-long-joints",
+        "featured_case": "A-6006-V1",
+        "guidance": (
+            "Use this after the check of a single bolt or rivet. In a long joint the end bolts take more than "
+            "their share, a packing plate lets the bolts bend, and a plate on one side only pulls at them. A "
+            "double lap joint avoids the last one."
+        ),
+        "formulas_latex": [
+            r"r_l = \frac{l_1}{d_0}, \quad \beta_l = \begin{cases} 1 & r_l \le 15 \\ 1.1 - \frac{r_l}{150} \ge 0.7 & r_l > 15 \end{cases}",
+            r"\beta_p = \frac{9 d_f}{8 d_f + 3 t_p} \text{ for } t_p > \frac{d_f}{3}, \quad d_f = d \text{ or } d_0",
+            r"N_{Rr} = \beta_l \beta_p N_R",
+            r"n_{req} = \left\lceil \frac{k_1 N}{N_{Rr}} \right\rceil \ge 2, \quad k_1 = 1.1 \text{ on one side}, \; 1 \text{ otherwise}",
+            r"U = \frac{k_1 N}{n N_{Rr}}, \quad r_g = \frac{t_g}{d_f} \le 4.5",
+        ],
+    },
+    "mechanical/A-6007": {
+        "group": "aluminium-joints",
+        "slug": "a-6007-gb-bolt-spacing",
+        "featured_case": "A-6007-V1",
+        "guidance": (
+            "Use this to lay out the holes. Holes that are too close tear out; holes that are too far apart "
+            "let water in between the plates and let thin sheets buckle. Enter your own distances to have "
+            "them checked."
+        ),
+        "formulas_latex": [
+            r"s_{min} = 2.5 d_0, \quad e_{1min} = 2 d_0, \quad e_{2min} = 1.5 d_0",
+            r"s_0 = \min(14 t, 200 \text{ mm}), \quad s_{2max} = s_0",
+            r"s_{1max} = s_0 \text{ (compression)}, \; m s_0 \text{ (tension)}",
+            r"m = 1 \text{ (outer row)}, \; 2 \text{ (inner row)}, \; \text{each times } 1.5 \text{ if sheltered}",
+            r"e_{max} = \begin{cases} 4 t + 40 \text{ mm} & \text{exposed} \\ \max(12 t, 150 \text{ mm}) & \text{sheltered} \end{cases}",
+        ],
+    },
+    "mechanical/A-6008": {
+        "group": "aluminium-joints",
+        "slug": "a-6008-gb-joint-sizes",
+        "featured_case": "A-6008-V1",
+        "guidance": (
+            "Use this to check the drawing before the strength checks. Aluminium takes the heat out of a weld "
+            "fast, so a small fillet on a thick plate does not fuse well. That is why the least leg grows "
+            "with the plate."
+        ),
+        "formulas_latex": [
+            r"h_{fmin} = \max(0.7 t_{min}, 3 \text{ mm})",
+            r"t_d = \frac{d}{4}, \quad d_{max} = 4 t_{min}",
+            r"l_{wmin} = 8 h_f, \quad l_{wmax} = 70 h_f \text{ for an uneven force}",
         ],
     },
     "mechanical/A-6401": {
@@ -439,27 +668,175 @@ ALUMINIUM = {
             r"U = \max \left( \frac{\sigma_{haz}}{f_{u,haz}}, \frac{\tau_{haz}}{f_{v,haz}}, \frac{\sigma_v}{f_{u,haz}} \right)",
         ],
     },
+    "mechanical/A-8303": {
+        "group": "aluminium-basis",
+        "slug": "a-8303-gb-anodic-coating",
+        "featured_case": "A-8303-V1",
+        "guidance": (
+            "Use this to write the coating into the order and to judge the measured values on delivery. Both "
+            "the mean and the thinnest spot must pass. Near the sea, near chimneys and on handrails go for "
+            "AA20 or AA25."
+        ),
+        "formulas_latex": [
+            r"(s_{am}, s_{lm}) = (15, 12) \text{ AA15}, \; (20, 16) \text{ AA20}, \; (25, 20) \text{ AA25, in } \mu\text{m}",
+            r"r_a = \frac{s_a}{s_{am}} \ge 1, \quad r_l = \frac{s_l}{s_{lm}} \ge 1",
+            r"n_{AA} = \text{largest class with } s_a \ge s_{am} \text{ and } s_l \ge s_{lm}",
+        ],
+    },
+    "mechanical/A-9001": {
+        "group": "aluminium-panels",
+        "slug": "a-9001-gb-panel-flange",
+        "featured_case": "A-9001-V2",
+        "guidance": (
+            "Use this for the wide flat part of a standing seam tray or a trapezoidal panel. The sheet is so "
+            "thin that only part of it counts. Ribs help the whole tray, but the strips between them still "
+            "buckle, so the narrowest spacing of the ribs often decides."
+        ),
+        "formulas_latex": [
+            r"\rho_e = \min(\rho_w, \rho_s, \rho_r), \quad t_e = \rho_e t, \quad A_{fe} = b \, t_e",
+            r"\rho_w = \frac{\alpha_1}{\lambda_p} - \frac{0.22 \, \alpha_2}{\lambda_p^2} \le 1",
+            r"\lambda_p = \sqrt{\frac{f_{0.2}}{\sigma_{cr}}}, \quad \sigma_{cr} = \frac{\eta_s k_0 \pi^2 E}{12 (1 - \nu^2) \beta^2}, \quad \beta = \frac{b}{t}",
+            r"\rho_s: \text{ strip of width } b_s \text{ held along both edges, } \eta_s = 1",
+            r"\rho_r: \text{ rib of height } c \text{ held along one edge, } \eta_s = 1",
+            r"\eta_s = 1 + 0.1 \left( \frac{c}{t} - 1 \right)^2 \text{ (lip)}, \; 1 + \frac{k (c / t - 1)^2}{\beta} \text{ (ribs, } k = 2.5 \text{ or } 4.5)",
+        ],
+    },
+    "mechanical/A-9002": {
+        "group": "aluminium-panels",
+        "slug": "a-9002-gb-panel-bending",
+        "featured_case": "A-9002-V1",
+        "guidance": (
+            "Use this to choose the purlin spacing for a roof panel. A person on the roof often rules over "
+            "snow on short spans. Work with one pitch of the panel and the effective section moduli of that "
+            "pitch."
+        ),
+        "formulas_latex": [
+            r"q_{re} = \eta_F \frac{F}{B}, \quad P = q_{re} B",
+            r"M_{mq} = a_1 q B l^2, \quad M_{mF} = a_1 g B l^2 + a_3 P l",
+            r"M_{sq} = a_2 q B l^2, \quad M_{sF} = a_2 g B l^2 + a_4 P l",
+            r"a_1 = \frac{1}{8}, \frac{9}{128}, \frac{2}{25}; \quad a_2 = 0, \frac{1}{8}, \frac{1}{10} \text{ for 1, 2, 3 spans}",
+            r"a_3 = \frac{1}{4}, \frac{13}{64}, \frac{1}{5}; \quad a_4 = 0, \frac{3}{32}, \frac{1}{10}",
+            r"M_u = W_e f, \quad M_{us} = W_{es} f, \quad U = \max \left( \frac{M_{mq}}{M_u}, \frac{M_{mF}}{M_u}, \frac{M_{sq}}{M_{us}}, \frac{M_{sF}}{M_{us}} \right)",
+        ],
+    },
+    "mechanical/A-9003": {
+        "group": "aluminium-panels",
+        "slug": "a-9003-gb-panel-shear",
+        "featured_case": "A-9003-V2",
+        "guidance": (
+            "Use this for high panels with thin webs near the supports. Above a certain slenderness the "
+            "resistance falls with the square of the height, so a rib in the web or a thicker sheet helps "
+            "more than a stronger alloy."
+        ),
+        "formulas_latex": [
+            r"\beta_w = \frac{h}{t}, \quad \beta_c = \frac{875}{\sqrt{f_{0.2}}}",
+            r"\tau_{cr} = \begin{cases} \frac{320 \sqrt{f_{0.2}}}{\beta_w} & \beta_w \le \beta_c \\ \frac{280000}{\beta_w^2} & \beta_w > \beta_c \end{cases}",
+            r"\tau = \frac{V}{n_w h t \sin \theta}, \quad U = \frac{\tau}{\min(\tau_{cr}, f_v)}",
+            r"V_u = h t \sin \theta \, \min(\tau_{cr}, f_v), \quad V_R = n_w V_u",
+        ],
+    },
+    "mechanical/A-9004": {
+        "group": "aluminium-panels",
+        "slug": "a-9004-gb-web-crushing",
+        "featured_case": "A-9004-V1",
+        "guidance": (
+            "Use this where the panel sits on a purlin. The thin webs can fold under the support force. A "
+            "wider support helps at inner supports; at the end the code counts only 10 mm. Follow up with "
+            "mechanical/A-9006 at inner supports."
+        ),
+        "formulas_latex": [
+            r"R_w = \alpha t^2 \sqrt{f E} \left( 0.5 + \sqrt{\frac{0.02 \, l_s}{t}} \right) \left( 2.4 + \left( \frac{\theta}{90^\circ} \right)^2 \right)",
+            r"\alpha = 0.12, \; l_s = l_c \text{ (inner)}; \quad \alpha = 0.06, \; l_s = 10 \text{ mm (end)}",
+            r"R_R = n_w R_w, \quad U = \frac{R}{R_R}",
+        ],
+    },
+    "mechanical/A-9005": {
+        "group": "aluminium-panels",
+        "slug": "a-9005-gb-roof-clip",
+        "featured_case": "A-9005-V1",
+        "guidance": (
+            "Use this for the clips of a standing seam roof. Pressure from snow makes a tall clip buckle, "
+            "lift by wind pulls at its thinnest section. High clips over thick insulation need the most care."
+        ),
+        "formulas_latex": [
+            r"\sigma = \frac{R}{t_1 L_s} \le f, \quad R_s = t_1 L_s f",
+            r"t_m = \frac{t_1 + t_2}{2}, \quad l_0 = \mu H, \quad \lambda = \frac{l_0 \sqrt{12}}{t_m}",
+            r"R_b = \varphi \, t_m L_s f",
+            r"U = \max \left( \frac{R}{R_s}, \frac{R}{R_b} \right), \quad \text{lift: } \frac{R}{R_s} \text{ only}",
+        ],
+    },
+    "mechanical/A-9006": {
+        "group": "aluminium-panels",
+        "slug": "a-9006-gb-panel-interaction",
+        "featured_case": "A-9006-V1",
+        "guidance": (
+            "Use this at every inner support of a panel over several spans, where the largest moment, the "
+            "support force and the shear meet. If it fails, a wider support or a shorter span helps."
+        ),
+        "formulas_latex": [
+            r"r_M = \frac{M}{M_u}, \quad r_R = \frac{R}{R_R}, \quad r_V = \frac{V}{V_R}",
+            r"K_{MR} = 0.94 r_M^2 + r_R^2 \le 1, \quad r_M \le 1, \quad r_R \le 1",
+            r"K_{MV} = r_M^2 + r_V^2 \le 1",
+            r"U = \max \left( r_M, r_R, \sqrt{K_{MR}}, \sqrt{K_{MV}} \right)",
+        ],
+    },
+    "mechanical/A-9305": {
+        "group": "aluminium-members",
+        "slug": "a-9305-gb-grid-shell-lengths",
+        "featured_case": "A-9305-V1",
+        "guidance": (
+            "Use this for aluminium domes, such as roofs over tanks and halls. Out of the surface a member of "
+            "a single-layer shell buckles over more than its own length, because the joints move with it. "
+            "That makes deep sections pay off."
+        ),
+        "formulas_latex": [
+            r"\text{space frame: } l_{0x} = l_{0y} = l",
+            r"\text{single-layer shell: } l_{0y} = 0.9 l, \quad l_{0x} = 1.6 l",
+            r"\lambda_x = \frac{l_{0x}}{i_x}, \quad \lambda_y = \frac{l_{0y}}{i_y}",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
 ALUMINIUM_SYMBOLS = {
     "A_en": r"A_{en}",
+    "A_fe": r"A_{fe}",
     "A_haz": r"A_{haz}",
     "A_pe": r"A_{pe}",
     "I_ω": r"I_{\omega}",
+    "K_MR": r"K_{MR}",
+    "K_MV": r"K_{MV}",
+    "M_II": r"M_{II}",
+    "M_Ib": r"M_{Ib}",
+    "M_Is": r"M_{Is}",
     "M_Rx": r"M_{Rx}",
     "M_cr": r"M_{cr}",
+    "M_eq": r"M_{eq}",
+    "M_mF": r"M_{mF}",
+    "M_mq": r"M_{mq}",
+    "M_sF": r"M_{sF}",
+    "M_sq": r"M_{sq}",
+    "M_us": r"M_{us}",
+    "N_Rr": r"N_{Rr}",
     "N_cb": r"N_{cb}",
     "N_tb": r"N_{tb}",
     "N_tpb": r"N_{tpb}",
     "N_vb": r"N_{vb}",
+    "S_req": r"S_{req}",
     "U_vt": r"U_{vt}",
+    "W_1ex": r"W_{1ex}",
+    "W_2ex": r"W_{2ex}",
+    "W_es": r"W_{es}",
     "W_ex": r"W_{ex}",
     "W_x1": r"W_{x1}",
     "W_x2": r"W_{x2}",
     "b_haz": r"b_{haz}",
     "b_min": r"b_{min}",
+    "d_max": r"d_{max}",
+    "e_1min": r"e_{1min}",
+    "e_2min": r"e_{2min}",
     "e_lim": r"e_{lim}",
+    "e_max": r"e_{max}",
     "f_02": r"f_{0.2}",
     "f_02haz": r"f_{0.2,haz}",
     "f_cb": r"f_{cb}",
@@ -475,13 +852,27 @@ ALUMINIUM_SYMBOLS = {
     "f_vhazr": r"f_{v,haz,r}",
     "f_vr": r"f_{vr}",
     "f_vw": r"f_{vw}",
+    "h_fmin": r"h_{fmin}",
     "h_req": r"h_{req}",
+    "i_II": r"i_{II}",
     "i_min": r"i_{min}",
+    "l_0u": r"l_{0u}",
     "l_0x": r"l_{0x}",
     "l_0y": r"l_{0y}",
     "l_max": r"l_{max}",
+    "l_wmax": r"l_{wmax}",
+    "l_wmin": r"l_{wmin}",
     "l_ω": r"l_{\omega}",
+    "n_AA": r"n_{AA}",
+    "n_req": r"n_{req}",
+    "q_re": r"q_{re}",
     "r_lim": r"r_{lim}",
+    "r_μ": r"r_{\mu}",
+    "s_1max": r"s_{1max}",
+    "s_2max": r"s_{2max}",
+    "s_am": r"s_{am}",
+    "s_lm": r"s_{lm}",
+    "s_min": r"s_{min}",
     "t_ehaz": r"t_{e,haz}",
     "t_min": r"t_{min}",
     "t_req": r"t_{req}",
@@ -490,18 +881,31 @@ ALUMINIUM_SYMBOLS = {
     "y_min": r"y_{min}",
     "ΔA": r"\Delta A",
     "Δ_f": r"\Delta_f",
+    "Δu": r"\Delta u",
+    "Δy": r"\Delta y",
+    "ΣH": r"\Sigma H",
+    "ΣN": r"\Sigma N",
+    "ΣN_0": r"\Sigma N_0",
+    "ΣN_b": r"\Sigma N_b",
+    "α_2": r"\alpha_2",
     "α_T": r"\alpha_T",
     "β": r"\beta",
     "β_1": r"\beta_1",
     "β_2": r"\beta_2",
     "β_3": r"\beta_3",
+    "β_c": r"\beta_c",
+    "β_l": r"\beta_l",
     "β_lim": r"\beta_{lim}",
+    "β_m": r"\beta_m",
+    "β_p": r"\beta_p",
+    "β_w": r"\beta_w",
     "β_y": r"\beta_y",
     "γ_x1": r"\gamma_{x1}",
     "γ_x2": r"\gamma_{x2}",
     "γ_y": r"\gamma_y",
     "ε": r"\varepsilon",
     "η_0": r"\eta_0",
+    "η_F": r"\eta_F",
     "η_ax": r"\eta_{ax}",
     "η_ay": r"\eta_{ay}",
     "η_b": r"\eta_b",
@@ -509,6 +913,7 @@ ALUMINIUM_SYMBOLS = {
     "η_hx": r"\eta_{hx}",
     "η_hy": r"\eta_{hy}",
     "η_s": r"\eta_s",
+    "θ": r"\theta",
     "κ_N": r"\kappa_N",
     "λ": r"\lambda",
     "λ_b": r"\lambda_b",
@@ -520,26 +925,38 @@ ALUMINIUM_SYMBOLS = {
     "λ_y": r"\lambda_y",
     "λ_yω": r"\lambda_{y\omega}",
     "λ_ω": r"\lambda_{\omega}",
+    "μ": r"\mu",
+    "μ_0": r"\mu_0",
+    "μ_1": r"\mu_1",
     "ρ_A": r"\rho_A",
     "ρ_e": r"\rho_e",
     "ρ_haz": r"\rho_{haz}",
+    "ρ_r": r"\rho_r",
+    "ρ_s": r"\rho_s",
+    "ρ_w": r"\rho_w",
     "σ": r"\sigma",
     "σ_b": r"\sigma_b",
     "σ_c": r"\sigma_c",
     "σ_cr": r"\sigma_{cr}",
+    "σ_cr0": r"\sigma_{cr0}",
     "σ_f": r"\sigma_f",
     "σ_g": r"\sigma_g",
     "σ_haz": r"\sigma_{haz}",
     "σ_max": r"\sigma_{max}",
     "σ_min": r"\sigma_{min}",
     "σ_n": r"\sigma_n",
+    "σ_num": r"\sigma_{num}",
+    "σ_t": r"\sigma_t",
     "σ_v": r"\sigma_v",
     "σ_x": r"\sigma_x",
     "σ_y": r"\sigma_y",
     "τ": r"\tau",
+    "τ_cr": r"\tau_{cr}",
     "τ_f": r"\tau_f",
     "τ_haz": r"\tau_{haz}",
     "φ": r"\varphi",
+    "φ_0": r"\varphi_0",
+    "φ_1": r"\varphi_1",
     "φ_b": r"\varphi_b",
     "φ_tx": r"\varphi_{tx}",
     "φ_ty": r"\varphi_{ty}",
@@ -547,4 +964,5 @@ ALUMINIUM_SYMBOLS = {
     "φ_x": r"\varphi_x",
     "φ_y": r"\varphi_y",
     "ψ": r"\psi",
+    "ψ_M": r"\psi_M",
 }
