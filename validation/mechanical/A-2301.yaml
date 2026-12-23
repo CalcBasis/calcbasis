@@ -1,0 +1,201 @@
+calculation: mechanical/A-2301
+cases:
+- id: A-2301-V1
+  title: L/r = 40
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 20.2 − 0.126·40 = 15.16 ksi.
+  inputs:
+    length:
+      value: 1200.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 104.524521
+        unit: MPa
+        rel_tol: 0.005
+- id: A-2301-V2
+  title: L/r = 100
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 51 000/100² = 5.1 ksi.
+  inputs:
+    length:
+      value: 3000.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    area:
+      value: 2000.0
+      unit: mm**2
+    force:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 35.1632622
+        unit: MPa
+        rel_tol: 0.005
+      allowable_force:
+        value: 70.4912946
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.851168933
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2301-V3
+  title: Euler load over 1.95
+  kind: cross_check
+  source: π²·E·I/L² with I = A·r².
+  inputs:
+    length:
+      value: 4000.0
+      unit: mm
+    radius_gyration:
+      value: 25.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    area:
+      value: 1500.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      allowable_force:
+        value: 20.6517465
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-2301-V4
+  title: 5456 in a bridge
+  kind: hand_calculation
+  source: (B_c − 60·D_c)/2.20 with the constants for temper H.
+  inputs:
+    length:
+      value: 1800.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 24.0
+      unit: ksi
+    temper: other
+    modulus:
+      value: 10400.0
+      unit: ksi
+    structure: bridge
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 53.9129097
+        unit: MPa
+        rel_tol: 1.0e-06
+      limit_second:
+        value: 105.438285
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2301-V5
+  title: Column welded at its ends
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 12 ksi next to welds up to L/r
+    = 65.
+  inputs:
+    length:
+      value: 1200.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    welded_yield:
+      value: 20.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 83.5644584
+        unit: MPa
+        rel_tol: 0.001
+      limit_second:
+        value: 65.0
+        unit: '1'
+        rel_tol: 0.015
+- id: A-2301-B1
+  title: Short column
+  kind: boundary
+  source: 'L/r = 9.5 is below S_1: 35/(1.12·1.65).'
+  inputs:
+    length:
+      value: 285.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 130.582524
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2301-R1
+  title: No length
+  kind: reject
+  source: 0 mm.
+  inputs:
+    length:
+      value: 0.0
+      unit: mm
+    radius_gyration:
+      value: 30.0
+      unit: mm
+    compressive_yield:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: out_of_scope

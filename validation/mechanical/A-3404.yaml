@@ -1,0 +1,179 @@
+calculation: mechanical/A-3404
+cases:
+- id: A-3404-V1
+  title: Web with h/t = 50
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 15.6 − 0.099·50 = 10.65 ksi.
+  inputs:
+    height:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 73.4291652
+        unit: MPa
+        rel_tol: 0.008
+- id: A-3404-V2
+  title: Slender web
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 39 000/100² = 3.9 ksi.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    shear_force:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 26.8895534
+        unit: MPa
+        rel_tol: 0.01
+      allowable_force:
+        value: 42.6536415
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.703339714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3404-V3
+  title: Web with stiffeners
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. a_e = 349.4 mm; 53 000/87.35²
+    = 6.95 ksi.
+  inputs:
+    height:
+      value: 400.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    spacing:
+      value: 600.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      equivalent_width:
+        value: 349.333506
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 47.9109023
+        unit: MPa
+        rel_tol: 0.01
+- id: A-3404-B1
+  title: Stocky web
+  kind: boundary
+  source: 'h/t = 35 is below S_1: 20/1.65.'
+  inputs:
+    height:
+      value: 140.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 83.5728157
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-3404-V4
+  title: Stiffened web next to a weld
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 7.5 ksi up to a_e/t = 84 (12 ksi
+    yield in shear).
+  inputs:
+    height:
+      value: 240.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    spacing:
+      value: 480.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    welded_shear_yield:
+      value: 12.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 50.1436894
+        unit: MPa
+        rel_tol: 1.0e-06
+      limit_second:
+        value: 84.0
+        unit: '1'
+        rel_tol: 0.02
+- id: A-3404-R1
+  title: Negative force
+  kind: reject
+  source: Enter the size only.
+  inputs:
+    height:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+    shear_yield:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    shear_force:
+      value: -5.0
+      unit: kN
+  expect_error: out_of_scope

@@ -1,0 +1,170 @@
+calculation: mechanical/A-6408
+cases:
+- id: A-6408-V1
+  title: 6061 with filler 4043
+  kind: published
+  source: 'Table 7.1.3.2 of the specification (rounded): 5 ksi.'
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    filler_shear:
+      value: 11.5
+      unit: ksi
+    parent_shear:
+      value: 15.0
+      unit: ksi
+    force:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 34.4737865
+        unit: MPa
+        rel_tol: 0.02
+      allowable_force:
+        value: 28.751944
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.695605139
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6408-V2
+  title: 6063 with filler 5356
+  kind: published
+  source: 'Table 7.1.3.2 of the specification (rounded): 6.5 ksi, governed by the parent metal.'
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    filler_shear:
+      value: 17.0
+      unit: ksi
+    parent_shear:
+      value: 11.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 44.8159224
+        unit: MPa
+        rel_tol: 0.03
+      stress_parent:
+        value: 45.8364325
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6408-V3
+  title: 1100 with filler 4043
+  kind: published
+  source: 'Table 7.1.3.2 of the specification (rounded): 4.8 ksi, governed by the parent metal.'
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    filler_shear:
+      value: 11.5
+      unit: ksi
+    parent_shear:
+      value: 8.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 33.094835
+        unit: MPa
+        rel_tol: 0.01
+- id: A-6408-V4
+  title: Butt weld in 6061-T6
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 11 ksi within 1 inch of a weld.
+  inputs:
+    weld: butt
+    size:
+      value: 8.0
+      unit: mm
+    length:
+      value: 100.0
+      unit: mm
+    welded_ultimate:
+      value: 24.0
+      unit: ksi
+    welded_tensile_yield:
+      value: 20.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 75.8423302
+        unit: MPa
+        rel_tol: 0.01
+      stress_yield:
+        value: 83.5728157
+        unit: MPa
+        rel_tol: 1.0e-06
+      force_per_length:
+        value: 610.981569
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: A-6408-B1
+  title: Filler and parent metal equal
+  kind: boundary
+  source: F_suw = F_sf/√2.
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    filler_shear:
+      value: 14.1421356237
+      unit: ksi
+    parent_shear:
+      value: 10.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_filler:
+        value: 41.6694841
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_parent:
+        value: 41.6694841
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-6408-R1
+  title: Fillet weld without the filler
+  kind: reject
+  source: filler_shear is missing.
+  inputs:
+    weld: fillet
+    size:
+      value: 6.0
+      unit: mm
+    length:
+      value: 200.0
+      unit: mm
+    parent_shear:
+      value: 15.0
+      unit: ksi
+  expect_error: missing_input

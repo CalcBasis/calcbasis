@@ -1,0 +1,236 @@
+calculation: mechanical/A-1507
+cases:
+- id: A-1507-V1
+  title: '6061-T6: column'
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. S_1 = 9.5, S_2 = 66, 19 ksi.
+  inputs:
+    place: column
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 9.5
+        unit: '1'
+        rel_tol: 0.05
+      limit_second:
+        value: 66.0
+        unit: '1'
+        rel_tol: 0.01
+      stress_first:
+        value: 131.000389
+        unit: MPa
+        rel_tol: 0.02
+- id: A-1507-V2
+  title: '6061-T6: column plate'
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. S_1 = 16, S_2 = 33, 19 ksi.
+  inputs:
+    place: column_plate
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 16.0
+        unit: '1'
+        rel_tol: 0.06
+      limit_second:
+        value: 33.0
+        unit: '1'
+        rel_tol: 0.01
+      stress_first:
+        value: 131.000389
+        unit: MPa
+        rel_tol: 0.02
+- id: A-1507-V3
+  title: '6061-T6: web'
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. S_1 = 46, S_2 = 75, 28 ksi.
+  inputs:
+    place: web
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 46.0
+        unit: '1'
+        rel_tol: 0.05
+      limit_second:
+        value: 75.0
+        unit: '1'
+        rel_tol: 0.01
+      stress_first:
+        value: 193.053204
+        unit: MPa
+        rel_tol: 0.02
+- id: A-1507-V4
+  title: '6061-T6: tube bending'
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. S_1 = 28, S_2 = 81, 25 ksi.
+  inputs:
+    place: tube_bending
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 28.0
+        unit: '1'
+        rel_tol: 0.03
+      limit_second:
+        value: 81.0
+        unit: '1'
+        rel_tol: 0.01
+      stress_first:
+        value: 172.368932
+        unit: MPa
+        rel_tol: 0.02
+- id: A-1507-V5
+  title: '6061-T6: shear web'
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. S_1 = 36, S_2 = 65, 12 ksi.
+  inputs:
+    place: shear_web
+    yield_strength:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    warnings:
+    - shear_strength
+    results:
+      limit_first:
+        value: 36.0
+        unit: '1'
+        rel_tol: 0.02
+      limit_second:
+        value: 65.0
+        unit: '1'
+        rel_tol: 0.01
+      stress_first:
+        value: 82.7370875
+        unit: MPa
+        rel_tol: 0.02
+- id: A-1507-V6
+  title: Stiffened shear panel
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. No S_1; S_2 = 66.
+  inputs:
+    place: shear_panel
+    yield_strength:
+      value: 20.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    warnings:
+    - shear_strength
+    results:
+      limit_second:
+        value: 66.0
+        unit: '1'
+        rel_tol: 0.01
+      stress_first:
+        value: 82.7370875
+        unit: MPa
+        rel_tol: 0.02
+- id: A-1507-V7
+  title: Box beam
+  kind: hand_calculation
+  source: S_1 = ((B_c − F_cy)/(1.6·D_c))², S_2 = (C_c/1.6)².
+  inputs:
+    place: box_beam
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      limit_first:
+        value: 123.243329
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_second:
+        value: 1684.75177
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1507-B1
+  title: Column at S_2
+  kind: boundary
+  source: Euler curve at L/r = C_c.
+  inputs:
+    place: column
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    ratio:
+      value: 65.6731645098
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 81.7202345
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_second:
+        value: 81.7202345
+        unit: MPa
+        rel_tol: 0.001
+- id: A-1507-R1
+  title: Zero ratio
+  kind: reject
+  source: A ratio is positive.
+  inputs:
+    place: column
+    yield_strength:
+      value: 35.0
+      unit: ksi
+    temper: aged
+    modulus:
+      value: 10100.0
+      unit: ksi
+    ratio:
+      value: 0.0
+      unit: '1'
+  expect_error: out_of_scope

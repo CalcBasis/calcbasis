@@ -1,0 +1,180 @@
+calculation: mechanical/A-6202
+cases:
+- id: A-6202-V1
+  title: Zigzag line governs
+  kind: hand_calculation
+  source: 200 − 3·20 + 2·40²/(4·50) = 156 mm against 200 − 40 = 160 mm.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 20.0
+      unit: mm
+    hole_made: drilled
+    holes_straight:
+      value: 2
+      unit: '1'
+    steps:
+    - pitch:
+        value: 40.0
+        unit: mm
+      gage:
+        value: 50.0
+        unit: mm
+    - pitch:
+        value: 40.0
+        unit: mm
+      gage:
+        value: 50.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_straight:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_zigzag:
+        value: 156.0
+        unit: mm
+        rel_tol: 1.0e-06
+      net_area:
+        value: 1560.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-6202-V2
+  title: Punched holes
+  kind: hand_calculation
+  source: Each hole 0.794 mm larger.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 20.0
+      unit: mm
+    hole_made: punched
+    holes_straight:
+      value: 2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      deducted_hole:
+        value: 20.79375
+        unit: mm
+        rel_tol: 1.0e-06
+      net_width:
+        value: 158.4125
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6202-V3
+  title: Large pitch
+  kind: hand_calculation
+  source: '200 − 60 + 2·80²/200 = 204 mm: the straight line governs.'
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 20.0
+      unit: mm
+    hole_made: drilled
+    holes_straight:
+      value: 2
+      unit: '1'
+    steps:
+    - pitch:
+        value: 80.0
+        unit: mm
+      gage:
+        value: 50.0
+        unit: mm
+    - pitch:
+        value: 80.0
+        unit: mm
+      gage:
+        value: 50.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      net_width:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      net_share:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6202-B1
+  title: No pitch
+  kind: boundary
+  source: The zigzag becomes a straight line with three holes.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 20.0
+      unit: mm
+    hole_made: drilled
+    holes_straight:
+      value: 3
+      unit: '1'
+    steps:
+    - pitch:
+        value: 0.0
+        unit: mm
+      gage:
+        value: 50.0
+        unit: mm
+    - pitch:
+        value: 0.0
+        unit: mm
+      gage:
+        value: 50.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      width_straight:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      width_zigzag:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6202-R1
+  title: Holes take the whole width
+  kind: reject
+  source: 10 holes of 20 mm in 200 mm.
+  inputs:
+    width:
+      value: 200.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    hole_diameter:
+      value: 20.0
+      unit: mm
+    hole_made: drilled
+    holes_straight:
+      value: 10
+      unit: '1'
+  expect_error: invalid_value
