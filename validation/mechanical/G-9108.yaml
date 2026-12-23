@@ -1,0 +1,235 @@
+calculation: mechanical/G-9108
+cases:
+- id: G-9108-V1
+  title: Six-storey office on a 9 x 7.5 m grid
+  kind: hand_calculation
+  source: Column load summed floor by floor.
+  inputs:
+    secondary_span: 9 m
+    secondary_spacing: 2.5 m
+    primary_span: 7.5 m
+    secondary_depth: 450 mm
+    primary_depth: 550 mm
+    design_load: 9.5 kN/m^2
+    service_load: 4 kN/m^2
+    deflection_ratio: 360
+    design_stress: 355 MPa
+    storeys: 6
+    storey_height: 4 m
+    column_stress_ratio: 0.6
+    web_share: 0.4
+    bracing_weight: 3 kg/m^2
+    connection_allowance: 0.05
+    floor_area: 9000 m^2
+  expect:
+    warnings:
+    - deflection_governs
+    results:
+      total_weight:
+        value: 31.1609
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      tonnage:
+        value: 280.448
+        unit: t
+        rel_tol: 1.0e-05
+      secondary_weight:
+        value: 14.4511
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      primary_weight:
+        value: 7.32425
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      column_weight:
+        value: 4.90164
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_area:
+        value: 4602.27
+        unit: mm**2
+        rel_tol: 1.0e-05
+      primary_area:
+        value: 8397.23
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 0.366667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9108-V2
+  title: Low floor load, strength governs
+  kind: hand_calculation
+  source: Deep beams and a mild deflection limit.
+  inputs:
+    secondary_span: 8 m
+    secondary_spacing: 3 m
+    primary_span: 6 m
+    secondary_depth: 450 mm
+    primary_depth: 500 mm
+    design_load: 8 kN/m^2
+    service_load: 3 kN/m^2
+    deflection_ratio: 200
+    design_stress: 275 MPa
+    storeys: 3
+    storey_height: 3.5 m
+    column_stress_ratio: 0.5
+    web_share: 0.4
+    bracing_weight: 0.0 kg/m^2
+    connection_allowance: 0.0
+  expect:
+    no_warnings: true
+    results:
+      total_weight:
+        value: 19.8746
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_weight:
+        value: 11.0722
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      primary_weight:
+        value: 5.60529
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      column_weight:
+        value: 3.19709
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_area:
+        value: 4231.4
+        unit: mm**2
+        rel_tol: 1.0e-05
+      primary_area:
+        value: 5712.4
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 0.366667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9108-V3
+  title: Shallow beams with a strict limit
+  kind: boundary
+  source: Deflection governs and the weight is above 50 kg/m2.
+  inputs:
+    secondary_span: 12 m
+    secondary_spacing: 3 m
+    primary_span: 9 m
+    secondary_depth: 400 mm
+    primary_depth: 500 mm
+    design_load: 12 kN/m^2
+    service_load: 8 kN/m^2
+    deflection_ratio: 360
+    design_stress: 355 MPa
+    storeys: 10
+    storey_height: 4 m
+    column_stress_ratio: 0.6
+    web_share: 0.4
+    bracing_weight: 0.0 kg/m^2
+    connection_allowance: 0.0
+  expect:
+    warnings:
+    - above_usual_weight
+    - deflection_governs
+    results:
+      total_weight:
+        value: 119.847
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_weight:
+        value: 86.7068
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      primary_weight:
+        value: 23.4108
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      column_weight:
+        value: 9.72958
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_area:
+        value: 33136.4
+        unit: mm**2
+        rel_tol: 1.0e-05
+      primary_area:
+        value: 35787.3
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 0.366667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9108-V4
+  title: One floor
+  kind: cross_check
+  source: With one floor the column carries one floor load.
+  inputs:
+    secondary_span: 6 m
+    secondary_spacing: 2 m
+    primary_span: 6 m
+    secondary_depth: 300 mm
+    primary_depth: 400 mm
+    design_load: 7 kN/m^2
+    service_load: 3 kN/m^2
+    deflection_ratio: 250
+    design_stress: 355 MPa
+    storeys: 1
+    storey_height: 4 m
+    column_stress_ratio: 0.4
+    web_share: 0.4
+    bracing_weight: 0.0 kg/m^2
+    connection_allowance: 0.0
+  expect:
+    no_warnings: true
+    results:
+      total_weight:
+        value: 12.6294
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_weight:
+        value: 6.33227
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      primary_weight:
+        value: 4.7492
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      column_weight:
+        value: 1.54789
+        unit: kg/m**2
+        rel_tol: 1.0e-05
+      secondary_area:
+        value: 1613.32
+        unit: mm**2
+        rel_tol: 1.0e-05
+      primary_area:
+        value: 3629.96
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 0.366667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9108-V5
+  title: Column stress above the strength
+  kind: reject
+  source: A ratio above 1 is not possible.
+  inputs:
+    secondary_span: 6 m
+    secondary_spacing: 2 m
+    primary_span: 6 m
+    secondary_depth: 300 mm
+    primary_depth: 400 mm
+    design_load: 7 kN/m^2
+    service_load: 3 kN/m^2
+    deflection_ratio: 250
+    design_stress: 355 MPa
+    storeys: 1
+    storey_height: 4 m
+    column_stress_ratio: 1.2
+    web_share: 0.4
+    bracing_weight: 0.0 kg/m^2
+    connection_allowance: 0.0
+  expect_error: out_of_scope

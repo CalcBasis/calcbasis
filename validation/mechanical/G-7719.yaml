@@ -1,0 +1,165 @@
+calculation: mechanical/G-7719
+cases:
+- id: G-7719-V1
+  title: Rafter 600 mm deep with purlins 7.5 m long
+  kind: hand_calculation
+  source: Equal flanges 200 x 10 mm, braces L50 x 5 every 3 m.
+  inputs:
+    weak_inertia: 1334 cm^4
+    braced_flange_inertia: 667 cm^4
+    purlin_flange_inertia: 667 cm^4
+    torsion_constant: 18.4 cm^4
+    flange_distance: 0.59 m
+    purlin_offset: 0.11 m
+    brace_offset: 0.68 m
+    shear_center_distance: 0.4 m
+    purlin_span: 7.5 m
+    purlin_inertia: 440 cm^4
+    purlin_area: 8.8 cm^2
+    joint_ratio: 0.08
+    brace_angle: 45 deg
+    brace_area: 4.8 cm^2
+    brace_spacing: 3 m
+    moment: 400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 660.178
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.605897
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment_without_brace_stiffness:
+        value: 18.2231
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 0.210062
+        unit: MPa
+        rel_tol: 1.0e-05
+      monosymmetry:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      warping_used:
+        value: 1160910.0
+        unit: cm**6
+        rel_tol: 1.0e-05
+- id: G-7719-V2
+  title: Heavier braced flange and entered warping constant
+  kind: hand_calculation
+  source: Unequal flanges shift the critical moment.
+  inputs:
+    weak_inertia: 1500 cm^4
+    braced_flange_inertia: 900 cm^4
+    purlin_flange_inertia: 600 cm^4
+    torsion_constant: 25 cm^4
+    flange_distance: 0.7 m
+    purlin_offset: 0.11 m
+    brace_offset: 0.8 m
+    shear_center_distance: 0.5 m
+    purlin_span: 6 m
+    purlin_inertia: 300 cm^4
+    purlin_area: 7.5 cm^2
+    joint_ratio: 0.1
+    brace_angle: 50 deg
+    brace_area: 5.7 cm^2
+    brace_spacing: 1.5 m
+    brace_length: 1 m
+    warping_constant: 1700000.0 cm^6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 1029.51
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment_without_brace_stiffness:
+        value: 22.6633
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 0.269431
+        unit: MPa
+        rel_tol: 1.0e-05
+      monosymmetry:
+        value: 63.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_used:
+        value: 1700000.0
+        unit: cm**6
+        rel_tol: 1.0e-05
+- id: G-7719-V3
+  title: Moment above the critical moment
+  kind: boundary
+  source: Weak purlins and braces far apart.
+  inputs:
+    weak_inertia: 400 cm^4
+    braced_flange_inertia: 200 cm^4
+    purlin_flange_inertia: 200 cm^4
+    torsion_constant: 8 cm^4
+    flange_distance: 0.59 m
+    purlin_offset: 0.1 m
+    brace_offset: 0.68 m
+    shear_center_distance: 0.4 m
+    purlin_span: 9 m
+    purlin_inertia: 150 cm^4
+    purlin_area: 5 cm^2
+    joint_ratio: 0.05
+    brace_angle: 40 deg
+    brace_area: 3 cm^2
+    brace_spacing: 6 m
+    moment: 600 kN*m
+  expect:
+    warnings:
+    - above_critical_moment
+    results:
+      critical_moment:
+        value: 173.023
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 3.46775
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment_without_brace_stiffness:
+        value: 7.92308
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_stiffness:
+        value: 0.0463369
+        unit: MPa
+        rel_tol: 1.0e-05
+      monosymmetry:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      warping_used:
+        value: 348100.0
+        unit: cm**6
+        rel_tol: 1.0e-05
+- id: G-7719-V4
+  title: Braced flange far too heavy
+  kind: reject
+  source: The shift is larger than the distance to the purlin axis.
+  inputs:
+    weak_inertia: 1334 cm^4
+    braced_flange_inertia: 1334 cm^4
+    purlin_flange_inertia: 1 cm^4
+    torsion_constant: 18.4 cm^4
+    flange_distance: 0.59 m
+    purlin_offset: 0.11 m
+    brace_offset: 0.68 m
+    shear_center_distance: 0.2 m
+    purlin_span: 7.5 m
+    purlin_inertia: 440 cm^4
+    purlin_area: 8.8 cm^2
+    joint_ratio: 0.08
+    brace_angle: 45 deg
+    brace_area: 4.8 cm^2
+    brace_spacing: 3 m
+  expect_error: out_of_scope

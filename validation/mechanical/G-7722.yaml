@@ -1,0 +1,196 @@
+calculation: mechanical/G-7722
+cases:
+- id: G-7722-V1
+  title: Welded girder without stiffeners
+  kind: hand_calculation
+  source: Slender web.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    depth: 820 mm
+    clear_web_depth: 800 mm
+    web_thickness: 8 mm
+    shear: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 536.827
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 357.171
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.931398
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 596.475
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.732094
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_limit:
+        value: 41.6309
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7722-V2
+  title: Same girder with stiffeners
+  kind: hand_calculation
+  source: Stiffeners at 1000 mm raise the plate factor.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    depth: 820 mm
+    clear_web_depth: 800 mm
+    web_thickness: 8 mm
+    stiffener_spacing: 1000 mm
+    shear: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 616.477
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 410.165
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.81106
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 684.975
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.840716
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_limit:
+        value: 51.5884
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 8.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7722-V3
+  title: Stocky web
+  kind: hand_calculation
+  source: Full coefficient of 1.2.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    depth: 300 mm
+    clear_web_depth: 270 mm
+    web_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 1049.76
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 698.443
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1166.4
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 22.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_limit:
+        value: 28.743
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7722-V4
+  title: Stiffeners too far apart, overloaded
+  kind: boundary
+  source: Spacing above three times the depth does not help.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    depth: 820 mm
+    clear_web_depth: 800 mm
+    web_thickness: 6 mm
+    stiffener_spacing: 2600 mm
+    shear: 900 kN
+  expect:
+    warnings:
+    - stiffeners_too_far
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 539.183
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 358.738
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.66919
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 599.092
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.450987
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 133.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_limit:
+        value: 28.743
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7722-V5
+  title: Web deeper than the member
+  kind: reject
+  source: The clear depth is not below the overall depth.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    depth: 820 mm
+    clear_web_depth: 830 mm
+    web_thickness: 8 mm
+  expect_error: invalid_value
