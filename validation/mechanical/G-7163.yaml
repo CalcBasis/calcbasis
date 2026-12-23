@@ -1,0 +1,399 @@
+calculation: mechanical/G-7163
+cases:
+- id: G-7163-V1
+  title: Wide rib deck with holes in the webs, fastener in every valley
+  kind: published
+  source: 'AISI S310-20-C D5.1.2: k = 0.78, s = 8.75 in, D/L = 4.30.'
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0.0 mm
+    - position: 152.4 mm
+    - position: 304.8 mm
+    - position: 457.20000000000005 mm
+    - position: 609.6 mm
+    - position: 762.0 mm
+    - position: 914.4000000000001 mm
+    sidelap_connections: 15
+    depth: 37.338 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.624 mm
+    top_flat: 90.424 mm
+    web_flat: 38.862 mm
+    support_connection: weld
+    sidelap_connection: screw
+    thickness: 0.90932 mm
+    open_ratio: 0.100767
+    web_band: 25.4 mm
+  expect:
+    warnings:
+    - low_open_ratio
+    results:
+      shear_stiffness:
+        value: 15.9032
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      solid_stiffness:
+        value: 16.283
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.976677
+        unit: '1'
+        rel_tol: 1.0e-05
+      band_stiffness:
+        value: 0.780832
+        unit: '1'
+        rel_tol: 1.0e-05
+      developed_width:
+        value: 222.031
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 23.6152
+        unit: m
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.78793
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 3.87389
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 3.9454
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7163-V2
+  title: The same deck, fastener in every second valley
+  kind: published
+  source: 'AISI S310-20-C D5.1.2: D/L = 35.9 with holes, 35.8 without.'
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.338 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.624 mm
+    top_flat: 90.424 mm
+    web_flat: 38.862 mm
+    support_connection: weld
+    sidelap_connection: screw
+    thickness: 0.90932 mm
+    open_ratio: 0.100767
+    web_band: 25.4 mm
+  expect:
+    warnings:
+    - low_open_ratio
+    results:
+      shear_stiffness:
+        value: 4.542
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      solid_stiffness:
+        value: 4.58557
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.990499
+        unit: '1'
+        rel_tol: 1.0e-05
+      band_stiffness:
+        value: 0.780832
+        unit: '1'
+        rel_tol: 1.0e-05
+      developed_width:
+        value: 222.031
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 196.796
+        unit: m
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.78793
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 32.2828
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.57042
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7163-V3
+  title: Holes in webs and both flats, 40 % open
+  kind: hand_calculation
+  source: k = 0.9 + 0.16 − 0.75 = 0.31, s = 208.2 + (20 + 60 + 70)·2.226 mm.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    thickness: 0.75 mm
+    support_connection: weld
+    sidelap_connection: screw
+    open_ratio: 0.4
+    web_band: 30 mm
+    top_band: 70 mm
+    bottom_band: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness:
+        value: 2.30218
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      solid_stiffness:
+        value: 3.00598
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.765867
+        unit: '1'
+        rel_tol: 1.0e-05
+      band_stiffness:
+        value: 0.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      developed_width:
+        value: 542.071
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 321.468
+        unit: m
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 9.24793
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 52.7343
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.15076
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7163-V4
+  title: Lap up, screws
+  kind: hand_calculation
+  source: K_l = S_f/S_s = 1.3/3.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    thickness: 0.75 mm
+    support_connection: screw
+    sidelap_connection: screw
+    lap: up
+    open_ratio: 0.3
+    web_band: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness:
+        value: 1.23402
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      solid_stiffness:
+        value: 1.29855
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.950307
+        unit: '1'
+        rel_tol: 1.0e-05
+      band_stiffness:
+        value: 0.4275
+        unit: '1'
+        rel_tol: 1.0e-05
+      developed_width:
+        value: 288.551
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 269.64
+        unit: m
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 4.92278
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 44.2322
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.30826
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7163-V5
+  title: Open area of 20 %, the change of the formula
+  kind: boundary
+  source: k = 0.9 + 0.04 − 0.375 = 0.565.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    thickness: 0.75 mm
+    support_connection: weld
+    sidelap_connection: screw
+    open_ratio: 0.2
+    web_band: 39 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stiffness:
+        value: 2.8597
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      solid_stiffness:
+        value: 3.00598
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.951339
+        unit: '1'
+        rel_tol: 1.0e-05
+      band_stiffness:
+        value: 0.565
+        unit: '1'
+        rel_tol: 1.0e-05
+      developed_width:
+        value: 268.253
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_length:
+        value: 271.348
+        unit: m
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 4.5765
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_part:
+        value: 44.5125
+        unit: '1'
+        rel_tol: 1.0e-05
+      slip_part:
+        value: 4.15076
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7163-V6
+  title: No band given
+  kind: reject
+  source: Without a band the deck is solid.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    thickness: 0.75 mm
+    support_connection: weld
+    sidelap_connection: screw
+    open_ratio: 0.3
+  expect_error: invalid_value
+- id: G-7163-V7
+  title: Band wider than the web
+  kind: reject
+  source: 45 mm in a web of 39 mm.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    thickness: 0.75 mm
+    support_connection: weld
+    sidelap_connection: screw
+    open_ratio: 0.3
+    web_band: 45 mm
+  expect_error: invalid_value
+- id: G-7163-V8
+  title: Too many holes
+  kind: reject
+  source: The formula for k ends at 0.58.
+  inputs:
+    panel_length: 5486.4 mm
+    spans: 3
+    cover_width: 914.4 mm
+    end_fasteners:
+    - position: 0 mm
+    - position: 304.8 mm
+    - position: 609.6 mm
+    - position: 914.4 mm
+    sidelap_connections: 15
+    depth: 37.3 mm
+    pitch: 152.4 mm
+    bottom_flat: 39.7 mm
+    top_flat: 90.5 mm
+    web_flat: 39 mm
+    thickness: 0.75 mm
+    support_connection: weld
+    sidelap_connection: screw
+    open_ratio: 0.6
+    web_band: 30 mm
+  expect_error: out_of_scope

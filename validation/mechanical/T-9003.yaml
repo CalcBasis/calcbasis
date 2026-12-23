@@ -1,0 +1,183 @@
+calculation: mechanical/T-9003
+cases:
+- id: T-9003-V1
+  title: Tank of 3.6 × 9 m
+  kind: hand_calculation
+  source: The lowest 1.38 m lie more than 25 ft below the top and take 1/4 in.
+  inputs:
+    diameter:
+      value: 3.6
+      unit: m
+    shell_height:
+      value: 9.0
+      unit: m
+    roof_rise:
+      value: 0.3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      lower_shell:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-06
+      upper_shell:
+        value: 4.5466
+        unit: mm
+        rel_tol: 1.0e-06
+      thick_shell_height:
+        value: 1.38
+        unit: m
+        rel_tol: 1.0e-06
+      bottom_thickness:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_thickness_needed:
+        value: 3.429
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_lower_shell:
+        value: 6.096
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 91.6088418
+        unit: m**3
+        rel_tol: 1.0e-06
+      roof_slope:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_pressure:
+        value: 88.25985
+        unit: kPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 26.0609793
+        unit: MPa
+        rel_tol: 1.0e-06
+      wetted_area:
+        value: 101.787602
+        unit: m**2
+        rel_tol: 1.0e-06
+      steel_mass:
+        value: 4.63898492
+        unit: t
+        rel_tol: 1.0e-06
+      weak_joint_possible:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9003-V2
+  title: Above 30 ft only the lower part is wetted
+  kind: hand_calculation
+  source: 10 m high, area up to 9.144 m; heavy roof plate with a slope of 1:12.
+  inputs:
+    diameter:
+      value: 4.0
+      unit: m
+    shell_height:
+      value: 10.0
+      unit: m
+    roof_rise:
+      value: 0.166666666667
+      unit: m
+    roof_thickness:
+      value: 5.0
+      unit: mm
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      wetted_area:
+        value: 114.906893
+        unit: m**2
+        rel_tol: 1.0e-06
+      weak_joint_possible:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bottom_pressure:
+        value: 83.356525
+        unit: kPa
+        rel_tol: 1.0e-06
+      roof_slope:
+        value: 0.0833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9003-B1
+  title: Exactly 1100 gal
+  kind: boundary
+  source: 12 gage all over.
+  inputs:
+    diameter:
+      value: 1.5
+      unit: m
+    shell_height:
+      value: 2.35631536629
+      unit: m
+    roof_rise:
+      value: 0.125
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      lower_shell:
+        value: 2.667
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_thickness:
+        value: 2.667
+        unit: mm
+        rel_tol: 1.0e-06
+      roof_thickness_needed:
+        value: 2.667
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 4.16395296
+        unit: m**3
+        rel_tol: 1.0e-06
+      thick_shell_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: T-9003-B2
+  title: Slender tank with a flat roof
+  kind: boundary
+  source: 2 m wide and 9 m high; slope 1:20.
+  inputs:
+    diameter:
+      value: 2.0
+      unit: m
+    shell_height:
+      value: 9.0
+      unit: m
+    roof_rise:
+      value: 0.05
+      unit: m
+  expect:
+    warnings:
+    - tank_too_slender
+    - roof_slope
+    results:
+      roof_slope:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9003-R1
+  title: Shell above 35 ft
+  kind: reject
+  source: 11 m.
+  inputs:
+    diameter:
+      value: 4.0
+      unit: m
+    shell_height:
+      value: 11.0
+      unit: m
+    roof_rise:
+      value: 0.3
+      unit: m
+  expect_error: out_of_scope

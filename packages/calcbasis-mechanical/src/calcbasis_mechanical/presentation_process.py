@@ -106,6 +106,16 @@ PROCESS_SYMBOLS = {
 }
 
 PROCESS = {
+    "mechanical/S-4104": {
+        "group": "packed-columns",
+        "slug": "s-4104-packing-factors",
+        "guidance": (
+            "Use this to get the packing factor for the diameter of a packed column from the general "
+            "flooding correlation, or to see what a larger size of the same packing brings. The constants "
+            "for mechanical/S-4102 and the dry packing factor for mechanical/S-4103 come from the maker. It "
+            "is part of the hosted service."
+        ),
+    },
     "mechanical/S-2003": {
         "group": "gas-liquid-separators",
         "slug": "s-2003-vertical-separator-design",
@@ -482,6 +492,24 @@ PROCESS = {
             r"t_l = \frac{A_l L}{Q_l}, \quad v_l = \frac{Q_l}{A_l}, \quad V_l = A_l L",
             r"v_g = \frac{Q_g}{\pi D^2 / 4 - A_l}, \quad t_g = \frac{L}{v_g}",
             r"b = 2 \sqrt{h (D - h)}",
+        ],
+    },
+    "mechanical/S-2104": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2104-double-barrel-separator",
+        "featured_case": "S-2104-V1",
+        "guidance": (
+            "Use this when a horizontal separator has much gas and little liquid, and fast gas over open "
+            "liquid would tear droplets off. Check the liquid surface of a single barrel with "
+            "mechanical/S-2105 first."
+        ),
+        "formulas_latex": [
+            r"w = \sqrt{\frac{4 g d (\rho_l - \rho_g)}{3\, C_D(Re)\, \rho_g}}",
+            r"D_u = \sqrt{\frac{4 Q_g}{\pi x_L w}} \ \text{or} \ D_g",
+            r"v_g = \frac{4 Q_g}{\pi D_u^2}, \quad K = v_g \sqrt{\frac{\rho_g}{\rho_l - \rho_g}}",
+            r"L_n = \frac{v_g D_u}{w} = \frac{4 Q_g}{\pi D_u w}, \quad S_t = \frac{L}{L_n}",
+            r"D_m = \sqrt{\frac{4 Q_l t_r}{\pi x_f L}}",
+            r"t_l = \frac{x_f \pi D_l^2 L}{4 Q_l}",
         ],
     },
     "mechanical/S-2105": {
@@ -1004,6 +1032,23 @@ PROCESS = {
             r"V_s = Q_b\, t_b, \quad h_s = \frac{4\, V_s}{\pi D^2}",
             r"Z = Z_N + Z_t + Z_b + h_s",
             r"x_Z = \frac{Z}{D}",
+        ],
+    },
+    "mechanical/S-4101": {
+        "group": "packed-columns",
+        "slug": "s-4101-packed-column-flooding-diameter",
+        "featured_case": "S-4101-V1",
+        "guidance": (
+            "Use this for a first diameter of a column with random packing when only the packing factor "
+            "is known. With the three constants of a packing, mechanical/S-4102 also gives the pressure "
+            "loss."
+        ),
+        "formulas_latex": [
+            r"X = \frac{Q_l \rho_l}{Q_g \rho_g} \sqrt{\frac{\rho_g}{\rho_l}} \quad \text{(at least 0.01 in } Y \text{)}",
+            r"Y = 10^{-1.668 - 1.085 \lg X - 0.297 (\lg X)^2}",
+            r"u_f = \sqrt{\frac{Y g (\rho_l - \rho_g)}{\rho_g F_p\, (1000 / \rho_l)\, \mu_l^{0.2}}} \quad (\mathrm{kg/m^3},\ \mathrm{mPa\,s})",
+            r"D_n = \sqrt{\frac{4 Q_g}{\pi x_f u_f}}",
+            r"u_g = \frac{4 Q_g}{\pi D^2}, \quad x_a = \frac{u_g}{u_f}, \quad B = \frac{4 Q_l}{\pi D^2}",
         ],
     },
     "mechanical/S-4102": {

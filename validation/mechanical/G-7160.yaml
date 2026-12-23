@@ -1,0 +1,200 @@
+calculation: mechanical/G-7160
+cases:
+- id: G-7160-V1
+  title: Joist with a slender web in service
+  kind: hand_calculation
+  source: λ_l = 1.08. The deflection is 5·w·L⁴/(384·E·I) with w = 8·M/L².
+  inputs:
+    moment: 3.5 kN*m
+    gross_inertia: 180 cm^4
+    section_modulus: 18 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 3 kN*m
+    distortional_buckling_moment: 5 kN*m
+    span: 4 m
+  expect:
+    no_warnings: true
+    results:
+      effective_inertia:
+        value: 145.369
+        unit: cm^4
+        rel_tol: 1.0e-05
+      deflection:
+        value: 19.7674
+        unit: mm
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 202.354
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.807605
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.08012
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 2.82662
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.83666
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 3.0833
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7160-V2
+  title: 'Wide flange: distortional buckling governs'
+  kind: hand_calculation
+  source: λ_d = 1.15.
+  inputs:
+    moment: 4 kN*m
+    gross_inertia: 180 cm^4
+    section_modulus: 18 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 12 kN*m
+    distortional_buckling_moment: 3 kN*m
+  expect:
+    no_warnings: true
+    results:
+      effective_inertia:
+        value: 126.185
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.701025
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.57735
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 4.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.1547
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 2.8041
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7160-V3
+  title: Unbraced beam
+  kind: hand_calculation
+  source: M_cre/M = 1.25.
+  inputs:
+    moment: 4 kN*m
+    gross_inertia: 180 cm^4
+    section_modulus: 18 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 12 kN*m
+    distortional_buckling_moment: 9 kN*m
+    lateral_buckling_moment: 5 kN*m
+    span: 3 m
+  expect:
+    no_warnings: true
+    results:
+      effective_inertia:
+        value: 155.556
+        unit: cm^4
+        rel_tol: 1.0e-05
+      deflection:
+        value: 11.8754
+        unit: mm
+        rel_tol: 1.0e-05
+      span_ratio:
+        value: 252.622
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.864198
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.536718
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 3.45679
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 4.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7160-V4
+  title: Stocky beam at the yield moment
+  kind: boundary
+  source: 'No reduction: the gross inertia holds.'
+  inputs:
+    moment: 6.21 kN*m
+    gross_inertia: 180 cm^4
+    section_modulus: 18 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 20 kN*m
+    distortional_buckling_moment: 20 kN*m
+  expect:
+    no_warnings: true
+    results:
+      effective_inertia:
+        value: 180.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.557225
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.557225
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 6.21
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7160-V5
+  title: Moment above first yield
+  kind: reject
+  source: M_y = 6.21 kN·m.
+  inputs:
+    moment: 7 kN*m
+    gross_inertia: 180 cm^4
+    section_modulus: 18 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 20 kN*m
+  expect_error: out_of_scope

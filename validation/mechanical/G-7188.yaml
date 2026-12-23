@@ -1,0 +1,501 @@
+calculation: mechanical/G-7188
+cases:
+- id: G-7188-P1
+  title: Tub girder in positive bending (FHWA example 4)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 24 (2015), 8.1.1.3 and 8.5.1: M_p = 43,986 kip-ft, M_y = 28,326 kip-ft, D_p = 12.15
+    in, D_t = 97.46 in, M_n = 36,824 kip-ft, ratio 0.906. Printed values are rounded.'
+  inputs:
+    effective_width: 6553.2 mm
+    slab_thickness: 228.6 mm
+    concrete_strength: 27.579029172673444 MPa
+    top_flange_width: 914.4 mm
+    top_flange_thickness: 22.224999999999998 mm
+    web_depth: 2143.76 mm
+    web_thickness: 15.875 mm
+    bottom_flange_width: 2501.8999999999996 mm
+    bottom_flange_thickness: 14.2875 mm
+    bottom_yield_strength: 344.73786465841806 MPa
+    continuous: 'yes'
+    haunch: 66.675 mm
+    steel_moment: 17134.149322038073 kN*m
+    long_term_moment: 5817.136907315873 kN*m
+    moment: 45245.00075376716 kN*m
+    elastic_modulus: 199947.96150188247 MPa
+    web_count: 2.061611374407583
+    steel_modulus: 94422.26276799999 cm^3
+    long_term_modulus: 121837.82083999999 cm^3
+    short_term_modulus: 133734.82930399998 cm^3
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 49922.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 49922.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.906311
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 59620.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 38401.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 308.596
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.296804
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 35117.8
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 43516.1
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 2475.55
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7188-P2
+  title: Straight I-girder in positive bending (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.1.1.4 and 10.2.4.1: M_y = 10,229 kip-ft, D_p = 11.67 in, M_n = 13,298
+    kip-ft. M_p = 14,459 kip-ft. One printed line shows 3,060 kips for the deck, but the total agrees with its P_s
+    of 3,488 kips. Printed values are rounded.'
+  inputs:
+    effective_width: 2895.6 mm
+    slab_thickness: 228.6 mm
+    concrete_strength: 27.579029172673444 MPa
+    top_flange_width: 406.4 mm
+    top_flange_thickness: 25.4 mm
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    bottom_flange_width: 457.2 mm
+    bottom_flange_thickness: 34.925 mm
+    bottom_yield_strength: 344.73786465841806 MPa
+    continuous: 'yes'
+    haunch: 63.5 mm
+    steel_moment: 3731.8889027821792 kN*m
+    long_term_moment: 1222.6088349078402 kN*m
+    moment: 13282.948439802729 kN*m
+    elastic_modulus: 199947.96150188247 MPa
+    steel_modulus: 32331.677271999997 cm^3
+    long_term_modulus: 41180.691832 cm^3
+    short_term_modulus: 44654.74939999999 cm^3
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 18029.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 18029.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.736745
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 19603.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 13868.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 296.451
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.33531
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 15517.2
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 16736.4
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 2105.03
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7188-V1
+  title: Neutral axis in the deck, simple span
+  kind: hand_calculation
+  source: Steel force 345·(300·20 + 1200·12 + 400·25) N is below the deck force.
+  inputs:
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 1200 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 400 mm
+    bottom_flange_thickness: 25 mm
+    bottom_yield_strength: 345 MPa
+    continuous: 'no'
+    haunch: 50 mm
+    moment: 6000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 9465.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 9465.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.633861
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 9465.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 137.098
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.215461
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 16830.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 10488.0
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 1515.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7188-V2
+  title: Neutral axis in the web
+  kind: hand_calculation
+  source: Narrow deck; the web is compact with 2·D_cp/t_w below the limit.
+  inputs:
+    effective_width: 1200 mm
+    slab_thickness: 200 mm
+    concrete_strength: 28 MPa
+    top_flange_width: 300 mm
+    top_flange_thickness: 16 mm
+    web_depth: 1000 mm
+    web_thickness: 14 mm
+    bottom_flange_width: 450 mm
+    bottom_flange_thickness: 30 mm
+    bottom_yield_strength: 345 MPa
+    continuous: 'no'
+    haunch: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 6319.52
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 6319.52
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 7757.04
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 465.41
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.868432
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 5712.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 11143.5
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 1276.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 219.41
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7188-V3
+  title: Hybrid girder with lateral bending
+  kind: hand_calculation
+  source: Bottom flange 485 MPa, web and top flange 345 MPa, f_l·S_xt/3 added to the moment.
+  inputs:
+    effective_width: 2800 mm
+    slab_thickness: 230 mm
+    concrete_strength: 32 MPa
+    top_flange_width: 350 mm
+    top_flange_thickness: 20 mm
+    web_depth: 1500 mm
+    web_thickness: 13 mm
+    bottom_flange_width: 450 mm
+    bottom_flange_thickness: 32 mm
+    bottom_yield_strength: 485 MPa
+    continuous: 'yes'
+    haunch: 60 mm
+    top_yield_strength: 345 MPa
+    web_yield_strength: 345 MPa
+    steel_moment: 3000 kN*m
+    long_term_moment: 1500 kN*m
+    moment: 12000 kN*m
+    lateral_stress: 15 MPa
+    hybrid_factor: 0.98
+    steel_modulus: 28000 cm^3
+    long_term_modulus: 34000 cm^3
+    short_term_modulus: 37000 cm^3
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 18703.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 18703.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.650887
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 18901.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 16848.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 211.745
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.2737
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 17516.8
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 16126.5
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 1842.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7188-V4
+  title: Deck force equal to the steel force
+  kind: boundary
+  source: The plastic neutral axis is at the underside of the deck.
+  inputs:
+    effective_width: 3000 mm
+    slab_thickness: 200 mm
+    concrete_strength: 18.941176470588236 MPa
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 1000 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 400 mm
+    bottom_flange_thickness: 25 mm
+    bottom_yield_strength: 345 MPa
+    continuous: 'no'
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 6417.14
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 6417.14
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 6701.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 0.382482
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 9660.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 9660.0
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 1245.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7188-V5
+  title: 'Weak concrete and heavy steel: ductility limit'
+  kind: hand_calculation
+  source: 'D_p is above 0.42·D_t: warning ductility.'
+  inputs:
+    effective_width: 1500 mm
+    slab_thickness: 200 mm
+    concrete_strength: 21 MPa
+    top_flange_width: 300 mm
+    top_flange_thickness: 16 mm
+    web_depth: 500 mm
+    web_thickness: 25 mm
+    bottom_flange_width: 500 mm
+    bottom_flange_thickness: 45 mm
+    bottom_yield_strength: 250 MPa
+    continuous: 'no'
+  expect:
+    warnings:
+    - ductility
+    results:
+      design_resistance:
+        value: 2951.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 2951.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 4158.37
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 391.6
+        unit: mm
+        rel_tol: 1.0e-05
+      ductility_ratio:
+        value: 1.2252
+        unit: '1'
+        rel_tol: 1.0e-05
+      slab_force:
+        value: 5355.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 9950.0
+        unit: kN
+        rel_tol: 1.0e-05
+      section_depth:
+        value: 761.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_plastic_depth:
+        value: 175.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7188-V6
+  title: Continuous span without section moduli
+  kind: reject
+  source: M_y is needed for the limit 1.3·R_h·M_y.
+  inputs:
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 1200 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 400 mm
+    bottom_flange_thickness: 25 mm
+    bottom_yield_strength: 345 MPa
+    continuous: 'yes'
+  expect_error: missing_input
+- id: G-7188-V7
+  title: Web not compact
+  kind: reject
+  source: 2·D_cp/t_w is above 3.76·√(E/F_yc).
+  inputs:
+    effective_width: 600 mm
+    slab_thickness: 150 mm
+    concrete_strength: 25 MPa
+    top_flange_width: 250 mm
+    top_flange_thickness: 12 mm
+    web_depth: 1400 mm
+    web_thickness: 10 mm
+    bottom_flange_width: 600 mm
+    bottom_flange_thickness: 40 mm
+    bottom_yield_strength: 345 MPa
+    continuous: 'no'
+  expect_error: out_of_scope
+- id: G-7188-V8
+  title: Steel stronger than 70 ksi
+  kind: reject
+  source: Flanges above 485 MPa cannot be compact.
+  inputs:
+    effective_width: 3000 mm
+    slab_thickness: 220 mm
+    concrete_strength: 30 MPa
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 1200 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 400 mm
+    bottom_flange_thickness: 25 mm
+    bottom_yield_strength: 690 MPa
+    continuous: 'no'
+  expect_error: out_of_scope

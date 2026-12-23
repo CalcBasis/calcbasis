@@ -1,0 +1,482 @@
+calculation: mechanical/G-7182
+cases:
+- id: G-7182-P1
+  title: End panel of a straight I-girder (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.2.4.2.1: k = 8.15, V_n = 390 kips for V_u = 388 kips. Printed values
+    are rounded.'
+  inputs:
+    panel_type: end
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    web_yield_strength: 344.73786465841806 MPa
+    stiffener_spacing: 2209.7999999999997 mm
+    shear_force: 1725.909986721074 kN
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1733.28
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1733.28
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.995751
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1733.28
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 1725.91
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 4450.45
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.389461
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 8.14507
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 138.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-P2
+  title: First interior panel with tension field (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.2.4.2.2: C = 0.267, V_p = 1,001 kips, V_n = 475 kips, ratio 0.726.
+    Printed values are rounded.'
+  inputs:
+    panel_type: interior
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    web_yield_strength: 344.73786465841806 MPa
+    stiffener_spacing: 5105.4 mm
+    flange_area: 20483.829999999998 mm^2
+    shear_force: 1534.6364572648724 kN
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2110.56
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 2110.56
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.727123
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1189.39
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 921.171
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 1534.64
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 4450.45
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.267252
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.58922
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 138.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 2.17323
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-P3
+  title: Unstiffened inclined web of a tub girder (FHWA example 4)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 24 (2015), 8.5.1.2: V_ui = 381 kips for a slope of 1 in 4, C = 0.235, V_p = 1,577
+    kips, V_cr = 370 kips. Printed values are rounded.'
+  inputs:
+    panel_type: unstiffened
+    web_depth: 2209.7999999999997 mm
+    web_thickness: 15.875 mm
+    web_yield_strength: 344.73786465841806 MPa
+    shear_force: 1645.841997646385 kN
+    web_angle: 14.036243467926477 deg
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    warnings:
+    - overstressed
+    results:
+      design_resistance:
+        value: 1648.17
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1648.17
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.02932
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1648.17
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 1696.5
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 7014.29
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.234974
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 139.2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-V1
+  title: Stocky unstiffened web
+  kind: hand_calculation
+  source: D/t_w = 50 is below 1.12·√(200000·5/345) = 60.3, so C = 1.
+  inputs:
+    panel_type: unstiffened
+    web_depth: 800 mm
+    web_thickness: 16 mm
+    web_yield_strength: 345 MPa
+    shear_force: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2561.28
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 2561.28
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.78086
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 2561.28
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 2561.28
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-V2
+  title: Inelastic shear buckling
+  kind: hand_calculation
+  source: 'D/t_w = 90 with d_o/D = 1: k = 10, limits 85.3 and 106.6, C = 85.3/90.'
+  inputs:
+    panel_type: end
+    web_depth: 1350 mm
+    web_thickness: 15 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 1350 mm
+    shear_force: 3000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 3839.31
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 3839.31
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.781391
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 3839.31
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 3000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 4052.03
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.947504
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-V3
+  title: 'Small flanges: reduced tension field'
+  kind: hand_calculation
+  source: 2·D·t_w/ΣA_f = 4 is above 2.5, so d_o/D is added in the denominator.
+  inputs:
+    panel_type: interior
+    web_depth: 2000 mm
+    web_thickness: 14 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 3000 mm
+    flange_area: 14000 mm^2
+    shear_force: 2500 kN
+  expect:
+    warnings:
+    - small_flanges
+    results:
+      design_resistance:
+        value: 2805.11
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 2805.11
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.891232
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1804.61
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 1000.5
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 2500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 5602.8
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.32209
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 7.22222
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 142.857
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-V4
+  title: Stiffeners exactly three depths apart
+  kind: boundary
+  source: The limit of a stiffened interior panel.
+  inputs:
+    panel_type: interior
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 5400 mm
+    flange_area: 30000 mm^2
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2505.35
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 2505.35
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1542.4
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 962.947
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 5042.52
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.305879
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.55556
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 128.571
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_flange_ratio:
+        value: 1.68
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-V5
+  title: Stiffeners further apart than three depths
+  kind: hand_calculation
+  source: Counts as unstiffened, k = 5.
+  inputs:
+    panel_type: interior
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 6000 mm
+    flange_area: 30000 mm^2
+    shear_force: 1500 kN
+  expect:
+    warnings:
+    - overstressed
+    - wide_panel
+    results:
+      design_resistance:
+        value: 1388.16
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_resistance:
+        value: 1388.16
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.08057
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_resistance:
+        value: 1388.16
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_field_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      plastic_shear:
+        value: 5042.52
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.275291
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 128.571
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7182-V6
+  title: End panel too long
+  kind: reject
+  source: d_o/D = 2 is above 1.5.
+  inputs:
+    panel_type: end
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 3000 mm
+  expect_error: out_of_scope
+- id: G-7182-V7
+  title: Stiffened panel without spacing
+  kind: reject
+  source: stiffener_spacing is needed.
+  inputs:
+    panel_type: end
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+  expect_error: missing_input
+- id: G-7182-V8
+  title: Interior panel without flange area
+  kind: reject
+  source: flange_area is needed.
+  inputs:
+    panel_type: interior
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 1500 mm
+  expect_error: missing_input

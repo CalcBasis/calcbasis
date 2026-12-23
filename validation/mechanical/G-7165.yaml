@@ -1,0 +1,166 @@
+calculation: mechanical/G-7165
+cases:
+- id: G-7165-V1
+  title: Purlin roof with compressed glass fibre, wind
+  kind: hand_calculation
+  source: 0.95·4 kN at all flutes.
+  inputs:
+    screw_strength: 4 kN
+    gap: 8 mm
+    load_type: wind
+    lap: down
+  expect:
+    no_warnings: true
+    results:
+      interior_strength:
+        value: 3.8
+        unit: kN
+        rel_tol: 1.0e-05
+      sidelap_strength:
+        value: 3.8
+        unit: kN
+        rel_tol: 1.0e-05
+      interior_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      sidelap_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7165-V2
+  title: Earthquake, lap up
+  kind: hand_calculation
+  source: 0.80·4 kN inside the panel.
+  inputs:
+    screw_strength: 4 kN
+    gap: 8 mm
+    load_type: other
+    lap: up
+  expect:
+    no_warnings: true
+    results:
+      interior_strength:
+        value: 3.2
+        unit: kN
+        rel_tol: 1.0e-05
+      interior_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7165-V3
+  title: Foam board of 50 mm, lap up
+  kind: hand_calculation
+  source: S_nf = 12·2.5/6 = 5 kN/m from the side laps alone.
+  inputs:
+    screw_strength: 4 kN
+    gap: 50 mm
+    load_type: wind
+    lap: up
+    sidelap_connections: 12
+    stitch_strength: 2.5 kN
+    panel_length: 6 m
+  expect:
+    warnings:
+    - gap
+    results:
+      interior_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      sidelap_only_strength:
+        value: 5.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      interior_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7165-V4
+  title: Large gap, lap down
+  kind: hand_calculation
+  source: Interior screws are left out, the side lap screws keep 4 kN.
+  inputs:
+    screw_strength: 4 kN
+    gap: 20 mm
+    load_type: wind
+    lap: down
+  expect:
+    warnings:
+    - gap
+    results:
+      interior_strength:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      sidelap_strength:
+        value: 4.0
+        unit: kN
+        rel_tol: 1.0e-05
+      interior_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      sidelap_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7165-V5
+  title: Gap of 9.53 mm
+  kind: boundary
+  source: Still the small gap.
+  inputs:
+    screw_strength: 4 kN
+    gap: 9.53 mm
+    load_type: wind
+    lap: down
+  expect:
+    no_warnings: true
+    results:
+      interior_strength:
+        value: 3.8
+        unit: kN
+        rel_tol: 1.0e-05
+      sidelap_strength:
+        value: 3.8
+        unit: kN
+        rel_tol: 1.0e-05
+      interior_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      sidelap_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7165-V6
+  title: Side lap data missing
+  kind: reject
+  source: Only the side laps carry shear.
+  inputs:
+    screw_strength: 4 kN
+    gap: 50 mm
+    load_type: wind
+    lap: up
+  expect_error: missing_input
+- id: G-7165-V7
+  title: Side lap data that do not apply
+  kind: reject
+  source: The gap is small.
+  inputs:
+    screw_strength: 4 kN
+    gap: 8 mm
+    load_type: wind
+    lap: down
+    sidelap_connections: 12
+  expect_error: invalid_value
+- id: G-7165-V8
+  title: Insulation too thick
+  kind: reject
+  source: 100 mm is above 82.6 mm.
+  inputs:
+    screw_strength: 4 kN
+    gap: 100 mm
+    load_type: wind
+    lap: down
+  expect_error: out_of_scope

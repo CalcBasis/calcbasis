@@ -1,0 +1,254 @@
+calculation: mechanical/G-7156
+cases:
+- id: G-7156-V1
+  title: Punched joist, straight part of the distortional curve
+  kind: hand_calculation
+  source: λ_d = 0.758 lies between the two limits.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    net_modulus: 18.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 20 kN*m
+    distortional_buckling_moment: 12 kN*m
+    moment: 4 kN*m
+  expect:
+    warnings:
+    - braced
+    results:
+      bending_strength:
+        value: 5.40815
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6.00906
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.739624
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      net_yield_moment:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.587367
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.758288
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.541332
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 0.920646
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 6.00906
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7156-V2
+  title: 'Unbraced joist: local with lateral-torsional buckling'
+  kind: hand_calculation
+  source: M_cre/M_y = 1.45.
+  inputs:
+    design_basis: ASD
+    section_modulus: 20 cm^3
+    net_modulus: 18.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 4 kN*m
+    distortional_buckling_moment: 12 kN*m
+    lateral_buckling_moment: 10 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 2.72261
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 4.54676
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      net_yield_moment:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 6.19722
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 1.24471
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 4.54676
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.758288
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.541332
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 0.920646
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 6.00906
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7156-V3
+  title: Slender flange and long span
+  kind: hand_calculation
+  source: M_cre is below 0.56·M_y, and λ_d is above λ_d2.
+  inputs:
+    design_basis: LSD
+    section_modulus: 20 cm^3
+    net_modulus: 19.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 9 kN*m
+    distortional_buckling_moment: 3 kN*m
+    lateral_buckling_moment: 3.5 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 3.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 3.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      net_yield_moment:
+        value: 6.762
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 3.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.62361
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 3.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 1.51658
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.633422
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 0.737141
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 3.88973
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7156-V4
+  title: 'Stocky braced joist: the net section yields'
+  kind: boundary
+  source: λ_d is below λ_d1.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    net_modulus: 18.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 60 kN*m
+    distortional_buckling_moment: 40 kN*m
+    lateral_buckling_moment: 30 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 5.7753
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      net_yield_moment:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      global_strength:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.339116
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strength:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.415331
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_limit:
+        value: 0.541332
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_limit:
+        value: 0.920646
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strength:
+        value: 6.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7156-V5
+  title: Net modulus above the gross one
+  kind: reject
+  source: The hole cannot add steel.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    net_modulus: 21 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 20 kN*m
+  expect_error: invalid_value

@@ -1,0 +1,427 @@
+calculation: mechanical/G-7168
+cases:
+- id: G-7168-V1
+  title: Portal of a small hall, LRFD
+  kind: hand_calculation
+  source: R_M = 0.85, P_es = 0.85·4000·10/25 = 1360 kN, B_2 = 1360/(1360 − 160).
+  inputs:
+    design_basis: LRFD
+    story_load: 160 kN
+    frame_load: 160 kN
+    story_height: 4 m
+    story_shear: 10 kN
+    story_drift: 25 mm
+    level_load: 160 kN
+    axial_nt: 40 kN
+    axial_lt: 5 kN
+    moment_nt: 6 kN*m
+    moment_lt: 9 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 4 m
+    moment_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 16.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 45.6667
+        unit: kN
+        rel_tol: 1.0e-05
+      member_amplifier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      story_amplifier:
+        value: 1.13333
+        unit: '1'
+        rel_tol: 1.0e-05
+      notional_load:
+        value: 0.666667
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_buckling_load:
+        value: 507.143
+        unit: kN
+        rel_tol: 1.0e-05
+      story_buckling_load:
+        value: 1360.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.108696
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7168-V2
+  title: The same in ASD with leaning columns
+  kind: hand_calculation
+  source: α = 1.6, R_M = 1 − 0.15·60/110.
+  inputs:
+    design_basis: ASD
+    story_load: 110 kN
+    frame_load: 60 kN
+    story_height: 4 m
+    story_shear: 10 kN
+    story_drift: 25 mm
+    level_load: 110 kN
+    axial_nt: 28 kN
+    axial_lt: 3 kN
+    moment_nt: 4 kN*m
+    moment_lt: 6 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 4 m
+    transverse_load: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 11.2503
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 31.4083
+        unit: kN
+        rel_tol: 1.0e-05
+      member_amplifier:
+        value: 1.10841
+        unit: '1'
+        rel_tol: 1.0e-05
+      story_amplifier:
+        value: 1.13611
+        unit: '1'
+        rel_tol: 1.0e-05
+      notional_load:
+        value: 0.733333
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_buckling_load:
+        value: 507.143
+        unit: kN
+        rel_tol: 1.0e-05
+      story_buckling_load:
+        value: 1469.09
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.119807
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7168-V3
+  title: Braced frame, high axial force
+  kind: hand_calculation
+  source: 'r_y = 0.725: τ_b = 4·0.725·0.275 = 0.7975.'
+  inputs:
+    design_basis: LSD
+    story_load: 600 kN
+    frame_load: 0 kN
+    story_height: 3 m
+    story_shear: 40 kN
+    story_drift: 6 mm
+    level_load: 600 kN
+    axial_nt: 300 kN
+    axial_lt: 0 kN
+    moment_nt: 2 kN*m
+    moment_lt: 0 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 2.5 m
+  expect:
+    warnings:
+    - tau
+    results:
+      moment:
+        value: 2.81496
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_amplifier:
+        value: 1.40748
+        unit: '1'
+        rel_tol: 1.0e-05
+      story_amplifier:
+        value: 1.03093
+        unit: '1'
+        rel_tol: 1.0e-05
+      notional_load:
+        value: 2.5
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.718336
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_buckling_load:
+        value: 1036.23
+        unit: kN
+        rel_tol: 1.0e-05
+      story_buckling_load:
+        value: 20000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.724638
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7168-V4
+  title: High axial force with more notional load
+  kind: hand_calculation
+  source: τ_b = 1, N_i = 600·(1/240 + 1/1000) = 3.1 kN.
+  inputs:
+    design_basis: LSD
+    story_load: 600 kN
+    frame_load: 0 kN
+    story_height: 3 m
+    story_shear: 40 kN
+    story_drift: 6 mm
+    level_load: 600 kN
+    axial_nt: 300 kN
+    axial_lt: 0 kN
+    moment_nt: 2 kN*m
+    moment_lt: 0 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 2.5 m
+    extra_notional_load: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 2.60103
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_amplifier:
+        value: 1.30051
+        unit: '1'
+        rel_tol: 1.0e-05
+      story_amplifier:
+        value: 1.03093
+        unit: '1'
+        rel_tol: 1.0e-05
+      notional_load:
+        value: 3.1
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_buckling_load:
+        value: 1298.29
+        unit: kN
+        rel_tol: 1.0e-05
+      story_buckling_load:
+        value: 20000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.724638
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7168-V5
+  title: Axial force of half the yield load
+  kind: boundary
+  source: 'r_y = 0.5: τ_b = 1.'
+  inputs:
+    design_basis: LRFD
+    story_load: 200 kN
+    frame_load: 0 kN
+    story_height: 3 m
+    story_shear: 10 kN
+    story_drift: 5 mm
+    level_load: 200 kN
+    axial_nt: 207 kN
+    axial_lt: 0 kN
+    moment_nt: 1 kN*m
+    moment_lt: 1 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 2.5 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 2.22417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 207.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_amplifier:
+        value: 1.18968
+        unit: '1'
+        rel_tol: 1.0e-05
+      story_amplifier:
+        value: 1.03448
+        unit: '1'
+        rel_tol: 1.0e-05
+      notional_load:
+        value: 0.833333
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_buckling_load:
+        value: 1298.29
+        unit: kN
+        rel_tol: 1.0e-05
+      story_buckling_load:
+        value: 6000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7168-V6
+  title: Very soft story
+  kind: hand_calculation
+  source: B_2 above 1.7.
+  inputs:
+    design_basis: LRFD
+    story_load: 160 kN
+    frame_load: 160 kN
+    story_height: 4 m
+    story_shear: 10 kN
+    story_drift: 100 mm
+    level_load: 160 kN
+    axial_nt: 40 kN
+    axial_lt: 5 kN
+    moment_nt: 6 kN*m
+    moment_lt: 9 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 4 m
+  expect:
+    warnings:
+    - large_drift
+    results:
+      moment:
+        value: 23.5842
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 49.4444
+        unit: kN
+        rel_tol: 1.0e-05
+      member_amplifier:
+        value: 1.09737
+        unit: '1'
+        rel_tol: 1.0e-05
+      story_amplifier:
+        value: 1.88889
+        unit: '1'
+        rel_tol: 1.0e-05
+      notional_load:
+        value: 0.666667
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_buckling_load:
+        value: 507.143
+        unit: kN
+        rel_tol: 1.0e-05
+      story_buckling_load:
+        value: 340.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.108696
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7168-V7
+  title: Story that buckles
+  kind: reject
+  source: P_es = 136 kN is below 160 kN.
+  inputs:
+    design_basis: LRFD
+    story_load: 160 kN
+    frame_load: 160 kN
+    story_height: 4 m
+    story_shear: 10 kN
+    story_drift: 250 mm
+    level_load: 160 kN
+    axial_nt: 40 kN
+    axial_lt: 5 kN
+    moment_nt: 6 kN*m
+    moment_lt: 9 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 4 m
+  expect_error: out_of_scope
+- id: G-7168-V8
+  title: Frame load above the story load
+  kind: reject
+  source: The whole load must contain it.
+  inputs:
+    design_basis: LRFD
+    story_load: 100 kN
+    frame_load: 160 kN
+    story_height: 4 m
+    story_shear: 10 kN
+    story_drift: 25 mm
+    level_load: 160 kN
+    axial_nt: 40 kN
+    axial_lt: 5 kN
+    moment_nt: 6 kN*m
+    moment_lt: 9 kN*m
+    second_moment: 450 cm^4
+    area: 1200 mm^2
+    yield_strength: 345 MPa
+    length: 4 m
+  expect_error: invalid_value

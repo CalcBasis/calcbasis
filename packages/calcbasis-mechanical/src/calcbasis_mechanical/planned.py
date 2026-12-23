@@ -3124,6 +3124,18 @@ _PLANNED = (
         related=("mechanical/M-8001", "mechanical/M-8010", "mechanical/M-8007",),
     ),
     PlannedCalculation(
+        id="mechanical/S-4104",
+        name="Packing factors of random packings",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Packing factor of Raschig rings, Pall rings, Berl saddles, Intalox saddles and Tri-Packs from the kind, the material and the nominal size, and how much more gas the next larger size can take before the column floods."
+        ),
+        methods=("Table of packing factors by kind, material and size",),
+        keywords=("packing factor table", "Pall ring packing factor", "Raschig ring packing factor", "Berl saddle packing factor", "Intalox saddle packing factor", "Tri-Packs", "random packing data", "填料因子表", "鲍尔环填料因子", "拉西环填料因子", "矩鞍环填料因子", "弧鞍填料因子", "散堆填料数据",),
+        related=("mechanical/S-4102", "mechanical/S-4103", "mechanical/S-4106",),
+    ),
+    PlannedCalculation(
         id="mechanical/L-3101",
         name="Wind pressure on the walls of a building (EN 1991-1-4)",
         tier="cloud",

@@ -1,0 +1,169 @@
+calculation: mechanical/G-7169
+cases:
+- id: G-7169-V1
+  title: Punched joist at its end support
+  kind: hand_calculation
+  source: R_c = 1.01 − 0.325·0.3175 + 0.083·0.5 = 0.948.
+  inputs:
+    reaction: end
+    web_strength: 5 kN
+    web_height: 200 mm
+    thickness: 1.4 mm
+    hole_shape: noncircular
+    hole_depth: 63.5 mm
+    hole_distance: 100 mm
+    bearing_length: 38 mm
+    hole_length: 101.6 mm
+    load: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      reduced_strength:
+        value: 4.74156
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.948313
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_distance:
+        value: 224.548
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.843604
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7169-V2
+  title: Round hole near an interior load
+  kind: hand_calculation
+  source: R_c = 0.90 − 0.047·0.5 + 0.053·0.25 = 0.890.
+  inputs:
+    reaction: interior
+    web_strength: 12 kN
+    web_height: 240 mm
+    thickness: 1.8 mm
+    hole_shape: circular
+    hole_depth: 120 mm
+    hole_distance: 60 mm
+    bearing_length: 89 mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_strength:
+        value: 10.677
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.88975
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_distance:
+        value: 559.245
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7169-V3
+  title: Hole far from the support
+  kind: hand_calculation
+  source: R_c stays at 1.
+  inputs:
+    reaction: end
+    web_strength: 5 kN
+    web_height: 200 mm
+    thickness: 1.4 mm
+    hole_shape: noncircular
+    hole_depth: 63.5 mm
+    hole_distance: 400 mm
+    bearing_length: 38 mm
+    hole_length: 101.6 mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_strength:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_distance:
+        value: 224.548
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7169-V4
+  title: Hole at the edge of the bearing, d_h/h = 0.7
+  kind: boundary
+  source: x = 0.
+  inputs:
+    reaction: end
+    web_strength: 3 kN
+    web_height: 200 mm
+    thickness: 1.4 mm
+    hole_shape: circular
+    hole_depth: 140 mm
+    hole_distance: 0 mm
+    bearing_length: 25.4 mm
+    load: 3 kN
+  expect:
+    warnings:
+    - overstressed
+    results:
+      reduced_strength:
+        value: 2.3475
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.7825
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_strength_distance:
+        value: 524.096
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.27796
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7169-V5
+  title: Bearing too short inside the span
+  kind: reject
+  source: 38 mm is below 76.2 mm.
+  inputs:
+    reaction: interior
+    web_strength: 12 kN
+    web_height: 240 mm
+    thickness: 1.8 mm
+    hole_shape: circular
+    hole_depth: 120 mm
+    hole_distance: 60 mm
+    bearing_length: 38 mm
+  expect_error: out_of_scope
+- id: G-7169-V6
+  title: Hole too deep
+  kind: reject
+  source: d_h/h = 0.75.
+  inputs:
+    reaction: end
+    web_strength: 3 kN
+    web_height: 160 mm
+    thickness: 1.4 mm
+    hole_shape: circular
+    hole_depth: 120 mm
+    hole_distance: 50 mm
+    bearing_length: 38 mm
+  expect_error: out_of_scope
+- id: G-7169-V7
+  title: Slotted hole without its length
+  kind: reject
+  source: hole_length is needed.
+  inputs:
+    reaction: end
+    web_strength: 5 kN
+    web_height: 200 mm
+    thickness: 1.4 mm
+    hole_shape: noncircular
+    hole_depth: 60 mm
+    hole_distance: 100 mm
+    bearing_length: 38 mm
+  expect_error: missing_input

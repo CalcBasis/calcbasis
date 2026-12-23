@@ -1,0 +1,328 @@
+calculation: mechanical/G-7187
+cases:
+- id: G-7187-P1
+  title: Bearing stiffeners at the abutment (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.6.1: bearing 482 kips, column 618 kips, P_e = 16,920 kips, P_o = 662
+    kips, for R_u = 388 kips. Printed values are rounded.'
+  inputs:
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    stiffener_width: 177.79999999999998 mm
+    stiffener_thickness: 15.875 mm
+    clip: 38.099999999999994 mm
+    yield_strength: 344.73786465841806 MPa
+    reaction: 1725.909986721074 kN
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2140.71
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.968864
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 2140.71
+        unit: kN
+        rel_tol: 1.0e-05
+      column_resistance:
+        value: 2754.23
+        unit: kN
+        rel_tol: 1.0e-05
+      maximum_width:
+        value: 183.514
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 4435.47
+        unit: mm^2
+        rel_tol: 1.0e-05
+      column_area:
+        value: 8548.37
+        unit: mm^2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 87.928
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 14.9492
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 75486.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 2946.95
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7187-V1
+  title: Two pairs at a pier
+  kind: hand_calculation
+  source: Web strip 18·20 + 200 = 560 mm, A_s = 4·220·25 + 560·20.
+  inputs:
+    web_depth: 2400 mm
+    web_thickness: 20 mm
+    stiffener_width: 220 mm
+    stiffener_thickness: 25 mm
+    clip: 40 mm
+    yield_strength: 345 MPa
+    pair_count: 2
+    pair_spacing: 200 mm
+    reaction: 6000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 8694.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.761441
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 8694.0
+        unit: kN
+        rel_tol: 1.0e-05
+      column_resistance:
+        value: 10672.2
+        unit: kN
+        rel_tol: 1.0e-05
+      maximum_width:
+        value: 288.926
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 18000.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      column_area:
+        value: 33200.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 110.525
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 16.2858
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 247085.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 11454.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7187-V2
+  title: 'Deep web with narrow stiffeners: elastic buckling'
+  kind: hand_calculation
+  source: P_e/P_o is below 0.44, so P_n = 0.877·P_e.
+  inputs:
+    web_depth: 8000 mm
+    web_thickness: 14 mm
+    stiffener_width: 60 mm
+    stiffener_thickness: 12 mm
+    clip: 10 mm
+    yield_strength: 690 MPa
+    reaction: 200 kN
+  expect:
+    warnings:
+    - overstressed
+    results:
+      design_resistance:
+        value: 109.917
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.81955
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 1159.2
+        unit: kN
+        rel_tol: 1.0e-05
+      column_resistance:
+        value: 109.917
+        unit: kN
+        rel_tol: 1.0e-05
+      maximum_width:
+        value: 98.0648
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 1200.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      column_area:
+        value: 4968.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 22.0073
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 272.637
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 131.929
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 3427.92
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7187-V3
+  title: Plate of exactly the allowed width
+  kind: boundary
+  source: b_t = 0.48·20·√(200000/200) = 303.6 mm.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    stiffener_width: 303.5786553761644 mm
+    stiffener_thickness: 20 mm
+    clip: 30 mm
+    yield_strength: 200 MPa
+    reaction: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 2968.5
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 3064.08
+        unit: kN
+        rel_tol: 1.0e-05
+      column_resistance:
+        value: 2968.5
+        unit: kN
+        rel_tol: 1.0e-05
+      maximum_width:
+        value: 303.579
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 10943.1
+        unit: mm^2
+        rel_tol: 1.0e-05
+      column_area:
+        value: 15671.1
+        unit: mm^2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 159.653
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 8.45585
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 432629.0
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 3134.23
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7187-V4
+  title: Plate too wide
+  kind: hand_calculation
+  source: 0.48·12·√(200000/345) = 138.7 mm is below 200 mm.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    stiffener_width: 200 mm
+    stiffener_thickness: 12 mm
+    clip: 30 mm
+    yield_strength: 345 MPa
+    reaction: 1000 kN
+  expect:
+    warnings:
+    - stiffener_too_wide
+    results:
+      design_resistance:
+        value: 1970.64
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.44212
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 1970.64
+        unit: kN
+        rel_tol: 1.0e-05
+      column_resistance:
+        value: 2687.12
+        unit: kN
+        rel_tol: 1.0e-05
+      maximum_width:
+        value: 138.685
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 4080.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      column_area:
+        value: 8328.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 92.306
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 14.6253
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 76853.4
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_load:
+        value: 2873.16
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7187-V5
+  title: Two pairs without spacing
+  kind: reject
+  source: pair_spacing is needed.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    stiffener_width: 150 mm
+    stiffener_thickness: 16 mm
+    clip: 30 mm
+    yield_strength: 345 MPa
+    pair_count: 2
+  expect_error: missing_input
+- id: G-7187-V6
+  title: Clip as wide as the plate
+  kind: reject
+  source: No bearing area is left.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    stiffener_width: 150 mm
+    stiffener_thickness: 16 mm
+    clip: 150 mm
+    yield_strength: 345 MPa
+  expect_error: invalid_value

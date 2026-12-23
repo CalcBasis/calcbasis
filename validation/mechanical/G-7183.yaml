@@ -1,0 +1,406 @@
+calculation: mechanical/G-7183
+cases:
+- id: G-7183-P1
+  title: Overhang brackets on a tub girder during deck casting (FHWA example 4)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 24 (2015), 8.2.2: moments 13.33 and 7.31 kip-ft, stresses 3.39 + 1.86 = 5.25 ksi.
+    The bracket ratio is printed as 0.819. Printed values are rounded.'
+  inputs:
+    flange_width: 457.2 mm
+    flange_thickness: 22.224999999999998 mm
+    unbraced_length: 4.8387 m
+    yield_strength: 344.73786465841806 MPa
+    bracket_line_load: 11.31027477633493 kN/m
+    bracket_point_load: 20.01699726867225 kN
+    bracket_arm: 1638.0 mm
+    bracket_height: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      lateral_stress:
+        value: 36.1477
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 27.9888
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.174759
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 206.843
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 18.0731
+        unit: kN*m
+        rel_tol: 1.0e-05
+      point_load_moment:
+        value: 9.91566
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wind_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      curvature_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      section_modulus:
+        value: 774.289
+        unit: cm^3
+        rel_tol: 1.0e-05
+      bracket_ratio:
+        value: 0.819
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7183-P2
+  title: Wind on the bottom flange of an I-girder (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.2.4.1: W = 0.221 kips/ft, M_w = 12.73 kip-ft, f = 2.06 ksi. Printed
+    values are rounded.'
+  inputs:
+    flange_width: 457.2 mm
+    flange_thickness: 34.925 mm
+    unbraced_length: 7.315200000000001 m
+    yield_strength: 344.73786465841806 MPa
+    wind_line_load: 3.2252525491226063 kN/m
+  expect:
+    no_warnings: true
+    results:
+      lateral_stress:
+        value: 14.1846
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 17.259
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.068577
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 206.843
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      point_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wind_moment:
+        value: 17.259
+        unit: kN*m
+        rel_tol: 1.0e-05
+      curvature_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      section_modulus:
+        value: 1216.74
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7183-P3
+  title: Curvature of a tub girder (FHWA example 5)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 25 (2015), 7.7: M_LAT = 9.8 kip-ft for M = 2,062 kip-ft, 16.3 ft, R = 716.25 ft
+    and D = 6.5 ft. The flange size here is an example of our own. Printed values are rounded.'
+  inputs:
+    flange_width: 406.4 mm
+    flange_thickness: 25.4 mm
+    unbraced_length: 4.968240000000001 m
+    yield_strength: 344.73786465841806 MPa
+    curve_radius: 218.31300000000002 m
+    moment: -2795.6966094593477 kN*m
+    girder_depth: 1981.2 mm
+  expect:
+    no_warnings: true
+    results:
+      lateral_stress:
+        value: 19.0159
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 13.2955
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.0919339
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 206.843
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      point_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wind_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      curvature_moment:
+        value: 13.2955
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 699.181
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7183-V1
+  title: Bracket and direct loads together
+  kind: hand_calculation
+  source: 'a/h = 0.8: F = 1.5 + 10·0.8 = 9.5 kN/m, P = 4 + 15·0.8 = 16 kN, L_b = 6 m.'
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    unbraced_length: 6 m
+    yield_strength: 345 MPa
+    bracket_line_load: 10 kN/m
+    bracket_point_load: 15 kN
+    bracket_arm: 1000 mm
+    bracket_height: 1250 mm
+    lateral_line_load: 1.5 kN/m
+    lateral_point_load: 4 kN
+  expect:
+    no_warnings: true
+    results:
+      lateral_stress:
+        value: 60.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 40.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.293478
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 28.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      point_load_moment:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      wind_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      curvature_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      section_modulus:
+        value: 666.667
+        unit: cm^3
+        rel_tol: 1.0e-05
+      bracket_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7183-V2
+  title: Curved girder with amplification
+  kind: hand_calculation
+  source: M_LAT = 3000·5²/(10·150·2) = 25 kN·m, S_f = 450²·30/6.
+  inputs:
+    flange_width: 450 mm
+    flange_thickness: 30 mm
+    unbraced_length: 5 m
+    yield_strength: 345 MPa
+    wind_line_load: 2 kN/m
+    curve_radius: 150 m
+    moment: 3000 kN*m
+    girder_depth: 2000 mm
+    curvature_divisor: 10
+    amplification: 1.2
+  expect:
+    no_warnings: true
+    results:
+      lateral_stress:
+        value: 35.5556
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.171766
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      point_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wind_moment:
+        value: 5.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      curvature_moment:
+        value: 25.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 1012.5
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7183-V3
+  title: Stress above the limit
+  kind: hand_calculation
+  source: The warning stress_limit is given above 0.6·F_yf.
+  inputs:
+    flange_width: 300 mm
+    flange_thickness: 16 mm
+    unbraced_length: 8 m
+    yield_strength: 345 MPa
+    lateral_line_load: 10 kN/m
+  expect:
+    warnings:
+    - stress_limit
+    results:
+      lateral_stress:
+        value: 222.222
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 53.3333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.07354
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 53.3333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      point_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wind_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      curvature_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      section_modulus:
+        value: 240.0
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7183-V4
+  title: Unbraced length of exactly a tenth of the radius
+  kind: boundary
+  source: No warning at the limit.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    unbraced_length: 6 m
+    yield_strength: 345 MPa
+    curve_radius: 60 m
+    moment: 500 kN*m
+    girder_depth: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      lateral_stress:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      lateral_moment:
+        value: 16.6667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.120773
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 207.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      line_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      point_load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      wind_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      curvature_moment:
+        value: 16.6667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 666.667
+        unit: cm^3
+        rel_tol: 1.0e-05
+- id: G-7183-V5
+  title: No load at all
+  kind: reject
+  source: At least one lateral effect is needed.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    unbraced_length: 6 m
+    yield_strength: 345 MPa
+  expect_error: missing_input
+- id: G-7183-V6
+  title: Bracket load without geometry
+  kind: reject
+  source: bracket_arm and bracket_height are needed.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    unbraced_length: 6 m
+    yield_strength: 345 MPa
+    bracket_line_load: 10 kN/m
+  expect_error: missing_input
+- id: G-7183-V7
+  title: Radius without moment
+  kind: reject
+  source: moment and girder_depth are needed.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    unbraced_length: 6 m
+    yield_strength: 345 MPa
+    curve_radius: 100 m
+  expect_error: missing_input

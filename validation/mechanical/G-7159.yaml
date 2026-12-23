@@ -1,0 +1,103 @@
+calculation: mechanical/G-7159
+cases:
+- id: G-7159-V1
+  title: Wide pan of 1.2 mm
+  kind: hand_calculation
+  source: c_f/d = (w_f²·f_av/(0.061·t·d·E))²/100. The width limit follows from the fourth power.
+  inputs:
+    flange_width: 150 mm
+    thickness: 1.2 mm
+    depth: 100 mm
+    average_stress: 150 MPa
+    curling_limit: 5 mm
+  expect:
+    warnings:
+    - too_wide
+    results:
+      curling:
+        value: 5.15862
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 148.833
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.03172
+        unit: '1'
+        rel_tol: 1.0e-05
+      curling_ratio:
+        value: 0.0515862
+        unit: '1'
+        rel_tol: 1.0e-05
+      reference_width:
+        value: 99.5309
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7159-V2
+  title: Narrow flange, low stress
+  kind: hand_calculation
+  source: Hardly any movement.
+  inputs:
+    flange_width: 60 mm
+    thickness: 1.5 mm
+    depth: 150 mm
+    average_stress: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      curling:
+        value: 0.0250426
+        unit: mm
+        rel_tol: 1.0e-05
+      curling_ratio:
+        value: 0.000166951
+        unit: '1'
+        rel_tol: 1.0e-05
+      reference_width:
+        value: 166.918
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7159-V3
+  title: Width at the reference value
+  kind: boundary
+  source: 'w_f² = 0.061·1·100·203000/123.83 = 10⁴ mm²: the movement is 1 % of the depth.'
+  inputs:
+    flange_width: 100 mm
+    thickness: 1 mm
+    depth: 100 mm
+    average_stress: 123.83 MPa
+    curling_limit: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      curling:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      curling_ratio:
+        value: 0.01
+        unit: '1'
+        rel_tol: 1.0e-05
+      reference_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7159-V4
+  title: No stress
+  kind: reject
+  source: The stress must be above zero.
+  inputs:
+    flange_width: 100 mm
+    thickness: 1 mm
+    depth: 100 mm
+    average_stress: 0 MPa
+  expect_error: out_of_scope

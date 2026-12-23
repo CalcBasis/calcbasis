@@ -1,0 +1,332 @@
+calculation: mechanical/G-7174
+cases:
+- id: G-7174-V1
+  title: Blocked OSB floor, LRFD
+  kind: hand_calculation
+  source: v = 80/(2·9) = 4.44 kN/m, C = 80·18/(8·9) = 20 kN.
+  inputs:
+    design_basis: LRFD
+    blocking: blocked
+    sheathing: osb_or_canadian_softwood_plywood
+    load: 80 kN
+    span: 18 m
+    depth: 9 m
+    chord_area: 400 mm^2
+    framing_thickness: 1.37 mm
+    sheathing_thickness: 11.1 mm
+    shear_modulus: 1200 MPa
+    fastener_spacing: 152.4 mm
+    unit_strength: 11.1 kN/m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 6.17114
+        unit: mm
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 4.44444
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      available_unit_strength:
+        value: 7.215
+        unit: kN/m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.616001
+        unit: '1'
+        rel_tol: 1.0e-05
+      blocked_deflection:
+        value: 6.17114
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 1.84433
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.49881
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 0.828003
+        unit: mm
+        rel_tol: 1.0e-05
+      splice_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7174-V2
+  title: The same without blocking, ASD
+  kind: hand_calculation
+  source: 2.5 times the deflection.
+  inputs:
+    design_basis: ASD
+    blocking: unblocked
+    sheathing: osb_or_canadian_softwood_plywood
+    load: 50 kN
+    span: 18 m
+    depth: 9 m
+    chord_area: 400 mm^2
+    framing_thickness: 1.37 mm
+    sheathing_thickness: 11.1 mm
+    shear_modulus: 1200 MPa
+    fastener_spacing: 152.4 mm
+    unit_strength: 7.4 kN/m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 9.15725
+        unit: mm
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 2.77778
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-05
+      available_unit_strength:
+        value: 3.7
+        unit: kN/m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.750751
+        unit: '1'
+        rel_tol: 1.0e-05
+      blocked_deflection:
+        value: 3.6629
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 1.15271
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 2.18675
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 0.323439
+        unit: mm
+        rel_tol: 1.0e-05
+      splice_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7174-V3
+  title: Plywood with four chord splices
+  kind: hand_calculation
+  source: Σ(Δ·X)/(2·b) = 2·(0.8·6 + 0.8·6)/18.
+  inputs:
+    design_basis: LRFD
+    blocking: blocked
+    sheathing: plywood
+    load: 80 kN
+    span: 18 m
+    depth: 9 m
+    chord_area: 400 mm^2
+    framing_thickness: 1.09 mm
+    sheathing_thickness: 11.9 mm
+    shear_modulus: 620 MPa
+    fastener_spacing: 101.6 mm
+    screw_pattern_ratio: 1.2
+    chord_splices:
+    - slip: 0.8 mm
+      distance: 6 m
+    - slip: 0.8 mm
+      distance: 6 m
+    - slip: 0.8 mm
+      distance: 6 m
+    - slip: 0.8 mm
+      distance: 6 m
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 6.41201
+        unit: mm
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 4.44444
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      blocked_deflection:
+        value: 6.41201
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 1.84433
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.00404
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 0.496963
+        unit: mm
+        rel_tol: 1.0e-05
+      splice_part:
+        value: 1.06667
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7174-V4
+  title: Normal load duration
+  kind: hand_calculation
+  source: 0.75·11.1·0.65 = 5.41 kN/m.
+  inputs:
+    design_basis: LRFD
+    blocking: blocked
+    sheathing: osb_or_canadian_softwood_plywood
+    load: 60 kN
+    span: 12 m
+    depth: 9 m
+    chord_area: 400 mm^2
+    framing_thickness: 1.37 mm
+    sheathing_thickness: 11.1 mm
+    shear_modulus: 1200 MPa
+    fastener_spacing: 152.4 mm
+    unit_strength: 11.1 kN/m
+    load_duration: normal
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.62501
+        unit: mm
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 3.33333
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      available_unit_strength:
+        value: 5.41125
+        unit: kN/m
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.616001
+        unit: '1'
+        rel_tol: 1.0e-05
+      blocked_deflection:
+        value: 2.62501
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 0.409852
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 1.7494
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 0.465751
+        unit: mm
+        rel_tol: 1.0e-05
+      splice_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7174-V5
+  title: Length of four times the depth
+  kind: boundary
+  source: The limit with blocking.
+  inputs:
+    design_basis: LRFD
+    blocking: blocked
+    sheathing: osb_or_canadian_softwood_plywood
+    load: 40 kN
+    span: 24 m
+    depth: 6 m
+    chord_area: 600 mm^2
+    framing_thickness: 1.37 mm
+    sheathing_thickness: 11.1 mm
+    shear_modulus: 1200 MPa
+    fastener_spacing: 152.4 mm
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 7.24338
+        unit: mm
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 3.33333
+        unit: kN/m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      blocked_deflection:
+        value: 7.24338
+        unit: mm
+        rel_tol: 1.0e-05
+      bending_part:
+        value: 3.27882
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_part:
+        value: 3.49881
+        unit: mm
+        rel_tol: 1.0e-05
+      nonlinear_part:
+        value: 0.465751
+        unit: mm
+        rel_tol: 1.0e-05
+      splice_part:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: G-7174-V6
+  title: The same without blocking
+  kind: reject
+  source: The limit is 3.
+  inputs:
+    design_basis: LRFD
+    blocking: unblocked
+    sheathing: osb_or_canadian_softwood_plywood
+    load: 40 kN
+    span: 24 m
+    depth: 6 m
+    chord_area: 600 mm^2
+    framing_thickness: 1.37 mm
+    sheathing_thickness: 11.1 mm
+    shear_modulus: 1200 MPa
+    fastener_spacing: 152.4 mm
+  expect_error: out_of_scope
+- id: G-7174-V7
+  title: Splice beyond mid-span
+  kind: reject
+  source: 12 m is more than half of 18 m.
+  inputs:
+    design_basis: LRFD
+    blocking: blocked
+    sheathing: osb_or_canadian_softwood_plywood
+    load: 80 kN
+    span: 18 m
+    depth: 9 m
+    chord_area: 400 mm^2
+    framing_thickness: 1.37 mm
+    sheathing_thickness: 11.1 mm
+    shear_modulus: 1200 MPa
+    fastener_spacing: 152.4 mm
+    chord_splices:
+    - slip: 0.8 mm
+      distance: 12 m
+  expect_error: invalid_value

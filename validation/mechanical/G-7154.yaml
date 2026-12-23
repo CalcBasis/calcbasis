@@ -1,0 +1,270 @@
+calculation: mechanical/G-7154
+cases:
+- id: G-7154-V1
+  title: Stocky C-section, distortional buckling governs
+  kind: hand_calculation
+  source: 1/C² = λ/0.776 and λ/0.673, so M = M_p − (λ/limit)·(M_p − M_y).
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    plastic_modulus: 23.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 45 kN*m
+    distortional_buckling_moment: 30 kN*m
+    lateral_buckling_moment: 40 kN*m
+    moment: 5 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 6.53125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 7.25694
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reserve:
+        value: 1.05173
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.76555
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 8.142
+        unit: kN*m
+        rel_tol: 1.0e-05
+      overall_moment:
+        value: 7.51989
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.391578
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strain_ratio:
+        value: 1.40774
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 7.51527
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.479583
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strain_ratio:
+        value: 1.18461
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 7.25694
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7154-V2
+  title: Lateral-torsional buckling governs
+  kind: hand_calculation
+  source: √(M_y/M_cre) = 0.5547.
+  inputs:
+    design_basis: ASD
+    section_modulus: 20 cm^3
+    plastic_modulus: 23.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 60 kN*m
+    distortional_buckling_moment: 50 kN*m
+    lateral_buckling_moment: 22.425 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 4.22279
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 7.05206
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reserve:
+        value: 1.02204
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 8.142
+        unit: kN*m
+        rel_tol: 1.0e-05
+      overall_moment:
+        value: 7.05206
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.339116
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strain_ratio:
+        value: 1.51271
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 7.59924
+        unit: kN*m
+        rel_tol: 1.0e-05
+      distortional_slenderness:
+        value: 0.371484
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_strain_ratio:
+        value: 1.34598
+        unit: '1'
+        rel_tol: 1.0e-05
+      distortional_moment:
+        value: 7.45644
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7154-V3
+  title: Very stocky braced hat section
+  kind: hand_calculation
+  source: 'λ_l = 0.0831 is below 0.776/9: C_yl = 3.'
+  inputs:
+    design_basis: LSD
+    section_modulus: 20 cm^3
+    plastic_modulus: 26 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 1000 kN*m
+  expect:
+    warnings:
+    - braced
+    - no_distortional
+    results:
+      bending_strength:
+        value: 7.866
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 8.74
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reserve:
+        value: 1.26667
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 8.97
+        unit: kN*m
+        rel_tol: 1.0e-05
+      overall_moment:
+        value: 8.97
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.0830662
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strain_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 8.74
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7154-V4
+  title: Local slenderness almost at the limit
+  kind: boundary
+  source: 'λ_l = 0.7757: hardly any reserve is left.'
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    plastic_modulus: 23.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 11.468 kN*m
+  expect:
+    warnings:
+    - braced
+    - no_distortional
+    results:
+      bending_strength:
+        value: 6.21047
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6.90052
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reserve:
+        value: 1.00008
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 8.142
+        unit: kN*m
+        rel_tol: 1.0e-05
+      overall_moment:
+        value: 8.142
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.775677
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_strain_ratio:
+        value: 1.00021
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_moment:
+        value: 6.90052
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7154-V5
+  title: Local slenderness above the limit
+  kind: reject
+  source: λ_l = 0.83.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    plastic_modulus: 23.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 10 kN*m
+  expect_error: out_of_scope
+- id: G-7154-V6
+  title: Lateral buckling moment too low
+  kind: reject
+  source: M_cre = 2.2·M_y.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    plastic_modulus: 23.6 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 45 kN*m
+    distortional_buckling_moment: 30 kN*m
+    lateral_buckling_moment: 15 kN*m
+  expect_error: out_of_scope
+- id: G-7154-V7
+  title: Plastic modulus below the elastic one
+  kind: reject
+  source: Z_f is never below S_f.
+  inputs:
+    design_basis: LRFD
+    section_modulus: 20 cm^3
+    plastic_modulus: 19 cm^3
+    yield_strength: 345 MPa
+    local_buckling_moment: 45 kN*m
+  expect_error: invalid_value

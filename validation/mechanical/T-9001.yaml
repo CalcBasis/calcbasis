@@ -1,0 +1,188 @@
+calculation: mechanical/T-9001
+cases:
+- id: T-9001-V1
+  title: Diesel tank of 36 m³
+  kind: hand_calculation
+  source: '9561 gal and 94.5 in: 1/4 in plate. Stress from half a ring: 2·σ·t = p·D.'
+  inputs:
+    diameter:
+      value: 2.4
+      unit: m
+    length:
+      value: 8.0
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      nominal_thickness:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-06
+      smallest_thickness:
+        value: 6.096
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 36.1911474
+        unit: m**3
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      brace_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bottom_pressure:
+        value: 20.005566
+        unit: kPa
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 3.93810354
+        unit: MPa
+        rel_tol: 1.0e-06
+      exposed_area:
+        value: 69.3663658
+        unit: m**2
+        rel_tol: 1.0e-06
+      wetted_area:
+        value: 52.0247743
+        unit: m**2
+        rel_tol: 1.0e-06
+      steel_mass:
+        value: 3457.73992
+        unit: kg
+        rel_tol: 1.0e-06
+- id: T-9001-V2
+  title: Small tank of 2 m³
+  kind: hand_calculation
+  source: '537 gal but 43.3 in: 12 gage, 0.105 in.'
+  inputs:
+    diameter:
+      value: 1.1
+      unit: m
+    length:
+      value: 2.14
+      unit: m
+    thickness:
+      value: 2.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_thickness:
+        value: 2.667
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.488
+        unit: percent
+        rel_tol: 1.0e-06
+      brace_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-9001-V3
+  title: The diameter asks for the next plate
+  kind: hand_calculation
+  source: 530 gal would allow 12 gage, but 51 in needs 10 gage.
+  inputs:
+    diameter:
+      value: 1.2954
+      unit: m
+    length:
+      value: 1.52226875184
+      unit: m
+    head: dished
+  expect:
+    no_warnings: true
+    results:
+      nominal_thickness:
+        value: 3.429
+        unit: mm
+        rel_tol: 1.0e-06
+      brace_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: T-9001-B1
+  title: Largest tank
+  kind: boundary
+  source: 144 in and 50,000 gal.
+  inputs:
+    diameter:
+      value: 3.6576
+      unit: m
+    length:
+      value: 18.0136132928
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      nominal_thickness:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 189.270589
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-9001-B2
+  title: Flat heads at exactly 72 in, sheet too thin
+  kind: boundary
+  source: 72 in with a flange needs no brace yet. 4 mm is below 4.24 mm.
+  inputs:
+    diameter:
+      value: 1.8288
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    warnings:
+    - steel_too_thin
+    results:
+      brace_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      smallest_thickness:
+        value: 4.2418
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-9001-B3
+  title: Long tank
+  kind: boundary
+  source: Eight diameters.
+  inputs:
+    diameter:
+      value: 1.5
+      unit: m
+    length:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - odd_proportion
+    results:
+      length_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9001-R1
+  title: Diameter above 144 in
+  kind: reject
+  source: 4 m.
+  inputs:
+    diameter:
+      value: 4.0
+      unit: m
+    length:
+      value: 8.0
+      unit: m
+  expect_error: out_of_scope

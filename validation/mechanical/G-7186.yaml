@@ -1,0 +1,336 @@
+calculation: mechanical/G-7186
+cases:
+- id: G-7186-P1
+  title: One-sided stiffener next to a panel with tension field (FHWA example 1)
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20 (2015), 10.5.1: I_t1 = 4.31 in⁴, I_t2 = 40.57 in⁴, required 20.60 in⁴, provided
+    36.00 in⁴, b_t ≥ 4.3 in. Printed values are rounded.'
+  inputs:
+    web_depth: 1752.6 mm
+    web_thickness: 12.7 mm
+    web_yield_strength: 344.73786465841806 MPa
+    stiffener_spacing: 5105.4 mm
+    stiffener_width: 152.39999999999998 mm
+    stiffener_thickness: 12.7 mm
+    arrangement: single
+    flange_width: 406.4 mm
+    stiffener_yield_strength: 344.73786465841806 MPa
+    shear_force: 1534.6364572648724 kN
+    buckling_resistance: 1063.1249660472595 kN
+    shear_resistance: 2112.9052672487373 kN
+    elastic_modulus: 199947.96150188247 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 857.32
+        unit: cm^4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 1498.43
+        unit: cm^4
+        rel_tol: 1.0e-05
+      minimum_width:
+        value: 109.22
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 9.525
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_for_buckling:
+        value: 179.5
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_for_tension_field:
+        value: 1688.61
+        unit: cm^4
+        rel_tol: 1.0e-05
+      tension_field_share:
+        value: 0.449153
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_parameter:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_stress:
+        value: 344.738
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7186-V1
+  title: Pair of stiffeners, no tension field
+  kind: hand_calculation
+  source: The smaller of I_t1 and I_t2 is enough.
+  inputs:
+    web_depth: 1800 mm
+    web_thickness: 14 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 1800 mm
+    stiffener_width: 130 mm
+    stiffener_thickness: 12 mm
+    arrangement: pair
+    flange_width: 450 mm
+    stiffener_yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.865385
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 246.96
+        unit: cm^4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 2056.81
+        unit: cm^4
+        rel_tol: 1.0e-05
+      minimum_width:
+        value: 112.5
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 8.125
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_for_buckling:
+        value: 246.96
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_for_tension_field:
+        value: 1880.24
+        unit: cm^4
+        rel_tol: 1.0e-05
+      tension_field_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stiffness_parameter:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7186-V2
+  title: 'Close spacing: I_t1 above I_t2'
+  kind: hand_calculation
+  source: J = 2.5/0.25 − 2 = 8, and I_t2 governs with tension field.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 16 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 600 mm
+    stiffener_width: 120 mm
+    stiffener_thickness: 12 mm
+    arrangement: single
+    flange_width: 400 mm
+    stiffener_yield_strength: 345 MPa
+    shear_force: 1500 kN
+    buckling_resistance: 1200 kN
+    shear_resistance: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 371.406
+        unit: cm^4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 691.2
+        unit: cm^4
+        rel_tol: 1.0e-05
+      minimum_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_for_buckling:
+        value: 1966.08
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_for_tension_field:
+        value: 371.406
+        unit: cm^4
+        rel_tol: 1.0e-05
+      tension_field_share:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_parameter:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7186-V3
+  title: Slender stiffener of softer steel
+  kind: hand_calculation
+  source: F_crs = 0.31·E/20² = 155 MPa, ρ_t = 345/155. The stiffener is too thin.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 3000 mm
+    stiffener_width: 200 mm
+    stiffener_thickness: 10 mm
+    arrangement: single
+    flange_width: 400 mm
+    stiffener_yield_strength: 250 MPa
+    shear_force: 1500 kN
+    buckling_resistance: 900 kN
+    shear_resistance: 1800 kN
+  expect:
+    warnings:
+    - stiffener_too_small
+    results:
+      utilisation:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 1753.73
+        unit: cm^4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 2666.67
+        unit: cm^4
+        rel_tol: 1.0e-05
+      minimum_width:
+        value: 100.8
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 12.5
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_for_buckling:
+        value: 129.6
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_for_tension_field:
+        value: 2565.8
+        unit: cm^4
+        rel_tol: 1.0e-05
+      tension_field_share:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_parameter:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_stress:
+        value: 155.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7186-V4
+  title: Shear below the buckling resistance
+  kind: boundary
+  source: ρ_w = 0, so I_t1 is enough.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 3000 mm
+    stiffener_width: 125 mm
+    stiffener_thickness: 12 mm
+    arrangement: single
+    flange_width: 400 mm
+    stiffener_yield_strength: 345 MPa
+    shear_force: 800 kN
+    buckling_resistance: 900 kN
+    shear_resistance: 1800 kN
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.8064
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 129.6
+        unit: cm^4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 781.25
+        unit: cm^4
+        rel_tol: 1.0e-05
+      minimum_width:
+        value: 100.8
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 7.8125
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_for_buckling:
+        value: 129.6
+        unit: cm^4
+        rel_tol: 1.0e-05
+      inertia_for_tension_field:
+        value: 906.752
+        unit: cm^4
+        rel_tol: 1.0e-05
+      tension_field_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stiffness_parameter:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_buckling_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7186-V5
+  title: Shear without the resistances
+  kind: reject
+  source: The three shear values go together.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 3000 mm
+    stiffener_width: 125 mm
+    stiffener_thickness: 12 mm
+    arrangement: single
+    flange_width: 400 mm
+    stiffener_yield_strength: 345 MPa
+    shear_force: 800 kN
+  expect_error: missing_input
+- id: G-7186-V6
+  title: Total resistance below the buckling resistance
+  kind: reject
+  source: φ_v·V_n must be above φ_v·V_cr.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 12 mm
+    web_yield_strength: 345 MPa
+    stiffener_spacing: 3000 mm
+    stiffener_width: 125 mm
+    stiffener_thickness: 12 mm
+    arrangement: single
+    flange_width: 400 mm
+    stiffener_yield_strength: 345 MPa
+    shear_force: 800 kN
+    buckling_resistance: 900 kN
+    shear_resistance: 800 kN
+  expect_error: invalid_value

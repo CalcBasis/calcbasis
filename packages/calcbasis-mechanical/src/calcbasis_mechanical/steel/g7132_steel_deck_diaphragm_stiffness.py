@@ -2,47 +2,26 @@
 
 from __future__ import annotations
 
-import math
-
 from calcbasis import CalcError, Calculation, Output, Param, register
 
-from ._aisi_deck import SUPPORT_FACTOR, check_profile, distribution, panel_params, positions, s310, warping
+from ._aisi_deck import (
+    SIDELAP,
+    SUPPORT,
+    SUPPORT_FACTOR,
+    check_profile,
+    connection_params,
+    flexibility,
+    mean_warping,
+    panel_params,
+    positions,
+    s310,
+    slip_constant,
+    warping,
+)
 from ._aisi_s100 import E_STEEL
 
 CALC_ID = "mechanical/G-7132"
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
-SUPPORT = {"weld": 1.15, "screw": 1.3, "wood_screw_or_nail": 1.5}
-SIDELAP = {"weld": 1.25, "screw": 3.0, "button_punch": 30.0}
-
-
-def _flexibility(v, kind, table, entered):
-    if v[kind] == "tested":
-        if v[entered] is None:
-            raise CalcError(
-                "missing_input",
-                f"{CALC_ID}: {entered} is needed for a tested connection. No result is returned.",
-                hint=f"Enter {entered} from the report of the manufacturer.",
-            )
-        return v[entered]
-    return 28.8 * table[v[kind]] / (1000.0 * math.sqrt(v["thickness"]))
-
-
-def mean_warping(x, v):
-    """Weighted mean of D over the flutes: each gap between two end fasteners counts with its number of flutes."""
-    values, pitch, total, flutes = warping(v), v["pitch"], 0.0, 0
-    places = sorted({round(p, 3) for p in x})
-    for a, b in zip(places, places[1:], strict=False):
-        n = round((b - a) / pitch)
-        if n == 0 and b - a < 0.5 * pitch:
-            continue
-        if n > 4 or abs((b - a) / pitch - n) > 0.1:
-            raise CalcError(
-                "out_of_scope",
-                f"{CALC_ID}: a gap of {b - a:.0f} mm at the panel end is not one to four flutes. No result is returned.",
-                hint="Place the end fasteners in the valleys of the deck.",
-            )
-        total, flutes = total + n * values[n - 1], flutes + n
-    return total / flutes
 
 
 def _formula(v, ctx):
@@ -50,15 +29,13 @@ def _formula(v, ctx):
     developed = check_profile(v, CALC_ID)
     xe = positions(v["end_fasteners"], width, CALC_ID, "end_fasteners")
     xp = positions(v["interior_fasteners"], width, CALC_ID, "interior_fasteners") if v["interior_fasteners"] else xe
-    s_f = _flexibility(v, "support_connection", SUPPORT, "support_flexibility")
-    s_s = _flexibility(v, "sidelap_connection", SIDELAP, "sidelap_flexibility")
+    s_f = flexibility(v, "support_connection", SUPPORT, "support_flexibility", v["thickness"], CALC_ID)
+    s_s = flexibility(v, "sidelap_connection", SIDELAP, "sidelap_flexibility", v["thickness"], CALC_ID)
     wood = v["support_connection"] == "wood_screw_or_nail"
     k = 0.5 if wood else (s_f / s_s if v["lap"] == "up" else 1.0)
-    warp = mean_warping(xe, v)
+    warp = mean_warping(xe, v["pitch"], warping(v), CALC_ID)
     support = SUPPORT_FACTOR.get(int(v["spans"]), 0.58)
-    slip = 2.0 * distribution(xe, width) + (v["spans"] - 1.0) * distribution(xp, width)
-    slip += 2.0 * v["sidelap_connections"] * s_f / s_s
-    slip = E_STEEL / 1e3 * t / width * 2.0 * length / slip * s_f
+    slip = slip_constant(v, xe, xp, s_f, s_s)
     parts = 2.6 * developed / v["pitch"], support * warp / length, slip
     stiffness = E_STEEL / 1e3 * t / sum(parts) * k
     out = {
@@ -114,42 +91,7 @@ register(
         ),
         inputs=(
             *panel_params(),
-            Param(
-                "support_connection",
-                "Support fastener: arc spot weld, screw no. 12 or 14 into steel, wood screw or nail, or tested.",
-                kind="choice",
-                choices=(*SUPPORT, "tested"),
-            ),
-            Param(
-                "sidelap_connection",
-                "Side lap connection: arc spot weld, screw, button punch or tested.",
-                kind="choice",
-                choices=(*SIDELAP, "tested"),
-            ),
-            Param(
-                "support_flexibility",
-                "Tested flexibility of a support fastener.",
-                unit="mm/kN",
-                symbol="S_ft",
-                required=False,
-                **_POS,
-            ),
-            Param(
-                "sidelap_flexibility",
-                "Tested flexibility of a side lap connection.",
-                unit="mm/kN",
-                symbol="S_st",
-                required=False,
-                **_POS,
-            ),
-            Param(
-                "lap",
-                "Lap down: the support fastener at the side lap goes through both sheets in the valley. Lap up: it does not.",
-                kind="choice",
-                choices=("down", "up"),
-                default="down",
-                default_reason="The usual roof and floor deck.",
-            ),
+            *connection_params(),
             Param(
                 "diaphragm_span",
                 "Span of the diaphragm between walls or frames.",
