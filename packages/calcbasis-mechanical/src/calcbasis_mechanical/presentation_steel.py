@@ -11203,4 +11203,74 @@ STEEL = {
             r"\begin{aligned} E &: 4.5\ \text{ksi},\ 11 \cdot 10^8\ \text{ksi}^3; \quad E': 2.6\ \text{ksi},\ 3.9 \cdot 10^8 \\ B &: 16\ \text{ksi},\ 120 \cdot 10^8; \quad D: 7\ \text{ksi},\ 22 \cdot 10^8 \end{aligned}",
         ],
     },
+    "mechanical/G-7647": {
+        "group": "steel-joints",
+        "slug": "g-7647-bridge-fillet-welds",
+        "featured_case": "G-7647-V1",
+        "guidance": (
+            "Fill one row per stage: steel dead load with the bare section, later dead load with 3n and live load with n. The least size often governs."
+        ),
+        "formulas_latex": [
+            r"R_r = 0.6 \varphi_{e2} F_{exx}",
+            r"V_r = 0.707 a R_r",
+            r"s_u = \sum \frac{V Q}{I} + s_o, \quad \eta_s = \frac{s_u}{n_w V_r}",
+            r"R_g = n_w V_r L_w",
+            r"a_{min} = \begin{cases} 6.35\ \text{mm} & T \le 19.05\ \text{mm} \\ 7.94\ \text{mm} & T > 19.05\ \text{mm} \end{cases} \quad (\le t)",
+            r"a_{max} = \begin{cases} t & t < 6.35\ \text{mm} \\ t - 1.59\ \text{mm} & t \ge 6.35\ \text{mm} \end{cases}",
+            r"L_{min} = \max(4 a,\ 38.1\ \text{mm})",
+            r"V_b = 0.58 \varphi_{vu} F_u t",
+        ],
+    },
+    "mechanical/G-7648": {
+        "group": "steel-systems",
+        "slug": "g-7648-bridge-deck-joint",
+        "featured_case": "G-7648-V1",
+        "guidance": (
+            "Take the expansion length to the fixed point. Run it again with the real temperature on the day the joint is set."
+        ),
+        "formulas_latex": [
+            r"\Delta_T = \alpha L (T_{max} - T_{min})",
+            r"\Delta = \gamma_{TU} \Delta_T + \Delta_o",
+            r"W_{max} = n_g W_{min} + \Delta \cos\theta, \quad \Delta_r = \Delta \sin\theta",
+            r"W_{set} = n_g W_{min} + \gamma_{TU} \alpha L (T_{max} - T_{set}) \cos\theta",
+            r"W_1 = \frac{W_{max}}{n_g} \le 101.6\ \text{mm (one gap)}, \quad 76.2\ \text{mm (modular)}",
+            r"L_o = L_f - W_{max} \ge 38.1\ \text{mm}",
+            r"b_f \le \begin{cases} 50.8\ \text{mm} & W_{max} > 203.2\ \text{mm} \\ 76.2\ \text{mm} & W_{max} \le 203.2\ \text{mm} \end{cases}",
+        ],
+    },
+    "mechanical/G-7649": {
+        "group": "steel-systems",
+        "slug": "g-7649-hl93-continuous-girder",
+        "featured_case": "G-7649-V1",
+        "guidance": (
+            "Run it at 0.4 of the end span, at each pier and at the middle of the inner spans. Then multiply by the distribution factor."
+        ),
+        "formulas_latex": [
+            r"M_{max} = (1 + IM) \max \sum P_i y_i + w_l \int y \, dx, \quad y > 0",
+            r"\text{Truck: } 35.6,\ 142.3,\ 142.3\ \text{kN}, \quad 4.27\ \text{m and } 4.27 \ldots 9.14\ \text{m apart}",
+            r"\text{Tandem: } 2 \times 111.2\ \text{kN}, \quad 1.22\ \text{m apart}",
+            r"w_l = 9.34\ \text{kN/m}",
+            r"0.9 \left[ (1 + IM) \sum_{\text{two trucks}} P_i y_i + w_l \int y \, dx \right] \text{ (hogging, piers)}",
+            r"\text{Two trucks: } \ge 15.24\ \text{m apart}, \quad \text{axles } 4.27\ \text{m apart}",
+            r"\text{Fatigue truck: axles } 4.27\ \text{m and } 9.14\ \text{m apart}",
+            r"M_{i-1} L_i + 2 M_i (L_i + L_{i+1}) + M_{i+1} L_{i+1} = -\frac{P a b (a + L)}{L}",
+        ],
+    },
+    "mechanical/G-7650": {
+        "group": "steel-systems",
+        "slug": "g-7650-bridge-bearing-uplift",
+        "featured_case": "G-7650-V1",
+        "guidance": (
+            "Check the end supports of short end spans and the acute corners of skewed and curved bridges first."
+        ),
+        "formulas_latex": [
+            r"R_d = 0.9 R_{DC} + 0.65 R_{DW}",
+            r"S = 1.25 R_{DC,u} + 1.5 R_{DW,u} + 1.75 R_{LL}",
+            r"U_1 = S + 0.5 (R_{TG} + R_{TU} + R_{WS} + R_{WL})",
+            r"U_2 = S + R_{TG} + R_{TU}",
+            r"U = R_{DC,u} + R_{DW,u} + R_{LL} + 0.5 R_{TG} + R_{TU} \text{ (stability not at risk)}",
+            r"U \ge R_d \Rightarrow \text{lift-off}",
+            r"R_u = S + 0.5 (R_{TG} + R_{TU}) - R_d",
+        ],
+    },
 }

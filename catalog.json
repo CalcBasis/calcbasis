@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2157,
+    "available": 2161,
     "hosted": 277,
     "planned": 0
   },
@@ -255181,7 +255181,7 @@
       "group": "steel-composite",
       "slug": "g-7644-bridge-girder-section-properties",
       "guidance": "Use the bare steel for the wet deck, 3n for later permanent loads and n for live load. The moduli go straight into the flexure checks.",
-      "updated": "2026-12-23T04:50:26+00:00",
+      "updated": "2026-12-23T04:52:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -255710,7 +255710,7 @@
       "group": "steel-joints",
       "slug": "g-7645-bridge-bolted-connection",
       "guidance": "Take the tension of a bolt with prying. Check slip with Service II loads and the rest with the strength loads.",
-      "updated": "2026-12-23T04:50:26+00:00",
+      "updated": "2026-12-23T04:52:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -255949,7 +255949,7 @@
       "group": "steel-joints",
       "slug": "g-7646-bracing-connection-fatigue",
       "guidance": "Take the force range from the fatigue truck in the analysis model. The allowed force range shows at once how much is left.",
-      "updated": "2026-12-23T04:50:26+00:00",
+      "updated": "2026-12-23T04:52:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -255966,6 +255966,1439 @@
         }
       ],
       "featured_case": "G-7646-V1"
+    },
+    {
+      "id": "mechanical/G-7647",
+      "name": "Fillet welds of a steel bridge: flange-to-web shear flow, stiffener welds and size limits (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Factored resistance of fillet welds, shear flow between flange and web summed over the construction stages, the weld size the load needs, and the least and largest size.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "weld_size",
+          "description": "Leg size of the weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "weld_count",
+          "description": "Number of parallel welds that share the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 8,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "One weld on each side of the plate.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "electrode_strength",
+          "description": "Classification strength of the weld metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_exx",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 482.6,
+            "reason": "E70 electrodes, 70 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{exx}}"
+        },
+        {
+          "name": "thicker_part",
+          "description": "Thickness of the thicker part joined.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "thinner_part",
+          "description": "Thickness of the thinner part joined.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "base_strength",
+          "description": "Tensile strength of the thinner part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "edge_weld",
+          "description": "Whether the weld runs along the edge of the thinner part, as in a lap joint.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Tee joint."
+          }
+        },
+        {
+          "name": "stages",
+          "description": "Load stages for the shear flow: one row for bare steel, one for the 3n section and one for the n section.",
+          "kind": "table",
+          "required": false,
+          "symbol": "S",
+          "row_fields": [
+            {
+              "name": "shear",
+              "description": "Factored shear of the stage.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "V",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "V"
+            },
+            {
+              "name": "first_moment",
+              "description": "First moment of the area outside the weld, transformed to steel.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "Q",
+              "unit": "cm^3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "cm^3"
+              },
+              "symbol_latex": "Q"
+            },
+            {
+              "name": "inertia",
+              "description": "Moment of inertia of the section for the stage.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I",
+              "unit": "cm^4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm^4"
+              },
+              "symbol_latex": "I"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 12,
+          "symbol_latex": "S"
+        },
+        {
+          "name": "shear_flow",
+          "description": "Other factored shear flow on all welds together, added to the stages.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_o",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "s_{o}"
+        },
+        {
+          "name": "weld_length",
+          "description": "Length of one weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_w"
+        },
+        {
+          "name": "force",
+          "description": "Factored force on all welds together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "weld_factor",
+          "description": "Resistance factor for shear on the throat of a fillet weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_e2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{\\mathrm{e2}}"
+        },
+        {
+          "name": "base_factor",
+          "description": "Resistance factor for shear rupture of the base metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_vu",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{\\mathrm{vu}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weld_resistance",
+          "description": "Factored resistance of one weld per unit length.",
+          "unit": "N/mm",
+          "symbol": "V_r",
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "size_for_load",
+          "description": "Weld size that the load needs.",
+          "unit": "mm",
+          "symbol": "a_u",
+          "symbol_latex": "a_{u}"
+        },
+        {
+          "name": "least_size",
+          "description": "Least weld size for the thicker part.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "largest_size",
+          "description": "Largest weld size along an edge.",
+          "unit": "mm",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        },
+        {
+          "name": "total_shear_flow",
+          "description": "Factored shear flow on all welds.",
+          "unit": "N/mm",
+          "symbol": "s_u",
+          "symbol_latex": "s_{u}"
+        },
+        {
+          "name": "flow_ratio",
+          "description": "Use for the shear flow.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "group_resistance",
+          "description": "Factored resistance of all welds.",
+          "unit": "kN",
+          "symbol": "R_g",
+          "symbol_latex": "R_{g}"
+        },
+        {
+          "name": "force_ratio",
+          "description": "Use for the force.",
+          "unit": "1",
+          "symbol": "η_P",
+          "symbol_latex": "\\eta_P"
+        },
+        {
+          "name": "least_length",
+          "description": "Least effective length of a weld.",
+          "unit": "mm",
+          "symbol": "L_min",
+          "symbol_latex": "L_{min}"
+        },
+        {
+          "name": "base_resistance",
+          "description": "Shear rupture resistance of the thinner part per unit length.",
+          "unit": "N/mm",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "weld_stress_resistance",
+          "description": "Factored resistance of the throat.",
+          "unit": "MPa",
+          "symbol": "R_r",
+          "symbol_latex": "R_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_r = 0.6·φ_e2·F_exx",
+          "latex": "R_r = 0.6 \\varphi_{e2} F_{exx}"
+        },
+        {
+          "text": "V_r = 0.707·a·R_r",
+          "latex": "V_r = 0.707 a R_r"
+        },
+        {
+          "text": "s_u = Σ(V·Q/I) + s_o, η_s = s_u/(n_w·V_r)",
+          "latex": "s_u = \\sum \\frac{V Q}{I} + s_o, \\quad \\eta_s = \\frac{s_u}{n_w V_r}"
+        },
+        {
+          "text": "R_g = n_w·V_r·L_w",
+          "latex": "R_g = n_w V_r L_w"
+        },
+        {
+          "text": "a_min = 6.35 mm (1/4 in) for T ≤ 19.05 mm (3/4 in), else 7.94 mm (5/16 in), not above t",
+          "latex": "a_{min} = \\begin{cases} 6.35\\ \\text{mm} & T \\le 19.05\\ \\text{mm} \\\\ 7.94\\ \\text{mm} & T > 19.05\\ \\text{mm} \\end{cases} \\quad (\\le t)"
+        },
+        {
+          "text": "a_max = t for t < 6.35 mm, else t − 1.59 mm (1/16 in)",
+          "latex": "a_{max} = \\begin{cases} t & t < 6.35\\ \\text{mm} \\\\ t - 1.59\\ \\text{mm} & t \\ge 6.35\\ \\text{mm} \\end{cases}"
+        },
+        {
+          "text": "L_min = max(4·a, 38.1 mm)",
+          "latex": "L_{min} = \\max(4 a,\\ 38.1\\ \\text{mm})"
+        },
+        {
+          "text": "V_b = 0.58·φ_vu·F_u·t",
+          "latex": "V_b = 0.58 \\varphi_{vu} F_u t"
+        }
+      ],
+      "assumptions": [
+        "Equal legs, so the throat is 0.707 times the leg.",
+        "The parallel welds share the load evenly. The gain of welds across the force is ignored."
+      ],
+      "limitations": [
+        "Shear rupture of the base metal governs only for overmatched weld metal or very convex welds. Compare base_resistance with the load that one face of the part takes.",
+        "Fatigue is a separate check: category B along flange-to-web welds, C′ at stiffener welds, E at the ends of longitudinal lap welds.",
+        "Eccentric weld groups are not covered.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.6.4.3.3.3 and 6.6.4.3.7.2 (pages 6.826 to 6.847), equation 6.6.4.2.5.6.2-2",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The examples give 5.95 kip/in for a 1/4 in weld, and 5.02 and 3.86 kip/in for the shear flow."
+        }
+      ],
+      "related": [
+        "mechanical/G-7644",
+        "mechanical/G-7646"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7647.yaml"
+      },
+      "name_zh": "钢桥角焊缝：翼缘与腹板剪力流、加劲肋焊缝与焊脚限值（AASHTO LRFD）",
+      "keywords": [
+        "AASHTO LRFD fillet weld resistance 0.6 Fexx",
+        "flange-to-web weld shear flow VQ/I composite bridge girder",
+        "minimum fillet weld size bridge 5/16",
+        "bearing stiffener to web weld bridge girder",
+        "钢桥 角焊缝 翼缘与腹板 剪力流",
+        "桥梁 角焊缝 最小焊脚 AASHTO",
+        "加劲肋 腹板 角焊缝 钢桥"
+      ],
+      "group": "steel-joints",
+      "slug": "g-7647-bridge-fillet-welds",
+      "guidance": "Fill one row per stage: steel dead load with the bare section, later dead load with 3n and live load with n. The least size often governs.",
+      "updated": "2026-12-23T05:01:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7647-V1"
+    },
+    {
+      "id": "mechanical/G-7648",
+      "name": "Bridge deck expansion joint: movement, openings, gap limits and finger overlap (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Movement of a deck joint from temperature, split across and along a skewed joint, with the opening to set at the temperature of the day and the limits for strip seal, modular and finger plate joints.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "expansion_length",
+          "description": "Distance from the joint to the neutral point. On a curve, take the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "expansion",
+          "description": "Coefficient of thermal expansion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/K"
+          },
+          "default": {
+            "value": 1.17e-05,
+            "reason": "Steel, 0.0000065 per °F.",
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "hottest",
+          "description": "Highest design temperature of the superstructure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_max",
+          "unit": "degC",
+          "symbol_latex": "T_{max}"
+        },
+        {
+          "name": "coldest",
+          "description": "Lowest design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_min",
+          "unit": "degC",
+          "symbol_latex": "T_{\\min}"
+        },
+        {
+          "name": "setting_temperature",
+          "description": "Temperature of the superstructure when the joint is set.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_set",
+          "unit": "degC",
+          "symbol_latex": "T_{\\mathrm{set}}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Load factor on the thermal movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_TU",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "AASHTO LRFD strength limit state for deformations.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{TU}}"
+        },
+        {
+          "name": "other_movement",
+          "description": "Other factored movement at the joint, such as shrinkage or end rotation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{o}"
+        },
+        {
+          "name": "skew_angle",
+          "description": "Skew of the joint, 0 for a joint square to the movement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 75.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Square joint.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "joint_type",
+          "description": "Type of joint.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single_gap",
+            "modular",
+            "finger_plate"
+          ],
+          "default": {
+            "value": "single_gap",
+            "reason": "Strip seal or compression seal."
+          }
+        },
+        {
+          "name": "gaps",
+          "description": "Number of gaps of a modular joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_g",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 30,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "Least number for a modular joint. Not used for the others.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{g}"
+        },
+        {
+          "name": "least_opening",
+          "description": "Opening of one gap in the hottest state, square to the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "W_{\\min}"
+        },
+        {
+          "name": "finger_length",
+          "description": "Length of the fingers from their root.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{f}"
+        },
+        {
+          "name": "finger_gap",
+          "description": "Clear space between adjacent fingers, across the traffic.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "movement",
+          "description": "Factored movement range.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        },
+        {
+          "name": "largest_opening",
+          "description": "Total opening in the coldest state, square to the joint.",
+          "unit": "mm",
+          "symbol": "W_max",
+          "symbol_latex": "W_{\\max}"
+        },
+        {
+          "name": "setting_opening",
+          "description": "Total opening to set at the setting temperature.",
+          "unit": "mm",
+          "symbol": "W_set",
+          "symbol_latex": "W_{\\mathrm{set}}"
+        },
+        {
+          "name": "racking",
+          "description": "Factored movement along the joint.",
+          "unit": "mm",
+          "symbol": "Δ_r",
+          "symbol_latex": "\\Delta_{r}"
+        },
+        {
+          "name": "gap_opening",
+          "description": "Largest opening of one gap.",
+          "unit": "mm",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "gap_ratio",
+          "description": "Largest gap over its limit.",
+          "unit": "1",
+          "symbol": "η_W",
+          "symbol_latex": "η_{W}"
+        },
+        {
+          "name": "modular_gaps",
+          "description": "Number of gaps a modular joint needs.",
+          "unit": "1",
+          "symbol": "n_req",
+          "symbol_latex": "n_{\\mathrm{req}}"
+        },
+        {
+          "name": "finger_overlap",
+          "description": "Overlap of the fingers in the coldest state.",
+          "unit": "mm",
+          "symbol": "L_o",
+          "symbol_latex": "L_o"
+        },
+        {
+          "name": "finger_gap_limit",
+          "description": "Largest space between adjacent fingers.",
+          "unit": "mm",
+          "symbol": "b_lim",
+          "symbol_latex": "b_{\\mathrm{lim}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thermal_range",
+          "description": "Thermal movement range without load factor.",
+          "unit": "mm",
+          "symbol": "Δ_T",
+          "symbol_latex": "\\Delta_{T}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δ_T = α·L·(T_max − T_min)",
+          "latex": "\\Delta_T = \\alpha L (T_{max} - T_{min})"
+        },
+        {
+          "text": "Δ = γ_TU·Δ_T + Δ_o",
+          "latex": "\\Delta = \\gamma_{TU} \\Delta_T + \\Delta_o"
+        },
+        {
+          "text": "W_max = n_g·W_min + Δ·cosθ, Δ_r = Δ·sinθ",
+          "latex": "W_{max} = n_g W_{min} + \\Delta \\cos\\theta, \\quad \\Delta_r = \\Delta \\sin\\theta"
+        },
+        {
+          "text": "W_set = n_g·W_min + γ_TU·α·L·(T_max − T_set)·cosθ",
+          "latex": "W_{set} = n_g W_{min} + \\gamma_{TU} \\alpha L (T_{max} - T_{set}) \\cos\\theta"
+        },
+        {
+          "text": "W_1 = W_max/n_g ≤ 101.6 mm (4 in) for one gap, 76.2 mm (3 in) for a modular joint",
+          "latex": "W_1 = \\frac{W_{max}}{n_g} \\le 101.6\\ \\text{mm (one gap)}, \\quad 76.2\\ \\text{mm (modular)}"
+        },
+        {
+          "text": "Finger plate: L_o = L_f − W_max ≥ 38.1 mm (1.5 in)",
+          "latex": "L_o = L_f - W_{max} \\ge 38.1\\ \\text{mm}"
+        },
+        {
+          "text": "b_f ≤ 50.8 mm (2 in) for W_max > 203.2 mm (8 in), else 76.2 mm (3 in)",
+          "latex": "b_f \\le \\begin{cases} 50.8\\ \\text{mm} & W_{max} > 203.2\\ \\text{mm} \\\\ 76.2\\ \\text{mm} & W_{max} \\le 203.2\\ \\text{mm} \\end{cases}"
+        }
+      ],
+      "assumptions": [
+        "The deck moves along the line to the neutral point, without restraint."
+      ],
+      "limitations": [
+        "The other movement counts for the cold side only.",
+        "The maker of the seal gives the least opening and the racking that the seal can take.",
+        "Openings are square to the joint. On a skewed joint the gap is longer in the direction of the traffic.",
+        "The seal, the edge beams, the anchorage and the finger plates themselves are separate checks.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.7.2 (pages 3.44 to 3.46) and 8.3.4 (page 8.59)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Table 3.7.2-1 gives design temperatures: for steel 0 to 120 °F in a moderate and −30 to 120 °F in a cold climate."
+        }
+      ],
+      "related": [
+        "mechanical/G-7639",
+        "mechanical/G-7628"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7648.yaml"
+      },
+      "name_zh": "桥面伸缩缝：温度位移、安装开口与缝宽限值（AASHTO LRFD）",
+      "keywords": [
+        "bridge deck joint opening setting temperature",
+        "strip seal joint gap limit 4 inches",
+        "modular expansion joint number of gaps",
+        "finger plate joint overlap opening",
+        "桥梁 伸缩缝 开口宽度 安装温度",
+        "桥面 伸缩缝 温度位移 斜交",
+        "梳齿板 伸缩缝 搭接"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7648-bridge-deck-joint",
+      "guidance": "Take the expansion length to the fixed point. Run it again with the real temperature on the day the joint is set.",
+      "updated": "2026-12-23T05:01:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7648-V1"
+    },
+    {
+      "id": "mechanical/G-7649",
+      "name": "HL-93 live load on a continuous bridge girder: moment, shear and reaction at a section (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest and smallest moment, shear and support reaction at any section of a girder over 1 to 6 spans, from influence lines: design truck with variable axle spacing, tandem, lane load, two trucks over the piers and the fatigue truck.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "spans",
+          "description": "Spans from left to right.",
+          "kind": "table",
+          "required": true,
+          "symbol": "L",
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of the span.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "L_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "hard_max": 300.0,
+                "unit": "m"
+              },
+              "symbol_latex": "L_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 6,
+          "symbol_latex": "L"
+        },
+        {
+          "name": "section",
+          "description": "Distance of the section from the first support. At a pier the reaction is also given.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "dynamic_allowance",
+          "description": "Dynamic load allowance on truck and tandem.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IM",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.33,
+            "reason": "AASHTO LRFD for all limit states but fatigue.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{IM}"
+        },
+        {
+          "name": "fatigue_allowance",
+          "description": "Dynamic load allowance on the fatigue truck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "IM_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.15,
+            "reason": "AASHTO LRFD for fatigue.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{IM}_{f}"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Permanent load over all spans, for its moment, shear and reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_max",
+          "description": "Largest live load moment of one lane, sagging positive.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "moment_min",
+          "description": "Smallest live load moment of one lane, hogging negative.",
+          "unit": "kN*m",
+          "symbol": "M_min",
+          "symbol_latex": "M_{\\min}"
+        },
+        {
+          "name": "shear_max",
+          "description": "Largest live load shear of one lane. At a pier, just right of it.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "shear_min",
+          "description": "Smallest live load shear of one lane.",
+          "unit": "kN",
+          "symbol": "V_min",
+          "symbol_latex": "V_{min}"
+        },
+        {
+          "name": "reaction_max",
+          "description": "Largest live load reaction of one lane.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "reaction_min",
+          "description": "Smallest live load reaction of one lane, negative for uplift.",
+          "unit": "kN",
+          "symbol": "R_min",
+          "symbol_latex": "R_{min}"
+        },
+        {
+          "name": "fatigue_moment_range",
+          "description": "Moment range from the fatigue truck, without load factor.",
+          "unit": "kN*m",
+          "symbol": "M_fat",
+          "symbol_latex": "M_{\\mathrm{fat}}"
+        },
+        {
+          "name": "fatigue_shear_range",
+          "description": "Shear range from the fatigue truck, without load factor.",
+          "unit": "kN",
+          "symbol": "V_fat",
+          "symbol_latex": "V_{\\mathrm{fat}}"
+        },
+        {
+          "name": "uniform_moment",
+          "description": "Moment from the permanent load.",
+          "unit": "kN*m",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "uniform_shear",
+          "description": "Shear from the permanent load.",
+          "unit": "kN",
+          "symbol": "V_w",
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "uniform_reaction",
+          "description": "Reaction from the permanent load.",
+          "unit": "kN",
+          "symbol": "R_w",
+          "symbol_latex": "R_{w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "vehicle_moment_max",
+          "description": "Largest moment from one truck or tandem, with dynamic allowance.",
+          "unit": "kN*m",
+          "symbol": "M_t,max",
+          "symbol_latex": "M_{t,\\max}"
+        },
+        {
+          "name": "vehicle_moment_min",
+          "description": "Smallest moment from one truck or tandem, with dynamic allowance.",
+          "unit": "kN*m",
+          "symbol": "M_t,min",
+          "symbol_latex": "M_{t,\\min}"
+        },
+        {
+          "name": "lane_moment_max",
+          "description": "Largest moment from the lane load.",
+          "unit": "kN*m",
+          "symbol": "M_l,max",
+          "symbol_latex": "M_{l,\\max}"
+        },
+        {
+          "name": "lane_moment_min",
+          "description": "Smallest moment from the lane load.",
+          "unit": "kN*m",
+          "symbol": "M_l,min",
+          "symbol_latex": "M_{l,\\min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_max = (1 + IM)·max(ΣP_i·y_i) + w_l·∫y dx, with y > 0 only",
+          "latex": "M_{max} = (1 + IM) \\max \\sum P_i y_i + w_l \\int y \\, dx, \\quad y > 0"
+        },
+        {
+          "text": "Truck: 35.6, 142.3 and 142.3 kN (8, 32, 32 kip), 4.27 m (14 ft) and 4.27 to 9.14 m apart",
+          "latex": "\\text{Truck: } 35.6,\\ 142.3,\\ 142.3\\ \\text{kN}, \\quad 4.27\\ \\text{m and } 4.27 \\ldots 9.14\\ \\text{m apart}"
+        },
+        {
+          "text": "Tandem: two axles of 111.2 kN (25 kip), 1.22 m (4 ft) apart",
+          "latex": "\\text{Tandem: } 2 \\times 111.2\\ \\text{kN}, \\quad 1.22\\ \\text{m apart}"
+        },
+        {
+          "text": "Lane load: w_l = 9.34 kN/m (0.64 kip/ft)",
+          "latex": "w_l = 9.34\\ \\text{kN/m}"
+        },
+        {
+          "text": "Hogging and pier reactions: also 0.9·[(1 + IM)·two trucks + lane load]",
+          "latex": "0.9 \\left[ (1 + IM) \\sum_{\\text{two trucks}} P_i y_i + w_l \\int y \\, dx \\right] \\text{ (hogging, piers)}"
+        },
+        {
+          "text": "Two trucks: 15.24 m (50 ft) or more apart, axles 4.27 m apart",
+          "latex": "\\text{Two trucks: } \\ge 15.24\\ \\text{m apart}, \\quad \\text{axles } 4.27\\ \\text{m apart}"
+        },
+        {
+          "text": "Fatigue truck: axles 4.27 m and 9.14 m apart, no lane load",
+          "latex": "\\text{Fatigue truck: axles } 4.27\\ \\text{m and } 9.14\\ \\text{m apart}"
+        },
+        {
+          "text": "y from the three-moment equations",
+          "latex": "M_{i-1} L_i + 2 M_i (L_i + L_{i+1}) + M_{i+1} L_{i+1} = -\\frac{P a b (a + L)}{L}"
+        }
+      ],
+      "assumptions": [
+        "The girder has the same stiffness along its length and rigid supports.",
+        "Axles and parts of the lane load that reduce the effect are left out. Trucks run in both directions."
+      ],
+      "limitations": [
+        "The results are for one lane. Multiply by the live load distribution factor of the girder.",
+        "A haunched or stepped girder draws more moment to the stiffer parts. Use a model with the real stiffness for the final design.",
+        "The two trucks count for hogging only where a uniform load on all spans gives a hogging moment.",
+        "The fatigue range uses the worst truck direction for each sign, which is slightly high for one passage.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.4.2, 3.4.3.1 (pages 3.13 to 3.15), 3.4.4 and 4.4.3.1 (pages 4.51 to 4.62)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The two-span example gives 1,838 kip-ft and 37.5 kip with straight lines between tenth points."
+        }
+      ],
+      "related": [
+        "mechanical/G-7613",
+        "mechanical/G-7611"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7649.yaml"
+      },
+      "name_zh": "连续梁桥 HL-93 活载：任一截面的弯矩、剪力与支座反力（AASHTO LRFD）",
+      "keywords": [
+        "HL-93 continuous girder live load moment envelope",
+        "influence line continuous bridge girder truck lane",
+        "negative moment over pier two trucks 90 percent",
+        "continuous bridge pier reaction live load",
+        "fatigue truck shear range continuous span",
+        "HL-93 连续梁 活载 弯矩 影响线",
+        "连续梁桥 中支点 负弯矩 双车",
+        "桥墩 支座反力 活载 连续钢梁"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7649-hl93-continuous-girder",
+      "guidance": "Run it at 0.4 of the end span, at each pier and at the middle of the inner spans. Then multiply by the distribution factor.",
+      "updated": "2026-12-23T05:01:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7649-V1"
+    },
+    {
+      "id": "mechanical/G-7650",
+      "name": "Uplift at a bridge bearing: load combinations and tie-down force (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Whether a girder lifts off its bearing under live load, temperature and wind, with the combinations suggested for bridges that can or cannot lose stability, and the force for a tie-down or counterweight.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_down",
+          "description": "Reaction from the dead load of the components, pressing on the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_DC",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{DC}}"
+        },
+        {
+          "name": "wearing_down",
+          "description": "Reaction from wearing surface and utilities, pressing on the bearing. Leave out a future surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_DW",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{DW}}"
+        },
+        {
+          "name": "dead_up",
+          "description": "Uplift from dead load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_DC,u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{DC},u}"
+        },
+        {
+          "name": "wearing_up",
+          "description": "Uplift from wearing surface and utilities.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_DW,u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{DW},u}"
+        },
+        {
+          "name": "live_up",
+          "description": "Uplift from HL-93 with dynamic allowance and distribution factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_LL",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{LL}}"
+        },
+        {
+          "name": "gradient_up",
+          "description": "Uplift from the temperature gradient.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_TG",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{TG}}"
+        },
+        {
+          "name": "uniform_up",
+          "description": "Uplift from uniform temperature change.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_TU",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{TU}}"
+        },
+        {
+          "name": "wind_structure_up",
+          "description": "Uplift from wind on the structure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_WS",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{WS}}"
+        },
+        {
+          "name": "wind_vehicle_up",
+          "description": "Uplift from wind on vehicles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_WL",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{\\mathrm{WL}}"
+        },
+        {
+          "name": "unstable_if_lifted",
+          "description": "Whether the bridge could lose stability when this bearing lifts, as a narrow single box could.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "Safe choice."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "uplift_ratio",
+          "description": "Factored uplift over the resisting reaction.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "margin",
+          "description": "Resisting reaction less the uplift. Negative means lift-off.",
+          "unit": "kN",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "tie_down_force",
+          "description": "Factored force for a tie-down or counterweight, 0 if none is needed.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "uplift",
+          "description": "Governing factored uplift.",
+          "unit": "kN",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "resisting_reaction",
+          "description": "Factored reaction that holds the girder down.",
+          "unit": "kN",
+          "symbol": "R_d",
+          "symbol_latex": "R_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "uplift_wind",
+          "description": "Factored uplift of the combination with wind.",
+          "unit": "kN",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "uplift_thermal",
+          "description": "Factored uplift of the combination with full temperature effects.",
+          "unit": "kN",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_d = 0.9·R_DC + 0.65·R_DW",
+          "latex": "R_d = 0.9 R_{DC} + 0.65 R_{DW}"
+        },
+        {
+          "text": "S = 1.25·R_DC,u + 1.5·R_DW,u + 1.75·R_LL",
+          "latex": "S = 1.25 R_{DC,u} + 1.5 R_{DW,u} + 1.75 R_{LL}"
+        },
+        {
+          "text": "U_1 = S + 0.5·(R_TG + R_TU + R_WS + R_WL)",
+          "latex": "U_1 = S + 0.5 (R_{TG} + R_{TU} + R_{WS} + R_{WL})"
+        },
+        {
+          "text": "U_2 = S + R_TG + R_TU",
+          "latex": "U_2 = S + R_{TG} + R_{TU}"
+        },
+        {
+          "text": "Stability not at risk: U = R_DC,u + R_DW,u + R_LL + 0.5·R_TG + R_TU",
+          "latex": "U = R_{DC,u} + R_{DW,u} + R_{LL} + 0.5 R_{TG} + R_{TU} \\text{ (stability not at risk)}"
+        },
+        {
+          "text": "Lift-off if U ≥ R_d",
+          "latex": "U \\ge R_d \\Rightarrow \\text{lift-off}"
+        },
+        {
+          "text": "R_u = S + 0.5·(R_TG + R_TU) − R_d",
+          "latex": "R_u = S + 0.5 (R_{TG} + R_{TU}) - R_d"
+        }
+      ],
+      "assumptions": [
+        "The reactions come from a model in which the bearing can also pull."
+      ],
+      "limitations": [
+        "These combinations are suggestions of the manual and need the approval of the owner.",
+        "Once a bearing lifts, the model must be changed, because the other reactions change too.",
+        "Earthquake, floods and the construction stages are not included.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "4.2.3 (pages 4.9 to 4.12)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library."
+        }
+      ],
+      "related": [
+        "mechanical/G-7649",
+        "mechanical/G-7641"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7650.yaml"
+      },
+      "name_zh": "桥梁支座上拔验算与抗拔力（AASHTO LRFD）",
+      "keywords": [
+        "bridge bearing uplift check load combination",
+        "tie-down force bridge end support uplift",
+        "counterweight curved or skewed bridge uplift",
+        "short end span uplift live load reaction",
+        "桥梁 支座 上拔 验算",
+        "支座脱空 抗拔 拉压支座 桥",
+        "弯桥 斜桥 支座负反力 压重"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7650-bridge-bearing-uplift",
+      "guidance": "Check the end supports of short end spans and the acute corners of skewed and curved bridges first.",
+      "updated": "2026-12-23T05:01:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7650-V1"
     },
     {
       "id": "mechanical/G-8001",
