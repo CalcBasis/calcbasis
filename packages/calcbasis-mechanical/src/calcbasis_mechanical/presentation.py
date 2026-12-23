@@ -3027,6 +3027,27 @@ PIPING = {
             "Use this for the haunch below a rafter at the eaves or for a haunched floor beam. Take the moments from the frame analysis at the end plate and at the end of the haunch. The result gives the forces for the haunch flange, the welds and the web of the beam. Check the bolts with the end plate method, for example mechanical/G-6106. It is part of the hosted service."
         ),
     },
+    "mechanical/G-6202": {
+        "group": "steel-joints",
+        "slug": "g-6202-gusset-moved-work-point",
+        "guidance": (
+            "Use this when a smaller gusset needs a brace that does not aim at the crossing of the axes, or when the end shear of the beam is too large. Move the work point first and look at the moments in the beam and the column. For the usual case see mechanical/G-6201. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6209": {
+        "group": "steel-joints",
+        "slug": "g-6209-vertical-bracing-gusset",
+        "guidance": (
+            "Use this for the corner gusset of a braced frame that is welded to the beam and the column. Start with the weld length ideal_length along the beam, so that the edge has no moment. If buckling governs, a thicker gusset helps most. For a brace that does not aim at the crossing of the axes see mechanical/G-6202. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8214": {
+        "group": "steel-beams",
+        "slug": "g-8214-crane-girder-complete-check",
+        "guidance": (
+            "Use this for a simply supported welded crane girder with a rail on its top flange. Enter the wheels of both cranes if two can stand on one span, the larger crane first. If the top flange or the stability governs, make the top flange wider or add a surge girder. For heavy duty also enter the fatigue class from mechanical/G-8211. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

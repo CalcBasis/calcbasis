@@ -4767,6 +4767,42 @@ _PLANNED = (
         keywords=('haunched connection', 'eaves haunch design', 'portal frame haunch', 'apex haunch', 'haunch flange force', 'SCI P398 haunch', 'SCI P399 haunch', 'haunch sharp end weld', '加腋节点', '门式刚架 檐口 加腋', '屋脊节点 加腋', '加腋 翼缘 受力', '梁端加腋'),
         related=('mechanical/G-6106', 'mechanical/G-6105', 'mechanical/G-7207'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-6202',
+        name='Bracing gusset with a moved work point or shifted beam shear',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Forces on the edges of a bracing gusset when the brace does not aim at the crossing of the beam and column axes, or when part of the vertical force is moved from the beam to the column, with the moments that the beam and the column must take.'
+        ),
+        methods=('SCNZ CON1301 (2013), uniform force method',),
+        keywords=('uniform force method special case', 'non-concentric work point', 'gusset eccentric brace', 'special case 1', 'special case 2 minimise beam shear', 'work point at gusset corner', '支撑节点板 工作点偏移', '均力法 特殊情况', '节点板 偏心支撑力 附加弯矩', '支撑 梁端剪力转移'),
+        related=('mechanical/G-6201', 'mechanical/G-6209', 'mechanical/G-6208'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-6209',
+        name='Vertical bracing gusset: complete check (uniform force method, AISC 360)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-16 chapter J.'
+        ),
+        methods=('AISC 360-16, chapter J, with the uniform force method',),
+        keywords=('vertical bracing connection', 'gusset plate design', 'uniform force method complete check', 'corner gusset', 'Whitmore section', 'block shear gusset', 'gusset weld', 'web crippling at gusset', 'AISC Design Guide 29', '支撑节点板 成套设计', '垂直支撑 节点设计', '节点板 焊缝 验算', '支撑连接 美标'),
+        related=('mechanical/G-6201', 'mechanical/G-6202', 'mechanical/G-6203'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8214',
+        name='Crane runway girder: complete check (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Complete check of a simply supported welded crane girder: forces from the moving wheels of one or two cranes, bending with the lateral force, shear, wheel load on the web, combined stress, overall stability, deflection and fatigue, GB 50017-2017 with the loads of GB 50009-2012 and GB 55001-2021.'
+        ),
+        methods=('GB 50017-2017, GB 50009-2012 and GB 55001-2021',),
+        keywords=('crane girder design', 'crane runway beam', 'runway girder complete check', 'GB 50017 crane girder', 'crane beam deflection', 'crane beam fatigue', 'moving wheel loads girder', '吊车梁 成套校核', '吊车梁设计', '吊车梁 验算', '行车梁 计算', '吊车梁 强度 稳定 挠度 疲劳', '轮压 吊车梁'),
+        related=('mechanical/G-8205', 'mechanical/G-8211', 'mechanical/G-8207', 'mechanical/G-5206'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

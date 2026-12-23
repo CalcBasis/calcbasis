@@ -43954,7 +43954,7 @@
       "group": "steel-joints",
       "slug": "g-6104-extended-end-plate",
       "guidance": "Use this for a beam bolted to a column with an end plate that extends past the tension flange. A plate from the thickness thick_plate_thickness on suits a seismic frame. For a thinner plate enter the bolt pretension. Enter the column flange to see if it needs continuity plates. For a flush plate or for more rows see mechanical/G-6105. It is part of the hosted service.",
-      "updated": "2026-12-23T15:35:50+00:00",
+      "updated": "2026-12-23T15:40:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44343,15 +44343,15 @@
           "latex": "\\phi M_{pl} = 0.90 F_{yp} t_p^2 Y_p"
         },
         {
-          "text": "two bolts: Y_p = (h − p_t)·(b_f/2·(1/p_f + 1/s) + 2·(p_f + s)/g), s = √(b_f·g)/2, p_t = p_f + t_f",
+          "text": "two bolts: Y_p = (h − p_t)·(b_f/2·(1/p_f + 1/s) + 2·(p_f + s)/g),\n    s = √(b_f·g)/2, p_t = p_f + t_f",
           "latex": "Y_p = (h - p_t) \\left[ \\frac{b_f}{2} \\left( \\frac{1}{p_f} + \\frac{1}{s} \\right) + \\frac{2}{g} (p_f + s) \\right], \\quad s = \\frac{1}{2} \\sqrt{b_f g} \\quad (\\text{two bolts})"
         },
         {
-          "text": "pattern 1: Y_p = b_f/2·((h − p_t)/p_f + (h − p_tn)/u) + 2·(p_f + p_b1n + u)·(h − p_t)/g",
+          "text": "pattern 1: Y_p = b_f/2·((h − p_t)/p_f + (h − p_tn)/u)\n    + 2·(p_f + p_b1n + u)·(h − p_t)/g",
           "latex": "Y_{p,1} = \\frac{b_f}{2} \\left( \\frac{h - p_t}{p_f} + \\frac{h - p_{tn}}{u} \\right) + 2 (p_f + p_{b1n} + u) \\frac{h - p_t}{g}"
         },
         {
-          "text": "pattern 2: Y_p = b_f/2·((h − p_t)/p_f + (h − p_tn)/s) + 2·(p_f + p_b1n)·(h − t_f)/g + 2·s·(h − p_tn)/g + g/2",
+          "text": "pattern 2: Y_p = b_f/2·((h − p_t)/p_f + (h − p_tn)/s)\n    + 2·(p_f + p_b1n)·(h − t_f)/g + 2·s·(h − p_tn)/g + g/2",
           "latex": "Y_{p,2} = \\frac{b_f}{2} \\left( \\frac{h - p_t}{p_f} + \\frac{h - p_{tn}}{s} \\right) + \\frac{2}{g} (p_f + p_{b1n}) (h - t_f) + \\frac{2 s}{g} (h - p_{tn}) + \\frac{g}{2}"
         },
         {
@@ -44434,7 +44434,7 @@
       "group": "steel-joints",
       "slug": "g-6105-flush-end-plate",
       "guidance": "Use this for a rafter splice or a knee joint with bolts inside the flanges, or for deep built-up beams with one row outside and two or three rows inside. Start with the plate thickness. A thick plate needs smaller bolts, a thin plate needs larger bolts and their pretension. For four or eight bolts around the flange see mechanical/G-6104. It is part of the hosted service.",
-      "updated": "2026-12-23T15:35:50+00:00",
+      "updated": "2026-12-23T16:19:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44444,7 +44444,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "76486a831d0e5a22",
+      "definition_fingerprint": "818e438a2e203791",
       "featured_case": "G-6105-V1",
       "featured_cases": [
         {
@@ -45867,7 +45867,7 @@
       "group": "steel-joints",
       "slug": "g-6108-prequalified-seismic-joint",
       "guidance": "Use this for the beam-to-column joints of a steel moment frame in a seismic area. Start with a cut of 0.6 b_f, 0.75 d and 0.20 b_f. If the moment at the column face is too high, cut deeper. The result gives the forces for the web joint, the panel zone and the column. Check the strong column rule with mechanical/G-8303. It is part of the hosted service.",
-      "updated": "2026-12-23T15:35:50+00:00",
+      "updated": "2026-12-23T15:40:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46423,7 +46423,7 @@
       "group": "steel-joints",
       "slug": "g-6110-haunched-joint",
       "guidance": "Use this for the haunch below a rafter at the eaves or for a haunched floor beam. Take the moments from the frame analysis at the end plate and at the end of the haunch. The result gives the forces for the haunch flange, the welds and the web of the beam. Check the bolts with the end plate method, for example mechanical/G-6106. It is part of the hosted service.",
-      "updated": "2026-12-23T15:35:50+00:00",
+      "updated": "2026-12-23T15:40:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46518,6 +46518,1498 @@
               "haunch_slope_length": {
                 "value": 3029.26,
                 "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6202",
+      "name": "Bracing gusset with a moved work point or shifted beam shear",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Forces on the edges of a bracing gusset when the brace does not aim at the crossing of the beam and column axes, or when part of the vertical force is moved from the beam to the column, with the moments that the beam and the column must take.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "brace_force",
+          "description": "Force in the brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle between the brace and the column axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "column_connection",
+          "description": "flange: the gusset meets the column flange. web: it meets the column web.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flange",
+            "web"
+          ],
+          "default": {
+            "value": "flange",
+            "reason": "Strong-axis connection."
+          }
+        },
+        {
+          "name": "beta",
+          "description": "Distance from the top of the beam to the middle of the connection between gusset and column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "work_point",
+          "description": "Point at which the brace axis aims. centrelines: crossing of the beam and column axes. column_face: column face at the beam axis. gusset_corner: column face at the top of the beam. given: enter both distances.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "centrelines",
+            "column_face",
+            "gusset_corner",
+            "given"
+          ],
+          "default": {
+            "value": "centrelines",
+            "reason": "Usual frame model."
+          }
+        },
+        {
+          "name": "work_point_x",
+          "description": "Distance of the work point behind the column face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "work_point_y",
+          "description": "Distance of the work point below the top of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "beam_reaction",
+          "description": "End reaction of the beam from its own load, acting in the same direction as the vertical brace force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Brace force alone.",
+            "unit": "kN"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "shifted_shear",
+          "description": "Vertical force moved from the beam edge to the column edge of the gusset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔV",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Nothing is moved.",
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "column_share",
+          "description": "Part of the column moment that one column length takes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Equal columns above and below the beam.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "beam_horizontal",
+          "description": "Horizontal force between gusset and beam.",
+          "unit": "kN",
+          "symbol": "H_b",
+          "symbol_latex": "H_b"
+        },
+        {
+          "name": "beam_vertical",
+          "description": "Vertical force between gusset and beam, after the shift.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "column_horizontal",
+          "description": "Horizontal force between gusset and column.",
+          "unit": "kN",
+          "symbol": "H_c",
+          "symbol_latex": "H_{c}"
+        },
+        {
+          "name": "column_vertical",
+          "description": "Vertical force between gusset and column, after the shift.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "beam_edge_moment",
+          "description": "Moment on the edge between gusset and beam.",
+          "unit": "kN*m",
+          "symbol": "M_edge",
+          "symbol_latex": "M_{\\mathrm{edge}}"
+        },
+        {
+          "name": "beam_end_shear",
+          "description": "Shear in the connection of the beam to the column.",
+          "unit": "kN",
+          "symbol": "V_beam",
+          "symbol_latex": "V_{\\mathrm{beam}}"
+        },
+        {
+          "name": "beam_moment",
+          "description": "Moment in the beam next to the gusset. Positive in the direction of the eccentric moment.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "column_moment",
+          "description": "Moment of the joint that the columns take from the brace. Positive in the same direction.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "column_design_moment",
+          "description": "Moment for the design of one column length, with the beam reaction.",
+          "unit": "kN*m",
+          "symbol": "M_col",
+          "symbol_latex": "M_{\\mathrm{col}}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance from the brace axis to the crossing of the member axes.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "alpha",
+          "description": "Distance from the column face to the middle of the connection between gusset and beam. Centre the weld here.",
+          "unit": "mm",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "eccentric_moment",
+          "description": "Brace force times the distance.",
+          "unit": "kN*m",
+          "symbol": "P·e",
+          "symbol_latex": "\\mathrm{P·e}"
+        },
+        {
+          "name": "local_column_moment",
+          "description": "Moment in the column between beam and gusset.",
+          "unit": "kN*m",
+          "symbol": "M_loc",
+          "symbol_latex": "M_{\\mathrm{loc}}"
+        },
+        {
+          "name": "control_distance",
+          "description": "Length r.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "e_b = d_b/2, e_c = d_c/2 (0 at the column web)",
+          "latex": "e_b = \\frac{d_b}{2}, \\quad e_c = \\frac{d_c}{2} \\ (0 \\text{ at the column web})"
+        },
+        {
+          "text": "α = (y + β)·tan θ − x",
+          "latex": "\\alpha = (y + \\beta) \\tan \\theta - x"
+        },
+        {
+          "text": "r = √((α + x)² + (β + y)²)",
+          "latex": "r = \\sqrt{(\\alpha + x)^2 + (\\beta + y)^2}"
+        },
+        {
+          "text": "H_b = α·P/r, V_b = y·P/r − ΔV",
+          "latex": "H_b = \\frac{\\alpha}{r} P, \\quad V_b = \\frac{y}{r} P - \\Delta V"
+        },
+        {
+          "text": "H_c = x·P/r, V_c = β·P/r + ΔV",
+          "latex": "H_c = \\frac{x}{r} P, \\quad V_c = \\frac{\\beta}{r} P + \\Delta V"
+        },
+        {
+          "text": "e = (e_b − y)·sin θ − (e_c − x)·cos θ",
+          "latex": "e = (e_b - y) \\sin \\theta - (e_c - x) \\cos \\theta"
+        },
+        {
+          "text": "M_b = (P/r)·α·(e_b − y)",
+          "latex": "M_b = \\frac{P}{r} \\alpha (e_b - y)"
+        },
+        {
+          "text": "M_c = (P/r)·(x·(e_b + β) − (β + y)·e_c)",
+          "latex": "M_c = \\frac{P}{r} \\left( x (e_b + \\beta) - (\\beta + y) e_c \\right)"
+        },
+        {
+          "text": "M_b + M_c = P·e",
+          "latex": "M_b + M_c = P e"
+        },
+        {
+          "text": "M_edge = ΔV·α",
+          "latex": "M_{edge} = \\Delta V\\, \\alpha"
+        },
+        {
+          "text": "V_beam = R + y·P/r − ΔV",
+          "latex": "V_{beam} = R + \\frac{y}{r} P - \\Delta V"
+        },
+        {
+          "text": "M_loc = max(β·e_c; |β·e_c − x·(e_b + β)|)·P/r",
+          "latex": "M_{loc} = \\frac{P}{r} \\max \\left( \\beta e_c;\\ |\\beta e_c - x (e_b + \\beta)| \\right)"
+        },
+        {
+          "text": "M_col = k_c·max(M_loc; |M_c| + R·e_c)",
+          "latex": "M_{col} = k_c \\max \\left( M_{loc};\\ |M_c| + R e_c \\right)"
+        }
+      ],
+      "assumptions": [
+        "No moment acts on the edge between gusset and column or in the connection of the beam to the column.",
+        "The moment of the beam reaction is added to that of the brace, on the safe side.",
+        "The gusset connections are centred at α and β."
+      ],
+      "limitations": [
+        "The source gives the sum of the beam and column moments as P·e without the moment of the vertical force V_b at the column face. This page includes it, so that the joint is in balance.",
+        "Frame action from the drift of the storey is not included. A deep gusset also stiffens the joint and attracts moment.",
+        "The gusset, the welds and the member webs need their own checks, for example with mechanical/G-6209.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Heavy brace gusset plate connections for braced steel frames, Steel Advisor CON1301, 2011",
+          "license_status": "method_cited",
+          "publisher": "Steel Construction New Zealand",
+          "section": "Pages 7 to 10, uniform force method, special cases 1 and 2, column moments",
+          "url": "https://storage.scnz.org/steel-advisor/connections/heavy-brace-gusset-plate-connections-for-braced-steel-frames.pdf",
+          "note": "Edge forces, work point and the two special cases. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        },
+        {
+          "title": "Balance of the gusset, the beam end and the column",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Worked out for this page",
+          "note": "Moments about the crossing of the axes, with the vertical force of the beam at the column face."
+        }
+      ],
+      "related": [
+        "mechanical/G-6201",
+        "mechanical/G-6209",
+        "mechanical/G-6208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "uniform force method special case",
+        "non-concentric work point",
+        "gusset eccentric brace",
+        "special case 1",
+        "special case 2 minimise beam shear",
+        "work point at gusset corner",
+        "支撑节点板 工作点偏移",
+        "均力法 特殊情况",
+        "节点板 偏心支撑力 附加弯矩",
+        "支撑 梁端剪力转移"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6202-gusset-moved-work-point",
+      "guidance": "Use this when a smaller gusset needs a brace that does not aim at the crossing of the axes, or when the end shear of the beam is too large. Move the work point first and look at the moments in the beam and the column. For the usual case see mechanical/G-6201. It is part of the hosted service.",
+      "updated": "2026-12-23T16:04:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ee0c8bd24f9cce14",
+      "featured_case": "G-6202-V1",
+      "featured_cases": [
+        {
+          "id": "G-6202-V1",
+          "title": "Brace through the crossing of the axes",
+          "kind": "hand_calculation",
+          "source": "Forces from the points where the brace line crosses, moments as cross products about the member axes. Method of SCNZ CON1301.",
+          "inputs": {
+            "brace_force": "900.0 kN",
+            "brace_angle": "45.0 deg",
+            "beam_depth": "500.0 mm",
+            "column_depth": "350.0 mm",
+            "beta": "250.0 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "beam_horizontal": {
+                "value": 413.657,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_vertical": {
+                "value": 318.198,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "column_horizontal": {
+                "value": 222.739,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "column_vertical": {
+                "value": 318.198,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_edge_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "beam_end_shear": {
+                "value": 318.198,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "column_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "column_design_moment": {
+                "value": 27.8423,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "eccentricity": {
+                "value": 0.0,
+                "unit": "mm",
+                "abs_tol": 1e-09
+              },
+              "alpha": {
+                "value": 325.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "eccentric_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "local_column_moment": {
+                "value": 55.6847,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "control_distance": {
+                "value": 707.107,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-6209",
+      "name": "Vertical bracing gusset: complete check (uniform force method, AISC 360)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete check of a gusset welded to beam and column: edge forces by the uniform force method, the plate at the end of the brace in tension and compression, block shear, both edges, both fillet welds, and yielding and crippling of the beam and column webs, AISC 360-16 chapter J.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "brace_force",
+          "description": "Force in the brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle between the brace and the column axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "force_sense",
+          "description": "Direction of the brace force. both: the same force in tension and in compression.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "both",
+            "tension",
+            "compression"
+          ],
+          "default": {
+            "value": "both",
+            "reason": "Wind and earthquake act both ways."
+          }
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: forces with load factors. ASD: service loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "column_connection",
+          "description": "flange: the gusset meets the column flange. web: it meets the column web.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flange",
+            "web"
+          ],
+          "default": {
+            "value": "flange",
+            "reason": "Strong-axis connection."
+          }
+        },
+        {
+          "name": "gusset_thickness",
+          "description": "Thickness of the gusset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress of the gusset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the gusset.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_u"
+        },
+        {
+          "name": "beam_edge_length",
+          "description": "Length of the weld along the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "column_edge_length",
+          "description": "Length of the weld along the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{c}"
+        },
+        {
+          "name": "corner_gap",
+          "description": "Distance from the corner to the start of both welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Weld starts at the corner.",
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "group_width",
+          "description": "Width of the brace connection across the force: distance between the outer bolt lines or welds.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "connection_length",
+          "description": "Length of the brace connection along the force, from the first to the last bolt, or of the weld.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_j"
+        },
+        {
+          "name": "available_width",
+          "description": "Width of the gusset at the end of the connection, when it is smaller than the spread width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{g}"
+        },
+        {
+          "name": "hole_deduction",
+          "description": "Part of the width lost to bolt holes at the end of the connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Σd_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\mathrm{Σd}_{h}"
+        },
+        {
+          "name": "shear_length",
+          "description": "Block shear: total gross length in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_gv",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{gv}}"
+        },
+        {
+          "name": "net_shear_length",
+          "description": "Block shear: total net length in shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_nv",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{nv}}"
+        },
+        {
+          "name": "net_tension_length",
+          "description": "Block shear: net length in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_nt",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{nt}}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Length of the gusset that can buckle, from the end of the brace connection to the beam or column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "effective_length_factor",
+          "description": "Effective length factor of the gusset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No restraint counted. Check the value for your gusset.",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "beam_weld_leg",
+          "description": "Leg of the fillet welds to the beam, one on each side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{b}"
+        },
+        {
+          "name": "column_weld_leg",
+          "description": "Leg of the fillet welds to the column, one on each side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{c}"
+        },
+        {
+          "name": "electrode_strength",
+          "description": "Strength of the filler metal.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_EXX",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 482.6,
+            "reason": "E70 electrode, 70 ksi.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{EXX}"
+        },
+        {
+          "name": "beam_web_thickness",
+          "description": "Thickness of the beam web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wb",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{wb}"
+        },
+        {
+          "name": "beam_flange_thickness",
+          "description": "Thickness of the beam flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fb",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fb}"
+        },
+        {
+          "name": "beam_flange_to_toe",
+          "description": "Distance from the outside of the beam flange to the toe of the web fillet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "k_{b}"
+        },
+        {
+          "name": "beam_yield_strength",
+          "description": "Yield stress of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        },
+        {
+          "name": "column_web_thickness",
+          "description": "Thickness of the column web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_wc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{wc}"
+        },
+        {
+          "name": "column_flange_thickness",
+          "description": "Thickness of the column flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_fc",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{fc}"
+        },
+        {
+          "name": "column_flange_to_toe",
+          "description": "Distance from the outside of the column flange to the toe of the web fillet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "column_yield_strength",
+          "description": "Yield stress of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{yc}}"
+        },
+        {
+          "name": "beam_reaction",
+          "description": "End reaction of the beam from its own load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Brace force alone.",
+            "unit": "kN"
+          },
+          "symbol_latex": "R"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Largest ratio of force to available strength.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "mode",
+          "description": "Check that governs: 1 gusset tension yielding, 2 gusset rupture, 3 block shear, 4 gusset buckling, 5 beam edge, 6 beam weld, 7 beam web yielding, 8 beam web crippling, 9 column edge, 10 column weld, 11 column web yielding, 12 column web crippling.",
+          "unit": "1",
+          "symbol": "mode",
+          "symbol_latex": "\\mathrm{mode}"
+        },
+        {
+          "name": "gusset_tension_use",
+          "description": "Tension yielding on the spread width.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "gusset_rupture_use",
+          "description": "Tension rupture at the holes.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "block_shear_use",
+          "description": "Block shear.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "gusset_compression_use",
+          "description": "Buckling of the gusset.",
+          "unit": "1",
+          "symbol": "U_4",
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "beam_edge_use",
+          "description": "Plate at the beam edge.",
+          "unit": "1",
+          "symbol": "U_5",
+          "symbol_latex": "U_{5}"
+        },
+        {
+          "name": "beam_weld_use",
+          "description": "Weld to the beam.",
+          "unit": "1",
+          "symbol": "U_6",
+          "symbol_latex": "U_{6}"
+        },
+        {
+          "name": "beam_web_yielding_use",
+          "description": "Local yielding of the beam web.",
+          "unit": "1",
+          "symbol": "U_7",
+          "symbol_latex": "U_{7}"
+        },
+        {
+          "name": "beam_web_crippling_use",
+          "description": "Local crippling of the beam web.",
+          "unit": "1",
+          "symbol": "U_8",
+          "symbol_latex": "U_{8}"
+        },
+        {
+          "name": "column_edge_use",
+          "description": "Plate at the column edge.",
+          "unit": "1",
+          "symbol": "U_9",
+          "symbol_latex": "U_{9}"
+        },
+        {
+          "name": "column_weld_use",
+          "description": "Weld to the column.",
+          "unit": "1",
+          "symbol": "U_10",
+          "symbol_latex": "U_{\\mathrm{10}}"
+        },
+        {
+          "name": "column_web_yielding_use",
+          "description": "Local yielding of the column web.",
+          "unit": "1",
+          "symbol": "U_11",
+          "symbol_latex": "U_{\\mathrm{11}}"
+        },
+        {
+          "name": "column_web_crippling_use",
+          "description": "Local crippling of the column web.",
+          "unit": "1",
+          "symbol": "U_12",
+          "symbol_latex": "U_{\\mathrm{12}}"
+        },
+        {
+          "name": "beam_horizontal",
+          "description": "Horizontal force between gusset and beam.",
+          "unit": "kN",
+          "symbol": "H_b",
+          "symbol_latex": "H_b"
+        },
+        {
+          "name": "beam_vertical",
+          "description": "Vertical force between gusset and beam.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "beam_edge_moment",
+          "description": "Moment on the beam edge.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "column_horizontal",
+          "description": "Horizontal force between gusset and column.",
+          "unit": "kN",
+          "symbol": "H_c",
+          "symbol_latex": "H_{c}"
+        },
+        {
+          "name": "column_vertical",
+          "description": "Vertical force between gusset and column.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "beam_end_shear",
+          "description": "Shear for the connection of the beam to the column.",
+          "unit": "kN",
+          "symbol": "V_beam",
+          "symbol_latex": "V_{\\mathrm{beam}}"
+        },
+        {
+          "name": "ideal_length",
+          "description": "Weld length along the beam that leaves no moment.",
+          "unit": "mm",
+          "symbol": "L_b,0",
+          "symbol_latex": "L_{b,0}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "spread_width",
+          "description": "Width of the gusset that takes the brace force.",
+          "unit": "mm",
+          "symbol": "l_w",
+          "symbol_latex": "l_{w}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the gusset.",
+          "unit": "1",
+          "symbol": "KL/r",
+          "symbol_latex": "\\mathrm{KL/r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "β = g + L_c/2, α = (e_b + β)·tan θ − e_c, r = √((α + e_c)² + (β + e_b)²)",
+          "latex": "\\beta = g + \\frac{L_c}{2}, \\quad \\alpha = (e_b + \\beta) \\tan \\theta - e_c, \\quad r = \\sqrt{(\\alpha + e_c)^2 + (\\beta + e_b)^2}"
+        },
+        {
+          "text": "H_b = α·P/r, V_b = e_b·P/r, H_c = e_c·P/r, V_c = β·P/r",
+          "latex": "H_b = \\frac{\\alpha}{r} P, \\quad V_b = \\frac{e_b}{r} P, \\quad H_c = \\frac{e_c}{r} P, \\quad V_c = \\frac{\\beta}{r} P"
+        },
+        {
+          "text": "M_b = V_b·|g + L_b/2 − α|, N_b = V_b + 4·M_b/L_b",
+          "latex": "M_b = V_b \\left| g + \\frac{L_b}{2} - \\alpha \\right|, \\quad N_b = V_b + \\frac{4 M_b}{L_b}"
+        },
+        {
+          "text": "l_w = w + 2·L_j·tan 30°",
+          "latex": "l_w = w + 2 L_j \\tan 30^\\circ"
+        },
+        {
+          "text": "U_1 = P/(0.90·F_y·l_w·t), U_2 = P/(0.75·F_u·(l_w − Σd_h)·t)",
+          "latex": "U_1 = \\frac{P}{0.90 F_y l_w t}, \\quad U_2 = \\frac{P}{0.75 F_u (l_w - \\sum d_h) t}"
+        },
+        {
+          "text": "U_3 = P/(0.75·t·(min(0.60·F_u·L_nv; 0.60·F_y·L_gv) + F_u·L_nt))",
+          "latex": "U_3 = \\frac{P}{0.75 t \\left( \\min(0.60 F_u L_{nv};\\ 0.60 F_y L_{gv}) + F_u L_{nt} \\right)}"
+        },
+        {
+          "text": "U_4 = P/(0.90·F_cr·l_w·t), KL/r = K·L_g·√(12)/t",
+          "latex": "U_4 = \\frac{P}{0.90 F_{cr} l_w t}, \\quad \\frac{KL}{r} = \\frac{K L_g \\sqrt{12}}{t}"
+        },
+        {
+          "text": "KL/r ≤ 25: F_cr = F_y",
+          "latex": "\\frac{KL}{r} \\le 25: \\ F_{cr} = F_y"
+        },
+        {
+          "text": "KL/r > 25: F_cr = 0.658^(F_y/F_e)·F_y, or 0.877·F_e when F_y/F_e > 2.25",
+          "latex": "\\frac{KL}{r} > 25: \\ F_{cr} = 0.658^{F_y/F_e} F_y, \\quad 0.877 F_e \\text{ when } \\frac{F_y}{F_e} > 2.25"
+        },
+        {
+          "text": "edge: U = √((V/(φ·V_n))² + (N/(0.90·F_y·t·L))²)",
+          "latex": "U_{edge} = \\sqrt{\\left( \\frac{V}{\\phi V_n} \\right)^2 + \\left( \\frac{N}{0.90 F_y t L} \\right)^2}"
+        },
+        {
+          "text": "φ·V_n = min(1.00·0.60·F_y; 0.75·0.60·F_u)·t·L",
+          "latex": "\\phi V_n = \\min(1.00 \\cdot 0.60 F_y;\\ 0.75 \\cdot 0.60 F_u) t L"
+        },
+        {
+          "text": "weld: φ·R_n = 0.75·0.60·F_EXX·(1 + 0.50·sin(ψ)^1.5)·√(2)·s·L, tan ψ = N/V",
+          "latex": "\\phi R_n = 0.75 \\cdot 0.60 F_{EXX} (1 + 0.50 \\sin^{1.5} \\psi) \\sqrt{2} s L, \\quad \\tan \\psi = \\frac{N}{V} \\quad (\\text{weld})"
+        },
+        {
+          "text": "web yielding: φ·R_n = 1.00·F_yw·t_w·(5·k + L), 2.5·k at a beam end",
+          "latex": "\\phi R_n = 1.00 F_{yw} t_w (5 k + L), \\quad 2.5 k \\text{ at a beam end} \\quad (\\text{web yielding})"
+        },
+        {
+          "text": "web crippling: φ·R_n = 0.75·0.80·t_w²·(1 + 3·(L/d)·(t_w/t_f)^1.5)\n    ·√(E·F_yw·t_f/t_w)",
+          "latex": "\\phi R_n = 0.75 \\cdot 0.80 t_w^2 \\left( 1 + 3 \\frac{L}{d} \\left( \\frac{t_w}{t_f} \\right)^{1.5} \\right) \\sqrt{\\frac{E F_{yw} t_f}{t_w}} \\quad (\\text{web crippling})"
+        },
+        {
+          "text": "ASD: 1/1.67 for 0.90, 1/1.50 for 1.00, 1/2.00 for 0.75",
+          "latex": "\\text{ASD: } \\frac{1}{1.67} \\text{ for } 0.90, \\ \\frac{1}{1.50} \\text{ for } 1.00, \\ \\frac{1}{2.00} \\text{ for } 0.75"
+        }
+      ],
+      "assumptions": [
+        "The brace aims at the crossing of the beam and column axes.",
+        "The edge moment is taken by two halves of the edge with opposite stress, and the larger half sets the normal force.",
+        "Shear and normal stress on an edge add by the yield condition of von Mises.",
+        "Close to the beam end, web crippling takes 0.40 in place of 0.80, and 4·L/d − 0.2 in place of 3·L/d when L/d is above 0.2.",
+        "The column goes on above and below the gusset."
+      ],
+      "limitations": [
+        "The bolts or welds of the brace itself, the beam-to-column connection and the column flange with bolts are not covered.",
+        "The stress along a gusset edge is not even in a real joint, so leave a reserve in the welds.",
+        "Seismic systems need the gusset to fold or to be stronger than the brace. See mechanical/G-6208.",
+        "Block shear takes uniform tension, U_bs = 1.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, July 7, 2016",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "J2.4, J4.1 to J4.4, J10.2, J10.3 and E3",
+          "note": "Strength of welds, connecting plates and webs under concentrated forces. Method cited; text not reproduced. Read on 2026-12-23."
+        },
+        {
+          "title": "Heavy brace gusset plate connections for braced steel frames, Steel Advisor CON1301, 2011",
+          "license_status": "method_cited",
+          "publisher": "Steel Construction New Zealand",
+          "section": "Page 7, uniform force method",
+          "url": "https://storage.scnz.org/steel-advisor/connections/heavy-brace-gusset-plate-connections-for-braced-steel-frames.pdf",
+          "note": "Forces on the gusset edges. Method cited; text not reproduced. Read from the page images on 2026-12-23."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Commentary to 12.2.2",
+          "note": "Spread of the member force at 30 degrees. Method cited; text not reproduced. Read on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-6201",
+        "mechanical/G-6202",
+        "mechanical/G-6203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "vertical bracing connection",
+        "gusset plate design",
+        "uniform force method complete check",
+        "corner gusset",
+        "Whitmore section",
+        "block shear gusset",
+        "gusset weld",
+        "web crippling at gusset",
+        "AISC Design Guide 29",
+        "支撑节点板 成套设计",
+        "垂直支撑 节点设计",
+        "节点板 焊缝 验算",
+        "支撑连接 美标"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6209-vertical-bracing-gusset",
+      "guidance": "Use this for the corner gusset of a braced frame that is welded to the beam and the column. Start with the weld length ideal_length along the beam, so that the edge has no moment. If buckling governs, a thicker gusset helps most. For a brace that does not aim at the crossing of the axes see mechanical/G-6202. It is part of the hosted service.",
+      "updated": "2026-12-23T16:19:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9d5f4e6f4e41d8a2",
+      "featured_case": "G-6209-V1",
+      "featured_cases": [
+        {
+          "id": "G-6209-V1",
+          "title": "Heavy brace with the ideal gusset length, LRFD",
+          "kind": "hand_calculation",
+          "source": "Hand calculation: forces from the brace components and the edge distances, moment as a couple of two half edges, column curve in the slenderness form. Method of AISC 360-16, chapters E and J.",
+          "inputs": {
+            "brace_force": "900.0 kN",
+            "brace_angle": "45.0 deg",
+            "beam_depth": "533.0 mm",
+            "column_depth": "362.0 mm",
+            "design_basis": "LRFD",
+            "gusset_thickness": "16.0 mm",
+            "yield_strength": "345.0 MPa",
+            "tensile_strength": "450.0 MPa",
+            "beam_edge_length": "571.0 mm",
+            "column_edge_length": "400.0 mm",
+            "group_width": "140.0 mm",
+            "connection_length": "230.0 mm",
+            "hole_deduction": "48.0 mm",
+            "unbraced_length": "250.0 mm",
+            "beam_weld_leg": "8.0 mm",
+            "column_weld_leg": "6.0 mm",
+            "beam_web_thickness": "10.2 mm",
+            "beam_flange_thickness": "15.6 mm",
+            "beam_flange_to_toe": "28.0 mm",
+            "beam_yield_strength": "345.0 MPa",
+            "column_web_thickness": "12.9 mm",
+            "column_flange_thickness": "20.7 mm",
+            "column_flange_to_toe": "36.0 mm",
+            "column_yield_strength": "345.0 MPa",
+            "beam_reaction": "120.0 kN",
+            "shear_length": "540.0 mm",
+            "net_shear_length": "400.0 mm",
+            "net_tension_length": "90.0 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "use": {
+                "value": 0.553427,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mode": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "gusset_tension_use": {
+                "value": 0.446666,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "gusset_rupture_use": {
+                "value": 0.466095,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "block_shear_use": {
+                "value": 0.505051,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "gusset_compression_use": {
+                "value": 0.553427,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_edge_use": {
+                "value": 0.246466,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_weld_use": {
+                "value": 0.296268,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_web_yielding_use": {
+                "value": 0.161174,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_web_crippling_use": {
+                "value": 0.210039,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_edge_use": {
+                "value": 0.244457,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_weld_use": {
+                "value": 0.391604,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_web_yielding_use": {
+                "value": 0.0956572,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_web_crippling_use": {
+                "value": 0.0893348,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_horizontal": {
+                "value": 389.477,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_vertical": {
+                "value": 363.557,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_edge_moment": {
+                "value": 0.0,
+                "unit": "kN*m",
+                "abs_tol": 1e-09
+              },
+              "column_horizontal": {
+                "value": 246.919,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "column_vertical": {
+                "value": 272.839,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "beam_end_shear": {
+                "value": 483.557,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "ideal_length": {
+                "value": 571.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "spread_width": {
+                "value": 405.581,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 54.1266,
+                "unit": "1",
                 "rel_tol": 1e-05
               }
             }
@@ -62040,6 +63532,857 @@
               "rotation_centre_distance": {
                 "value": 4.0,
                 "unit": "m",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-8214",
+      "name": "Crane runway girder: complete check (GB 50017)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Complete check of a simply supported welded crane girder: forces from the moving wheels of one or two cranes, bending with the lateral force, shear, wheel load on the web, combined stress, overall stability, deflection and fatigue, GB 50017-2017 with the loads of GB 50009-2012 and GB 55001-2021.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "wheels",
+          "description": "Wheels of one rail, in order. Put the wheels of the larger crane first, then those of the second crane with the gap between the cranes.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Largest static wheel load, characteristic value.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "spacing",
+              "description": "Distance from the wheel before it. Zero in the first row.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "single_crane_wheels",
+          "description": "Number of wheels in the list that belong to the larger crane. It alone sets deflection and fatigue. Leave out for one crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "crane_class",
+          "description": "Duty class of the crane.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A1",
+            "A2",
+            "A3",
+            "A4",
+            "A5",
+            "A6",
+            "A7",
+            "A8"
+          ]
+        },
+        {
+          "name": "hook",
+          "description": "soft: load on ropes. hard: load on a stiff mast or clamp.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "soft",
+            "hard"
+          ],
+          "default": {
+            "value": "soft",
+            "reason": "Usual overhead crane."
+          }
+        },
+        {
+          "name": "lateral_force",
+          "description": "Horizontal force of one wheel across the rail, characteristic value: the larger of braking of the trolley and, for heavy duty, sway of the crane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "H_k"
+        },
+        {
+          "name": "girder_weight",
+          "description": "Weight of girder, rail and walkway per length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "top_width",
+          "description": "Width of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "top_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "web_height",
+          "description": "Height of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "bottom_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "bottom_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength in bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design strength in shear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "rail_inertia",
+          "description": "Second moment of area of the rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_R",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_{R}"
+        },
+        {
+          "name": "rail_height",
+          "description": "Height of the rail, for the simple rule when rail_inertia is left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{R}"
+        },
+        {
+          "name": "lateral_system",
+          "description": "top_flange: the top flange alone takes the lateral force. surge_girder: a horizontal girder takes it and holds the top flange.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "surge_girder"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "Girder without a walkway."
+          }
+        },
+        {
+          "name": "surge_modulus",
+          "description": "Section modulus of the surge girder at the edge of the crane girder flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_s",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "lateral_braces",
+          "description": "Number of equal lateral braces of the top flange between the supports: 0, 1, or 2 to 4.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "0",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": {
+            "value": "0",
+            "reason": "No braces."
+          }
+        },
+        {
+          "name": "allowable_stress_range",
+          "description": "Allowable normal stress range at two million cycles for the weld between web and bottom flange, from mechanical/G-8211.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[Δσ]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{[\\Delta\\sigma]}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "use",
+          "description": "Largest ratio of all checks.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "mode",
+          "description": "Check that governs: 1 top flange, 2 bottom flange, 3 shear, 4 wheel load on the web, 5 combined stress, 6 overall stability, 7 deflection, 8 fatigue.",
+          "unit": "1",
+          "symbol": "mode",
+          "symbol_latex": "\\mathrm{mode}"
+        },
+        {
+          "name": "top_flange_use",
+          "description": "Bending of the top flange with the lateral force.",
+          "unit": "1",
+          "symbol": "U_1",
+          "symbol_latex": "U_1"
+        },
+        {
+          "name": "bottom_flange_use",
+          "description": "Bending of the bottom flange.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "shear_use",
+          "description": "Shear in the web.",
+          "unit": "1",
+          "symbol": "U_3",
+          "symbol_latex": "U_{3}"
+        },
+        {
+          "name": "local_use",
+          "description": "Wheel load on the top of the web.",
+          "unit": "1",
+          "symbol": "U_4",
+          "symbol_latex": "U_4"
+        },
+        {
+          "name": "combined_use",
+          "description": "Combined stress at the top of the web.",
+          "unit": "1",
+          "symbol": "U_5",
+          "symbol_latex": "U_{5}"
+        },
+        {
+          "name": "stability_use",
+          "description": "Overall stability.",
+          "unit": "1",
+          "symbol": "U_6",
+          "symbol_latex": "U_{6}"
+        },
+        {
+          "name": "deflection_use",
+          "description": "Deflection over its limit.",
+          "unit": "1",
+          "symbol": "U_7",
+          "symbol_latex": "U_{7}"
+        },
+        {
+          "name": "fatigue_use",
+          "description": "Fatigue of the weld at the bottom flange.",
+          "unit": "1",
+          "symbol": "U_8",
+          "symbol_latex": "U_{8}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment.",
+          "unit": "kN*m",
+          "symbol": "M_x",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "lateral_moment",
+          "description": "Design moment across the girder.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear at the support.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "column_reaction",
+          "description": "Characteristic load on a column between two equal girders, with the dynamic factor.",
+          "unit": "kN",
+          "symbol": "R_k",
+          "symbol_latex": "R_{k}"
+        },
+        {
+          "name": "deflection",
+          "description": "Deflection under the larger crane and the weight.",
+          "unit": "mm",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "allowable_deflection",
+          "description": "Allowable deflection.",
+          "unit": "mm",
+          "symbol": "[v]",
+          "symbol_latex": "\\mathrm{[v]}"
+        },
+        {
+          "name": "local_stress",
+          "description": "Stress under the wheel.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range at the weld between web and bottom flange, one crane without dynamic factor.",
+          "unit": "MPa",
+          "symbol": "Δσ",
+          "symbol_latex": "\\Delta \\sigma"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_moment_factor",
+          "description": "Factor of table C.0.1.",
+          "unit": "1",
+          "symbol": "β_b",
+          "symbol_latex": "\\beta_{b}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness about the weak axis.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "second_moment",
+          "description": "Second moment of area.",
+          "unit": "cm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "neutral_axis",
+          "description": "Distance from the top to the neutral axis.",
+          "unit": "mm",
+          "symbol": "y_1",
+          "symbol_latex": "y_1"
+        },
+        {
+          "name": "distribution_length",
+          "description": "Length of the wheel load on the web.",
+          "unit": "mm",
+          "symbol": "l_z",
+          "symbol_latex": "l_{z}"
+        },
+        {
+          "name": "wheel_moment",
+          "description": "Largest moment of the static wheel loads.",
+          "unit": "kN*m",
+          "symbol": "M_P",
+          "symbol_latex": "M_{P}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_x = 1.5·μ·M_P + 1.3·g·l²/8, V = 1.5·μ·V_P + 1.3·g·l/2",
+          "latex": "M_x = 1.5 \\mu M_P + \\frac{1.3 g l^2}{8}, \\quad V = 1.5 \\mu V_P + \\frac{1.3 g l}{2}"
+        },
+        {
+          "text": "M_y = 1.5·M_P·H_k/P_max",
+          "latex": "M_y = 1.5 M_P \\frac{H_k}{P_{max}}"
+        },
+        {
+          "text": "U_1 = (M_x/W_1 + M_y/W_s)/f, W_s = t_1·b_1²/6 without a surge girder",
+          "latex": "U_1 = \\frac{1}{f} \\left( \\frac{M_x}{W_1} + \\frac{M_y}{W_s} \\right), \\quad W_s = \\frac{t_1 b_1^2}{6} \\text{ without a surge girder}"
+        },
+        {
+          "text": "U_2 = M_x/(W_2·f), U_3 = V·S/(I·t_w·f_v)",
+          "latex": "U_2 = \\frac{M_x}{W_2 f}, \\quad U_3 = \\frac{V S}{I t_w f_v}"
+        },
+        {
+          "text": "σ_c = ψ·1.5·μ·P_max/(t_w·l_z), ψ = 1.35 for A6 to A8, else 1.0",
+          "latex": "\\sigma_c = \\frac{\\psi \\cdot 1.5 \\mu P_{max}}{t_w l_z}, \\quad \\psi = 1.35 \\text{ for A6 to A8, else } 1.0"
+        },
+        {
+          "text": "l_z = 3.25·((I_R + b_1·t_1³/12)/t_w)^(1/3), or 50 + 5·t_1 + 2·h_R",
+          "latex": "l_z = 3.25 \\sqrt[3]{\\frac{I_R + b_1 t_1^3/12}{t_w}}, \\quad \\text{or } 50 + 5 t_1 + 2 h_R"
+        },
+        {
+          "text": "U_5 = √(σ² + σ_c² − σ·σ_c + 3·τ²)/(1.1·f)",
+          "latex": "U_5 = \\frac{\\sqrt{\\sigma^2 + \\sigma_c^2 - \\sigma \\sigma_c + 3 \\tau^2}}{1.1 f}"
+        },
+        {
+          "text": "φ_b = β_b·(4320/λ_y²)·(A·h/W_1)·(√(1 + (λ_y·t_1/(4.4·h))²) + η_b)·235/f_y",
+          "latex": "\\varphi_b = \\beta_b \\frac{4320}{\\lambda_y^2} \\frac{A h}{W_1} \\left( \\sqrt{1 + \\left( \\frac{\\lambda_y t_1}{4.4 h} \\right)^2} + \\eta_b \\right) \\frac{235}{f_y}"
+        },
+        {
+          "text": "φ_b > 0.6: 1.07 − 0.282/φ_b ≤ 1",
+          "latex": "\\varphi_b > 0.6: \\ 1.07 - \\frac{0.282}{\\varphi_b} \\le 1"
+        },
+        {
+          "text": "β_b = 0.69 + 0.13·ξ ≤ 0.95, ξ = l_1·t_1/(b_1·h); one brace 1.15, more 1.20",
+          "latex": "\\beta_b = 0.69 + 0.13 \\xi \\le 0.95, \\quad \\xi = \\frac{l_1 t_1}{b_1 h}; \\quad \\text{one brace } 1.15, \\text{ more } 1.20"
+        },
+        {
+          "text": "U_6 = M_x/(φ_b·W_1·f) + M_y/(W_y·f)",
+          "latex": "U_6 = \\frac{M_x}{\\varphi_b W_1 f} + \\frac{M_y}{W_y f}"
+        },
+        {
+          "text": "v ≤ [v] = l/750 (A1 to A3), l/900 (A4, A5), l/1000 (A6 to A8),\n    times 0.9 above 12 m",
+          "latex": "v \\le [v] = \\frac{l}{750} \\text{ (A1 to A3)}, \\ \\frac{l}{900} \\text{ (A4, A5)}, \\ \\frac{l}{1000} \\text{ (A6 to A8)}, \\text{ times } 0.9 \\text{ above } 12 \\text{ m}"
+        },
+        {
+          "text": "U_8 = α_f·Δσ/[Δσ], α_f = 0.5 (A4, A5), 0.8 (A6, A7 soft hook), else 1.0",
+          "latex": "U_8 = \\frac{\\alpha_f \\Delta\\sigma}{[\\Delta\\sigma]}, \\quad \\alpha_f = 0.5 \\text{ (A4, A5)}, \\ 0.8 \\text{ (A6, A7 soft hook), else } 1.0"
+        }
+      ],
+      "assumptions": [
+        "The girder is simply supported and has no holes in the flanges.",
+        "The plasticity factors are taken as 1.0, as the standard advises for girders with a fatigue check.",
+        "The largest moment, shear and wheel load act together in the combined check, on the safe side.",
+        "The lateral force follows the vertical load of each wheel.",
+        "Several wheels count as a uniform load in table C.0.1, as its note 3 asks.",
+        "With a surge girder the overall stability is held and not checked."
+      ],
+      "limitations": [
+        "Web panels and stiffeners, the bearing stiffener, the welds, twisting from an offset rail and the brakes along the rail need their own checks.",
+        "Fatigue is checked at the weld of the bottom flange only. The ends of stiffeners and the top of the web can govern.",
+        "The horizontal deflection of the surge girder is not checked.",
+        "Early design aid. The complete member and its connections still need a check by the designer."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.3.2, 6.1.1 to 6.1.5, 6.2.3, 16.2.4, B.1.1 and C.0.1",
+          "note": "Strength, stability, deflection and fatigue of crane girders. Appendix C read from the page images. Method cited; text not reproduced. Read on 2026-12-23."
+        },
+        {
+          "title": "GB 50009-2012, Load code for the design of building structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.1 and 6.3",
+          "note": "Wheel loads and dynamic factor. Method cited; text not reproduced. Read on 2026-12-23."
+        },
+        {
+          "title": "GB 55001-2021, General code for engineering structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.1.13",
+          "note": "Load factors 1.3 and 1.5. Method cited; text not reproduced. Read on 2026-12-23."
+        },
+        {
+          "title": "Moving loads on a simple beam",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Worked out for this page",
+          "note": "Largest moment, shear and midspan deflection from the influence lines."
+        }
+      ],
+      "related": [
+        "mechanical/G-8205",
+        "mechanical/G-8211",
+        "mechanical/G-8207",
+        "mechanical/G-5206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "crane girder design",
+        "crane runway beam",
+        "runway girder complete check",
+        "GB 50017 crane girder",
+        "crane beam deflection",
+        "crane beam fatigue",
+        "moving wheel loads girder",
+        "吊车梁 成套校核",
+        "吊车梁设计",
+        "吊车梁 验算",
+        "行车梁 计算",
+        "吊车梁 强度 稳定 挠度 疲劳",
+        "轮压 吊车梁"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8214-crane-girder-complete-check",
+      "guidance": "Use this for a simply supported welded crane girder with a rail on its top flange. Enter the wheels of both cranes if two can stand on one span, the larger crane first. If the top flange or the stability governs, make the top flange wider or add a surge girder. For heavy duty also enter the fatigue class from mechanical/G-8211. It is part of the hosted service.",
+      "updated": "2026-12-23T16:19:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a3eb013bb35681cc",
+      "featured_case": "G-8214-V1",
+      "featured_cases": [
+        {
+          "id": "G-8214-V1",
+          "title": "Two light cranes on a 6 m girder without braces",
+          "kind": "hand_calculation",
+          "source": "Hand calculation: moment and deflection from a scan of the wheel positions with the beam formulas, section from the bottom edge, combined stress in the principal form. Method of GB 50017-2017, GB 50009-2012 and GB 55001-2021.",
+          "inputs": {
+            "span": "6.0 m",
+            "wheels": [
+              {
+                "load": "115.0 kN",
+                "spacing": "0.0 m"
+              },
+              {
+                "load": "115.0 kN",
+                "spacing": "4.0 m"
+              },
+              {
+                "load": "115.0 kN",
+                "spacing": "1.5 m"
+              },
+              {
+                "load": "115.0 kN",
+                "spacing": "4.0 m"
+              }
+            ],
+            "single_crane_wheels": 2,
+            "crane_class": "A5",
+            "lateral_force": "4.2 kN",
+            "girder_weight": "1.5 kN/m",
+            "top_width": "320.0 mm",
+            "top_thickness": "14.0 mm",
+            "web_height": "600.0 mm",
+            "web_thickness": "8.0 mm",
+            "bottom_width": "220.0 mm",
+            "bottom_thickness": "12.0 mm",
+            "yield_strength": "355.0 MPa",
+            "design_strength": "305.0 MPa",
+            "shear_strength": "175.0 MPa",
+            "rail_height": "134.0 mm"
+          },
+          "expect": {
+            "warnings": [
+              "web_stiffeners"
+            ],
+            "results": {
+              "use": {
+                "value": 0.763887,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mode": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "top_flange_use": {
+                "value": 0.670289,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "bottom_flange_use": {
+                "value": 0.636802,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "shear_use": {
+                "value": 0.434806,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "local_use": {
+                "value": 0.191318,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "combined_use": {
+                "value": 0.477983,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "stability_use": {
+                "value": 0.763887,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "deflection_use": {
+                "value": 0.502533,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "design_moment": {
+                "value": 424.796,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "lateral_moment": {
+                "value": 14.4703,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "design_shear": {
+                "value": 337.913,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "column_reaction": {
+                "value": 270.625,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "deflection": {
+                "value": 3.35022,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "allowable_deflection": {
+                "value": 6.66667,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "local_stress": {
+                "value": 58.3521,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "stress_range": {
+                "value": 76.2382,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "stability_factor": {
+                "value": 0.77502,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "equivalent_moment_factor": {
+                "value": 0.744513,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness": {
+                "value": 93.6746,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "dynamic_factor": {
+                "value": 1.05,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "second_moment": {
+                "value": 78651.9,
+                "unit": "cm**4",
+                "rel_tol": 1e-05
+              },
+              "neutral_axis": {
+                "value": 266.389,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "distribution_length": {
+                "value": 388.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "wheel_moment": {
+                "value": 264.141,
+                "unit": "kN*m",
                 "rel_tol": 1e-05
               }
             }
