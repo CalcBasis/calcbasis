@@ -1,0 +1,184 @@
+calculation: mechanical/C-4103
+cases:
+- id: C-4103-V1
+  title: Eccentric footing with gross pressures
+  kind: hand_calculation
+  source: Moment of the net pressure on the trapezoids beside the sections by numerical integration.
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.4
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.4
+      unit: m
+    height:
+      value: 600.0
+      unit: mm
+    maximum_pressure:
+      value: 230.0
+      unit: kPa
+    minimum_pressure:
+      value: 150.0
+      unit: kPa
+    footing_weight:
+      value: 144.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      overhang:
+        value: 1.25
+        unit: m
+        rel_tol: 1.0e-06
+      moment_1:
+        value: 272.222222
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 184.166667
+        unit: kN*m
+        rel_tol: 1.0e-06
+      weight_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      section_pressure:
+        value: 196.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      moment_1_per_metre:
+        value: 113.425926
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-4103-V2
+  title: Long footing with a centred load
+  kind: hand_calculation
+  source: Numerical integration over the trapezoids, net pressure 180 kPa.
+  inputs:
+    width:
+      value: 4.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_width:
+      value: 0.6
+      unit: m
+    column_length:
+      value: 0.4
+      unit: m
+    height:
+      value: 700.0
+      unit: mm
+    maximum_pressure:
+      value: 180.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment_1:
+        value: 381.48
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 165.12
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-4103-B1
+  title: 'Square footing: both moments are equal'
+  kind: boundary
+  source: p·(b − c)²·(2·b + c)/24 with p = 200 kPa, b = 2.5 m, c = 0.5 m.
+  inputs:
+    width:
+      value: 2.5
+      unit: m
+    length:
+      value: 2.5
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    maximum_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment_1:
+        value: 183.333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_2:
+        value: 183.333333
+        unit: kN*m
+        rel_tol: 1.0e-06
+      overhang_ratio:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4103-R1
+  title: Overhang more than 2.5 times the height
+  kind: reject
+  source: 1.25 m on a height of 0.4 m.
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    maximum_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-4103-R2
+  title: Weight larger than the pressure
+  kind: reject
+  source: 40 kPa of weight on 30 kPa.
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_width:
+      value: 0.5
+      unit: m
+    column_length:
+      value: 0.5
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    maximum_pressure:
+      value: 30.0
+      unit: kPa
+    minimum_pressure:
+      value: 30.0
+      unit: kPa
+    footing_weight:
+      value: 160.0
+      unit: kN
+  expect_error: invalid_value

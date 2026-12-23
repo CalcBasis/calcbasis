@@ -1,0 +1,137 @@
+calculation: mechanical/C-2008
+cases:
+- id: C-2008-V1
+  title: Wall 0.1 m off centre
+  kind: hand_calculation
+  source: N = 240 kN/m, M = 200·0.1 = 20 kN·m/m, W = 2²/6 m³/m.
+  inputs:
+    wall_load:
+      value: 200.0
+      unit: kN/m
+    footing_weight:
+      value: 40.0
+      unit: kN/m
+    width:
+      value: 2.0
+      unit: m
+    wall_offset:
+      value: 0.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 120.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 90.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_moment:
+        value: 20.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.0833333333
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2008-V2
+  title: Moment, offset and horizontal force together
+  kind: hand_calculation
+  source: Moment about the middle by hand, contact width solved from equilibrium.
+  inputs:
+    wall_load:
+      value: 150.0
+      unit: kN/m
+    footing_weight:
+      value: 30.0
+      unit: kN/m
+    width:
+      value: 1.5
+      unit: m
+    wall_offset:
+      value: 0.05
+      unit: m
+    moment:
+      value: 8.0
+      unit: kN*m/m
+    horizontal_force:
+      value: 30.0
+      unit: kN/m
+    force_height:
+      value: 1.2
+      unit: m
+  expect:
+    warnings:
+    - partial_contact
+    results:
+      total_moment:
+        value: 51.5
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 258.682635
+        unit: kPa
+        rel_tol: 1.0e-06
+      contact_width:
+        value: 1.39166667
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2008-B1
+  title: Wall offset that cancels the moment
+  kind: boundary
+  source: '200·(−0.1) + 20 = 0: even pressure.'
+  inputs:
+    wall_load:
+      value: 200.0
+      unit: kN/m
+    footing_weight:
+      value: 0.0
+      unit: kN/m
+    width:
+      value: 2.0
+      unit: m
+    wall_offset:
+      value: -0.1
+      unit: m
+    moment:
+      value: 20.0
+      unit: kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      total_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      maximum_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2008-R1
+  title: Resultant outside the footing
+  kind: reject
+  source: e = 1 m on a footing 1.5 m wide.
+  inputs:
+    wall_load:
+      value: 100.0
+      unit: kN/m
+    footing_weight:
+      value: 0.0
+      unit: kN/m
+    width:
+      value: 1.5
+      unit: m
+    moment:
+      value: 100.0
+      unit: kN*m/m
+  expect_error: out_of_scope

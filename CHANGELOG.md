@@ -17,6 +17,20 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-23
 
 - **Engine** · Inputs with more than 200 choices, such as the cities of a code, are described with the first 12 and the total. A name that is not in the list returns the closest ones.
+- `mechanical/C-2001` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-2008` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-2101` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-2102` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-2103` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-2104` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-2105` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4001` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4005` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4101` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4102` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4103` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4104` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
+- `mechanical/C-4106` 1.0.0 · added · First release. ([#526](https://github.com/CalcBasis/calcbasis/pull/526))
 - `mechanical/G-1315` 1.0.0 · added · First release.
 - `mechanical/G-4608` 1.0.0 · added · First release. ([#508](https://github.com/CalcBasis/calcbasis/pull/508))
 - `mechanical/G-5405` 1.0.0 · added · First release. ([#519](https://github.com/CalcBasis/calcbasis/pull/519))

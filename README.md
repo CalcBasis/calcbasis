@@ -80,15 +80,15 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **2,413** in total: 2,119 open source, 294 closed source in the hosted service |
-| **Verification cases** | **14,321**: 1,053 from published literature, 6,427 hand calculations, 491 cross-checks, 2,720 boundary and 3,630 reject cases |
-| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
+| **Calculations** | **2,427** in total: 2,133 open source, 294 closed source in the hosted service |
+| **Verification cases** | **14,434**: 1,083 from published literature, 6,470 hand calculations, 492 cross-checks, 2,739 boundary and 3,650 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Nine areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Ten areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -242,6 +242,23 @@ Section classification, columns, beams and beam-columns side by side in AISC 360
 direct analysis and second-order amplifiers, bracing stiffness, plate buckling and plate girders (EN 1993-1-5),
 panel zones and gusset plates, composite beams (EN 1994), cold-formed members (EN 1993-1-3, GB 50018),
 crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (EN 1993-1-2).
+
+</details>
+
+<details>
+<summary><b>🧱 Concrete foundations</b> · 14 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 7 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 7 |
+
+Soil pressure below single and strip footings with one edge lifting off, bearing capacity corrected for width and depth,
+from the shear strength and on rock, weak layers below the footing, the height of footings without reinforcement, and
+punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, to GB 50007-2011 and
+GB 55003-2021.
 
 </details>
 
@@ -528,7 +545,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,119 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,133 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
