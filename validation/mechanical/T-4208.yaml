@@ -1,0 +1,230 @@
+calculation: mechanical/T-4208
+cases:
+- id: T-4208-V1
+  title: Roof of 40 m, one vent
+  kind: hand_calculation
+  source: Bernoulli by hand.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    deck_mass:
+      value: 60.0
+      unit: kg/m**2
+    filling_rate:
+      value: 1500.0
+      unit: m**3/hour
+    emptying_rate:
+      value: 2000.0
+      unit: m**3/hour
+    vent_area:
+      value: 0.05
+      unit: m**2
+    vacuum_limit:
+      value: 0.25
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      lifting_pressure:
+        value: 0.588399
+        unit: kPa
+        rel_tol: 1.0e-06
+      area_for_filling:
+        value: 0.0286286945
+        unit: m**2
+        rel_tol: 1.0e-06
+      area_for_emptying:
+        value: 0.0472131436
+        unit: m**2
+        rel_tol: 1.0e-06
+      vents_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 94.4262873
+        unit: percent
+        rel_tol: 1.0e-06
+      vacuum:
+        value: 0.222908093
+        unit: kPa
+        rel_tol: 1.0e-06
+      vacuum_force:
+        value: 280.114571
+        unit: kN
+        rel_tol: 1.0e-06
+      gas_speed:
+        value: 11.1111111
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: T-4208-V2
+  title: Filling governs and two vents are too few
+  kind: hand_calculation
+  source: 9000 m³/h of vapour go out.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    deck_mass:
+      value: 60.0
+      unit: kg/m**2
+    filling_rate:
+      value: 9000.0
+      unit: m**3/hour
+    emptying_rate:
+      value: 2000.0
+      unit: m**3/hour
+    vent_area:
+      value: 0.05
+      unit: m**2
+    vacuum_limit:
+      value: 0.25
+      unit: kPa
+    vents: 2
+  expect:
+    warnings:
+    - too_few_vents
+    results:
+      vents_needed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 171.772167
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4208-V3
+  title: Lower pressure limit than the weight of the roof
+  kind: hand_calculation
+  source: 0.3 kPa set by the seal, plain air.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    deck_mass:
+      value: 60.0
+      unit: kg/m**2
+    filling_rate:
+      value: 1500.0
+      unit: m**3/hour
+    emptying_rate:
+      value: 2000.0
+      unit: m**3/hour
+    vent_area:
+      value: 0.05
+      unit: m**2
+    vacuum_limit:
+      value: 0.25
+      unit: kPa
+    pressure_limit:
+      value: 0.3
+      unit: kPa
+    gas_density:
+      value: 1.2
+      unit: kg/m**3
+    discharge_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      area_for_filling:
+        value: 0.0372677996
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: T-4208-B1
+  title: Rate that three vents pass exactly
+  kind: boundary
+  source: Q = 3·A_1·C_d·√(2·p_u/ρ_a).
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    deck_mass:
+      value: 60.0
+      unit: kg/m**2
+    filling_rate:
+      value: 1500.0
+      unit: m**3/hour
+    emptying_rate:
+      value: 6354.16277848
+      unit: m**3/hour
+    vent_area:
+      value: 0.05
+      unit: m**2
+    vacuum_limit:
+      value: 0.25
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      vents_needed:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vacuum:
+        value: 0.25
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4208-W1
+  title: Pressure limit above the weight of the roof
+  kind: hand_calculation
+  source: 1 kPa lifts a roof of 60 kg/m².
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    deck_mass:
+      value: 60.0
+      unit: kg/m**2
+    filling_rate:
+      value: 1500.0
+      unit: m**3/hour
+    emptying_rate:
+      value: 2000.0
+      unit: m**3/hour
+    vent_area:
+      value: 0.05
+      unit: m**2
+    vacuum_limit:
+      value: 0.25
+      unit: kPa
+    pressure_limit:
+      value: 1.0
+      unit: kPa
+  expect:
+    warnings:
+    - roof_lifts
+    results:
+      lifting_pressure:
+        value: 0.588399
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-4208-R1
+  title: Half a vent
+  kind: reject
+  source: The number of vents must be whole.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    deck_mass:
+      value: 60.0
+      unit: kg/m**2
+    filling_rate:
+      value: 1500.0
+      unit: m**3/hour
+    emptying_rate:
+      value: 2000.0
+      unit: m**3/hour
+    vent_area:
+      value: 0.05
+      unit: m**2
+    vacuum_limit:
+      value: 0.25
+      unit: kPa
+    vents: 1.5
+  expect_error: out_of_scope

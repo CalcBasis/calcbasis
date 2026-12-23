@@ -1,0 +1,274 @@
+calculation: mechanical/T-9303
+cases:
+- id: T-9303-V1
+  title: Steep hopper for grain, half way down
+  kind: hand_calculation
+  source: Equilibrium of thin slices solved step by step by Runge-Kutta, with F_f and F_e by hand.
+  inputs:
+    half_angle:
+      value: 20.0
+      unit: deg
+    hopper_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    bulk_density:
+      value: 900.0
+      unit: kg/m**3
+    wall_friction: 0.3
+    pressure_ratio: 0.5
+    internal_friction:
+      value: 35.0
+      unit: deg
+    level:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      steep:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling_ratio:
+        value: 0.909634503
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_ratio:
+        value: 1.43951483
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_filling:
+        value: 35.030175
+        unit: kPa
+        rel_tol: 1.0e-06
+      vertical_discharge:
+        value: 12.4905101
+        unit: kPa
+        rel_tol: 1.0e-06
+      normal_filling:
+        value: 31.8646558
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_filling:
+        value: 9.55939675
+        unit: kPa
+        rel_tol: 1.0e-06
+      normal_discharge:
+        value: 17.9802745
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_discharge:
+        value: 5.39408235
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-9303-V2
+  title: Same hopper at its top
+  kind: hand_calculation
+  source: At the top p_v = p_vft, so emptying gives F_e times the pressure.
+  inputs:
+    half_angle:
+      value: 20.0
+      unit: deg
+    hopper_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    bulk_density:
+      value: 900.0
+      unit: kg/m**3
+    wall_friction: 0.3
+    pressure_ratio: 0.5
+    internal_friction:
+      value: 35.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      vertical_discharge:
+        value: 60.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      largest_normal:
+        value: 86.3708896
+        unit: kPa
+        rel_tol: 1.0e-06
+      normal_filling:
+        value: 54.5780702
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-9303-V3
+  title: Shallow hopper, action class 1
+  kind: hand_calculation
+  source: μ_eff = (1 − K)/(2·tan β), C_b = 1.3, slices by Runge-Kutta.
+  inputs:
+    half_angle:
+      value: 50.0
+      unit: deg
+    hopper_height:
+      value: 3.0
+      unit: m
+    top_pressure:
+      value: 50.0
+      unit: kPa
+    bulk_density:
+      value: 1500.0
+      unit: kg/m**3
+    wall_friction: 0.4
+    pressure_ratio: 0.5
+    internal_friction:
+      value: 35.0
+      unit: deg
+    level:
+      value: 1.0
+      unit: m
+    bottom_factor: 1.3
+  expect:
+    no_warnings: true
+    results:
+      steep:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mobilized_friction:
+        value: 0.209774908
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_filling:
+        value: 72.3083814
+        unit: kPa
+        rel_tol: 1.0e-06
+      normal_discharge:
+        value: 70.1438184
+        unit: kPa
+        rel_tol: 1.0e-06
+      transition_pressure:
+        value: 65.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-9303-B1
+  title: Exponent n_f = 1, where the formula turns into a logarithm
+  kind: boundary
+  source: tan β = 1.6·μ_h gives n_f = 1. Slices by Runge-Kutta.
+  inputs:
+    half_angle:
+      value: 25.6410058243
+      unit: deg
+    hopper_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    bulk_density:
+      value: 900.0
+      unit: kg/m**3
+    wall_friction: 0.3
+    pressure_ratio: 0.5
+    internal_friction:
+      value: 35.0
+      unit: deg
+    level:
+      value: 1.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      vertical_filling:
+        value: 35.4851764
+        unit: kPa
+        rel_tol: 1.0e-06
+      steep:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9303-B2
+  title: Just shallower than the limit angle
+  kind: boundary
+  source: tan β_l = (1 − K)/(2·μ_h) = 0.8333.
+  inputs:
+    half_angle:
+      value: 39.8055750728
+      unit: deg
+    hopper_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    bulk_density:
+      value: 900.0
+      unit: kg/m**3
+    wall_friction: 0.3
+    pressure_ratio: 0.5
+    internal_friction:
+      value: 35.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      limit_angle:
+        value: 39.8055711
+        unit: deg
+        rel_tol: 1.0e-06
+      steep:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      mobilized_friction:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-9303-R1
+  title: Level above the hopper
+  kind: reject
+  source: 5 m in a hopper of 4 m.
+  inputs:
+    half_angle:
+      value: 20.0
+      unit: deg
+    hopper_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    bulk_density:
+      value: 900.0
+      unit: kg/m**3
+    wall_friction: 0.3
+    pressure_ratio: 0.5
+    internal_friction:
+      value: 35.0
+      unit: deg
+    level:
+      value: 5.0
+      unit: m
+  expect_error: invalid_value
+- id: T-9303-R2
+  title: Wall rougher than the solid
+  kind: reject
+  source: μ_h = 0.8 is more than tan 35°.
+  inputs:
+    half_angle:
+      value: 15.0
+      unit: deg
+    hopper_height:
+      value: 4.0
+      unit: m
+    top_pressure:
+      value: 60.0
+      unit: kPa
+    bulk_density:
+      value: 900.0
+      unit: kg/m**3
+    wall_friction: 0.8
+    pressure_ratio: 0.3
+    internal_friction:
+      value: 35.0
+      unit: deg
+  expect_error: invalid_value
