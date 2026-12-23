@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2165,
+    "available": 2170,
     "hosted": 294,
     "planned": 0
   },
@@ -257771,7 +257771,7 @@
       "group": "steel-plates",
       "slug": "g-7651-bridge-girder-proportions",
       "guidance": "Start with the span alone. Then enter round plate sizes and look for ratios above 1.",
-      "updated": "2026-12-23T05:07:40+00:00",
+      "updated": "2026-12-23T05:09:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -258172,7 +258172,7 @@
       "group": "steel-plates",
       "slug": "g-7652-curved-flange-cutting",
       "guidance": "Compare one row with several rows, then with two pieces per flange. The scrap shows the best layout at once.",
-      "updated": "2026-12-23T05:07:40+00:00",
+      "updated": "2026-12-23T05:09:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -258585,7 +258585,7 @@
       "group": "steel-beams",
       "slug": "g-7653-tub-girder-torsion-shear",
       "guidance": "Enter the torque before the deck hardens and the torque after it apart. They act on different enclosed areas.",
-      "updated": "2026-12-23T05:07:40+00:00",
+      "updated": "2026-12-23T05:09:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -258865,7 +258865,7 @@
       "group": "steel-beams",
       "slug": "g-7654-tension-flange-holes",
       "guidance": "Look at the harmless hole width first. It shows how many bolts fit in a line without a loss.",
-      "updated": "2026-12-23T05:07:40+00:00",
+      "updated": "2026-12-23T05:09:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -258882,6 +258882,1854 @@
         }
       ],
       "featured_case": "G-7654-V1"
+    },
+    {
+      "id": "mechanical/G-7655",
+      "name": "Charpy energy and critical crack size of a steel tension member",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Impact energy and test temperature that a steel needs to tolerate a crack at the lowest service temperature, and the critical crack size for a measured Charpy energy.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "crack_length",
+          "description": "Visible length of the crack that must be tolerated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 25.4,
+            "reason": "Crack of 1 in, as in the manual.",
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "crack_position",
+          "description": "'center' for a crack through a wide plate away from its edges, 'edge' for a crack that starts at an edge.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "center",
+            "edge"
+          ],
+          "default": {
+            "value": "center",
+            "reason": "Case of the manual's examples."
+          }
+        },
+        {
+          "name": "stress",
+          "description": "Largest nominal tensile stress across the crack. The yield strength is used without it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "service_temperature",
+          "description": "Lowest service temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "charpy_energy",
+          "description": "Measured or specified Charpy V-notch energy at the test temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CVN",
+          "unit": "J",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J"
+          },
+          "symbol_latex": "\\mathrm{CVN}"
+        },
+        {
+          "name": "local_factor",
+          "description": "Factor W for local stress from the joint shape and for residual stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Plain plate without a stress raiser.",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_energy",
+          "description": "Charpy energy needed for this crack.",
+          "unit": "J",
+          "symbol": "CVN_r",
+          "symbol_latex": "\\mathrm{CVN}_{r}"
+        },
+        {
+          "name": "test_temperature",
+          "description": "Test temperature of the Charpy test.",
+          "unit": "degC",
+          "symbol": "T_CVN",
+          "symbol_latex": "T_{\\mathrm{CVN}}"
+        },
+        {
+          "name": "critical_crack",
+          "description": "Critical length of the crack, measured like the crack length.",
+          "unit": "mm",
+          "symbol": "c_cr",
+          "symbol_latex": "c_{cr}"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Stress at which this crack becomes unstable, at most the yield strength.",
+          "unit": "MPa",
+          "symbol": "σ_cr",
+          "symbol_latex": "\\sigma_{cr}"
+        },
+        {
+          "name": "fracture_ratio",
+          "description": "Stress intensity over fracture toughness.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_intensity",
+          "description": "Stress intensity factor of the crack.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "toughness",
+          "description": "Dynamic fracture toughness from the Charpy energy.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_Id",
+          "symbol_latex": "K_{\\mathrm{Id}}"
+        },
+        {
+          "name": "temperature_shift",
+          "description": "Temperature shift between static and dynamic loading.",
+          "unit": "delta_degC",
+          "symbol": "T_sh",
+          "symbol_latex": "T_{\\mathrm{sh}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K = W·Y·σ·√(π·a); a = c/2 and Y = 1 (center); a = c and Y = 1.12 (edge)",
+          "latex": "K = W Y \\sigma \\sqrt{\\pi a}, \\quad a = \\frac{c}{2},\\ Y = 1 \\text{ (center)}, \\quad a = c,\\ Y = 1.12 \\text{ (edge)}"
+        },
+        {
+          "text": "K_Id = 12.5·√CVN, in ksi·√in and ft·lb",
+          "latex": "K_{Id} = 12.5 \\sqrt{CVN} \\quad (\\text{ksi}\\sqrt{\\text{in}},\\ \\text{ft·lb})"
+        },
+        {
+          "text": "CVN_r = (K/12.5)², in the same units",
+          "latex": "CVN_r = \\left( \\frac{K}{12.5} \\right)^2"
+        },
+        {
+          "text": "T_sh = 215 − 1.5·F_y ≥ 0, in °F and ksi",
+          "latex": "T_{sh} = 215 - 1.5 F_y \\ge 0 \\quad (°\\text{F},\\ \\text{ksi})"
+        },
+        {
+          "text": "T_CVN = T_s + 0.75·T_sh",
+          "latex": "T_{CVN} = T_s + 0.75 T_{sh}"
+        },
+        {
+          "text": "a_cr = (K_Id/(W·Y·σ))²/π",
+          "latex": "a_{cr} = \\frac{1}{\\pi} \\left( \\frac{K_{Id}}{W Y \\sigma} \\right)^2"
+        },
+        {
+          "text": "η = K/K_Id",
+          "latex": "\\eta = \\frac{K}{K_{Id}}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic fracture mechanics. The plate is much wider than the crack.",
+        "The loading rate is that of bridge traffic: three quarters of the temperature shift apply."
+      ],
+      "limitations": [
+        "The link between Charpy energy and toughness is an empirical estimate for the lower part of the transition range.",
+        "Near the yield strength the plastic zone is large and the elastic model is only a guide.",
+        "Not a replacement for the toughness class that the material specification requires.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture, Reference Manual (2016)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.2 and 3.3.3",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42864",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 3.2-3 and 3.3.3-1 to 3.3.3-5 with the worked numbers."
+        }
+      ],
+      "related": [
+        "mechanical/G-7656",
+        "mechanical/G-7195",
+        "mechanical/G-7197"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7655.yaml"
+      },
+      "name_zh": "钢材冲击功与临界裂纹尺寸：断裂韧性、试验温度（联邦公路局手册）",
+      "keywords": [
+        "Charpy V-notch energy required for a crack",
+        "critical crack size from Charpy energy",
+        "fracture toughness from CVN KId correlation",
+        "temperature shift lowest anticipated service temperature",
+        "夏比冲击功 断裂韧性 换算",
+        "临界裂纹尺寸 脆性断裂 钢结构",
+        "冲击试验温度 最低使用温度"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7655-charpy-critical-crack",
+      "guidance": "Leave the stress empty to use the yield strength. Enter a Charpy energy to get the critical crack.",
+      "updated": "2026-12-23T05:18:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7655-V1"
+    },
+    {
+      "id": "mechanical/G-7656",
+      "name": "Fatigue crack growth life of a steel plate (Paris law)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of cycles and years until a crack grows from a first to a final or critical length, with a constant stress range or a stress spectrum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "initial_crack",
+          "description": "Visible length of the first crack.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_i"
+        },
+        {
+          "name": "crack_position",
+          "description": "'center' for a crack through a wide plate away from its edges, 'edge' for a crack that starts at an edge.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "center",
+            "edge"
+          ],
+          "default": {
+            "value": "center",
+            "reason": "Case of the manual's examples."
+          }
+        },
+        {
+          "name": "local_factor",
+          "description": "Factor W for local stress from the joint shape and for residual stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Plain plate without a stress raiser.",
+            "unit": "1"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "final_crack",
+          "description": "Final length of the crack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "stress_range",
+          "description": "Constant stress range across the crack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_r"
+        },
+        {
+          "name": "spectrum",
+          "description": "Stress spectrum, used in place of the constant range.",
+          "kind": "table",
+          "required": false,
+          "symbol": "σ_r,i",
+          "row_fields": [
+            {
+              "name": "range",
+              "description": "Stress range.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "σ_r,i",
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "symbol_latex": "\\sigma_{r,i}"
+            },
+            {
+              "name": "share",
+              "description": "Share of the cycles, or their number.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "γ_i",
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              },
+              "symbol_latex": "\\gamma_{i}"
+            }
+          ],
+          "min_rows": 0,
+          "max_rows": 40,
+          "symbol_latex": "\\sigma_{r,i}"
+        },
+        {
+          "name": "toughness",
+          "description": "Fracture toughness of the steel, for the critical crack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_c",
+          "unit": "MPa*m^0.5",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa*m^0.5"
+          },
+          "symbol_latex": "K_{c}"
+        },
+        {
+          "name": "peak_stress",
+          "description": "Largest tensile stress, for the critical crack.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "growth_constant",
+          "description": "Crack growth constant C, in 10⁻⁹ mm per cycle for ΔK in MPa·√m with the exponent 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 6.892,
+            "reason": "Structural steel: 3.6·10⁻¹⁰ in inch and ksi units.",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "cycles_per_day",
+          "description": "Stress cycles per day.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "interval",
+          "description": "Time until the next inspection, in years.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "t_i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cycles",
+          "description": "Cycles until the final length.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "life",
+          "description": "Years until the final length.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "final_length",
+          "description": "Final length used, at most the critical length.",
+          "unit": "mm",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "critical_crack",
+          "description": "Critical length from the toughness.",
+          "unit": "mm",
+          "symbol": "c_cr",
+          "symbol_latex": "c_{cr}"
+        },
+        {
+          "name": "crack_after_interval",
+          "description": "Length of the crack at the next inspection.",
+          "unit": "mm",
+          "symbol": "c_t",
+          "symbol_latex": "c_{t}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_range",
+          "description": "Effective stress range.",
+          "unit": "MPa",
+          "symbol": "σ_re",
+          "symbol_latex": "\\sigma_{\\mathrm{re}}"
+        },
+        {
+          "name": "intensity_range",
+          "description": "Range of the stress intensity at the first length.",
+          "unit": "MPa*m^0.5",
+          "symbol": "K_r",
+          "symbol_latex": "K_{r}"
+        },
+        {
+          "name": "category_constant",
+          "description": "Cycles times the cube of the stress range, to compare with the constant of a detail category.",
+          "unit": "MPa^3",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "K_r = W·Y·σ_re·√(π·a); da/dN = C·K_r³",
+          "latex": "K_r = W Y \\sigma_{re} \\sqrt{\\pi a}, \\quad \\frac{da}{dN} = C K_r^3"
+        },
+        {
+          "text": "a = c/2 and Y = 1 (center); a = c and Y = 1.12 (edge)",
+          "latex": "a = \\frac{c}{2},\\ Y = 1 \\text{ (center)}, \\quad a = c,\\ Y = 1.12 \\text{ (edge)}"
+        },
+        {
+          "text": "N = 2/(C·σ_re³·(W·Y)³·π^1.5)·(1/√a_i − 1/√a_f)",
+          "latex": "N = \\frac{2}{C \\sigma_{re}^3 (W Y)^3 \\pi^{3/2}} \\left( \\frac{1}{\\sqrt{a_i}} - \\frac{1}{\\sqrt{a_f}} \\right)"
+        },
+        {
+          "text": "σ_re = (Σ γ_i·σ_r,i³/Σ γ_i)^(1/3)",
+          "latex": "\\sigma_{re} = \\left( \\frac{\\sum \\gamma_i \\sigma_{r,i}^3}{\\sum \\gamma_i} \\right)^{1/3}"
+        },
+        {
+          "text": "a_cr = (K_c/(W·Y·σ_max))²/π",
+          "latex": "a_{cr} = \\frac{1}{\\pi} \\left( \\frac{K_c}{W Y \\sigma_{max}} \\right)^2"
+        },
+        {
+          "text": "Y = N/(365·n_d)",
+          "latex": "Y = \\frac{N}{365 n_d}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic fracture mechanics. The plate is much wider than the crack, and the factors stay constant while the crack grows."
+      ],
+      "limitations": [
+        "The growth threshold is left out, so small stress ranges give a life that is too short.",
+        "Faster growth near the fracture toughness is not included.",
+        "The shape factor of an edge crack holds for a short crack in a wide plate.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture, Reference Manual (2016)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "3.4 and 3.5",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42864",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 3.4-1 to 3.4-8 and 3.5-1 to 3.5-5. The integral is solved for constant factors."
+        }
+      ],
+      "related": [
+        "mechanical/G-7655",
+        "mechanical/G-7657",
+        "mechanical/G-7195"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7656.yaml"
+      },
+      "name_zh": "钢板疲劳裂纹扩展寿命（Paris 公式）",
+      "keywords": [
+        "Paris law crack growth life steel",
+        "fatigue crack propagation cycles initial to critical crack",
+        "effective stress range Miner cube root spectrum",
+        "crack length after inspection interval",
+        "疲劳裂纹扩展 寿命 Paris 公式",
+        "裂纹扩展 循环次数 钢板",
+        "检查间隔 裂纹长度"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7656-fatigue-crack-growth",
+      "guidance": "Give a final crack, or a toughness with the peak stress. Add cycles per day to get years.",
+      "updated": "2026-12-23T05:18:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7656-V1"
+    },
+    {
+      "id": "mechanical/G-7657",
+      "name": "Remaining fatigue life of a steel bridge detail (AASHTO MBE)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Total and remaining fatigue life in years from the truck traffic, the fatigue serviceability index and the life updated for a detail without cracks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stress_range",
+          "description": "Unfactored stress range from the fatigue truck, with its dynamic load allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "measured_range",
+          "description": "Effective stress range from strain records, used in place of the calculated one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_m"
+        },
+        {
+          "name": "estimate_factor",
+          "description": "Partial load factor of the stress range estimate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Simplified analysis with the code truck. The manual gives 0.95 and 0.90 for better data, and 0.85 for measured strains.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_s"
+        },
+        {
+          "name": "detail_constant",
+          "description": "Constant A of the detail category. 1 ksi³ = 327.7 MPa³.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "MPa^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa^3"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "fatigue_threshold",
+          "description": "Constant amplitude fatigue threshold of the detail category.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_TH",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{TH}"
+        },
+        {
+          "name": "life_factor",
+          "description": "Resistance factor of the chosen life level and detail category.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_R",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Minimum life.",
+            "unit": "1"
+          },
+          "symbol_latex": "R_{R}"
+        },
+        {
+          "name": "life_level",
+          "description": "Life level that belongs to the resistance factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "minimum",
+            "evaluation_1",
+            "evaluation_2",
+            "mean"
+          ],
+          "default": {
+            "value": "minimum",
+            "reason": "Goes with the resistance factor 1.0."
+          }
+        },
+        {
+          "name": "mean_life_factor",
+          "description": "Resistance factor of the mean life. It gives the updated life of a detail without cracks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_Rm",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{\\mathrm{Rm}}"
+        },
+        {
+          "name": "single_lane_trucks",
+          "description": "Present trucks per day in a single lane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ADTT_SL",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{ADTT}_{\\mathrm{SL}}"
+        },
+        {
+          "name": "trucks_per_day",
+          "description": "Present trucks per day in both directions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ADTT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{ADTT}"
+        },
+        {
+          "name": "traffic_growth",
+          "description": "Yearly growth of the traffic as a fraction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Constant traffic.",
+            "unit": "1"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "age",
+          "description": "Present age of the detail in years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "1"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "cycles_per_truck",
+          "description": "Stress cycles per truck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Value used in the example for a simple span.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "member",
+          "description": "Direction of the member. A transverse member takes no factor for trucks side by side.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "longitudinal",
+            "transverse"
+          ],
+          "default": {
+            "value": "longitudinal",
+            "reason": "Main girder."
+          }
+        },
+        {
+          "name": "span",
+          "description": "Span length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "lanes",
+          "description": "Number of striped lanes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 12.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "Two lanes.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_L"
+        },
+        {
+          "name": "tension_share",
+          "description": "Share of the effective stress range that is tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The whole range is tension.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_t"
+        },
+        {
+          "name": "permanent_compression",
+          "description": "Unfactored permanent compressive stress at the detail, as a positive value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_DC",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "The detail is in tension.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{DC}}"
+        },
+        {
+          "name": "load_path_members",
+          "description": "Number of members that share the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 4,
+            "reason": "Four or more girders.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{G}"
+        },
+        {
+          "name": "continuous",
+          "description": "Whether the span is continuous.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Simple span."
+          }
+        },
+        {
+          "name": "route",
+          "description": "Importance of the route: 'major' for interstate, major arterial or other critical routes, 'secondary' for secondary arterials and urban areas, 'rural' for rural or low traffic roads.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "major",
+            "secondary",
+            "rural"
+          ],
+          "default": {
+            "value": "major",
+            "reason": "Cautious choice."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "life",
+          "description": "Total fatigue life in years.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "remaining_life",
+          "description": "Remaining life in years. Negative when the estimate is shorter than the age.",
+          "unit": "1",
+          "symbol": "Y_rem",
+          "symbol_latex": "Y_{\\mathrm{rem}}"
+        },
+        {
+          "name": "serviceability_index",
+          "description": "Fatigue serviceability index.",
+          "unit": "1",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "updated_life",
+          "description": "Life in years, updated because no crack was found.",
+          "unit": "1",
+          "symbol": "Y_u",
+          "symbol_latex": "Y_{u}"
+        },
+        {
+          "name": "updated_remaining_life",
+          "description": "Remaining life in years after the update.",
+          "unit": "1",
+          "symbol": "Y_ur",
+          "symbol_latex": "Y_{\\mathrm{ur}}"
+        },
+        {
+          "name": "updated_index",
+          "description": "Fatigue serviceability index after the update.",
+          "unit": "1",
+          "symbol": "Q_u",
+          "symbol_latex": "Q_{u}"
+        },
+        {
+          "name": "infinite_life_ratio",
+          "description": "Largest stress range over the fatigue threshold.",
+          "unit": "1",
+          "symbol": "η_inf",
+          "symbol_latex": "η_{\\mathrm{inf}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_range",
+          "description": "Effective stress range.",
+          "unit": "MPa",
+          "symbol": "f_eff",
+          "symbol_latex": "f_{\\mathrm{eff}}"
+        },
+        {
+          "name": "largest_range",
+          "description": "Largest stress range.",
+          "unit": "MPa",
+          "symbol": "f_max",
+          "symbol_latex": "f_{\\max}"
+        },
+        {
+          "name": "presence_factor",
+          "description": "Factor for trucks side by side.",
+          "unit": "1",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "elapsed_probability",
+          "description": "Probability of a life shorter than the present age, before the update.",
+          "unit": "1",
+          "symbol": "P",
+          "symbol_latex": "P"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_p = 0.988 + 6.87e-5·L + 4.01e-6·ADTT + 0.0107/n_L, with L in ft",
+          "latex": "R_p = 0.988 + 6.87 \\cdot 10^{-5} L + 4.01 \\cdot 10^{-6} ADTT + \\frac{0.0107}{n_L}"
+        },
+        {
+          "text": "f_eff = R_p·R_s·0.8·f_r; f_max = R_p·1.75·f_r",
+          "latex": "f_{eff} = R_p R_s \\cdot 0.8 f_r, \\quad f_{max} = R_p \\cdot 1.75 f_r"
+        },
+        {
+          "text": "f_eff = R_s·f_m; f_max = 2.2·f_m (measured)",
+          "latex": "\\text{Measured: } f_{eff} = R_s f_m, \\quad f_{max} = 2.2 f_m"
+        },
+        {
+          "text": "Y = ln(R_R·A/(365·n·ADTT_SL·f_eff³)·g·(1+g)^(a−1) + 1)/ln(1+g)",
+          "latex": "Y = \\frac{\\ln \\left( \\dfrac{R_R A}{365 n\\, ADTT_{SL} f_{eff}^3} g (1+g)^{a-1} + 1 \\right)}{\\ln (1+g)}"
+        },
+        {
+          "text": "Q = (Y − a)/max(Y, 100)·G·R·I",
+          "latex": "Q = \\frac{Y - a}{\\max(Y, 100)} G R I"
+        },
+        {
+          "text": "P = Φ((ln(a/(2.19·Y_m)) + 0.27)/0.73)",
+          "latex": "P = \\Phi \\left( \\frac{\\ln \\frac{a}{2.19 Y_m} + 0.27}{0.73} \\right)"
+        },
+        {
+          "text": "Y_u = 2.19·Y_m·exp(0.73·Φ⁻¹(x·(1−P) + P) − 0.27)",
+          "latex": "Y_u = 2.19 Y_m \\exp \\left( 0.73 \\Phi^{-1}(x (1-P) + P) - 0.27 \\right)"
+        }
+      ],
+      "assumptions": [
+        "The life follows a lognormal distribution, as in the source.",
+        "The traffic grows by a fixed rate from the first year on.",
+        "Factors: G = 0.8, 0.9, 1.0 for up to 2, 3, more members; R = 0.9 or 1.0; I = 0.9, 0.95, 1.0. x = 0.039, 0.074, 0.12, 0.18 for the four life levels."
+      ],
+      "limitations": [
+        "For details without visible cracks. The update is valid only when an inspection found no crack.",
+        "Only stress in the plane of the plates. Fatigue from distortion has no life estimate.",
+        "Detail category values and resistance factors come from the specification and are inputs.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture, Reference Manual (2016)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "8.1 to 8.4",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42864",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Equations 8.1.1.2-1 to 8.4.3.2.3-2 and the examples in 8.3.3 and 8.4.3.2.4."
+        }
+      ],
+      "related": [
+        "mechanical/G-7195",
+        "mechanical/G-7656",
+        "mechanical/G-7190"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7657.yaml"
+      },
+      "name_zh": "既有钢桥细节剩余疲劳寿命与服役指数（AASHTO MBE）",
+      "keywords": [
+        "remaining fatigue life steel bridge MBE",
+        "fatigue serviceability index Q",
+        "evaluation 1 life evaluation 2 life mean life",
+        "updated fatigue life no cracking found truncated distribution",
+        "钢桥 剩余疲劳寿命 评估",
+        "疲劳服役指数 既有桥梁",
+        "细节 寿命 卡车交通量增长"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7657-bridge-remaining-fatigue-life",
+      "guidance": "Run the minimum life first. If it is used up, change the life level and add the mean life factor for a detail without cracks.",
+      "updated": "2026-12-23T05:18:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7657-V1"
+    },
+    {
+      "id": "mechanical/G-7658",
+      "name": "Deck reinforcement over the piers of a composite girder bridge (1 % rule)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least longitudinal reinforcement of the concrete deck in the negative moment region, bar spacing in both layers and the check that shows where the reinforcement may stop.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "deck_width",
+          "description": "Full width of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "deck_thickness",
+          "description": "Structural thickness of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "extra_area",
+          "description": "Concrete area beyond width times thickness, such as thicker overhangs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_x",
+          "unit": "cm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "cm^2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Deck of constant thickness.",
+            "unit": "cm^2"
+          },
+          "symbol_latex": "A_{x}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective deck width of the girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_e"
+        },
+        {
+          "name": "bar_diameter",
+          "description": "Diameter of the bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 15.9,
+            "reason": "No. 5 bar.",
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "bar_yield",
+          "description": "Yield strength of the bars.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 413.7,
+            "reason": "Grade 60, the least grade allowed.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "area_per_metre",
+          "description": "Longitudinal reinforcement provided in both layers, per metre of deck width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_s",
+          "unit": "mm^2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2/m"
+          },
+          "symbol_latex": "a_s"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Compressive strength of the deck concrete, for the cracking check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "moment",
+          "description": "Negative moment on the composite section, factored for Service II or for the construction stage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "deck_distance",
+          "description": "Distance from the neutral axis of the short-term composite section to the top of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{t}"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the short-term composite section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "modular_ratio",
+          "description": "Short-term modular ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_area",
+          "description": "Least reinforcement in the full deck.",
+          "unit": "cm^2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "least_area_per_metre",
+          "description": "Least reinforcement per metre of deck width.",
+          "unit": "mm^2/m",
+          "symbol": "a_s,min",
+          "symbol_latex": "a_{s,\\min}"
+        },
+        {
+          "name": "top_layer_per_metre",
+          "description": "Part of it in the top layer: two thirds.",
+          "unit": "mm^2/m",
+          "symbol": "a_top",
+          "symbol_latex": "a_{\\mathrm{top}}"
+        },
+        {
+          "name": "girder_area",
+          "description": "Least reinforcement in the effective width of the girder.",
+          "unit": "cm^2",
+          "symbol": "A_rs",
+          "symbol_latex": "A_{\\mathrm{rs}}"
+        },
+        {
+          "name": "top_spacing",
+          "description": "Bar spacing in the top layer, at most 305 mm.",
+          "unit": "mm",
+          "symbol": "s_t",
+          "symbol_latex": "s_{t}"
+        },
+        {
+          "name": "bottom_spacing",
+          "description": "Bar spacing in the bottom layer, at most 305 mm.",
+          "unit": "mm",
+          "symbol": "s_b",
+          "symbol_latex": "s_b"
+        },
+        {
+          "name": "reinforcement_ratio",
+          "description": "Least over provided reinforcement.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "cracking_ratio",
+          "description": "Deck stress over the cracking limit.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "deck_area",
+          "description": "Area of the deck.",
+          "unit": "cm^2",
+          "symbol": "A_d",
+          "symbol_latex": "A_d"
+        },
+        {
+          "name": "reinforcement_share",
+          "description": "Provided reinforcement over the deck area.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "deck_stress",
+          "description": "Tensile stress at the top of the deck.",
+          "unit": "MPa",
+          "symbol": "f_deck",
+          "symbol_latex": "f_{\\mathrm{deck}}"
+        },
+        {
+          "name": "cracking_limit",
+          "description": "Factored modulus of rupture.",
+          "unit": "MPa",
+          "symbol": "f_r,d",
+          "symbol_latex": "f_{r,d}"
+        },
+        {
+          "name": "bar_stress_at_cracking",
+          "description": "Stress in the bars when the deck cracks.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_d = W·t_s + A_x; A_s = 0.01·A_d; a_s,min = A_s/W",
+          "latex": "A_d = W t_s + A_x, \\quad A_s = 0.01 A_d, \\quad a_{s,min} = \\frac{A_s}{W}"
+        },
+        {
+          "text": "a_top = (2/3)·a_s,min; A_rs = a_s,min·b_e",
+          "latex": "a_{top} = \\frac{2}{3} a_{s,min}, \\quad A_{rs} = a_{s,min} b_e"
+        },
+        {
+          "text": "s_t = (π·d_b²/4)/a_top ≤ 305 mm; s_b = 2·s_t ≤ 305 mm",
+          "latex": "s_t = \\frac{\\pi d_b^2}{4 a_{top}} \\le 305\\ \\text{mm}, \\quad s_b = 2 s_t \\le 305\\ \\text{mm}"
+        },
+        {
+          "text": "f_deck = M·y_t/(n·I) ≤ 0.9·f_r",
+          "latex": "f_{deck} = \\frac{M y_t}{n I} \\le 0.9 f_r"
+        },
+        {
+          "text": "f_r = 0.24·√f_c, in ksi",
+          "latex": "f_r = 0.24 \\sqrt{f_c} \\quad (\\text{ksi})"
+        },
+        {
+          "text": "f_s = f_r/ρ",
+          "latex": "f_s = \\frac{f_r}{\\rho}"
+        }
+      ],
+      "assumptions": [
+        "Two layers over the full deck width, two thirds in the top layer.",
+        "Normal weight concrete.",
+        "When the deck cracks, the bars take the force of the full deck area."
+      ],
+      "limitations": [
+        "Anchorage of the bars beyond the last section is not included.",
+        "Reinforcement for the strength of the section and for transverse bending is not included.",
+        "The deck stress needs the moments of dead load after hardening and live load only.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.4.2.3.3.2, 6.5.3.3.4 and 6.5.4.4",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The 1 % rule, the cracking limit and the two examples."
+        }
+      ],
+      "related": [
+        "mechanical/G-7641",
+        "mechanical/G-7644",
+        "mechanical/G-7189"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7658.yaml"
+      },
+      "name_zh": "连续组合梁负弯矩区桥面板纵向钢筋（1% 规则）与截断位置",
+      "keywords": [
+        "longitudinal deck reinforcement negative moment 1 percent",
+        "composite bridge deck cracking over pier",
+        "modulus of rupture deck tensile stress Service II",
+        "where to stop deck reinforcement continuous girder",
+        "桥面板 纵向钢筋 负弯矩区 1%",
+        "连续组合梁 支点 桥面板 配筋",
+        "桥面板 开裂 截断位置"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7658-pier-deck-reinforcement",
+      "guidance": "Use the first three inputs for the bar area. Add the moment of a section to see if the bars may stop there.",
+      "updated": "2026-12-23T05:18:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7658-V1"
+    },
+    {
+      "id": "mechanical/G-7659",
+      "name": "Girder twist and layover at skewed supports of a steel bridge",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Twist and sideways lean of the girders of a straight skewed bridge at the supports and in the span, and the least distance of the first cross-frame from the support.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "skew",
+          "description": "Skew angle, measured from a line square to the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 75.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "girder_spacing",
+          "description": "Distance between the girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "girder_depth",
+          "description": "Depth of the girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection of the girder under the load of the stage studied.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between the first and the second cross-frame.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "first_offset",
+          "description": "Distance from the support to the first cross-frame.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "o_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "o_{1}"
+        },
+        {
+          "name": "layover_limit",
+          "description": "Largest lean of the web that is accepted over its depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{\\mathrm{lim}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "end_layover",
+          "description": "Lean of the web at a skewed support.",
+          "unit": "mm",
+          "symbol": "e_s",
+          "symbol_latex": "e_{s}"
+        },
+        {
+          "name": "end_twist",
+          "description": "Twist of the girder at a skewed support.",
+          "unit": "deg",
+          "symbol": "φ_s",
+          "symbol_latex": "\\varphi_s"
+        },
+        {
+          "name": "span_layover",
+          "description": "Largest lean of the web at a square cross-frame in the span.",
+          "unit": "mm",
+          "symbol": "e_m",
+          "symbol_latex": "e_{m}"
+        },
+        {
+          "name": "span_twist",
+          "description": "Largest twist at a square cross-frame in the span.",
+          "unit": "deg",
+          "symbol": "φ_m",
+          "symbol_latex": "\\varphi_{m}"
+        },
+        {
+          "name": "differential_deflection",
+          "description": "Largest difference in deflection between the two girders: at the square cross-frame that meets the support of one of them.",
+          "unit": "mm",
+          "symbol": "δ_d",
+          "symbol_latex": "\\delta_{d}"
+        },
+        {
+          "name": "least_offset",
+          "description": "Least distance from the support to the first cross-frame.",
+          "unit": "mm",
+          "symbol": "o_min",
+          "symbol_latex": "o_{\\min}"
+        },
+        {
+          "name": "offset_ratio",
+          "description": "Least over actual distance of the first cross-frame.",
+          "unit": "1",
+          "symbol": "η_o",
+          "symbol_latex": "\\eta_o"
+        },
+        {
+          "name": "layover_ratio",
+          "description": "Largest lean over the limit.",
+          "unit": "1",
+          "symbol": "η_e",
+          "symbol_latex": "\\eta_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "end_rotation",
+          "description": "Slope of the girder at the support.",
+          "unit": "deg",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        },
+        {
+          "name": "girder_offset",
+          "description": "Shift of the next girder along the bridge.",
+          "unit": "mm",
+          "symbol": "a_s",
+          "symbol_latex": "a_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ_y = 3.2·δ/L; φ_s = φ_y·tan θ; e_s = φ_s·D",
+          "latex": "\\varphi_y = 3.2 \\frac{\\delta}{L}, \\quad \\varphi_s = \\varphi_y \\tan\\theta, \\quad e_s = \\varphi_s D"
+        },
+        {
+          "text": "a_s = S·tan θ",
+          "latex": "a_s = S \\tan\\theta"
+        },
+        {
+          "text": "f(ξ) = 3.2·(ξ − 2·ξ³ + ξ⁴)",
+          "latex": "f(\\xi) = 3.2 (\\xi - 2 \\xi^3 + \\xi^4)"
+        },
+        {
+          "text": "δ_d = δ·f(a_s/L)",
+          "latex": "\\delta_d = \\delta f\\left( \\frac{a_s}{L} \\right)"
+        },
+        {
+          "text": "φ_m = δ_d/S; e_m = φ_m·D",
+          "latex": "\\varphi_m = \\frac{\\delta_d}{S}, \\quad e_m = \\varphi_m D"
+        },
+        {
+          "text": "o_min = max(1.5·D, 0.4·L_b)",
+          "latex": "o_{min} = \\max(1.5 D,\\ 0.4 L_b)"
+        }
+      ],
+      "assumptions": [
+        "Simple spans of equal stiffness under equal uniform load.",
+        "The cross-frame along the skewed support does not deform in its plane, so the girder end can only turn about the line of the support.",
+        "Square cross-frames in the span keep their shape and turn with the two girders."
+      ],
+      "limitations": [
+        "Own derivation from the described behavior. The restoring forces of the cross-frames on the deflection are left out, so the twist in the span is an upper estimate.",
+        "Cross-frame forces and flange lateral bending in a skewed bridge need a refined analysis.",
+        "Curved girders are not covered.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.3.2.9.4.3 and 6.4.9.5.1.1",
+          "url": "https://rosap.ntl.bts.gov/view/dot/43721",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. Rules for the first cross-frame, the limit of 20° and the description of the twist. The twist formulas are derived here."
+        }
+      ],
+      "related": [
+        "mechanical/G-7178",
+        "mechanical/G-7642",
+        "mechanical/G-7643"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7659.yaml"
+      },
+      "name_zh": "斜交钢桥主梁扭转与腹板侧倾、第一道横联距离",
+      "keywords": [
+        "skewed steel girder bridge layover web out of plumb",
+        "girder twist at skewed support",
+        "differential deflection cross-frame skew",
+        "first cross-frame offset from skewed support nuisance stiffness",
+        "斜交钢桥 主梁 扭转 侧倾",
+        "斜支座 横联 第一道 距离",
+        "斜桥 相邻主梁 挠度差"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7659-skewed-girder-twist",
+      "guidance": "Enter the deflection of one stage, such as the steel weight. Repeat for the full dead load to choose the fit.",
+      "updated": "2026-12-23T05:18:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7659-V1"
     },
     {
       "id": "mechanical/G-8001",

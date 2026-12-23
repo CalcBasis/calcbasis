@@ -11336,4 +11336,84 @@ STEEL = {
             r"\eta = \frac{f_t}{F_{lim}}, \quad P_f = F_{lim} A_w",
         ],
     },
+    "mechanical/G-7655": {
+        "group": "steel-plates",
+        "slug": "g-7655-charpy-critical-crack",
+        "featured_case": "G-7655-V1",
+        "guidance": (
+            "Leave the stress empty to use the yield strength. Enter a Charpy energy to get the critical crack."
+        ),
+        "formulas_latex": [
+            r"K = W Y \sigma \sqrt{\pi a}, \quad a = \frac{c}{2},\ Y = 1 \text{ (center)}, \quad a = c,\ Y = 1.12 \text{ (edge)}",
+            r"K_{Id} = 12.5 \sqrt{CVN} \quad (\text{ksi}\sqrt{\text{in}},\ \text{ft·lb})",
+            r"CVN_r = \left( \frac{K}{12.5} \right)^2",
+            r"T_{sh} = 215 - 1.5 F_y \ge 0 \quad (°\text{F},\ \text{ksi})",
+            r"T_{CVN} = T_s + 0.75 T_{sh}",
+            r"a_{cr} = \frac{1}{\pi} \left( \frac{K_{Id}}{W Y \sigma} \right)^2",
+            r"\eta = \frac{K}{K_{Id}}",
+        ],
+    },
+    "mechanical/G-7656": {
+        "group": "steel-plates",
+        "slug": "g-7656-fatigue-crack-growth",
+        "featured_case": "G-7656-V1",
+        "guidance": ("Give a final crack, or a toughness with the peak stress. Add cycles per day to get years."),
+        "formulas_latex": [
+            r"K_r = W Y \sigma_{re} \sqrt{\pi a}, \quad \frac{da}{dN} = C K_r^3",
+            r"a = \frac{c}{2},\ Y = 1 \text{ (center)}, \quad a = c,\ Y = 1.12 \text{ (edge)}",
+            r"N = \frac{2}{C \sigma_{re}^3 (W Y)^3 \pi^{3/2}} \left( \frac{1}{\sqrt{a_i}} - \frac{1}{\sqrt{a_f}} \right)",
+            r"\sigma_{re} = \left( \frac{\sum \gamma_i \sigma_{r,i}^3}{\sum \gamma_i} \right)^{1/3}",
+            r"a_{cr} = \frac{1}{\pi} \left( \frac{K_c}{W Y \sigma_{max}} \right)^2",
+            r"Y = \frac{N}{365 n_d}",
+        ],
+    },
+    "mechanical/G-7657": {
+        "group": "steel-systems",
+        "slug": "g-7657-bridge-remaining-fatigue-life",
+        "featured_case": "G-7657-V1",
+        "guidance": (
+            "Run the minimum life first. If it is used up, change the life level and add the mean life factor for a detail without cracks."
+        ),
+        "formulas_latex": [
+            r"R_p = 0.988 + 6.87 \cdot 10^{-5} L + 4.01 \cdot 10^{-6} ADTT + \frac{0.0107}{n_L}",
+            r"f_{eff} = R_p R_s \cdot 0.8 f_r, \quad f_{max} = R_p \cdot 1.75 f_r",
+            r"\text{Measured: } f_{eff} = R_s f_m, \quad f_{max} = 2.2 f_m",
+            r"Y = \frac{\ln \left( \dfrac{R_R A}{365 n\, ADTT_{SL} f_{eff}^3} g (1+g)^{a-1} + 1 \right)}{\ln (1+g)}",
+            r"Q = \frac{Y - a}{\max(Y, 100)} G R I",
+            r"P = \Phi \left( \frac{\ln \frac{a}{2.19 Y_m} + 0.27}{0.73} \right)",
+            r"Y_u = 2.19 Y_m \exp \left( 0.73 \Phi^{-1}(x (1-P) + P) - 0.27 \right)",
+        ],
+    },
+    "mechanical/G-7658": {
+        "group": "steel-composite",
+        "slug": "g-7658-pier-deck-reinforcement",
+        "featured_case": "G-7658-V1",
+        "guidance": (
+            "Use the first three inputs for the bar area. Add the moment of a section to see if the bars may stop there."
+        ),
+        "formulas_latex": [
+            r"A_d = W t_s + A_x, \quad A_s = 0.01 A_d, \quad a_{s,min} = \frac{A_s}{W}",
+            r"a_{top} = \frac{2}{3} a_{s,min}, \quad A_{rs} = a_{s,min} b_e",
+            r"s_t = \frac{\pi d_b^2}{4 a_{top}} \le 305\ \text{mm}, \quad s_b = 2 s_t \le 305\ \text{mm}",
+            r"f_{deck} = \frac{M y_t}{n I} \le 0.9 f_r",
+            r"f_r = 0.24 \sqrt{f_c} \quad (\text{ksi})",
+            r"f_s = \frac{f_r}{\rho}",
+        ],
+    },
+    "mechanical/G-7659": {
+        "group": "steel-systems",
+        "slug": "g-7659-skewed-girder-twist",
+        "featured_case": "G-7659-V1",
+        "guidance": (
+            "Enter the deflection of one stage, such as the steel weight. Repeat for the full dead load to choose the fit."
+        ),
+        "formulas_latex": [
+            r"\varphi_y = 3.2 \frac{\delta}{L}, \quad \varphi_s = \varphi_y \tan\theta, \quad e_s = \varphi_s D",
+            r"a_s = S \tan\theta",
+            r"f(\xi) = 3.2 (\xi - 2 \xi^3 + \xi^4)",
+            r"\delta_d = \delta f\left( \frac{a_s}{L} \right)",
+            r"\varphi_m = \frac{\delta_d}{S}, \quad e_m = \varphi_m D",
+            r"o_{min} = \max(1.5 D,\ 0.4 L_b)",
+        ],
+    },
 }
