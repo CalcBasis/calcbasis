@@ -1,0 +1,422 @@
+calculation: mechanical/C-2101
+cases:
+- id: C-2101-V1
+  title: Firm clay, 4 m wide and 2 m deep
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 5.2.4: factors 0.3 and 1.6. 180 + 0.3·18·1 + 1.6·17·1.5.'
+  inputs:
+    base_capacity:
+      value: 180.0
+      unit: kPa
+    soil: firm_clay
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 226.2
+        unit: kPa
+        rel_tol: 1.0e-06
+      width_part:
+        value: 5.4
+        unit: kPa
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 40.8
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-V2
+  title: Coarse sand below ground water, raft of 12 m
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 5.2.4: factors 3.0 and 4.4; the width counts as 6 m. 250 + 3·10·3 + 4.4·12·3.5.'
+  inputs:
+    base_capacity:
+      value: 250.0
+      unit: kPa
+    soil: coarse_sand
+    width:
+      value: 12.0
+      unit: m
+    depth:
+      value: 4.0
+      unit: m
+    unit_weight_below:
+      value: 10.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 12.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - width_limited
+    results:
+      corrected_capacity:
+        value: 524.8
+        unit: kPa
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2101-P1
+  title: Factors for mud
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0 and 1, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: mud
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 168.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P2
+  title: Factors for wet red clay
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0 and 1.2, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: wet_red_clay
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 171.6
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P3
+  title: Factors for red clay
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0.15 and 1.4, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: red_clay
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 180.6
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P4
+  title: Factors for compacted silt
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0 and 1.5, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: compacted_silt
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 177.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P5
+  title: Factors for compacted gravel
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0 and 2, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: compacted_gravel
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 186.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P6
+  title: Factors for clayey silt
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0.3 and 1.5, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: clayey_silt
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 187.8
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P7
+  title: Factors for silt
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 0.5 and 2, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: silt
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 204.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-P8
+  title: Factors for fine sand
+  kind: published
+  source: 'GB 50007-2011, Table 5.2.4: 2 and 3, applied to 5 m width and 1.5 m depth.'
+  inputs:
+    base_capacity:
+      value: 150.0
+      unit: kPa
+    soil: fine_sand
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    results:
+      corrected_capacity:
+        value: 276.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-V3
+  title: 'Deep plate test: no gain from the depth'
+  kind: hand_calculation
+  source: 'Table 5.2.4, note 2: depth factor 0. 300 + 2·18·1.'
+  inputs:
+    base_capacity:
+      value: 300.0
+      unit: kPa
+    soil: fine_sand
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 8.0
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+    test: deep_plate
+  expect:
+    results:
+      corrected_capacity:
+        value: 336.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2101-V4
+  title: Own factors
+  kind: hand_calculation
+  source: 200 + 1·18·3 + 2·17·1.
+  inputs:
+    base_capacity:
+      value: 200.0
+      unit: kPa
+    soil: own_factors
+    width:
+      value: 6.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+    width_factor: 1.0
+    depth_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 288.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-B1
+  title: Small and shallow footing
+  kind: boundary
+  source: '3 m wide and 0.5 m deep: nothing to correct.'
+  inputs:
+    base_capacity:
+      value: 200.0
+      unit: kPa
+    soil: coarse_sand
+    width:
+      value: 3.0
+      unit: m
+    depth:
+      value: 0.5
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2101-R1
+  title: Own factors missing
+  kind: reject
+  source: own_factors without factors.
+  inputs:
+    base_capacity:
+      value: 200.0
+      unit: kPa
+    soil: own_factors
+    width:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+  expect_error: missing_input
+- id: C-2101-R2
+  title: Factor and soil together
+  kind: reject
+  source: The soil already sets the factors.
+  inputs:
+    base_capacity:
+      value: 200.0
+      unit: kPa
+    soil: silt
+    width:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    unit_weight_below:
+      value: 18.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+    depth_factor: 1.0
+  expect_error: invalid_value

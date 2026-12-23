@@ -14,6 +14,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'footing-pressure' | 'footing-depth' | 'rock-footing' | 'weak-layer' | 'plain-footing' | 'wall-footing' | 'footing-punch' | 'footing-shear' | 'footing-moment' | 'footing-bars' | 'footing-details'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'shoulder-fillet' | 'groove-shaft' | 'starved-inlet' | 'fit-window' | 'hot-hardness-curve' | 'ceramic-contact' | 'grease-clock' | 'rail-carriage' | 'spline-nut-balls' | 'worm-mesh' | 'hook-weak-spots' | 'torsion-swing' | 'shore-needle' | 'round-belt-pair' | 'belt-press' | 'timing-belt-width' | 'jaw-coupling' | 'hole-stress' | 'notch-layer' | 'langer-line' | 'bearing-inside' | 'raceway-dent' | 'taper-pair' | 'life-factor-map' | 'nu-one-chart' | 'dirt-particle' | 'load-on-balls' | 'bearing-cooling' | 'stribeck-point' | 'tip-clearance' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'hole-position' | 'cone-taper' | 'flash-contact' | 'flat-shaft' | 'face-teeth' | 'swing-bearing' | 'ring-fit' | 'crossed-gears' | 'power-split' | 'wire-yield' | 'double-torsion' | 'rubber-block' | 'rubber-bush' | 'cone-discs' | 'rope-sheave' | 'fluid-coupling' | 'labyrinth' | 'material-condition' | 'notch-hyperbola' | 'two-plane-rotor' | 'shaft-alignment' | 'taper-rings' | 'bearing-clearance' | 'taper-seat' | 'sliding-guide' | 'two-stage-train' | 'gas-spring-flap' | 'belt-axis' | 'chain-climb' | 'spider-coupling' | 'bonded-shaft' | 'snap-hook' | 'annular-snap' | 'film-hinge' | 'rotor-two-planes' | 'journal-tolerance' | 'tooth-crowning' | 'gearbox-overhung' | 'strip-clip' | 'pulley-heavy-side' | 'gauge-zones' | 'rail-wheel' | 'shaft-end-cone' | 'vibration-zones' | 'tangential-key-pairs' | 'spline-teeth-30' | 'oil-pore-bush' | 'backlash-gap' | 'worm-error-marks' | 'disc-stack-mandrel' | 'crowned-rim' | 'belt-slide-range' | 'chain-sling-legs' | 'feed-marks' | 'hardness-dent' | 'viscosity-lines' | 'bearing-drag-parts' | 'grease-housing' | 'pitch-point-circles' | 'gear-quality-curves' | 'tilted-mesh-load' | 'thin-rim-gear' | 'gear-life-curves' | 'gear-two-failures' | 'oil-jet-mesh' | 'wire-grade-lines' | 'wire-in-coil' | 'hoist-rope-pull' | 'drum-and-sheaves' | 'spring-preload' | 'disc-stack-loop' | 'disc-flats' | 'finger-spring' | 'wavy-ring' | 'leaf-pack' | 'wire-hook' | 'belt-stress-tour' | 'chain-conveyor' | 'gear-coupling' | 'coupling-offset' | 'cross-forces' | 'magnet-clutch' | 'clutch-pedal' | 'duty-cycle-heat' | 'lip-seal' | 'seal-film' | 'plastic-boss' | 'rainflow-history' | 'stribeck-curve' | 'sliding-key' | 'spline-pins' | 'trilobe-shaft' | 'square-profile' | 'oil-taper' | 'ring-groove' | 'ring-lift' | 'ring-pliers' | 'root-fillet' | 'gear-size' | 'tooth-film' | 'back-cones' | 'planet-share' | 'wave-gear' | 'rack-axis' | 'taper-key' | 'yield-ring' | 'layered-fit' | 'shrink-disc' | 'shaft-shoulder' | 'internal-gears' | 'tip-fouling' | 'sliding-path' | 'cycloid-disc' | 'pitch-spring' | 'strip-spring' | 'disc-spring' | 'lining-wear' | 'synchro-ring' | 'wet-discs' | 'hoist-drum' | 'dwell-vibration' | 'plastic-insert' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
@@ -2782,6 +2783,76 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'relief-valve', title: 'Relief valve on a vessel',
     labels: { P1: 'P_1', W: 'W', A: 'A' },
     caption: 'The required flow area follows from the flow to be relieved and the relieving pressure at the valve inlet.',
+  },
+  'mechanical/C-2001': {
+    figure: 'footing-pressure', title: 'Soil pressure below an eccentric load',
+    labels: { N: 'N_k', M: 'M_k', e: 'e', b: 'b', pmin: 'p_kmin', pmax: 'p_kmax' },
+    caption: 'The resultant lies at the distance e from the middle. Within the middle third the whole base stays in contact with the soil.',
+  },
+  'mechanical/C-2008': {
+    figure: 'footing-pressure', title: 'Strip footing with a load off the middle',
+    labels: { N: 'F_k', M: 'M_0', e: 'e_w', b: 'b', pmin: 'p_kmin', pmax: 'p_kmax' },
+    caption: 'Everything counts for one metre of the wall. A wall off the middle acts like a moment.',
+  },
+  'mechanical/C-2101': {
+    figure: 'footing-depth', title: 'Footing below ground level',
+    labels: { b: 'b', d: 'd', gm: 'γ_m', g: 'γ', fa: 'f_a' },
+    caption: 'The soil beside the footing holds down the soil below it, so a deeper base carries more.',
+  },
+  'mechanical/C-2102': {
+    figure: 'footing-depth', title: 'Footing and the soil below it',
+    labels: { b: 'b', d: 'd', gm: 'γ_m', g: 'γ', phi: 'φ_k', c: 'c_k', fa: 'f_a' },
+    caption: 'Friction angle and cohesion belong to the soil within one width below the base.',
+  },
+  'mechanical/C-2103': {
+    figure: 'rock-footing', title: 'Footing on jointed rock',
+    labels: { fa: 'f_a', frk: 'f_rk', psi: 'ψ_r' },
+    caption: 'The sample has no joints. The factor takes the joints of the rock mass into account.',
+  },
+  'mechanical/C-2104': {
+    figure: 'footing-pressure', title: 'Mean and edge pressure',
+    labels: { p: 'p_k', pmax: 'p_kmax' },
+    caption: 'The mean pressure may reach the bearing capacity, the pressure at the edge 1.2 times as much.',
+  },
+  'mechanical/C-2105': {
+    figure: 'weak-layer', title: 'Pressure that spreads down to a weak layer',
+    labels: { b: 'b', z: 'z', d: 'd', th: 'θ', pk: 'p_k', pz: 'p_z', pcz: 'p_cz' },
+    caption: 'The weak layer gets the spread pressure of the footing and the weight of the soil above it.',
+  },
+  'mechanical/C-4001': {
+    figure: 'plain-footing', title: 'Load that spreads inside the footing',
+    labels: { b: 'b', b0: 'b_0', b2: 'b_2', H: 'H_0', al: 'α', pk: 'p_k' },
+    caption: 'The dashed line at the angle α must leave the footing at its base, not at its side.',
+  },
+  'mechanical/C-4005': {
+    figure: 'wall-footing', title: 'Strip footing below a wall',
+    labels: { b: 'b', bw: 'b_w', b1: 'b_1', h: 'h', h0: 'h_0', p: 'p_max', As: 'A_s', Asd: 'A_sd', V: 'V_s' },
+    caption: 'The soil bends the part beside the wall upwards. The main bars lie across the wall, the distribution bars along it.',
+  },
+  'mechanical/C-4101': {
+    figure: 'footing-punch', title: 'Cone below the column',
+    labels: { b: 'b', l: 'l', at: 'a_t', ab: 'a_b', h0: 'h_0', pj: 'p_j', Al: 'A_l' },
+    caption: 'The soil pressure on the hatched area pushes against one side of the cone.',
+  },
+  'mechanical/C-4102': {
+    figure: 'footing-shear', title: 'Shear section at the column face',
+    labels: { b: 'b', l: 'l', at: 'a_t', h0: 'h_0', pj: 'p_j', Aj: 'A_j', V: 'V_s' },
+    caption: 'The soil pressure on the hatched overhang shears it off at the column face, drawn in red.',
+  },
+  'mechanical/C-4103': {
+    figure: 'footing-moment', title: 'Two sections and their loaded areas',
+    labels: { b: 'b', l: 'l', at: 'a_t', a1: 'a_1', pmax: 'p_max', pmin: 'p_min', p: 'p', M1: 'M_1', M2: 'M_2' },
+    caption: 'The hatched trapezoid bends the footing at the red section. The part above the column does the same at the blue one.',
+  },
+  'mechanical/C-4104': {
+    figure: 'footing-bars', title: 'Short bars of a long footing',
+    labels: { l: 'l', b: 'b', bb: 'b_b', s: 's', lam: 'A_sb' },
+    caption: 'The steel A_sb of the short bars lies in a band as wide as the short side, below the column.',
+  },
+  'mechanical/C-4106': {
+    figure: 'footing-details', title: 'Sizes that the rules limit',
+    labels: { he: 'h_e', i: 'i', tc: 't_c', c: 'c', ds: 'd_s', b: 'b', h: 'h', s: 's' },
+    caption: 'The lean concrete below the footing keeps the bars clean and allows a smaller cover.',
   },
   'mechanical/T-1001': {
     figure: 'tank-level', title: 'Levels in a storage tank',
