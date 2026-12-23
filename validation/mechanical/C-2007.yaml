@@ -1,0 +1,153 @@
+calculation: mechanical/C-2007
+cases:
+- id: C-2007-V1
+  title: Moments in both directions
+  kind: hand_calculation
+  source: 'e_B = 0.3, e_L = 0.2: 2.4 m by 3.6 m.'
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    moment_b:
+      value: 300.0
+      unit: kN*m
+    moment_l:
+      value: 200.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      effective_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 8.64
+        unit: m**2
+        rel_tol: 1.0e-06
+      equivalent_pressure:
+        value: 115.740741
+        unit: kPa
+        rel_tol: 1.0e-06
+      area_share:
+        value: 72.0
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_use:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2007-V2
+  title: Large eccentricity on rock
+  kind: hand_calculation
+  source: e/B = 0.2 is within 1/4 on rock, not within 1/6 on soil.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    moment_b:
+      value: 200.0
+      unit: kN*m
+    ground: rock
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      equivalent_pressure:
+        value: 208.333333
+        unit: kPa
+        rel_tol: 1.0e-06
+      eccentricity_use:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2007-B1
+  title: Eccentricity at the limit on soil
+  kind: boundary
+  source: 'e = B/6: two thirds of the width remain.'
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    moment_b:
+      value: 300.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2007-B2
+  title: Above the limit on soil
+  kind: boundary
+  source: e/B = 0.2 > 1/6.
+  inputs:
+    load:
+      value: 500.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    moment_b:
+      value: 200.0
+      unit: kN*m
+  expect:
+    warnings:
+    - large_eccentricity
+    results:
+      eccentricity_use:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2007-R1
+  title: Resultant outside the base
+  kind: reject
+  source: e = 1.5 m = B/2.
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    moment_b:
+      value: 150.0
+      unit: kN*m
+  expect_error: out_of_scope

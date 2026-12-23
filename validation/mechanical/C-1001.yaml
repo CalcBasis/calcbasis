@@ -1,0 +1,231 @@
+calculation: mechanical/C-1001
+cases:
+- id: C-1001-V1
+  title: Frame of 5 storeys, grade C
+  kind: hand_calculation
+  source: At 120 kPa the table allows 5 storeys and a slope of 10 %.
+  inputs:
+    design_grade: C
+    building: masonry_or_frame
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+    layer_slope:
+      value: 4.0
+      unit: percent
+    storeys:
+      value: 5.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      size_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      slope_utilization:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      size_limit_1:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_limit:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1001-V2
+  title: Shed with too wide a span
+  kind: hand_calculation
+  source: 'At 180 kPa: 50 t and 30 m; 36/30 = 120 %.'
+  inputs:
+    design_grade: C
+    building: single_bay_shed
+    bearing_capacity:
+      value: 180.0
+      unit: kPa
+    layer_slope:
+      value: 5.0
+      unit: percent
+    crane_capacity:
+      value: 30.0
+      unit: t
+    span:
+      value: 36.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+      size_limit_1:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_limit_2:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1001-V3
+  title: Small building of grade B
+  kind: hand_calculation
+  source: Grade B is always checked.
+  inputs:
+    design_grade: B
+    building: masonry_or_frame
+    bearing_capacity:
+      value: 220.0
+      unit: kPa
+    layer_slope:
+      value: 0.0
+      unit: percent
+    storeys:
+      value: 3.0
+      unit: '1'
+  expect:
+    warnings:
+    - grade_a_or_b
+    results:
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_utilization:
+        value: 42.8571429
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1001-V4
+  title: Small building next to a neighbour
+  kind: hand_calculation
+  source: The special case decides.
+  inputs:
+    design_grade: C
+    building: chimney
+    bearing_capacity:
+      value: 210.0
+      unit: kPa
+    layer_slope:
+      value: 0.0
+      unit: percent
+    height:
+      value: 50.0
+      unit: m
+    special_case: 'yes'
+  expect:
+    warnings:
+    - special_case
+    results:
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1001-B1
+  title: Water tower at every limit
+  kind: boundary
+  source: '130 kPa: 30 m, 300 m³, 10 %.'
+  inputs:
+    design_grade: C
+    building: water_tower
+    bearing_capacity:
+      value: 130.0
+      unit: kPa
+    layer_slope:
+      value: 10.0
+      unit: percent
+    height:
+      value: 30.0
+      unit: m
+    volume:
+      value: 300.0
+      unit: m**3
+  expect:
+    no_warnings: true
+    results:
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      size_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      slope_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1001-B2
+  title: Ground below the table
+  kind: boundary
+  source: 79 kPa is below 80 kPa.
+  inputs:
+    design_grade: C
+    building: masonry_or_frame
+    bearing_capacity:
+      value: 79.0
+      unit: kPa
+    layer_slope:
+      value: 0.0
+      unit: percent
+    storeys:
+      value: 1.0
+      unit: '1'
+  expect:
+    warnings:
+    - weak_ground
+    results:
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1001-R1
+  title: Shed without its span
+  kind: reject
+  source: Crane and span are both needed.
+  inputs:
+    design_grade: C
+    building: multi_bay_shed
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+    layer_slope:
+      value: 0.0
+      unit: percent
+    crane_capacity:
+      value: 10.0
+      unit: t
+  expect_error: missing_input
+- id: C-1001-R2
+  title: Frame with a volume
+  kind: reject
+  source: The volume belongs to a water tower.
+  inputs:
+    design_grade: C
+    building: masonry_or_frame
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+    layer_slope:
+      value: 0.0
+      unit: percent
+    storeys:
+      value: 3.0
+      unit: '1'
+    volume:
+      value: 100.0
+      unit: m**3
+  expect_error: invalid_value

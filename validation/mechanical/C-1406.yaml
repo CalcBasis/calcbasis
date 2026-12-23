@@ -1,0 +1,171 @@
+calculation: mechanical/C-1406
+cases:
+- id: C-1406-V1
+  title: Strip of a 600 mm slab
+  kind: hand_calculation
+  source: 0.7·1.0·1.43·1000·540 = 540.54 kN.
+  inputs:
+    shear:
+      value: 300.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 540.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 540.54
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.5000555
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 299.7003
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1406-V2
+  title: Thick raft
+  kind: cross_check
+  source: β_h = (800/1500)^0.25; the depth needed by bisection.
+  inputs:
+    shear:
+      value: 3000.0
+      unit: kN
+    width:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 1500.0
+      unit: mm
+    concrete: C35
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      depth_factor:
+        value: 0.854574013
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2817.53052
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 106.47622
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 1630.90286
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1406-B1
+  title: Above 2000 mm
+  kind: boundary
+  source: The factor stays at 0.4^0.25.
+  inputs:
+    shear:
+      value: 2500.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 2500.0
+      unit: mm
+    concrete: C40
+  expect:
+    warnings:
+    - very_thick
+    - shear_too_high
+    results:
+      depth_factor:
+        value: 0.795270729
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2379.84766
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 2626.21852
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1406-B2
+  title: Depth of 800 mm
+  kind: boundary
+  source: Last depth with the full factor.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 800.0
+      unit: mm
+    concrete: C25
+  expect:
+    results:
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 711.2
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-1406-V3
+  title: Slab that is too thin
+  kind: hand_calculation
+  source: 0.7·1.27·1000·250 = 222.25 kN; 400 kN need 449.9 mm.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    concrete: C25
+  expect:
+    warnings:
+    - shear_too_high
+    results:
+      capacity:
+        value: 222.25
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 449.943757
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1406-R1
+  title: No depth
+  kind: reject
+  source: Not possible.
+  inputs:
+    shear:
+      value: 400.0
+      unit: kN
+    width:
+      value: 1000.0
+      unit: mm
+    effective_depth:
+      value: 0.0
+      unit: mm
+    concrete: C30
+  expect_error: out_of_scope

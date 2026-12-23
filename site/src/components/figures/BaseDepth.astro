@@ -1,0 +1,15 @@
+---
+/** Tall building on a raft beside an old footing. Slots: H, d, dn, df. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="A tall building with its raft below the ground, and the shallower footing of the building next to it.">
+  <Defs />
+  <rect x="10" y="170" width="420" height="110" fill="#efe6d5" /><path d="M10 170 H138 M282 170 H322 M368 170 H430" stroke="#7d6b45" stroke-width="2" />{l.df && <g><path d="M10 200 H430" stroke="#2f6f8f" stroke-width="1.5" stroke-dasharray="10 4" /></g>}
+  <rect x="150" y="20" width="120" height="210" fill="#eef2f3" stroke="#14232b" stroke-width="2" /><path d="M150 50 H270 M150 80 H270 M150 110 H270 M150 140 H270 M150 170 H270 M150 200 H270 M190 20 V230 M230 20 V230" stroke="#14232b" stroke-width="1.2" /><rect x="138" y="230" width="144" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <rect x="334" y="100" width="22" height="86" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="322" y="186" width="46" height="18" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M146 20 H100 M134 250 H76" />{l.H && <g><line x1="108" y1="22" x2="108" y2="168" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.d && <g><line x1="86" y1="172" x2="86" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.dn && <g><path d="M372 204 H400" /><line x1="392" y1="172" x2="392" y2="202" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.H} x={74} y={100} /><Sym s={l.d} x={66} y={226} /><Sym s={l.dn} x={400} y={192} /><Sym s={l.df} x={20} y={194} /></g>
+</svg>

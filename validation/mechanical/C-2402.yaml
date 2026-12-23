@@ -1,0 +1,148 @@
+calculation: mechanical/C-2402
+cases:
+- id: C-2402-V1
+  title: Column footing with moment and shear
+  kind: hand_calculation
+  source: (400 + 100)·1.5 = 750 against 200 + 50·2 = 300.
+  inputs:
+    column_load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    footing_weight:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    horizontal_force:
+      value: 50.0
+      unit: kN
+    force_height:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      holding_moment:
+        value: 750.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      tipping_moment:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      resultant_distance:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+      allowable_moment:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-2402-V2
+  title: Column near the edge
+  kind: hand_calculation
+  source: 400·1 + 100·1.5 = 550 against 440.
+  inputs:
+    column_load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    footing_weight:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 440.0
+      unit: kN*m
+    column_distance:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - overturning
+    results:
+      safety:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      resultant_distance:
+        value: 0.22
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2402-B1
+  title: Resultant at the edge
+  kind: boundary
+  source: 'Safety 1: the resultant passes through the edge.'
+  inputs:
+    column_load:
+      value: 100.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    moment:
+      value: 100.0
+      unit: kN*m
+  expect:
+    warnings:
+    - overturning
+    results:
+      safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      resultant_distance:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      eccentricity:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2402-R1
+  title: Nothing tips the footing
+  kind: reject
+  source: Neither moment nor force.
+  inputs:
+    column_load:
+      value: 100.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value
+- id: C-2402-R2
+  title: Column outside the base
+  kind: reject
+  source: 2.5 m on a base of 2 m.
+  inputs:
+    column_load:
+      value: 100.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    moment:
+      value: 10.0
+      unit: kN*m
+    column_distance:
+      value: 2.5
+      unit: m
+  expect_error: invalid_value

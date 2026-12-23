@@ -1,0 +1,517 @@
+calculation: mechanical/C-4306
+cases:
+- id: C-4306-V1
+  title: Square footing with a centred load
+  kind: cross_check
+  source: Moments by summing strips, steel by bisection, shear on a fine grid.
+  inputs:
+    load:
+      value: 2400.0
+      unit: kN
+    width:
+      value: 2.8
+      unit: m
+    length:
+      value: 2.8
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    results:
+      moment_l:
+        value: 617.142857
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 617.142857
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 2765.53453
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 2765.53453
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 2765.53453
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 2765.53453
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 2184.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_way_strength_l:
+        value: 0.37232204
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_strength_b:
+        value: 0.37232204
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 50.752965
+        unit: percent
+        rel_tol: 2.0e-05
+      one_way_utilization_b:
+        value: 50.752965
+        unit: percent
+        rel_tol: 2.0e-05
+      effective_force:
+        value: 1150.89796
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_perimeter:
+        value: 8080.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punching_stress:
+        value: 0.263773826
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_strength:
+        value: 0.37232204
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 70.8456115
+        unit: percent
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 2.77777778
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 4.73286383
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 58.6912677
+        unit: percent
+        rel_tol: 1.0e-06
+      band_l:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      band_b:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-4306-V2
+  title: Rectangular footing with a moment
+  kind: cross_check
+  source: V_eff = V + 1.5·M/x.
+  inputs:
+    load:
+      value: 1600.0
+      unit: kN
+    width:
+      value: 2.4
+      unit: m
+    length:
+      value: 3.4
+      unit: m
+    column_length:
+      value: 600.0
+      unit: mm
+    column_width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    moment:
+      value: 240.0
+      unit: kN*m
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    results:
+      moment_l:
+        value: 549.741502
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 367.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 2463.49623
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 2652.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 2463.49623
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 1646.8374
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 1872.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_way_strength_l:
+        value: 0.358241877
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_strength_b:
+        value: 0.331048129
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 55.681612
+        unit: percent
+        rel_tol: 2.0e-05
+      one_way_utilization_b:
+        value: 27.9923769
+        unit: percent
+        rel_tol: 2.0e-05
+      effective_force:
+        value: 951.735294
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_perimeter:
+        value: 8280.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punching_stress:
+        value: 0.21285903
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_strength:
+        value: 0.344645003
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 61.761821
+        unit: percent
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 2.88065844
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 4.38178046
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 65.7417336
+        unit: percent
+        rel_tol: 1.0e-06
+      band_l:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      band_b:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4306-V3
+  title: Wide thin footing
+  kind: cross_check
+  source: The bars must be closer together near the column, and the shear is too high.
+  inputs:
+    load:
+      value: 1800.0
+      unit: kN
+    width:
+      value: 3.6
+      unit: m
+    length:
+      value: 3.6
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 450.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - concentrate_bars
+    - shear_too_high
+    results:
+      moment_l:
+        value: 640.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moment_b:
+        value: 640.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      steel_l:
+        value: 3971.02393
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_b:
+        value: 3971.02393
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_l:
+        value: 3971.02393
+        unit: mm**2
+        rel_tol: 1.0e-06
+      steel_by_moment_b:
+        value: 3971.02393
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel_l:
+        value: 2106.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      one_way_strength_l:
+        value: 0.443647602
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_strength_b:
+        value: 0.443647602
+        unit: MPa
+        rel_tol: 1.0e-06
+      one_way_utilization_l:
+        value: 65.8220371
+        unit: percent
+        rel_tol: 2.0e-05
+      one_way_utilization_b:
+        value: 65.8220371
+        unit: percent
+        rel_tol: 2.0e-05
+      effective_force:
+        value: 1457.65278
+        unit: kN
+        rel_tol: 1.0e-06
+      punching_perimeter:
+        value: 6280.0
+        unit: mm
+        rel_tol: 1.0e-06
+      punching_stress:
+        value: 0.595154654
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_strength:
+        value: 0.443647602
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 134.150314
+        unit: percent
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 2.88461538
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strength:
+        value: 4.38178046
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 65.8320382
+        unit: percent
+        rel_tol: 1.0e-06
+      band_l:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      band_b:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4306-B1
+  title: Footing that ends before 1.5d
+  kind: boundary
+  source: The perimeter lies at the edge and carries nothing.
+  inputs:
+    load:
+      value: 900.0
+      unit: kN
+    width:
+      value: 1.5
+      unit: m
+    length:
+      value: 1.5
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      one_way_utilization_l:
+        value: 15.6681141
+        unit: percent
+        rel_tol: 2.0e-05
+      punching_perimeter:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      column_utilization:
+        value: 23.7726804
+        unit: percent
+        rel_tol: 1.0e-06
+      punching_utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-4306-B2
+  title: Strong concrete
+  kind: boundary
+  source: '0.8·√80 = 7.2: the limit of 7 MPa counts.'
+  inputs:
+    load:
+      value: 900.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 80.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    results:
+      column_strength:
+        value: 7.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-4306-R1
+  title: Bars of 460 MPa
+  kind: reject
+  source: The code has 250 and 500 MPa.
+  inputs:
+    load:
+      value: 900.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 460.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-4306-R2
+  title: Footing too thin for its moment
+  kind: reject
+  source: K is above 0.156.
+  inputs:
+    load:
+      value: 6000.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 5.0
+      unit: m
+    column_length:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 350.0
+      unit: mm
+    steel_cover:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope

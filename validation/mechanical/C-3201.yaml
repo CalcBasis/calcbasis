@@ -1,0 +1,190 @@
+calculation: mechanical/C-3201
+cases:
+- id: C-3201-V1
+  title: Clay of 35 ft, 50 % of the settlement
+  kind: published
+  source: 'FHWA NHI-06-089, Appendix A.6, Table A.6-4: time factor 0.197, 101 days, c_v = 0.6 ft²/day.'
+  inputs:
+    consolidation_coefficient:
+      value: 20.359701216
+      unit: m**2/year
+    thickness:
+      value: 10.668
+      unit: m
+    drainage: both_faces
+    time:
+      value: 0.2765229295
+      unit: year
+    final_settlement:
+      value: 300.482
+      unit: mm
+    wanted_degree:
+      value: 50.0
+      unit: percent
+  expect:
+    results:
+      wanted_time_factor:
+        value: 0.197
+        unit: '1'
+        rel_tol: 0.003
+      time_for_degree:
+        value: 0.27652293
+        unit: year
+        rel_tol: 0.007
+      degree:
+        value: 50.0
+        unit: percent
+        rel_tol: 0.004
+      drainage_path:
+        value: 5.334
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3201-V2
+  title: Clay of 35 ft, 90 % of the settlement
+  kind: published
+  source: 'FHWA NHI-06-089, Appendix A.6, Table A.6-4: time factor 0.848, 432 days, c_v = 0.6 ft²/day.'
+  inputs:
+    consolidation_coefficient:
+      value: 20.359701216
+      unit: m**2/year
+    thickness:
+      value: 10.668
+      unit: m
+    drainage: both_faces
+    time:
+      value: 1.18275154004
+      unit: year
+    final_settlement:
+      value: 300.482
+      unit: mm
+    wanted_degree:
+      value: 90.0
+      unit: percent
+  expect:
+    results:
+      wanted_time_factor:
+        value: 0.848
+        unit: '1'
+        rel_tol: 0.003
+      time_for_degree:
+        value: 1.18275154
+        unit: year
+        rel_tol: 0.007
+      degree:
+        value: 90.0
+        unit: percent
+        rel_tol: 0.004
+      drainage_path:
+        value: 5.334
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-3201-V3
+  title: Water leaves at one face only
+  kind: cross_check
+  source: Series with 200 terms; T = 2·1/16.
+  inputs:
+    consolidation_coefficient:
+      value: 2.0
+      unit: m**2/year
+    thickness:
+      value: 4.0
+      unit: m
+    drainage: one_face
+    time:
+      value: 1.0
+      unit: year
+    final_settlement:
+      value: 100.0
+      unit: mm
+  expect:
+    results:
+      time_factor:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-06
+      degree:
+        value: 39.892799
+        unit: percent
+        rel_tol: 1.0e-06
+      time_for_degree:
+        value: 6.78468326
+        unit: year
+        rel_tol: 1.0e-06
+- id: C-3201-B1
+  title: Early time, end of the root formula
+  kind: boundary
+  source: 'T = 0.04: 2·√(T/π); the full series agrees.'
+  inputs:
+    consolidation_coefficient:
+      value: 0.04
+      unit: m**2/year
+    thickness:
+      value: 1.0
+      unit: m
+    drainage: one_face
+    time:
+      value: 1.0
+      unit: year
+    final_settlement:
+      value: 100.0
+      unit: mm
+  expect:
+    results:
+      degree:
+        value: 22.5675833
+        unit: percent
+        rel_tol: 0.0001
+- id: C-3201-B2
+  title: Long after the end
+  kind: boundary
+  source: T = 50.
+  inputs:
+    consolidation_coefficient:
+      value: 50.0
+      unit: m**2/year
+    thickness:
+      value: 1.0
+      unit: m
+    drainage: one_face
+    time:
+      value: 1.0
+      unit: year
+    final_settlement:
+      value: 100.0
+      unit: mm
+  expect:
+    results:
+      degree:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      settlement:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining_settlement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: C-3201-R1
+  title: All of the settlement wanted
+  kind: reject
+  source: 100 % is never reached.
+  inputs:
+    consolidation_coefficient:
+      value: 2.0
+      unit: m**2/year
+    thickness:
+      value: 4.0
+      unit: m
+    drainage: one_face
+    time:
+      value: 1.0
+      unit: year
+    final_settlement:
+      value: 100.0
+      unit: mm
+    wanted_degree:
+      value: 100.0
+      unit: percent
+  expect_error: out_of_scope

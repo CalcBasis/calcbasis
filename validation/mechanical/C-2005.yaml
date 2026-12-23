@@ -1,0 +1,160 @@
+calculation: mechanical/C-2005
+cases:
+- id: C-2005-V1
+  title: Tower footing, whole base in contact, moment towards a corner
+  kind: hand_calculation
+  source: A = 2·(√2 − 1)·b², I = (4·√2 − 5)·b⁴/12, corner at b/(2·cos 22.5°).
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    moment:
+      value: 1200.0
+      unit: kN*m
+    width:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 67.0614878
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 121.989564
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 12.133412
+        unit: kPa
+        rel_tol: 1.0e-06
+      edge_distance:
+        value: 3.2471766
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2005-V2
+  title: One edge lifts off, moment towards a corner
+  kind: cross_check
+  source: Pressure summed on a grid of 1200 by 1200 points, contact edge found by bisection.
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    moment:
+      value: 2600.0
+      unit: kN*m
+    width:
+      value: 6.0
+      unit: m
+    direction: corner
+  expect:
+    results:
+      maximum_pressure:
+        value: 201.280204
+        unit: kPa
+        rel_tol: 0.003
+      contact_width:
+        value: 4.63439356
+        unit: m
+        rel_tol: 0.003
+      contact_share:
+        value: 77.5135409
+        unit: percent
+        rel_tol: 0.003
+- id: C-2005-V3
+  title: One edge lifts off, moment towards a side
+  kind: cross_check
+  source: Pressure summed on a grid of 1200 by 1200 points, contact edge found by bisection.
+  inputs:
+    column_load:
+      value: 2000.0
+      unit: kN
+    moment:
+      value: 2600.0
+      unit: kN*m
+    width:
+      value: 6.0
+      unit: m
+    direction: side
+  expect:
+    results:
+      maximum_pressure:
+        value: 190.612127
+        unit: kPa
+        rel_tol: 0.003
+      contact_width:
+        value: 4.39255654
+        unit: m
+        rel_tol: 0.003
+      contact_share:
+        value: 77.9195628
+        unit: percent
+        rel_tol: 0.003
+- id: C-2005-B1
+  title: Resultant at the edge of the kern, towards a side
+  kind: boundary
+  source: e = W/A with W = I/(b/2).
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 792.893218813
+      unit: kN*m
+    width:
+      value: 6.0
+      unit: m
+    direction: side
+  expect:
+    results:
+      maximum_pressure:
+        value: 67.0614878
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-2005-B2
+  title: Centred load
+  kind: boundary
+  source: The pressure is the same everywhere.
+  inputs:
+    column_load:
+      value: 828.427124746
+      unit: kN
+    width:
+      value: 10.0
+      unit: m
+    direction: side
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2005-R1
+  title: Resultant outside the base
+  kind: reject
+  source: e = 3.5 m, corner at 3.25 m.
+  inputs:
+    column_load:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 3500.0
+      unit: kN*m
+    width:
+      value: 6.0
+      unit: m
+  expect_error: out_of_scope

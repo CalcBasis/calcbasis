@@ -1,0 +1,224 @@
+calculation: mechanical/C-4507
+cases:
+- id: C-4507-V1
+  title: Straight bars of 25 mm, seismic grade two
+  kind: hand_calculation
+  source: l_a = 0.14·360/1.43·25 = 881 mm, times 1.15.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    footing_height:
+      value: 1200.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+    seismic_grade: two
+  expect:
+    no_warnings: true
+    results:
+      anchorage_length:
+        value: 881.118881
+        unit: mm
+        rel_tol: 1.0e-06
+      seismic_length:
+        value: 1013.28671
+        unit: mm
+        rel_tol: 1.0e-06
+      available_length:
+        value: 1120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_utilization:
+        value: 90.472028
+        unit: percent
+        rel_tol: 1.0e-06
+      height_for_straight:
+        value: 1093.28671
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_bars_only:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-4507-V2
+  title: Footing of 800 mm
+  kind: hand_calculation
+  source: 720 mm are straight, the rest is bent.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    footing_height:
+      value: 800.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+    seismic_grade: two
+  expect:
+    no_warnings: true
+    results:
+      bar_end:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bend_length:
+        value: 293.286713
+        unit: mm
+        rel_tol: 1.0e-06
+      straight_minimum:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4507-V3
+  title: Thick bars, seismic grade three
+  kind: hand_calculation
+  source: Bars above 25 mm take 1.1.
+  inputs:
+    bar_diameter:
+      value: 32.0
+      unit: mm
+    footing_height:
+      value: 1600.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+    seismic_grade: three
+  expect:
+    warnings:
+    - no_lap
+    results:
+      seismic_length:
+        value: 1302.64615
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      corner_bars_only:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4507-B1
+  title: Footing of 1200 mm, small eccentricity
+  kind: boundary
+  source: From 1200 mm only the corner bars go to the bottom.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    footing_height:
+      value: 1200.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+    compression: small_eccentricity
+  expect:
+    no_warnings: true
+    results:
+      seismic_length:
+        value: 704.895105
+        unit: mm
+        rel_tol: 1.0e-06
+      corner_bars_only:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4507-B2
+  title: A little short
+  kind: boundary
+  source: The bend is at least 150 mm.
+  inputs:
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    footing_height:
+      value: 750.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+  expect:
+    no_warnings: true
+    results:
+      available_length:
+        value: 670.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bend_length:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_end:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4507-B3
+  title: Footing too thin
+  kind: boundary
+  source: 420 mm is below 20·25 = 500 mm.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    footing_height:
+      value: 500.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+  expect:
+    warnings:
+    - footing_too_thin
+    results:
+      bar_end:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4507-R1
+  title: Cover above the height
+  kind: reject
+  source: Check the units.
+  inputs:
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    footing_height:
+      value: 500.0
+      unit: mm
+    bottom_cover:
+      value: 600.0
+      unit: mm
+    concrete: C30
+  expect_error: invalid_value
+- id: C-4507-R2
+  title: Bar of 60 mm
+  kind: reject
+  source: The standard ends at 50 mm.
+  inputs:
+    bar_diameter:
+      value: 60.0
+      unit: mm
+    footing_height:
+      value: 1500.0
+      unit: mm
+    bottom_cover:
+      value: 80.0
+      unit: mm
+    concrete: C30
+  expect_error: out_of_scope

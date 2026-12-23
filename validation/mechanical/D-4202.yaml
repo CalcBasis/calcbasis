@@ -1,0 +1,114 @@
+calculation: mechanical/D-4202
+cases:
+- id: D-4202-P1
+  title: Shell of 2 m
+  kind: published
+  source: 'NPTEL course 103103027, example 2.1: 0.961 kg/(m²·s) in a shell of 2 m gives 115 W/(m³·K) and a transfer unit
+    of 8.84 m.'
+  inputs:
+    gas_mass_velocity: 0.961 kg/(m**2*s)
+    diameter: 2 m
+    mean_humidity: 0.02903
+  expect:
+    no_warnings: true
+    results:
+      volumetric_coefficient:
+        value: 115.0
+        unit: W/(m**3*K)
+        rel_tol: 0.005
+      transfer_unit_length:
+        value: 8.84
+        unit: m
+        rel_tol: 0.005
+      humid_heat:
+        value: 1.058
+        unit: kJ/(kg*K)
+        rel_tol: 0.002
+- id: D-4202-P2
+  title: Older relation in US units
+  kind: published
+  source: 'NPTEL course 103103027, example 2.2: 1000 lb/(h·ft²) in 8.07 ft gives 5.57 Btu/(h·ft³·°F); 1.27e6 Btu/h at 60
+    °F need 73.3 ft, 9 diameters.'
+  inputs:
+    correlation: power_016
+    gas_mass_velocity: 4882.4276 kg/(m**2*hour)
+    diameter: 2.459736 m
+    heat_duty: 372.2002591 kW
+    mean_temperature_difference: 33.33333333 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      volumetric_coefficient:
+        value: 103.766315
+        unit: W/(m**3*K)
+        rel_tol: 0.01
+      length:
+        value: 22.34184
+        unit: m
+        rel_tol: 0.025
+      length_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 0.025
+- id: D-4202-V1
+  title: Length for a duty
+  kind: cross_check
+  source: The rounded metric form 237·G^0.67/D of the source with G in kg/(m²·s).
+  inputs:
+    gas_mass_velocity: 3420 kg/(m**2*hour)
+    diameter: 2.344 m
+    heat_duty: 500 kW
+    mean_temperature_difference: 60 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      volumetric_coefficient:
+        value: 97.6934742
+        unit: W/(m**3*K)
+        rel_tol: 0.002
+      length:
+        value: 19.7673341
+        unit: m
+        rel_tol: 0.002
+      transfer_unit_length:
+        value: 9.7729148
+        unit: m
+        rel_tol: 0.002
+      transfer_units:
+        value: 2.02266515
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4202-B1
+  title: Very short shell
+  kind: boundary
+  source: One diameter long.
+  inputs:
+    gas_mass_velocity: 3420 kg/(m**2*hour)
+    diameter: 2.344 m
+    heat_duty: 65 kW
+    mean_temperature_difference: 60 delta_degC
+  expect:
+    warnings:
+    - length_ratio
+    results:
+      length:
+        value: 2.56975344
+        unit: m
+        rel_tol: 0.002
+- id: D-4202-R1
+  title: Duty without temperature difference
+  kind: reject
+  source: The length needs both.
+  inputs:
+    gas_mass_velocity: 3420 kg/(m**2*hour)
+    diameter: 2 m
+    heat_duty: 500 kW
+  expect_error: missing_input
+- id: D-4202-R2
+  title: No gas
+  kind: reject
+  source: There is no heat transfer.
+  inputs:
+    gas_mass_velocity: 0 kg/(m**2*hour)
+    diameter: 2 m
+  expect_error: out_of_scope

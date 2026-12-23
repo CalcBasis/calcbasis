@@ -1,0 +1,259 @@
+calculation: mechanical/C-1403
+cases:
+- id: C-1403-V1
+  title: Strip of a footing slab
+  kind: cross_check
+  source: Equilibrium of the stress block, solved by bisection.
+  inputs:
+    moment:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      tension_steel:
+        value: 1603.11621
+        unit: mm**2
+        rel_tol: 1.0e-06
+      compression_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      block_depth:
+        value: 40.3581702
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 900.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_ratio:
+        value: 0.15
+        unit: percent
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1403-V2
+  title: Foundation beam with compression steel
+  kind: hand_calculation
+  source: The concrete carries M_1 at the limit depth; a couple of steel carries the rest.
+  inputs:
+    moment:
+      value: 600.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    member: beam
+    compression_cover:
+      value: 45.0
+      unit: mm
+  expect:
+    warnings:
+    - compression_steel
+    results:
+      singly_moment:
+        value: 479.954631
+        unit: kN*m
+        rel_tol: 1.0e-06
+      compression_steel:
+        value: 673.65527
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 4004.71409
+        unit: mm**2
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 279.529412
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1403-V3
+  title: Beam of C60 with HRB500
+  kind: cross_check
+  source: α_1 = 0.98; bisection.
+  inputs:
+    moment:
+      value: 900.0
+      unit: kN*m
+    width:
+      value: 400.0
+      unit: mm
+    height:
+      value: 800.0
+      unit: mm
+    tension_cover:
+      value: 70.0
+      unit: mm
+    concrete: C60
+    steel: HRB500
+    member: beam
+  expect:
+    results:
+      tension_steel:
+        value: 3099.76741
+        unit: mm**2
+        rel_tol: 1.0e-06
+      block_depth:
+        value: 125.083379
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_ratio:
+        value: 0.211034483
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1403-B1
+  title: Smallest steel decides
+  kind: boundary
+  source: 0.15 % of a 1000 mm strip of 1000 mm height is 1500 mm².
+  inputs:
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 1000.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      tension_steel:
+        value: 1500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 1500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1403-B2
+  title: Smallest steel of a raised slab
+  kind: boundary
+  source: 45·1.43/360 = 0.179 % is above 0.15 %.
+  inputs:
+    moment:
+      value: 20.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    tension_cover:
+      value: 30.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    member: slab
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      minimum_ratio:
+        value: 0.17875
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 357.5
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-1403-B3
+  title: Moment just at the limit without compression steel
+  kind: boundary
+  source: x = ξ_b·h_0.
+  inputs:
+    moment:
+      value: 479.954630385
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    member: beam
+  expect:
+    results:
+      relative_depth:
+        value: 0.517647059
+        unit: '1'
+        rel_tol: 0.0001
+      compression_steel:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+- id: C-1403-R1
+  title: Moment too large for the concrete
+  kind: reject
+  source: No compression_cover given.
+  inputs:
+    moment:
+      value: 600.0
+      unit: kN*m
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    tension_cover:
+      value: 60.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+    member: beam
+  expect_error: out_of_scope
+- id: C-1403-R2
+  title: Bars outside the section
+  kind: reject
+  source: a_s above h.
+  inputs:
+    moment:
+      value: 50.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 200.0
+      unit: mm
+    tension_cover:
+      value: 220.0
+      unit: mm
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

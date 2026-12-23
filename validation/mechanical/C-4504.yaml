@@ -1,0 +1,241 @@
+calculation: mechanical/C-4504
+cases:
+- id: C-4504-V1
+  title: Column of 700 by 400
+  kind: hand_calculation
+  source: h_1 = h, a_1 = 200, t = 200 mm. 200/300 = 0.667 needs no bars.
+  inputs:
+    column_depth:
+      value: 700.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    eccentricity: small
+    wall_height:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      insertion_depth:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      socket_depth:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_minimum:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_depth:
+        value: 850.0
+        unit: mm
+        rel_tol: 1.0e-06
+      opening_width:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-06
+      footing_height:
+        value: 950.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_depth:
+        value: 1250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_width:
+        value: 950.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4504-V2
+  title: Column of 900 by 450
+  kind: hand_calculation
+  source: '0.9·900 = 810 mm. 300/500 = 0.6: bars at the top.'
+  inputs:
+    column_depth:
+      value: 900.0
+      unit: mm
+    column_width:
+      value: 450.0
+      unit: mm
+    eccentricity: small
+    wall_height:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      insertion_depth:
+        value: 810.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_minimum:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ring_bar:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4504-V3
+  title: Large eccentricity and long anchorage
+  kind: hand_calculation
+  source: 0.8·1200 = 960, so 1000 mm; the bars need 1100 mm.
+  inputs:
+    column_depth:
+      value: 1200.0
+      unit: mm
+    column_width:
+      value: 500.0
+      unit: mm
+    eccentricity: large
+    anchorage_length:
+      value: 1100.0
+      unit: mm
+    wall_height:
+      value: 600.0
+      unit: mm
+  expect:
+    warnings:
+    - design_wall
+    - large_eccentricity
+    results:
+      table_depth:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      insertion_depth:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      socket_depth:
+        value: 1150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_minimum:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      footing_height:
+        value: 1400.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_case:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4504-B1
+  title: Column of exactly 800 mm
+  kind: boundary
+  source: 0.9·800 = 720, so 800 mm.
+  inputs:
+    column_depth:
+      value: 800.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    eccentricity: small
+  expect:
+    no_warnings: true
+    results:
+      insertion_depth:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_minimum:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4504-B2
+  title: Column of exactly 1000 mm with a thin wall
+  kind: boundary
+  source: 0.9·1000 = 900 mm; the wall belongs to the next range.
+  inputs:
+    column_depth:
+      value: 1000.0
+      unit: mm
+    column_width:
+      value: 400.0
+      unit: mm
+    eccentricity: small
+    wall_thickness:
+      value: 300.0
+      unit: mm
+  expect:
+    warnings:
+    - wall_too_thin
+    results:
+      insertion_depth:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      base_thickness:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_minimum:
+        value: 350.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outer_depth:
+        value: 1750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-4504-R1
+  title: Sides swapped
+  kind: reject
+  source: The depth is the longer side.
+  inputs:
+    column_depth:
+      value: 400.0
+      unit: mm
+    column_width:
+      value: 700.0
+      unit: mm
+    eccentricity: small
+  expect_error: invalid_value
+- id: C-4504-R2
+  title: Column of 2.1 m
+  kind: reject
+  source: The tables end at 2 m.
+  inputs:
+    column_depth:
+      value: 2100.0
+      unit: mm
+    column_width:
+      value: 700.0
+      unit: mm
+    eccentricity: small
+  expect_error: out_of_scope

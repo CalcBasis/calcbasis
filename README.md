@@ -302,17 +302,25 @@ sheeting (EN 1999-1-4).
 </details>
 
 <details>
-<summary><b>🧱 Concrete foundations</b> · 14 open, more being added</summary>
+<summary><b>🧱 Concrete foundations</b> · 95 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 7 |
-| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 7 |
+| [Soil properties and field tests](https://calcbasis.com/calculations/mechanical/foundation-soil/) | 7 |
+| [Soil pressure and bearing capacity](https://calcbasis.com/calculations/mechanical/foundation-bearing/) | 19 |
+| [Stress in the ground](https://calcbasis.com/calculations/mechanical/foundation-stress/) | 6 |
+| [Sliding, uplift and floating](https://calcbasis.com/calculations/mechanical/foundation-stability/) | 6 |
+| [Earthquakes and liquefaction](https://calcbasis.com/calculations/mechanical/foundation-seismic/) | 3 |
+| [Settlement and consolidation](https://calcbasis.com/calculations/mechanical/foundation-settlement/) | 11 |
+| [Concrete and reinforcement](https://calcbasis.com/calculations/mechanical/foundation-concrete/) | 13 |
+| [Spread footings](https://calcbasis.com/calculations/mechanical/foundation-footings/) | 30 |
 
-Soil pressure below single and strip footings with one edge lifting off, bearing capacity corrected for width and depth,
-from the shear strength and on rock, weak layers below the footing, the height of footings without reinforcement, and
+Soil properties and the correction of blow counts, soil pressure below rectangular, strip, round, ring-shaped and eight-sided footings with one edge lifting off, bearing capacity corrected for width and depth,
+from the shear strength and on rock, after Terzaghi, Meyerhof and Brinch Hansen and to IS 6403, weak layers below the footing, stress in the ground, settlement by layers,
+with neighbours, on sand and on clay, consolidation over time, tilt and its limits for towers, safety against sliding,
+overturning, uplift and floating, the check in an earthquake and a first check for liquefaction, the least depth and the frost depth, the strength of concrete and bars with bending, shear, local pressure, anchorage and laps to GB/T 50010, Eurocode 2, ACI 318-95, IS 456 and the Hong Kong code, the height of footings without reinforcement, and
 punching, shear, bending moments, bars and detailing of reinforced footings below walls and columns, to GB 50007-2011 and
 GB 55003-2021.
 
@@ -471,37 +479,39 @@ basins, thickeners, centrifuges, bag filters and cake filtration with its test.
 </details>
 
 <details>
-<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 119 open, more being added</summary>
+<summary><b>💧 Evaporation, crystallization, drying and extraction</b> · 134 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
 | [Humid air](https://calcbasis.com/calculations/mechanical/humid-air/) | 7 |
-| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 32 |
+| [Evaporators](https://calcbasis.com/calculations/mechanical/evaporators/) | 35 |
 | [Crystallization](https://calcbasis.com/calculations/mechanical/crystallization/) | 21 |
-| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 35 |
+| [Drying](https://calcbasis.com/calculations/mechanical/drying/) | 47 |
 | [Extraction and leaching](https://calcbasis.com/calculations/mechanical/extraction-leaching/) | 24 |
 
 Humid air: state from two properties, heating, cooling with condensation, mixing, evaporative cooling and
 humidification, and the vapour pressure of water. Evaporators: properties of seawater and of salt brine,
 boiling point rise by solute and static head, heat of dilution, single effect, batch time and end point, the
-coefficient from plant data, temperatures and estimate for several effects, one effect more, vapour bleeding,
-flash also in many stages and of condensate, mechanical and thermal vapour recompression, brine blowdown,
-forced circulation, wetting of falling film tubes, submerged combustion, barometric condenser with its leg and
-vent, entrainment, evaporation ponds and open water surfaces. Crystallization: solubility curve also of small
-crystals, transition of hydrates and polymorphs, yield also for hydrates, under vacuum, with an antisolvent
-and from a melt, purity after recrystallization and washing, supersaturation, nucleation, growth, crystal
-size, its spread and rates from a sieve analysis, scale-up, circulation, heat balance, cooling time, scraped
-surface units. Drying: moisture basis, wood in balance with air and its shrinkage, constant and falling rate,
+coefficient from plant data, temperatures and estimate for several effects, one effect more, best number of
+effects, vapour bleeding, flash also in many stages and of condensate, mechanical and thermal vapour
+recompression, brine blowdown, forced circulation, calandria and vapour space, wetting of falling film tubes,
+submerged combustion, barometric condenser with its leg and vent, entrainment, evaporation ponds and open
+water surfaces. Crystallization: solubility curve also of small crystals, transition of hydrates and
+polymorphs, yield also for hydrates, under vacuum, with an antisolvent and from a melt, purity after
+recrystallization and washing, supersaturation, nucleation, growth, crystal size, its spread and rates from a
+sieve analysis, scale-up, circulation, heat balance, cooling time, scraped surface units. Drying: moisture
+basis, grain and wood in balance with air, shrinkage of wood, heat of bound water, constant and falling rate,
 curve from weighings, air film coefficient, thin layer models and their fit, diffusion and diffusivity,
-scale-up of a test, air, heat and leak air of dryers, efficiency, return air, reheating, heat recovery, heat
-pumps, desiccant wheels, direct firing, superheated steam, air through a bed, tray, belt, tunnel, bin,
-fluidized bed, flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of
-solvents. Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction
-also with a curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their
-efficiency, column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing,
-leaching time, diffusion out of particles, percolation, supercritical extraction and solubility.
+scale-up of a test, air, heat, fans and leak air of dryers, efficiency, return air, reheating, heat recovery,
+heat pumps, desiccant wheels, direct firing, superheated steam, air through a bed, rotary dryers with
+diameter, length, residence time, filling, flights and drive, drum, tray, belt, tunnel, bin, fluidized bed,
+flash, steam tube, vacuum paddle, microwave and solar dryers, dilution air and recovery of solvents.
+Extraction: mixture point and lever rule, crosscurrent, countercurrent and fractional extraction also with a
+curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
+column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
+diffusion out of particles, percolation, supercritical extraction and solubility.
 
 </details>
 

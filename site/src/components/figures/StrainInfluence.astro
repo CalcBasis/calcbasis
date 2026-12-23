@@ -1,0 +1,14 @@
+---
+/** Footing on sand with the strain influence diagram. Slots: p, po, b, dip, di, izp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 296" role="img" aria-label="Section through a footing on sand. The strain influence grows down to a peak and then falls to zero.">
+  <Defs />
+  <rect x="10" y="30" width="420" height="260" fill="#efe6d5" /><path d="M10 30 H430" stroke="#7d6b45" stroke-width="2" /><rect x="120" y="30" width="120" height="50" fill="#fff" stroke="none" /><path d="M120 80 V60 H166 V6 H194 V60 H240 V80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M180 80 H200 L280 130 L180 270 Z" fill="#f3ddd3" stroke="#b93a0a" stroke-width="1.5" /><path d="M280 130 H180" stroke="#b93a0a" stroke-width="1.5" stroke-dasharray="4 3" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M120 84 V104 M240 84 V104" /><line x1="122" y1="98" x2="238" y2="98" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M116 80 H30 M176 270 H30" stroke-dasharray="3 3" /><line x1="40" y1="82" x2="40" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M244 80 H350 M284 130 H350" stroke-dasharray="3 3" /><line x1="340" y1="82" x2="340" y2="128" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.b} x={138} y={116} /><Sym s={l.di} x={12} y={178} /><Sym s={l.dip} x={350} y={112} /></g><g class="sym load"><Sym s={l.p} x={248} y={70} /><Sym s={l.izp} x={224} y={148} /><Sym s={l.po} x={66} y={72} /></g>
+</svg>

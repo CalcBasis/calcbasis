@@ -1,0 +1,112 @@
+calculation: mechanical/D-4109
+cases:
+- id: D-4109-P1
+  title: Blower of the example
+  kind: published
+  source: 'NPTEL course 103103027, example 2.3: 18466 m³/h against 20 cm of water take 10 kW.'
+  inputs:
+    volume_flow: 18466 m**3/h
+    air_temperature: 30 degC
+    humidity_ratio: 0.002
+    pressure_rise: 1961.33 Pa
+    fan_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      ideal_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 0.007
+      shaft_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 0.007
+- id: D-4109-P2
+  title: Exhaust fan of the example
+  kind: published
+  source: 'NPTEL course 103103027, example 2.3: 42640 m³/h against 20 cm of water take 23.19 kW.'
+  inputs:
+    volume_flow: 42640 m**3/h
+    air_temperature: 87 degC
+    humidity_ratio: 0.065
+    pressure_rise: 1961.33 Pa
+    fan_efficiency: 1
+  expect:
+    no_warnings: true
+    results:
+      ideal_power:
+        value: 23.19
+        unit: kW
+        rel_tol: 0.002
+- id: D-4109-V1
+  title: Exhaust fan of humid air
+  kind: cross_check
+  source: Volume and enthalpy of the air from PsychroLib.
+  inputs:
+    dry_air_flow: 10000 kg/h
+    air_temperature: 80 degC
+    humidity_ratio: 0.05
+    pressure_rise: 2000 Pa
+    fan_efficiency: 0.7
+    drive_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      volume_flow_result:
+        value: 10808.608
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      shaft_power:
+        value: 8.57826033
+        unit: kW
+        rel_tol: 1.0e-05
+      electric_power:
+        value: 9.53140037
+        unit: kW
+        rel_tol: 1.0e-05
+      air_density:
+        value: 0.971447941
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      temperature_rise:
+        value: 2.80998519
+        unit: delta_degC
+        rel_tol: 0.0001
+- id: D-4109-B1
+  title: High pressure rise
+  kind: boundary
+  source: The compression is no longer small.
+  inputs:
+    volume_flow: 3600 m**3/h
+    air_temperature: 20 degC
+    pressure_rise: 8000 Pa
+    fan_efficiency: 0.8
+  expect:
+    warnings:
+    - compression
+    results:
+      shaft_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: D-4109-R1
+  title: Work for a compressor
+  kind: reject
+  source: 50 kPa.
+  inputs:
+    volume_flow: 3600 m**3/h
+    air_temperature: 20 degC
+    pressure_rise: 50 kPa
+    fan_efficiency: 0.8
+  expect_error: out_of_scope
+- id: D-4109-R2
+  title: Two flows
+  kind: reject
+  source: One gives the other.
+  inputs:
+    volume_flow: 3600 m**3/h
+    dry_air_flow: 4000 kg/h
+    air_temperature: 20 degC
+    pressure_rise: 1000 Pa
+    fan_efficiency: 0.8
+  expect_error: invalid_value

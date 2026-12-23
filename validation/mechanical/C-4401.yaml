@@ -1,0 +1,439 @@
+calculation: mechanical/C-4401
+cases:
+- id: C-4401-V1
+  title: Edge column and heavier inner column
+  kind: cross_check
+  source: x_r = 0.3 + 1200·5/2000 = 3.3 m, L = 6.6 m. Moments on a dense grid.
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    service_load_2:
+      value: 1200.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    design_load_2:
+      value: 1620.0
+      unit: kN
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_width_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 500.0
+      unit: mm
+    column_width_2:
+      value: 500.0
+      unit: mm
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance:
+      value: 0.3
+      unit: m
+    net_allowable_pressure:
+      value: 150.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      length:
+        value: 6.6
+        unit: m
+        rel_tol: 1.0e-06
+      resultant:
+        value: 3.3
+        unit: m
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 2.02020202
+        unit: m
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 202.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 1101.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_place:
+        value: 2.64
+        unit: m
+        rel_tol: 0.0001
+      bottom_moment:
+        value: 225.511364
+        unit: kN*m
+        rel_tol: 1.0e-06
+      face_shear:
+        value: 985.909091
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_moment_1:
+        value: 175.419273
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cross_moment_2:
+        value: 231.650284
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-4401-V2
+  title: Load factors that differ, width given
+  kind: cross_check
+  source: The design pressure is no longer even.
+  inputs:
+    service_load_1:
+      value: 900.0
+      unit: kN
+    service_load_2:
+      value: 1200.0
+      unit: kN
+    design_load_1:
+      value: 1300.0
+      unit: kN
+    design_load_2:
+      value: 1550.0
+      unit: kN
+    column_length_1:
+      value: 450.0
+      unit: mm
+    column_width_1:
+      value: 450.0
+      unit: mm
+    column_length_2:
+      value: 500.0
+      unit: mm
+    column_width_2:
+      value: 400.0
+      unit: mm
+    spacing:
+      value: 4.5
+      unit: m
+    edge_distance:
+      value: 0.4
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+    width:
+      value: 2.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length:
+        value: 5.94285714
+        unit: m
+        rel_tol: 1.0e-06
+      resultant:
+        value: 2.97142857
+        unit: m
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 1.76682692
+        unit: m
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 67.9548817
+        unit: percent
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 135.909763
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 207.551757
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 1096.48795
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_place:
+        value: 2.528815
+        unit: m
+        rel_tol: 0.0001
+      bottom_moment:
+        value: 133.532787
+        unit: kN*m
+        rel_tol: 1.0e-06
+      face_shear:
+        value: 990.751936
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_moment_1:
+        value: 288.90625
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cross_moment_2:
+        value: 360.673077
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-4401-V3
+  title: Footing too narrow
+  kind: cross_check
+  source: The soil needs 1.77 m.
+  inputs:
+    service_load_1:
+      value: 900.0
+      unit: kN
+    service_load_2:
+      value: 1200.0
+      unit: kN
+    design_load_1:
+      value: 1215.0
+      unit: kN
+    design_load_2:
+      value: 1620.0
+      unit: kN
+    column_length_1:
+      value: 450.0
+      unit: mm
+    column_width_1:
+      value: 450.0
+      unit: mm
+    column_length_2:
+      value: 500.0
+      unit: mm
+    column_width_2:
+      value: 400.0
+      unit: mm
+    spacing:
+      value: 4.5
+      unit: m
+    edge_distance:
+      value: 0.4
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+    width:
+      value: 1.6
+      unit: m
+  expect:
+    warnings:
+    - soil_pressure_exceeded
+    results:
+      length:
+        value: 5.94285714
+        unit: m
+        rel_tol: 1.0e-06
+      resultant:
+        value: 2.97142857
+        unit: m
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 1.76682692
+        unit: m
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 110.426683
+        unit: percent
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 220.853365
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 298.152043
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 1061.26531
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_place:
+        value: 2.54693875
+        unit: m
+        rel_tol: 0.0001
+      bottom_moment:
+        value: 149.940054
+        unit: kN*m
+        rel_tol: 1.0e-06
+      face_shear:
+        value: 1003.2512
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_moment_1:
+        value: 125.53418
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cross_moment_2:
+        value: 182.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-4401-B1
+  title: Equal columns flush with both ends
+  kind: boundary
+  source: L = 4.4 m; both columns stand at an edge, so there is hardly any tension at the bottom.
+  inputs:
+    service_load_1:
+      value: 1000.0
+      unit: kN
+    service_load_2:
+      value: 1000.0
+      unit: kN
+    design_load_1:
+      value: 1350.0
+      unit: kN
+    design_load_2:
+      value: 1350.0
+      unit: kN
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_width_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+    column_width_2:
+      value: 400.0
+      unit: mm
+    spacing:
+      value: 4.0
+      unit: m
+    edge_distance:
+      value: 0.2
+      unit: m
+    net_allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      length:
+        value: 4.4
+        unit: m
+        rel_tol: 1.0e-06
+      resultant:
+        value: 2.2
+        unit: m
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 2.27272727
+        unit: m
+        rel_tol: 1.0e-06
+      soil_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      service_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 270.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 1215.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_place:
+        value: 2.2
+        unit: m
+        rel_tol: 0.0001
+      face_shear:
+        value: 1104.54545
+        unit: kN
+        rel_tol: 1.0e-06
+      cross_moment_1:
+        value: 260.402727
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cross_moment_2:
+        value: 260.402727
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-4401-R1
+  title: Edge column too heavy
+  kind: reject
+  source: The rectangle would end before column 2.
+  inputs:
+    service_load_1:
+      value: 1500.0
+      unit: kN
+    service_load_2:
+      value: 700.0
+      unit: kN
+    design_load_1:
+      value: 2000.0
+      unit: kN
+    design_load_2:
+      value: 950.0
+      unit: kN
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_width_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 400.0
+      unit: mm
+    column_width_2:
+      value: 400.0
+      unit: mm
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance:
+      value: 0.3
+      unit: m
+    net_allowable_pressure:
+      value: 150.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-4401-R2
+  title: Column over the edge
+  kind: reject
+  source: 0.1 m is less than half the column.
+  inputs:
+    service_load_1:
+      value: 800.0
+      unit: kN
+    service_load_2:
+      value: 1200.0
+      unit: kN
+    design_load_1:
+      value: 1080.0
+      unit: kN
+    design_load_2:
+      value: 1620.0
+      unit: kN
+    column_length_1:
+      value: 400.0
+      unit: mm
+    column_width_1:
+      value: 400.0
+      unit: mm
+    column_length_2:
+      value: 500.0
+      unit: mm
+    column_width_2:
+      value: 500.0
+      unit: mm
+    spacing:
+      value: 5.0
+      unit: m
+    edge_distance:
+      value: 0.1
+      unit: m
+    net_allowable_pressure:
+      value: 150.0
+      unit: kPa
+  expect_error: invalid_value

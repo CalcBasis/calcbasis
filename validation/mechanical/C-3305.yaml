@@ -1,0 +1,241 @@
+calculation: mechanical/C-3305
+cases:
+- id: C-3305-V1
+  title: Rectangle with moments in both directions
+  kind: hand_calculation
+  source: Formulas of Figure 9-5 of FHWA-NHI-11-032.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 20000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    moment_b:
+      value: 100.0
+      unit: kN*m
+    moment_l:
+      value: 120.0
+      unit: kN*m
+  expect:
+    results:
+      centre_settlement:
+        value: 9.7524724
+        unit: mm
+        rel_tol: 1.0e-06
+      tilt_b:
+        value: 0.0017887658
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt_l:
+        value: 0.00110860877
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_settlement:
+        value: 13.2041514
+        unit: mm
+        rel_tol: 1.0e-06
+      vertical_stiffness:
+        value: 61522.8606
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rotation_stiffness_b:
+        value: 55904.4677
+        unit: kN*m
+        rel_tol: 1.0e-06
+      rotation_stiffness_l:
+        value: 108243.777
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-3305-V2
+  title: The same footing with its sides swapped
+  kind: cross_check
+  source: Must give the same stiffnesses.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 20000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    moment_b:
+      value: 120.0
+      unit: kN*m
+    moment_l:
+      value: 100.0
+      unit: kN*m
+  expect:
+    results:
+      tilt_b:
+        value: 0.00110860877
+        unit: '1'
+        rel_tol: 1.0e-06
+      tilt_l:
+        value: 0.0017887658
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_settlement:
+        value: 9.7524724
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3305-V3
+  title: Square footing on undrained clay
+  kind: cross_check
+  source: ν = 0.5. A rigid disc of the same area and of the same second moment, 4·G·r/(1 − ν) and 8·G·r³/(3·(1 −
+    ν)), agrees within 2 and 10 %.
+  inputs:
+    load:
+      value: 400.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+    modulus:
+      value: 30000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.5
+      unit: '1'
+    moment_b:
+      value: 40.0
+      unit: kN*m
+    tilt_limit:
+      value: 0.004
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_stiffness:
+        value: 90270.3334
+        unit: kN/m
+        rel_tol: 0.02
+      rotation_stiffness_b:
+        value: 79320.4865
+        unit: kN*m
+        rel_tol: 0.1
+      centre_settlement:
+        value: 4.40528634
+        unit: mm
+        rel_tol: 1.0e-06
+      tilt_b:
+        value: 0.000555812034
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 13.8953008
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3305-B1
+  title: Resultant at the edge of the core
+  kind: boundary
+  source: 'e = B/6: no pressure at one edge, no warning yet.'
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 20000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    moment_b:
+      value: 200.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      tilt_l:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tilt_b:
+        value: 0.0035775316
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3305-B2
+  title: Edge that lifts
+  kind: boundary
+  source: Warning.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 20000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    moment_b:
+      value: 300.0
+      unit: kN*m
+    tilt_limit:
+      value: 0.002
+      unit: '1'
+  expect:
+    warnings:
+    - edge_lifts
+    - tilt_too_large
+    results:
+      tilt_b:
+        value: 0.0053662974
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3305-R1
+  title: Resultant outside the base
+  kind: reject
+  source: The footing tips over.
+  inputs:
+    load:
+      value: 600.0
+      unit: kN
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    modulus:
+      value: 20000.0
+      unit: kPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    moment_b:
+      value: 700.0
+      unit: kN*m
+  expect_error: out_of_scope
