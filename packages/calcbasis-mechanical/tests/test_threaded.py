@@ -1337,6 +1337,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/L-5202",
         "mechanical/L-5203",
         "mechanical/L-5204",
+        "mechanical/L-5205",
         "mechanical/L-5206",
         "mechanical/L-5210",
         "mechanical/L-5301",

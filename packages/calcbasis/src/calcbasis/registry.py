@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import importlib
 import re
 from typing import Any
 
 from . import errors
 from .errors import CalcError
-from .model import Calculation, PlannedCalculation
+from .model import Calculation, LazyCalculation, PlannedCalculation
 from .search import SearchIndex, build_index
 
 
@@ -17,7 +18,7 @@ def _version_key(version: str) -> tuple[int, ...]:
 
 class Registry:
     def __init__(self) -> None:
-        self._calcs: dict[str, dict[str, Calculation]] = {}
+        self._calcs: dict[str, dict[str, Calculation | LazyCalculation]] = {}
         self._planned: dict[str, PlannedCalculation] = {}
         self._groups: dict[str, dict[str, str]] = {}
         self._calc_groups: dict[str, str] = {}
@@ -69,7 +70,9 @@ class Registry:
     def index(self) -> SearchIndex:
         """Search index over runnable calculations and hosted-only catalog entries (built once)."""
         if self._index is None:
-            entries: list[Calculation | PlannedCalculation] = list(self.latest())
+            entries: list[Calculation | LazyCalculation | PlannedCalculation] = [
+                versions[self.versions(calc_id)[-1]] for calc_id, versions in sorted(self._calcs.items())
+            ]
             entries += [p for p in self.planned() if p.availability == "hosted"]
             self._index = build_index(
                 entries,
@@ -106,11 +109,33 @@ class Registry:
         """
         self._planned.pop(calc.id, None)
         versions = self._calcs.setdefault(calc.id, {})
+        if isinstance(versions.get(calc.version), LazyCalculation):  # its module is imported now
+            versions[calc.version] = calc
+            return calc
         if calc.version in versions:
             raise ValueError(f"{calc.id} version {calc.version} is already registered.")
         versions[calc.version] = calc
         self._index = None
         return calc
+
+    def register_lazy(self, entry: LazyCalculation) -> LazyCalculation:
+        """Add a calculation whose module is imported the first time it is described or run."""
+        self._planned.pop(entry.id, None)
+        versions = self._calcs.setdefault(entry.id, {})
+        if entry.version in versions:
+            raise ValueError(f"{entry.id} version {entry.version} is already registered.")
+        versions[entry.version] = entry
+        self._index = None
+        return entry
+
+    def _load(self, calc_id: str, version: str) -> Calculation:
+        entry = self._calcs[calc_id][version]
+        if isinstance(entry, LazyCalculation):
+            importlib.import_module(entry.module)  # replaces the entry, see register
+            entry = self._calcs[calc_id][version]
+            if isinstance(entry, LazyCalculation):
+                raise RuntimeError(f"{entry.module} does not register {calc_id} version {version}.")
+        return entry
 
     def versions(self, calc_id: str) -> list[str]:
         return sorted(self._calcs.get(calc_id, {}), key=_version_key)
@@ -131,7 +156,7 @@ class Registry:
                 details={"available_ids": self.ids()[:50]},
             )
         if version is None:
-            return versions[self.versions(calc_id)[-1]]
+            return self._load(calc_id, self.versions(calc_id)[-1])
         if version not in versions:
             raise CalcError(
                 errors.VERSION_NOT_AVAILABLE,
@@ -139,7 +164,7 @@ class Registry:
                 hint="Omit the version to use the latest, or pick one of the available versions.",
                 details={"available_versions": self.versions(calc_id)},
             )
-        return versions[version]
+        return self._load(calc_id, version)
 
     def latest(self) -> list[Calculation]:
         return [self.get(calc_id) for calc_id in self.ids()]
