@@ -1,0 +1,166 @@
+calculation: mechanical/A-6002
+cases:
+- id: A-6002-V1
+  title: M12 head on 4 mm of 6063-T5
+  kind: hand_calculation
+  source: 'd_m = (18 + 20)/2 = 19 mm: 0.8·π·19·4·55 = 10.51 kN.'
+  inputs:
+    tension:
+      value: 8.0
+      unit: kN
+    plate_thickness:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 55.0
+      unit: MPa
+    across_flats:
+      value: 18.0
+      unit: mm
+    across_corners:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mean_diameter:
+        value: 19.0
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 10.5054858
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 3.04602762
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-6002-V2
+  title: With a washer of 24 mm
+  kind: hand_calculation
+  source: The washer replaces the head.
+  inputs:
+    tension:
+      value: 8.0
+      unit: kN
+    plate_thickness:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 55.0
+      unit: MPa
+    washer_diameter:
+      value: 24.0
+      unit: mm
+    across_flats:
+      value: 18.0
+      unit: mm
+    across_corners:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mean_diameter:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 13.2700874
+        unit: kN
+        rel_tol: 1.0e-06
+- id: A-6002-V3
+  title: Sheet of 2 mm
+  kind: hand_calculation
+  source: Half of the first resistance.
+  inputs:
+    tension:
+      value: 8.0
+      unit: kN
+    plate_thickness:
+      value: 2.0
+      unit: mm
+    shear_strength:
+      value: 55.0
+      unit: MPa
+    across_flats:
+      value: 18.0
+      unit: mm
+    across_corners:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.52301381
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-6002-B1
+  title: Round head
+  kind: boundary
+  source: Both widths are equal.
+  inputs:
+    tension:
+      value: 0.0
+      unit: kN
+    plate_thickness:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 55.0
+      unit: MPa
+    across_flats:
+      value: 20.0
+      unit: mm
+    across_corners:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mean_diameter:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-6002-R1
+  title: Nothing known about the head
+  kind: reject
+  source: No width and no washer.
+  inputs:
+    tension:
+      value: 8.0
+      unit: kN
+    plate_thickness:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 55.0
+      unit: MPa
+  expect_error: missing_input
+- id: A-6002-R2
+  title: Widths swapped
+  kind: reject
+  source: The corners are farther apart than the flats.
+  inputs:
+    tension:
+      value: 8.0
+      unit: kN
+    plate_thickness:
+      value: 4.0
+      unit: mm
+    shear_strength:
+      value: 55.0
+      unit: MPa
+    across_flats:
+      value: 20.0
+      unit: mm
+    across_corners:
+      value: 18.0
+      unit: mm
+  expect_error: invalid_value

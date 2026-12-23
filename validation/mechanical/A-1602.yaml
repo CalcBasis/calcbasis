@@ -1,0 +1,202 @@
+calculation: mechanical/A-1602
+cases:
+- id: A-1602-V1
+  title: Web in pure bending
+  kind: hand_calculation
+  source: k = 7.81 + 6.29 + 9.78 = 23.88.
+  inputs:
+    plate: supported
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: -100.0
+      unit: MPa
+    width:
+      value: 240.0
+      unit: mm
+    thickness:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 23.88
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 419.669076
+        unit: MPa
+        rel_tol: 1.0e-06
+      relative_buckling_factor:
+        value: 5.97
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-V2
+  title: Web with half the stress at one edge
+  kind: hand_calculation
+  source: 8.2/1.55 = 5.290.
+  inputs:
+    plate: supported
+    largest_stress:
+      value: 120.0
+      unit: MPa
+    other_stress:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 5.29032258
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-V3
+  title: Web mostly in tension
+  kind: hand_calculation
+  source: 5.98·3² = 53.82 for ψ = −2.
+  inputs:
+    plate: supported
+    largest_stress:
+      value: 50.0
+      unit: MPa
+    other_stress:
+      value: -100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 53.82
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-V4
+  title: Flange with the peak at the web
+  kind: hand_calculation
+  source: 'ψ = −0.5: 1.7 + 2.5 + 4.275 = 8.475.'
+  inputs:
+    plate: outstand_peak_at_support
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: -50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 8.475
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-V5
+  title: Flange with the peak at the web, no tension
+  kind: hand_calculation
+  source: 0.578/0.84 = 0.6881.
+  inputs:
+    plate: outstand_peak_at_support
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: 50.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 0.688095238
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-B1
+  title: Even compression
+  kind: boundary
+  source: 8.2/2.05 = 4.
+  inputs:
+    plate: supported
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-B2
+  title: Stress of zero at one edge
+  kind: boundary
+  source: The formulas of both ranges meet at 7.81.
+  inputs:
+    plate: supported
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: 0.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 7.81
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-B3
+  title: Peak at the free edge
+  kind: boundary
+  source: 0.425 down to ψ = −1.
+  inputs:
+    plate: outstand_peak_at_free_edge
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: -100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 0.425
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1602-R1
+  title: Flange below ψ = −1
+  kind: reject
+  source: The code gives no value.
+  inputs:
+    plate: outstand_peak_at_support
+    largest_stress:
+      value: 100.0
+      unit: MPa
+    other_stress:
+      value: -150.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: A-1602-R2
+  title: Edges swapped
+  kind: reject
+  source: The other edge has more compression.
+  inputs:
+    plate: supported
+    largest_stress:
+      value: 50.0
+      unit: MPa
+    other_stress:
+      value: 100.0
+      unit: MPa
+  expect_error: invalid_value
