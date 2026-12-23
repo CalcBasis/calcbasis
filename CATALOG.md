@@ -18494,7 +18494,7 @@ When to use: Use this for the small brackets that hold a transom, and for the bo
 | `joint` | — | yes | one of: `transom`, `building` | transom for the bracket between transom and mullion, building for the fixing of the mullion. |
 | `fasteners` | — | yes | 1 to 20 rows of: `x` (mm), `y` (mm) | Positions of the fasteners in the leg. |
 | `force_x` | kN | no | default 0 | Design force, horizontal in the plane of the leg, such as wind. |
-| `force_y` | kN | no | default 0 | Design force, vertical, such as weight. |
+| `force_y` | kN | no | default 0 | Design force, vertical, positive upwards. Weight has a minus sign. |
 | `load_x` | mm | yes | — | Horizontal position of the force. |
 | `load_y` | mm | yes | — | Vertical position of the force. |
 | `diameter` | mm | yes | > 0 | Diameter of the fastener. |
