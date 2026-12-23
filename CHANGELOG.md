@@ -473,6 +473,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-5201` 1.0.0 · added · First release.
 - `mechanical/L-5205` 1.0.0 · added · First release. ([#546](https://github.com/CalcBasis/calcbasis/pull/546))
 - `mechanical/L-5207` 1.0.0 · added · First release. ([#548](https://github.com/CalcBasis/calcbasis/pull/548))
+- `mechanical/L-5211` 1.0.0 · added · First release.
 - `mechanical/L-6003` 1.0.0 · added · First release.
 - `mechanical/L-6011` 1.0.0 · added · First release.
 - `mechanical/L-6101` 1.0.0 · added · First release.

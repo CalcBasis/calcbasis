@@ -995,6 +995,16 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-5211": {
+        "group": "load-india",
+        "slug": "l-5211-nbc-canada-climatic-data",
+        "guidance": (
+            "Use this for the ground snow load, the wind pressure and the design temperatures of a place in "
+            "Canada. The values go into the snow load of mechanical/L-5207 and the wind load of "
+            "mechanical/L-4301. Check with the local authority whether the province has other values. It is "
+            "part of the hosted service."
+        ),
+    },
     "mechanical/L-8303": {
         "group": "load-india",
         "slug": "l-8303-nbc-canada-static-forces",

@@ -389,7 +389,13 @@ register(
                 "Snow load, factors, partial loading, drifts at steps, gable roofs and specific weight.",
             ),  # fmt: skip
         ),
-        related=("mechanical/L-5002", "mechanical/L-5010", "mechanical/L-5102", "mechanical/L-5107"),
+        related=(
+            "mechanical/L-5211",
+            "mechanical/L-5002",
+            "mechanical/L-5010",
+            "mechanical/L-5102",
+            "mechanical/L-5107",
+        ),
         formula=_formula,
     )
 )

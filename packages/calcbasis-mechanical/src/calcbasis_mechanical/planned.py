@@ -5031,6 +5031,18 @@ _PLANNED = (
         keywords=("FKM local stress", "notch stress fatigue", "finite element fatigue check", "pseudo-stress life curve", "stress gradient support factor", "load spectrum damage", "FKM örtliche Spannungen", "局部应力法", "有限元疲劳校核", "缺口应力疲劳", "FKM 局部应力", "应力梯度支撑系数",),
         related=("mechanical/M-1312", "mechanical/M-1314", "mechanical/M-1316", "mechanical/M-1310",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-5211",
+        name="Ground snow load, wind pressure and temperature by Canadian place (NBC 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Climatic design data of 680 places in Canada from Table C-2 of the National Building Code 2025: ground snow and rain load, hourly wind pressure, winter wind and temperature for drifts, design temperatures and rain."
+        ),
+        methods=("NBC Canada 2025 Table C-2",),
+        keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
+        related=("mechanical/L-8303", "mechanical/L-5201",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

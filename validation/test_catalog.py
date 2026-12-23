@@ -1893,6 +1893,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3302": "g-3302-c1-moment-factor",
         "mechanical/G-3402": "g-3402-aisc-tension-field-shear",
         "mechanical/G-4102": "g-4102-en-elastic-interaction",
+        "mechanical/L-5211": "l-5211-nbc-canada-climatic-data",
         "mechanical/L-8303": "l-8303-nbc-canada-static-forces",
         "mechanical/L-8304": "l-8304-as-1170-static-forces",
         "mechanical/L-4110": "l-4110-portal-frame-wind-load",

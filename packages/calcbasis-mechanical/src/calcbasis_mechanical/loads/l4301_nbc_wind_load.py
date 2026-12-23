@@ -356,7 +356,13 @@ register(
                 "Procedures, exposure, gust, topographic and pressure coefficients.",
             ),  # fmt: skip
         ),
-        related=("mechanical/L-2404", "mechanical/L-4005", "mechanical/L-4303", "mechanical/L-3005"),
+        related=(
+            "mechanical/L-5211",
+            "mechanical/L-2404",
+            "mechanical/L-4005",
+            "mechanical/L-4303",
+            "mechanical/L-3005",
+        ),
         formula=_formula,
     )
 )

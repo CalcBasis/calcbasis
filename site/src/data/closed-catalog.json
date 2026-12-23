@@ -10897,7 +10897,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "inclination",
@@ -11482,7 +11482,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "required_safety_factor",
@@ -11867,7 +11867,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "elastic_modulus",
@@ -14569,7 +14569,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "fatigue_limit",
@@ -17502,7 +17502,7 @@
             "hard_min_exclusive": true,
             "unit": "bar/(L/min)"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "end_volume",
@@ -53444,7 +53444,7 @@
           "description": "Term of the axial force.",
           "unit": "MPa",
           "symbol": "σ_N",
-          "symbol_latex": "\\sigma_{N}"
+          "symbol_latex": "\\sigma_N"
         },
         {
           "name": "bending_stress_term",
@@ -84942,7 +84942,7 @@
           "description": "Windward slope of the enclosed building.",
           "unit": "1",
           "symbol": "μ_s",
-          "symbol_latex": "\\mu_{s}"
+          "symbol_latex": "\\mu_s"
         },
         {
           "name": "drag_coefficient",
@@ -85508,7 +85508,7 @@
           "description": "Overall coefficient for the wind force on the building.",
           "unit": "1",
           "symbol": "μ_s",
-          "symbol_latex": "\\mu_{s}"
+          "symbol_latex": "\\mu_s"
         },
         {
           "name": "windward",
@@ -85869,7 +85869,7 @@
           "description": "Overall shape coefficient. stacked: of each pipe. tandem and row: of all pipes together.",
           "unit": "1",
           "symbol": "μ_s",
-          "symbol_latex": "\\mu_{s}"
+          "symbol_latex": "\\mu_s"
         },
         {
           "name": "force_per_length",
@@ -86213,7 +86213,7 @@
           "description": "Shape coefficient: of all trusses on the outline area, or of the whole tower on the net area of one face.",
           "unit": "1",
           "symbol": "μ_s",
-          "symbol_latex": "\\mu_{s}"
+          "symbol_latex": "\\mu_s"
         },
         {
           "name": "wind_force",
@@ -88600,7 +88600,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "\\mu_{s}"
+          "symbol_latex": "\\mu_s"
         },
         {
           "name": "fundamental_period",
@@ -89849,6 +89849,403 @@
               "min_air_temperature": {
                 "value": -13.0,
                 "unit": "degC",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/L-5211",
+      "name": "Ground snow load, wind pressure and temperature by Canadian place (NBC 2025)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Climatic design data of 680 places in Canada from Table C-2 of the National Building Code 2025: ground snow and rain load, hourly wind pressure, winter wind and temperature for drifts, design temperatures and rain.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "place",
+          "description": "Place and province as in Table C-2, without accents, for example Toronto (City Hall), ON or Montreal (City Hall), QC.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "100 Mile House, BC",
+            "Abbotsford, BC",
+            "Agassiz, BC",
+            "Alberni, BC",
+            "Ashcroft, BC",
+            "Bamfield, BC",
+            "Beatton River, BC",
+            "Bella Bella, BC",
+            "Bella Coola, BC",
+            "Burnaby (Simon Fraser Univ.), BC",
+            "Burns Lake, BC",
+            "Cache Creek, BC"
+          ],
+          "choices_total": 680,
+          "choices_note": "The first 12 of 680 choices. Pass the name you need: when it is not in the list, the error gives the closest names."
+        },
+        {
+          "name": "wind_return_period",
+          "description": "Return period in years for one more wind pressure, less than 50.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1",
+            "reason": "the formula of Appendix C is for return periods below 50 years"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "snow_load",
+          "description": "Ground snow load, 1 in 1000 years, for strength.",
+          "unit": "kPa",
+          "symbol": "S_s",
+          "symbol_latex": "S_s"
+        },
+        {
+          "name": "rain_load",
+          "description": "Rain load that goes with it.",
+          "unit": "kPa",
+          "symbol": "S_r",
+          "symbol_latex": "S_r"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Hourly wind velocity pressure, 1 in 500 years, for strength.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "winter_temperature",
+          "description": "Average winter temperature, for snow drifts.",
+          "unit": "degC",
+          "symbol": "T_ws",
+          "symbol_latex": "T_{ws}"
+        },
+        {
+          "name": "winter_wind_speed",
+          "description": "Average winter wind speed, for snow drifts.",
+          "unit": "m/s",
+          "symbol": "V_ws",
+          "symbol_latex": "V_{ws}"
+        },
+        {
+          "name": "snow_load_50",
+          "description": "Ground snow load, 1 in 50 years.",
+          "unit": "kPa",
+          "symbol": "S_s50",
+          "symbol_latex": "S_{s,50}"
+        },
+        {
+          "name": "rain_load_50",
+          "description": "Rain load, 1 in 50 years.",
+          "unit": "kPa",
+          "symbol": "S_r50",
+          "symbol_latex": "S_{r,50}"
+        },
+        {
+          "name": "wind_pressure_10",
+          "description": "Wind pressure, 1 in 10 years.",
+          "unit": "kPa",
+          "symbol": "q_10",
+          "symbol_latex": "q_{10}"
+        },
+        {
+          "name": "wind_pressure_50",
+          "description": "Wind pressure, 1 in 50 years.",
+          "unit": "kPa",
+          "symbol": "q_50",
+          "symbol_latex": "q_{50}"
+        },
+        {
+          "name": "wind_pressure_period",
+          "description": "Wind pressure for the return period given.",
+          "unit": "kPa",
+          "symbol": "q_n",
+          "symbol_latex": "q_n"
+        },
+        {
+          "name": "january_temperature",
+          "description": "January design temperature, 2.5 %.",
+          "unit": "degC",
+          "symbol": "T_J2.5",
+          "symbol_latex": "T_{J,2.5}"
+        },
+        {
+          "name": "january_temperature_1",
+          "description": "January design temperature, 1 %.",
+          "unit": "degC",
+          "symbol": "T_J1",
+          "symbol_latex": "T_{J,1}"
+        },
+        {
+          "name": "july_dry_temperature",
+          "description": "July dry bulb, 2.5 %, future climate.",
+          "unit": "degC",
+          "symbol": "T_dry",
+          "symbol_latex": "T_{\\text{dry}}"
+        },
+        {
+          "name": "july_wet_temperature",
+          "description": "July wet bulb, 2.5 %, future climate.",
+          "unit": "degC",
+          "symbol": "T_wet",
+          "symbol_latex": "T_{\\text{wet}}"
+        },
+        {
+          "name": "rain_15min",
+          "description": "Rain in 15 minutes, 1 in 10 years.",
+          "unit": "mm",
+          "symbol": "R_15",
+          "symbol_latex": "R_{15}"
+        },
+        {
+          "name": "rain_day",
+          "description": "Rain in one day, 1 in 50 years.",
+          "unit": "mm",
+          "symbol": "R_24",
+          "symbol_latex": "R_{24}"
+        },
+        {
+          "name": "driving_rain_pressure",
+          "description": "Driving rain wind pressure, 1 in 5 years.",
+          "unit": "Pa",
+          "symbol": "p_DR",
+          "symbol_latex": "p_{\\text{DR}}"
+        },
+        {
+          "name": "elevation",
+          "description": "Elevation of the place.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wind_speed_50",
+          "description": "Hourly wind speed, 1 in 50 years.",
+          "unit": "m/s",
+          "symbol": "V_50",
+          "symbol_latex": "V_{50}"
+        },
+        {
+          "name": "wind_speed_500",
+          "description": "Hourly wind speed, 1 in 500 years.",
+          "unit": "m/s",
+          "symbol": "V_500",
+          "symbol_latex": "V_{500}"
+        },
+        {
+          "name": "wind_speed_period",
+          "description": "Hourly wind speed for the return period given.",
+          "unit": "m/s",
+          "symbol": "V_n",
+          "symbol_latex": "V_n"
+        },
+        {
+          "name": "july_dry_observed",
+          "description": "July dry bulb, 2.5 %, observed.",
+          "unit": "degC",
+          "symbol": "T_dry,o",
+          "symbol_latex": "T_{\\text{dry},o}"
+        },
+        {
+          "name": "july_wet_observed",
+          "description": "July wet bulb, 2.5 %, observed.",
+          "unit": "degC",
+          "symbol": "T_wet,o",
+          "symbol_latex": "T_{\\text{wet},o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = (1/2)·ρ·V², ρ = 1.2929 kg/m³",
+          "latex": "q = \\tfrac{1}{2} \\rho V^2, \\quad \\rho = 1.2929\\ \\text{kg/m}^3"
+        },
+        {
+          "text": "V_n = [V_50 + 0.4565·V_10 + (V_50 - V_10)/1.1339·ln(-0.0339 / ln(1 - 1/n))] / 1.4565",
+          "latex": "V_n = \\dfrac{1}{1.4565} \\left[ V_{50} + 0.4565 V_{10} + \\dfrac{V_{50} - V_{10}}{1.1339} \\ln \\dfrac{-0.0339}{\\ln(1 - 1/n)} \\right]"
+        }
+      ],
+      "assumptions": [
+        "The wind pressure is for a height of 10 m in flat open terrain, averaged over one hour.",
+        "The values hold for the 2025 edition, where loads for strength use 1 in 500 years for wind and 1 in 1000 for snow."
+      ],
+      "limitations": [
+        "Provinces and cities can have other values in their own codes. Ask the local authority.",
+        "In the mountains the values hold for the populated valleys only, not for slopes and passes.",
+        "A place that is not in the table needs values from Environment and Climate Change Canada."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Building Code of Canada 2025, Volume 1, Division B",
+          "license_status": "method_cited",
+          "publisher": "National Research Council of Canada",
+          "section": "Appendix C, Table C-2 and Wind Effects; 1.1.3.1",
+          "note": "Table values and the return period formula. Read from the full text on Government of Canada Publications (publications.gc.ca)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8303",
+        "mechanical/L-5201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "NBC 2025 Table C-2",
+        "NBCC climatic data",
+        "ground snow load by city Canada",
+        "hourly wind pressure by city Canada",
+        "Ss Sr q50 Toronto Montreal Vancouver Calgary",
+        "1/500 wind pressure",
+        "1/1000 snow load",
+        "Canadian design temperature January July",
+        "加拿大城市雪压风压",
+        "加拿大气候设计数据",
+        "多伦多 温哥华 蒙特利尔 雪荷载 风压"
+      ],
+      "group": "load-india",
+      "slug": "l-5211-nbc-canada-climatic-data",
+      "guidance": "Use this for the ground snow load, the wind pressure and the design temperatures of a place in Canada. The values go into the snow load of mechanical/L-5207 and the wind load of mechanical/L-4301. Check with the local authority whether the province has other values. It is part of the hosted service.",
+      "updated": "2026-12-23T20:54:02+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "46957f129b8e011f",
+      "featured_case": "L-5211-H1",
+      "featured_cases": [
+        {
+          "id": "L-5211-H1",
+          "title": "Cranbrook, British Columbia",
+          "kind": "hand_calculation",
+          "source": "NBC 2025 Appendix C, Table C-2, row of the place, all 24 columns",
+          "inputs": {
+            "place": "Cranbrook, BC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "elevation": {
+                "value": 910.0,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "january_temperature": {
+                "value": -26.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "january_temperature_1": {
+                "value": -28.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_dry_observed": {
+                "value": 32.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_wet_observed": {
+                "value": 18.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_dry_temperature": {
+                "value": 37.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_wet_temperature": {
+                "value": 22.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "rain_15min": {
+                "value": 15.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "rain_day": {
+                "value": 75.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "driving_rain_pressure": {
+                "value": 120.0,
+                "unit": "Pa",
+                "rel_tol": 1e-06
+              },
+              "snow_load_50": {
+                "value": 3.0,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "rain_load_50": {
+                "value": 0.2,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "snow_load": {
+                "value": 4.4,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "rain_load": {
+                "value": 0.3,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "wind_pressure_10": {
+                "value": 0.26,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "wind_pressure_50": {
+                "value": 0.35,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "wind_pressure": {
+                "value": 0.53,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "winter_temperature": {
+                "value": -7.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "winter_wind_speed": {
+                "value": 1.6,
+                "unit": "m/s",
                 "rel_tol": 1e-06
               }
             }
@@ -99083,7 +99480,7 @@
       "group": "load-india",
       "slug": "l-8303-nbc-canada-static-forces",
       "guidance": "Use this for the static earthquake forces of a building in Canada. The six spectral values come from the 2025 NBC Seismic Hazard Tool for the site designation of the ground. The result gives the Seismic Category and warns where the system is not permitted, too high or needs a dynamic analysis. It is part of the hosted service.",
-      "updated": "2026-12-23T19:59:46+00:00",
+      "updated": "2026-12-23T20:02:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -107890,6 +108287,357 @@
       ]
     },
     {
+      "id": "mechanical/M-1112",
+      "name": "Friction coefficients of material pairs, dry and greasy",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Static and sliding friction coefficients of 48 material pairs, dry or with one of 23 lubricants, with the lowest and highest test value, and the friction forces that follow from a normal force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "materials",
+          "description": "The two materials.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hard_steel_on_hard_steel",
+            "mild_steel_on_mild_steel",
+            "hard_steel_on_graphite",
+            "hard_steel_on_babbitt_1",
+            "hard_steel_on_babbitt_8",
+            "hard_steel_on_babbitt_10",
+            "mild_steel_on_cadmium_silver",
+            "mild_steel_on_phosphor_bronze",
+            "mild_steel_on_copper_lead",
+            "mild_steel_on_cast_iron",
+            "mild_steel_on_lead",
+            "nickel_on_mild_steel",
+            "aluminium_on_mild_steel",
+            "magnesium_on_mild_steel",
+            "magnesium_on_magnesium",
+            "ptfe_on_ptfe",
+            "ptfe_on_steel",
+            "tungsten_carbide_on_tungsten_carbide",
+            "tungsten_carbide_on_steel",
+            "tungsten_carbide_on_copper",
+            "tungsten_carbide_on_iron",
+            "bonded_carbide_on_copper",
+            "bonded_carbide_on_iron",
+            "cadmium_on_mild_steel",
+            "copper_on_mild_steel",
+            "nickel_on_nickel",
+            "brass_on_mild_steel",
+            "brass_on_cast_iron",
+            "zinc_on_cast_iron",
+            "magnesium_on_cast_iron",
+            "copper_on_cast_iron",
+            "tin_on_cast_iron",
+            "lead_on_cast_iron",
+            "aluminium_on_aluminium",
+            "glass_on_glass",
+            "carbon_on_glass",
+            "garnet_on_mild_steel",
+            "glass_on_nickel",
+            "copper_on_glass",
+            "cast_iron_on_cast_iron",
+            "bronze_on_cast_iron",
+            "oak_on_oak_parallel",
+            "oak_on_oak_perpendicular",
+            "leather_on_oak_parallel",
+            "cast_iron_on_oak",
+            "leather_on_cast_iron",
+            "laminated_plastic_on_steel",
+            "fluted_rubber_bearing_on_steel"
+          ]
+        },
+        {
+          "name": "condition",
+          "description": "Dry and clean, or greasy.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "greasy",
+            "dry"
+          ],
+          "default": {
+            "value": "greasy",
+            "reason": "most machine parts carry some oil or grease"
+          }
+        },
+        {
+          "name": "lubricant",
+          "description": "Lubricant on the greasy surface. Left out: the range over all tested lubricants.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "oleic_acid",
+            "light_mineral_oil",
+            "castor_oil",
+            "lard_oil",
+            "spindle_oil_with_oleic_acid",
+            "medium_mineral_oil",
+            "stearic_acid",
+            "zinc_oxide_grease",
+            "graphite",
+            "turbine_oil_with_graphite",
+            "turbine_oil_with_stearic_acid",
+            "turbine_oil",
+            "olive_oil",
+            "palmitic_acid",
+            "ricinoleic_acid",
+            "dry_soap",
+            "lard",
+            "water",
+            "rape_oil",
+            "three_in_one_oil",
+            "octyl_alcohol",
+            "triolein",
+            "lauric_acid_in_paraffin_oil"
+          ]
+        },
+        {
+          "name": "normal_force",
+          "description": "Force that presses the parts together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_N",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "F_N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "static_coefficient",
+          "description": "Lowest static coefficient, for a part that must hold.",
+          "unit": "1",
+          "symbol": "μ_s",
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "highest_static",
+          "description": "Highest static coefficient, for a part that must break loose.",
+          "unit": "1",
+          "symbol": "μ_s,h",
+          "symbol_latex": "\\mu_{s,h}"
+        },
+        {
+          "name": "sliding_coefficient",
+          "description": "Lowest sliding coefficient.",
+          "unit": "1",
+          "symbol": "μ_k",
+          "symbol_latex": "\\mu_k"
+        },
+        {
+          "name": "highest_sliding",
+          "description": "Highest sliding coefficient, for the driving force.",
+          "unit": "1",
+          "symbol": "μ_k,h",
+          "symbol_latex": "\\mu_{k,h}"
+        },
+        {
+          "name": "holding_force",
+          "description": "Friction force that surely holds.",
+          "unit": "N",
+          "symbol": "F_H",
+          "symbol_latex": "F_H"
+        },
+        {
+          "name": "sliding_force",
+          "description": "Largest friction force while sliding.",
+          "unit": "N",
+          "symbol": "F_R",
+          "symbol_latex": "F_R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "friction_angle",
+          "description": "Slope at which a part can begin to slide.",
+          "unit": "deg",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "test_values",
+          "description": "Number of values in the table behind the result.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_s = lowest and μ_s,h = highest static value of the table for the pair, condition and lubricant",
+          "latex": "\\mu_s = \\min(\\mu_{s,i}), \\quad \\mu_{s,h} = \\max(\\mu_{s,i})"
+        },
+        {
+          "text": "μ_k = lowest and μ_k,h = highest sliding value of the table",
+          "latex": "\\mu_k = \\min(\\mu_{k,i}), \\quad \\mu_{k,h} = \\max(\\mu_{k,i})"
+        },
+        {
+          "text": "F_H = μ_s·F_N, F_R = μ_k,h·F_N",
+          "latex": "F_H = \\mu_s F_N, \\quad F_R = \\mu_{k,h} F_N"
+        },
+        {
+          "text": "tan ρ = μ_s",
+          "latex": "\\tan\\rho = \\mu_s"
+        }
+      ],
+      "assumptions": [
+        "Friction follows Coulomb: it does not depend on the area or the speed."
+      ],
+      "limitations": [
+        "The values come from laboratory tests of 1838 to 1951. Surface finish, pressure, speed and temperature change them. Use the lowest value where friction must hold, the highest where it must be overcome, and test where it matters.",
+        "Greasy means boundary lubrication. A full oil film has far lower friction, see mechanical/M-3301.",
+        "For bolts, clutches, brakes and shrink fits use the values of their own calculations."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Barrett, R. T.: Fastener Design Manual (NASA Reference Publication 1228)",
+          "license_status": "method_cited",
+          "publisher": "NASA, 1990",
+          "section": "Table IV, coefficients of static and sliding friction, page 16",
+          "url": "https://ntrs.nasa.gov/api/citations/19900009424/downloads/19900009424.pdf",
+          "note": "Read on 2026-12-23. NASA reprints the table from Marks' Standard Handbook for Mechanical Engineers, 8th edition, 1978. The value 0.77 for greased bronze on cast iron is above the dry value of 0.22 and looks like a misprint, so it is left out."
+        }
+      ],
+      "related": [
+        "mechanical/M-1415",
+        "mechanical/M-1416",
+        "mechanical/M-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 4,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "coefficient of friction table",
+        "static friction coefficient steel on steel",
+        "sliding friction coefficient",
+        "friction coefficient cast iron bronze",
+        "PTFE friction coefficient",
+        "greasy friction coefficient",
+        "摩擦系数表",
+        "钢对钢摩擦系数",
+        "静摩擦系数",
+        "动摩擦系数",
+        "材料副摩擦系数"
+      ],
+      "group": "machine-fatigue",
+      "slug": "m-1112-friction-coefficients",
+      "guidance": "Use this to look up a friction coefficient for two materials. Take the lowest static value where friction has to hold a part, and the highest sliding value where a drive has to overcome it. The values are laboratory values, so test the real pair where safety depends on it. It is part of the hosted service.",
+      "updated": "2026-12-23T20:13:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7a447e2a247f4ffe",
+      "featured_case": "M-1112-P1",
+      "featured_cases": [
+        {
+          "id": "M-1112-P1",
+          "title": "Mild steel on mild steel, dry",
+          "kind": "published",
+          "source": "NASA RP-1228, table IV, page 16: static 0.74, sliding 0.57.",
+          "inputs": {
+            "materials": "mild_steel_on_mild_steel",
+            "condition": "dry",
+            "normal_force": "1000 N"
+          },
+          "expect": {
+            "warnings": [
+              "dry_metal_spreads"
+            ],
+            "results": {
+              "static_coefficient": {
+                "value": 0.74,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "sliding_coefficient": {
+                "value": 0.57,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "holding_force": {
+                "value": 740.0,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "sliding_force": {
+                "value": 570.0,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "friction_angle": {
+                "value": 36.5014411,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "test_values": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "M-1112-H1",
+          "title": "Oak on oak along the grain, dry, 250 N",
+          "kind": "hand_calculation",
+          "source": "F_H = 0.62·250 = 155 N, F_R = 0.48·250 = 120 N, tan ρ = 0.62.",
+          "inputs": {
+            "materials": "oak_on_oak_parallel",
+            "condition": "dry",
+            "normal_force": "250 N"
+          },
+          "expect": {
+            "warnings": [
+              "dry_metal_spreads"
+            ],
+            "results": {
+              "holding_force": {
+                "value": 155.0,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "sliding_force": {
+                "value": 120.0,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "friction_angle": {
+                "value": 31.7989128,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/M-1116",
       "name": "Case hardening steels: core strength and heat treatment (IS 4432)",
       "version": "1.0.0",
@@ -113265,6 +114013,363 @@
               "safety": {
                 "value": 1.40046361,
                 "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/M-2017",
+      "name": "Shaft steels: strength, fatigue limit and allowable stress",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Typical tensile, yield and fatigue strength of 26 SAE carbon and alloy steels for shafts, from 1018 to 4340, and the allowable bending stress for a wanted life, fatigue factor and safety.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel",
+          "description": "SAE number and condition; tempered means quenched and tempered.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1005_cold_drawn_sheet",
+            "1005_hot_rolled_sheet",
+            "1015_normalized",
+            "1018_cold_drawn",
+            "1020_hot_rolled_plate",
+            "1022_cold_drawn",
+            "1040_cold_drawn",
+            "1040_as_forged",
+            "1045_tempered_225_hb",
+            "1045_tempered_390_hb",
+            "1045_tempered_500_hb",
+            "1045_tempered_595_hb",
+            "1050_cold_drawn",
+            "1140_cold_drawn",
+            "1144_drawn_at_temperature",
+            "1541f_tempered_forged",
+            "4130_tempered_258_hb",
+            "4130_tempered_365_hb",
+            "4140_tempered_drawn",
+            "4142_drawn_at_temperature",
+            "4142_tempered_380_hb",
+            "4142_tempered_deformed",
+            "4340_hot_rolled_annealed",
+            "4340_tempered_350_hb",
+            "4340_tempered_409_hb",
+            "5160_tempered"
+          ]
+        },
+        {
+          "name": "fatigue_factor",
+          "description": "Product of all fatigue factors of the shaft: surface, size, reliability, notch and others.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "polished specimen without a notch",
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "cycles",
+          "description": "Number of load cycles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000000000000.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1000000.0,
+            "reason": "fatigue limit",
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor of the allowable stresses.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "example of the source",
+            "unit": "1"
+          },
+          "symbol_latex": "S"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength.",
+          "unit": "MPa",
+          "symbol": "R_m",
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "unit": "MPa",
+          "symbol": "R_e",
+          "symbol_latex": "R_e"
+        },
+        {
+          "name": "hardness",
+          "description": "Brinell hardness.",
+          "unit": "1",
+          "symbol": "HB",
+          "symbol_latex": "\\mathrm{HB}"
+        },
+        {
+          "name": "specimen_fatigue_limit",
+          "description": "Fatigue limit of a polished specimen at 10^6 cycles.",
+          "unit": "MPa",
+          "symbol": "σ_f0",
+          "symbol_latex": "\\sigma_{f0}"
+        },
+        {
+          "name": "shaft_fatigue_limit",
+          "description": "Fatigue limit with the fatigue factor.",
+          "unit": "MPa",
+          "symbol": "σ_f",
+          "symbol_latex": "\\sigma_f"
+        },
+        {
+          "name": "fatigue_strength",
+          "description": "Stress amplitude for the number of cycles.",
+          "unit": "MPa",
+          "symbol": "σ_N",
+          "symbol_latex": "\\sigma_N"
+        },
+        {
+          "name": "allowable_amplitude",
+          "description": "Allowable alternating bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_a,p",
+          "symbol_latex": "\\sigma_{a,p}"
+        },
+        {
+          "name": "allowable_static",
+          "description": "Allowable steady normal stress.",
+          "unit": "MPa",
+          "symbol": "σ_p",
+          "symbol_latex": "\\sigma_p"
+        },
+        {
+          "name": "allowable_shear",
+          "description": "Allowable steady shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fatigue_coefficient",
+          "description": "Fatigue strength coefficient (true stress at one cycle).",
+          "unit": "MPa",
+          "symbol": "σ_f1",
+          "symbol_latex": "\\sigma_{f1}"
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the S-N line of the shaft.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_m, R_e, HB, σ_f1, σ_f0 from the table; without test values σ_f1 = R_m + 345 MPa, σ_f0 = min(0.5·R_m, 700 MPa)",
+          "latex": "\\sigma_{f1} = R_m + 345\\,\\mathrm{MPa}, \\quad \\sigma_{f0} = \\min(0.5 R_m, 700\\,\\mathrm{MPa})"
+        },
+        {
+          "text": "σ_f = k·σ_f0",
+          "latex": "\\sigma_f = k \\sigma_{f0}"
+        },
+        {
+          "text": "b = log(σ_f1/σ_f)/6",
+          "latex": "b = \\frac{1}{6} \\log\\frac{\\sigma_{f1}}{\\sigma_f}"
+        },
+        {
+          "text": "σ_N = σ_f1/N^b for N < 10^6, σ_N = σ_f above",
+          "latex": "\\sigma_N = \\frac{\\sigma_{f1}}{N^b} \\; (N < 10^6), \\quad \\sigma_N = \\sigma_f \\; (N \\ge 10^6)"
+        },
+        {
+          "text": "σ_a,p = min(σ_N, R_e)/S, σ_p = R_e/S, τ_p = R_e/(√3·S)",
+          "latex": "\\sigma_{a,p} = \\frac{\\min(\\sigma_N, R_e)}{S}, \\quad \\sigma_p = \\frac{R_e}{S}, \\quad \\tau_p = \\frac{R_e}{\\sqrt{3} S}"
+        }
+      ],
+      "assumptions": [
+        "The S-N line is straight in the logarithmic diagram from one cycle to 10^6 cycles, as in figure 6 of the source.",
+        "The load alternates fully, without a mean stress."
+      ],
+      "limitations": [
+        "Typical values of specimens. Strength falls with the size of the bar, most of all in quenched carbon steel.",
+        "The values are not minimum values of a standard. ASTM A29 and SAE J1397 were not read.",
+        "Between N = 10^6 and longer lives the fatigue limit is kept. In water or with fretting there is no such limit, see mechanical/M-1317."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Loewenthal, S. H.: Design of Power-Transmitting Shafts (NASA Reference Publication 1123)",
+          "license_status": "method_cited",
+          "publisher": "NASA, 1984",
+          "section": "Table II, equations 20, 27 and 30, figure 6, pages 10 and 17",
+          "url": "https://ntrs.nasa.gov/api/citations/19840018973/downloads/19840018973.pdf",
+          "note": "Read on 2026-12-23. The values are typical ones of test specimens. The steel maker has the values of a delivery."
+        }
+      ],
+      "related": [
+        "mechanical/M-1103",
+        "mechanical/M-2007",
+        "mechanical/M-2009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "shaft material properties",
+        "shaft steel strength",
+        "SAE 1045 properties",
+        "4140 fatigue limit",
+        "4340 yield strength",
+        "allowable stress shaft steel",
+        "轴的常用材料",
+        "轴的许用应力",
+        "1045 钢 强度",
+        "4140 疲劳极限",
+        "轴用钢材性能"
+      ],
+      "group": "shafts",
+      "slug": "m-2017-shaft-steels",
+      "guidance": "Use this to choose a steel for a shaft and to get a first allowable stress. Find the fatigue factor with the shaft fatigue calculations, because surface, size and notches often take away more than half of the strength of a polished specimen. Use the values of the material certificate for the final check. It is part of the hosted service.",
+      "updated": "2026-12-23T20:13:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2fcdfa99c7d9039a",
+      "featured_case": "M-2017-P1",
+      "featured_cases": [
+        {
+          "id": "M-2017-P1",
+          "title": "SAE 1045 with 225 HB and a corrected limit of 125 MPa",
+          "kind": "published",
+          "source": "NASA RP-1123, example: σ_u 724, σ_y 634, σ_f1 1227 MPa and b = 0.165 with σ_f = 125 MPa.",
+          "inputs": {
+            "steel": "1045_tempered_225_hb",
+            "fatigue_factor": 0.38699690402476783
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "tensile_strength": {
+                "value": 724.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "yield_strength": {
+                "value": 634.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "fatigue_coefficient": {
+                "value": 1227.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shaft_fatigue_limit": {
+                "value": 125.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "slope": {
+                "value": 0.165,
+                "unit": "1",
+                "rel_tol": 0.003
+              }
+            }
+          }
+        },
+        {
+          "id": "M-2017-H1",
+          "title": "SAE 4140 for 50,000 cycles",
+          "kind": "hand_calculation",
+          "source": "σ_f = 0.35·619 = 216.65 MPa, b = log(1827/216.65)/6, σ_N = 1827/50000^b, divided by 1.5.",
+          "inputs": {
+            "steel": "4140_tempered_drawn",
+            "fatigue_factor": 0.35,
+            "cycles": 50000,
+            "safety_factor": 1.5
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "slope": {
+                "value": 0.154329976,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "fatigue_strength": {
+                "value": 343.990636,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_amplitude": {
+                "value": 229.327091,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_static": {
+                "value": 643.333333,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_shear": {
+                "value": 371.428673,
+                "unit": "MPa",
                 "rel_tol": 1e-06
               }
             }
@@ -120610,7 +121715,7 @@
           "description": "Safety against slipping under torque and axial force.",
           "unit": "1",
           "symbol": "S_s",
-          "symbol_latex": "S_{s}"
+          "symbol_latex": "S_s"
         },
         {
           "name": "shaft_stress",
@@ -121980,14 +123085,14 @@
           "description": "Load capacity of the groove.",
           "unit": "kN",
           "symbol": "F_N",
-          "symbol_latex": "F_{N}"
+          "symbol_latex": "F_N"
         },
         {
           "name": "ring_capacity",
           "description": "Load capacity of the ring.",
           "unit": "kN",
           "symbol": "F_R",
-          "symbol_latex": "F_{R}"
+          "symbol_latex": "F_R"
         },
         {
           "name": "capacity",
@@ -122553,7 +123658,7 @@
           "description": "Load capacity of the groove.",
           "unit": "kN",
           "symbol": "F_N",
-          "symbol_latex": "F_{N}"
+          "symbol_latex": "F_N"
         },
         {
           "name": "ring_capacity",
@@ -130339,7 +131444,7 @@
           "description": "Friction grip over radial force and torque.",
           "unit": "1",
           "symbol": "S_s",
-          "symbol_latex": "S_{s}"
+          "symbol_latex": "S_s"
         }
       ],
       "intermediates": [
@@ -136613,7 +137718,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         }
       ],
       "outputs": [
@@ -146016,7 +147121,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "root_roughness",
@@ -158146,7 +159251,7 @@
           "description": "Travel to the shortest allowed length over the travel in use.",
           "unit": "1",
           "symbol": "S_s",
-          "symbol_latex": "S_{s}"
+          "symbol_latex": "S_s"
         },
         {
           "name": "buckling_safety",
@@ -170773,7 +171878,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{e}"
+          "symbol_latex": "R_e"
         },
         {
           "name": "tensile_strength",
@@ -186405,7 +187510,7 @@
             "reason": "no load in this direction",
             "unit": "kN"
           },
-          "symbol_latex": "F_{R}"
+          "symbol_latex": "F_R"
         },
         {
           "name": "longitudinal_moment",
@@ -194117,7 +195222,7 @@
           "description": "Factor V_I of the nozzle.",
           "unit": "1",
           "symbol": "V_n",
-          "symbol_latex": "V_{n}"
+          "symbol_latex": "V_n"
         },
         {
           "name": "factor_lambda",
@@ -203449,7 +204554,7 @@
           "description": "Full-face flange: reaction outside the bolt circle.",
           "unit": "N",
           "symbol": "F_R",
-          "symbol_latex": "F_{R}"
+          "symbol_latex": "F_R"
         },
         {
           "name": "effective_gasket_width",
