@@ -1,0 +1,214 @@
+calculation: mechanical/T-9301
+cases:
+- id: T-9301-V1
+  title: Wheat silo, bottom of the wall
+  kind: hand_calculation
+  source: Balance of 200,000 thin slices from the top down, for filling (δ = 21°, λ = 0.5) and emptying (δ = 16.8°,
+    λ = 1).
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    fill_height:
+      value: 18.0
+      unit: m
+    depth:
+      value: 18.0
+      unit: m
+    bulk_density:
+      value: 800.0
+      unit: kg/m**3
+    friction_angle:
+      value: 28.0
+      unit: deg
+    material: granular
+  expect:
+    no_warnings: true
+    results:
+      vertical_pressure:
+        value: 55.1856171
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_pressure_filling:
+        value: 27.5928086
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_pressure_emptying:
+        value: 37.9366516
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_pressure:
+        value: 37.9366516
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_stress:
+        value: 11.4537504
+        unit: kPa
+        rel_tol: 1.0e-06
+      wall_load:
+        value: 154.918663
+        unit: kN/m
+        rel_tol: 1.0e-06
+      hoop_force:
+        value: 113.809955
+        unit: kN/m
+        rel_tol: 1.0e-06
+      floor_load:
+        value: 1560.33656
+        unit: kN
+        rel_tol: 1.0e-06
+      content_weight:
+        value: 3992.78155
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-9301-X1
+  title: Weight of the content
+  kind: cross_check
+  source: While filling, floor load and wall friction carry the whole weight. The friction comes from the slice
+    balance.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    fill_height:
+      value: 18.0
+      unit: m
+    depth:
+      value: 18.0
+      unit: m
+    bulk_density:
+      value: 800.0
+      unit: kg/m**3
+    friction_angle:
+      value: 28.0
+      unit: deg
+    material: granular
+  expect:
+    no_warnings: true
+    results:
+      floor_load:
+        value: 1560.33656
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-9301-V2
+  title: Powder at half the height
+  kind: hand_calculation
+  source: δ = φ, λ = 0.5 and 0.7, by the balance of slices.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    fill_height:
+      value: 18.0
+      unit: m
+    depth:
+      value: 9.0
+      unit: m
+    bulk_density:
+      value: 600.0
+      unit: kg/m**3
+    friction_angle:
+      value: 28.0
+      unit: deg
+    material: powder
+  expect:
+    no_warnings: true
+    results:
+      vertical_pressure:
+        value: 26.463127
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_pressure:
+        value: 14.8200371
+        unit: kPa
+        rel_tol: 1.0e-06
+      wall_load:
+        value: 47.6766427
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: T-9301-V3
+  title: Great depth
+  kind: hand_calculation
+  source: Far below the surface the pressure ends at W·R/tan δ.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    fill_height:
+      value: 300.0
+      unit: m
+    depth:
+      value: 300.0
+      unit: m
+    bulk_density:
+      value: 800.0
+      unit: kg/m**3
+    friction_angle:
+      value: 28.0
+      unit: deg
+    material: wheat_flour
+  expect:
+    no_warnings: true
+    results:
+      side_pressure:
+        value: 30.656636
+        unit: kPa
+        rel_tol: 1.0e-06
+      friction_stress:
+        value: 11.76798
+        unit: kPa
+        rel_tol: 1.0e-06
+      vertical_pressure:
+        value: 61.313272
+        unit: kPa
+        rel_tol: 0.0001
+- id: T-9301-B1
+  title: Height of twice the diameter
+  kind: boundary
+  source: 'h/D = 2: the bottom carries the whole weight.'
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    fill_height:
+      value: 12.0
+      unit: m
+    depth:
+      value: 12.0
+      unit: m
+    bulk_density:
+      value: 800.0
+      unit: kg/m**3
+    friction_angle:
+      value: 28.0
+      unit: deg
+    material: granular
+  expect:
+    no_warnings: true
+    results:
+      floor_load:
+        value: 2661.85437
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-9301-R1
+  title: Point below the wall
+  kind: reject
+  source: 20 m in a silo of 18 m.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    fill_height:
+      value: 18.0
+      unit: m
+    depth:
+      value: 20.0
+      unit: m
+    bulk_density:
+      value: 800.0
+      unit: kg/m**3
+    friction_angle:
+      value: 28.0
+      unit: deg
+    material: granular
+  expect_error: invalid_value

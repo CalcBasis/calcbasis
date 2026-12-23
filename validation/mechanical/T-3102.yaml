@@ -1,0 +1,185 @@
+calculation: mechanical/T-3102
+cases:
+- id: T-3102-V1
+  title: Wind on a tank of 30 m
+  kind: hand_calculation
+  source: M/(π·D²/4) = 9.90 kN/m from the moment.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_width:
+      value: 640.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    overturning_moment:
+      value: 7000.0
+      unit: kN*m
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment_line_load:
+        value: 9.90297424
+        unit: kN/m
+        rel_tol: 1.0e-06
+      steady_pressure:
+        value: 159.389702
+        unit: kPa
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 174.863099
+        unit: kPa
+        rel_tol: 1.0e-06
+      fill_pressure:
+        value: 159.652262
+        unit: kPa
+        rel_tol: 1.0e-06
+      smallest_pressure:
+        value: 75.2697548
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.4315496
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-3102-X1
+  title: Moment on a ring section
+  kind: cross_check
+  source: M·y/I of the real ring from 29.36 to 30.64 m in diameter, at its middle line.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_width:
+      value: 640.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    overturning_moment:
+      value: 7000.0
+      unit: kN*m
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment_line_load:
+        value: 9.89846933
+        unit: kN/m
+        rel_tol: 0.001
+- id: T-3102-B1
+  title: Width that just fits
+  kind: boundary
+  source: With this width the wall uses 150 kPa in full, and the fill presses with 159.7 kPa.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_width:
+      value: 939.610134306
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    overturning_moment:
+      value: 7000.0
+      unit: kN*m
+    allowable_pressure:
+      value: 150.0
+      unit: kPa
+  expect:
+    warnings:
+    - ground_overloaded
+    results:
+      wall_pressure:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      needed_width:
+        value: 939.610134
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-3102-B2
+  title: Large moment lifts the wall
+  kind: boundary
+  source: '100 MN·m: 141 kN/m against 40.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_width:
+      value: 640.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    overturning_moment:
+      value: 100000.0
+      unit: kN*m
+    allowable_pressure:
+      value: 400.0
+      unit: kPa
+  expect:
+    warnings:
+    - wall_lifts
+    results:
+      smallest_pressure:
+        value: -130.30538
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-3102-R1
+  title: Pressure without a unit
+  kind: reject
+  source: 200 could be kPa or psf.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_load:
+      value: 40.0
+      unit: kN/m
+    liquid_level:
+      value: 14.0
+      unit: m
+    wall_width:
+      value: 640.0
+      unit: mm
+    wall_height:
+      value: 1.2
+      unit: m
+    overturning_moment:
+      value: 7000.0
+      unit: kN*m
+    allowable_pressure: 200.0
+  expect_error: missing_unit
