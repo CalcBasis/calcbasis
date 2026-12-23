@@ -4239,6 +4239,114 @@ _PLANNED = (
         keywords=("wire rope thimble", "thimble dimensions", "rope eye", "solid thimble", "reeving thimble", "IS 2315", "钢丝绳套环", "心形环", "鸡心环", "三角圈", "绳环尺寸",),
         related=("mechanical/M-6413", "mechanical/M-6405", "mechanical/M-6409",),
     ),
+    PlannedCalculation(
+        id="mechanical/T-2002",
+        name="API 650 shell thickness by the variable-design-point method",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Thickness of all courses of a large storage tank shell for the product and the water test by the variable-design-point method of API 650, with the steel saved against the 1-foot method."
+        ),
+        methods=("API 650 variable-design-point method, 5.6.4",),
+        keywords=("variable design point method", "API 650 5.6.4", "large tank shell thickness", "tank above 61 m diameter", "variable-design-point shell courses", "变设计点法", "大型储罐壁厚", "变点法罐壁", "储罐各圈壁板厚度",),
+        related=("mechanical/T-2001", "mechanical/T-1101", "mechanical/T-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-2105",
+        name="API 620 low-pressure tank wall forces and thickness",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Meridional and latitudinal unit forces at one level of a low-pressure storage tank and the thickness for them, for cylinders, spheres, cones, ellipsoids and other shapes, under pressure or vacuum (API 620, 5.10)."
+        ),
+        methods=("API 620 5.10 unit forces and thickness",),
+        keywords=("API 620 wall thickness", "meridional and latitudinal unit forces T1 T2", "low-pressure storage tank shell", "API 620 roof thickness vacuum", "ellipsoidal tank roof membrane forces", "biaxial compression tank roof", "低压储罐壁厚", "低压储罐经向力 纬向力", "API 620 罐顶厚度",),
+        related=("mechanical/T-9102", "mechanical/T-9101", "mechanical/T-2107",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-3105",
+        name="API 653 tank shell settlement: tilt and out-of-plane",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Splits the measured settlement around a tank shell into uniform settlement, tilt and out-of-plane settlement, and compares the bending of the shell with the limit of API 653, Appendix B."
+        ),
+        methods=("API 653 Appendix B shell settlement",),
+        keywords=("API 653 Appendix B shell settlement", "out-of-plane settlement tank", "tank tilt optimum cosine curve", "differential settlement tank shell", "tank settlement survey evaluation", "储罐不均匀沉降", "罐壁平面外沉降", "储罐整体倾斜", "在役储罐沉降评定",),
+        related=("mechanical/T-3106", "mechanical/T-3103", "mechanical/T-7010",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-3106",
+        name="API 653 tank bottom: edge settlement and bulges",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable edge settlement of a tank bottom next to the shell, with the direction of the lap welds, and allowable depth of a hollow or bulge in the bottom, by API 653, Appendix B."
+        ),
+        methods=("API 653 Appendix B bottom settlement",),
+        keywords=("API 653 edge settlement", "tank bottom bulge limit", "Figure B-10 edge settlement lap weld", "tank bottom depression depth", "bottom settlement near shell", "罐底边缘沉降", "罐底鼓包", "罐底凹陷允许深度", "在役罐底沉降评定",),
+        related=("mechanical/T-3105", "mechanical/T-7005", "mechanical/T-3001",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-5202",
+        name="API 650 Appendix V stiffening rings: number and spacing",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "How many stiffening rings a storage tank shell needs under vacuum and wind, and how far below the top each ring sits when the courses have different thicknesses."
+        ),
+        methods=("API 650 Appendix V, V.8.2.1",),
+        keywords=("tank shell stiffener rings vacuum", "API 650 V.8.2.1", "intermediate stiffener spacing external pressure", "transformed shell stiffeners", "vacuum ring spacing tank", "储罐外压加强圈数量", "负压储罐加强圈间距", "罐壁抗真空加强圈",),
+        related=("mechanical/T-5206", "mechanical/T-5203", "mechanical/T-5201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-5203",
+        name="API 650 Appendix V stiffening rings: size and weld",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Moment of inertia, area and weld load of a stiffening ring on a storage tank shell under vacuum, for rings between the ends and for the rings at the roof and at the bottom."
+        ),
+        methods=("API 650 Appendix V, V.8.2.2 to V.8.2.4",),
+        keywords=("API 650 V.8.2.2 ring moment of inertia", "tank vacuum stiffener size", "end stiffener tank external pressure", "stiffener attachment weld V.8.2.4", "ring area tank shell vacuum", "外压加强圈惯性矩", "罐壁加强圈截面积", "负压储罐加强圈尺寸",),
+        related=("mechanical/T-5202", "mechanical/T-5204", "mechanical/T-5004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-6012",
+        name="API 650 Appendix E complete earthquake check of a tank",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete earthquake check of a welded storage tank from ground motion and geometry in one run: accelerations, base shear and moment, hoop stress in all courses, uplift or anchors, shell compression, sliding and freeboard."
+        ),
+        methods=("API 650 Appendix E, complete check",),
+        keywords=("API 650 Appendix E complete check", "tank seismic design all in one", "storage tank earthquake design", "tank seismic verification courses anchors freeboard", "储罐抗震完整校核", "储罐抗震一次算完", "API 650 附录 E 抗震", "储罐地震验算",),
+        related=("mechanical/T-6004", "mechanical/T-6006", "mechanical/T-6005",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-9101",
+        name="API 620 compression ring at roof or bottom",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Ring force, needed steel area and needed width at the corner between a conical or spherical roof or bottom and the cylindrical wall of a low-pressure storage tank, by API 620, 5.12."
+        ),
+        methods=("API 620 5.12 compression-ring region",),
+        keywords=("API 620 compression ring", "compression-ring region roof to shell", "low-pressure tank roof corner area", "API 620 5.12.4 circumferential force Q", "dome roof tank compression bar", "低压储罐抗压环", "API 620 抗压环面积", "低压储罐罐顶连接处加强",),
+        related=("mechanical/T-2105", "mechanical/T-4003", "mechanical/T-9102",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-9302",
+        name="EN 1991-4 silo discharge: patch load and eccentric outlet",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Uneven pressure on the wall of a slender circular metal silo during discharge by EN 1991-4: patch load, the uniform increase that can replace it, and the pressures of an eccentric flow channel."
+        ),
+        methods=("EN 1991-4 5.2.2 to 5.2.4",),
+        keywords=("EN 1991-4 patch load", "eccentric discharge silo", "silo flow channel pressure", "silo outlet eccentricity", "discharge factor silo wall", "筒仓偏心卸料", "料仓局部附加压力", "筒仓卸料超压系数",),
+        related=("mechanical/L-1304", "mechanical/T-9301", "mechanical/T-9303",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
