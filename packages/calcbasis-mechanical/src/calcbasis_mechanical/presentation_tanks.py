@@ -9,8 +9,8 @@ TANK_GROUPS = {
         "name": "Tank capacity, volume and mass",
         "name_zh": "储罐容积与重量",
         "description": (
-            "Diameter and height for a capacity, working volume, alarm and fill levels, volume of roofs and "
-            "bottoms, mass of steel and liquid, and pressure on the ground."
+            "Diameter and height for a capacity, volume at a gauged level, working volume, alarm and fill "
+            "levels, volume of roofs and bottoms, mass of steel and liquid, and pressure on the ground."
         ),
     },
     "tank-shells": {
@@ -18,8 +18,9 @@ TANK_GROUPS = {
         "name_zh": "罐壁",
         "description": (
             "Allowable stresses also for hot tanks, course thickness by the 1-foot method, for small tanks "
-            "and with gas pressure, stainless steel, smallest plates, highest liquid level, stress in the "
-            "water test, movement of the loaded wall, openings, and allowable compression by API 620."
+            "and with gas pressure, stainless steel, smallest plates, plate layout and weld length, highest "
+            "liquid level, stress in the water test, movement of the loaded wall, openings, and allowable "
+            "compression by API 620."
         ),
     },
     "tank-bottoms": {
@@ -30,13 +31,21 @@ TANK_GROUPS = {
             "settlement in the water test."
         ),
     },
+    "tank-foundations": {
+        "name": "Tank foundations",
+        "name_zh": "储罐基础",
+        "description": (
+            "Width and hoop steel of a concrete ringwall, pressure on the ground, level tolerances of a new "
+            "foundation, and its weight against the uplift of the anchors."
+        ),
+    },
     "tank-roofs": {
         "name": "Tank roofs",
         "name_zh": "罐顶",
         "description": (
-            "Plate thickness of self-supporting cone, dome and umbrella roofs, rafters, girders and columns "
-            "of supported roofs, the compression ring at the edge, frangible joints, and the internal "
-            "pressure that roof and weight allow."
+            "Roof loads and their combinations, plate thickness of self-supporting cone, dome and umbrella "
+            "roofs, rafters, girders and columns of supported roofs, the compression ring at the edge, "
+            "frangible joints, and the internal pressure that roof and weight allow."
         ),
     },
     "tank-floating-roofs": {
@@ -51,9 +60,9 @@ TANK_GROUPS = {
         "name": "Wind and anchorage of tanks",
         "name_zh": "储罐抗风与锚固",
         "description": (
-            "Top and intermediate wind girders and their section modulus, buckling of the empty shell, "
-            "overturning and sliding of tanks without anchors, and the anchor bolts for pressure, wind and "
-            "earthquake."
+            "Top and intermediate wind girders, their section modulus, supports and use as a walkway, "
+            "buckling of the empty shell, overturning and sliding of tanks without anchors, and the anchor "
+            "bolts for pressure, wind and earthquake."
         ),
     },
     "tank-vacuum": {
@@ -81,6 +90,11 @@ TANK_GROUPS = {
             "liquid level, inspection intervals, brittle fracture, water test after repairs, hot taps and "
             "shape tolerances, by API 653."
         ),
+    },
+    "silos": {
+        "name": "Silos and bins",
+        "name_zh": "筒仓与料仓",
+        "description": ("Pressure of grain and powder on the walls and floor of a silo, for filling and emptying."),
     },
 }
 
@@ -117,6 +131,23 @@ TANKS = {
             r"V_w = \frac{\pi}{4} D^2 (H_n - H_l), \quad V_f = \frac{\pi}{4} D^2 (H_o - H_n)",
         ],
     },
+    "mechanical/T-1003": {
+        "group": "tank-geometry",
+        "slug": "t-1003-volume-at-level",
+        "featured_case": "T-1003-V1",
+        "guidance": (
+            "Use this to turn a gauged level into a volume, or to make a first strapping table for a new "
+            "tank. Work through a few levels and you see how much one millimetre is worth. The full shell "
+            "bulges, so a large tank holds a little more than its plain cylinder. For trade the tank must "
+            "still be calibrated by measurement."
+        ),
+        "formulas_latex": [
+            r"V_0 = \frac{\pi}{4} D^2 h, \quad V_b = \pm \frac{\pi}{4} D^2 \, \frac{s D / 2}{3} \quad (+ \text{ for a centre that lies lower})",
+            r"V_p = \frac{2 \pi \rho g R^3}{E} \sum_i \int \frac{h - z}{t_i} \, dz, \quad R = \frac{D}{2}, \quad \rho = 1000 \, G",
+            r"V_T = 2 \alpha \, \Delta T \, (V_0 + V_b), \quad V_r = \frac{m_r}{\rho}",
+            r"V = V_0 + V_b + V_p + V_T - V_r, \quad v_1 = \frac{\pi}{4} D^2 (1 + 2 \alpha \, \Delta T) \cdot 1 \text{ mm}, \quad m = \rho V",
+        ],
+    },
     "mechanical/T-1004": {
         "group": "tank-geometry",
         "slug": "t-1004-roof-bottom-volume",
@@ -132,6 +163,21 @@ TANKS = {
             r"\text{dome: } V = \frac{\pi h^2 (3 R - h)}{3}, \quad A_s = 2 \pi R h, \quad R = \frac{D^2 / 4 + h^2}{2 h}, \quad \tan \frac{\theta}{2} = \frac{2 h}{D}",
             r"\text{dome: } z_c = \frac{3 (2 R - h)^2}{4 (3 R - h)} - (R - h)",
             r"\text{single slope: } V = \frac{A h}{2}, \quad A_s = \frac{A}{\cos \theta}, \quad \tan \theta = \frac{h}{D}, \quad z_c = \frac{5 h}{16}",
+        ],
+    },
+    "mechanical/T-1005": {
+        "group": "tank-shells",
+        "slug": "t-1005-shell-plate-layout",
+        "featured_case": "T-1005-V1",
+        "guidance": (
+            "Use this for a first list of plates and weld metres when you plan or price a tank. Try the plate "
+            "sizes that your mill can deliver and compare the offcut. If the closing plate is short, order "
+            "all plates of a course a little shorter and equal instead."
+        ),
+        "formulas_latex": [
+            r"n_c = \left\lceil \frac{H_s}{w_p} \right\rceil, \quad h_n = H_s - (n_c - 1) \, w_p",
+            r"U = \pi D, \quad n_p = \left\lceil \frac{U}{l_p} \right\rceil, \quad l_c = U - (n_p - 1) \, l_p, \quad l_e = \frac{U}{n_p}, \quad N = n_c n_p",
+            r"L_v = n_p H_s, \quad L_h = (n_c - 1) \, U, \quad A_s = U H_s, \quad v_c = 1 - \frac{A_s}{N w_p l_p}",
         ],
     },
     "mechanical/T-1006": {
@@ -166,6 +212,24 @@ TANKS = {
             r"S_d = \min(S_{dy}, S_{du}), \quad S_{dy} = \frac{2}{3} F_y, \quad S_{du} = \frac{2}{5} F_u",
             r"S_t = \min(S_{ty}, S_{tu}), \quad S_{ty} = \frac{3}{4} F_y, \quad S_{tu} = \frac{3}{7} F_u",
             r"G_t = \frac{S_d}{S_t}, \quad \eta = \frac{\sigma}{S_d}",
+        ],
+    },
+    "mechanical/T-1202": {
+        "group": "tank-roofs",
+        "slug": "t-1202-roof-load-combinations",
+        "featured_case": "T-1202-V2",
+        "guidance": (
+            "Use this before you design the roof, so that every later check uses the same loads. It takes the "
+            "larger of live load and snow and combines it with the vacuum. The two totals T and U go into the "
+            "roof plate and rafter checks. The net uplift tells you whether gas and wind can lift the roof."
+        ),
+        "formulas_latex": [
+            r"S_b = 0.84 \, S_g, \quad S_u = \begin{cases} S_b & \text{cone roof up to } 10^\circ \\ 1.5 \, S_b & \text{other roofs} \end{cases}",
+            r"W_u = 1.44 \text{ kPa} \left( \frac{V}{190 \text{ km/h}} \right)^2",
+            r"T = \max(D_L + X + 0.4 P_e, \; D_L + P_e + 0.4 X), \quad X = \max(L_r, S_b)",
+            r"U = \max(D_L + X + 0.4 P_e, \; D_L + P_e + 0.4 X), \quad X = \max(L_r, S_u)",
+            r"F_p = \max \left( 0.4, \frac{P_o}{P_i} \right), \quad p_u = \max(P_i, \; P_t, \; W_u + F_p P_i) - D_L \ge 0",
+            r"p_d = D_L + 0.4 P_e, \quad p_E = D_L + 0.1 S_b",
         ],
     },
     "mechanical/T-2001": {
@@ -429,6 +493,57 @@ TANKS = {
             r"L_i = \max(600 \text{ mm}, L_f), \quad L = L_i + t_s + a",
         ],
     },
+    "mechanical/T-3101": {
+        "group": "tank-foundations",
+        "slug": "t-3101-ringwall-foundation",
+        "featured_case": "T-3101-V2",
+        "guidance": (
+            "Use this for a first size of the concrete ring under the shell. If the wall presses harder on "
+            "the ground than the fill next to it, the edge of the tank sinks more than the middle. The width "
+            "for equal pressure avoids this. The fill pushes the ring outwards like water in a barrel, and "
+            "the hoop bars hold it."
+        ),
+        "formulas_latex": [
+            r"b_0 = \frac{w}{\gamma_L H / 2 - (\gamma_c - \gamma_s) h_w}, \quad \gamma = \rho g, \quad \rho_L = 1000 \, G, \quad b_u = b \text{ or } \max(b_0, 300 \text{ mm})",
+            r"F_s = K \left( \gamma_L H h_w + \frac{\gamma_s h_w^2}{2} \right), \quad T_h = \frac{F_s D}{2}",
+            r"A_T = \frac{T_h}{f_s}, \quad A_{min} = 0.0025 \, b_u h_w, \quad A_h = \max(A_T, A_{min}), \quad A_v = 0.0015 \, b_u \cdot 1 \text{ m}",
+            r"p_w = \frac{w}{b_u} + \frac{\gamma_L H}{2} + \gamma_c h_w, \quad p_f = \gamma_L H + \gamma_s h_w",
+        ],
+    },
+    "mechanical/T-3102": {
+        "group": "tank-foundations",
+        "slug": "t-3102-foundation-ground-pressure",
+        "featured_case": "T-3102-V1",
+        "guidance": (
+            "Use this when you have the soil report and a first size of the ringwall. Check the full tank "
+            "with wind for the largest pressure and the empty tank for the smallest. Run it again with the "
+            "water test, since water is often heavier than the product. A large tank presses mostly through "
+            "its fill, which no wider wall can change."
+        ),
+        "formulas_latex": [
+            r"w_M = \frac{4 M}{\pi D^2}",
+            r"p_w = \frac{w}{b} + \gamma_c h_w + \frac{\gamma_L H}{2}, \quad p_{max} = p_w + \frac{w_M}{b}, \quad \gamma = \rho g, \quad \rho_L = 1000 \, G",
+            r"p_{min} = \frac{w}{b} + \gamma_c h_w - \frac{w_M}{b}, \quad p_f = \gamma_L H + \gamma_s h_w",
+            r"\eta = \frac{\max(p_{max}, p_f)}{q_a}, \quad b_{req} = \frac{w + w_M}{q_a - \gamma_L H / 2 - \gamma_c h_w}",
+        ],
+    },
+    "mechanical/T-3103": {
+        "group": "tank-foundations",
+        "slug": "t-3103-foundation-tolerances",
+        "featured_case": "T-3103-V1",
+        "guidance": (
+            "Use this when the surveyor has measured the top of a new foundation. Do it before the first "
+            "plates are laid, because an uneven ring makes the shell oval and a floating roof can then jam. "
+            "Type the heights in order around the tank. For a sloping foundation add the height from the "
+            "drawing at each point."
+        ),
+        "formulas_latex": [
+            r"e_i = z_i - z_{0i}, \quad z_m = \frac{1}{n} \sum e_i, \quad s_p = \frac{\pi D}{n}",
+            r"\Delta_1 = \max |e_j - e_i| \text{ for points at most } 9 \text{ m apart } (3 \text{ m without ringwall}), \quad \Delta_{1a} = 3 \text{ mm}",
+            r"\Delta_2 = \max |e_i - z_m|, \quad \Delta_{2a} = 6 \text{ mm } (13 \text{ mm without ringwall})",
+            r"\eta = \max \left( \frac{\Delta_1}{\Delta_{1a}}, \frac{\Delta_2}{\Delta_{2a}} \right)",
+        ],
+    },
     "mechanical/T-3104": {
         "group": "tank-bottoms",
         "slug": "t-3104-water-test-filling",
@@ -444,6 +559,23 @@ TANKS = {
             r"T_f = \sum \frac{\Delta h_i}{\min(v_i, Q / A)}, \quad T = T_f + T_h, \quad A = \frac{\pi}{4} D^2, \quad V = A H_t",
             r"n = \max \left( 8, \left\lceil \frac{\pi D}{10 \text{ m}} \right\rceil \right), \quad s_n = \frac{\pi D}{n}, \quad n_d = \max \left( 4, \left\lceil \frac{\pi D}{20 \text{ m}} \right\rceil \right)",
             r"\Delta s_a = 13 \text{ mm} \cdot \frac{s_n}{10 \text{ m}}, \quad \eta = \max \left( \frac{\Delta s}{\Delta s_a}, \frac{s}{50 \text{ mm}} \right)",
+        ],
+    },
+    "mechanical/T-3107": {
+        "group": "tank-foundations",
+        "slug": "t-3107-foundation-uplift",
+        "featured_case": "T-3107-V2",
+        "guidance": (
+            "Use this for a tank that is held down with anchors. The anchors only pass the uplift on, so "
+            "something heavy has to hang on them. That is the ringwall, its footing and the soil on top. "
+            "Check it with ground water if the site can flood, because concrete and soil then weigh much "
+            "less."
+        ),
+        "formulas_latex": [
+            r"W_c = \pi D \, (b h_w + b_f h_f) (\rho_c - \rho_w) \, g",
+            r"W_s = \pi D \, (b_f - b) \, h_s \, (\rho_s - \rho_w) \, g, \quad \rho_w = \begin{cases} 1000 \text{ kg/m}^3 & \text{ground water} \\ 0 & \text{dry} \end{cases}",
+            r"W_f = W_c + W_s, \quad W_{req} = S U, \quad \eta = \frac{W_{req}}{W_f}, \quad \Delta W = W_{req} - W_f \ge 0",
+            r"u = \frac{U}{\pi D}, \quad P_p = A_b F_y",
         ],
     },
     "mechanical/T-4001": {
@@ -786,6 +918,21 @@ TANKS = {
             r"Z = \frac{I}{\max(x_c, x_o - x_c)}",
             r"x_o = \begin{cases} t + b & \text{one angle, curb angle, formed plate} \\ t + 2 b & \text{two angles} \\ \max(t, t_r) + b - t_r & \text{top angle} \end{cases}",
             r"\eta = \frac{Z_{req}}{Z}",
+        ],
+    },
+    "mechanical/T-5007": {
+        "group": "tank-wind",
+        "slug": "t-5007-girder-walkway",
+        "featured_case": "T-5007-V1",
+        "guidance": (
+            "Use this after the size of the wind girder is known. A wide thin ring sags under its own weight "
+            "and under people, so it needs brackets below. On an open tank people often walk on this ring to "
+            "reach the gauge or the ladder. Then it needs enough free width, also beside pipes and ladders."
+        ),
+        "formulas_latex": [
+            r"\lambda_w = \frac{b_w}{t_w}, \quad \text{supports needed for } \lambda_w > 16, \quad t_0 = \frac{b_w}{16}",
+            r"s_{max} = 24 \, b_f, \quad n = \left\lceil \frac{\pi D}{s_{max}} \right\rceil, \quad s = \frac{\pi D}{n}",
+            r"b_n = b_w - b_0 \ge 710 \text{ mm}, \quad b_c \ge 610 \text{ mm}, \quad h_g = 1100 \text{ mm}",
         ],
     },
     "mechanical/T-5101": {
@@ -1316,6 +1463,25 @@ TANKS = {
             r"S_{ca} = \min(S_{cs}, \; M(N) \cdot 15\,000 \text{ psi}), \quad S_{ta} = \min(N(M), E) \, S_{ts}",
         ],
     },
+    "mechanical/T-9301": {
+        "group": "silos",
+        "slug": "t-9301-janssen-silo-pressure",
+        "featured_case": "T-9301-V1",
+        "guidance": (
+            "Use this for round steel silos with grain, plastic pellets or powder. The material hangs partly "
+            "on the wall by friction, so the side pressure stops growing with depth. While the silo empties, "
+            "the wall gets more side pressure than while it fills. The friction also pushes the wall down, so "
+            "check it against buckling."
+        ),
+        "formulas_latex": [
+            r"R = \frac{D}{4}, \quad \mu = \tan \delta, \quad \frac{\delta}{\varphi} = 0.75 \,|\, 0.6 \text{ granular}, \; 1 \,|\, 1 \text{ powder}, \; 0.75 \,|\, 0.75 \text{ flour}, \quad \lambda = 0.5 \,|\, 1.0 \text{ granular}, \; 0.5 \,|\, 0.7 \text{ others} \quad (\text{filling} \,|\, \text{emptying})",
+            r"Z_{0f} = \frac{R}{\mu_f \lambda_f}, \quad Z_{0e} = \frac{R}{\mu_e \lambda_e}",
+            r"P_{h,f} = \frac{W g R}{\mu_f} \left( 1 - e^{-z / Z_{0f}} \right), \quad P_{h,e} = \frac{W g R}{\mu_e} \left( 1 - e^{-z / Z_{0e}} \right), \quad P_h = \max(P_{h,f}, P_{h,e})",
+            r"P_v = \frac{W g R}{\mu_f \lambda_f} \left( 1 - e^{-z / Z_{0f}} \right), \quad P_w = W g R \left( 1 - e^{-z / Z_0} \right)",
+            r"N_w = W g R \left[ z - Z_0 \left( 1 - e^{-z / Z_0} \right) \right], \quad N_h = \frac{P_h D}{2}",
+            r"F_b = \begin{cases} G_t & h / D \le 2 \\ P_v(h) \, \frac{\pi}{4} D^2 & h / D > 2 \end{cases}, \quad G_t = W g h \, \frac{\pi}{4} D^2",
+        ],
+    },
 }
 
 # Symbols that the automatic conversion does not set well.
@@ -1363,6 +1529,8 @@ TANK_SYMBOLS = {
     "P_WR": r"P_{WR}",
     "P_all": r"P_{all}",
     "P_fe": r"P_{fe}",
+    "P_h,e": r"P_{h,e}",
+    "P_h,f": r"P_{h,f}",
     "P_max": r"P_{max}",
     "Q_end": r"Q_{end}",
     "Q_max": r"Q_{max}",
@@ -1387,22 +1555,29 @@ TANK_SYMBOLS = {
     "W_c/W_p": r"W_c / W_p",
     "W_fd": r"W_{fd}",
     "W_i/W_p": r"W_i / W_p",
+    "W_req": r"W_{req}",
     "W_rs": r"W_{rs}",
     "X_cs": r"X_{cs}",
     "X_is": r"X_{is}",
     "Y_40": r"Y_{40}",
+    "Z_0e": r"Z_{0e}",
+    "Z_0f": r"Z_{0f}",
     "Z_61": r"Z_{61}",
     "Z_req": r"Z_{req}",
     "b_max": r"b_{max}",
+    "b_req": r"b_{req}",
     "h_0,t": r"h_{0,t}",
     "h_1,t": r"h_{1,t}",
     "h_min": r"h_{min}",
     "h_rec": r"h_{rec}",
     "h_req": r"h_{req}",
     "n_min": r"n_{min}",
+    "p_max": r"p_{max}",
+    "p_min": r"p_{min}",
     "r_min": r"r_{min}",
     "r_r/D": r"r_r / D",
     "r_ts": r"r_{ts}",
+    "s_max": r"s_{max}",
     "s_min": r"s_{min}",
     "t_1min": r"t_{1min}",
     "t_bmin": r"t_{bmin}",
@@ -1416,9 +1591,15 @@ TANK_SYMBOLS = {
     "t_smin": r"t_{smin}",
     "w_AB": r"w_{AB}",
     "w_int": r"w_{int}",
+    "z_0i": r"z_{0i}",
     "ΔA": r"\Delta A",
     "ΔH": r"\Delta H",
     "ΔT": r"\Delta T",
+    "ΔW": r"\Delta W",
+    "Δ_1": r"\Delta_1",
+    "Δ_1a": r"\Delta_{1a}",
+    "Δ_2": r"\Delta_2",
+    "Δ_2a": r"\Delta_{2a}",
     "Δh": r"\Delta h",
     "Δp_F": r"\Delta p_F",
     "Δp_V": r"\Delta p_V",
@@ -1434,10 +1615,13 @@ TANK_SYMBOLS = {
     "θ_C": r"\theta_C",
     "θ_L": r"\theta_L",
     "λ": r"\lambda",
+    "λ_w": r"\lambda_w",
     "μ": r"\mu",
     "μ_req": r"\mu_{req}",
     "ν": r"\nu",
     "ρ": r"\rho",
+    "ρ_c": r"\rho_c",
+    "ρ_s": r"\rho_s",
     "σ": r"\sigma",
     "σ_1": r"\sigma_1",
     "σ_T": r"\sigma_T",
@@ -1453,5 +1637,6 @@ TANK_SYMBOLS = {
     "σ_v": r"\sigma_v",
     "τ": r"\tau",
     "τ_25": r"\tau_{25}",
+    "φ": r"\varphi",
     "ψ": r"\psi",
 }

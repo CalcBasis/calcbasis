@@ -1,0 +1,347 @@
+calculation: mechanical/T-1003
+cases:
+- id: T-1003-V1
+  title: Water at 12 m, flat bottom
+  kind: hand_calculation
+  source: 400·π·12 m³; growth of the shell integrated numerically ring by ring.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 16.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cylinder_volume:
+        value: 15079.6447
+        unit: m**3
+        rel_tol: 1.0e-06
+      pressure_growth:
+        value: 12.5107155
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume:
+        value: 15092.1555
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume_per_millimetre:
+        value: 1256.63706
+        unit: litre
+        rel_tol: 1.0e-06
+      bottom_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+- id: T-1003-V2
+  title: Oil on a bottom with its centre up, warm shell, floating roof
+  kind: hand_calculation
+  source: 'Slope 1:100, shell 25 K warmer, roof of 85 t in oil of 0.85: 100 m³ pushed aside.'
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_level:
+      value: 9.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 16.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    specific_gravity: 0.85
+    bottom_shape: up
+    bottom_slope: 0.01
+    roof_mass:
+      value: 85.0
+      unit: t
+    temperature_difference:
+      value: 25.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      bottom_volume:
+        value: -83.7758041
+        unit: m**3
+        rel_tol: 1.0e-06
+      thermal_growth:
+        value: 6.73557465
+        unit: m**3
+        rel_tol: 1.0e-06
+      roof_displacement:
+        value: 100.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      pressure_growth:
+        value: 5.29191436
+        unit: m**3
+        rel_tol: 1.0e-06
+      volume:
+        value: 11137.9852
+        unit: m**3
+        rel_tol: 1.0e-06
+      liquid_mass:
+        value: 9467.28745
+        unit: t
+        rel_tol: 1.0e-06
+- id: T-1003-X1
+  title: 'One thickness: closed formula'
+  kind: cross_check
+  source: With one thickness the growth is π·ρ·g·R³·h²/(E·t).
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_level:
+      value: 12.0
+      unit: m
+    courses:
+    - height:
+        value: 14.4
+        unit: m
+      thickness:
+        value: 16.0
+        unit: mm
+    bottom_shape: down
+    bottom_slope: 0.01
+  expect:
+    no_warnings: true
+    results:
+      pressure_growth:
+        value: 11.0910599
+        unit: m**3
+        rel_tol: 1.0e-06
+      bottom_volume:
+        value: 83.7758041
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1003-B1
+  title: Full to the top
+  kind: boundary
+  source: Level equal to the height of the shell.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_level:
+      value: 14.4
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 16.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cylinder_volume:
+        value: 18095.5737
+        unit: m**3
+        rel_tol: 1.0e-06
+      pressure_growth:
+        value: 19.5301241
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1003-R1
+  title: Level above the shell
+  kind: reject
+  source: 15 m in a shell of 14.4 m.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 16.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+  expect_error: invalid_value
+- id: T-1003-R2
+  title: Bottom not covered
+  kind: reject
+  source: The centre is 0.2 m high, the level only 0.15 m.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    liquid_level:
+      value: 0.15
+      unit: m
+    courses:
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 20.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 16.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 12.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 9.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    - height:
+        value: 2.4
+        unit: m
+      thickness:
+        value: 8.0
+        unit: mm
+    bottom_shape: up
+    bottom_slope: 0.01
+  expect_error: out_of_scope
