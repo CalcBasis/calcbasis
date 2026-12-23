@@ -74,6 +74,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F: 'F', V: 'R_1', L: 'P', t1: 't_1', tS: 't_S', A: 'A' },
     caption: 'The vapour takes the water away and the solids stay behind. As the liquor thickens it boils hotter and the evaporation slows down.',
   },
+  'mechanical/D-2008': {
+    figure: 'evaporation-pond', title: 'Pond in the sun',
+    labels: { Q1: 'Q_1', c1: 'c_1', Q2: 'Q_2', c2: 'c_2', Ew: 'E_w', Pr: 'P_r', sg: 's_g', hb: 'h_b', A: 'A' },
+    caption: 'The sun and the wind take the water. Rain and seepage work against it, and strong brine evaporates more slowly.',
+  },
+  'mechanical/D-2009': {
+    figure: 'evaporator-body', title: 'Readings of a running evaporator',
+    labels: { F: 'F', V: 'W', S: 'S', t1: 't_1', tS: 't_S', A: 'A' },
+    caption: 'The feed, the vapour and two temperatures give the heat that passes the surface, and so its coefficient.',
+  },
   'mechanical/D-2101': {
     figure: 'evaporator-train', title: 'Vapour heats the next effect',
     labels: { tS: 't_S', t1: 't_1', t2: 't_2', t3: 't_3', tC: 't_C' },
@@ -134,6 +144,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { F: 'A_s', C: 'C', L: 'm_l', V: 's_u' },
     caption: 'The antisolvent lowers the solubility and also dilutes the solution. Up to a certain amount the first effect is stronger.',
   },
+  'mechanical/D-3009': {
+    figure: 'eutectic-diagram', title: 'Cooling a melt',
+    labels: { xE: 'x_E', xL: 'x_L', xF: 'x_F' },
+    caption: 'Crystals of the pure product form while the liquor moves down the melting line. At the eutectic the rest freezes as a whole.',
+  },
   'mechanical/D-3104': {
     figure: 'growth-film', title: 'Concentration in front of a crystal',
     labels: { cb: 'c_b', ci: 'c_i', cs: 'c_s', kd: 'k_d', k1: 'k_1' },
@@ -163,6 +178,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'cake-wash', title: 'Washing on the filter',
     labels: { Rw: 'R_w', xw: 'x_w', ms: 'm_s', kr: 'k_r', xn: 'x_n' },
     caption: 'The cake keeps some liquor between the crystals. Each wash dilutes it, and what is left dries on the crystals.',
+  },
+  'mechanical/D-3309': {
+    figure: 'scraped-pipe', title: 'Double pipe with scrapers',
+    labels: { F: 'F', t1: 't_1', t2: 't_2', t3: 't_3', t4: 't_4', di: 'd_i', Lt: 'L_t', Ps: 'P_s' },
+    caption: 'The blades keep the cold wall free of crystals. Coolant runs against the slurry.',
   },
   'mechanical/D-4001': {
     figure: 'wet-surface', title: 'Wet surface in hot air',
@@ -209,6 +229,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { t2: 't_2', W2: 'W_2', tc: 't_c', t1: 't_1', W1: 'W_1', G: 'G', qe: 'q_e', mv: 'm_v', Pk: 'P_k' },
     caption: 'The cold coil dries the air, and the condenser of the same heat pump warms it again. Water leaves as liquid.',
   },
+  'mechanical/D-4110': {
+    figure: 'leaky-dryer', title: 'Where the air comes in',
+    labels: { G1: 'G_1', t1: 't_1', t0: 't_0', Gl: 'G_l', G2: 'G_2', t2: 't_2', q1: 'q_1', ql: 'q_l', mv: 'm_v' },
+    caption: 'The exhaust holds the water of the product. Its humidity tells how much air there is, and the rest leaked in.',
+  },
+  'mechanical/D-4210': {
+    figure: 'steam-tube-dryer', title: 'Drum with steam tubes',
+    labels: { F: 'F_1', mv: 'm_v', tv: 't_v', S: 'S', tS: 't_S', Lt: 'L_t', da: 'd_a' },
+    caption: 'The heat comes from the tubes, not from the air, so only a little gas has to carry the vapour away.',
+  },
   'mechanical/D-4301': {
     figure: 'tray-stack', title: 'Trays in a cabinet',
     labels: { l: 'l', z: 'z', n: 'n_t' },
@@ -224,6 +254,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Q: 'Q', t1: 't_1', W1: 'W_1', t2: 't_2', phie: 'φ_e', mg: 'm_g', Pf: 'P_f', dp: 'Δ p' },
     caption: 'Dry air enters below and leaves the layer in balance with the wet grain. The bottom dries first and the top last.',
   },
+  'mechanical/D-4503': {
+    figure: 'paddle-dryer', title: 'Bed in a heated vessel',
+    labels: { yf: 'y_f', hb: 'h_b', di: 'd_i', L: 'L', p: 'p', tW: 't_W', tv: 't_v' },
+    caption: 'Only the wall below the bed passes heat to the product. The vacuum lets the water boil at a low temperature.',
+  },
   'mechanical/D-5002': {
     figure: 'ternary-diagram', title: 'Mixture between two layers',
     labels: { F: 'F', S: 'S', M: 'M', R: 'R', E: 'E' },
@@ -238,6 +273,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'countercurrent-stages', title: 'Stages in counterflow',
     labels: { Z1: 'X_F', Z2: 'X_R', Zo: 'Y_E', Zo2: 'Y_S', N: 'N' },
     caption: 'The poorest raffinate meets the cleanest solvent, and the solvent leaves in contact with the rich feed.',
+  },
+  'mechanical/D-5108': {
+    figure: 'scrubbed-cascade', title: 'Feed in the middle',
+    labels: { S: 'S', W: 'W', mA: 'm_A', mB: 'm_B', yA: 'y_A', yB: 'y_B', f: 'f', N: 'N' },
+    caption: 'Substance A leaves with the solvent on the left. The scrub liquid takes back what the solvent has of B.',
   },
   'mechanical/D-5310': {
     figure: 'extraction-column', title: 'Extraction column',

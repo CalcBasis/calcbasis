@@ -1,0 +1,141 @@
+calculation: mechanical/D-3309
+cases:
+- id: D-3309-V1
+  title: Wax slurry
+  kind: cross_check
+  source: 27.78 + 15 + 2 kW; the surface is integrated along the counterflow.
+  inputs:
+    feed_flow: 2000 kg/h
+    specific_heat: 2500 J/(kg*K)
+    feed_temperature: 45 degC
+    end_temperature: 25 degC
+    crystal_rate: 300 kg/h
+    heat_of_crystallization: 180 kJ/kg
+    scraper_power: 2 kW
+    coolant_inlet: 10 degC
+    coolant_outlet: 20 degC
+    coefficient: 500 W/(m**2*K)
+    pipe_diameter: 150 mm
+    unit_length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      heat_duty:
+        value: 44.7777778
+        unit: kW
+        rel_tol: 1.0e-06
+      crystallization_heat:
+        value: 15.0
+        unit: kW
+        rel_tol: 1.0e-06
+      area:
+        value: 4.57472725
+        unit: m**2
+        rel_tol: 1.0e-07
+      total_length:
+        value: 9.70787274
+        unit: m
+        rel_tol: 1.0e-07
+      units:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_difference:
+        value: 19.5761519
+        unit: delta_degC
+        rel_tol: 1.0e-07
+      holding_time:
+        value: 5.14656816
+        unit: min
+        rel_tol: 1.0e-07
+      coolant_flow:
+        value: 3850.93168
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-3309-V2
+  title: Boiling refrigerant
+  kind: cross_check
+  source: Coolant at a constant 0 °C.
+  inputs:
+    feed_flow: 2000 kg/h
+    specific_heat: 2500 J/(kg*K)
+    feed_temperature: 45 degC
+    end_temperature: 25 degC
+    crystal_rate: 300 kg/h
+    heat_of_crystallization: 180 kJ/kg
+    scraper_power: 2 kW
+    coolant_inlet: 0 degC
+    coolant_outlet: 0 degC
+    coefficient: 500 W/(m**2*K)
+    pipe_diameter: 150 mm
+    unit_length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 2.63197807
+        unit: m**2
+        rel_tol: 1.0e-07
+- id: D-3309-B1
+  title: Same difference at both ends
+  kind: boundary
+  source: 'Coolant from 10 to 30 °C: 15 °C everywhere.'
+  inputs:
+    feed_flow: 2000 kg/h
+    specific_heat: 2500 J/(kg*K)
+    feed_temperature: 45 degC
+    end_temperature: 25 degC
+    crystal_rate: 300 kg/h
+    heat_of_crystallization: 180 kJ/kg
+    scraper_power: 2 kW
+    coolant_inlet: 10 degC
+    coolant_outlet: 30 degC
+    coefficient: 500 W/(m**2*K)
+    pipe_diameter: 150 mm
+    unit_length: 6 m
+  expect:
+    results:
+      mean_difference:
+        value: 15.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      area:
+        value: 5.97037037
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: D-3309-R1
+  title: Coolant hotter than the slurry
+  kind: reject
+  source: It would leave at 50 °C.
+  inputs:
+    feed_flow: 2000 kg/h
+    specific_heat: 2500 J/(kg*K)
+    feed_temperature: 45 degC
+    end_temperature: 25 degC
+    crystal_rate: 300 kg/h
+    heat_of_crystallization: 180 kJ/kg
+    scraper_power: 2 kW
+    coolant_inlet: 10 degC
+    coolant_outlet: 50 degC
+    coefficient: 500 W/(m**2*K)
+    pipe_diameter: 150 mm
+    unit_length: 6 m
+  expect_error: out_of_scope
+- id: D-3309-R2
+  title: Slurry warms up
+  kind: reject
+  source: Exchanged temperatures.
+  inputs:
+    feed_flow: 2000 kg/h
+    specific_heat: 2500 J/(kg*K)
+    feed_temperature: 45 degC
+    end_temperature: 60 degC
+    crystal_rate: 300 kg/h
+    heat_of_crystallization: 180 kJ/kg
+    scraper_power: 2 kW
+    coolant_inlet: 10 degC
+    coolant_outlet: 20 degC
+    coefficient: 500 W/(m**2*K)
+    pipe_diameter: 150 mm
+    unit_length: 6 m
+  expect_error: out_of_scope

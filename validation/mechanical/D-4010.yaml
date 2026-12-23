@@ -1,0 +1,135 @@
+calculation: mechanical/D-4010
+cases:
+- id: D-4010-V1
+  title: Diffusion in a layer three times as thick
+  kind: hand_calculation
+  source: 9 times the time, a third of the output.
+  inputs:
+    test_time: 2 hour
+    test_layer: 10 mm
+    plant_layer: 30 mm
+    regime: diffusion
+  expect:
+    no_warnings: true
+    results:
+      plant_time:
+        value: 18.0
+        unit: hour
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_for_test_time:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: D-4010-V2
+  title: Surface with faster and hotter air
+  kind: hand_calculation
+  source: Rate x 4^0.5 x 1.5 = 3 for three times the water.
+  inputs:
+    test_time: 2 hour
+    test_layer: 10 mm
+    plant_layer: 30 mm
+    regime: surface
+    test_velocity: 0.5 m/s
+    plant_velocity: 2 m/s
+    velocity_exponent: 0.5
+    test_difference: 20 delta_degC
+    plant_difference: 30 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      plant_time:
+        value: 2.0
+        unit: hour
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      layer_for_test_time:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      outside_factor:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4010-V3
+  title: Warmer material
+  kind: hand_calculation
+  source: 'Four times the diffusivity: 9/4 of the time.'
+  inputs:
+    test_time: 2 hour
+    test_layer: 10 mm
+    plant_layer: 30 mm
+    regime: diffusion
+    test_diffusivity_ratio: 0.25
+  expect:
+    no_warnings: true
+    results:
+      plant_time:
+        value: 4.5
+        unit: hour
+        rel_tol: 1.0e-06
+      layer_for_test_time:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: D-4010-B1
+  title: Plant like the test
+  kind: boundary
+  source: Same time.
+  inputs:
+    test_time: 2 hour
+    test_layer: 10 mm
+    plant_layer: 10 mm
+    regime: surface
+  expect:
+    results:
+      plant_time:
+        value: 2.0
+        unit: hour
+        rel_tol: 1.0e-06
+      output_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4010-B2
+  title: Far from the test
+  kind: boundary
+  source: Six times the layer.
+  inputs:
+    test_time: 2 hour
+    test_layer: 10 mm
+    plant_layer: 60 mm
+    regime: surface
+  expect:
+    warnings:
+    - far_from_test
+    results:
+      plant_time:
+        value: 12.0
+        unit: hour
+        rel_tol: 1.0e-06
+- id: D-4010-R1
+  title: One velocity only
+  kind: reject
+  source: The ratio cannot be formed.
+  inputs:
+    test_time: 2 hour
+    test_layer: 10 mm
+    plant_layer: 30 mm
+    regime: surface
+    plant_velocity: 2 m/s
+  expect_error: missing_input

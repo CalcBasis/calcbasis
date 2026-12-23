@@ -18,41 +18,51 @@ UNITOPS_GROUPS = {
         "name": "Evaporators",
         "name_zh": "蒸发",
         "description": (
-            "Boiling points of solutions, single effect and batch evaporators, temperatures and estimates "
-            "for several effects, flash evaporation also of condensate, forced circulation, cleaning "
-            "intervals, product losses, and the condenser with its leg and vent."
+            "Boiling points and heat of dilution of solutions, single effect and batch evaporators, their "
+            "coefficient from plant data and end point, several effects, flash evaporation, forced "
+            "circulation, cleaning, product losses, the condenser, and evaporation ponds."
         ),
     },
     "crystallization": {
         "name": "Crystallization",
         "name_zh": "结晶",
         "description": (
-            "Yield of cooling, evaporative, vacuum and antisolvent crystallization also for hydrates, "
-            "purity by recrystallization and washing, supersaturation, growth, seeding, crystal size, "
-            "circulation, purge of mother liquor, heat balance and cooling time."
+            "Solubility curve, yield of cooling, evaporative, vacuum, antisolvent and melt "
+            "crystallization also for hydrates, purity by recrystallization and washing, supersaturation, "
+            "growth, seeding, crystal size and its spread, circulation, purge, heat balance, cooling time "
+            "and scraped surface units."
         ),
     },
     "drying": {
         "name": "Drying",
         "name_zh": "干燥",
         "description": (
-            "Moisture on wet and dry basis, drying rate and time, drying by diffusion, air flow and heat "
-            "of dryers with recirculation, reheating, heat recovery or a heat pump, tray, belt, bin and "
-            "microwave dryers, dilution air for solvents, and efficiency."
+            "Moisture on wet and dry basis, drying rate and time, scale-up of tests, drying by diffusion, "
+            "air flow, heat and leak air of dryers with recirculation, reheating, heat recovery or a heat "
+            "pump, tray, belt, bin, steam tube, vacuum paddle and microwave dryers, and dilution air for "
+            "solvents."
         ),
     },
     "extraction-leaching": {
         "name": "Extraction and leaching",
         "name_zh": "萃取与浸取",
         "description": (
-            "Distribution ratio, effect of the pH also for metals, mixture point and lever rule, single "
-            "stage, crosscurrent and countercurrent liquid-liquid extraction, height of columns, solvent "
-            "loss, the leaching and washing of solids, and supercritical extraction."
+            "Distribution ratio, loading of an extractant, effect of the pH, mixture point, single stage, "
+            "crosscurrent, countercurrent and fractional liquid-liquid extraction, height of columns, "
+            "best solvent flow and its loss, the leaching and washing of solids, and supercritical "
+            "extraction."
         ),
     },
 }
 
 UNITOPS_SYMBOLS = {
+    "Δt_d": r"\Delta t_d",
+    "Δt_l": r"\Delta t_l",
+    "L_16": r"L_{16}",
+    "L_84": r"L_{84}",
+    "L_90": r"L_{90}",
+    "Fo": r"Fo",
+    "t_50": r"t_{50}",
     "Δc_m": r"\Delta c_m",
     "Δc_a": r"\Delta c_a",
     "ε_c": r"\varepsilon_c",
@@ -293,6 +303,25 @@ UNITOPS = {
             r"\Delta t_e = t_h - t_m, \quad x_h = \frac{\Delta t_m}{t_h - t_1}",
         ],
     },
+    "mechanical/D-1207": {
+        "group": "evaporators",
+        "slug": "d-1207-heat-of-dilution",
+        "featured_case": "D-1207-V1",
+        "guidance": (
+            "Use this before lye or acid is diluted or two strengths are mixed. Take the integral heats "
+            "of solution from a table for the moles of water per mole at both strengths. For the enthalpy "
+            "of moist air see mechanical/D-1001."
+        ),
+        "formulas_latex": [
+            r"n_s = \frac{1000\, m_1 x_1}{M_s}",
+            r"m_2 = \frac{m_1 x_1}{x_2}, \quad m_w = m_2 - m_1",
+            r"Q_d = \frac{n_s (H_1 - H_2)}{1000}",
+            r"\Delta t_d = \frac{1000\, Q_d}{m_2\, c_2 / 1000}",
+            r"t_m = 25 + \frac{\frac{m_1 c_1}{1000} (t_1 - 25) + 4.186\, m_w (t_w - 25)}{m_2\, c_2 / 1000} + \Delta t_d",
+            r"q_s = \frac{1000\, Q_d}{m_1 x_1}",
+            r"Q_c = \frac{m_2\, c_2}{1000} \cdot \frac{t_m - t_2}{1000}",
+        ],
+    },
     "mechanical/D-2001": {
         "group": "evaporators",
         "slug": "d-2001-single-effect-evaporator",
@@ -351,6 +380,57 @@ UNITOPS = {
             r"n_y = \frac{H_y}{t_o + t_c}",
         ],
     },
+    "mechanical/D-2008": {
+        "group": "evaporators",
+        "slug": "d-2008-evaporation-pond",
+        "featured_case": "D-2008-V1",
+        "guidance": (
+            "Use this for salt works, brine from desalination or mine water. Take the evaporation of "
+            "fresh water and the rain from the climate station, and the brine factor from local ponds. "
+            "The state of humid air is in mechanical/D-1001."
+        ),
+        "formulas_latex": [
+            r"E_n = f_b E_w - P_r",
+            r"Q_w = Q_1 \left( 1 - \frac{c_1}{c_2} \right)",
+            r"A = \frac{1000\, Q_w}{E_n}",
+            r"Q_2 = Q_1 \frac{c_1}{c_2} - \frac{s_g A}{1000}",
+            r"y_l = \frac{s_g A\, c_2}{1000\, Q_1 c_1}",
+            r"m_s = Q_2 c_2",
+            r"t_h = \frac{A\, h_b}{Q_1}",
+        ],
+    },
+    "mechanical/D-2009": {
+        "group": "evaporators",
+        "slug": "d-2009-measured-evaporator-coefficient",
+        "featured_case": "D-2009-V1",
+        "guidance": (
+            "Use this on readings of a running evaporator to see how much it has fouled. Take the boiling "
+            "temperature of the solution from mechanical/D-1204. When to clean follows from "
+            "mechanical/D-2307."
+        ),
+        "formulas_latex": [
+            r"q = \frac{F \frac{c_F}{1000} (t_1 - t_F) + W r(t_1)}{3600}",
+            r"U = \frac{1000\, q}{A (t_S - t_1)}, \quad q_A = \frac{q}{A}, \quad \Delta t = t_S - t_1",
+            r"R_f = \frac{1}{U} - \frac{1}{U_c}, \quad y_U = \frac{U}{U_c}",
+            r"y_q = 1 - \frac{3600\, q}{S r(t_S)}, \quad R_S = \frac{W}{S}",
+        ],
+    },
+    "mechanical/D-2010": {
+        "group": "evaporators",
+        "slug": "d-2010-concentration-end-point",
+        "featured_case": "D-2010-V1",
+        "guidance": (
+            "Use this for a batch that is stopped by its density or its level. Fit the density of the "
+            "solids to one measured solution. The time the batch takes is in mechanical/D-2004."
+        ),
+        "formulas_latex": [
+            r"\rho(x) = \frac{1}{x / \rho_s + (1 - x) / \rho_w}, \quad \rho_1 = \rho(x_1), \quad \rho_2 = \rho(x_2)",
+            r"m_2 = \frac{m_1 x_1}{x_2}, \quad W = m_1 - m_2",
+            r"V_1 = \frac{m_1}{\rho_1}, \quad V_2 = \frac{m_2}{\rho_2}, \quad R_V = \frac{V_2}{V_1}",
+            r"x_m = \frac{1 / \rho_w - 1 / \rho_m}{1 / \rho_w - 1 / \rho_s}",
+            r"W_l = m_1 x_1 \left( \frac{1}{x_m} - \frac{1}{x_2} \right)",
+        ],
+    },
     "mechanical/D-2101": {
         "group": "evaporators",
         "slug": "d-2101-multiple-effect-temperatures",
@@ -398,6 +478,23 @@ UNITOPS = {
             r"m_i = m_{i-1} - V_i + m_a \ \text{(without} \ m_a \ \text{in the last stage)}, \quad m_e = m_N",
             r"V_t = V_1 + \ldots + V_N, \quad y_v = \frac{V_t}{m_0 + (N - 1)\, m_a}",
             r"V_d = \frac{4.186 \left[ m_0 (t_0 - t_N) + m_a \sum_{i=1}^{N-1} (t_i - t_N) \right]}{r(t_N)}",
+        ],
+    },
+    "mechanical/D-2109": {
+        "group": "evaporators",
+        "slug": "d-2109-added-effect",
+        "featured_case": "D-2109-V1",
+        "guidance": (
+            "Use this for a first look at a rebuild. The steam falls by one part in n + 1 while each "
+            "effect gets a smaller temperature difference."
+        ),
+        "formulas_latex": [
+            r"R_1 = \frac{W}{S_1}, \quad R_2 = R_1 \frac{n + 1}{n}",
+            r"S_2 = \frac{W}{R_2}, \quad S_d = S_1 - S_2, \quad y_s = \frac{S_d}{S_1}, \quad S_y = \frac{S_d H_y}{1000}",
+            r"A_1 = \frac{1000\, S_1 r(t_S)\, n}{3600\, U (t_S - t_c - n \Delta t_l)}",
+            r"\Delta t_2 = \frac{t_S - t_c - (n + 1) \Delta t_l}{n + 1}",
+            r"A_2 = \frac{1000\, S_2 r(t_S)}{3600\, U \Delta t_2}",
+            r"R_A = \frac{(n + 1) A_2}{n A_1}",
         ],
     },
     "mechanical/D-2201": {
@@ -552,6 +649,23 @@ UNITOPS = {
             r"x_c = \frac{C}{C + L}, \quad f_W = \frac{W}{F}",
         ],
     },
+    "mechanical/D-3005": {
+        "group": "crystallization",
+        "slug": "d-3005-solubility-fit",
+        "featured_case": "D-3005-V1",
+        "guidance": (
+            "Use this to get a solubility between two measured temperatures, and its slope for cooling "
+            "crystallization (mechanical/D-3001). Use points close to the range, because the heat of "
+            "solution changes with temperature."
+        ),
+        "formulas_latex": [
+            r"B_s = \frac{\ln (s_2 / s_1)}{1 / T_1 - 1 / T_2}, \quad T = t + 273.15",
+            r"A_s = \ln s_1 + \frac{B_s}{T_1}",
+            r"\ln s = A_s - \frac{B_s}{T}",
+            r"H_s = 0.008314463\, B_s",
+            r"s_t = \frac{s B_s}{T^2}",
+        ],
+    },
     "mechanical/D-3006": {
         "group": "crystallization",
         "slug": "d-3006-solution-supersaturation",
@@ -602,6 +716,23 @@ UNITOPS = {
             r"x_p = \frac{m_A}{m_A + m_I}, \quad x_i = 10^6 (1 - x_p)",
             r"y = \frac{m_A}{m_0 (1 - z_0)}, \quad m_p = m_A + m_I",
             r"y_i = 1 - \frac{m_I}{m_0 z_0}, \quad S_t = \sum S, \quad R_p = \frac{S_t}{m_p}",
+        ],
+    },
+    "mechanical/D-3009": {
+        "group": "crystallization",
+        "slug": "d-3009-melt-crystallization-yield",
+        "featured_case": "D-3009-V1",
+        "guidance": (
+            "Use this for two components that form a simple eutectic. The greatest yield ends at the "
+            "eutectic; stop earlier so that the slurry still flows. Liquor kept on the crystals sets the "
+            "purity. For crystals from a solvent see mechanical/D-3001."
+        ),
+        "formulas_latex": [
+            r"C = F \frac{x_F - x_L}{1 - x_L}, \quad x_L \ge x_E",
+            r"y = \frac{C}{F x_F}, \quad y_E = \frac{x_F - x_E}{(1 - x_E)\, x_F}",
+            r"m_p = C (1 + k_r), \quad L = F - m_p",
+            r"x_p = \frac{1 + k_r x_L}{1 + k_r}, \quad y_p = \frac{m_p x_p}{F x_F}",
+            r"y_c = \frac{C}{F}",
         ],
     },
     "mechanical/D-3010": {
@@ -657,6 +788,22 @@ UNITOPS = {
             r"N_T = n_0\, G \tau, \quad A_T = 2\, k_a n_0 (G \tau)^3",
             r"M_T = 6\, \rho_c k_v n_0 (G \tau)^4, \quad \varphi_c = \frac{M_T}{\rho_c}",
             r"Q = \frac{P}{M_T}, \quad V = Q\, \tau",
+        ],
+    },
+    "mechanical/D-3206": {
+        "group": "crystallization",
+        "slug": "d-3206-crystal-size-spread",
+        "featured_case": "D-3206-V1",
+        "guidance": (
+            "Use this on a sieve or laser analysis to compare batches by one number. A well mixed "
+            "crystallizer without classification gives about 50 % (mechanical/D-3201)."
+        ),
+        "formulas_latex": [
+            r"C_v = \frac{L_{84} - L_{16}}{2 L_{50}}",
+            r"\sigma_g = \left( \frac{L_{84}}{L_{16}} \right)^{0.5}",
+            r"C_g = \left[ \exp (\ln^2 \sigma_g) - 1 \right]^{0.5}",
+            r"R_s = \frac{L_{84} L_{16}}{L_{50}^2}",
+            r"S_p = \frac{L_{90} - L_{10}}{L_{50}}",
         ],
     },
     "mechanical/D-3209": {
@@ -745,6 +892,24 @@ UNITOPS = {
             r"x_c = 10^6 k_r \left[ x_w + (x_0 - x_w)\, e^{-n_w R_w / k_r} \right]",
         ],
     },
+    "mechanical/D-3309": {
+        "group": "crystallization",
+        "slug": "d-3309-scraped-surface-crystallizer",
+        "featured_case": "D-3309-V1",
+        "guidance": (
+            "Use this for double pipe crystallizers for wax, fats and salts. Take the coefficient from a "
+            "unit in service with the same product, because the slurry and the scrapers set it. The "
+            "crystal rate comes from mechanical/D-3001."
+        ),
+        "formulas_latex": [
+            r"q_c = \frac{P_c r_c}{3600}, \quad q = \frac{F \frac{c_L}{1000} (t_1 - t_2)}{3600} + q_c + P_s",
+            r"\Delta t_m = \frac{(t_1 - t_4) - (t_2 - t_3)}{\ln \frac{t_1 - t_4}{t_2 - t_3}}",
+            r"A = \frac{1000\, q}{U \Delta t_m}",
+            r"L_t = \frac{1000\, A}{\pi d_i}, \quad n_u = \left\lceil \frac{L_t}{L_u} \right\rceil",
+            r"t_h = 60 \cdot \frac{\pi}{4} \left( \frac{d_i}{1000} \right)^2 \frac{L_t \rho}{F}",
+            r"G_K = \frac{3600\, q}{\frac{c_K}{1000} (t_4 - t_3)}",
+        ],
+    },
     "mechanical/D-4001": {
         "group": "drying",
         "slug": "d-4001-constant-rate-drying",
@@ -794,6 +959,23 @@ UNITOPS = {
             r"\mathrm{MR} = \sum_{k=1}^{\infty} \frac{8}{(2k - 1)^2 \pi^2}\, e^{-(2k - 1)^2 \pi^2 \mathrm{Fo} / 4} \quad \text{(slab)}",
             r"\mathrm{MR} = \sum_{k=1}^{\infty} \frac{4}{\beta_k^2}\, e^{-\beta_k^2 \mathrm{Fo}}, \quad J_0(\beta_k) = 0 \quad \text{(cylinder)}",
             r"\mathrm{MR} = \sum_{k=1}^{\infty} \frac{6}{k^2 \pi^2}\, e^{-k^2 \pi^2 \mathrm{Fo}} \quad \text{(sphere)}",
+        ],
+    },
+    "mechanical/D-4010": {
+        "group": "drying",
+        "slug": "d-4010-drying-scale-up",
+        "featured_case": "D-4010-V1",
+        "guidance": (
+            "Use this when a drying test is at hand. Choose diffusion if the test slowed down early and "
+            "did not react to more air. A second test with another layer shows which rule holds. Models "
+            "of both periods are in mechanical/D-4004 and mechanical/D-4006."
+        ),
+        "formulas_latex": [
+            r"R_t = \frac{L_2}{L_1} f_o, \quad f_o = \left( \frac{u_1}{u_2} \right)^{m_u} \frac{\Delta t_1}{\Delta t_2} \ \text{(surface)}",
+            r"R_t = \left( \frac{L_2}{L_1} \right)^2 f_o, \quad f_o = R_D \ \text{(diffusion)}",
+            r"t_2 = R_t t_1",
+            r"R_o = \frac{L_2 / L_1}{R_t}",
+            r"L_e = \frac{L_1}{f_o} \ \text{(surface)}, \quad L_e = \frac{L_1}{f_o^{0.5}} \ \text{(diffusion)}",
         ],
     },
     "mechanical/D-4101": {
@@ -910,6 +1092,41 @@ UNITOPS = {
             r"y_l = \frac{m_v (2501 + 1.86\, t_c - 4.186\, t_c)}{3600\, q_e}",
         ],
     },
+    "mechanical/D-4110": {
+        "group": "drying",
+        "slug": "d-4110-dryer-leak-air",
+        "featured_case": "D-4110-V1",
+        "guidance": (
+            "Use this on readings of a dryer that runs under suction. Measure the hot air flow at the "
+            "heater and the state of the exhaust. The efficiency that follows is in mechanical/D-4102."
+        ),
+        "formulas_latex": [
+            r"G_2 = \frac{m_v}{W_2 - W_0}, \quad G_l = G_2 - G_1, \quad y_l = \frac{G_l}{G_2}",
+            r"h(t, W) = 1.006\, t + W (2501 + 1.86\, t)",
+            r"q_1 = \frac{G_1 [h(t_1, W_0) - h(t_0, W_0)]}{3600}",
+            r"\begin{gathered} q_l = q_1 - \frac{G_2 [h(t_2, W_2) - h(t_0, W_0)] - 4.186\, m_v t_m}{3600} - q_p \\ y_q = \frac{q_l}{q_1} \end{gathered}",
+            r"q_a = \frac{G_l [h(t_2, W_0) - h(t_0, W_0)]}{3600}",
+            r"e_w = \frac{3600\, q_1}{m_v}",
+        ],
+    },
+    "mechanical/D-4210": {
+        "group": "drying",
+        "slug": "d-4210-steam-tube-dryer",
+        "featured_case": "D-4210-V1",
+        "guidance": (
+            "Use this for dryers where the heat comes through tubes with steam inside. Take the "
+            "coefficient from a test with the same product. For drying with hot air use "
+            "mechanical/D-4101."
+        ),
+        "formulas_latex": [
+            r"m_v = \frac{F_1 (x_1 - x_2)}{1 - x_2}",
+            r"q_h = \frac{F_1 \left[ (1 - x_1) \frac{c_s}{1000} + 4.186\, x_1 \right] (t_v - t_F)}{3600}",
+            r"q = \left[ q_h + \frac{m_v r(t_v)}{3600} \right] (1 + y_q)",
+            r"A = \frac{1000 \left[ q_h + m_v r(t_v) / 3600 \right]}{U (t_S - t_v)}",
+            r"n_t = \left\lceil \frac{1000\, A}{\pi d_a L_t} \right\rceil, \quad A_g = \frac{n_t \pi d_a L_t}{1000}",
+            r"S = \frac{3600\, q}{r(t_S)}, \quad R_S = \frac{S}{m_v}, \quad R_A = \frac{m_v}{A}",
+        ],
+    },
     "mechanical/D-4301": {
         "group": "drying",
         "slug": "d-4301-tray-dryer-batch",
@@ -961,6 +1178,25 @@ UNITOPS = {
             r"t_d = \frac{m_v}{24\, G (W_2 - W_1)}",
             r"P_f = \frac{Q\, \Delta p}{3600 \cdot 1000\, \eta_f}, \quad E_f = 24\, P_f t_d, \quad e_f = \frac{E_f}{m_v}",
             r"\Delta t_f = \frac{\Delta p\, v(t_1, W_1)}{1000\, \eta_f (1.006 + 1.86\, W_1)}",
+        ],
+    },
+    "mechanical/D-4503": {
+        "group": "drying",
+        "slug": "d-4503-vacuum-paddle-dryer",
+        "featured_case": "D-4503-V1",
+        "guidance": (
+            "Use this for a horizontal vessel with a heated wall and paddles. The coefficient falls as "
+            "the product dries, so use a mean from a test. With a solvent instead of water the boiling "
+            "point and the heat differ."
+        ),
+        "formulas_latex": [
+            r"V = \frac{m_c}{\rho_b y_f}, \quad d_i = 1000 \left( \frac{4 V}{\pi R_L} \right)^{1/3}, \quad L = R_L d_i",
+            r"\frac{\theta - \sin \theta}{2 \pi} = y_f",
+            r"A = \frac{\theta}{2} \cdot \frac{d_i L}{10^6} + A_e, \quad a_v = \frac{A}{V}",
+            r"h_b = \frac{d_i}{2} \left( 1 - \cos \frac{\theta}{2} \right)",
+            r"m_v = \frac{m_c (x_1 - x_2)}{1 - x_2}",
+            r"t_d = \frac{1000\, m_v r(t_v)}{3600\, U A (t_W - t_v)}, \quad t_v = t_s(p)",
+            r"G_v = \frac{m_v}{t_d}",
         ],
     },
     "mechanical/D-4508": {
@@ -1069,6 +1305,23 @@ UNITOPS = {
             r"\beta = \frac{D}{10^{l_2}}",
         ],
     },
+    "mechanical/D-5006": {
+        "group": "extraction-leaching",
+        "slug": "d-5006-extractant-loading",
+        "featured_case": "D-5006-V1",
+        "guidance": (
+            "Use this to turn two measured points into the whole isotherm for an extractant, for instance "
+            "for copper. Stages follow by stepping on this line; with a constant ratio use "
+            "mechanical/D-5103. The effect of the pH is in mechanical/D-5005."
+        ),
+        "formulas_latex": [
+            r"\frac{X}{Y} = \frac{1}{Y_m K_L} + \frac{X}{Y_m} \ \text{through both points}",
+            r"\frac{1}{Y_m} = \frac{X_2 / Y_2 - X_1 / Y_1}{X_2 - X_1}, \quad \frac{1}{D_0} = \frac{X_1}{Y_1} - \frac{X_1}{Y_m}, \quad K_L = \frac{D_0}{Y_m}",
+            r"Y = \frac{Y_m K_L X}{1 + K_L X}",
+            r"y_L = \frac{Y}{Y_m}, \quad D = \frac{Y}{X}",
+            r"R_e = \frac{c_e M_s}{Y_m}",
+        ],
+    },
     "mechanical/D-5102": {
         "group": "extraction-leaching",
         "slug": "d-5102-crosscurrent-extraction",
@@ -1104,6 +1357,24 @@ UNITOPS = {
             r"S_{min} = \frac{F_c}{K}\, \frac{X_F - X_R}{X_F - X_0}, \quad r_S = \frac{S_c}{S_{min}}",
         ],
     },
+    "mechanical/D-5108": {
+        "group": "extraction-leaching",
+        "slug": "d-5108-fractional-extraction",
+        "featured_case": "D-5108-V1",
+        "guidance": (
+            "Use this when two solutes must be parted and one solvent alone does not do it. The solvent "
+            "and the scrub liquid run against each other and the feed enters in between. For one solute "
+            "use mechanical/D-5103."
+        ),
+        "formulas_latex": [
+            r"E_A = K_A \frac{S}{W}, \quad E_B = K_B \frac{S}{W}",
+            r"\begin{gathered} y(E) = \frac{E^{N + 1} - E^f}{E^{N + 1} - 1} \\ y = \frac{N + 1 - f}{N + 1} \ \text{for} \ E = 1 \end{gathered}",
+            r"y_A = y(E_A), \quad y_B = 1 - y(E_B)",
+            r"\begin{gathered} x_A = \frac{m_A y_A}{m_A y_A + m_B (1 - y_B)} \\ x_B = \frac{m_B y_B}{m_B y_B + m_A (1 - y_A)} \end{gathered}",
+            r"R_b = \frac{1}{(K_A K_B)^{0.5}}, \quad S_b = R_b W",
+            r"\beta = \frac{K_A}{K_B}",
+        ],
+    },
     "mechanical/D-5110": {
         "group": "extraction-leaching",
         "slug": "d-5110-solvent-loss-recovery",
@@ -1119,6 +1390,24 @@ UNITOPS = {
             r"M_y = \frac{m_l H_y}{1000}, \quad K_y = m_l H_y k_s",
             r"c_l = \frac{1000\, m_l}{Q_R}, \quad y_l = \frac{m_l}{S}",
             r"q_r = \frac{S [(1 + R_f)\, r_s + c_p\, \Delta t / 1000]}{3600}",
+        ],
+    },
+    "mechanical/D-5111": {
+        "group": "extraction-leaching",
+        "slug": "d-5111-economic-solvent-ratio",
+        "featured_case": "D-5111-V1",
+        "guidance": (
+            "Use this for a first solvent flow when the cost of recovering the solvent and the worth of "
+            "the solute are known. Then check the stages with mechanical/D-5103 and the solvent lost with "
+            "mechanical/D-5110."
+        ),
+        "formulas_latex": [
+            r"\frac{X_R}{X_F} = \frac{1}{1 + E_f + E_f^2 + \ldots + E_f^N}, \quad E_f = \frac{K S}{F_c}",
+            r"z_c = \frac{E_f}{K R_v X_F} + \frac{X_R}{X_F}",
+            r"E_f \ \text{from} \ \frac{d z_c}{d E_f} = 0",
+            r"S = \frac{E_f F_c}{K}, \quad R_S = \frac{S}{F_c}",
+            r"y_e = 1 - \frac{X_R}{X_F}, \quad m_l = F_c X_R, \quad Y_E = \frac{F_c (X_F - X_R)}{S}",
+            r"z_S = \frac{E_f}{K R_v X_F z_c}",
         ],
     },
     "mechanical/D-5310": {
@@ -1171,6 +1460,23 @@ UNITOPS = {
             r"z_1 = \frac{m_A - (V_1 + L - S)\, y_S}{V_1 + L g_N}",
             r"y_1 = y_S + z_1, \quad y_N = y_S + z_1 g_N",
             r"m_l = L y_N, \quad \eta = 1 - \frac{m_l}{m_A}",
+        ],
+    },
+    "mechanical/D-6005": {
+        "group": "extraction-leaching",
+        "slug": "d-6005-leaching-diffusion-time",
+        "featured_case": "D-6005-V1",
+        "guidance": (
+            "Use this for slices, strands or grains whose solute moves out by diffusion, such as beet, "
+            "herbs or seeds. Fit the diffusivity to one test. When a core shrinks by reaction use "
+            "mechanical/D-6006."
+        ),
+        "formulas_latex": [
+            r"Fo = \frac{4 D \cdot 3600\, t}{(d_p / 1000)^2}",
+            r"1 - y = \sum_k \frac{8}{(2 k - 1)^2 \pi^2} \exp \left[ - \frac{(2 k - 1)^2 \pi^2 Fo}{4} \right] \ \text{(slab)}",
+            r"1 - y = \sum_k \frac{4}{\beta_k^2} \exp (- \beta_k^2 Fo), \quad J_0(\beta_k) = 0 \ \text{(cylinder)}",
+            r"1 - y = \sum_k \frac{6}{k^2 \pi^2} \exp (- k^2 \pi^2 Fo) \ \text{(sphere)}",
+            r"t_2 = \frac{t}{4}, \quad d_2 = \frac{d_p}{2^{0.5}}",
         ],
     },
     "mechanical/D-6006": {

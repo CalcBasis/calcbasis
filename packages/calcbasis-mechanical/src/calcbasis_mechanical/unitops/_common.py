@@ -229,6 +229,35 @@ ARRHENIUS = _own(
     "Derived from the law of Arrhenius with the gas constant 8.314463 J/(mol·K) and from the way the time of the "
     "shrinking core model grows with the particle size.",
 )
+VANT_HOFF = _own(
+    "Solubility and temperature",
+    "Derived from the relation of van 't Hoff with a constant heat of solution and the gas constant "
+    "8.314463 J/(mol·K); the line runs through the two measured points.",
+)
+SIZE_SPREAD = _own(
+    "Measures of the width of a size distribution",
+    "Definitions; one standard deviation of a normal distribution lies at 15.87 and 84.13 %, rounded to 16 and 84 %.",
+)
+DRYING_SCALE = _own(
+    "Scaling of a drying time",
+    "Derived from the water per area, which grows with the thickness, for a rate set by the surface, and from Fick's "
+    "second law, in which the time grows with the square of the thickness.",
+)
+LOADING = _own(
+    "Isotherm of an extractant with a limited capacity",
+    "Derived from the law of mass action for a fixed number of like places; the line of X/Y over X runs through the "
+    "two measured points.",
+)
+TWO_SOLVENTS = _own(
+    "Cascade with a feed in the middle",
+    "Derived from the balance of each stage with a constant extraction factor, solved for the share that leaves at "
+    "either end.",
+)
+SOLVENT_COST = _own(
+    "Solvent flow with the lowest cost",
+    "Derived from the balance of ideal stages in counterflow; the best flow follows by setting the derivative of the "
+    "cost to zero.",
+)
 DIFFUSION = _own(
     "Diffusion in a slab, a long cylinder and a sphere",
     "Solution of Fick's second law by separation of variables for a constant diffusivity, an even content at the "

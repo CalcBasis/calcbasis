@@ -235,3 +235,34 @@ def test_growth_orders_meet_for_a_fast_reaction():
     first = _run("D-3104", surface_constant_1="1e6 m/s", **given)["growth_rate"]
     second = _run("D-3104", surface_constant_2="1e9 m**4/(kg*s)", **given)["growth_rate"]
     assert first == pytest.approx(second, rel=1e-5)
+
+
+def test_solubility_line_goes_back_to_the_temperature():
+    points = dict(temperature_1="20 degC", solubility_1=0.3, temperature_2="60 degC", solubility_2=0.8)
+    at = _run("D-3005", temperature="45 degC", **points)["solubility"]
+    assert _run("D-3005", wanted_solubility=at, **points)["solution_temperature"] == pytest.approx(45.0)
+
+
+def test_diffusion_leaching_share_and_time_are_inverse():
+    for shape in ("slab", "cylinder", "sphere"):
+        for share in (0.05, 0.4, 0.95):
+            given = dict(shape=shape, particle_size="2 mm", diffusivity="1e-10 m**2/s")
+            time = _run("D-6005", wanted_share=share, **given)["leaching_time"]
+            assert _run("D-6005", time=f"{time} hour", **given)["extracted_share"] == pytest.approx(share, rel=1e-6)
+
+
+def test_fractional_extraction_treats_both_substances_alike_at_the_best_ratio():
+    result = _run(
+        "D-5108", feed_a="10 kg/h", feed_b="10 kg/h", distribution_a=4, distribution_b=1,
+        solvent_flow="500 kg/h", scrub_flow="1000 kg/h", stages=9, feed_stage=5,
+    )  # fmt: skip
+    assert result["recovery_a"] == pytest.approx(result["recovery_b"])
+
+
+def test_another_effect_saves_less_the_more_there_are():
+    given = dict(
+        evaporation="10000 kg/h", steam_flow="4000 kg/h", steam_temperature="120 degC",
+        condenser_temperature="50 degC", loss_per_effect="3 delta_degC", coefficient="1500 W/(m**2*K)",
+    )  # fmt: skip
+    saved = [_run("D-2109", effects=n, **given)["saved_share"] for n in (3, 4, 5)]
+    assert saved[0] > saved[1] > saved[2]
