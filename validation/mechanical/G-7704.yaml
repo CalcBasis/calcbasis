@@ -1,0 +1,212 @@
+calculation: mechanical/G-7704
+cases:
+- id: G-7704-V1
+  title: Corner column W18×97, example of the manual
+  kind: published
+  source: 'UFC 4-023-03 (14 July 2009), Section E-3.5, page 139: required shear 495 kips (7.5·55·211/174 gives 500),
+    shear strength 283 kips, web plate of 5/8 in.'
+  inputs:
+    ends: fixed_pinned
+    occupancy_category: III
+    clear_height: 174 in
+    expected_yield: 55.0 ksi
+    plastic_modulus: 211 in^3
+    web_depth: 16.06 in
+    web_thickness: 0.535 in
+  expect:
+    warnings:
+    - shear_governs
+    results:
+      shear_use:
+        value: 1.76418
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_resistance:
+        value: 805.528
+        unit: kN/m
+        rel_tol: 1.0e-05
+      required_resistance:
+        value: 805.528
+        unit: kN/m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1311.19
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 2225.07
+        unit: kN
+        rel_tol: 1.0e-05
+      far_reaction:
+        value: 1335.04
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 1261.25
+        unit: kN
+        rel_tol: 1.0e-05
+      web_plate:
+        value: 14.5939
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7704-V2
+  title: Column bent about its weak axis
+  kind: hand_calculation
+  source: The two flanges carry the shear.
+  inputs:
+    ends: both_fixed
+    occupancy_category: II
+    clear_height: 150 in
+    expected_yield: 55.0 ksi
+    plastic_modulus: 100 in^3
+    web_depth: 14.6 in
+    web_thickness: 1.88 in
+  expect:
+    no_warnings: true
+    results:
+      shear_use:
+        value: 0.323845
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_resistance:
+        value: 684.941
+        unit: kN/m
+        rel_tol: 1.0e-05
+      required_resistance:
+        value: 684.941
+        unit: kN/m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 621.417
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 1304.81
+        unit: kN
+        rel_tol: 1.0e-05
+      far_reaction:
+        value: 1304.81
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 4029.13
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7704-V3
+  title: Class IV, strong gravity design
+  kind: boundary
+  source: Warning column_too_weak.
+  inputs:
+    ends: both_pinned
+    occupancy_category: IV
+    clear_height: 160 in
+    expected_yield: 55.0 ksi
+    plastic_modulus: 180 in^3
+    web_depth: 16 in
+    web_thickness: 0.8 in
+    gravity_plastic_modulus: 110 in^3
+  expect:
+    warnings:
+    - column_too_weak
+    results:
+      shear_use:
+        value: 0.716146
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexure_use:
+        value: 1.22222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_resistance:
+        value: 541.799
+        unit: kN/m
+        rel_tol: 1.0e-05
+      required_resistance:
+        value: 662.198
+        unit: kN/m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1118.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 1345.59
+        unit: kN
+        rel_tol: 1.0e-05
+      far_reaction:
+        value: 1345.59
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 1878.93
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7704-V4
+  title: Class IV, enough reserve
+  kind: boundary
+  source: The present bending resistance is above twice the gravity one.
+  inputs:
+    ends: both_pinned
+    occupancy_category: IV
+    clear_height: 160 in
+    expected_yield: 55.0 ksi
+    plastic_modulus: 180 in^3
+    web_depth: 16 in
+    web_thickness: 0.8 in
+    gravity_plastic_modulus: 80 in^3
+  expect:
+    no_warnings: true
+    results:
+      shear_use:
+        value: 0.585937
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_resistance:
+        value: 541.799
+        unit: kN/m
+        rel_tol: 1.0e-05
+      required_resistance:
+        value: 541.799
+        unit: kN/m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1118.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 1100.93
+        unit: kN
+        rel_tol: 1.0e-05
+      far_reaction:
+        value: 1100.93
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 1878.93
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7704-V5
+  title: Class IV without gravity design
+  kind: reject
+  source: The comparison needs it.
+  inputs:
+    ends: both_pinned
+    occupancy_category: IV
+    clear_height: 160 in
+    expected_yield: 55.0 ksi
+    plastic_modulus: 180 in^3
+    web_depth: 16 in
+    web_thickness: 0.8 in
+  expect_error: missing_input

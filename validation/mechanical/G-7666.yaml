@@ -1,0 +1,196 @@
+calculation: mechanical/G-7666
+cases:
+- id: G-7666-V1
+  title: 'Primer example: wire 609 without cracks'
+  kind: published
+  source: 'FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012),
+    Table 7-4: mean of 239.8 ksi, deviation of 0.5 ksi, factor of -1.97 and 238.8 ksi in a panel of 41 ft.'
+  inputs:
+    specimens:
+    - strength: 238.9 ksi
+    - strength: 239.6 ksi
+    - strength: 239.5 ksi
+    - strength: 239.6 ksi
+    - strength: 239.4 ksi
+    - strength: 239.4 ksi
+    - strength: 240.0 ksi
+    - strength: 240.5 ksi
+    - strength: 240.5 ksi
+    - strength: 240.3 ksi
+    - strength: 240.2 ksi
+    panel_length: 41 ft
+    test_length: 12 in
+    cracked: 'no'
+    wire_diameter: 0.192 in
+  expect:
+    no_warnings: true
+    results:
+      minimum_strength:
+        value: 1646.33
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 1653.43
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 3.60187
+        unit: MPa
+        rel_tol: 1.0e-05
+      minimum_force:
+        value: 30.7522
+        unit: kN
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.00217843
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: -1.97051
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7666-V2
+  title: 'Primer example: wire 613 with cracks'
+  kind: published
+  source: 'FHWA-IF-11-045, Primer for the Inspection and Strength Evaluation of Suspension Bridge Cables (2012),
+    Table 7-5: mean of 235.8 ksi, deviation of 12.8 ksi and 208.8 ksi as the lowest value.'
+  inputs:
+    specimens:
+    - strength: 208.8 ksi
+    - strength: 240.9 ksi
+    - strength: 241.9 ksi
+    - strength: 211.1 ksi
+    - strength: 242.4 ksi
+    - strength: 241.9 ksi
+    - strength: 238.5 ksi
+    - strength: 243.5 ksi
+    - strength: 240.7 ksi
+    - strength: 241.7 ksi
+    - strength: 242.2 ksi
+    panel_length: 41 ft
+    test_length: 12 in
+    cracked: 'yes'
+  expect:
+    warnings:
+    - cracked_wire
+    results:
+      minimum_strength:
+        value: 1439.63
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 1625.66
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 88.5496
+        unit: MPa
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.05447
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: -1.97051
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7666-V3
+  title: Few specimens of a pitted wire
+  kind: hand_calculation
+  source: Four specimens, warning few_specimens.
+  inputs:
+    specimens:
+    - strength: 228 ksi
+    - strength: 219 ksi
+    - strength: 233 ksi
+    - strength: 224 ksi
+    panel_length: 60 ft
+    test_length: 12 in
+    cracked: 'no'
+  expect:
+    warnings:
+    - few_specimens
+    results:
+      minimum_strength:
+        value: 1471.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      mean_strength:
+        value: 1558.22
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 40.9837
+        unit: MPa
+        rel_tol: 1.0e-05
+      variation:
+        value: 0.0263017
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: -2.12805
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7666-V4
+  title: Very wide scatter
+  kind: boundary
+  source: The result stops at zero.
+  inputs:
+    specimens:
+    - strength: 20 ksi
+    - strength: 200 ksi
+    - strength: 90 ksi
+    - strength: 30 ksi
+    - strength: 10 ksi
+    - strength: 150 ksi
+    - strength: 25 ksi
+    - strength: 60 ksi
+    - strength: 15 ksi
+    - strength: 12 ksi
+    panel_length: 80 ft
+    test_length: 12 in
+    cracked: 'no'
+  expect:
+    no_warnings: true
+    results:
+      minimum_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      mean_strength:
+        value: 421.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      deviation:
+        value: 454.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      variation:
+        value: 1.07755
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: -2.2414
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7666-V5
+  title: Panel shorter than two test lengths
+  kind: reject
+  source: The factor would raise the strength.
+  inputs:
+    specimens:
+    - strength: 238.9 ksi
+    - strength: 239.6 ksi
+    - strength: 239.5 ksi
+    - strength: 239.6 ksi
+    - strength: 239.4 ksi
+    - strength: 239.4 ksi
+    - strength: 240.0 ksi
+    - strength: 240.5 ksi
+    - strength: 240.5 ksi
+    - strength: 240.3 ksi
+    - strength: 240.2 ksi
+    panel_length: 0.5 m
+    test_length: 12 in
+    cracked: 'no'
+  expect_error: out_of_scope

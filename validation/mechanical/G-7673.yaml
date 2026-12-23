@@ -1,0 +1,183 @@
+calculation: mechanical/G-7673
+cases:
+- id: G-7673-V1
+  title: Post of 15 ft under axial load alone
+  kind: hand_calculation
+  source: 'Slenderness of 72: 16,000 - 0.38·72² = 14,030 psi.'
+  inputs:
+    axial_load: 150 kip
+    area: 14.4 in^2
+    unsupported_length: 15 ft
+    radius_of_gyration: 2.5 in
+  expect:
+    no_warnings: true
+    results:
+      combined_use:
+        value: 0.742452
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_load:
+        value: 898.688
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 72.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 71.8204
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 96.734
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_use:
+        value: 0.742452
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7673-V2
+  title: Post with bending and wind
+  kind: hand_calculation
+  source: Load group with 133 % of the basic stress.
+  inputs:
+    axial_load: 110 kip
+    area: 14.4 in^2
+    unsupported_length: 15 ft
+    radius_of_gyration: 2.48 in
+    load_group: with_wind
+    moment: 35 kip*ft
+    section_modulus: 54.6 in^3
+    depth: 9.98 in
+    flange_width: 10 in
+    flange_thickness: 0.56 in
+  expect:
+    no_warnings: true
+    results:
+      combined_use:
+        value: 0.6732
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_load:
+        value: 1192.54
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 72.5806
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 52.6683
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 128.364
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 53.0366
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 201.741
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_use:
+        value: 0.410305
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7673-V3
+  title: The first post beside an open road
+  kind: hand_calculation
+  source: 'One and a half times the load: warning overstressed.'
+  inputs:
+    axial_load: 150 kip
+    area: 14.4 in^2
+    unsupported_length: 15 ft
+    radius_of_gyration: 2.5 in
+    at_traffic_opening: 'yes'
+  expect:
+    warnings:
+    - overstressed
+    results:
+      combined_use:
+        value: 1.11368
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_load:
+        value: 599.125
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 72.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 107.731
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 96.734
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_use:
+        value: 1.11368
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7673-V4
+  title: Exactly at the slenderness limit
+  kind: boundary
+  source: '120 is still allowed: 10,528 psi.'
+  inputs:
+    axial_load: 60 kip
+    area: 9.13 in^2
+    unsupported_length: 20 ft
+    radius_of_gyration: 2.0 in
+  expect:
+    no_warnings: true
+    results:
+      combined_use:
+        value: 0.624216
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_load:
+        value: 427.566
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 45.3106
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 72.588
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_use:
+        value: 0.624216
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7673-V5
+  title: Post that is too slender
+  kind: reject
+  source: Above 120 the guide allows no load.
+  inputs:
+    axial_load: 60 kip
+    area: 9.13 in^2
+    unsupported_length: 21 ft
+    radius_of_gyration: 2.0 in
+  expect_error: out_of_scope
+- id: G-7673-V6
+  title: Moment without a section modulus
+  kind: reject
+  source: The bending stress is unknown.
+  inputs:
+    axial_load: 60 kip
+    area: 9.13 in^2
+    unsupported_length: 10 ft
+    radius_of_gyration: 2.0 in
+    moment: 20 kN*m
+  expect_error: missing_input

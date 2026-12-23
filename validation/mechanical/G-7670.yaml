@@ -1,0 +1,193 @@
+calculation: mechanical/G-7670
+cases:
+- id: G-7670-V1
+  title: 'Manual Example 9-3: preliminary friction isolator'
+  kind: published
+  source: 'FHWA-NHI-15-004, LRFD Seismic Analysis and Design of Bridges (2014), Example 9-3: 44.42 kip, friction
+    of 0.075 and a radius of 41.13 in give 3.33 kip, 1.08 kip/in, a slider of 4.35 in and a diameter of 18.31 in.'
+  inputs:
+    load: 44.42 kip
+    friction: 0.075
+    radius: 41.13 in
+    displacement: 5.98 in
+    contact_pressure: 3 ksi
+    shoulder: 1 in
+  expect:
+    no_warnings: true
+    results:
+      isolator_force:
+        value: 43.5474
+        unit: kN
+        rel_tol: 1.0e-05
+      characteristic_strength:
+        value: 14.8193
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_sliding:
+        value: 0.189135
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 0.2867
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 1.66567
+        unit: s
+        rel_tol: 1.0e-05
+      sliding_period:
+        value: 2.05076
+        unit: s
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.216643
+        unit: '1'
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.171948
+        unit: '1'
+        rel_tol: 1.0e-05
+      slider_diameter:
+        value: 110.285
+        unit: mm
+        rel_tol: 1.0e-05
+      overall_diameter:
+        value: 464.869
+        unit: mm
+        rel_tol: 1.0e-05
+      uplift:
+        value: 11.101
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7670-V2
+  title: Large isolator with a long period
+  kind: hand_calculation
+  source: Radius of 88 in with a period of 3 s.
+  inputs:
+    load: 600 kip
+    friction: 0.05
+    radius: 88 in
+    displacement: 12 in
+    contact_pressure: 4 ksi
+    shoulder: 2 in
+  expect:
+    no_warnings: true
+    results:
+      isolator_force:
+        value: 497.392
+        unit: kN
+        rel_tol: 1.0e-05
+      characteristic_strength:
+        value: 133.447
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_sliding:
+        value: 1.19405
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 1.63186
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 2.56594
+        unit: s
+        rel_tol: 1.0e-05
+      sliding_period:
+        value: 2.9997
+        unit: s
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.1708
+        unit: '1'
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 0.183333
+        unit: '1'
+        rel_tol: 1.0e-05
+      slider_diameter:
+        value: 351.022
+        unit: mm
+        rel_tol: 1.0e-05
+      overall_diameter:
+        value: 1062.22
+        unit: mm
+        rel_tol: 1.0e-05
+      uplift:
+        value: 20.8793
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7670-V3
+  title: Flat surface with high friction
+  kind: boundary
+  source: Warnings weak_restoring_force, long_period, may_not_recenter and high_damping.
+  inputs:
+    load: 300 kip
+    friction: 0.1
+    radius: 400 in
+    displacement: 6 in
+    contact_pressure: 3 ksi
+    shoulder: 1 in
+  expect:
+    warnings:
+    - high_damping
+    - long_period
+    - may_not_recenter
+    - weak_restoring_force
+    results:
+      isolator_force:
+        value: 153.464
+        unit: kN
+        rel_tol: 1.0e-05
+      characteristic_strength:
+        value: 133.447
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_after_sliding:
+        value: 0.131345
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 1.00698
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      effective_period:
+        value: 2.30974
+        unit: s
+        rel_tol: 1.0e-05
+      sliding_period:
+        value: 6.39538
+        unit: s
+        rel_tol: 1.0e-05
+      damping_ratio:
+        value: 0.553582
+        unit: '1'
+        rel_tol: 1.0e-05
+      restoring_ratio:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slider_diameter:
+        value: 286.608
+        unit: mm
+        rel_tol: 1.0e-05
+      overall_diameter:
+        value: 642.208
+        unit: mm
+        rel_tol: 1.0e-05
+      uplift:
+        value: 1.14306
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7670-V4
+  title: Displacement too large for the radius
+  kind: reject
+  source: The small angle rule ends here.
+  inputs:
+    load: 44.42 kip
+    friction: 0.075
+    radius: 41.13 in
+    displacement: 10 in
+    contact_pressure: 3 ksi
+    shoulder: 1 in
+  expect_error: out_of_scope
