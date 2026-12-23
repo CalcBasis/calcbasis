@@ -1,0 +1,15 @@
+---
+/** Temperature over composition with a eutectic. Slots: xE (eutectic), xL (liquor), xF (feed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Melting diagram of two components: the melting line of the product falls to the eutectic; the liquor moves along it as the feed cools.">
+  <Defs />
+  <path d="M170 210 L400 50 V210 Z" fill="#e9dfc4" opacity=".6" /><path d="M60 110 L170 210 L400 50 V30 H60 Z" fill="#cfe3ee" opacity=".6" />
+  <g stroke="#14232b" fill="none"><path d="M60 110 L170 210 L400 50" stroke-width="2.5" /><line x1="60" y1="210" x2="400" y2="210" stroke-width="1.5" /><path d="M60 24 V250 H400 V24" stroke-width="1.5" /></g>
+  <g stroke="#b93a0a" stroke-width="2" fill="none"><path d="M340 40 V90" marker-end="url(#af)" /><path d="M336 95 L246 157" marker-end="url(#af)" /></g><g stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3"><line x1="240" y1="160" x2="240" y2="250" /><line x1="340" y1="94" x2="340" y2="250" /><line x1="170" y1="210" x2="170" y2="250" /><line x1="244" y1="161" x2="398" y2="161" /></g>
+  <circle cx="240" cy="161" r="4" fill="#b93a0a" /><circle cx="170" cy="210" r="4" fill="#14232b" />
+  <g class="sym"><Sym s={l.xE} x={170} y={270} anchor="middle" /><Sym s={l.xL} x={240} y={270} anchor="middle" /><Sym s={l.xF} x={340} y={270} anchor="middle" /></g><g class="note"><text x="130" y="60">melt</text><text x="346" y="194">crystals</text><text x="400" y="292" text-anchor="end">pure product</text><text x="66" y="230">solid</text></g>
+</svg>

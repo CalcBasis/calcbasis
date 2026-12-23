@@ -1,0 +1,93 @@
+calculation: mechanical/D-3304
+cases:
+- id: D-3304-V1
+  title: Cooler in the loop
+  kind: hand_calculation
+  source: 2000/2 = 1000 m3/h; 800 kW warm 1000 x 1200 x 3400 J/(h K) by 0.706 °C.
+  inputs:
+    production: 2000 kg/h
+    metastable_width: 4 kg/m**3
+    heat_duty: 800 kW
+    solubility_slope: 2 kg/(m**3*K)
+    crystallizer_volume: 20 m**3
+    pipe_velocity: 2 m/s
+  expect:
+    no_warnings: true
+    results:
+      circulation:
+        value: 1000.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supersaturation:
+        value: 2.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      pass_temperature_change:
+        value: 0.705882353
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      allowed_cooling:
+        value: 1.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      turnover_time:
+        value: 1.2
+        unit: min
+        rel_tol: 1.0e-06
+      pipe_diameter:
+        value: 420.522087
+        unit: mm
+        rel_tol: 1.0e-06
+      circulation_per_production:
+        value: 500.0
+        unit: m**3/tonne
+        rel_tol: 1.0e-06
+- id: D-3304-V2
+  title: Heat duty too great
+  kind: hand_calculation
+  source: 1600 kW change the temperature by 1.41 °C, 1 °C is allowed.
+  inputs:
+    production: 2000 kg/h
+    metastable_width: 4 kg/m**3
+    heat_duty: 1600 kW
+    solubility_slope: 2 kg/(m**3*K)
+    crystallizer_volume: 20 m**3
+    pipe_velocity: 2 m/s
+  expect:
+    warnings:
+    - cooling_too_deep
+    results:
+      pass_temperature_change:
+        value: 1.41176471
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: D-3304-B1
+  title: Whole metastable width used
+  kind: boundary
+  source: Half the flow.
+  inputs:
+    production: 2000 kg/h
+    metastable_width: 4 kg/m**3
+    used_share: 1
+  expect:
+    results:
+      circulation:
+        value: 500.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      supersaturation:
+        value: 4.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+- id: D-3304-R1
+  title: No metastable width
+  kind: reject
+  source: Division by zero.
+  inputs:
+    production: 2000 kg/h
+    metastable_width: 0 kg/m**3
+    heat_duty: 800 kW
+    solubility_slope: 2 kg/(m**3*K)
+    crystallizer_volume: 20 m**3
+    pipe_velocity: 2 m/s
+  expect_error: out_of_scope

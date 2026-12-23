@@ -1,0 +1,14 @@
+---
+/** A bin with a deep layer of grain on a perforated floor. Slots: Q (air), t1, W1 (inlet), t2 (outlet), phie (humidity of the outlet), mg (grain), dp (pressure), Pf (fan). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 320" role="img" aria-label="A fan blows air through a perforated floor up through the grain in a round bin.">
+  <Defs />
+  <path d="M150 90 L230 40 L310 90" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="150" y="90" width="160" height="196" fill="#eef4f7" /><rect x="150" y="120" width="160" height="136" fill="#e9dfc4" /><path d="M150 120 H310" stroke="#8a7a4a" stroke-width="1" /><path d="M150 90 V286 H310 V90" stroke="#14232b" stroke-width="2.5" fill="none" /><line x1="150" y1="256" x2="310" y2="256" stroke="#14232b" stroke-width="3" stroke-dasharray="6 4" />
+  <circle cx="92" cy="271" r="17" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M81 261 L107 271 L81 281" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="20" y1="271" x2="73" y2="271" marker-end="url(#ah)" /><line x1="110" y1="271" x2="148" y2="271" marker-end="url(#ah)" />{[186, 230, 274].map((x) => <line x1={x} y1="246" x2={x} y2="196" marker-end="url(#ah)" />)}{[208, 252].map((x) => <line x1={x} y1="118" x2={x} y2="88" marker-end="url(#ah)" />)}</g>
+  <g class="sym"><Sym s={l.Q} x={36} y={262} anchor="middle" /><Sym s={l.t1} x={322} y={276} /><Sym s={l.W1} x={346} y={276} /><Sym s={l.t2} x={322} y={112} /><Sym s={l.phie} x={346} y={112} /><Sym s={l.mg} x={230} y={166} anchor="middle" /><Sym s={l.Pf} x={92} y={312} anchor="middle" /><Sym s={l.dp} x={128} y={312} anchor="middle" /></g><g class="note"><text x="322" y="190">wet grain</text></g>
+</svg>

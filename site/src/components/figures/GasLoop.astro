@@ -1,0 +1,16 @@
+---
+/** A dryer in a closed gas loop. Slots: mv (evaporated), t1, Y1 or t2 (behind the dryer), q (heater or condenser), t0 (before the dryer), qk, tk, Yk, mr (condenser and liquid), Gx (surplus), G (loop flow), Gp (purge). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 470 270" role="img" aria-label="Gas circles through a heater, a dryer and, if drawn, a condenser.">
+  <Defs />
+
+  <path d="M235 214 H80 V74 H390 V214 H235" fill="none" stroke="#2f6f8f" stroke-width="1.5" /><path d="M80 200 V74 H176" stroke="#b93a0a" stroke-width="1.5" fill="none" />
+  <rect x="180" y="44" width="120" height="60" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><rect x="182" y="84" width="116" height="18" fill="#e9dfc4" /><rect x="58" y="126" width="44" height="50" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><path d="M66 134 H94 V144 H66 V154 H94 V164 H66" stroke="#b93a0a" stroke-width="1.5" fill="none" />
+  <circle cx="235" cy="214" r="17" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M246 201 L219 214 L246 227" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="150" y1="74" x2="178" y2="74" marker-end="url(#af)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="302" y1="74" x2="340" y2="74" marker-end="url(#ah)" /><line x1="215" y1="214" x2="130" y2="214" marker-end="url(#ah)" />{[215, 265].map((x) => <path d={`M${x} 82 q-5 -6 0 -11 t0 -11`} marker-end="url(#ah)" />)}{l.qk && <><rect x="366" y="116" width="48" height="58" fill="#cfe3ee" stroke="#14232b" stroke-width="2" /><path d="M374 126 H406 V138 H374 V150 H406 V162 H374" stroke="#2f6f8f" stroke-width="1.5" fill="none" /><path d="M414 164 H450" marker-end="url(#ah)" /></>}{l.Gx && <line x1="390" y1="74" x2="450" y2="74" marker-end="url(#ah)" />}{l.Gp && <line x1="330" y1="214" x2="330" y2="250" marker-end="url(#ah)" />}</g>
+  <g class="sym"><Sym s={l.mv} x={240} y={36} anchor="middle" /><Sym s={l.t0} x={116} y={64} /><Sym s={l.t1} x={l.qk ? 310 : 116} y={64} /><Sym s={l.Y1} x={336} y={64} /><Sym s={l.t2} x={l.qk ? 336 : 308} y={l.qk ? 206 : 64} anchor="start" /><Sym s={l.q} x={48} y={156} anchor="end" /><Sym s={l.qk} x={424} y={146} /><Sym s={l.mr} x={428} y={184} /><Sym s={l.Gx} x={420} y={64} /><Sym s={l.G} x={160} y={206} /><Sym s={l.Y2} x={362} y={206} /><Sym s={l.Gp} x={338} y={248} /><Sym s={l.Q1} x={116} y={96} /><Sym s={l.Q2} x={308} y={96} /></g><g class="note"><text x="186" y="58">dryer</text></g>
+</svg>

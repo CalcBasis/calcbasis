@@ -1,0 +1,148 @@
+calculation: mechanical/D-6002
+cases:
+- id: D-6002-V1
+  title: Four thickeners
+  kind: cross_check
+  source: The balances of all stages solved by iteration.
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 1
+    solute_flow: 50 kg/h
+    wash_flow: 3000 kg/h
+    stage_count: 4
+  expect:
+    no_warnings: true
+    results:
+      product_concentration:
+        value: 0.0165289256
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_underflow_concentration:
+        value: 0.00041322314
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.991735537
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_flow:
+        value: 3000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      wash_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6002-V2
+  title: Moist feed and used wash liquid
+  kind: cross_check
+  source: 'Same route: 200 kg/h of solution with the feed, 0.1 % in the wash.'
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 0.5
+    solute_flow: 80 kg/h
+    feed_solution: 200 kg/h
+    wash_flow: 1200 kg/h
+    wash_concentration: 0.001
+    stage_count: 3
+  expect:
+    no_warnings: true
+    results:
+      product_concentration:
+        value: 0.0845965233
+        unit: '1'
+        rel_tol: 1.0e-06
+      final_underflow_concentration:
+        value: 0.010126258
+        unit: '1'
+        rel_tol: 1.0e-06
+      solute_lost:
+        value: 5.063129
+        unit: kg/h
+        rel_tol: 1.0e-06
+      product_flow:
+        value: 900.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-6002-V3
+  title: 99 % recovery
+  kind: cross_check
+  source: The iteration is repeated with more stages until the recovery is reached.
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 1
+    solute_flow: 50 kg/h
+    wash_flow: 3000 kg/h
+    wanted_recovery: 0.99
+  expect:
+    no_warnings: true
+    results:
+      stages:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      recovery:
+        value: 0.991735537
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6002-B1
+  title: One stage
+  kind: boundary
+  source: 50 kg in 4000 kg of solution; 1000 kg stay.
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 1
+    solute_flow: 50 kg/h
+    wash_flow: 3000 kg/h
+    stage_count: 1
+  expect:
+    results:
+      recovery:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      product_concentration:
+        value: 0.0125
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6002-B2
+  title: Wash equal to the underflow
+  kind: boundary
+  source: 'R = 1: with n stages 1/(n + 1) is lost.'
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 1
+    solute_flow: 50 kg/h
+    wash_flow: 1000 kg/h
+    stage_count: 4
+  expect:
+    warnings:
+    - little_wash
+    results:
+      recovery:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-6002-R1
+  title: Nothing overflows
+  kind: reject
+  source: The solids keep more than enters.
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 4
+    solute_flow: 50 kg/h
+    wash_flow: 3000 kg/h
+    feed_solution: 100 kg/h
+    stage_count: 2
+  expect_error: out_of_scope
+- id: D-6002-R2
+  title: Recovery out of reach
+  kind: reject
+  source: With half the wash the loss stays above one half.
+  inputs:
+    solid_flow: 1000 kg/h
+    solution_retention: 1
+    solute_flow: 50 kg/h
+    wash_flow: 500 kg/h
+    wanted_recovery: 0.9
+  expect_error: out_of_scope

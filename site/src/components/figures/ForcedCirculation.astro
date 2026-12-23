@@ -1,0 +1,16 @@
+---
+/** An evaporator with an outside heater and a pump. Slots: Qc (circulation), t1 (boiling), t2 (after the heater), tS (steam), u (velocity in the tubes), q (heat). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="A vapour vessel, a pump and a heater in a loop: the liquor is heated under pressure and boils only in the vessel.">
+  <Defs />
+  <path d="M230 80 A60 28 0 0 1 350 80 V190 L306 226 H274 L230 190 Z" fill="#eef4f7" /><path d="M230 130 H350 V190 L306 226 H274 L230 190 Z" fill="#cfe3ee" /><path d="M230 80 A60 28 0 0 1 350 80 V190 L306 226 H274 L230 190 Z" fill="none" stroke="#14232b" stroke-width="2" /><line x1="230" y1="130" x2="350" y2="130" stroke="#2f6f8f" stroke-width="1.5" />
+  <rect x="90" y="96" width="56" height="130" fill="#f3d9cf" stroke="#14232b" stroke-width="2" /><path d="M100 96 V226 M110 96 V226 M126 96 V226 M136 96 V226" stroke="#14232b" stroke-width="1" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><path d="M290 228 V276 H214" marker-end="url(#ah)" /><path d="M184 276 H118 V230" marker-end="url(#ah)" /><path d="M118 94 V60 H200 V112 H228" marker-end="url(#ah)" /><line x1="290" y1="50" x2="290" y2="16" marker-end="url(#ah)" /></g>
+  <circle cx="199" cy="276" r="15" fill="#fff" stroke="#14232b" stroke-width="2" /><path d="M210 266 L186 276 L210 286" fill="none" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="30" y1="124" x2="88" y2="124" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.tS} x={44} y={114} /><Sym s={l.q} x={44} y={146} /><Sym s={l.t2} x={150} y={52} /><Sym s={l.t1} x={290} y={172} anchor="middle" /><Sym s={l.Qc} x={199} y={312} anchor="middle" /><Sym s={l.u} x={156} y={170} /></g>
+</svg>

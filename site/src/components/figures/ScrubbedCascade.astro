@@ -1,0 +1,14 @@
+---
+/** Stages with the feed in between. Slots: S (solvent), W (scrub), mA, mB (feed), yA (A in the extract), yB (B in the raffinate), f (feed stage), N (last stage). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 480 240" role="img" aria-label="A row of stages: solvent enters at the right and scrub liquid at the left; the feed enters a stage in between.">
+  <Defs />
+  {[70, 150, 230, 310, 390].map((x, i) => <rect x={x - 26} y="90" width="52" height="60" fill={i === 2 ? '#e9dfc4' : '#eef4f7'} stroke="#14232b" stroke-width="2" />)}
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{[96, 176, 256, 336].map((x) => <line x1={x + 28} y1="106" x2={x + 2} y2="106" marker-end="url(#af)" />)}<line x1="466" y1="106" x2="418" y2="106" marker-end="url(#af)" /><path d="M42 106 H16 V52" marker-end="url(#af)" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none">{[96, 176, 256, 336].map((x) => <line x1={x} y1="134" x2={x + 26} y2="134" marker-end="url(#ah)" />)}<line x1="8" y1="134" x2="42" y2="134" marker-end="url(#ah)" /><path d="M416 134 H460 V192" marker-end="url(#ah)" /><line x1="230" y1="44" x2="230" y2="88" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.yA} x={24} y={62} /><Sym s={l.W} x={12} y={156} /><Sym s={l.S} x={440} y={96} /><Sym s={l.yB} x={452} y={196} anchor="end" /><Sym s={l.mA} x={238} y={56} /><Sym s={l.mB} x={268} y={56} /><Sym s={l.f} x={230} y={126} anchor="middle" /><Sym s={l.N} x={390} y={126} anchor="middle" /></g><g class="note"><text x="70" y="124" text-anchor="middle">1</text><text x="110" y="180" text-anchor="middle">scrubbing</text><text x="330" y="180" text-anchor="middle">extraction</text></g>
+</svg>

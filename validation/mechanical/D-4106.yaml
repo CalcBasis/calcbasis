@@ -1,0 +1,122 @@
+calculation: mechanical/D-4106
+cases:
+- id: D-4106-V1
+  title: Coil at 15 °C
+  kind: cross_check
+  source: PsychroLib enthalpies; the supply temperature by bisection.
+  inputs:
+    evaporation: 50 kg/h
+    exhaust_temperature: 40 degC
+    exhaust_relative_humidity: 0.6
+    coil_temperature: 15 degC
+    cooling_cop: 3.5
+  expect:
+    no_warnings: true
+    results:
+      cooling_duty:
+        value: 54.9209437
+        unit: kW
+        rel_tol: 1.0e-05
+      compressor_power:
+        value: 15.6916982
+        unit: kW
+        rel_tol: 1.0e-05
+      specific_extraction:
+        value: 3.18639827
+        unit: kg/(kW*hour)
+        rel_tol: 1.0e-05
+      air_flow:
+        value: 2810.86361
+        unit: kg/h
+        rel_tol: 1.0e-05
+      supply_temperature:
+        value: 83.2073863
+        unit: degC
+        rel_tol: 1.0e-05
+      surplus_heat:
+        value: 15.9823926
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-4106-V2
+  title: Bypass and Carnot share
+  kind: cross_check
+  source: Same route; 0.5 x 283.15/50 = 2.8315.
+  inputs:
+    evaporation: 50 kg/h
+    exhaust_temperature: 40 degC
+    exhaust_relative_humidity: 0.6
+    coil_temperature: 15 degC
+    carnot_share: 0.5
+    evaporating_temperature: 10 degC
+    condensing_temperature: 60 degC
+    coil_share: 0.3
+    fan_power: 3 kW
+  expect:
+    no_warnings: true
+    results:
+      cop_used:
+        value: 2.8315
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling_duty:
+        value: 54.9209437
+        unit: kW
+        rel_tol: 1.0e-05
+      supply_humidity:
+        value: 0.0230991445
+        unit: '1'
+        rel_tol: 1.0e-05
+      supply_temperature:
+        value: 52.6760224
+        unit: degC
+        rel_tol: 1.0e-05
+      specific_extraction:
+        value: 2.23250035
+        unit: kg/(kW*hour)
+        rel_tol: 1.0e-05
+- id: D-4106-B1
+  title: Air hotter than the condenser
+  kind: boundary
+  source: All air over the coil needs more than 80 °C at the inlet.
+  inputs:
+    evaporation: 50 kg/h
+    exhaust_temperature: 40 degC
+    exhaust_relative_humidity: 0.6
+    coil_temperature: 15 degC
+    carnot_share: 0.5
+    evaporating_temperature: 10 degC
+    condensing_temperature: 60 degC
+  expect:
+    warnings:
+    - supply_too_hot
+    results:
+      cop_used:
+        value: 2.8315
+        unit: '1'
+        rel_tol: 1.0e-06
+      cooling_duty:
+        value: 54.9209437
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-4106-R1
+  title: Coil above the dew point
+  kind: reject
+  source: The dew point is 30.7 °C.
+  inputs:
+    evaporation: 50 kg/h
+    exhaust_temperature: 40 degC
+    exhaust_relative_humidity: 0.6
+    coil_temperature: 32 degC
+    cooling_cop: 3.5
+  expect_error: out_of_scope
+- id: D-4106-R2
+  title: Cycle without temperatures
+  kind: reject
+  source: The Carnot value cannot be formed.
+  inputs:
+    evaporation: 50 kg/h
+    exhaust_temperature: 40 degC
+    exhaust_relative_humidity: 0.6
+    coil_temperature: 15 degC
+    carnot_share: 0.5
+  expect_error: missing_input

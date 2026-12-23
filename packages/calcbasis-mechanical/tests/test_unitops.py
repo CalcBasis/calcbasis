@@ -161,3 +161,152 @@ def test_steam_economy_of_the_estimate_is_near_the_heat_balance():
     )
     quick = _run("D-2106", effects=1, steam_temperature="111 degC", condenser_temperature="60 degC", **data)
     assert quick["steam_economy"] == pytest.approx(exact["steam_economy"], rel=0.25)
+
+
+def test_more_return_air_saves_heat_and_dries_no_less():
+    given = dict(
+        evaporation="100 kg/h", fresh_temperature="20 degC", fresh_relative_humidity=0.5,
+        dryer_inlet_temperature="90 degC", exhaust_temperature="55 degC",
+    )  # fmt: skip
+    runs = [_run("D-4103", return_share=r, **given) for r in (0.0, 0.3, 0.6)]
+    assert runs[0]["saving"] == pytest.approx(0.0, abs=1e-9)
+    assert runs[0]["heat_duty"] > runs[1]["heat_duty"] > runs[2]["heat_duty"]
+    assert runs[0]["exhaust_humidity"] < runs[1]["exhaust_humidity"] < runs[2]["exhaust_humidity"]
+
+
+def test_leaching_time_and_conversion_are_inverse():
+    given = dict(
+        particle_diameter="0.1 mm", solid_concentration="20000 mol/m**3", liquid_concentration="500 mol/m**3",
+        film_coefficient="2e-5 m/s", layer_diffusivity="1e-10 m**2/s", reaction_constant="1e-6 m/s",
+    )  # fmt: skip
+    for x in (0.05, 0.5, 0.95):
+        time = _run("D-6006", conversion=x, **given)["leaching_time"]
+        assert _run("D-6006", time=f"{time} hour", **given)["conversion_result"] == pytest.approx(x, rel=1e-6)
+
+
+def test_more_thickeners_or_wash_recover_more():
+    given = dict(solid_flow="1000 kg/h", solution_retention=1, solute_flow="50 kg/h")
+    by_stage = [_run("D-6002", wash_flow="3000 kg/h", stage_count=n, **given)["recovery"] for n in (1, 2, 4)]
+    by_wash = [_run("D-6002", wash_flow=f"{s} kg/h", stage_count=3, **given)["recovery"] for s in (1500, 2000, 3000)]
+    assert by_stage == sorted(by_stage) and by_wash == sorted(by_wash) and max(by_stage + by_wash) < 1
+
+
+def test_batch_that_keeps_its_level_needs_the_heat_of_the_feed():
+    given = dict(
+        feed_mass="5000 kg", feed_solids=0.1, product_solids=0.4, area="20 m**2", steam_temperature="120 degC",
+        feed_temperature="25 degC", start_boiling_temperature="60 degC", end_boiling_temperature="60 degC",
+        start_coefficient="1500 W/(m**2*K)", specific_heat="3900 J/(kg*K)",
+    )  # fmt: skip
+    full, level = (_run("D-2004", charging=c, **given) for c in ("all_at_start", "level_kept"))
+    assert level["boiling_time"] > full["boiling_time"] and level["heating_time"] < full["heating_time"]
+    assert level["total_heat"] == pytest.approx(full["total_heat"], rel=1e-9)
+
+
+def test_flash_chain_of_one_tank_equals_the_direct_flash_and_loses_no_mass():
+    given = dict(condensate_flow="1000 kg/h", condensate_temperature="140 degC", flash_temperature_1="120 degC")
+    one = _run("D-2108", **given)
+    two = _run("D-2108", flash_temperature_2="90 degC", added_condensate="500 kg/h", **given)
+    assert one["total_vapor"] == pytest.approx(one["direct_flash_vapor"])
+    assert two["total_vapor"] + two["remaining_condensate"] == pytest.approx(1500.0)
+
+
+def test_washes_follow_from_the_wanted_impurity_and_back():
+    given = dict(solid_mass="1000 kg", liquor_retention=0.3, liquor_impurity=0.05, wash_ratio=0.6)
+    planned = _run("D-3308", wanted_impurity=100, **given)
+    fewer = _run("D-3308", wash_count=int(planned["washes"]) - 1, **given)
+    assert planned["final_impurity"] <= 100 < fewer["final_impurity"]
+
+
+def test_reheating_saves_heat_and_air():
+    given = dict(
+        evaporation="100 kg/h", fresh_temperature="20 degC", fresh_relative_humidity=0.5,
+        stage_inlet_temperature="80 degC", stage_outlet_temperature="50 degC",
+    )  # fmt: skip
+    runs = [_run("D-4104", stages=n, **given) for n in (1, 2, 3)]
+    assert runs[0]["heat_duty"] > runs[1]["heat_duty"] > runs[2]["heat_duty"]
+    assert runs[0]["air_flow"] > runs[1]["air_flow"] > runs[2]["air_flow"]
+
+
+def test_growth_orders_meet_for_a_fast_reaction():
+    given = dict(
+        bulk_concentration="310 kg/m**3", saturation_concentration="300 kg/m**3",
+        mass_transfer_coefficient="5e-5 m/s", crystal_density="2000 kg/m**3",
+    )  # fmt: skip
+    first = _run("D-3104", surface_constant_1="1e6 m/s", **given)["growth_rate"]
+    second = _run("D-3104", surface_constant_2="1e9 m**4/(kg*s)", **given)["growth_rate"]
+    assert first == pytest.approx(second, rel=1e-5)
+
+
+def test_solubility_line_goes_back_to_the_temperature():
+    points = dict(temperature_1="20 degC", solubility_1=0.3, temperature_2="60 degC", solubility_2=0.8)
+    at = _run("D-3005", temperature="45 degC", **points)["solubility"]
+    assert _run("D-3005", wanted_solubility=at, **points)["solution_temperature"] == pytest.approx(45.0)
+
+
+def test_diffusion_leaching_share_and_time_are_inverse():
+    for shape in ("slab", "cylinder", "sphere"):
+        for share in (0.05, 0.4, 0.95):
+            given = dict(shape=shape, particle_size="2 mm", diffusivity="1e-10 m**2/s")
+            time = _run("D-6005", wanted_share=share, **given)["leaching_time"]
+            assert _run("D-6005", time=f"{time} hour", **given)["extracted_share"] == pytest.approx(share, rel=1e-6)
+
+
+def test_fractional_extraction_treats_both_substances_alike_at_the_best_ratio():
+    result = _run(
+        "D-5108", feed_a="10 kg/h", feed_b="10 kg/h", distribution_a=4, distribution_b=1,
+        solvent_flow="500 kg/h", scrub_flow="1000 kg/h", stages=9, feed_stage=5,
+    )  # fmt: skip
+    assert result["recovery_a"] == pytest.approx(result["recovery_b"])
+
+
+def test_another_effect_saves_less_the_more_there_are():
+    given = dict(
+        evaporation="10000 kg/h", steam_flow="4000 kg/h", steam_temperature="120 degC",
+        condenser_temperature="50 degC", loss_per_effect="3 delta_degC", coefficient="1500 W/(m**2*K)",
+    )  # fmt: skip
+    saved = [_run("D-2109", effects=n, **given)["saved_share"] for n in (3, 4, 5)]
+    assert saved[0] > saved[1] > saved[2]
+
+
+def test_curved_equilibrium_meets_the_formula_for_a_constant_ratio():
+    """With a huge capacity the isotherm is straight: the raffinate that D-5103 gives must take as many stages."""
+    given = dict(feed_flow="100 m**3/h", feed_concentration="3 kg/m**3", phase_ratio=1)
+    for stages in (2, 4, 6):
+        left = 3.0 * (2.0 - 1.0) / (2.0 ** (stages + 1) - 1.0)  # Kremser with an extraction factor of 2
+        result = _run(
+            "D-5106", raffinate_concentration=f"{left * (1 + 1e-6)} kg/m**3", greatest_loading="1e9 kg/m**3",
+            equilibrium_constant="2e-9 m**3/kg", **given,
+        )  # fmt: skip
+        assert result["stages"] == stages
+
+
+def test_seawater_boils_at_the_temperature_found_for_its_pressure():
+    for salinity in (0.0, 0.035, 0.1):
+        hot = _run("D-1202", salinity=salinity, boiling_pressure="30 kPa")
+        again = _run("D-1202", salinity=salinity, temperature=f"{hot['seawater_temperature']} degC")
+        assert again["boiling_point_rise"] == pytest.approx(hot["boiling_point_rise"])
+        assert hot["seawater_temperature"] - hot["boiling_point_rise"] == pytest.approx(hot["pure_water_temperature"])
+
+
+def test_salt_brine_lowers_the_vapour_pressure_steadily():
+    activity = [_run("D-1206", temperature="60 degC", salt_fraction=x)["water_activity"] for x in (0, 0.05, 0.15, 0.25)]
+    assert activity[0] == pytest.approx(1.0)
+    assert activity == sorted(activity, reverse=True)
+
+
+def test_counterflow_tunnel_ends_faster_than_parallel_flow():
+    given = dict(
+        air_temperature="90 degC", air_humidity_ratio=0.015, dry_air_flow="15000 kg/h", dry_solid_flow="300 kg/h",
+        initial_moisture=1.0, critical_moisture=0.4, final_moisture=0.03, solid_per_area="8 kg/m**2",
+        coefficient="30 W/(m**2*K)", solid_per_length="60 kg/m",
+    )  # fmt: skip
+    counter, parallel = (_run("D-4302", arrangement=x, **given) for x in ("counterflow", "parallel"))
+    assert counter["falling_time"] < parallel["falling_time"]
+    assert counter["constant_time"] > parallel["constant_time"]
+    assert counter["air_outlet_temperature"] == pytest.approx(parallel["air_outlet_temperature"])
+
+
+def test_recompression_takes_more_power_for_a_greater_lift():
+    given = dict(vapor_flow="1000 kg/h", boiling_temperature="90 degC", isentropic_efficiency=0.75)
+    power = [_run("D-2301", condensing_temperature=f"{t} degC", **given)["shaft_power"] for t in (95, 100, 110)]
+    assert 0 < power[0] < power[1] < power[2]

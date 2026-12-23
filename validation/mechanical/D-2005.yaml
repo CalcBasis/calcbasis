@@ -1,0 +1,113 @@
+calculation: mechanical/D-2005
+cases:
+- id: D-2005-V1
+  title: Coefficient that halves in 100 h
+  kind: cross_check
+  source: The coefficient is integrated over the run and the best time found by search.
+  inputs:
+    clean_coefficient: 2000 W/(m**2*K)
+    fouled_coefficient: 1000 W/(m**2*K)
+    test_time: 100 hour
+    cleaning_time: 8 hour
+  expect:
+    no_warnings: true
+    results:
+      best_operating_time:
+        value: 40.659865
+        unit: hour
+        rel_tol: 1.0e-05
+      mean_coefficient:
+        value: 1342.37382
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      end_coefficient:
+        value: 1342.3738
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      cycles_per_year:
+        value: 164.406539
+        unit: '1'
+        rel_tol: 1.0e-05
+      scaling_constant:
+        value: 0.0075
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2005-V2
+  title: Present interval of 200 h
+  kind: cross_check
+  source: The same integral over 200 h.
+  inputs:
+    clean_coefficient: 2000 W/(m**2*K)
+    fouled_coefficient: 1000 W/(m**2*K)
+    test_time: 100 hour
+    cleaning_time: 8 hour
+    operating_time: 200 hour
+  expect:
+    no_warnings: true
+    results:
+      present_mean_coefficient:
+        value: 1054.96879
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      present_share_of_best:
+        value: 0.785897917
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2005-V3
+  title: Round numbers
+  kind: hand_calculation
+  source: 'U0 = 1000, 500 after 30 h: b = 3e-6/30 = 1e-7; t_o = 10 + 2 x sqrt(1e-6 x 10/1e-7) = 30 h; U_e = 500.'
+  inputs:
+    clean_coefficient: 1000 W/(m**2*K)
+    fouled_coefficient: 500 W/(m**2*K)
+    test_time: 30 hour
+    cleaning_time: 10 hour
+  expect:
+    no_warnings: true
+    results:
+      best_operating_time:
+        value: 30.0
+        unit: hour
+        rel_tol: 1.0e-06
+      end_coefficient:
+        value: 500.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      mean_coefficient:
+        value: 500.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      capacity_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      scaling_constant:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2005-B1
+  title: Present interval is the best
+  kind: boundary
+  source: The share is 1.
+  inputs:
+    clean_coefficient: 1000 W/(m**2*K)
+    fouled_coefficient: 500 W/(m**2*K)
+    test_time: 30 hour
+    cleaning_time: 10 hour
+    operating_time: 30 hour
+  expect:
+    results:
+      present_share_of_best:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-2005-R1
+  title: No scaling
+  kind: reject
+  source: The coefficient rises.
+  inputs:
+    clean_coefficient: 2000 W/(m**2*K)
+    fouled_coefficient: 2100 W/(m**2*K)
+    test_time: 100 hour
+    cleaning_time: 8 hour
+  expect_error: invalid_value

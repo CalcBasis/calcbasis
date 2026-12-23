@@ -1,0 +1,111 @@
+calculation: mechanical/D-4602
+cases:
+- id: D-4602-V1
+  title: 10 kg/h of a solvent with 1.2 %
+  kind: hand_calculation
+  source: 0.10853 kmol/h at 28.98 m³/kmol are 0.3 % of the exhaust.
+  inputs:
+    solvent_rate: 10 kg/h
+    molar_mass: 92.14 g/mol
+    explosive_limit: 0.012
+    allowed_share: 0.25
+    air_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      exhaust_volume:
+        value: 1048.35251
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      standard_air:
+        value: 808.433836
+        unit: m**3/h
+        rel_tol: 1.0e-05
+      mass_concentration:
+        value: 9.5387762
+        unit: g/m**3
+        rel_tol: 1.0e-06
+      solvent_concentration:
+        value: 0.003
+        unit: '1'
+        rel_tol: 1.0e-06
+      air_per_solvent:
+        value: 104.520746
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+- id: D-4602-V2
+  title: Batch peak in a hot oven
+  kind: hand_calculation
+  source: 'Peak 3 and factor 0.7: 3/0.7 times as much; the present 3000 m³/h are checked.'
+  inputs:
+    solvent_rate: 10 kg/h
+    molar_mass: 92.14 g/mol
+    explosive_limit: 0.012
+    allowed_share: 0.25
+    air_temperature: 80 degC
+    peak_factor: 3
+    hot_limit_factor: 0.7
+    present_exhaust: 3000 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      exhaust_volume:
+        value: 4492.93934
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      limit_at_temperature:
+        value: 0.0084
+        unit: '1'
+        rel_tol: 1.0e-06
+      present_share:
+        value: 0.374411612
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4602-B1
+  title: Existing exhaust at the limit
+  kind: boundary
+  source: The vapour fills exactly the explosive share.
+  inputs:
+    solvent_rate: 10 kg/h
+    molar_mass: 92.14 g/mol
+    explosive_limit: 0.012
+    allowed_share: 0.25
+    air_temperature: 80 degC
+    present_exhaust: 262.061919419 m**3/h
+  expect:
+    warnings:
+    - explosive
+    results:
+      present_share:
+        value: 1.00010001
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-4602-B2
+  title: Half of the limit allowed
+  kind: boundary
+  source: Half the air, with a warning.
+  inputs:
+    solvent_rate: 10 kg/h
+    molar_mass: 92.14 g/mol
+    explosive_limit: 0.012
+    allowed_share: 0.5
+    air_temperature: 80 degC
+  expect:
+    warnings:
+    - high_share
+    results:
+      exhaust_volume:
+        value: 524.176256
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: D-4602-R1
+  title: 1.2 without percent
+  kind: reject
+  source: 1.2 is more than all of the gas.
+  inputs:
+    solvent_rate: 10 kg/h
+    molar_mass: 92.14 g/mol
+    explosive_limit: 1.2
+    allowed_share: 0.25
+    air_temperature: 80 degC
+  expect_error: out_of_scope

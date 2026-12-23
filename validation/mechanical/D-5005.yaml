@@ -1,0 +1,110 @@
+calculation: mechanical/D-5005
+cases:
+- id: D-5005-V1
+  title: Two metals
+  kind: hand_calculation
+  source: D = 10^(2 x 0.5) = 10; D2 = 10^(2 x -1.5) = 0.001; 2 x 0.05 x 10/11 of acid.
+  inputs:
+    valence: 2
+    ph: 3.5
+    phase_ratio: 1
+    half_extraction_ph: 3.0
+    metal_concentration: 0.05 mol/L
+    wanted_share: 0.99
+    second_half_ph: 5
+  expect:
+    no_warnings: true
+    results:
+      distribution_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.909090909
+        unit: '1'
+        rel_tol: 1.0e-06
+      acid_released:
+        value: 0.0909090909
+        unit: mol/L
+        rel_tol: 1.0e-06
+      wanted_ph:
+        value: 3.9978176
+        unit: '1'
+        rel_tol: 1.0e-06
+      second_extracted_share:
+        value: 0.000999000999
+        unit: '1'
+        rel_tol: 1.0e-06
+      separation_factor:
+        value: 10000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5005-V2
+  title: From the extraction constant
+  kind: cross_check
+  source: 'Mass action written out: D = K (HR)^3/(H+)^3 with K = 1e-4, 0.5 mol/L and pH 1.8.'
+  inputs:
+    valence: 3
+    ph: 1.8
+    phase_ratio: 2
+    log_constant: -4
+    extractant_concentration: 0.5 mol/L
+  expect:
+    no_warnings: true
+    results:
+      distribution_ratio:
+        value: 3.13985804
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.862632005
+        unit: '1'
+        rel_tol: 1.0e-06
+      half_ph:
+        value: 1.63436333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5005-B1
+  title: At the pH of half extraction
+  kind: boundary
+  source: 'D = 1: equal volumes share the metal.'
+  inputs:
+    valence: 2
+    ph: 3
+    phase_ratio: 1
+    half_extraction_ph: 3
+  expect:
+    results:
+      distribution_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extracted_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      log_distribution:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-5005-R1
+  title: Constant without extractant
+  kind: reject
+  source: The concentration is missing.
+  inputs:
+    valence: 2
+    ph: 3.5
+    phase_ratio: 1
+    log_constant: -4
+  expect_error: missing_input
+- id: D-5005-R2
+  title: Complete extraction wanted
+  kind: reject
+  source: No pH extracts everything.
+  inputs:
+    valence: 2
+    ph: 3.5
+    phase_ratio: 1
+    half_extraction_ph: 3
+    wanted_share: 1
+  expect_error: invalid_value

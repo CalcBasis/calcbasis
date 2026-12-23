@@ -1,0 +1,127 @@
+calculation: mechanical/D-4508
+cases:
+- id: D-4508-V1
+  title: Microwave dryer
+  kind: cross_check
+  source: Balance of solid and water with the latent heat of the iapws package.
+  inputs:
+    feed_rate: 200 kg/h
+    initial_moisture: 0.2
+    final_moisture: 0.05
+    feed_temperature: 20 degC
+    solid_specific_heat: 1500 J/(kg*K)
+    absorbed_share: 0.8
+    generator_efficiency: 0.6
+    unit_power: 6 kW
+  expect:
+    no_warnings: true
+    results:
+      evaporation:
+        value: 31.5789474
+        unit: kg/h
+        rel_tol: 1.0e-06
+      absorbed_power:
+        value: 28.8478439
+        unit: kW
+        rel_tol: 1.0e-05
+      emitted_power:
+        value: 36.0598049
+        unit: kW
+        rel_tol: 1.0e-05
+      electric_power:
+        value: 60.0996748
+        unit: kW
+        rel_tol: 1.0e-05
+      units:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_per_water:
+        value: 1.90315637
+        unit: kW*hour/kg
+        rel_tol: 1.0e-05
+      total_efficiency:
+        value: 0.329346569
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-4508-V2
+  title: Under vacuum at 40 °C
+  kind: cross_check
+  source: Same route.
+  inputs:
+    feed_rate: 200 kg/h
+    initial_moisture: 0.2
+    final_moisture: 0.05
+    feed_temperature: 20 degC
+    solid_specific_heat: 1500 J/(kg*K)
+    absorbed_share: 0.8
+    generator_efficiency: 0.6
+    unit_power: 6 kW
+    evaporation_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      absorbed_power:
+        value: 23.3688307
+        unit: kW
+        rel_tol: 1.0e-05
+      heating_power:
+        value: 2.26355556
+        unit: kW
+        rel_tol: 1.0e-06
+- id: D-4508-B1
+  title: Feed at the evaporation temperature
+  kind: boundary
+  source: All absorbed power evaporates water.
+  inputs:
+    feed_rate: 200 kg/h
+    initial_moisture: 0.2
+    final_moisture: 0.05
+    feed_temperature: 100 degC
+    solid_specific_heat: 1500 J/(kg*K)
+    absorbed_share: 1
+    generator_efficiency: 1
+    unit_power: 6 kW
+  expect:
+    results:
+      heating_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      total_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 19.7936217
+        unit: kW
+        rel_tol: 1.0e-05
+- id: D-4508-R1
+  title: Moisture rises
+  kind: reject
+  source: Exchanged values.
+  inputs:
+    feed_rate: 200 kg/h
+    initial_moisture: 0.2
+    final_moisture: 0.3
+    feed_temperature: 20 degC
+    solid_specific_heat: 1500 J/(kg*K)
+    absorbed_share: 0.8
+    generator_efficiency: 0.6
+    unit_power: 6 kW
+  expect_error: invalid_value
+- id: D-4508-R2
+  title: Evaporation colder than the feed
+  kind: reject
+  source: 20 °C feed, 10 °C evaporation.
+  inputs:
+    feed_rate: 200 kg/h
+    initial_moisture: 0.2
+    final_moisture: 0.05
+    feed_temperature: 20 degC
+    solid_specific_heat: 1500 J/(kg*K)
+    absorbed_share: 0.8
+    generator_efficiency: 0.6
+    unit_power: 6 kW
+    evaporation_temperature: 10 degC
+  expect_error: invalid_value

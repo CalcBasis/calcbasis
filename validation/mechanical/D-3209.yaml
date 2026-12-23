@@ -1,0 +1,89 @@
+calculation: mechanical/D-3209
+cases:
+- id: D-3209-V1
+  title: Growth to the double size
+  kind: hand_calculation
+  source: 'Eight times the mass: 50 kg of seed; 50/(2000 x 1e-12) = 2.5e10 crystals.'
+  inputs:
+    crystal_yield: 350 kg
+    seed_size: 100 um
+    crystal_density: 2000 kg/m**3
+    product_size: 200 um
+    growth_rate: 25 um/hour
+  expect:
+    no_warnings: true
+    results:
+      required_seed_mass:
+        value: 50.0
+        unit: kg
+        rel_tol: 1.0e-06
+      seed_number:
+        value: 25000000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      seed_loading:
+        value: 0.142857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      growth_time:
+        value: 4.0
+        unit: hour
+        rel_tol: 1.0e-06
+      product_mass:
+        value: 400.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-3209-V2
+  title: Seed given
+  kind: hand_calculation
+  source: '350/13.4615 + 1 = 27: three times the size.'
+  inputs:
+    crystal_yield: 350 kg
+    seed_size: 100 um
+    crystal_density: 2000 kg/m**3
+    seed_mass: 13.4615384615 kg
+  expect:
+    no_warnings: true
+    results:
+      product_crystal_size:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-06
+      size_increase:
+        value: 200.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: D-3209-B1
+  title: Hardly any growth
+  kind: boundary
+  source: 1 % more size takes 3.0301 % more mass.
+  inputs:
+    crystal_yield: 350 kg
+    seed_size: 100 um
+    crystal_density: 2000 kg/m**3
+    product_size: 101 um
+  expect:
+    results:
+      required_seed_mass:
+        value: 11550.7739
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-3209-R1
+  title: Product smaller than the seed
+  kind: reject
+  source: Not by growth.
+  inputs:
+    crystal_yield: 350 kg
+    seed_size: 100 um
+    crystal_density: 2000 kg/m**3
+    product_size: 80 um
+  expect_error: invalid_value
+- id: D-3209-R2
+  title: Nothing chosen
+  kind: reject
+  source: Size or seed is needed.
+  inputs:
+    crystal_yield: 350 kg
+    seed_size: 100 um
+    crystal_density: 2000 kg/m**3
+  expect_error: missing_input

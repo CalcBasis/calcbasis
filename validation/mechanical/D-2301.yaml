@@ -1,0 +1,116 @@
+calculation: mechanical/D-2301
+cases:
+- id: D-2301-V1
+  title: Water vapour raised by 8 °C
+  kind: cross_check
+  source: Enthalpy and entropy from the iapws package.
+  inputs:
+    vapor_flow: 1000 kg/h
+    boiling_temperature: 100 degC
+    condensing_temperature: 108 degC
+    isentropic_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 18.0960641
+        unit: kW
+        rel_tol: 0.001
+      suction_pressure:
+        value: 101.417978
+        unit: kPa
+        rel_tol: 0.0002
+      discharge_pressure:
+        value: 134.006544
+        unit: kPa
+        rel_tol: 0.0002
+      discharge_temperature:
+        value: 133.504218
+        unit: degC
+        rel_tol: 0.001
+      useful_heat:
+        value: 635.505316
+        unit: kW
+        rel_tol: 0.0001
+      spray_water:
+        value: 23.5789336
+        unit: kg/h
+        rel_tol: 0.003
+      steam_replaced:
+        value: 1023.57893
+        unit: kg/h
+        rel_tol: 0.0001
+- id: D-2301-V2
+  title: Brine with a boiling point rise
+  kind: cross_check
+  source: The vapour starts 3 °C superheated, loses 2 % of its pressure and is cooled with water of 60 °C.
+  inputs:
+    vapor_flow: 1000 kg/h
+    boiling_temperature: 80 degC
+    condensing_temperature: 90 degC
+    isentropic_efficiency: 0.7
+    boiling_point_rise: 3 delta_degC
+    suction_loss: 0.02
+    spray_temperature: 60 degC
+    drive_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      electric_power:
+        value: 40.7206152
+        unit: kW
+        rel_tol: 0.001
+      specific_energy:
+        value: 40.7206152
+        unit: kW*hour/tonne
+        rel_tol: 0.001
+      discharge_temperature:
+        value: 148.62444
+        unit: degC
+        rel_tol: 0.001
+      spray_water:
+        value: 48.3835318
+        unit: kg/h
+        rel_tol: 0.003
+      performance_coefficient:
+        value: 16.365489
+        unit: '1'
+        rel_tol: 0.001
+- id: D-2301-B1
+  title: Large lift without losses
+  kind: boundary
+  source: Isentropic compression; the ratio of 2.9 needs more than one stage.
+  inputs:
+    vapor_flow: 1000 kg/h
+    boiling_temperature: 60 degC
+    condensing_temperature: 85 degC
+    isentropic_efficiency: 1
+  expect:
+    warnings:
+    - two_stages
+    results:
+      shaft_power:
+        value: 51.6470376
+        unit: kW
+        rel_tol: 0.001
+- id: D-2301-R1
+  title: No lift
+  kind: reject
+  source: The vapour could not heat the liquor.
+  inputs:
+    vapor_flow: 1000 kg/h
+    boiling_temperature: 100 degC
+    condensing_temperature: 99 degC
+    isentropic_efficiency: 0.75
+  expect_error: out_of_scope
+- id: D-2301-R2
+  title: Hot spray water
+  kind: reject
+  source: It would not cool.
+  inputs:
+    vapor_flow: 1000 kg/h
+    boiling_temperature: 100 degC
+    condensing_temperature: 108 degC
+    isentropic_efficiency: 0.75
+    spray_temperature: 110 degC
+  expect_error: out_of_scope

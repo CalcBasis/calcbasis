@@ -1,0 +1,138 @@
+calculation: mechanical/D-3003
+cases:
+- id: D-3003-V1
+  title: Salt without water
+  kind: cross_check
+  source: Two nested bisections on the balances of heat and salt, latent heat from the iapws package.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.3
+    feed_temperature: 90 degC
+    final_temperature: 40 degC
+    solubility: 0.25
+    feed_specific_heat: 3200 J/(kg*K)
+    crystallization_heat: 100 kJ/kg
+  expect:
+    no_warnings: true
+    results:
+      water_evaporated:
+        value: 72.4485094
+        unit: kg
+        rel_tol: 1.0e-05
+      crystal_mass:
+        value: 143.112127
+        unit: kg
+        rel_tol: 1.0e-05
+      mother_liquor:
+        value: 784.439363
+        unit: kg
+        rel_tol: 1.0e-05
+      salt_yield:
+        value: 0.477040424
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-3003-V2
+  title: Heptahydrate
+  kind: cross_check
+  source: Same route; one kg of salt gives 2.0476 kg of crystals.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.35
+    feed_temperature: 80 degC
+    final_temperature: 30 degC
+    solubility: 0.4
+    feed_specific_heat: 3000 J/(kg*K)
+    crystallization_heat: 50 kJ/kg
+    hydration_water: 7
+    salt_molar_mass: 120.37 g/mol
+  expect:
+    no_warnings: true
+    results:
+      hydrate_ratio:
+        value: 2.04764476
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_evaporated:
+        value: 70.2996644
+        unit: kg
+        rel_tol: 1.0e-05
+      crystal_mass:
+        value: 416.336717
+        unit: kg
+        rel_tol: 1.0e-05
+      solids_share:
+        value: 0.447818185
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-3003-B1
+  title: Feed at the final temperature
+  kind: boundary
+  source: Without heat to give nothing evaporates; 300 - 0.25 x 700 = 125 kg of supersaturated salt fall out.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.3
+    feed_temperature: 40 degC
+    final_temperature: 40 degC
+    solubility: 0.25
+    feed_specific_heat: 3200 J/(kg*K)
+  expect:
+    results:
+      water_evaporated:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+      crystal_mass:
+        value: 125.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: D-3003-B2
+  title: Too dilute
+  kind: boundary
+  source: 'Only water evaporates: 1000 x 3.2 x 50/r.'
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.05
+    feed_temperature: 90 degC
+    final_temperature: 40 degC
+    solubility: 0.25
+    feed_specific_heat: 3200 J/(kg*K)
+    crystallization_heat: 100 kJ/kg
+  expect:
+    warnings:
+    - no_crystals
+    results:
+      crystal_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+      water_evaporated:
+        value: 66.5003778
+        unit: kg
+        rel_tol: 1.0e-05
+- id: D-3003-R1
+  title: Final temperature above the feed
+  kind: reject
+  source: That is not cooling.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.3
+    feed_temperature: 90 degC
+    final_temperature: 95 degC
+    solubility: 0.25
+    feed_specific_heat: 3200 J/(kg*K)
+    crystallization_heat: 100 kJ/kg
+  expect_error: invalid_value
+- id: D-3003-R2
+  title: Hydrate without molar mass
+  kind: reject
+  source: The bound water cannot be calculated.
+  inputs:
+    feed_mass: 1000 kg
+    feed_fraction: 0.3
+    feed_temperature: 90 degC
+    final_temperature: 40 degC
+    solubility: 0.25
+    feed_specific_heat: 3200 J/(kg*K)
+    crystallization_heat: 100 kJ/kg
+    hydration_water: 7
+  expect_error: missing_input

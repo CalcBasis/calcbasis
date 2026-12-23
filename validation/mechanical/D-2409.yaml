@@ -1,0 +1,84 @@
+calculation: mechanical/D-2409
+cases:
+- id: D-2409-V1
+  title: 1 g of liquor per kg of vapour
+  kind: hand_calculation
+  source: 10 kg/h of liquor with 3 kg/h of solids, 24 t in 8000 h; 3/10010 = 299.7 mg/kg.
+  inputs:
+    vapor_flow: 10000 kg/h
+    liquor_fraction: 0.3
+    entrainment: 0.001
+  expect:
+    no_warnings: true
+    results:
+      solids_lost:
+        value: 3.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      yearly_loss:
+        value: 24.0
+        unit: tonne
+        rel_tol: 1.0e-06
+      solids_in_condensate:
+        value: 299.7003
+        unit: '1'
+        rel_tol: 1.0e-06
+      decontamination_factor:
+        value: 1001.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      entrained_liquor:
+        value: 10.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+- id: D-2409-V2
+  title: From the condensate, with a separator
+  kind: hand_calculation
+  source: 'The way back; 95 % less liquor: 0.15/10000.5.'
+  inputs:
+    vapor_flow: 10000 kg/h
+    liquor_fraction: 0.3
+    condensate_solids: 0.0002997002997
+    separator_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      entrained_share:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-06
+      solids_after_separator:
+        value: 14.99925
+        unit: '1'
+        rel_tol: 1.0e-06
+      yearly_recovery:
+        value: 22.8
+        unit: tonne
+        rel_tol: 1.0e-06
+- id: D-2409-B1
+  title: No entrainment
+  kind: boundary
+  source: Pure condensate.
+  inputs:
+    vapor_flow: 10000 kg/h
+    liquor_fraction: 0.3
+    entrainment: 0
+  expect:
+    results:
+      solids_lost:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      solids_in_condensate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: D-2409-R1
+  title: Condensate richer than the liquor
+  kind: reject
+  source: Not possible.
+  inputs:
+    vapor_flow: 10000 kg/h
+    liquor_fraction: 0.01
+    condensate_solids: 0.02
+  expect_error: invalid_value

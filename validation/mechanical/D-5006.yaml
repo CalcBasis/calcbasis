@@ -1,0 +1,118 @@
+calculation: mechanical/D-5006
+cases:
+- id: D-5006-V1
+  title: Copper isotherm
+  kind: hand_calculation
+  source: 12 g/L at full loading and K = 2 L/g give 6 at 0.5 and 10 at 2.5; at 1 it is 8.
+  inputs:
+    aqueous_1: 0.5 kg/m**3
+    organic_1: 6 kg/m**3
+    aqueous_2: 2.5 kg/m**3
+    organic_2: 10 kg/m**3
+    aqueous: 1 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      organic:
+        value: 8.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      greatest_loading:
+        value: 12.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      equilibrium_constant:
+        value: 2.0
+        unit: m**3/kg
+        rel_tol: 1.0e-06
+      loading_share:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      distribution_ratio:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dilute_distribution_ratio:
+        value: 24.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5006-V2
+  title: Extractant per metal
+  kind: hand_calculation
+  source: 0.4 mol/L over 12/63.5 mol/L.
+  inputs:
+    aqueous_1: 0.5 kg/m**3
+    organic_1: 6 kg/m**3
+    aqueous_2: 2.5 kg/m**3
+    organic_2: 10 kg/m**3
+    aqueous: 2 kg/m**3
+    extractant_molarity: 0.4 mol/L
+    metal_molar_mass: 63.5 g/mol
+  expect:
+    no_warnings: true
+    results:
+      organic:
+        value: 9.6
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      extractant_per_metal:
+        value: 2.11666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5006-B1
+  title: Beyond the points
+  kind: boundary
+  source: At 50 g/L the phase is 99 % full.
+  inputs:
+    aqueous_1: 0.5 kg/m**3
+    organic_1: 6 kg/m**3
+    aqueous_2: 2.5 kg/m**3
+    organic_2: 10 kg/m**3
+    aqueous: 50 kg/m**3
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      organic:
+        value: 11.8811881
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      loading_share:
+        value: 0.99009901
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5006-R1
+  title: Straight line
+  kind: reject
+  source: 'In proportion: no limit can be found.'
+  inputs:
+    aqueous_1: 0.5 kg/m**3
+    organic_1: 6 kg/m**3
+    aqueous_2: 2.5 kg/m**3
+    organic_2: 30 kg/m**3
+    aqueous: 1 kg/m**3
+  expect_error: out_of_scope
+- id: D-5006-R2
+  title: Points exchanged
+  kind: reject
+  source: The first must be the weaker one.
+  inputs:
+    aqueous_1: 2.5 kg/m**3
+    organic_1: 10 kg/m**3
+    aqueous_2: 0.5 kg/m**3
+    organic_2: 6 kg/m**3
+    aqueous: 1 kg/m**3
+  expect_error: invalid_value
+- id: D-5006-R3
+  title: Molar mass missing
+  kind: reject
+  source: The molar ratio needs it.
+  inputs:
+    aqueous_1: 0.5 kg/m**3
+    organic_1: 6 kg/m**3
+    aqueous_2: 2.5 kg/m**3
+    organic_2: 10 kg/m**3
+    aqueous: 1 kg/m**3
+    extractant_molarity: 0.4 mol/L
+  expect_error: missing_input

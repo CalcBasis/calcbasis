@@ -1,0 +1,97 @@
+calculation: mechanical/D-5111
+cases:
+- id: D-5111-V1
+  title: Three stages
+  kind: cross_check
+  source: The least cost is found by search over the solvent flow.
+  inputs:
+    carrier_flow: 1000 kg/h
+    feed_ratio: 0.02
+    distribution: 2
+    stages: 3
+    value_ratio: 250
+  expect:
+    no_warnings: true
+    results:
+      best_solvent_flow:
+        value: 905.234414
+        unit: kg/h
+        rel_tol: 1.0e-05
+      extraction_factor:
+        value: 1.81046883
+        unit: '1'
+        rel_tol: 1.0e-05
+      extracted_share:
+        value: 0.916823428
+        unit: '1'
+        rel_tol: 1.0e-05
+      solute_lost:
+        value: 1.66353144
+        unit: kg/h
+        rel_tol: 1.0e-05
+      cost_share:
+        value: 0.264223455
+        unit: '1'
+        rel_tol: 1.0e-08
+      solvent_cost_share:
+        value: 0.685203678
+        unit: '1'
+        rel_tol: 1.0e-05
+      extract:
+        value: 0.0202560445
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: D-5111-V2
+  title: One stage
+  kind: hand_calculation
+  source: 1/(1 + E) + E/10 is least at E = 10^0.5 - 1.
+  inputs:
+    carrier_flow: 1000 kg/h
+    feed_ratio: 0.02
+    distribution: 2
+    stages: 1
+    value_ratio: 250
+  expect:
+    no_warnings: true
+    results:
+      extraction_factor:
+        value: 2.16227766
+        unit: '1'
+        rel_tol: 1.0e-06
+      best_solvent_flow:
+        value: 1081.13883
+        unit: kg/h
+        rel_tol: 1.0e-06
+      raffinate:
+        value: 0.00632455532
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5111-B1
+  title: Barely worth it
+  kind: boundary
+  source: 'The solute is worth 1.25 times the solvent it needs at the start: E = 1.25^0.5 - 1 for one stage.'
+  inputs:
+    carrier_flow: 1000 kg/h
+    feed_ratio: 0.02
+    distribution: 2
+    stages: 1
+    value_ratio: 31.25
+  expect:
+    warnings:
+    - low_factor
+    results:
+      extraction_factor:
+        value: 0.118033989
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: D-5111-R1
+  title: Solvent too dear
+  kind: reject
+  source: 2 x 20 x 0.02 = 0.8 is below 1.
+  inputs:
+    carrier_flow: 1000 kg/h
+    feed_ratio: 0.02
+    distribution: 2
+    stages: 3
+    value_ratio: 20
+  expect_error: out_of_scope
