@@ -1,0 +1,185 @@
+calculation: mechanical/T-4104
+cases:
+- id: T-4104-V1
+  title: Pipe column of 14 m
+  kind: hand_calculation
+  source: L/r = 148.5; 6.81 kN own weight; strength from the loads P_y and P_e.
+  inputs:
+    roof_load:
+      value: 150.0
+      unit: kN
+    length:
+      value: 14.0
+      unit: m
+    area:
+      value: 63.2
+      unit: cm**2
+    radius_of_gyration:
+      value: 94.3
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+    bearing_pressure:
+      value: 100.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      column_load:
+        value: 156.811385
+        unit: kN
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 148.462354
+        unit: '1'
+        rel_tol: 1.0e-06
+      column_capacity:
+        value: 297.233158
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 52.7570297
+        unit: percent
+        rel_tol: 1.0e-06
+      smallest_radius:
+        value: 77.7777778
+        unit: mm
+        rel_tol: 1.0e-06
+      base_area:
+        value: 1.56811385
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: T-4104-V2
+  title: Short column
+  kind: hand_calculation
+  source: 'L/r = 53: the inelastic branch.'
+  inputs:
+    roof_load:
+      value: 150.0
+      unit: kN
+    length:
+      value: 5.0
+      unit: m
+    area:
+      value: 63.2
+      unit: cm**2
+    radius_of_gyration:
+      value: 94.3
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      column_capacity:
+        value: 787.186668
+        unit: kN
+        rel_tol: 1.0e-06
+      column_load:
+        value: 152.432638
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4104-B1
+  title: Slenderness of exactly 180
+  kind: boundary
+  source: L = 180·94.3 mm.
+  inputs:
+    roof_load:
+      value: 50.0
+      unit: kN
+    length:
+      value: 16.974
+      unit: m
+    area:
+      value: 63.2
+      unit: cm**2
+    radius_of_gyration:
+      value: 94.3
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4104-B2
+  title: A little longer
+  kind: boundary
+  source: L/r = 181.
+  inputs:
+    roof_load:
+      value: 50.0
+      unit: kN
+    length:
+      value: 17.0683
+      unit: m
+    area:
+      value: 63.2
+      unit: cm**2
+    radius_of_gyration:
+      value: 94.3
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    warnings:
+    - too_slender
+    results:
+      slenderness:
+        value: 181.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4104-B3
+  title: Overloaded
+  kind: boundary
+  source: 600 kN is too much.
+  inputs:
+    roof_load:
+      value: 600.0
+      unit: kN
+    length:
+      value: 14.0
+      unit: m
+    area:
+      value: 63.2
+      unit: cm**2
+    radius_of_gyration:
+      value: 94.3
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+  expect:
+    warnings:
+    - column_overloaded
+    results:
+      column_load:
+        value: 606.811385
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4104-R1
+  title: Length without a unit
+  kind: reject
+  source: 14 can be metres or feet.
+  inputs:
+    roof_load:
+      value: 150.0
+      unit: kN
+    length: 14.0
+    area:
+      value: 63.2
+      unit: cm**2
+    radius_of_gyration:
+      value: 94.3
+      unit: mm
+    yield_strength:
+      value: 240.0
+      unit: MPa
+  expect_error: missing_unit

@@ -3,7 +3,7 @@
 For every open-source calculation this lists its verification cases and runs the
 featured case through the engine, so the numbers on a calculation page are the
 engine's own. It also parses ERRATA.md and writes short-id redirects: rules in _redirects up to
-MAX_RULES, and the rest as a list from which short-id-pages.mjs writes small redirect pages.
+MAX_RULES, and all of them as a list from which short-id-pages.mjs writes small redirect pages.
 
 Run from the repository root:  uv run python site/scripts/export_site_data.py
 Output (not committed):         site/src/data/generated.json, site/public/_redirects
@@ -135,7 +135,7 @@ def main() -> int:
                 "errata": errata(),
                 "notes": note_runs(),
                 "keywords": keywords,
-                "short_id_pages": redirects[MAX_RULES:],
+                "short_id_pages": redirects,
             },
             ensure_ascii=False,
             indent=1,
@@ -145,9 +145,7 @@ def main() -> int:
     )
     rules = [f"{source} {target} 301" for source, target in redirects[:MAX_RULES]]
     (SITE / "public" / "_redirects").write_text("\n".join(rules) + "\n", encoding="utf-8")
-    print(
-        f"site data: {len(out)} calculations, {len(rules)} redirect rules, {len(redirects) - len(rules)} redirect pages"
-    )
+    print(f"site data: {len(out)} calculations, {len(rules)} redirect rules, {len(redirects)} redirect pages")
     return 0
 
 

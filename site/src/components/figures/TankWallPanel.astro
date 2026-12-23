@@ -1,0 +1,17 @@
+---
+/** Piece of a curved tank wall with its forces. Slots: T1, T2, R1, R2, t. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Left a tank with a curved wall and a small marked piece. Right the piece enlarged with forces along the meridian and around the tank.">
+  <Defs />
+  <path d="M36 232 V120 C36 70 70 44 120 44 C170 44 204 70 204 120 V232 Z" fill="#eef2f3" stroke="#14232b" stroke-width="2.5" /><path d="M120 28 V250" stroke="#3a4a52" stroke-dasharray="8 4 2 4" />
+  <path d="M166 63 L188 82 L178 92 L157 74 Z" fill="#b93a0a" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="136" y1="109" x2="169" y2="82" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="120" y1="136" x2="178" y2="88" marker-end="url(#ah)" /><path d="M196 78 C220 66 232 70 248 84" stroke-dasharray="4 3" /></g><circle cx="143" cy="117" r="3" fill="#2f6f8f" /><circle cx="120" cy="136" r="3" fill="#2f6f8f" />
+  <path d="M282 100 Q328 86 374 100 V186 Q328 172 282 186 Z" fill="#e9b9a5" stroke="#14232b" stroke-width="1.5" /><path d="M282 100 L288 92 Q334 78 380 92 V178 L374 186 V100 Q328 86 282 100 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#b93a0a" stroke-width="2.5"><line x1="330" y1="76" x2="330" y2="38" marker-end="url(#af)" /><line x1="328" y1="188" x2="328" y2="226" marker-end="url(#af)" /><line x1="278" y1="142" x2="244" y2="142" marker-end="url(#af)" /><line x1="386" y1="138" x2="420" y2="138" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M396 208 L379 183" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.R1} x={128} y={94} /><Sym s={l.R2} x={140} y={138} /><Sym s={l.t} x={400} y={220} /></g><g class="sym load"><Sym s={l.T1} x={340} y={46} /><Sym s={l.T2} x={400} y={126} /></g><g class="note"><text x="96" y="268">axis of the tank</text></g>
+</svg>

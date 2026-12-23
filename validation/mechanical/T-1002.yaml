@@ -1,0 +1,199 @@
+calculation: mechanical/T-1002
+cases:
+- id: T-1002-P1
+  title: Example of A.4.6
+  kind: published
+  source: 'API Recommended Practice 2350, 3rd edition (2005), A.4.6: 15 minutes at 4000 barrels per hour into 50,000
+    barrels of 50 ft height are 12 in.'
+  inputs:
+    diameter:
+      value: 25.7708526664
+      unit: m
+    overfill_level:
+      value: 15.24
+      unit: m
+    fill_rate:
+      value: 635.949179712
+      unit: m**3/hour
+    response_time:
+      value: 15.0
+      unit: min
+    stages: one
+  expect:
+    no_warnings: true
+    results:
+      response_height:
+        value: 0.3048
+        unit: m
+        rel_tol: 1.0e-06
+      high_high_level:
+        value: 14.9352
+        unit: m
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 14.6304
+        unit: m
+        rel_tol: 1.0e-06
+- id: T-1002-V1
+  title: Two alarms, 10 minutes each
+  kind: hand_calculation
+  source: '200 m³ for each step on 706.9 m²: three steps of 0.2829 m.'
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    overfill_level:
+      value: 15.0
+      unit: m
+    fill_rate:
+      value: 1200.0
+      unit: m**3/hour
+    response_time:
+      value: 10.0
+      unit: min
+  expect:
+    no_warnings: true
+    results:
+      high_high_level:
+        value: 14.7170579
+        unit: m
+        rel_tol: 1.0e-06
+      high_level:
+        value: 14.4341158
+        unit: m
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 14.1511736
+        unit: m
+        rel_tol: 1.0e-06
+      rise_rate:
+        value: 1.69765273
+        unit: m/hour
+        rel_tol: 1.0e-06
+      lost_volume:
+        value: 600.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 10002.8752
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1002-V2
+  title: Different times, factor 1.2, roof on its legs
+  kind: hand_calculation
+  source: 1.2·1200/60 = 24 m³ a minute; 8 + 12 + 5 minutes.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    overfill_level:
+      value: 15.0
+      unit: m
+    fill_rate:
+      value: 1200.0
+      unit: m**3/hour
+    response_time:
+      value: 8.0
+      unit: min
+    high_time:
+      value: 12.0
+      unit: min
+    normal_time:
+      value: 5.0
+      unit: min
+    safety_factor: 1.2
+    low_level:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      high_high_level:
+        value: 14.7283756
+        unit: m
+        rel_tol: 1.0e-06
+      high_level:
+        value: 14.3209389
+        unit: m
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 14.1511736
+        unit: m
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 8730.53018
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1002-B1
+  title: High alarm too close
+  kind: boundary
+  source: 9 minutes between the alarms, 10 needed.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    overfill_level:
+      value: 15.0
+      unit: m
+    fill_rate:
+      value: 1200.0
+      unit: m**3/hour
+    response_time:
+      value: 10.0
+      unit: min
+    high_time:
+      value: 9.0
+      unit: min
+  expect:
+    warnings:
+    - high_alarm_too_late
+    results:
+      lost_volume:
+        value: 580.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1002-B2
+  title: High alarm just far enough
+  kind: boundary
+  source: 10 minutes for both.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    overfill_level:
+      value: 15.0
+      unit: m
+    fill_rate:
+      value: 1200.0
+      unit: m**3/hour
+    response_time:
+      value: 10.0
+      unit: min
+    high_time:
+      value: 10.0
+      unit: min
+  expect:
+    no_warnings: true
+    results:
+      lost_volume:
+        value: 600.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: T-1002-R1
+  title: No working volume left
+  kind: reject
+  source: 40,000 m³/h for 30 minutes would need 28 m.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    overfill_level:
+      value: 15.0
+      unit: m
+    fill_rate:
+      value: 40000.0
+      unit: m**3/hour
+    response_time:
+      value: 10.0
+      unit: min
+  expect_error: invalid_value
