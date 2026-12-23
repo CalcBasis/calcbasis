@@ -1,0 +1,200 @@
+calculation: mechanical/G-7172
+cases:
+- id: G-7172-V1
+  title: Roof deck under wall suction, LRFD
+  kind: hand_calculation
+  source: 'By equation 2.2-1b as printed: φ = 0.70, N = 3.281/m, β = 9.44.'
+  inputs:
+    design_basis: LRFD
+    factor: 0.7
+    fastener_strength: 9 kN
+    fasteners_per_length: 3.281 1/m
+    panel_length: 5.486 m
+    connection_factor: 9.44
+    edge_load: 4 kN/m
+    shear: 6 kN/m
+    eccentricity: 22 mm
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 7.91632
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 11.309
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_without_edge_load:
+        value: 9.60046
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.824577
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.801401
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_moment:
+        value: 0.088
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      force_along_panel:
+        value: 5.81967
+        unit: kN
+        rel_tol: 1.0e-05
+      force_across_panel:
+        value: 2.41278
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7172-V2
+  title: The same in ASD
+  kind: hand_calculation
+  source: Equation 2.2-1a with Ω = 2.3.
+  inputs:
+    design_basis: ASD
+    factor: 2.3
+    fastener_strength: 9 kN
+    fasteners_per_length: 3.281 1/m
+    panel_length: 5.486 m
+    connection_factor: 9.44
+    edge_load: 2.5 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 4.91028
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 11.2936
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_without_edge_load:
+        value: 5.96302
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.823455
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_along_panel:
+        value: 3.61554
+        unit: kN
+        rel_tol: 1.0e-05
+      force_across_panel:
+        value: 1.49658
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7172-V3
+  title: Overloaded corner fastener
+  kind: hand_calculation
+  source: v = 12 kN/m with q = 10 kN/m.
+  inputs:
+    design_basis: LSD
+    factor: 0.6
+    fastener_strength: 9 kN
+    fasteners_per_length: 3.281 1/m
+    panel_length: 5.486 m
+    connection_factor: 9.44
+    edge_load: 10 kN/m
+    shear: 12 kN/m
+  expect:
+    warnings:
+    - overstressed
+    results:
+      available_shear:
+        value: 3.82797
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 6.37996
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_without_edge_load:
+        value: 8.22897
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 0.465183
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.97558
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_along_panel:
+        value: 5.27246
+        unit: kN
+        rel_tol: 1.0e-05
+      force_across_panel:
+        value: 1.16671
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7172-V4
+  title: No edge load
+  kind: boundary
+  source: S_nf = P·N·β/√(N²·L² + β²), equation D1-2.
+  inputs:
+    design_basis: LRFD
+    factor: 0.7
+    fastener_strength: 9 kN
+    fasteners_per_length: 3.281 1/m
+    panel_length: 5.486 m
+    connection_factor: 9.44
+    edge_load: 0 kN/m
+  expect:
+    no_warnings: true
+    results:
+      available_shear:
+        value: 9.60046
+        unit: kN/m
+        rel_tol: 1.0e-05
+      nominal_shear:
+        value: 13.7149
+        unit: kN/m
+        rel_tol: 1.0e-05
+      shear_without_edge_load:
+        value: 9.60046
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_along_panel:
+        value: 5.57925
+        unit: kN
+        rel_tol: 1.0e-05
+      force_across_panel:
+        value: 2.92608
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7172-V5
+  title: Edge load alone too large
+  kind: reject
+  source: 25/3.281 = 7.6 kN on 6.3 kN.
+  inputs:
+    design_basis: LRFD
+    factor: 0.7
+    fastener_strength: 9 kN
+    fasteners_per_length: 3.281 1/m
+    panel_length: 5.486 m
+    connection_factor: 9.44
+    edge_load: 25 kN/m
+  expect_error: out_of_scope
+- id: G-7172-V6
+  title: φ entered for ASD
+  kind: reject
+  source: Ω is above 1.
+  inputs:
+    design_basis: ASD
+    factor: 0.7
+    fastener_strength: 9 kN
+    fasteners_per_length: 3.281 1/m
+    panel_length: 5.486 m
+    connection_factor: 9.44
+    edge_load: 4 kN/m
+  expect_error: invalid_value

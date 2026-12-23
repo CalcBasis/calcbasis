@@ -549,7 +549,7 @@
     }
   },
   "counts": {
-    "available": 2074,
+    "available": 2079,
     "hosted": 230,
     "planned": 0
   },
@@ -200226,7 +200226,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7132-steel-deck-diaphragm-stiffness",
       "guidance": "Use this for the stiffness G' of a bare steel deck roof, to find its deflection or to tell a flexible diaphragm from a rigid one. Use the same panel and fastener pattern as in mechanical/G-7131. Add the span, depth and load of the diaphragm to get the deflection at midspan.",
-      "updated": "2026-12-23T02:25:07+00:00",
+      "updated": "2026-12-23T02:25:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -210903,7 +210903,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7163-perforated-deck-stiffness",
       "guidance": "Use this for acoustic roof deck with holes in the webs or flats. For deck without holes use mechanical/G-7132, and for deck with a bottom plate mechanical/G-7164. The strength comes from mechanical/G-7131.",
-      "updated": "2026-12-23T02:25:07+00:00",
+      "updated": "2026-12-23T02:25:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211391,7 +211391,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7164-cellular-deck-stiffness",
       "guidance": "Use this for cellular floor deck, a fluted sheet on a flat bottom plate. For open deck use mechanical/G-7132, and for perforated open deck mechanical/G-7163.",
-      "updated": "2026-12-23T02:25:07+00:00",
+      "updated": "2026-12-23T02:25:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211618,7 +211618,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7165-deck-over-insulation",
       "guidance": "Use this for metal building roofs and walls with insulation between panel and purlin. Put the reduced screw strengths into mechanical/G-7131. For wood supports use mechanical/G-7167.",
-      "updated": "2026-12-23T02:25:07+00:00",
+      "updated": "2026-12-23T02:25:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -211856,7 +211856,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7166-double-skin-panel-shear",
       "guidance": "Use this for a liner panel on the supports with sub-purlins and a second panel above. First get the diaphragm strength of the liner panel from mechanical/G-7131.",
-      "updated": "2026-12-23T02:25:07+00:00",
+      "updated": "2026-12-23T02:25:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -212135,7 +212135,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7167-top-flat-wood-fastener",
       "guidance": "Use this for lap screws and nails through the ribs of metal roofing into wood purlins. For fasteners through the bottom flat use mechanical/G-7162.",
-      "updated": "2026-12-23T02:25:07+00:00",
+      "updated": "2026-12-23T02:25:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -212152,6 +212152,1581 @@
         }
       ],
       "featured_case": "G-7167-V1"
+    },
+    {
+      "id": "mechanical/G-7168",
+      "name": "Cold-formed steel frame: notional load, reduced stiffness and second-order B1 and B2 (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Second-order moment and axial force of a member in a cold-formed steel frame from a first-order analysis, with the notional load and the reduced stiffness of the direct analysis method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "story_load",
+          "description": "Vertical load on the whole story, with leaning columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_st",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{st}}"
+        },
+        {
+          "name": "frame_load",
+          "description": "Part of it in columns of moment frames. 0 for braced frames.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_mf",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{mf}"
+        },
+        {
+          "name": "story_height",
+          "description": "Height of the story.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "story_shear",
+          "description": "Story shear of the first-order analysis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "story_drift",
+          "description": "First-order drift from this story shear, with the reduced stiffness 0.90·τ_b·E·I.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δ_F",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_{F}"
+        },
+        {
+          "name": "level_load",
+          "description": "Gravity load applied at the level, for its notional load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Y",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "axial_nt",
+          "description": "Compression in the member with the frame held against sway.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_nt",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{nt}}"
+        },
+        {
+          "name": "axial_lt",
+          "description": "Compression in the member from sway.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_lt",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{lt}}"
+        },
+        {
+          "name": "moment_nt",
+          "description": "Largest moment in the member with the frame held against sway.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_nt",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{nt}}"
+        },
+        {
+          "name": "moment_lt",
+          "description": "Largest moment in the member from sway.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_lt",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{lt}}"
+        },
+        {
+          "name": "second_moment",
+          "description": "Second moment of area in the plane of bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "area",
+          "description": "Gross area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 165.0,
+            "hard_min_exclusive": false,
+            "hard_max": 552.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member between supports in the plane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "length_factor",
+          "description": "Effective length factor without sway.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The value of the standard unless an analysis gives a smaller one.",
+            "unit": "1"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "transverse_load",
+          "description": "Load on the member between its ends.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Columns usually carry load at their ends only."
+          }
+        },
+        {
+          "name": "moment_ratio",
+          "description": "Smaller over larger end moment, positive for reverse curvature and negative for single curvature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_M",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": -1.0,
+            "reason": "Uniform moment in single curvature, the worst case.",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{M}"
+        },
+        {
+          "name": "extra_notional_load",
+          "description": "Apply 1/1000 more notional load at all levels in place of τ_b below 1.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The reduction τ_b is used."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment",
+          "description": "Second-order moment in the member.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_force",
+          "description": "Second-order compression in the member.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "member_amplifier",
+          "description": "Amplifier for the curvature of the member.",
+          "unit": "1",
+          "symbol": "B_1",
+          "symbol_latex": "B_{1}"
+        },
+        {
+          "name": "story_amplifier",
+          "description": "Amplifier for the sway of the story.",
+          "unit": "1",
+          "symbol": "B_2",
+          "symbol_latex": "B_{2}"
+        },
+        {
+          "name": "notional_load",
+          "description": "Notional lateral load at the level.",
+          "unit": "kN",
+          "symbol": "N_i",
+          "symbol_latex": "N_i"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "Factor on E·I in the frame analysis.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_factor",
+          "description": "Factor for the shape of the moment diagram.",
+          "unit": "1",
+          "symbol": "C_m",
+          "symbol_latex": "C_m"
+        },
+        {
+          "name": "member_buckling_load",
+          "description": "Buckling load of the member without sway.",
+          "unit": "kN",
+          "symbol": "P_e1",
+          "symbol_latex": "P_{\\mathrm{e1}}"
+        },
+        {
+          "name": "story_buckling_load",
+          "description": "Buckling load of the story.",
+          "unit": "kN",
+          "symbol": "P_es",
+          "symbol_latex": "P_{\\mathrm{es}}"
+        },
+        {
+          "name": "yield_ratio",
+          "description": "Axial force over the yield load.",
+          "unit": "1",
+          "symbol": "r_y",
+          "symbol_latex": "r_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M = B_1·M_nt + B_2·M_lt, P = P_nt + B_2·P_lt",
+          "latex": "M = B_1 M_{nt} + B_2 M_{lt}, \\quad P = P_{nt} + B_2 P_{lt}"
+        },
+        {
+          "text": "B_1 = C_m/(1 − α·(P_nt + P_lt)/P_e1) ≥ 1",
+          "latex": "B_1 = \\frac{C_m}{1 - \\alpha \\frac{P_{nt} + P_{lt}}{P_{e1}}} \\ge 1"
+        },
+        {
+          "text": "B_2 = 1/(1 − α·P_st/P_es) ≥ 1",
+          "latex": "B_2 = \\frac{1}{1 - \\alpha \\frac{P_{st}}{P_{es}}} \\ge 1"
+        },
+        {
+          "text": "P_es = R_M·H·F/Δ_F, R_M = 1 − 0.15·P_mf/P_st",
+          "latex": "P_{es} = \\frac{R_M H F}{\\Delta_F}, \\quad R_M = 1 - 0.15 \\frac{P_{mf}}{P_{st}}"
+        },
+        {
+          "text": "P_e1 = π²·κ·E·I/(K_1·L)², κ = 0.90·τ_b",
+          "latex": "P_{e1} = \\frac{\\pi^2 \\kappa E I}{(K_1 L)^2}, \\quad \\kappa = 0.90 \\tau_b"
+        },
+        {
+          "text": "τ_b = 1 (r_y ≤ 0.5), 4·r_y·(1 − r_y) (r_y > 0.5), r_y = α·P/(A_g·F_y)",
+          "latex": "\\tau_b = 1\\ (r_y \\le 0.5), \\quad \\tau_b = 4 r_y (1 - r_y)\\ (r_y > 0.5), \\quad r_y = \\frac{\\alpha P}{A_g F_y}"
+        },
+        {
+          "text": "C_m = 0.6 − 0.4·r_M, or 1 with load between the ends",
+          "latex": "C_m = 0.6 - 0.4 r_M \\text{, or 1 with load between the ends}"
+        },
+        {
+          "text": "N_i = α·Y/240, with 1/1000 more in place of τ_b",
+          "latex": "N_i = \\frac{\\alpha Y}{240} \\text{, with } \\frac{1}{1000} \\text{ more in place of } \\tau_b"
+        },
+        {
+          "text": "α = 1.0 (LRFD, LSD), 1.6 (ASD)",
+          "latex": "\\alpha = 1.0\\ \\text{(LRFD, LSD)},\\ 1.6\\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa. Gravity loads act mainly on vertical columns, walls or frames.",
+        "All loads come from the same load combination."
+      ],
+      "limitations": [
+        "The member check then uses an effective length factor of 1, for example in mechanical/G-7128.",
+        "The notional loads may be left out of combinations with other lateral loads if B_2 is at most 1.7."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "C1.1.1.2, C1.1.1.3, C1.2.1.1",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7128",
+        "mechanical/G-7118",
+        "mechanical/G-4302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7168.yaml"
+      },
+      "name_zh": "冷弯型钢框架直接分析法：假想水平力、刚度折减与 B1、B2 放大（AISI S100）",
+      "keywords": [
+        "cold-formed steel frame direct analysis method",
+        "AISI S100 notional load 1/240",
+        "cold-formed frame second-order B1 B2",
+        "AISI S100 C1.2 amplified first-order analysis",
+        "冷弯型钢 框架 二阶效应 直接分析法",
+        "冷弯薄壁 框架 假想水平力 1/240",
+        "冷弯 刚架 弯矩放大系数 刚度折减 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7168-cold-formed-frame-stability",
+      "guidance": "Use this for cold-formed steel frames and racks of columns after AISI S100. For hot-rolled frames after AISC 360 use mechanical/G-4302. Check the member with the results in mechanical/G-7128.",
+      "updated": "2026-12-23T02:31:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7168-V1"
+    },
+    {
+      "id": "mechanical/G-7169",
+      "name": "Web crippling of a cold-formed C-section with web holes: reduction factor (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reduction of the web crippling strength of a cold-formed stud or joist by a hole in the web near a support or a concentrated load, and the distance at which the hole has no effect.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reaction",
+          "description": "One-flange load at the end of the member (end) or inside the span (interior).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "end",
+            "interior"
+          ]
+        },
+        {
+          "name": "web_strength",
+          "description": "Web crippling strength without the hole, nominal or available, AISI S100 G5.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "web_height",
+          "description": "Flat depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "hole_shape",
+          "description": "Shape of the hole.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "noncircular"
+          ]
+        },
+        {
+          "name": "hole_depth",
+          "description": "Depth of the hole across the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 14.3,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "hole_length",
+          "description": "Length of a noncircular hole along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "hole_distance",
+          "description": "Clear distance along the member from the edge of the bearing to the hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length of the bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "load",
+          "description": "Load or reaction, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduced_strength",
+          "description": "Strength of the web with the hole.",
+          "unit": "kN",
+          "symbol": "P_h",
+          "symbol_latex": "P_{h}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for the hole.",
+          "unit": "1",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "full_strength_distance",
+          "description": "Distance from which the hole has no effect.",
+          "unit": "mm",
+          "symbol": "x_0",
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "utilisation",
+          "description": "Load over strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_h = R_c·P_0",
+          "latex": "P_h = R_c P_0"
+        },
+        {
+          "text": "End: R_c = 1.01 − 0.325·d_h/h + 0.083·x/h ≤ 1, N ≥ 25.4 mm",
+          "latex": "\\text{End: } R_c = 1.01 - 0.325 \\frac{d_h}{h} + 0.083 \\frac{x}{h} \\le 1, \\quad N \\ge 25.4\\ \\text{mm}"
+        },
+        {
+          "text": "Interior: R_c = 0.90 − 0.047·d_h/h + 0.053·x/h ≤ 1, N ≥ 76.2 mm",
+          "latex": "\\text{Interior: } R_c = 0.90 - 0.047 \\frac{d_h}{h} + 0.053 \\frac{x}{h} \\le 1, \\quad N \\ge 76.2\\ \\text{mm}"
+        },
+        {
+          "text": "x_0 = distance x at which R_c = 1",
+          "latex": "x_0 = \\text{distance } x \\text{ at which } R_c = 1"
+        }
+      ],
+      "assumptions": [
+        "Hole at mid-depth of the web, with at least 457 mm clear between holes.",
+        "From the end of the member to the hole there is at least the depth of the section.",
+        "Corner radii of a noncircular hole are at least 2·t."
+      ],
+      "limitations": [
+        "One-flange loading only. A hole inside the bearing length needs a bearing stiffener.",
+        "Holes without stiffened edges."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "G5, G6",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7111",
+        "mechanical/G-7126",
+        "mechanical/G-7115"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7169.yaml"
+      },
+      "name_zh": "腹板开孔的冷弯 C 型钢：腹板压屈折减系数（AISI S100）",
+      "keywords": [
+        "web crippling with holes",
+        "punched stud joist web crippling reduction",
+        "AISI S100 G6 web hole factor Rc",
+        "C-section web opening near support",
+        "冷弯 C 型钢 腹板开孔 压屈 折减",
+        "轻钢龙骨 腹板孔 支座 局部承压",
+        "开孔腹板 折减系数 Rc AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7169-web-crippling-holes",
+      "guidance": "Use this for punched studs and joists with a hole near a support or a point load. First get the strength without the hole, for example from mechanical/G-7111.",
+      "updated": "2026-12-23T02:31:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7169-V1"
+    },
+    {
+      "id": "mechanical/G-7170",
+      "name": "Compression cover plate on fluted deck with spaced connectors: effective width (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of the flat plate of cellular deck in compression between two lines of connectors, with buckling between the connectors along the span, and the values for its edge stiffener.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "line_spacing",
+          "description": "Distance between two lines of connectors across the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "connector_spacing",
+          "description": "Spacing of the connectors along the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 50.8,
+            "hard_min_exclusive": false,
+            "hard_max": 203.2,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the cover plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.88,
+            "hard_min_exclusive": false,
+            "hard_max": 1.53,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "depth",
+          "description": "Whole depth of the built-up deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 38.0,
+            "hard_min_exclusive": false,
+            "hard_max": 191.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stress",
+          "description": "Compression in the cover plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the cover plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 227.0,
+            "hard_min_exclusive": false,
+            "hard_max": 414.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "edge_width",
+          "description": "Flat width from the last line of connectors to the edge stiffener, for the stiffener values.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width between two lines of connectors.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Effective over full width.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "column_buckling_stress",
+          "description": "Buckling stress between connectors along the span.",
+          "unit": "MPa",
+          "symbol": "F_c",
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "full_spacing",
+          "description": "Connector spacing without buckling along the span.",
+          "unit": "mm",
+          "symbol": "s_0",
+          "symbol_latex": "s_{0}"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Flat width to use for the edge stiffener.",
+          "unit": "mm",
+          "symbol": "w_e",
+          "symbol_latex": "w_{e}"
+        },
+        {
+          "name": "stiffener_stress",
+          "description": "Stress to use for the edge stiffener.",
+          "unit": "MPa",
+          "symbol": "f_e",
+          "symbol_latex": "f_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plate_buckling_stress",
+          "description": "Buckling stress between the lines.",
+          "unit": "MPa",
+          "symbol": "F_crl",
+          "symbol_latex": "F_{\\mathrm{crl}}"
+        },
+        {
+          "name": "local_factor",
+          "description": "Factor for buckling between the lines.",
+          "unit": "1",
+          "symbol": "ρ_t",
+          "symbol_latex": "\\rho_t"
+        },
+        {
+          "name": "post_buckling_factor",
+          "description": "Factor for buckling along the span.",
+          "unit": "1",
+          "symbol": "ρ_m",
+          "symbol_latex": "\\rho_m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b = ρ·w, F_c = 3.29·E/(s/t)², s_0 = t·√(3.29·E/f)",
+          "latex": "b = \\rho w, \\quad F_c = \\frac{3.29 E}{(s/t)^2}, \\quad s_0 = t \\sqrt{\\frac{3.29 E}{f}}"
+        },
+        {
+          "text": "F_crl = 4·π²·E/(12·(1 − μ²))·(t/w)²",
+          "latex": "F_{crl} = \\frac{4 \\pi^2 E}{12 (1 - \\mu^2)} \\left( \\frac{t}{w} \\right)^2"
+        },
+        {
+          "text": "f < F_c: ρ = (1 − 0.22/λ)/λ, λ = √(f/F_crl)",
+          "latex": "f < F_c: \\quad \\rho = \\frac{1 - 0.22 / \\lambda}{\\lambda}, \\quad \\lambda = \\sqrt{\\frac{f}{F_{crl}}}"
+        },
+        {
+          "text": "f ≥ F_c: ρ = ρ_t·ρ_m, ρ_t = (1 − 0.22/λ_t)/λ_t, λ_t = √(F_c/F_crl)",
+          "latex": "f \\ge F_c: \\quad \\rho = \\rho_t \\rho_m, \\quad \\rho_t = \\frac{1 - 0.22 / \\lambda_t}{\\lambda_t}, \\quad \\lambda_t = \\sqrt{\\frac{F_c}{F_{crl}}}"
+        },
+        {
+          "text": "ρ_m = 8·(F_y/f)·√(t·F_c/(d·f)) ≤ 1",
+          "latex": "\\rho_m = 8 \\frac{F_y}{f} \\sqrt{\\frac{t F_c}{d f}} \\le 1"
+        },
+        {
+          "text": "ρ and ρ_t are 1 for λ up to 0.673",
+          "latex": "\\rho = 1, \\ \\rho_t = 1 \\quad \\text{up to } \\lambda = 0.673"
+        },
+        {
+          "text": "f ≥ F_c: w_e = 2·e + min(0.75·s, w), f_e = max(ρ_m·f, F_c)",
+          "latex": "f \\ge F_c: \\quad w_e = 2 e + \\min(0.75 s, w), \\quad f_e = \\max(\\rho_m f, F_c)"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa, μ = 0.3. Deck with several flutes in bending, cover plate with edge stiffeners.",
+        "For deflection, use the service stress for f and the largest service stress for F_y."
+      ],
+      "limitations": [
+        "Not for members with one flute, nor for columns.",
+        "The edge stiffener itself follows from mechanical/G-7117 with w_e and f_e."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "appendix 1, 1.1, 1.1.4 and commentary",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7117",
+        "mechanical/G-7130",
+        "mechanical/G-7164"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7170.yaml"
+      },
+      "name_zh": "间断连接的受压盖板有效宽度（冷弯组合压型钢板，AISI S100）",
+      "keywords": [
+        "cellular deck compression plate effective width",
+        "cover plate intermittent connections buckling",
+        "connector spacing built-up deck compression",
+        "AISI S100 1.1.4 intermittent connections",
+        "盖板 间断连接 有效宽度 冷弯",
+        "压型钢板 平板 受压 连接间距 屈曲",
+        "组合 盖板 螺钉 焊点 间距 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7170-cover-plate-width",
+      "guidance": "Use this for the flat plate of cellular deck in compression when the welds or screws along the span are far apart. For the spacing that avoids this use mechanical/G-7130.",
+      "updated": "2026-12-23T02:31:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7170-V1"
+    },
+    {
+      "id": "mechanical/G-7171",
+      "name": "Effective width of cold-formed studs and webs with slotted holes (AISI S100)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a cold-formed web or flange with punched noncircular holes in uniform compression, and of a punched C-section web in bending, from unstiffened strips beside the hole.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "loading",
+          "description": "Uniform compression, or a web of a C-section in bending.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "bending"
+          ]
+        },
+        {
+          "name": "flat_width",
+          "description": "Flat width of the element, across the hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "overall_width",
+          "description": "Width over the corners. The flat width if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_o"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stress",
+          "description": "Largest compression in the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "hole_shape",
+          "description": "Shape of the hole.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "noncircular",
+            "circular"
+          ]
+        },
+        {
+          "name": "hole_depth",
+          "description": "Size of the hole across the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 14.3,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h"
+        },
+        {
+          "name": "hole_length",
+          "description": "Length of a noncircular hole along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "edge_strip",
+          "description": "Flat width from one edge to the hole, in uniform compression. The hole is at the centre if left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Bending: tension at one edge of the web over compression at the other.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width beside the hole.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "effective_ratio",
+          "description": "Effective width over the compressed width without a hole.",
+          "unit": "1",
+          "symbol": "r_b",
+          "symbol_latex": "r_{b}"
+        },
+        {
+          "name": "first_width",
+          "description": "Effective width of the first strip.",
+          "unit": "mm",
+          "symbol": "b_1",
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "second_width",
+          "description": "Effective width of the second strip.",
+          "unit": "mm",
+          "symbol": "b_2",
+          "symbol_latex": "b_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_strip",
+          "description": "Width of the first strip.",
+          "unit": "mm",
+          "symbol": "c_a",
+          "symbol_latex": "c_a"
+        },
+        {
+          "name": "second_strip",
+          "description": "Width of the second strip.",
+          "unit": "mm",
+          "symbol": "c_b",
+          "symbol_latex": "c_b"
+        },
+        {
+          "name": "first_slenderness",
+          "description": "Slenderness of the first strip.",
+          "unit": "1",
+          "symbol": "λ_a",
+          "symbol_latex": "\\lambda_a"
+        },
+        {
+          "name": "second_slenderness",
+          "description": "Slenderness of the second strip.",
+          "unit": "1",
+          "symbol": "λ_b",
+          "symbol_latex": "\\lambda_b"
+        },
+        {
+          "name": "compressed_width",
+          "description": "Compressed depth of the web.",
+          "unit": "mm",
+          "symbol": "h_c",
+          "symbol_latex": "h_c"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b = Σ ρ·c, ρ = (1 − 0.22/λ)/λ ≤ 1 for each strip",
+          "latex": "b = \\sum \\rho c, \\quad \\rho = \\frac{1 - 0.22 / \\lambda}{\\lambda} \\le 1 \\text{ for each strip}"
+        },
+        {
+          "text": "λ = √(f/F_cr), F_cr = 0.43·π²·E/(12·(1 − μ²))·(t/c)²",
+          "latex": "\\lambda = \\sqrt{\\frac{f}{F_{cr}}}, \\quad F_{cr} = \\frac{0.43 \\pi^2 E}{12 (1 - \\mu^2)} \\left( \\frac{t}{c} \\right)^2"
+        },
+        {
+          "text": "Compression: c_a + c_b = w − d_h",
+          "latex": "\\text{Compression: } c_a + c_b = w - d_h"
+        },
+        {
+          "text": "Bending: c_a = min(h_c, (w − d_h)/2), h_c = w/(1 + ψ), d_h/w ≥ 0.38",
+          "latex": "\\text{Bending: } c_a = \\min \\left( h_c, \\frac{w - d_h}{2} \\right), \\quad h_c = \\frac{w}{1 + \\psi}, \\quad \\frac{d_h}{w} \\ge 0.38"
+        }
+      ],
+      "assumptions": [
+        "E = 203 000 MPa, μ = 0.3.",
+        "Compression: holes at least 610 mm apart, centre to centre, and 254 mm clear from the ends.",
+        "Bending: hole at mid-depth, at least 457 mm clear between holes, corner radii of at least 2·t."
+      ],
+      "limitations": [
+        "Holes without stiffened edges.",
+        "Webs with more compression than tension need tests."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S100-16 (2020), North American Specification for the Design of Cold-Formed Steel Structural Members",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "appendix 1, 1.1, 1.1.1, 1.1.3, 1.2.1 and commentary",
+          "url": "https://www.buildusingsteel.org/wp-content/uploads/2023/06/AISI-S100-16-2020.pdf",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7117",
+        "mechanical/G-7155",
+        "mechanical/G-7169"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7171.yaml"
+      },
+      "name_zh": "带长圆孔的冷弯墙骨和腹板有效宽度（AISI S100）",
+      "keywords": [
+        "punched stud effective width",
+        "noncircular hole effective width cold-formed",
+        "perforated wall stud web compression",
+        "AISI S100 1.1.3 web holes stress gradient",
+        "开孔 墙骨 腹板 有效宽度",
+        "长圆孔 冷弯型钢 有效宽度",
+        "腹板 冲孔 受弯 有效宽度 AISI S100"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7171-slotted-hole-effective-width",
+      "guidance": "Use this for punched studs and joists by the Effective Width Method. For elements without holes or with round holes in compression use mechanical/G-7117, and for the Direct Strength Method mechanical/G-7155 or mechanical/G-7156.",
+      "updated": "2026-12-23T02:31:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7171-V1"
+    },
+    {
+      "id": "mechanical/G-7172",
+      "name": "Steel deck diaphragm loaded through its perimeter fasteners: reduced shear strength (AISI S310)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available shear of a steel deck diaphragm whose end fasteners also carry the wind load of the wall into the deck, from the resultant force on the corner fastener.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_basis",
+          "description": "LRFD (factored loads, USA and Mexico), ASD (service loads) or LSD (factored loads, Canada).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD",
+            "LSD"
+          ]
+        },
+        {
+          "name": "factor",
+          "description": "Factor for connections from table B1.1-1 of AISI S310-20: φ for LRFD or LSD, Ω for ASD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.3,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "fastener_strength",
+          "description": "Nominal shear strength of an end fastener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_nf",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{nf}}"
+        },
+        {
+          "name": "fasteners_per_length",
+          "description": "End fasteners per metre of width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "panel_length",
+          "description": "Total length of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "connection_factor",
+          "description": "Contribution of the connections β, from mechanical/G-7131.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "edge_load",
+          "description": "Load per length into the panel ends, along the panels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance from the neutral axis of the deck to the bottom flat, for the moment in the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{b}"
+        },
+        {
+          "name": "shear",
+          "description": "Diaphragm shear, for the utilisation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_shear",
+          "description": "Available diaphragm shear beside the edge load.",
+          "unit": "kN/m",
+          "symbol": "S_a",
+          "symbol_latex": "S_{a}"
+        },
+        {
+          "name": "nominal_shear",
+          "description": "The same without the safety factor.",
+          "unit": "kN/m",
+          "symbol": "S_nf",
+          "symbol_latex": "S_{\\mathrm{nf}}"
+        },
+        {
+          "name": "shear_without_edge_load",
+          "description": "Available shear without the edge load.",
+          "unit": "kN/m",
+          "symbol": "S_0",
+          "symbol_latex": "S_0"
+        },
+        {
+          "name": "reduction",
+          "description": "Shear with the edge load over shear without.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "utilisation",
+          "description": "Force on the corner fastener over its strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "panel_moment",
+          "description": "Moment in the panel per width from the edge load.",
+          "unit": "kN*m/m",
+          "symbol": "m_x",
+          "symbol_latex": "m_x"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "force_along_panel",
+          "description": "Force along the panel at S_a.",
+          "unit": "kN",
+          "symbol": "V_x",
+          "symbol_latex": "V_{x}"
+        },
+        {
+          "name": "force_across_panel",
+          "description": "Force across the panel at S_a.",
+          "unit": "kN",
+          "symbol": "V_y",
+          "symbol_latex": "V_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "(q/N + S_a·L/β)² + (S_a/N)² = (φ·P_nf)²",
+          "latex": "\\left( \\frac{q}{N} + \\frac{S_a L}{\\beta} \\right)^2 + \\left( \\frac{S_a}{N} \\right)^2 = (\\phi P_{nf})^2"
+        },
+        {
+          "text": "S_nf = S_a/φ, r = S_a/S_0, S_0 = S_a for q = 0",
+          "latex": "S_{nf} = \\frac{S_a}{\\phi}, \\quad r = \\frac{S_a}{S_0}, \\quad S_0 = S_a \\text{ for } q = 0"
+        },
+        {
+          "text": "η = √((q/N + v·L/β)² + (v/N)²)/(φ·P_nf)",
+          "latex": "\\eta = \\frac{1}{\\phi P_{nf}} \\sqrt{\\left( \\frac{q}{N} + \\frac{v L}{\\beta} \\right)^2 + \\left( \\frac{v}{N} \\right)^2}"
+        },
+        {
+          "text": "m_x = q·y_b, with 1/Ω for φ in ASD",
+          "latex": "m_x = q y_b, \\quad \\text{with } \\frac{1}{\\Omega} \\text{ for } \\phi \\text{ in ASD}"
+        }
+      ],
+      "assumptions": [
+        "The equation is solved for S_a. It gives the same as equation 2.2-1 of the standard.",
+        "The perimeter member is too weak across its axis to collect the load, so the deck ends take it."
+      ],
+      "limitations": [
+        "Only the end fasteners. Side laps, buckling and edge lines need mechanical/G-7131.",
+        "The deck itself also needs a check for q as axial load with the moment m_x, in both load directions."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AISI S310-20 with Supplement 1 (2022), North American Standard for the Design of Profiled Steel Diaphragm Panels",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "D1, appendix 2, 2.2 to 2.4",
+          "url": "https://www.buildusingsteel.org/aisi-design-standards-s100-s200-s300-s400-series/",
+          "note": "Read on 2026-12-23 from the copy that the institute publishes. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7131",
+        "mechanical/G-7140",
+        "mechanical/G-7128"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7172.yaml"
+      },
+      "name_zh": "压型钢板横隔板周边紧固件同时承受风荷载：抗剪承载力（AISI S310）",
+      "keywords": [
+        "diaphragm perimeter wind load deck fasteners",
+        "deck edge fastener shear and direct load",
+        "corner fastener resultant diaphragm",
+        "AISI S310 appendix 2 perimeter load",
+        "横隔板 边缘 风荷载 螺钉 合力",
+        "压型钢板 端部 紧固件 墙面风 传力",
+        "屋面 隔板 周边 连接 AISI S310"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7172-diaphragm-perimeter-load",
+      "guidance": "Use this when the wind load of the wall enters the deck through its end fasteners, without a collector. Get the connection factor β from mechanical/G-7131.",
+      "updated": "2026-12-23T02:31:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 519,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/519"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7172-V1"
     },
     {
       "id": "mechanical/G-7201",

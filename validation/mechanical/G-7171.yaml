@@ -1,0 +1,265 @@
+calculation: mechanical/G-7171
+cases:
+- id: G-7171-V1
+  title: Wall stud 152 mm with a slotted hole
+  kind: hand_calculation
+  source: Two strips of (145 − 38.1)/2 = 53.45 mm with k = 0.43.
+  inputs:
+    loading: compression
+    flat_width: 145 mm
+    thickness: 1.14 mm
+    stress: 200 MPa
+    hole_shape: noncircular
+    hole_depth: 38.1 mm
+    hole_length: 101.6 mm
+    overall_width: 152.4 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 41.0634
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_ratio:
+        value: 0.283196
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_width:
+        value: 20.5317
+        unit: mm
+        rel_tol: 1.0e-05
+      second_width:
+        value: 20.5317
+        unit: mm
+        rel_tol: 1.0e-05
+      first_strip:
+        value: 53.45
+        unit: mm
+        rel_tol: 1.0e-05
+      second_strip:
+        value: 53.45
+        unit: mm
+        rel_tol: 1.0e-05
+      first_slenderness:
+        value: 2.36068
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_slenderness:
+        value: 2.36068
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7171-V2
+  title: Hole away from the centre
+  kind: hand_calculation
+  source: Strips of 40 and 66.9 mm.
+  inputs:
+    loading: compression
+    flat_width: 145 mm
+    thickness: 1.14 mm
+    stress: 200 MPa
+    hole_shape: noncircular
+    hole_depth: 38.1 mm
+    hole_length: 101.6 mm
+    overall_width: 152.4 mm
+    edge_strip: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 40.7781
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_ratio:
+        value: 0.281229
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_width:
+        value: 19.8222
+        unit: mm
+        rel_tol: 1.0e-05
+      second_width:
+        value: 20.9559
+        unit: mm
+        rel_tol: 1.0e-05
+      first_strip:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      second_strip:
+        value: 66.9
+        unit: mm
+        rel_tol: 1.0e-05
+      first_slenderness:
+        value: 1.76665
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_slenderness:
+        value: 2.95471
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7171-V3
+  title: Joist web in bending
+  kind: hand_calculation
+  source: h_c = 72.5 mm, strip (145 − 63.5)/2 = 40.75 mm.
+  inputs:
+    loading: bending
+    flat_width: 145 mm
+    thickness: 1.14 mm
+    stress: 250 MPa
+    hole_shape: noncircular
+    hole_depth: 63.5 mm
+    hole_length: 101.6 mm
+    stress_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 18.0373
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_ratio:
+        value: 0.24879
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_width:
+        value: 18.0373
+        unit: mm
+        rel_tol: 1.0e-05
+      first_strip:
+        value: 40.75
+        unit: mm
+        rel_tol: 1.0e-05
+      first_slenderness:
+        value: 2.0122
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 72.5
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7171-V4
+  title: Neutral axis above the hole
+  kind: hand_calculation
+  source: 'ψ = 3: h_c = 75 mm is below the strip of 90 mm.'
+  inputs:
+    loading: bending
+    flat_width: 300 mm
+    thickness: 2.5 mm
+    stress: 200 MPa
+    hole_shape: circular
+    hole_depth: 120 mm
+    stress_ratio: 3.0
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 42.4211
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_ratio:
+        value: 0.565615
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_width:
+        value: 42.4211
+        unit: mm
+        rel_tol: 1.0e-05
+      first_strip:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-05
+      first_slenderness:
+        value: 1.51048
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7171-V5
+  title: Hole of half the overall width
+  kind: boundary
+  source: d_h/w_o = 0.5.
+  inputs:
+    loading: compression
+    flat_width: 70 mm
+    thickness: 1.14 mm
+    stress: 150 MPa
+    hole_shape: noncircular
+    hole_depth: 38.1 mm
+    hole_length: 101.6 mm
+    overall_width: 76.2 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 31.9
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_ratio:
+        value: 0.455714
+        unit: '1'
+        rel_tol: 1.0e-05
+      first_width:
+        value: 15.95
+        unit: mm
+        rel_tol: 1.0e-05
+      second_width:
+        value: 15.95
+        unit: mm
+        rel_tol: 1.0e-05
+      first_strip:
+        value: 15.95
+        unit: mm
+        rel_tol: 1.0e-05
+      second_strip:
+        value: 15.95
+        unit: mm
+        rel_tol: 1.0e-05
+      first_slenderness:
+        value: 0.610071
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_slenderness:
+        value: 0.610071
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7171-V6
+  title: Small hole in bending
+  kind: reject
+  source: d_h/h = 0.263 is below 0.38.
+  inputs:
+    loading: bending
+    flat_width: 145 mm
+    thickness: 1.14 mm
+    stress: 250 MPa
+    hole_shape: noncircular
+    hole_depth: 38.1 mm
+    hole_length: 101.6 mm
+    stress_ratio: 1.0
+  expect_error: out_of_scope
+- id: G-7171-V7
+  title: Bending without the stress ratio
+  kind: reject
+  source: stress_ratio is needed.
+  inputs:
+    loading: bending
+    flat_width: 145 mm
+    thickness: 1.14 mm
+    stress: 250 MPa
+    hole_shape: noncircular
+    hole_depth: 63.5 mm
+    hole_length: 101.6 mm
+  expect_error: missing_input
+- id: G-7171-V8
+  title: Round hole in uniform compression
+  kind: reject
+  source: G-7117 has the formula.
+  inputs:
+    loading: compression
+    flat_width: 145 mm
+    thickness: 1.14 mm
+    stress: 200 MPa
+    hole_shape: circular
+    hole_depth: 38.1 mm
+  expect_error: out_of_scope

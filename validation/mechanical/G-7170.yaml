@@ -1,0 +1,219 @@
+calculation: mechanical/G-7170
+cases:
+- id: G-7170-V1
+  title: Cellular deck 76 mm, connectors at 150 mm
+  kind: hand_calculation
+  source: 'F_c = 667 870/150² = 29.7 MPa: the plate buckles along the span.'
+  inputs:
+    line_spacing: 203.2 mm
+    connector_spacing: 150 mm
+    thickness: 1.0 mm
+    depth: 77 mm
+    stress: 230 MPa
+    yield_strength: 230 MPa
+    edge_width: 25 mm
+  expect:
+    warnings:
+    - buckled_between_connectors
+    results:
+      effective_width:
+        value: 42.7317
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.210294
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_buckling_stress:
+        value: 29.6831
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_spacing:
+        value: 53.8868
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_width:
+        value: 162.5
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 75.3292
+        unit: MPa
+        rel_tol: 1.0e-05
+      plate_buckling_stress:
+        value: 17.774
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_factor:
+        value: 0.642082
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 0.327518
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7170-V2
+  title: Close connectors
+  kind: hand_calculation
+  source: F_c = 667 870·1.44/60² = 267 MPa above 220 MPa.
+  inputs:
+    line_spacing: 150 mm
+    connector_spacing: 60 mm
+    thickness: 1.2 mm
+    depth: 77 mm
+    stress: 220 MPa
+    yield_strength: 345 MPa
+    edge_width: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 62.2631
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.415087
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_buckling_stress:
+        value: 267.148
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_spacing:
+        value: 66.1174
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_width:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      plate_buckling_stress:
+        value: 46.9692
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7170-V3
+  title: Low stress in service
+  kind: hand_calculation
+  source: Largest service stress of 230 MPa in place of F_y.
+  inputs:
+    line_spacing: 203.2 mm
+    connector_spacing: 120 mm
+    thickness: 1.2 mm
+    depth: 50 mm
+    stress: 100 MPa
+    yield_strength: 230 MPa
+  expect:
+    warnings:
+    - buckled_between_connectors
+    results:
+      effective_width:
+        value: 108.66
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.534743
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_buckling_stress:
+        value: 66.787
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_spacing:
+        value: 98.068
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_buckling_stress:
+        value: 25.5946
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_factor:
+        value: 0.534743
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7170-V4
+  title: Stress at the buckling stress
+  kind: boundary
+  source: s/t = 100, f slightly above F_c.
+  inputs:
+    line_spacing: 200 mm
+    connector_spacing: 100 mm
+    thickness: 1.0 mm
+    depth: 50 mm
+    stress: 66.788 MPa
+    yield_strength: 230 MPa
+  expect:
+    warnings:
+    - buckled_between_connectors
+    results:
+      effective_width:
+        value: 92.739
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.463695
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_buckling_stress:
+        value: 66.787
+        unit: MPa
+        rel_tol: 1.0e-05
+      full_spacing:
+        value: 99.9993
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_buckling_stress:
+        value: 18.3473
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_factor:
+        value: 0.463695
+        unit: '1'
+        rel_tol: 1.0e-05
+      post_buckling_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7170-V5
+  title: Lines too close
+  kind: reject
+  source: w/t = 80.
+  inputs:
+    line_spacing: 80 mm
+    connector_spacing: 100 mm
+    thickness: 1.0 mm
+    depth: 50 mm
+    stress: 200 MPa
+    yield_strength: 230 MPa
+  expect_error: out_of_scope
+- id: G-7170-V6
+  title: Connectors too far apart
+  kind: reject
+  source: 250 mm is above 203 mm.
+  inputs:
+    line_spacing: 203.2 mm
+    connector_spacing: 250 mm
+    thickness: 1.0 mm
+    depth: 50 mm
+    stress: 200 MPa
+    yield_strength: 230 MPa
+  expect_error: out_of_scope
+- id: G-7170-V7
+  title: Stress above the yield strength
+  kind: reject
+  source: 260 on 230 MPa.
+  inputs:
+    line_spacing: 203.2 mm
+    connector_spacing: 150 mm
+    thickness: 1.0 mm
+    depth: 50 mm
+    stress: 260 MPa
+    yield_strength: 230 MPa
+  expect_error: invalid_value

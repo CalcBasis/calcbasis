@@ -9929,4 +9929,82 @@ STEEL = {
             r"\alpha_s = \frac{P_{ns}}{P_{nf}}",
         ],
     },
+    "mechanical/G-7168": {
+        "group": "steel-cold-formed",
+        "slug": "g-7168-cold-formed-frame-stability",
+        "featured_case": "G-7168-V1",
+        "guidance": (
+            "Use this for cold-formed steel frames and racks of columns after AISI S100. For hot-rolled frames after AISC 360 use mechanical/G-4302. Check the member with the results in mechanical/G-7128."
+        ),
+        "formulas_latex": [
+            r"M = B_1 M_{nt} + B_2 M_{lt}, \quad P = P_{nt} + B_2 P_{lt}",
+            r"B_1 = \frac{C_m}{1 - \alpha \frac{P_{nt} + P_{lt}}{P_{e1}}} \ge 1",
+            r"B_2 = \frac{1}{1 - \alpha \frac{P_{st}}{P_{es}}} \ge 1",
+            r"P_{es} = \frac{R_M H F}{\Delta_F}, \quad R_M = 1 - 0.15 \frac{P_{mf}}{P_{st}}",
+            r"P_{e1} = \frac{\pi^2 \kappa E I}{(K_1 L)^2}, \quad \kappa = 0.90 \tau_b",
+            r"\tau_b = 1\ (r_y \le 0.5), \quad \tau_b = 4 r_y (1 - r_y)\ (r_y > 0.5), \quad r_y = \frac{\alpha P}{A_g F_y}",
+            r"C_m = 0.6 - 0.4 r_M \text{, or 1 with load between the ends}",
+            r"N_i = \frac{\alpha Y}{240} \text{, with } \frac{1}{1000} \text{ more in place of } \tau_b",
+            r"\alpha = 1.0\ \text{(LRFD, LSD)},\ 1.6\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-7169": {
+        "group": "steel-cold-formed",
+        "slug": "g-7169-web-crippling-holes",
+        "featured_case": "G-7169-V1",
+        "guidance": (
+            "Use this for punched studs and joists with a hole near a support or a point load. First get the strength without the hole, for example from mechanical/G-7111."
+        ),
+        "formulas_latex": [
+            r"P_h = R_c P_0",
+            r"\text{End: } R_c = 1.01 - 0.325 \frac{d_h}{h} + 0.083 \frac{x}{h} \le 1, \quad N \ge 25.4\ \text{mm}",
+            r"\text{Interior: } R_c = 0.90 - 0.047 \frac{d_h}{h} + 0.053 \frac{x}{h} \le 1, \quad N \ge 76.2\ \text{mm}",
+            r"x_0 = \text{distance } x \text{ at which } R_c = 1",
+        ],
+    },
+    "mechanical/G-7170": {
+        "group": "steel-cold-formed",
+        "slug": "g-7170-cover-plate-width",
+        "featured_case": "G-7170-V1",
+        "guidance": (
+            "Use this for the flat plate of cellular deck in compression when the welds or screws along the span are far apart. For the spacing that avoids this use mechanical/G-7130."
+        ),
+        "formulas_latex": [
+            r"b = \rho w, \quad F_c = \frac{3.29 E}{(s/t)^2}, \quad s_0 = t \sqrt{\frac{3.29 E}{f}}",
+            r"F_{crl} = \frac{4 \pi^2 E}{12 (1 - \mu^2)} \left( \frac{t}{w} \right)^2",
+            r"f < F_c: \quad \rho = \frac{1 - 0.22 / \lambda}{\lambda}, \quad \lambda = \sqrt{\frac{f}{F_{crl}}}",
+            r"f \ge F_c: \quad \rho = \rho_t \rho_m, \quad \rho_t = \frac{1 - 0.22 / \lambda_t}{\lambda_t}, \quad \lambda_t = \sqrt{\frac{F_c}{F_{crl}}}",
+            r"\rho_m = 8 \frac{F_y}{f} \sqrt{\frac{t F_c}{d f}} \le 1",
+            r"\rho = 1, \ \rho_t = 1 \quad \text{up to } \lambda = 0.673",
+            r"f \ge F_c: \quad w_e = 2 e + \min(0.75 s, w), \quad f_e = \max(\rho_m f, F_c)",
+        ],
+    },
+    "mechanical/G-7171": {
+        "group": "steel-cold-formed",
+        "slug": "g-7171-slotted-hole-effective-width",
+        "featured_case": "G-7171-V1",
+        "guidance": (
+            "Use this for punched studs and joists by the Effective Width Method. For elements without holes or with round holes in compression use mechanical/G-7117, and for the Direct Strength Method mechanical/G-7155 or mechanical/G-7156."
+        ),
+        "formulas_latex": [
+            r"b = \sum \rho c, \quad \rho = \frac{1 - 0.22 / \lambda}{\lambda} \le 1 \text{ for each strip}",
+            r"\lambda = \sqrt{\frac{f}{F_{cr}}}, \quad F_{cr} = \frac{0.43 \pi^2 E}{12 (1 - \mu^2)} \left( \frac{t}{c} \right)^2",
+            r"\text{Compression: } c_a + c_b = w - d_h",
+            r"\text{Bending: } c_a = \min \left( h_c, \frac{w - d_h}{2} \right), \quad h_c = \frac{w}{1 + \psi}, \quad \frac{d_h}{w} \ge 0.38",
+        ],
+    },
+    "mechanical/G-7172": {
+        "group": "steel-cold-formed",
+        "slug": "g-7172-diaphragm-perimeter-load",
+        "featured_case": "G-7172-V1",
+        "guidance": (
+            "Use this when the wind load of the wall enters the deck through its end fasteners, without a collector. Get the connection factor β from mechanical/G-7131."
+        ),
+        "formulas_latex": [
+            r"\left( \frac{q}{N} + \frac{S_a L}{\beta} \right)^2 + \left( \frac{S_a}{N} \right)^2 = (\phi P_{nf})^2",
+            r"S_{nf} = \frac{S_a}{\phi}, \quad r = \frac{S_a}{S_0}, \quad S_0 = S_a \text{ for } q = 0",
+            r"\eta = \frac{1}{\phi P_{nf}} \sqrt{\left( \frac{q}{N} + \frac{v L}{\beta} \right)^2 + \left( \frac{v}{N} \right)^2}",
+            r"m_x = q y_b, \quad \text{with } \frac{1}{\Omega} \text{ for } \phi \text{ in ASD}",
+        ],
+    },
 }
