@@ -806,7 +806,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 492},
     ],
     "mechanical/T-1007": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 523},
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 524},
     ],
     "mechanical/T-1101": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 492},
@@ -863,7 +863,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 520},
     ],
     "mechanical/T-3008": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 523},
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 524},
     ],
     "mechanical/T-3101": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 517},
@@ -923,7 +923,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 502},
     ],
     "mechanical/T-4208": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 523},
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 524},
     ],
     "mechanical/T-4209": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 520},
@@ -1055,7 +1055,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 509},
     ],
     "mechanical/T-9103": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 523},
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 524},
     ],
     "mechanical/T-9105": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 520},
@@ -1064,7 +1064,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 517},
     ],
     "mechanical/T-9303": [
-        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 523},
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 524},
     ],
     "mechanical/V-1001": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 236},
