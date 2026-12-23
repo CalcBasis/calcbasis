@@ -49535,7 +49535,7 @@ Related: `mechanical/G-7131`, `mechanical/G-7132`, `mechanical/G-7140`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#518](https://github.com/CalcBasis/calcbasis/pull/518))
+- 2026-12-23 · 1.0.0 · added · First release. ([#516](https://github.com/CalcBasis/calcbasis/pull/516))
 
 ## mechanical/G-7140
 
@@ -49608,7 +49608,7 @@ Related: `mechanical/G-7131`, `mechanical/G-7120`, `mechanical/G-7121`, `mechani
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#518](https://github.com/CalcBasis/calcbasis/pull/518))
+- 2026-12-23 · 1.0.0 · added · First release. ([#516](https://github.com/CalcBasis/calcbasis/pull/516))
 
 ## mechanical/G-7201
 
