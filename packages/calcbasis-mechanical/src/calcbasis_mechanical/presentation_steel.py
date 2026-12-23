@@ -11087,4 +11087,70 @@ STEEL = {
             r"H_\mu = \mu N",
         ],
     },
+    "mechanical/G-7640": {
+        "group": "steel-combined",
+        "slug": "g-7640-tee-bracing-member",
+        "featured_case": "G-7640-V1",
+        "guidance": (
+            "Take the centroid, moments of inertia and torsion constant from the section table. For lateral bracing, check the deck casting stage first: it often governs."
+        ),
+        "formulas_latex": [
+            r"P_{ex} = \frac{\pi^2 E A}{(K_x L / r_x)^2}, \quad P_{ey} = \frac{\pi^2 E A}{(K_y L / r_y)^2}",
+            r"P_{ez} = \frac{0.385 E J}{r_o^2}",
+            r"P_{ft} = \frac{P_{ey} + P_{ez}}{2 H} \left[ 1 - \sqrt{1 - \frac{4 P_{ey} P_{ez} H}{(P_{ey} + P_{ez})^2}} \right]",
+            r"\begin{aligned} P_n &= 0.658^{P_o / P_e} P_o \quad (P_e \ge 0.44 P_o), \\ P_n &= 0.877 P_e \quad (P_e < 0.44 P_o), \quad P_o = Q F_y A \end{aligned}",
+            r"M_u = \frac{P_u (y_c + e_c)}{1 - P_u / P_{ex}}",
+            r"M_n = F_y Z_x \le 1.6 M_y \text{ (stem in tension)}, \ M_y \text{ (compression)}",
+            r"\begin{aligned} M_{lt} &= \frac{\pi \sqrt{E I_y G J}}{L} \left( B + \sqrt{1 + B^2} \right), \\ B &= \pm 2.3 \frac{d}{L} \sqrt{\frac{I_y}{J}} \end{aligned}",
+            r"\begin{aligned} \eta &= \frac{P_u}{P_r} + \frac{8 M_u}{9 M_r} \quad (P_u / P_r \ge 0.2), \\ \eta &= \frac{P_u}{2 P_r} + \frac{M_u}{M_r} \quad (P_u / P_r < 0.2) \end{aligned}",
+        ],
+    },
+    "mechanical/G-7641": {
+        "group": "steel-composite",
+        "slug": "g-7641-staged-deck-casting",
+        "featured_case": "G-7641-V1",
+        "guidance": (
+            "Run it at the point of largest moment, at the end of each earlier cast, and with the reactions of each end support."
+        ),
+        "formulas_latex": [
+            r"M_f = \gamma \max \left| \sum M_n \right|, \quad f_t = \frac{M_f}{S_t}, \quad f_b = \frac{M_f}{S_b}",
+            r"f_d = \frac{\gamma |M_d| y_d}{I_c n}, \quad M_d = \min \sum M_c",
+            r"f_{lim} = 0.9 \cdot 0.24 \sqrt{f'_c} \quad (f'_c \text{ in ksi})",
+            r"T_d = f_d b_s t_s, \quad L_t = \frac{b_s}{2}, \quad N_s = \frac{T_d}{Q_r}",
+            r"R_{min} = \min \left( 0.9 \sum R_{up} - \sum R_{down} \right)",
+        ],
+    },
+    "mechanical/G-7642": {
+        "group": "steel-systems",
+        "slug": "g-7642-girder-equivalent-torsion",
+        "featured_case": "G-7642-V1",
+        "guidance": (
+            "Give the interior value to all elements between cross-frames and the end value to the first and last part of the girder."
+        ),
+        "formulas_latex": [
+            r"x_b = L_b \sqrt{\frac{G J}{E C_w}}",
+            r"J_{int} = \frac{J}{1 - \dfrac{\tanh(x_b / 2)}{x_b / 2}}",
+            r"J_{end} = \frac{J}{1 - \dfrac{\tanh x_b}{x_b}}",
+            r"K = \frac{G J_{eq}}{L_b}",
+            r"I_C = \frac{15000}{R (n_{cf} + 1)} \quad (R \text{ in ft})",
+            r"I_S = \frac{w_g \tan\theta}{L_s}",
+        ],
+    },
+    "mechanical/G-7643": {
+        "group": "steel-systems",
+        "slug": "g-7643-cross-frame-equivalent-beam",
+        "featured_case": "G-7643-V1",
+        "guidance": (
+            "Use the inertia and the shear area in the 2D model. Then come back with the shear and moment of one load case to get the member forces."
+        ),
+        "formulas_latex": [
+            r"I_{eq} = \frac{M S}{E \theta} \quad (\text{couple } M = 1 \cdot h)",
+            r"A_{seq} = \frac{2.6 S}{E \Delta - S^3 / (3 I_{eq})}",
+            r"\text{K-frame: } I_{eq} = \frac{h^2}{1/A_1 + 1/A_2}",
+            r"\text{X-frame: } F_d = \frac{V L_d}{2 h}, \quad \text{K-frame: } F_d = \frac{V L_d}{h}",
+            r"F_c = \left| \frac{V S}{2 h} - \frac{M_1}{h} \right| \text{ or } \left| \frac{M_2}{h} - \frac{V S}{2 h} \right|",
+            r"\text{K-frame: } F_s = \frac{\max(|M_1|, |M_2|)}{h}",
+            r"M_2 = V S - M_1",
+        ],
+    },
 }
