@@ -1,0 +1,234 @@
+calculation: mechanical/G-7405
+cases:
+- id: G-7405-V1
+  title: Rectangular tube column, austenitic
+  kind: hand_calculation
+  source: Middle range, curve for rectangular tubes.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    gross_area: 5000 mm^2
+    alpha: 0.69
+    beta_0: 1.195
+    beta_1: 0.501
+    beta_2: 0.82
+    slenderness: 80
+    axial_load: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 652.723
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 434.28
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.766022
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 725.248
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 145.05
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 297.63
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.695494
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7405-V2
+  title: Short duplex I-shape
+  kind: hand_calculation
+  source: Below the first limit the critical stress is the yield stress.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    gross_area: 8000 mm^2
+    alpha: 0.58
+    beta_0: 0.891
+    beta_1: 0.455
+    beta_2: 0.82
+    slenderness: 15
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 3240.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 2155.69
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 450.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 8772.98
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.0512938
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7405-V3
+  title: Long I-shape about the minor axis
+  kind: hand_calculation
+  source: Above the second limit buckling is elastic.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    gross_area: 6000 mm^2
+    alpha: 0.56
+    beta_0: 0.759
+    beta_1: 0.409
+    beta_2: 0.69
+    slenderness: 190
+    axial_load: 200 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 196.604
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 130.808
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 1.01727
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 218.449
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 36.4082
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 52.7655
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 3.92302
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7405-V4
+  title: Torsional buckling stress entered, slender parts
+  kind: hand_calculation
+  source: The buckling stress replaces the slenderness. The effective area counts.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    gross_area: 6000 mm^2
+    alpha: 0.56
+    beta_0: 0.759
+    beta_1: 0.409
+    beta_2: 0.69
+    elastic_buckling_stress: 600 MPa
+    effective_area: 5200 mm^2
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 1180.69
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 785.557
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1311.88
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 252.285
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 600.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7405-V5
+  title: Very slender and overloaded
+  kind: boundary
+  source: Slenderness 220, load above the strength.
+  inputs:
+    alloy_family: austenitic
+    yield_strength: 207 MPa
+    gross_area: 3000 mm^2
+    alpha: 0.69
+    beta_0: 1.195
+    beta_1: 0.501
+    beta_2: 0.82
+    slenderness: 220
+    axial_load: 400 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    - very_slender
+    results:
+      design_strength:
+        value: 87.1343
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 57.9736
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 4.59061
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 96.8159
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 32.272
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 39.3561
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 5.25967
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7405-V6
+  title: No slenderness
+  kind: reject
+  source: Neither slenderness nor buckling stress.
+  inputs:
+    alloy_family: duplex
+    yield_strength: 450 MPa
+    gross_area: 6000 mm^2
+    alpha: 0.56
+    beta_0: 0.759
+    beta_1: 0.409
+    beta_2: 0.69
+  expect_error: missing_input

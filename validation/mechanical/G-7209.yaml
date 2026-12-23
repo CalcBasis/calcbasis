@@ -1,0 +1,119 @@
+calculation: mechanical/G-7209
+cases:
+- id: G-7209-V1
+  title: Pair of angle braces for a rafter
+  kind: hand_calculation
+  source: Flange 200 x 10 mm in Q355, angle 45 degrees, brace L50 x 5.
+  inputs:
+    flange_area: 2000 mm^2
+    flange_strength: 305 MPa
+    angle: 45 deg
+    arrangement: pair
+    brace_length: 900 mm
+    brace_radius: 9.8 mm
+    brace_area: 480 mm^2
+    strength_factor: 0.7
+    brace_strength: 215 MPa
+    brace_yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 7.18892
+        unit: kN
+        rel_tol: 1.0e-05
+      purlin_force:
+        value: 5.08333
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_strength:
+        value: 43.9804
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 0.163457
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 91.8367
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.608809
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7209-V2
+  title: Brace on one side
+  kind: hand_calculation
+  source: Twice the force of a brace in a pair.
+  inputs:
+    flange_area: 2000 mm^2
+    flange_strength: 305 MPa
+    angle: 45 deg
+    arrangement: single
+  expect:
+    no_warnings: true
+    results:
+      brace_force:
+        value: 14.3778
+        unit: kN
+        rel_tol: 1.0e-05
+      purlin_force:
+        value: 10.1667
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7209-V3
+  title: Thin and long brace
+  kind: boundary
+  source: Slenderness above 200 and too weak.
+  inputs:
+    flange_area: 6000 mm^2
+    flange_strength: 295 MPa
+    angle: 50 deg
+    arrangement: single
+    brace_length: 2000 mm
+    brace_radius: 7.9 mm
+    brace_area: 308 mm^2
+    strength_factor: 0.6
+    brace_strength: 215 MPa
+    brace_yield_strength: 235 MPa
+  expect:
+    warnings:
+    - brace_too_slender
+    - brace_too_weak
+    results:
+      brace_force:
+        value: 45.8939
+        unit: kN
+        rel_tol: 1.0e-05
+      purlin_force:
+        value: 29.5
+        unit: kN
+        rel_tol: 1.0e-05
+      brace_strength:
+        value: 4.78887
+        unit: kN
+        rel_tol: 1.0e-05
+      use:
+        value: 9.58344
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 253.165
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.120529
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7209-V4
+  title: Brace with its length only
+  kind: reject
+  source: Radius and area missing.
+  inputs:
+    flange_area: 2000 mm^2
+    flange_strength: 305 MPa
+    angle: 45 deg
+    arrangement: pair
+    brace_length: 900 mm
+  expect_error: missing_input

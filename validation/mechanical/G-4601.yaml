@@ -1,0 +1,579 @@
+calculation: mechanical/G-4601
+cases:
+- id: G-4601-V1
+  title: W14x142 column in A36 steel, 500 kips and 100 kip-ft
+  kind: published
+  source: 'M. K. S. Phang and R. C. Babyak, Simplified solution to interaction equation, AISC Engineering Journal,
+    1975, example 1: F_a 17.36 ksi, F_b 22 ksi (0.6 F_y = 21.6), ratio 0.98 from a chart.'
+  inputs:
+    yield_strength: 36.0 ksi
+    area: 41.8 in^2
+    slenderness_x: 60.7
+    slenderness_y: 60.5
+    beam_depth: 14.75 in
+    flange_width: 15.5 in
+    flange_thickness: 1.063 in
+    compression_radius: 4.33 in
+    section_modulus_x: 227.0 in^3
+    section_modulus_y: 76.7 in^3
+    unbraced_length: 240.0 in
+    compact: 'yes'
+    axial_load: 500.0 kip
+    moment_x: 1200.0 kip*in
+    moment_y: 0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 0.85
+    moment_factor_y: 1.0
+  expect:
+    no_warnings: true
+    results:
+      combined_ratio:
+        value: 0.98408
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 119.709
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 148.927
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 186.158
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.98408
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.798522
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 82.4732
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 36.4481
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compact_length:
+        value: 4986.87
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 15762.8
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-V2
+  title: W12x133 column in grade 50 steel
+  kind: published
+  source: 'M. K. S. Phang and R. C. Babyak, Simplified solution to interaction equation, AISC Engineering Journal,
+    1975, example 2: F_a 19.80 ksi, ratio 0.96 from a chart.'
+  inputs:
+    yield_strength: 50.0 ksi
+    area: 39.1 in^2
+    slenderness_x: 68.7
+    slenderness_y: 76.0
+    beam_depth: 13.38 in
+    flange_width: 12.365 in
+    flange_thickness: 1.236 in
+    compression_radius: 3.47 in
+    section_modulus_x: 183.0 in^3
+    section_modulus_y: 63.1 in^3
+    unbraced_length: 240.0 in
+    compact: 'yes'
+    axial_load: 500.0 kip
+    moment_x: 1200.0 kip*in
+    moment_y: 0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 0.85
+    moment_factor_y: 1.0
+  expect:
+    no_warnings: true
+    results:
+      combined_ratio:
+        value: 0.957657
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 136.517
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 206.843
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.957657
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.644837
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 88.1683
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 45.2115
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compact_length:
+        value: 3375.64
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 11605.1
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-V3
+  title: W14x136 column with moments about both axes
+  kind: published
+  source: 'M. K. S. Phang and R. C. Babyak, Simplified solution to interaction equation, AISC Engineering Journal,
+    1975, example 3: F_a 23.16 ksi, ratio 0.92 from a chart.'
+  inputs:
+    yield_strength: 50.0 ksi
+    area: 40.0 in^2
+    slenderness_x: 42.6
+    slenderness_y: 57.4
+    beam_depth: 14.75 in
+    flange_width: 14.74 in
+    flange_thickness: 1.063 in
+    compression_radius: 4.12 in
+    section_modulus_x: 216.0 in^3
+    section_modulus_y: 77.0 in^3
+    unbraced_length: 168.0 in
+    compact: 'yes'
+    axial_load: 500.0 kip
+    moment_x: 1200.0 kip*in
+    moment_y: 480.0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 0.85
+    moment_factor_y: 0.85
+  expect:
+    no_warnings: true
+    results:
+      combined_ratio:
+        value: 0.920519
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 159.657
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 206.843
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.920519
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.768086
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 86.1845
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 38.3042
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 42.9803
+        unit: MPa
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 4024.02
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 10792.8
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-V4
+  title: Beam with a long unbraced length, small axial force and shear
+  kind: hand_calculation
+  source: Hand calculation in kips and inches with the formulas in another form (common denominators).
+  inputs:
+    yield_strength: 36.0 ksi
+    area: 20.1 in^2
+    slenderness_x: 40.0
+    slenderness_y: 90.0
+    beam_depth: 23.73 in
+    flange_width: 8.965 in
+    flange_thickness: 0.585 in
+    compression_radius: 2.35 in
+    section_modulus_x: 154.0 in^3
+    section_modulus_y: 15.7 in^3
+    unbraced_length: 300.0 in
+    compact: 'yes'
+    axial_load: 40.0 kip
+    moment_x: 1800.0 kip*in
+    moment_y: 60.0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 1.0
+    moment_factor_y: 1.0
+    web_thickness: 0.415 in
+    shear: 60.0 kip
+  expect:
+    warnings:
+    - stress_exceeded
+    results:
+      combined_ratio:
+        value: 1.40214
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 97.938
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 71.9219
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 186.158
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 99.2845
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 1.40214
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.4231
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 13.7209
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 80.5881
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 26.3494
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 42.0073
+        unit: MPa
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2884.34
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 3177.24
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-V5
+  title: Plate girder with web stiffeners
+  kind: hand_calculation
+  source: Hand calculation in kips and inches with the formulas in another form (common denominators).
+  inputs:
+    yield_strength: 50.0 ksi
+    area: 45.0 in^2
+    slenderness_x: 30.0
+    slenderness_y: 60.0
+    beam_depth: 72.0 in
+    flange_width: 16.0 in
+    flange_thickness: 1.0 in
+    compression_radius: 4.2 in
+    section_modulus_x: 1300.0 in^3
+    section_modulus_y: 85.0 in^3
+    unbraced_length: 500.0 in
+    compact: 'no'
+    axial_load: 0.0 kip
+    moment_x: 18000.0 kip*in
+    moment_y: 0.0 kip*in
+    bending_coefficient: 1.3
+    moment_factor_x: 1.0
+    moment_factor_y: 1.0
+    web_thickness: 0.3125 in
+    shear: 200.0 kip
+    stiffener_spacing: 60.0 in
+  expect:
+    warnings:
+    - shear_exceeded
+    results:
+      combined_ratio:
+        value: 0.887929
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 156.632
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 107.515
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 206.843
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 24.11
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.887929
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 2.54196
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      bending_stress_x:
+        value: 95.4659
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 61.2867
+        unit: MPa
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 2257.78
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 5493.76
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-V6
+  title: Slender light section beyond the elastic limits
+  kind: hand_calculation
+  source: Hand calculation in kips and inches with the formulas in another form (common denominators).
+  inputs:
+    yield_strength: 50.0 ksi
+    area: 6.0 in^2
+    slenderness_x: 40.0
+    slenderness_y: 150.0
+    beam_depth: 14.0 in
+    flange_width: 5.0 in
+    flange_thickness: 0.335 in
+    compression_radius: 1.25 in
+    section_modulus_x: 29.0 in^3
+    section_modulus_y: 2.8 in^3
+    unbraced_length: 200.0 in
+    compact: 'yes'
+    axial_load: 30.0 kip
+    moment_x: 36.0 kip*in
+    moment_y: 0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 1.0
+    moment_factor_y: 1.0
+    web_thickness: 0.23 in
+    shear: 12.0 kip
+    stiffener_spacing: 20.0 in
+  expect:
+    no_warnings: true
+    results:
+      combined_ratio:
+        value: 0.936075
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 45.7602
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 49.4945
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 258.553
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 137.895
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.936075
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.339595
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.186335
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 34.4738
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 8.55901
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 25.6947
+        unit: MPa
+        rel_tol: 1.0e-05
+      compact_length:
+        value: 1215.57
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 1434.03
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-B1
+  title: Slenderness at C_c and unbraced length at L_c
+  kind: boundary
+  source: Hand calculation in kips and inches with the formulas in another form (common denominators).
+  inputs:
+    yield_strength: 36.0 ksi
+    area: 20.1 in^2
+    slenderness_x: 40.0
+    slenderness_y: 126.09928355413518
+    beam_depth: 23.73 in
+    flange_width: 8.965 in
+    flange_thickness: 0.585 in
+    compression_radius: 2.35 in
+    section_modulus_x: 154.0 in^3
+    section_modulus_y: 15.7 in^3
+    unbraced_length: 113.55666566666667 in
+    compact: 'yes'
+    axial_load: 20.0 kip
+    moment_x: 120.0 kip*in
+    moment_y: 0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 1.0
+    moment_factor_y: 1.0
+  expect:
+    no_warnings: true
+    results:
+      combined_ratio:
+        value: 0.138747
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_axial_stress:
+        value: 64.7508
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 163.819
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_weak_bending_stress:
+        value: 186.158
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_ratio:
+        value: 0.138747
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stress:
+        value: 6.86046
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_x:
+        value: 5.37254
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress_y:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      compact_length:
+        value: 2884.34
+        unit: mm
+        rel_tol: 1.0e-05
+      bracing_length:
+        value: 3177.24
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-4601-R1
+  title: Axial stress above the Euler stress
+  kind: reject
+  source: The amplification factor has no meaning there.
+  inputs:
+    yield_strength: 36.0 ksi
+    area: 41.8 in^2
+    slenderness_x: 180
+    slenderness_y: 60.5
+    beam_depth: 14.75 in
+    flange_width: 15.5 in
+    flange_thickness: 1.063 in
+    compression_radius: 4.33 in
+    section_modulus_x: 227.0 in^3
+    section_modulus_y: 76.7 in^3
+    unbraced_length: 240.0 in
+    compact: 'yes'
+    axial_load: 300 kip
+    moment_x: 1200.0 kip*in
+    moment_y: 0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 0.85
+    moment_factor_y: 1.0
+  expect_error: out_of_scope
+- id: G-4601-R2
+  title: No web between the flanges
+  kind: reject
+  source: The web height is zero or negative.
+  inputs:
+    yield_strength: 36.0 ksi
+    area: 20.1 in^2
+    slenderness_x: 40.0
+    slenderness_y: 90.0
+    beam_depth: 1 in
+    flange_width: 8.965 in
+    flange_thickness: 0.585 in
+    compression_radius: 2.35 in
+    section_modulus_x: 154.0 in^3
+    section_modulus_y: 15.7 in^3
+    unbraced_length: 300.0 in
+    compact: 'yes'
+    axial_load: 40.0 kip
+    moment_x: 1800.0 kip*in
+    moment_y: 60.0 kip*in
+    bending_coefficient: 1.0
+    moment_factor_x: 1.0
+    moment_factor_y: 1.0
+    web_thickness: 0.415 in
+    shear: 60.0 kip
+  expect_error: invalid_value
