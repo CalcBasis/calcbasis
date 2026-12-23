@@ -1,0 +1,155 @@
+calculation: mechanical/K-1404
+cases:
+- id: K-1404-V1
+  title: Tower of 1.6 m made of angles
+  kind: hand_calculation
+  source: η = 0.59 at φ = 0.3; C_f = 1.7·1.59 = 2.703 on 19.2 m².
+  inputs:
+    width:
+      value: 1.6
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    solidity: 0.3
+    wind_speed:
+      value: 20.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      solid_area:
+        value: 19.2
+        unit: m**2
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 2.703
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_force:
+        value: 12.7252915
+        unit: kN
+        rel_tol: 1.0e-06
+      corner_force:
+        value: 15.2703498
+        unit: kN
+        rel_tol: 1.0e-06
+      face_moment:
+        value: 254.50583
+        unit: kN*m
+        rel_tol: 1.0e-06
+      corner_moment:
+        value: 305.406996
+        unit: kN*m
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.318132288
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: K-1404-V2
+  title: Tower of thin tubes
+  kind: hand_calculation
+  source: '0.1 m · 20 m/s = 2: 1.2·1.59 = 1.908.'
+  inputs:
+    width:
+      value: 1.6
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    solidity: 0.3
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    members: round
+    tube_diameter:
+      value: 0.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      flow_number:
+        value: 2.0
+        unit: m**2/s
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 1.908
+        unit: '1'
+        rel_tol: 1.0e-06
+      face_force:
+        value: 8.98255872
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1404-V3
+  title: Solidity between two table columns
+  kind: hand_calculation
+  source: 'φ = 0.25: η = (0.75 + 0.59)/2.'
+  inputs:
+    width:
+      value: 1.6
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    solidity: 0.25
+    wind_speed:
+      value: 20.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      shielding_factor:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_coefficient:
+        value: 2.839
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1404-B1
+  title: Tubes exactly at D·v = 6 m²/s
+  kind: boundary
+  source: '0.15 m · 40 m/s: 1.4.'
+  inputs:
+    width:
+      value: 1.6
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    solidity: 0.3
+    wind_speed:
+      value: 40.0
+      unit: m/s
+    members: round
+    tube_diameter:
+      value: 0.15
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      force_coefficient:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_pressure:
+        value: 980.8
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: K-1404-R1
+  title: Tubes without a diameter
+  kind: reject
+  source: The drag depends on the diameter.
+  inputs:
+    width:
+      value: 1.6
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    solidity: 0.3
+    wind_speed:
+      value: 20.0
+      unit: m/s
+    members: round
+  expect_error: missing_input
