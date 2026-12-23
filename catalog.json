@@ -520,27 +520,27 @@
     "crane-members": {
       "name": "Crane strength and buckling",
       "name_zh": "起重机强度与稳定",
-      "description": "Allowable stresses, welds, fatigue, buckling of plate panels, and compression members: single, built-up and tapered."
+      "description": "Allowable stresses, welds, friction grip bolts, fatigue, buckling of plate panels, and compression members: single, built-up and tapered."
     },
     "crane-girders": {
       "name": "Crane girders and wheel loads",
       "name_zh": "起重机主梁与轮压",
-      "description": "Wheel loads of bridge cranes, trolleys, equalizer beams, wheel base, end carriages, frames, overhangs and corner loads of gantry cranes, proportions and stresses of box girders, wheel load below the rail, diaphragms, deflection and camber, and the natural frequency."
+      "description": "Wheel loads of bridge cranes, trolleys, equalizer beams, wheel base, end carriages, frames, overhangs and corner loads of gantry cranes, largest girder moments, proportions and stresses of box girders, torsion from an offset rail, wheel load below the rail, diaphragms, deflection and camber, and the natural frequency."
     },
     "crane-booms": {
       "name": "Booms, jibs and ropes of cranes",
       "name_zh": "起重机臂架、悬臂与拉索",
-      "description": "Forces in lattice and telescopic booms, sections of telescopic booms, luffing cylinders, A-frames, wall and pillar jib cranes, guyed derricks, gin poles and track ropes of cable cranes, and the reach of a boom."
+      "description": "Forces in lattice and telescopic booms, sections, stresses and buckling of telescopic booms, sideways buckling of booms on ropes, luffing cylinders, A-frames, wall and pillar jib cranes, guyed derricks, gin poles and track ropes of cable cranes, and the reach of a boom."
     },
     "crane-towers": {
       "name": "Tower crane masts and ties",
       "name_zh": "塔式起重机塔身与附着",
-      "description": "Forces in the chords and diagonals of a mast and a jib, jibs on one or two ties, bending of a chord under the trolley, balance during climbing, the counterweight, the sway of the mast, reactions of its ties to a building, and forces in three or four tie rods."
+      "description": "Loads at the mast foot, load curve, forces in the chords and diagonals of a mast and a jib, jibs on one or two ties, bending of a chord under the trolley, balance during climbing, the counterweight, the sway of the mast, reactions of its ties to a building, and forces in three or four tie rods."
     },
     "crane-stability": {
       "name": "Crane stability and supports",
       "name_zh": "起重机稳定性与支承",
-      "description": "Safety against tipping for fixed and mobile cranes, ballast, loads on the slewing ring, outrigger loads and pads, ground pressure below crawler tracks, lifts with two cranes, and brakes and rail clamps against the wind."
+      "description": "Safety against tipping for fixed and mobile cranes, ballast, loads on the slewing ring, corner loads of portal slewing cranes, outrigger loads and pads, ground pressure below crawler tracks and mats, lifts with two cranes, and brakes and rail clamps against the wind."
     },
     "steel-sections": {
       "name": "Steel materials and section properties",
@@ -679,7 +679,7 @@
     }
   },
   "counts": {
-    "available": 2604,
+    "available": 2614,
     "hosted": 415,
     "planned": 0
   },
@@ -237549,7 +237549,7 @@
           "description": "Reference stress π²·E/(12·(1 − ν²))·(t/b)².",
           "unit": "MPa",
           "symbol": "σ_E",
-          "symbol_latex": "\\sigma_{E}"
+          "symbol_latex": "\\sigma_E"
         },
         {
           "name": "width_to_thickness",
@@ -365756,7 +365756,7 @@
           "description": "Euler stress for this slenderness.",
           "unit": "MPa",
           "symbol": "σ_E",
-          "symbol_latex": "\\sigma_{E}"
+          "symbol_latex": "\\sigma_E"
         },
         {
           "name": "flange_flexibility",
@@ -406759,6 +406759,348 @@
       "featured_case": "K-2101-V1"
     },
     {
+      "id": "mechanical/K-2105",
+      "name": "Crane friction grip bolts (IS 807)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Clamping force, tightening torque and friction force of high strength bolts in crane structures by annex A of IS 807, with the number of bolts for a joint.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal diameter of the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area of the bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "elastic_limit",
+          "description": "Elastic limit (0.2 %) of the bolt steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_E"
+        },
+        {
+          "name": "thread_measures",
+          "description": "Are special measures taken against stripping of the threads?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the lower clamping force"
+          }
+        },
+        {
+          "name": "surface",
+          "description": "Contact surfaces: normal (degreased and brushed) or special (flame cleaned, shot or sand blasted).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "special"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "the lower friction"
+          }
+        },
+        {
+          "name": "steel",
+          "description": "Steel of the joined parts.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "St37",
+            "St42",
+            "St52"
+          ]
+        },
+        {
+          "name": "load_case",
+          "description": "Loading case of the crane: I normal work without wind, II with wind, III exceptional loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I",
+            "II",
+            "III"
+          ]
+        },
+        {
+          "name": "friction_surfaces",
+          "description": "Effective friction surfaces of one bolt: 1, 2 or 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "two plates",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "torque_coefficient",
+          "description": "Torque coefficient of thread and nut.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.18,
+            "reason": "metric bolts in IS 807",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "joint_force",
+          "description": "Force in the plane of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "bolts",
+          "description": "Number of bolts that share this force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the bolt steel, to check it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_R",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_R"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clamping_force",
+          "description": "Clamping force of one bolt.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "torque",
+          "description": "Tightening torque.",
+          "unit": "N*m",
+          "symbol": "P_t",
+          "symbol_latex": "P_t"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor against slip.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "force_per_surface",
+          "description": "Allowable force of one bolt and one friction surface.",
+          "unit": "kN",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "force_per_bolt",
+          "description": "Allowable force of one bolt.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "bolts_needed",
+          "description": "Bolts needed for the joint force.",
+          "unit": "1",
+          "symbol": "n_req",
+          "symbol_latex": "n_{req}"
+        },
+        {
+          "name": "utilization",
+          "description": "Joint force over the friction force of all bolts.",
+          "unit": "percent",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "least_strength",
+          "description": "Least tensile strength for this elastic limit.",
+          "unit": "MPa",
+          "symbol": "σ_Rmin",
+          "symbol_latex": "\\sigma_{Rmin}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F = 0.8·σ_E·A_s with measures against stripping, F = 0.7·σ_E·A_s without",
+          "latex": "F = 0.8 \\, \\sigma_E A_s \\text{ or } 0.7 \\, \\sigma_E A_s"
+        },
+        {
+          "text": "P_t = 1.1·C·d·F",
+          "latex": "P_t = 1.1 \\, C d F"
+        },
+        {
+          "text": "T_1 = μ·F/ν with ν = 1.5, 1.33, 1.1 for cases I, II, III",
+          "latex": "T_1 = \\frac{\\mu F}{\\nu}, \\quad \\nu = 1.5,\\ 1.33,\\ 1.1"
+        },
+        {
+          "text": "T = m·T_1, n_req = N/T rounded up",
+          "latex": "T = m T_1, \\quad n_{req} = \\lceil N / T \\rceil"
+        },
+        {
+          "text": "σ_Rmin = 1.15, 1.12 or 1.10·σ_E for σ_E below 70, up to 85 and above 85 kgf/mm²",
+          "latex": "\\sigma_{Rmin} = 1.15,\\ 1.12,\\ 1.10 \\cdot \\sigma_E"
+        }
+      ],
+      "assumptions": [
+        "The joint force acts in the plane of the joint and every bolt takes the same share.",
+        "The surfaces are prepared as the standard asks, not more than five hours before tightening."
+      ],
+      "limitations": [
+        "Follows the Indian Standard IS 807:2006. Other crane codes use other limits.",
+        "Tension along the bolts and prying lower the friction force and are not covered.",
+        "The net section and the bearing of the plates need their own check. Holes are at most 2 mm wider than the bolt."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 807:2006, Design, erection and testing (structural portion) of cranes and hoists: Code of practice",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "year": 2006,
+          "section": "Annex A, tables 31 to 34, figure 25",
+          "url": "https://law.resource.org/pub/in/bis/S08/is.807.2006.pdf",
+          "note": "The safety factors follow from table 34. Two of its values do not fit the others and look like misprints: 1.55 t for 14 mm in case I and 1.55 t for 12 mm in case III."
+        }
+      ],
+      "related": [
+        "mechanical/K-2101",
+        "mechanical/K-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-2105.yaml"
+      },
+      "name_zh": "起重机高强度螺栓摩擦型连接",
+      "keywords": [
+        "crane high strength bolt",
+        "friction grip bolt crane",
+        "IS 807 bolted joint",
+        "bolt tightening torque crane",
+        "起重机 高强度螺栓",
+        "摩擦型连接 起重机",
+        "螺栓 拧紧力矩 预紧力",
+        "friction bolts in a crane splice",
+        "吊车接头高强螺栓"
+      ],
+      "group": "crane-members",
+      "slug": "k-2105-crane-friction-bolts",
+      "guidance": "Use this for site joints of booms, masts and girders that must not slip. The bolts press the plates together, and friction carries the load, so the surfaces matter as much as the bolts. Paint or oil in the joint spoils it. Check the tightening torque on a sample, since dry or greased threads change it a lot.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-2105-V5"
+    },
+    {
       "id": "mechanical/K-2201",
       "name": "Fatigue of a crane detail by its stress range",
       "version": "1.0.0",
@@ -409300,6 +409642,294 @@
       "featured_case": "K-2505-V1"
     },
     {
+      "id": "mechanical/K-3004",
+      "name": "Bridge crane girder: largest moment and shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest bending moment and end reactions of a bridge crane girder from its own weight, fixed loads such as cab and drives, and a trolley with two unequal wheels.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span of the girder between the rails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "left_wheel",
+          "description": "Load of the left trolley wheel on this girder, with the dynamic factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "right_wheel",
+          "description": "Load of the right trolley wheel on this girder, with the dynamic factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_2"
+        },
+        {
+          "name": "wheel_distance",
+          "description": "Distance between these two wheels.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "end_gap",
+          "description": "Smallest distance of a wheel from the end of the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "wheels reach the ends",
+            "unit": "m"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "line_load",
+          "description": "Own weight of girder, rail and walkway, spread evenly.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no weight",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "fixed_loads",
+          "description": "Loads that stay in place, such as cab, drives and cabinets.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "force",
+              "description": "Weight.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "F",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "F"
+            },
+            {
+              "name": "position",
+              "description": "Distance from the left rail.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "a",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "a"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_moment",
+          "description": "Largest bending moment.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "moment_place",
+          "description": "Its place from the left rail.",
+          "unit": "m",
+          "symbol": "x_M",
+          "symbol_latex": "x_{M}"
+        },
+        {
+          "name": "fixed_moment",
+          "description": "Part of it from own weight and fixed loads.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "trolley_moment",
+          "description": "Largest moment of the trolley alone.",
+          "unit": "kN*m",
+          "symbol": "M_P",
+          "symbol_latex": "M_P"
+        },
+        {
+          "name": "left_reaction",
+          "description": "Largest reaction and shear force at the left end.",
+          "unit": "kN",
+          "symbol": "R_L",
+          "symbol_latex": "R_{L}"
+        },
+        {
+          "name": "right_reaction",
+          "description": "Largest reaction and shear force at the right end.",
+          "unit": "kN",
+          "symbol": "R_R",
+          "symbol_latex": "R_{R}"
+        },
+        {
+          "name": "fixed_left",
+          "description": "Left reaction without the trolley.",
+          "unit": "kN",
+          "symbol": "R_Lf",
+          "symbol_latex": "R_{Lf}"
+        },
+        {
+          "name": "fixed_right",
+          "description": "Right reaction without the trolley.",
+          "unit": "kN",
+          "symbol": "R_Rf",
+          "symbol_latex": "R_{Rf}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_f(x) = q·x·(S − x)/2 + Σ F·min(x·(S − a), a·(S − x))/S",
+          "latex": "M_f(x) = \\frac{q x (S - x)}{2} + \\sum F \\frac{\\min(x (S - a), a (S - x))}{S}"
+        },
+        {
+          "text": "M = max over x and trolley position of M_f(x) + M_P(x)",
+          "latex": "M = \\max_{x} \\left( M_f(x) + M_P(x) \\right)"
+        },
+        {
+          "text": "R_L = q·S/2 + Σ F·(1 − a/S) + P_1·(1 − e/S) + P_2·(1 − (e + c)/S)",
+          "latex": "\\begin{aligned} R_L &= \\tfrac{q S}{2} + \\sum F \\left( 1 - \\tfrac{a}{S} \\right) \\\\ &+ P_1 \\left( 1 - \\tfrac{e}{S} \\right) + P_2 \\left( 1 - \\tfrac{e + c}{S} \\right) \\end{aligned}"
+        },
+        {
+          "text": "R_R = q·S/2 + Σ F·a/S + P_1·(1 − (e + c)/S) + P_2·(1 − e/S)",
+          "latex": "\\begin{aligned} R_R &= \\tfrac{q S}{2} + \\sum F \\tfrac{a}{S} \\\\ &+ P_1 \\left( 1 - \\tfrac{e + c}{S} \\right) + P_2 \\left( 1 - \\tfrac{e}{S} \\right) \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The girder rests on both ends without restraint.",
+        "Both wheels always stay on the span, and the left wheel stays left."
+      ],
+      "limitations": [
+        "Vertical loads only. Braking bends the girder sideways as well.",
+        "The page gives static forces. Put dynamic factors into the loads."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-3007",
+        "mechanical/K-3011",
+        "mechanical/K-3405",
+        "mechanical/K-2501",
+        "mechanical/K-3308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/K-3004.yaml"
+      },
+      "name_zh": "桥式起重机主梁最大弯矩与剪力",
+      "keywords": [
+        "bridge crane girder moment",
+        "moving load girder maximum moment",
+        "crane girder shear force",
+        "two unequal wheel loads",
+        "桥式起重机 主梁 弯矩",
+        "小车轮压 主梁 最大弯矩 剪力",
+        "司机室 集中载荷 主梁",
+        "largest moment of a bridge crane girder",
+        "行车大梁最大弯矩"
+      ],
+      "group": "crane-girders",
+      "slug": "k-3004-girder-moment-and-shear",
+      "guidance": "Use this for one girder of a bridge crane before you choose its section. Enter only the wheels that run on this girder. The largest moment sits under the heavier wheel, close to the middle of the span but not in it. A heavy cab or drive at one side moves it. Multiply the loads by the dynamic factors of your code first.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-3004-V2"
+    },
+    {
       "id": "mechanical/K-3007",
       "name": "Stresses in the box girder of a crane",
       "version": "1.0.0",
@@ -409733,6 +410363,374 @@
         }
       ],
       "featured_case": "K-3007-V1"
+    },
+    {
+      "id": "mechanical/K-3011",
+      "name": "Box girder with offset rail: shear and torsion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of both webs, torsion, shear stresses and twist of a crane box girder whose rail stands over one web or anywhere off the middle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_force",
+          "description": "Vertical shear force at the section, from loads that act through the rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "rail_offset",
+          "description": "Rail from the middle of the rail web, toward the other web. Negative: outside the box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_r",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "rail over the web",
+            "unit": "mm"
+          },
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "side_force",
+          "description": "Horizontal force at the rail head. Positive: it pushes from the other web toward the rail web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "kN"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "side_height",
+          "description": "Height of the rail head above the middle of the box.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no side force",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "web_distance",
+          "description": "Distance between the middles of both webs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Distance between the middles of both flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of both flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of both flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "rail_web",
+          "description": "Thickness of the web at the rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "other_web",
+          "description": "Thickness of the other web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "allowable_shear",
+          "description": "Allowable shear stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_center",
+          "description": "Shear center from the rail web.",
+          "unit": "mm",
+          "symbol": "x_s",
+          "symbol_latex": "x_{s}"
+        },
+        {
+          "name": "torque",
+          "description": "Torsion moment. Positive: it loads the rail web more.",
+          "unit": "kN*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "rail_web_force",
+          "description": "Shear force in the rail web.",
+          "unit": "kN",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "other_web_force",
+          "description": "Shear force in the other web.",
+          "unit": "kN",
+          "symbol": "V_2",
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "torsion_flow",
+          "description": "Shear flow from torsion.",
+          "unit": "N/mm",
+          "symbol": "q_T",
+          "symbol_latex": "q_{T}"
+        },
+        {
+          "name": "rail_web_stress",
+          "description": "Largest shear stress in the rail web.",
+          "unit": "MPa",
+          "symbol": "τ_1",
+          "symbol_latex": "\\tau_1"
+        },
+        {
+          "name": "other_web_stress",
+          "description": "Largest shear stress in the other web.",
+          "unit": "MPa",
+          "symbol": "τ_2",
+          "symbol_latex": "\\tau_2"
+        },
+        {
+          "name": "flange_stress",
+          "description": "Largest shear stress in the flanges between the webs.",
+          "unit": "MPa",
+          "symbol": "τ_f",
+          "symbol_latex": "\\tau_f"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant.",
+          "unit": "cm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "twist_rate",
+          "description": "Twist per length.",
+          "unit": "mrad/m",
+          "symbol": "θ'",
+          "symbol_latex": "\\theta'"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest shear stress over the allowable stress.",
+          "unit": "percent",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "I = B·t_f·h²/2 + (t_1 + t_2)·h³/12, u = (B − b)/2",
+          "latex": "I = \\frac{B t_f h^2}{2} + \\frac{(t_1 + t_2) h^3}{12}, \\quad u = \\frac{B - b}{2}"
+        },
+        {
+          "text": "y_0 = [h·(b + u)/t_2 − h·u/t_1 + b²/t_f]/(h/t_1 + h/t_2 + 2·b/t_f)",
+          "latex": "y_0 = \\frac{h (b + u) / t_2 - h u / t_1 + b^2 / t_f}{h / t_1 + h / t_2 + 2 b / t_f}"
+        },
+        {
+          "text": "Q_1 = t_f·h/2·(y_0 + u), Q_2 = t_f·h/2·(b − y_0 + u)",
+          "latex": "\\begin{aligned} Q_1 &= \\tfrac{t_f h}{2} (y_0 + u) \\\\ Q_2 &= \\tfrac{t_f h}{2} (b - y_0 + u) \\end{aligned}"
+        },
+        {
+          "text": "k_1 = h·(Q_1 + t_1·h²/12)/I, x_s = (1 − k_1)·b − t_f·h²·[y_0² − (b − y_0)²]/(4·I)",
+          "latex": "\\begin{aligned} k_1 &= \\frac{h (Q_1 + t_1 h^2 / 12)}{I} \\\\ x_s &= (1 - k_1) b - \\frac{t_f h^2 \\left( y_0^2 - (b - y_0)^2 \\right)}{4 I} \\end{aligned}"
+        },
+        {
+          "text": "T = V·(x_s − x_r) + H·h_r, q_T = T/(2·b·h)",
+          "latex": "T = V (x_s - x_r) + H h_r, \\quad q_T = \\frac{T}{2 b h}"
+        },
+        {
+          "text": "V_1 = k_1·V + q_T·h, V_2 = (1 − k_1)·V − q_T·h",
+          "latex": "V_1 = k_1 V + q_T h, \\quad V_2 = (1 - k_1) V - q_T h"
+        },
+        {
+          "text": "τ_1 = |V·(Q_1 + t_1·h²/8)/I + q_T|/t_1, τ_2 = |V·(Q_2 + t_2·h²/8)/I − q_T|/t_2",
+          "latex": "\\begin{aligned} \\tau_1 &= \\frac{1}{t_1} \\left| \\frac{V (Q_1 + t_1 h^2 / 8)}{I} + q_T \\right| \\\\ \\tau_2 &= \\frac{1}{t_2} \\left| \\frac{V (Q_2 + t_2 h^2 / 8)}{I} - q_T \\right| \\end{aligned}"
+        },
+        {
+          "text": "I_t = 4·b²·h²/(h/t_1 + h/t_2 + 2·b/t_f), θ' = T/(G·I_t)",
+          "latex": "I_t = \\frac{4 b^2 h^2}{h / t_1 + h / t_2 + 2 b / t_f}, \\quad \\theta' = \\frac{T}{G I_t}"
+        }
+      ],
+      "assumptions": [
+        "Both flanges are alike, and all plates are thin.",
+        "Diaphragms keep the shape of the box, so that it only bends and twists.",
+        "The stress in each web is checked at mid-height and at its ends, and the largest is given."
+      ],
+      "limitations": [
+        "The load of the wheel on the web below the rail, plate buckling and bending stresses have their own pages.",
+        "Warping stresses near a concentrated torque, and the shear that the side force makes in the flanges, are not covered.",
+        "Own weight acts in the middle of the box. Add its shear by a second run with this rail_offset."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shear flow and torsion of a closed thin-walled box",
+          "license_status": "own_derivation",
+          "note": "Shear flow of the cut section, closed by the condition that the section does not twist, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-3007",
+        "mechanical/K-3101",
+        "mechanical/K-3102",
+        "mechanical/K-2301",
+        "mechanical/K-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-3011.yaml"
+      },
+      "name_zh": "偏轨箱形梁剪力与扭转",
+      "keywords": [
+        "offset rail box girder",
+        "rail over web box girder torsion",
+        "shear center box girder",
+        "torsion crane girder",
+        "偏轨箱形梁 扭转",
+        "偏轨箱梁 剪力分配",
+        "主梁 扭矩 剪流",
+        "crane rail over one web of the box",
+        "轨道偏在一侧腹板上"
+      ],
+      "group": "crane-girders",
+      "slug": "k-3011-offset-rail-box-girder",
+      "guidance": "Use this for girders with the rail over one web, a common choice because it needs fewer diaphragms below the rail. The box then twists under every wheel, and the web below the rail takes most of the load. A thicker rail web pulls the shear center toward the rail and lowers the torsion. Check the wheel load on that web too.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-3011-V4"
     },
     {
       "id": "mechanical/K-3101",
@@ -413136,6 +414134,301 @@
       "featured_case": "K-4001-V1"
     },
     {
+      "id": "mechanical/K-4004",
+      "name": "Boom held by ropes: sideways buckling",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling length factor and critical force of a crane boom that can move sideways at its head, with the help that luffing and hoist ropes give because they pull back to the crane.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "boom_length",
+          "description": "Length of the boom from foot to head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force in the boom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "inertia_side",
+          "description": "Second moment of area for sideways bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_z",
+          "unit": "cm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**4"
+          },
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "luffing_pull",
+          "description": "Pull of all luffing ropes or pendants at the head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no luffing ropes",
+            "unit": "kN"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "luffing_length",
+          "description": "Length of these ropes from the boom head to the point that does not move sideways.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_T",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_T"
+        },
+        {
+          "name": "hoist_pull",
+          "description": "Pull of the hoist rope that runs back along the boom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted",
+            "unit": "kN"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "hoist_length",
+          "description": "Its length from the boom head to the winch or next fixed sheave.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{S}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the boom section, for the slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rope_share",
+          "description": "Side force of the ropes, compared with a load that points to the foot.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "length_factor",
+          "description": "Buckling length factor.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length.",
+          "unit": "m",
+          "symbol": "l_0",
+          "symbol_latex": "l_0"
+        },
+        {
+          "name": "critical_force",
+          "description": "Critical force for elastic buckling.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "safety",
+          "description": "Critical force over axial force.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "amplification",
+          "description": "Factor for sideways moments and deflections.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "κ = (T/l_T + S/l_S)·L/N",
+          "latex": "\\kappa = \\left( \\frac{T}{l_T} + \\frac{S}{l_S} \\right) \\frac{L}{N}"
+        },
+        {
+          "text": "(1 − κ)·cos u + κ·sin(u)/u = 0, smallest root u",
+          "latex": "(1 - \\kappa) \\cos u + \\kappa \\frac{\\sin u}{u} = 0"
+        },
+        {
+          "text": "μ = π/u, l_0 = μ·L",
+          "latex": "\\mu = \\frac{\\pi}{u}, \\quad l_0 = \\mu L"
+        },
+        {
+          "text": "N_cr = π²·E·I_z/(μ·L)², ν = N_cr/N",
+          "latex": "N_{cr} = \\frac{\\pi^2 E I_z}{(\\mu L)^2}, \\quad \\nu = \\frac{N_{cr}}{N}"
+        },
+        {
+          "text": "λ = l_0/√(I_z/A)",
+          "latex": "\\lambda = \\frac{l_0}{\\sqrt{I_z / A}}"
+        },
+        {
+          "text": "k_a = 1/(1 − N/N_cr)",
+          "latex": "k_a = \\frac{1}{1 - N / N_{cr}}"
+        }
+      ],
+      "assumptions": [
+        "The foot cannot turn sideways, and the boom has the same section over its length.",
+        "The load hangs freely and follows the head, so that it gives no side force.",
+        "The other ends of the ropes do not move sideways."
+      ],
+      "limitations": [
+        "The critical force is for a perfect elastic boom. Use the slenderness with the curves of your code.",
+        "Lattice booms are softer in shear. Take the area of the lacing into account with the page for built-up members.",
+        "A boom that tapers at its ends needs a smaller, equivalent second moment of area."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Buckling of a clamped column with a side spring that follows the load",
+          "license_status": "own_derivation",
+          "note": "Equation of the bent boom with the side pull of the ropes at its head, derived for this page. It gives the known factors 2, 1 and 0.7."
+        }
+      ],
+      "related": [
+        "mechanical/K-4001",
+        "mechanical/K-2406",
+        "mechanical/K-2407",
+        "mechanical/K-2401",
+        "mechanical/K-4106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-4004.yaml"
+      },
+      "name_zh": "起重臂侧向稳定（拉绳非保向力）",
+      "keywords": [
+        "crane boom buckling side",
+        "boom buckling length factor",
+        "non-parallel load buckling",
+        "lattice boom lateral stability",
+        "起重臂 侧向稳定 长度系数",
+        "桁架臂 回转平面 整体稳定",
+        "拉臂绳 非保向力",
+        "boom of a crane buckles sideways",
+        "吊臂侧向失稳"
+      ],
+      "group": "crane-booms",
+      "slug": "k-4004-boom-sideways-buckling",
+      "guidance": "Use this for the sideways stability of a boom that hangs on ropes. A boom that moves sideways pulls its ropes along, and they pull it back. So the buckling length is shorter than twice the boom. Long pendants to a far point help less than short ones. Take the axial force from the page for lattice booms on luffing ropes.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-4004-V3"
+    },
+    {
       "id": "mechanical/K-4015",
       "name": "Crane boom: radius, hook height and clearance",
       "version": "1.0.0",
@@ -413486,6 +414779,486 @@
         }
       ],
       "featured_case": "K-4015-V1"
+    },
+    {
+      "id": "mechanical/K-4101",
+      "name": "Telescopic boom: forces and stresses in a section",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial force, shear, moments and torsion at any section of a telescopic boom from load, own weight, hoist rope and side force, with the stresses in its plates.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "boom_angle",
+          "description": "Angle of the boom above the horizontal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "distance",
+          "description": "Distance from the section to the boom head, along the boom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "load",
+          "description": "Load at the boom head with hook block and dynamic factor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "outer_mass",
+          "description": "Mass of the boom beyond this section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_o",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "t"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no own weight",
+            "unit": "t"
+          },
+          "symbol_latex": "m_o"
+        },
+        {
+          "name": "outer_center",
+          "description": "Its center from the section, along the boom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_o",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "at the section",
+            "unit": "m"
+          },
+          "symbol_latex": "s_{o}"
+        },
+        {
+          "name": "rope_pull",
+          "description": "Pull of the hoist rope that runs back along the boom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "not counted",
+            "unit": "kN"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "rope_offset",
+          "description": "Distance of this rope above the center line of the boom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "on the center line",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{r}"
+        },
+        {
+          "name": "side_force",
+          "description": "Side force at the boom head.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "kN"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "side_wind",
+          "description": "Side wind on the boom beyond the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_y",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no wind",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{y}"
+        },
+        {
+          "name": "head_offset",
+          "description": "Distance of the side force from the center line, below or above.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no torsion",
+            "unit": "m"
+          },
+          "symbol_latex": "e_{h}"
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "modulus_top",
+          "description": "Section modulus for the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_o",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_o"
+        },
+        {
+          "name": "modulus_bottom",
+          "description": "Section modulus for the bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_u",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_{u}"
+        },
+        {
+          "name": "modulus_side",
+          "description": "Section modulus for sideways bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_z",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "W_z"
+        },
+        {
+          "name": "web_height",
+          "description": "Height of the side plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of one side plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "enclosed_area",
+          "description": "Area enclosed by the mid-lines of the plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_0",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A_{0}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_force",
+          "description": "Axial force, compression.",
+          "unit": "kN",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force in the luffing plane.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "moment",
+          "description": "Moment in the luffing plane. Positive: tension at the top.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "side_shear",
+          "description": "Side shear force.",
+          "unit": "kN",
+          "symbol": "V_y",
+          "symbol_latex": "V_y"
+        },
+        {
+          "name": "side_moment",
+          "description": "Sideways moment.",
+          "unit": "kN*m",
+          "symbol": "M_z",
+          "symbol_latex": "M_z"
+        },
+        {
+          "name": "torsion",
+          "description": "Torsion moment.",
+          "unit": "kN*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "top_stress",
+          "description": "Stress at the top edge, the side with the larger value. Tension is positive.",
+          "unit": "MPa",
+          "symbol": "σ_o",
+          "symbol_latex": "\\sigma_o"
+        },
+        {
+          "name": "bottom_stress",
+          "description": "Stress at the bottom edge, the side with the larger value.",
+          "unit": "MPa",
+          "symbol": "σ_u",
+          "symbol_latex": "\\sigma_u"
+        },
+        {
+          "name": "largest_stress",
+          "description": "Largest of these stresses, without sign.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Mean shear stress in a side plate, with torsion.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "combined_stress",
+          "description": "Combined stress.",
+          "unit": "MPa",
+          "symbol": "σ_v",
+          "symbol_latex": "\\sigma_v"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress over the allowable stress.",
+          "unit": "percent",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N = (P + m_o·g)·sin θ + S, V = (P + m_o·g)·cos θ",
+          "latex": "N = (P + m_o g) \\sin \\theta + S, \\quad V = (P + m_o g) \\cos \\theta"
+        },
+        {
+          "text": "M = (P·s + m_o·g·s_o)·cos θ − S·e_r",
+          "latex": "M = (P s + m_o g s_o) \\cos \\theta - S e_r"
+        },
+        {
+          "text": "V_y = F_y + w_y·s, M_z = F_y·s + w_y·s²/2, T = F_y·e_h",
+          "latex": "\\begin{aligned} V_y &= F_y + w_y s, \\quad T = F_y e_h \\\\ M_z &= F_y s + \\tfrac{1}{2} w_y s^2 \\end{aligned}"
+        },
+        {
+          "text": "σ_o = −N/A + M/W_o ± M_z/W_z, σ_u = −N/A − M/W_u ± M_z/W_z",
+          "latex": "\\begin{aligned} \\sigma_o &= -\\frac{N}{A} + \\frac{M}{W_o} \\pm \\frac{M_z}{W_z} \\\\ \\sigma_u &= -\\frac{N}{A} - \\frac{M}{W_u} \\pm \\frac{M_z}{W_z} \\end{aligned}"
+        },
+        {
+          "text": "τ = V/(2·h_s·t_s) + T/(2·A_0·t_s)",
+          "latex": "\\tau = \\frac{V}{2 h_s t_s} + \\frac{T}{2 A_0 t_s}"
+        },
+        {
+          "text": "σ_v = √(σ² + 3·τ²)",
+          "latex": "\\sigma_v = \\sqrt{\\sigma^2 + 3 \\tau^2}"
+        }
+      ],
+      "assumptions": [
+        "The section lies beyond the point where the luffing cylinder holds the boom, so only the outer part loads it.",
+        "The largest bending stress and the shear stress of the side plate are taken at one point, on the safe side."
+      ],
+      "limitations": [
+        "The moments grow when the boom bends under its axial force. Multiply them by the factor from the page for boom buckling.",
+        "Plate buckling and the local stress below the wear pads are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-4104",
+        "mechanical/K-4102",
+        "mechanical/K-4106",
+        "mechanical/K-4109",
+        "mechanical/K-2301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/K-4101.yaml"
+      },
+      "name_zh": "伸缩臂截面内力与应力",
+      "keywords": [
+        "telescopic boom stress",
+        "telescopic boom bending moment",
+        "boom section forces",
+        "mobile crane boom strength",
+        "伸缩臂 内力 弯矩",
+        "吊臂 应力 强度",
+        "起重臂 轴力 剪力 扭矩",
+        "stress in a telescopic crane boom",
+        "汽车吊大臂应力"
+      ],
+      "group": "crane-booms",
+      "slug": "k-4101-telescopic-boom-stresses",
+      "guidance": "Use this for any section of a telescopic boom beyond the luffing cylinder. Start at the foot of each section, where the moment is largest. The hoist rope on top of the boom lowers the moment a little but adds compression. Side load from wind and slewing often decides, since booms are narrow. Take the section moduli from the page for boom sections.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-4101-V3"
     },
     {
       "id": "mechanical/K-4102",
@@ -414135,6 +415908,252 @@
         }
       ],
       "featured_case": "K-4104-V2"
+    },
+    {
+      "id": "mechanical/K-4106",
+      "name": "Telescopic boom buckling: stepped column",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical force and buckling length factor of an extended telescopic boom with any number of sections, and the factor for moments that grow with deflection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sections",
+          "description": "Boom sections from the foot to the head, each with its visible length.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Length of this section outside the larger one.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "l_{i}"
+            },
+            {
+              "name": "inertia",
+              "description": "Second moment of area for the plane in question.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "I_i",
+              "unit": "cm**4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm**4"
+              },
+              "symbol_latex": "I_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 10
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "GPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "GPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "rope_share",
+          "description": "Share κ of the axial force that points back to the foot, for example S/N for the hoist rope along the boom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "the force keeps its direction",
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force in the boom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_length",
+          "description": "Length of the boom.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "critical_force",
+          "description": "Critical force for elastic buckling.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "length_factor",
+          "description": "Buckling length factor, for the section at the foot.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "step_factor",
+          "description": "Part of it that comes from the thinner outer sections.",
+          "unit": "1",
+          "symbol": "μ_2",
+          "symbol_latex": "\\mu_2"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Buckling length, for the section at the foot.",
+          "unit": "m",
+          "symbol": "l_0",
+          "symbol_latex": "l_0"
+        },
+        {
+          "name": "equivalent_inertia",
+          "description": "Even section that buckles at the same force.",
+          "unit": "cm**4",
+          "symbol": "I_e",
+          "symbol_latex": "I_e"
+        },
+        {
+          "name": "safety",
+          "description": "Critical force over axial force.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "amplification",
+          "description": "Factor for moments and deflections.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E·I_i·w'' + N·w = 0 in every section, w and w' continuous, w = 0 at the head",
+          "latex": "E I_i w'' + N w = 0, \\quad w(L) = 0"
+        },
+        {
+          "text": "κ·w(0)/L − (1 − κ)·w'(0) = 0 at the foot, smallest N is N_cr",
+          "latex": "\\kappa \\frac{w(0)}{L} - (1 - \\kappa) \\, w'(0) = 0"
+        },
+        {
+          "text": "μ = π/L·√(E·I_1/N_cr), l_0 = μ·L",
+          "latex": "\\mu = \\frac{\\pi}{L} \\sqrt{\\frac{E I_1}{N_{cr}}}, \\quad l_0 = \\mu L"
+        },
+        {
+          "text": "μ_2 = μ/μ(all sections like the first), I_e = I_1/μ_2²",
+          "latex": "\\mu_2 = \\frac{\\mu}{\\mu(I_i = I_1)}, \\quad I_e = \\frac{I_1}{\\mu_2^2}"
+        },
+        {
+          "text": "ν = N_cr/N, k_a = 1/(1 − N/N_cr)",
+          "latex": "\\nu = \\frac{N_{cr}}{N}, \\quad k_a = \\frac{1}{1 - N / N_{cr}}"
+        }
+      ],
+      "assumptions": [
+        "The boom is clamped at its foot and free at the head. This fits sideways buckling.",
+        "The axial force is the same over the whole length and acts at the head.",
+        "The sections are joined without play."
+      ],
+      "limitations": [
+        "Play and wear at the pads bend the boom before any load. Add this deflection to the moments.",
+        "In the luffing plane start at the luffing cylinder, and remember that the inner part turns there, which lowers the critical force.",
+        "The critical force is for a perfect elastic boom. The code sets the safety."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Buckling of a stepped cantilever",
+          "license_status": "own_derivation",
+          "note": "Exact solution of the bending equation in every section, joined at the steps, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-4004",
+        "mechanical/K-4101",
+        "mechanical/K-4102",
+        "mechanical/K-4104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-4106.yaml"
+      },
+      "name_zh": "伸缩臂整体稳定（阶梯柱）",
+      "keywords": [
+        "telescopic boom buckling",
+        "stepped column buckling length",
+        "buckling length factor telescopic boom",
+        "critical load stepped cantilever",
+        "伸缩臂 整体稳定",
+        "阶梯柱 计算长度系数",
+        "多节伸缩臂 临界力",
+        "extended boom with thinner outer sections buckles",
+        "伸缩臂全伸失稳"
+      ],
+      "group": "crane-booms",
+      "slug": "k-4106-stepped-boom-buckling",
+      "guidance": "Use this for a boom that is fully or partly extended. The thin outer sections bend most and lower the critical force far below that of the foot section alone. Run it for sideways bending first, where nothing holds the head. A hoist rope along the boom helps, so enter its share of the axial force. Use the last factor on the side moments.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-4106-V3"
     },
     {
       "id": "mechanical/K-4109",
@@ -415493,6 +417512,354 @@
         }
       ],
       "featured_case": "K-4305-V1"
+    },
+    {
+      "id": "mechanical/K-5001",
+      "name": "Tower crane: loads at the mast foot and anchors",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical load, tipping moment, horizontal force and leg loads at the foot of a free standing tower crane, from its parts, the load, wind and slewing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "parts",
+          "description": "Parts of the crane: mast, jib, counter-jib, counterweight, cab and others.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "mass",
+              "description": "Mass of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_i",
+              "unit": "t",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "t"
+              },
+              "symbol_latex": "m_i"
+            },
+            {
+              "name": "lever",
+              "description": "Its center from the mast axis. Toward the jib is positive, toward the counterweight negative.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "m",
+              "symbol_latex": "x_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "load_mass",
+          "description": "Mass of load, trolley and hook block. Zero for the empty crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_Q",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "t"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no load",
+            "unit": "t"
+          },
+          "symbol_latex": "m_{Q}"
+        },
+        {
+          "name": "load_radius",
+          "description": "Radius of the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no load",
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor for the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "static load",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "winds",
+          "description": "Horizontal forces: wind on mast, jib and load, all in the worst direction.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "force",
+              "description": "Horizontal force.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "W_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "kN"
+              },
+              "symbol_latex": "W_i"
+            },
+            {
+              "name": "height",
+              "description": "Its height above the mast foot.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "h_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "slewing_torque",
+          "description": "Torque from starting or braking the slewing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no slewing",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "leg_distance",
+          "description": "Distance between two neighboring legs of the square mast.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vertical",
+          "description": "Vertical load.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "own_moment",
+          "description": "Moment of the crane itself. Negative: toward the counterweight.",
+          "unit": "kN*m",
+          "symbol": "M_G",
+          "symbol_latex": "M_G"
+        },
+        {
+          "name": "weight_moment",
+          "description": "Moment of crane and load.",
+          "unit": "kN*m",
+          "symbol": "M_V",
+          "symbol_latex": "M_{V}"
+        },
+        {
+          "name": "wind_moment",
+          "description": "Moment of the horizontal forces.",
+          "unit": "kN*m",
+          "symbol": "M_W",
+          "symbol_latex": "M_{W}"
+        },
+        {
+          "name": "moment",
+          "description": "Tipping moment, without sign.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "horizontal",
+          "description": "Horizontal force.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Tipping moment over vertical load.",
+          "unit": "m",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "leg_push",
+          "description": "Largest load of a leg, with the jib over a corner.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "leg_pull",
+          "description": "Pull of the opposite leg. Negative: it still presses.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "side_push",
+          "description": "Largest load of a leg, with the jib along a side.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "leg_shear",
+          "description": "Largest horizontal force of a leg.",
+          "unit": "kN",
+          "symbol": "H_l",
+          "symbol_latex": "H_{l}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = (Σ m_i + φ·m_Q)·g, H = Σ W_i",
+          "latex": "V = \\left( \\sum m_i + \\varphi m_Q \\right) g, \\quad H = \\sum W_i"
+        },
+        {
+          "text": "M_G = Σ m_i·x_i·g, M_V = M_G + φ·m_Q·R·g, M_W = Σ W_i·h_i",
+          "latex": "\\begin{aligned} M_G &= g \\sum m_i x_i, \\quad M_V = M_G + \\varphi m_Q R g \\\\ M_W &= \\sum W_i h_i \\end{aligned}"
+        },
+        {
+          "text": "M = |M_V| + M_W, e = M/V",
+          "latex": "M = |M_V| + M_W, \\quad e = \\frac{M}{V}"
+        },
+        {
+          "text": "N_max = V/4 + M/(√2·a), N_t = M/(√2·a) − V/4",
+          "latex": "N_{max} = \\frac{V}{4} + \\frac{M}{\\sqrt{2} \\, a}, \\quad N_t = \\frac{M}{\\sqrt{2} \\, a} - \\frac{V}{4}"
+        },
+        {
+          "text": "N_s = V/4 + M/(2·a)",
+          "latex": "N_s = \\frac{V}{4} + \\frac{M}{2 a}"
+        },
+        {
+          "text": "H_l = H/4 + T/(2·√2·a)",
+          "latex": "H_l = \\frac{H}{4} + \\frac{T}{2 \\sqrt{2} \\, a}"
+        }
+      ],
+      "assumptions": [
+        "The mast stands free, with four equal legs in a square, and the jib can point in any direction.",
+        "The wind blows in the direction in which it makes the moment larger."
+      ],
+      "limitations": [
+        "The moment grows when the mast bends. See the page for the sideways movement of the mast.",
+        "A crane with wall ties loads its foundation in another way. See the page for mast ties.",
+        "Loads are not multiplied by safety factors. The foundation, the soil and the anchors need their own design.",
+        "The maker of the crane gives binding values in its manual."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-5108",
+        "mechanical/K-5009",
+        "mechanical/K-5201",
+        "mechanical/K-5003",
+        "mechanical/K-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-5001.yaml"
+      },
+      "name_zh": "塔式起重机基础载荷与支腿反力",
+      "keywords": [
+        "tower crane foundation loads",
+        "tower crane base moment",
+        "mast foot reaction",
+        "tower crane anchor load",
+        "塔式起重机 基础载荷",
+        "塔吊 基础 弯矩 竖向力",
+        "塔身 支腿 拉力 压力",
+        "tower crane loads on the foundation",
+        "塔吊基础受力"
+      ],
+      "group": "crane-towers",
+      "slug": "k-5001-tower-crane-foot-loads",
+      "guidance": "Use this to give the foundation engineer the loads of a crane, or to check the values in its manual. Run it three times: at work with load, at work with the empty hook, and in a storm without load. The storm often gives the largest moment, and the smallest weight then gives the largest pull in the anchors.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-5001-V1"
     },
     {
       "id": "mechanical/K-5003",
@@ -417761,6 +420128,280 @@
       "featured_case": "K-5108-V1"
     },
     {
+      "id": "mechanical/K-5111",
+      "name": "Tower crane load curve: load at a radius",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable load of a trolley jib tower crane at any radius from one known point of its load chart, the largest radius for full load and for a planned load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "known_load",
+          "description": "Load at one point of the chart, on the falling part of the curve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_0",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "known_radius",
+          "description": "Radius of this point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_{0}"
+        },
+        {
+          "name": "rope_capacity",
+          "description": "Largest load with this reeving of the hoist rope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_max",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{max}"
+        },
+        {
+          "name": "jib_radius",
+          "description": "Radius at the end of the jib.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R_{e}"
+        },
+        {
+          "name": "radius",
+          "description": "Radius in question.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "trolley_mass",
+          "description": "Mass of trolley and hook block, when the chart gives the load without them.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_t",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "t"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "included in the load",
+            "unit": "t"
+          },
+          "symbol_latex": "m_t"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the slewing axis to the point about which the moment is limited, such as the tipping edge or the jib foot. Zero for a limit at the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "moment about the slewing axis",
+            "unit": "m"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "planned_load",
+          "description": "Load that you want to lift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_p",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowed_load",
+          "description": "Allowable load at this radius.",
+          "unit": "t",
+          "symbol": "m_R",
+          "symbol_latex": "m_{R}"
+        },
+        {
+          "name": "full_load_radius",
+          "description": "Largest radius for the full rope capacity.",
+          "unit": "m",
+          "symbol": "R_1",
+          "symbol_latex": "R_1"
+        },
+        {
+          "name": "end_load",
+          "description": "Allowable load at the end of the jib.",
+          "unit": "t",
+          "symbol": "m_e",
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "load_moment",
+          "description": "Load moment at this radius.",
+          "unit": "kN*m",
+          "symbol": "M_R",
+          "symbol_latex": "M_R"
+        },
+        {
+          "name": "largest_moment",
+          "description": "Load moment at the largest radius for full load.",
+          "unit": "kN*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "reference_moment",
+          "description": "Moment that limits the falling part of the curve.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "planned_radius",
+          "description": "Largest radius for the planned load.",
+          "unit": "m",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_0 = (m_0 + m_t)·g·(R_0 − c)",
+          "latex": "M_0 = (m_0 + m_t) \\, g \\, (R_0 - c)"
+        },
+        {
+          "text": "m_R = (m_0 + m_t)·(R_0 − c)/(R − c) − m_t, not more than m_max",
+          "latex": "m_R = \\frac{(m_0 + m_t)(R_0 - c)}{R - c} - m_t \\le m_{max}"
+        },
+        {
+          "text": "R_1 = c + (m_0 + m_t)·(R_0 − c)/(m_max + m_t), not more than R_e",
+          "latex": "R_1 = c + \\frac{(m_0 + m_t)(R_0 - c)}{m_{max} + m_t} \\le R_e"
+        },
+        {
+          "text": "R_p = c + (m_0 + m_t)·(R_0 − c)/(m_p + m_t), not more than R_e",
+          "latex": "R_p = c + \\frac{(m_0 + m_t)(R_0 - c)}{m_p + m_t} \\le R_e"
+        },
+        {
+          "text": "M_R = m_R·g·R",
+          "latex": "M_R = m_R \\, g \\, R"
+        }
+      ],
+      "assumptions": [
+        "One constant moment limits the load on the falling part of the curve.",
+        "The hoist rope limits the load near the mast."
+      ],
+      "limitations": [
+        "Use it to read between the points of a chart or for a first layout. The chart of the maker always counts.",
+        "Jib strength, dynamic factors and wind can bend the real curve away from a constant moment.",
+        "Compare a second point of the chart to find trolley_mass and edge_distance."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-5001",
+        "mechanical/K-5108",
+        "mechanical/K-7002",
+        "mechanical/K-6012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/K-5111.yaml"
+      },
+      "name_zh": "塔式起重机起重性能曲线",
+      "keywords": [
+        "tower crane load curve",
+        "tower crane load chart",
+        "load moment tower crane",
+        "capacity at radius",
+        "塔吊 起重性能曲线",
+        "塔式起重机 起重力矩 幅度",
+        "塔吊 各幅度 起重量",
+        "load of a tower crane at a certain radius",
+        "塔吊不同幅度能吊多重"
+      ],
+      "group": "crane-towers",
+      "slug": "k-5111-tower-crane-load-curve",
+      "guidance": "Use this to read a load chart between its points, or to see how far out a certain load can go. Take a point from the falling part of the curve, not from the flat part near the mast. Then try a second point. If it does not fit, change the mass of the trolley until it does. On site, only the chart of the maker counts.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-5111-V2"
+    },
+    {
       "id": "mechanical/K-5201",
       "name": "Tower crane mast ties: reactions and moments",
       "version": "1.0.0",
@@ -419808,6 +422449,305 @@
       "featured_case": "K-6007-V1"
     },
     {
+      "id": "mechanical/K-6008",
+      "name": "Crawler crane mats: length and bending",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Ground pressure, bending and shear of timber or steel mats laid across the tracks of a crawler crane, with the length that the mat can really use.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "track_pressure",
+          "description": "Largest pressure below the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "track_width",
+          "description": "Width of the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "mat_length",
+          "description": "Length of the mat across the track.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_m",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of a solid mat. For a hollow steel mat, the solid plate with the same section modulus.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "allowable_bending",
+          "description": "Allowable bending stress of the mat.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "allowable_shear",
+          "description": "Allowable shear stress of the mat, important for timber.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "density",
+          "description": "Density of the mat, to add its weight.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "weight left out",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "soil_pressure",
+          "description": "Allowable ground pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_s",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "track_load",
+          "description": "Load per meter of track.",
+          "unit": "kN/m",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "useful_length",
+          "description": "Length of the mat that carries.",
+          "unit": "m",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "overhang",
+          "description": "Useful overhang on each side of the track.",
+          "unit": "m",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "ground_pressure",
+          "description": "Pressure on the ground.",
+          "unit": "kPa",
+          "symbol": "p_g",
+          "symbol_latex": "p_g"
+        },
+        {
+          "name": "moment",
+          "description": "Bending moment per meter of track.",
+          "unit": "kN*m/m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress in the mat.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Largest shear stress at the edge of the track.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Pressure on the ground over the pressure below the track.",
+          "unit": "percent",
+          "symbol": "k_p",
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure on the ground over the allowable pressure.",
+          "unit": "percent",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "needed_length",
+          "description": "Useful length needed for the ground.",
+          "unit": "m",
+          "symbol": "L_req",
+          "symbol_latex": "L_{req}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q = p·b",
+          "latex": "q = p b"
+        },
+        {
+          "text": "c_b = [2·m_b + √(4·m_b² + 2·q·m_b·b)]/q, m_b = f_b·t²/6",
+          "latex": "c_b = \\frac{2 m_b + \\sqrt{4 m_b^2 + 2 q m_b b}}{q}, \\quad m_b = \\frac{f_b t^2}{6}"
+        },
+        {
+          "text": "c_v = v·b/(q − 2·v), v = f_v·t/1.5",
+          "latex": "c_v = \\frac{v b}{q - 2 v}, \\quad v = \\frac{f_v t}{1.5}"
+        },
+        {
+          "text": "L_e = min(L_m, b + 2·c_b, b + 2·c_v), c = (L_e − b)/2",
+          "latex": "\\begin{aligned} L_e &= \\min(L_m, \\ b + 2 c_b, \\ b + 2 c_v) \\\\ c &= \\tfrac{1}{2} (L_e - b) \\end{aligned}"
+        },
+        {
+          "text": "p_g = q/L_e + ρ·g·t",
+          "latex": "p_g = \\frac{q}{L_e} + \\rho g t"
+        },
+        {
+          "text": "M = q/L_e·c²/2, σ = 6·M/t², τ = 1.5·q/L_e·c/t",
+          "latex": "M = \\frac{q c^2}{2 L_e}, \\quad \\sigma = \\frac{6 M}{t^2}, \\quad \\tau = \\frac{1.5 \\, q c}{L_e t}"
+        },
+        {
+          "text": "L_req = q/(p_s − ρ·g·t)",
+          "latex": "L_{req} = \\frac{q}{p_s - \\rho g t}"
+        }
+      ],
+      "assumptions": [
+        "The ground presses evenly on the useful length, and the track presses evenly on the mat.",
+        "The mats lie side by side along the whole track, square to it, on a level and even bed.",
+        "Moment and shear are taken at the edge of the track."
+      ],
+      "limitations": [
+        "Soft mats on stiff ground spread the load less than this, because they bend. Limit the deflection too.",
+        "Settlement and layers of soil below are not covered.",
+        "A crane that turns or travels over the end of a mat loads it in another way."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-6007",
+        "mechanical/K-6004",
+        "mechanical/K-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-6008.yaml"
+      },
+      "name_zh": "履带起重机路基箱",
+      "keywords": [
+        "crawler crane mat",
+        "timber mat crane",
+        "crane mat ground pressure",
+        "effective mat length",
+        "履带起重机 路基箱",
+        "路基箱 钢板 木垫 受弯",
+        "履带吊 地基压力 垫板",
+        "mats below the tracks of a crane",
+        "履带吊铺路基箱"
+      ],
+      "group": "crane-stability",
+      "slug": "k-6008-crawler-crane-mats",
+      "guidance": "Use this when the ground is too soft for the tracks of a crane. A longer mat helps only as far as its own strength lets it spread the load. Beyond that length the ends just lie there. If the useful length is too short, take a thicker mat or a second layer across the first. Take the pressure from the page for crawler cranes.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-6008-V2"
+    },
+    {
       "id": "mechanical/K-6012",
       "name": "Tandem lift: load shares of two cranes",
       "version": "1.0.0",
@@ -420148,6 +423088,420 @@
         }
       ],
       "featured_case": "K-6012-V1"
+    },
+    {
+      "id": "mechanical/K-6102",
+      "name": "Portal slewing crane: corner and wheel loads",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest and smallest corner and wheel loads of a harbor or shipyard crane on a portal during a whole turn, and all four corners at one slewing angle.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gauge",
+          "description": "Distance between the rails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "wheel_base",
+          "description": "Distance between the corners along a rail.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "portal_mass",
+          "description": "Mass of the portal, with its center in the middle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_p",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_p"
+        },
+        {
+          "name": "upper_mass",
+          "description": "Mass of all parts that slew, with counterweight.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_u",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_u"
+        },
+        {
+          "name": "upper_center",
+          "description": "Their center from the slewing axis. Toward the load is positive, toward the counterweight negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_u",
+          "unit": "m",
+          "symbol_latex": "x_{u}"
+        },
+        {
+          "name": "load_mass",
+          "description": "Mass of load and hook, with the dynamic factor. Zero for the empty crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_Q",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "t"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no load",
+            "unit": "t"
+          },
+          "symbol_latex": "m_{Q}"
+        },
+        {
+          "name": "load_radius",
+          "description": "Radius of the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no load",
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "upper_wind",
+          "description": "Wind force on the crane and the load, blowing the way the crane leans.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no wind",
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "wind_height",
+          "description": "Height of this force above the rails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_W",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "at the rails",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{W}"
+        },
+        {
+          "name": "travel_force",
+          "description": "Force along the rails, such as braking of the travel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no braking",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "force_height",
+          "description": "Height of this force above the rails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_F",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "at the rails",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{F}"
+        },
+        {
+          "name": "wheels_per_corner",
+          "description": "Wheels at one corner, joined by equalizer beams.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one wheel",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "slew_angle",
+          "description": "Slewing angle for the four single corners. 0 is along the rails to the front, 90° to the left rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": -360.0,
+            "hard_min_exclusive": false,
+            "hard_max": 360.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vertical",
+          "description": "Weight of the whole crane with load.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "swing_moment",
+          "description": "Moment of upper part and load. Positive: toward the load.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "turning_moment",
+          "description": "The same with wind, without sign.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "even_load",
+          "description": "Corner load without any moment.",
+          "unit": "kN",
+          "symbol": "R_0",
+          "symbol_latex": "R_{0}"
+        },
+        {
+          "name": "largest_corner",
+          "description": "Largest corner load during a turn.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "smallest_corner",
+          "description": "Smallest corner load during a turn. Negative: the corner lifts.",
+          "unit": "kN",
+          "symbol": "R_min",
+          "symbol_latex": "R_{min}"
+        },
+        {
+          "name": "worst_angle",
+          "description": "Slewing angle of the worst case, from the direction of the rails.",
+          "unit": "deg",
+          "symbol": "φ_w",
+          "symbol_latex": "\\varphi_w"
+        },
+        {
+          "name": "largest_wheel",
+          "description": "Largest wheel load.",
+          "unit": "kN",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "smallest_wheel",
+          "description": "Smallest wheel load.",
+          "unit": "kN",
+          "symbol": "P_min",
+          "symbol_latex": "P_{min}"
+        },
+        {
+          "name": "front_left",
+          "description": "Front left corner at the slewing angle.",
+          "unit": "kN",
+          "symbol": "R_FL",
+          "symbol_latex": "R_{FL}"
+        },
+        {
+          "name": "front_right",
+          "description": "Front right corner at the slewing angle.",
+          "unit": "kN",
+          "symbol": "R_FR",
+          "symbol_latex": "R_{FR}"
+        },
+        {
+          "name": "rear_left",
+          "description": "Rear left corner at the slewing angle.",
+          "unit": "kN",
+          "symbol": "R_RL",
+          "symbol_latex": "R_{RL}"
+        },
+        {
+          "name": "rear_right",
+          "description": "Rear right corner at the slewing angle.",
+          "unit": "kN",
+          "symbol": "R_RR",
+          "symbol_latex": "R_{RR}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V = (m_p + m_u + m_Q)·g, M_s = (m_u·x_u + m_Q·R)·g",
+          "latex": "V = (m_p + m_u + m_Q) \\, g, \\quad M_s = (m_u x_u + m_Q R) \\, g"
+        },
+        {
+          "text": "M = |M_s| + W·h_W, R_0 = V/4",
+          "latex": "M = |M_s| + W h_W, \\quad R_0 = \\frac{V}{4}"
+        },
+        {
+          "text": "R_max, R_min = R_0 ± [M/2·√(1/S² + 1/B²) + F·h_F/(2·B)]",
+          "latex": "R_{max}, R_{min} = R_0 \\pm \\left( \\frac{M}{2} \\sqrt{\\frac{1}{S^2} + \\frac{1}{B^2}} + \\frac{F h_F}{2 B} \\right)"
+        },
+        {
+          "text": "φ_w = atan(B/S)",
+          "latex": "\\varphi_w = \\arctan \\frac{B}{S}"
+        },
+        {
+          "text": "R = R_0 ± M·cos φ/(2·B) ± M·sin φ/(2·S) ± F·h_F/(2·B)",
+          "latex": "R = R_0 \\pm \\frac{M \\cos \\varphi}{2 B} \\pm \\frac{M \\sin \\varphi}{2 S} \\pm \\frac{F h_F}{2 B}"
+        },
+        {
+          "text": "P_max = R_max/n, P_min = R_min/n",
+          "latex": "P_{max} = \\frac{R_{max}}{n}, \\quad P_{min} = \\frac{R_{min}}{n}"
+        }
+      ],
+      "assumptions": [
+        "The slewing axis stands in the middle of the portal.",
+        "The portal is stiff, the four corners are alike and all touch the rails.",
+        "The angle at a corner turns with the lean of the crane, not with the jib, when the counterweight side is heavier."
+      ],
+      "limitations": [
+        "A stiff portal on an uneven track can load two opposite corners much more.",
+        "Portals with three legs or with one hinged leg share the load in another way.",
+        "Safety against tipping has its own page."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-3411",
+        "mechanical/K-6001",
+        "mechanical/K-8001",
+        "mechanical/K-3306",
+        "mechanical/K-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-6102.yaml"
+      },
+      "name_zh": "门座起重机腿压与轮压",
+      "keywords": [
+        "portal slewing crane wheel load",
+        "harbor crane corner load",
+        "level luffing crane wheel load",
+        "corner load slewing angle",
+        "门座起重机 轮压",
+        "门座起重机 腿压 回转",
+        "港口起重机 支承反力",
+        "harbor crane on a portal leg loads",
+        "门机每条腿压力"
+      ],
+      "group": "crane-stability",
+      "slug": "k-6102-portal-crane-corner-loads",
+      "guidance": "Use this for quays and rails below a slewing crane. Each corner sees its largest and its smallest load once in every turn, when the boom points over it or away from it. Run it with full load at the largest radius, and with the empty hook at the smallest one, when the counterweight pulls back. Add the storm case without load.",
+      "updated": "2026-12-23T22:39:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 553,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/553"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-6102-V2"
     },
     {
       "id": "mechanical/K-6301",
@@ -499254,7 +502608,7 @@
           "description": "Shear stress at the middle of the short side.",
           "unit": "MPa",
           "symbol": "τ_2",
-          "symbol_latex": "\\tau_{2}"
+          "symbol_latex": "\\tau_2"
         },
         {
           "name": "twist_rate",
@@ -561670,14 +565024,14 @@
           "description": "Shear stress at the lowest force.",
           "unit": "MPa",
           "symbol": "τ_1",
-          "symbol_latex": "\\tau_{1}"
+          "symbol_latex": "\\tau_1"
         },
         {
           "name": "highest_stress",
           "description": "Shear stress at the highest force.",
           "unit": "MPa",
           "symbol": "τ_2",
-          "symbol_latex": "\\tau_{2}"
+          "symbol_latex": "\\tau_2"
         },
         {
           "name": "reversed_endurance",
@@ -562453,7 +565807,7 @@
             "reason": "spring without load",
             "unit": "MPa"
           },
-          "symbol_latex": "\\tau_{1}"
+          "symbol_latex": "\\tau_1"
         },
         {
           "name": "allowable_stress",
@@ -565381,7 +568735,7 @@
           "description": "Shear stress under F_1, without correction.",
           "unit": "MPa",
           "symbol": "τ_1",
-          "symbol_latex": "\\tau_{1}"
+          "symbol_latex": "\\tau_1"
         },
         {
           "name": "largest_deflection",
@@ -565402,7 +568756,7 @@
           "description": "Shear stress under F_2, without correction.",
           "unit": "MPa",
           "symbol": "τ_2",
-          "symbol_latex": "\\tau_{2}"
+          "symbol_latex": "\\tau_2"
         }
       ],
       "intermediates": [],
@@ -613949,14 +617303,14 @@
           "description": "Shear stress where the first sheet comes in.",
           "unit": "MPa",
           "symbol": "τ_1",
-          "symbol_latex": "\\tau_{1}"
+          "symbol_latex": "\\tau_1"
         },
         {
           "name": "end_stress",
           "description": "Shear stress where the second sheet goes out.",
           "unit": "MPa",
           "symbol": "τ_2",
-          "symbol_latex": "\\tau_{2}"
+          "symbol_latex": "\\tau_2"
         },
         {
           "name": "lowest_stress",
