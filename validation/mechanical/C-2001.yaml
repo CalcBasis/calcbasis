@@ -1,0 +1,174 @@
+calculation: mechanical/C-2001
+cases:
+- id: C-2001-V1
+  title: Footing of 3 m by 2 m with a small moment
+  kind: hand_calculation
+  source: N/A ± M/W with A = 6 m² and W = 3 m³.
+  inputs:
+    column_load:
+      value: 880.0
+      unit: kN
+    footing_weight:
+      value: 120.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 166.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 216.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 116.666667
+        unit: kPa
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.15
+        unit: m
+        rel_tol: 1.0e-06
+      contact_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2001-V2
+  title: 'Large moment: one edge lifts off'
+  kind: hand_calculation
+  source: Triangle of soil pressure whose centroid lies under the resultant, contact length solved from equilibrium.
+  inputs:
+    column_load:
+      value: 500.0
+      unit: kN
+    footing_weight:
+      value: 100.0
+      unit: kN
+    moment:
+      value: 420.0
+      unit: kN*m
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    warnings:
+    - partial_contact
+    results:
+      maximum_pressure:
+        value: 250.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      contact_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-06
+      contact_share:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 0.7
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2001-B1
+  title: Resultant exactly at the edge of the middle third
+  kind: boundary
+  source: 'e = b/6: the largest pressure is twice the mean and the smallest is 0.'
+  inputs:
+    column_load:
+      value: 600.0
+      unit: kN
+    footing_weight:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 300.0
+      unit: kN*m
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 200.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+      eccentricity_ratio:
+        value: 0.166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2001-B2
+  title: Centred load
+  kind: boundary
+  source: Without a moment the pressure is the same everywhere.
+  inputs:
+    column_load:
+      value: 900.0
+      unit: kN
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      maximum_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2001-R1
+  title: Resultant outside the base
+  kind: reject
+  source: e = 1.5 m = b/2.
+  inputs:
+    column_load:
+      value: 100.0
+      unit: kN
+    footing_weight:
+      value: 0.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope

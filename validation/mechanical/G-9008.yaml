@@ -1,0 +1,314 @@
+calculation: mechanical/G-9008
+cases:
+- id: G-9008-V1
+  title: Square roof of 30 m with pyramids
+  kind: hand_calculation
+  source: Hand calculation with the double sine series of Navier for moments and deflection, and a sum of partial
+    fractions for the edge shear. The calculation itself uses a single series of beams on an elastic support.
+  inputs:
+    grid_type: square_pyramids
+    span_x: 30.0 m
+    span_y: 30.0 m
+    grid_depth: 2.0 m
+    module_size: 3.0 m
+    load: 2.5 kPa
+    stiffness_ratio: 1.0
+    top_chord_area: 2000.0 mm^2
+    bottom_chord_area: 1500.0 mm^2
+    elastic_modulus: 206000.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      chord_force_x:
+        value: 260.409
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_y:
+        value: 260.409
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_x:
+        value: 58.0267
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_y:
+        value: 58.0267
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 70.5667
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 425.129
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_x:
+        value: 173.606
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_y:
+        value: 173.606
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      reaction_x:
+        value: 79.6119
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_y:
+        value: 79.6119
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2.91548
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-9008-V2
+  title: Crossed trusses on 36 m by 27 m
+  kind: hand_calculation
+  source: Hand calculation with the double sine series of Navier for moments and deflection, and a sum of partial
+    fractions for the edge shear. The calculation itself uses a single series of beams on an elastic support.
+  inputs:
+    grid_type: crossed_trusses
+    span_x: 36.0 m
+    span_y: 27.0 m
+    grid_depth: 2.5 m
+    module_size: 3.0 m
+    load: 3.0 kPa
+    stiffness_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      chord_force_x:
+        value: 161.724
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_y:
+        value: 311.842
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_x:
+        value: 113.508
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_y:
+        value: 182.564
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_x:
+        value: 134.77
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_y:
+        value: 259.868
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      reaction_x:
+        value: 72.666
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_y:
+        value: 116.875
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3.90512
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-9008-V3
+  title: Lighter chords in the long direction
+  kind: hand_calculation
+  source: Hand calculation with the double sine series of Navier for moments and deflection, and a sum of partial
+    fractions for the edge shear. The calculation itself uses a single series of beams on an elastic support.
+  inputs:
+    grid_type: square_pyramids
+    span_x: 24.0 m
+    span_y: 30.0 m
+    grid_depth: 1.8 m
+    module_size: 2.4 m
+    load: 2.0 kPa
+    stiffness_ratio: 0.8
+    top_chord_area: 1800.0 mm^2
+    bottom_chord_area: 1800.0 mm^2
+    elastic_modulus: 206000.0 MPa
+  expect:
+    no_warnings: true
+    results:
+      chord_force_x:
+        value: 180.975
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_y:
+        value: 85.7233
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_x:
+        value: 37.8313
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_y:
+        value: 22.5143
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 32.6005
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 736.184
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_x:
+        value: 135.731
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_y:
+        value: 64.2925
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      reaction_x:
+        value: 55.0526
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_y:
+        value: 32.7632
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 2.47386
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-9008-V4
+  title: 'Long plan: the short direction acts as a simple beam'
+  kind: cross_check
+  source: Near q·b²/8 = 36 kN·m/m in the short direction. Hand calculation with the double sine series of Navier
+    for moments and deflection, and a sum of partial fractions for the edge shear. The calculation itself uses a
+    single series of beams on an elastic support.
+  inputs:
+    grid_type: square_pyramids
+    span_x: 60.0 m
+    span_y: 12.0 m
+    grid_depth: 1.0 m
+    module_size: 2.0 m
+    load: 2.0 kPa
+    stiffness_ratio: 1.0
+  expect:
+    warnings:
+    - one_way
+    results:
+      chord_force_x:
+        value: 23.7749
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_y:
+        value: 71.5709
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_x:
+        value: 10.9114
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_y:
+        value: 20.6871
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_x:
+        value: 11.8874
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_y:
+        value: 35.7854
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      reaction_x:
+        value: 12.5994
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_y:
+        value: 23.8874
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 1.73205
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-9008-B1
+  title: Four modules across the span, the fewest allowed
+  kind: boundary
+  source: Hand calculation with the double sine series of Navier for moments and deflection, and a sum of partial
+    fractions for the edge shear. The calculation itself uses a single series of beams on an elastic support.
+  inputs:
+    grid_type: crossed_trusses
+    span_x: 12.0 m
+    span_y: 12.0 m
+    grid_depth: 1.0 m
+    module_size: 3.0 m
+    load: 1.5 kPa
+    stiffness_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      chord_force_x:
+        value: 49.9985
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_force_y:
+        value: 49.9985
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_x:
+        value: 60.4212
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force_y:
+        value: 60.4212
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_x:
+        value: 16.6662
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_y:
+        value: 16.6662
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      reaction_x:
+        value: 19.1069
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_y:
+        value: 19.1069
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 3.16228
+        unit: m
+        rel_tol: 1.0e-05
+- id: G-9008-R1
+  title: Module too large
+  kind: reject
+  source: Fewer than four modules.
+  inputs:
+    grid_type: crossed_trusses
+    span_x: 12.0 m
+    span_y: 12.0 m
+    grid_depth: 1.0 m
+    module_size: 3.1 m
+    load: 1.5 kPa
+    stiffness_ratio: 1.0
+  expect_error: out_of_scope
+- id: G-9008-R2
+  title: Only one chord area
+  kind: reject
+  source: The deflection needs both areas.
+  inputs:
+    grid_type: square_pyramids
+    span_x: 30.0 m
+    span_y: 30.0 m
+    grid_depth: 2.0 m
+    module_size: 3.0 m
+    load: 2.5 kPa
+    stiffness_ratio: 1.0
+    top_chord_area: 2000.0 mm^2
+    elastic_modulus: 206000.0 MPa
+  expect_error: missing_input

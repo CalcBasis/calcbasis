@@ -1,0 +1,414 @@
+calculation: mechanical/C-4001
+cases:
+- id: C-4001-V1
+  title: Plain concrete strip below a 370 mm wall
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.00 at 180 kPa. Overhang (1.2 − 0.37)/2.'
+  inputs:
+    material: concrete
+    mean_pressure:
+      value: 180.0
+      unit: kPa
+    width:
+      value: 1.2
+      unit: m
+    top_width:
+      value: 0.37
+      unit: m
+    height:
+      value: 0.45
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      overhang:
+        value: 0.415
+        unit: m
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.415
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.2222222
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_width:
+        value: 1.27
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-V2
+  title: Footing that is too low
+  kind: hand_calculation
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.25 between 200 and 300 kPa.'
+  inputs:
+    material: concrete
+    mean_pressure:
+      value: 250.0
+      unit: kPa
+    width:
+      value: 1.6
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+    height:
+      value: 0.6
+      unit: m
+  expect:
+    warnings:
+    - too_low
+    results:
+      required_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+      maximum_width:
+        value: 1.36
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P1
+  title: Slope for rubble concrete at 90 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.00.'
+  inputs:
+    material: rubble_concrete
+    mean_pressure:
+      value: 90.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P2
+  title: Slope for rubble concrete at 150 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.25.'
+  inputs:
+    material: rubble_concrete
+    mean_pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.625
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P3
+  title: Slope for rubble concrete at 300 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.50.'
+  inputs:
+    material: rubble_concrete
+    mean_pressure:
+      value: 300.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P4
+  title: Slope for brick at 250 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.50.'
+  inputs:
+    material: brick
+    mean_pressure:
+      value: 250.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P5
+  title: Slope for rubble masonry at 100 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.25.'
+  inputs:
+    material: rubble_masonry
+    mean_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.625
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P6
+  title: Slope for rubble masonry at 200 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.50.'
+  inputs:
+    material: rubble_masonry
+    mean_pressure:
+      value: 200.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P7
+  title: Slope for lime soil at 80 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.25.'
+  inputs:
+    material: lime_soil
+    mean_pressure:
+      value: 80.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.625
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P8
+  title: Slope for lime soil at 180 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.50.'
+  inputs:
+    material: lime_soil
+    mean_pressure:
+      value: 180.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P9
+  title: Slope for lime sand rubble at 100 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:1.50.'
+  inputs:
+    material: lime_sand_rubble
+    mean_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-P10
+  title: Slope for lime sand rubble at 101 kPa
+  kind: published
+  source: 'GB 50007-2011, Table 8.1.1: 1:2.00.'
+  inputs:
+    material: lime_sand_rubble
+    mean_pressure:
+      value: 101.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-B1
+  title: Concrete at exactly 200 kPa
+  kind: boundary
+  source: 200 kPa still belongs to the middle column of the table.
+  inputs:
+    material: concrete
+    mean_pressure:
+      value: 200.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      height_per_overhang:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      spread_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: C-4001-W1
+  title: Concrete above 300 kPa
+  kind: hand_calculation
+  source: Slope of the last column; note 4 asks for a shear check.
+  inputs:
+    material: concrete
+    mean_pressure:
+      value: 350.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect:
+    warnings:
+    - shear_check_needed
+    results:
+      required_height:
+        value: 0.625
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4001-R1
+  title: Lime soil under a high pressure
+  kind: reject
+  source: The table has no value above 200 kPa.
+  inputs:
+    material: lime_soil
+    mean_pressure:
+      value: 220.0
+      unit: kPa
+    width:
+      value: 1.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect_error: out_of_scope
+- id: C-4001-R2
+  title: Wall as wide as the footing
+  kind: reject
+  source: There is no overhang.
+  inputs:
+    material: concrete
+    mean_pressure:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 0.4
+      unit: m
+    top_width:
+      value: 0.4
+      unit: m
+  expect_error: invalid_value
