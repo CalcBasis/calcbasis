@@ -61547,7 +61547,7 @@ Related: `mechanical/G-7661`, `mechanical/G-7664`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7661
 
@@ -61623,7 +61623,7 @@ Related: `mechanical/G-7660`, `mechanical/G-7662`, `mechanical/G-7664`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7662
 
@@ -61699,7 +61699,7 @@ Related: `mechanical/G-7661`, `mechanical/G-7663`, `mechanical/G-7660`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7663
 
@@ -61767,7 +61767,7 @@ Related: `mechanical/G-7661`, `mechanical/G-7660`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7664
 
@@ -61836,7 +61836,7 @@ Related: `mechanical/G-7661`, `mechanical/G-7662`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7665
 
@@ -61901,7 +61901,7 @@ Related: `mechanical/G-7666`, `mechanical/G-7667`, `mechanical/G-9502`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7666
 
@@ -61963,7 +61963,7 @@ Related: `mechanical/G-7665`, `mechanical/G-7667`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7667
 
@@ -62046,7 +62046,7 @@ Related: `mechanical/G-7665`, `mechanical/G-7666`, `mechanical/G-9501`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7668
 
@@ -62124,7 +62124,7 @@ Related: `mechanical/G-7669`, `mechanical/G-7670`, `mechanical/G-7628`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7669
 
@@ -62214,7 +62214,7 @@ Related: `mechanical/G-7668`, `mechanical/G-7670`, `mechanical/G-7628`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7670
 
@@ -62287,7 +62287,7 @@ Related: `mechanical/G-7668`, `mechanical/G-7669`, `mechanical/G-7629`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7671
 
@@ -62362,7 +62362,7 @@ Related: `mechanical/G-1407`, `mechanical/G-8507`, `mechanical/G-7668`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7672
 
@@ -62439,7 +62439,7 @@ Related: `mechanical/G-7673`, `mechanical/G-7674`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7673
 
@@ -62512,7 +62512,7 @@ Related: `mechanical/G-7672`, `mechanical/G-7674`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-7674
 
@@ -62586,7 +62586,7 @@ Related: `mechanical/G-7672`, `mechanical/G-7673`
 
 **History**
 
-- 2026-12-23 · 1.0.0 · added · First release. ([#522](https://github.com/CalcBasis/calcbasis/pull/522))
+- 2026-12-23 · 1.0.0 · added · First release. ([#530](https://github.com/CalcBasis/calcbasis/pull/530))
 
 ## mechanical/G-8001
 
