@@ -95,6 +95,18 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "S_k3": r"S_{k3}",
+    "S_p": r"S_{p}",
+    "S_max": r"S_{max}",
+    "S_tot": r"S_{tot}",
+    "Q_d": r"Q_{d}",
+    "h_e": r"h_{e}",
+    "w_e": r"w_{e}",
+    "w_b1": r"w_{b1}",
+    "w_b2": r"w_{b2}",
+    "μ_r1": r"\mu_{r1}",
+    "μ_r2": r"\mu_{r2}",
+    "μ_r3": r"\mu_{r3}",
     "C_e": r"C_{e}",
     "C_e,EN": r"C_{e,EN}",
     "C_t,EN": r"C_{t,EN}",
@@ -945,6 +957,25 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-4110": {
+        "group": "wind-gb",
+        "slug": "l-4110-portal-frame-wind-load",
+        "guidance": (
+            "Use this for the main frames of light steel halls in China up to 18 m high. Run it for wind "
+            "across and along the building and for both signs of the internal pressure. Purlins, girts and "
+            "panels are in L-4111, and the snow on these roofs is in L-5205. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/L-4111": {
+        "group": "wind-gb",
+        "slug": "l-4111-portal-cladding-wind-load",
+        "guidance": (
+            "Use this for purlins, girts, roof and wall panels and their screws on light steel halls in "
+            "China. Run it once for each zone of the roof or wall. The main frames are in L-4110. It is part "
+            "of the hosted service."
+        ),
+    },
     "mechanical/L-1101": {
         "group": "load-basis",
         "slug": "l-1101-building-material-weights",
@@ -3304,6 +3335,24 @@ LOADS = {
             r"\text{truss, arch: } s = \mu_r s_0\ \text{(full span)}, \quad \mu_{r,m} s_0\ \text{(uneven)}, \quad \mu_r s_0\ \text{on half of the span}",
             r"\text{frame, column: } s = \mu_r s_0\ \text{(full span)}",
             r"R_{full} = \dfrac{\mu_r s_0 b L}{2}, \quad R_{half} = \dfrac{3 \mu_r s_0 b L}{8}, \quad V_{mid} = \dfrac{\mu_r s_0 b L}{8}",
+        ],
+    },
+    "mechanical/L-5205": {
+        "group": "snow-gb",
+        "slug": "l-5205-gb-portal-frame-snow",
+        "featured_case": "L-5205-V2",
+        "guidance": (
+            "Use this for the snow on light steel halls in China, with the drift beside a higher roof, a close "
+            "building or a parapet. The basic snow pressure must have a return period of 100 years. The wind on the "
+            "same halls is in L-4110 and L-4111."
+        ),
+        "formulas_latex": [
+            r"S_k = \mu_r S_0",
+            r"h_b = \dfrac{100 S_0}{\rho}",
+            r"h_d = \max\left(0.416 \sqrt[3]{w_{b1}},\ 0.208 \sqrt[3]{w_{b2}}\right) \sqrt[4]{S_0 + 0.479} - 0.457",
+            r"h_e = \min(h_d,\ h_r - h_b) \dfrac{6 - s}{6}, \quad \text{sliding snow: } 1.4 h_d",
+            r"w_d = 4 h_d \ (h_d \le h_r - h_b), \ \text{else } \dfrac{4 h_d^2}{h_r - h_b} \le 8 (h_r - h_b), \quad w_e = w_d - s",
+            r"S_{max} = \dfrac{h_e \rho}{100}, \quad S_{tot} = S_0 + S_{max}, \quad Q_d = \dfrac{S_{max} w_e}{2}",
         ],
     },
     "mechanical/L-5206": {
