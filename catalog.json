@@ -629,7 +629,7 @@
     }
   },
   "counts": {
-    "available": 2309,
+    "available": 2314,
     "hosted": 394,
     "planned": 0
   },
@@ -358295,7 +358295,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\theta_{B}"
+          "symbol_latex": "\\theta_B"
         }
       ],
       "outputs": [
@@ -358435,7 +358435,7 @@
       "group": "wind-gb",
       "slug": "l-4201-gb-along-wind-factor",
       "guidance": "Use this for the along-wind vibration factor β_z of a tall building or tower to GB 50009, which the code asks for above 30 m with a height-to-width ratio over 1.5 or a period over 0.25 s. Give the roughness category, building or tower, the total height, the level considered, the windward width, the first natural frequency, the damping ratio, w_0 and the first mode shape value at that level. For a tower that tapers give the width ratios. The result is the β_z of mechanical/L-4005.",
-      "updated": "2026-12-22T11:16:03+00:00",
+      "updated": "2026-12-22T03:59:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -414937,7 +414937,7 @@
           "description": "Slope of the shaft in bearing B.",
           "unit": "mrad",
           "symbol": "θ_B",
-          "symbol_latex": "\\theta_{B}"
+          "symbol_latex": "\\theta_B"
         },
         {
           "name": "deflection_at_check",
@@ -415063,7 +415063,7 @@
       "group": "shafts",
       "slug": "m-2101-shaft-deflection-slope",
       "guidance": "Use this once the shape of a shaft is known, to see whether it is stiff enough for its gears, seals and bearings. List the steps from the left end, place the two bearings and enter each transverse force with its position; tooth force and radial force go into the two planes. Give a check position at the gear to get the slope there. For the strength of the same shaft go on with mechanical/M-2006 and mechanical/M-2007.",
-      "updated": "2026-12-22T11:16:03+00:00",
+      "updated": "2026-12-22T08:22:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -456173,6 +456173,371 @@
       "featured_case": "M-4303-P1"
     },
     {
+      "id": "mechanical/M-4304",
+      "name": "Bending geometry factor J of spur gears",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Geometry factor J of an external spur gear pair for the AGMA bending stress, calculated from the real tooth outline with the Dolan and Broghamer stress correction, for the load at the tip or at the highest point of single tooth contact.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pinion_teeth",
+          "description": "Teeth of the pinion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 8.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z_P"
+        },
+        {
+          "name": "gear_teeth",
+          "description": "Teeth of the gear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 8.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z_G"
+        },
+        {
+          "name": "load_position",
+          "description": "single_contact: at the highest point where one pair of teeth carries alone, for accurate gears; tip: the whole load at the tip, for gears of ordinary accuracy.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "single_contact",
+            "tip"
+          ],
+          "default": {
+            "value": "single_contact",
+            "reason": "accurate gears share the load near the tip"
+          }
+        },
+        {
+          "name": "pressure_angle",
+          "description": "Pressure angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 14.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "standard tooth form",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "addendum_coefficient",
+          "description": "Addendum over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.6,
+            "hard_min_exclusive": false,
+            "hard_max": 1.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "full depth teeth",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{a*}"
+        },
+        {
+          "name": "dedendum_coefficient",
+          "description": "Dedendum of the rack tool over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b*",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "tool of the chart in the textbook, whole depth 2.4",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{b*}"
+        },
+        {
+          "name": "root_radius_coefficient",
+          "description": "Rounding at the tip of the rack tool over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_T*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.05,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.35,
+            "reason": "tool of the chart in the textbook",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{\\mathrm{T*}}"
+        },
+        {
+          "name": "pinion_shift",
+          "description": "Profile shift of the pinion over the module; the gear gets the same with the other sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_P",
+          "unit": "1",
+          "range": {
+            "hard_min": -0.6,
+            "hard_min_exclusive": false,
+            "hard_max": 0.6,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "equal addendum",
+            "unit": "1"
+          },
+          "symbol_latex": "x_{P}"
+        },
+        {
+          "name": "tooth_thinning",
+          "description": "Thinning of each tooth for the backlash, on the pitch circle, over the module.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δs*",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.1,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.024,
+            "reason": "reproduces the chart in the textbook",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Delta s*"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pinion_geometry_factor",
+          "description": "Geometry factor of the pinion.",
+          "unit": "1",
+          "symbol": "J_P",
+          "symbol_latex": "J_{P}"
+        },
+        {
+          "name": "gear_geometry_factor",
+          "description": "Geometry factor of the gear.",
+          "unit": "1",
+          "symbol": "J_G",
+          "symbol_latex": "J_{G}"
+        },
+        {
+          "name": "pinion_form_factor",
+          "description": "Form factor of the pinion from the tooth outline.",
+          "unit": "1",
+          "symbol": "Y_P",
+          "symbol_latex": "Y_{P}"
+        },
+        {
+          "name": "gear_form_factor",
+          "description": "Form factor of the gear from the tooth outline.",
+          "unit": "1",
+          "symbol": "Y_G",
+          "symbol_latex": "Y_{G}"
+        },
+        {
+          "name": "pinion_stress_correction",
+          "description": "Stress correction of the pinion root.",
+          "unit": "1",
+          "symbol": "K_fP",
+          "symbol_latex": "K_{fP}"
+        },
+        {
+          "name": "gear_stress_correction",
+          "description": "Stress correction of the gear root.",
+          "unit": "1",
+          "symbol": "K_fG",
+          "symbol_latex": "K_{fG}"
+        },
+        {
+          "name": "pinion_fillet_radius",
+          "description": "Smallest root radius of the pinion over the module.",
+          "unit": "1",
+          "symbol": "r_fP",
+          "symbol_latex": "r_{fP}"
+        },
+        {
+          "name": "gear_fillet_radius",
+          "description": "Smallest root radius of the gear over the module.",
+          "unit": "1",
+          "symbol": "r_fG",
+          "symbol_latex": "r_{fG}"
+        },
+        {
+          "name": "contact_ratio",
+          "description": "Contact ratio.",
+          "unit": "1",
+          "symbol": "m_p",
+          "symbol_latex": "m_p"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "J = Y/(K_f·m_N), m_N = 1 for spur gears",
+          "latex": "J = \\frac{Y}{K_f m_N}, \\quad m_N = 1"
+        },
+        {
+          "text": "Y = 1/{cos φ_L/cos φ·[6·h/t² − tan φ_L/t]}",
+          "latex": "Y = \\left[\\frac{\\cos\\varphi_L}{\\cos\\varphi} \\left(\\frac{6 h}{t^2} - \\frac{\\tan\\varphi_L}{t}\\right)\\right]^{-1}"
+        },
+        {
+          "text": "K_f = H + (t/r_f)^L·(t/h)^M",
+          "latex": "K_f = H + \\left(\\frac{t}{r_f}\\right)^L \\left(\\frac{t}{h}\\right)^M"
+        },
+        {
+          "text": "H = 0.34 − 0.4583662·φ, L = 0.316 − 0.4583662·φ, M = 0.290 + 0.4583662·φ (φ in rad)",
+          "latex": "\\begin{gathered} H = 0.34 - 0.4583662 \\varphi, \\quad L = 0.316 - 0.4583662 \\varphi \\\\ M = 0.290 + 0.4583662 \\varphi \\end{gathered}"
+        },
+        {
+          "text": "r_f = r_T + (b − r_T)²/(z/2 + b − r_T), b = b* ∓ x_P (all over the module)",
+          "latex": "r_f = r_T + \\frac{(b - r_T)^2}{z/2 + b - r_T}, \\quad b = b^* \\mp x_P"
+        },
+        {
+          "text": "tan φ_W = √(r_a² − r_b²)/r_b, single contact: less (m_p − 1)·2·π/z",
+          "latex": "\\tan\\varphi_W = \\frac{\\sqrt{r_a^2 - r_b^2}}{r_b}, \\quad \\text{single contact: } \\tan\\varphi_W - \\frac{2 \\pi (m_p - 1)}{z}"
+        },
+        {
+          "text": "m_p = [√(r_aP² − r_bP²) + √(r_aG² − r_bG²) − (r_P + r_G)·sin φ]/(π·cos φ)",
+          "latex": "m_p = \\frac{\\sqrt{r_{aP}^2 - r_{bP}^2} + \\sqrt{r_{aG}^2 - r_{bG}^2} - (r_P + r_G) \\sin\\varphi}{\\pi \\cos\\varphi}"
+        },
+        {
+          "text": "t, h: thickness and lever at the section of the root curve with the smallest t²/h",
+          "latex": "t, h: \\; \\min \\frac{t^2}{h} \\text{ along the root curve}"
+        }
+      ],
+      "assumptions": [
+        "External spur gears at the standard centre distance, both cut by the same rack-shaped tool.",
+        "The thinning for the backlash is the same on both wheels."
+      ],
+      "limitations": [
+        "Helical gears need the charts of the textbook or AGMA 908; that standard was not read.",
+        "The result agrees with the textbook chart (figure 14-6) within about 1 % of the values read there.",
+        "Shaper-cut and internal gears have another root curve and are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Budynas, R. G.; Nisbett, J. K.: Shigley's Mechanical Engineering Design, chapter 14, Spur and Helical Gears",
+          "license_status": "cite_only",
+          "publisher": "McGraw-Hill (chapter offered by the publisher as a free sample)",
+          "section": "equations 14-13 to 14-42, tables 14-8 to 14-10",
+          "url": "https://highered.mheducation.com/sites/dl/free/9814595284/1054140/Budynas_Chapter_14.pdf",
+          "note": "The textbook version of the AGMA method. The equations were read here and in the lecture notes on the same chapter. ANSI/AGMA 2001-D04 itself was not read."
+        },
+        {
+          "title": "Vanderplaats, G. N.; Chen, X.; Zhang, N.: Gear Optimization (NASA Contractor Report 4201)",
+          "license_status": "public_domain",
+          "publisher": "NASA, 1988",
+          "section": "spur gear program, equations 43 to 49",
+          "url": "https://ntrs.nasa.gov/api/citations/19890004422/downloads/19890004422.pdf",
+          "note": "J of external spur gears after Mitchiner and Mabie. Its form factor is printed with a plus sign between the bending and the pressing part; the minus sign follows from the forces and reproduces the chart of the textbook."
+        },
+        {
+          "title": "Gear tooth as a cantilever of equal strength (Lewis)",
+          "license_status": "own_derivation",
+          "note": "The normal force at the tooth meets the centre line of the tooth at the load height. A parabola from there touches the tooth outline where the bending stress is largest. The outline is the involute and the root curve that a rack with a rounded tip cuts; the touching point is found numerically and not read from a table."
+        }
+      ],
+      "related": [
+        "mechanical/M-4302",
+        "mechanical/M-4202",
+        "mechanical/M-4303",
+        "mechanical/M-4309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 22,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "published": 11,
+          "reject": 5
+        },
+        "file": "validation/mechanical/M-4304.yaml"
+      },
+      "name_zh": "AGMA 弯曲几何系数 J（直齿轮）",
+      "keywords": [
+        "geometry factor J",
+        "AGMA J factor",
+        "bending strength geometry factor",
+        "spur gear J factor",
+        "AGMA 908",
+        "Dolan Broghamer",
+        "highest point of single tooth contact",
+        "弯曲几何系数 J",
+        "J 系数",
+        "AGMA 齿形系数",
+        "直齿轮几何系数",
+        "单对齿啮合最高点",
+        "get the AGMA J factor",
+        "怎么算 AGMA 的 J 系数"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4304-bending-geometry-factor-j",
+      "guidance": "Use this to get the factor J that the AGMA bending stress needs, without reading it from a chart. Give the teeth of both wheels, and the profile shift if there is one. Take the load at the tip only for rough gears; it gives a smaller J. A larger J means a lower stress. More teeth and a positive shift of the pinion raise the factor of the pinion.",
+      "updated": "2026-12-23T16:09:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 542,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/542"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4304-P1"
+    },
+    {
       "id": "mechanical/M-4305",
       "name": "AGMA dynamic factor of gears",
       "version": "1.0.0",
@@ -458422,6 +458787,360 @@
         }
       ],
       "featured_case": "M-4404-V1"
+    },
+    {
+      "id": "mechanical/M-4405",
+      "name": "Scuffing risk of gears from the contact temperature",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Probability that the teeth of a gear pair scuff, from flash temperature, tooth temperature and the scuffing temperature of the oil, by the published form of the AGMA 925 method; the flash temperature is given or follows from Blok's equation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "scuffing_temperature",
+          "description": "Mean scuffing temperature of the oil and steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_S",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_S"
+        },
+        {
+          "name": "oil_temperature",
+          "description": "Temperature of the oil in the sump or at the inlet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_oil",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{oil}"
+        },
+        {
+          "name": "lubrication",
+          "description": "How the oil gets to the teeth.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "splash",
+            "spray"
+          ],
+          "default": {
+            "value": "splash",
+            "reason": "gears that dip into the oil"
+          }
+        },
+        {
+          "name": "tooth_temperature",
+          "description": "Temperature of the teeth, if measured or known. Left out, it is estimated.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_M0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -40.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{M0}"
+        },
+        {
+          "name": "flash_temperature",
+          "description": "Largest rise of temperature in the contact, if known.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_f0",
+          "unit": "delta_degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "delta_degC"
+          },
+          "symbol_latex": "\\theta_{f0}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Mean friction coefficient of the contact.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "line_load",
+          "description": "Normal load per length of contact.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_n",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "w_{n}"
+        },
+        {
+          "name": "half_width",
+          "description": "Half width of the contact strip, from mechanical/M-4203.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{H}"
+        },
+        {
+          "name": "pinion_rolling_speed",
+          "description": "Rolling speed of the pinion flank at this point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_r1",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{r1}"
+        },
+        {
+          "name": "gear_rolling_speed",
+          "description": "Rolling speed of the gear flank at this point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_r2",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{r2}"
+        },
+        {
+          "name": "load_sharing",
+          "description": "Part of the load on this pair of teeth at this point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "X_Γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one pair carries the whole load",
+            "unit": "1"
+          },
+          "symbol_latex": "X_{Γ}"
+        },
+        {
+          "name": "thermal_coefficient",
+          "description": "Thermal contact coefficient of both steels in N/(mm·√s·K).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 13.796,
+            "reason": "gear steel, table 3 of the paper of 2020",
+            "unit": "1"
+          },
+          "symbol_latex": "B_{M}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "scuffing_probability",
+          "description": "Probability of scuffing.",
+          "unit": "percent",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "contact_temperature",
+          "description": "Largest contact temperature.",
+          "unit": "degC",
+          "symbol": "θ_B",
+          "symbol_latex": "\\theta_B"
+        },
+        {
+          "name": "tooth_temperature_result",
+          "description": "Temperature of the teeth.",
+          "unit": "degC",
+          "symbol": "θ_M",
+          "symbol_latex": "\\theta_M"
+        },
+        {
+          "name": "flash_temperature_result",
+          "description": "Largest flash temperature.",
+          "unit": "delta_degC",
+          "symbol": "θ_fl",
+          "symbol_latex": "\\theta_{fl}"
+        },
+        {
+          "name": "scuffing_ratio",
+          "description": "Contact temperature over scuffing temperature.",
+          "unit": "1",
+          "symbol": "R_S",
+          "symbol_latex": "R_S"
+        },
+        {
+          "name": "low_risk_temperature",
+          "description": "Contact temperature for a risk of 10 %.",
+          "unit": "degC",
+          "symbol": "θ_10",
+          "symbol_latex": "\\theta_{10}"
+        },
+        {
+          "name": "allowable_flash_temperature",
+          "description": "Flash temperature for a risk of 10 %.",
+          "unit": "delta_degC",
+          "symbol": "θ_f10",
+          "symbol_latex": "\\theta_{f10}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ_fl = 31.62·0.8·μ·X_Γ·w_n/√b_H·|v_r1 − v_r2|/[B_M·(√v_r1 + √v_r2)]",
+          "latex": "\\theta_{fl} = 31.62 \\cdot 0.8 \\, \\mu X_\\Gamma \\frac{w_n}{\\sqrt{b_H}} \\cdot \\frac{|v_{r1} - v_{r2}|}{B_M (\\sqrt{v_{r1}} + \\sqrt{v_{r2}})}"
+        },
+        {
+          "text": "θ_M = k·θ_oil + 0.56·θ_fl, k = 1 (splash), 1.2 (spray)",
+          "latex": "\\theta_M = k \\theta_{oil} + 0.56 \\theta_{fl}, \\quad k = 1 \\text{ (splash)}, \\; 1.2 \\text{ (spray)}"
+        },
+        {
+          "text": "θ_B = θ_M + θ_fl, R_S = θ_B/θ_S",
+          "latex": "\\theta_B = \\theta_M + \\theta_{fl}, \\quad R_S = \\frac{\\theta_B}{\\theta_S}"
+        },
+        {
+          "text": "Q = Φ[(θ_B − θ_S)/(0.15·θ_S)]",
+          "latex": "Q = \\Phi\\left(\\frac{\\theta_B - \\theta_S}{0.15 \\theta_S}\\right)"
+        },
+        {
+          "text": "θ_10 = θ_S·(1 − 0.15·1.2816), θ_f10 = (θ_10 − k·θ_oil)/1.56",
+          "latex": "\\theta_{10} = \\theta_S (1 - 0.15 \\cdot 1.2816), \\quad \\theta_{f10} = \\frac{\\theta_{10} - k \\theta_{oil}}{1.56}"
+        }
+      ],
+      "assumptions": [
+        "The scuffing temperature scatters like a normal distribution with a standard deviation of 15 % of its mean, in °C.",
+        "Low risk below 10 %, moderate from 10 to 30 %, high above 30 %.",
+        "Both gears are of steel with the same thermal contact coefficient."
+      ],
+      "limitations": [
+        "The scuffing temperature has to come from a gear test of the oil. For a mineral oil VG 32 the paper of 2020 has 177.4 °C.",
+        "Blok's equation holds for one point of the line of action. Check the tip, the root and the ends of single contact.",
+        "The method was read in two papers; AGMA 925-A03 itself was not read.",
+        "Wear and micropitting are other kinds of damage and are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Wink, C. H.: Predicted Scuffing Risk to Spur and Helical Gears in Commercial Vehicle Transmissions",
+          "license_status": "cite_only",
+          "publisher": "Gear Technology, November/December 2012",
+          "section": "equations 1 to 4, table 1",
+          "url": "https://www.powertransmission.com/predicted-scuffing-risk-to-spur-and-helical-gears-in-commercial-vehicle-transmissions",
+          "note": "Blok's equation, the estimate of the tooth temperature, the normal distribution with a coefficient of variation of 0.15 and the classes of risk. Four gear sets that scuffed on the test stand all came out above 30 %."
+        },
+        {
+          "title": "Amendola, J.; Amendola III, J.; Errichello, R.: Calculated Scuffing Risk: Correlating AGMA 925-A03, AGMA 6011-J14 and Original MAAG Gear Predictions",
+          "license_status": "cite_only",
+          "publisher": "Gear Technology, March/April 2020",
+          "section": "equations 3, 11 and 12, tables 3, 9 and 10",
+          "url": "https://www.geartechnology.com/topics/164-scuffing",
+          "note": "Nine turbo gears with tooth, flash and contact temperature and risk; the values above the smallest printed risk of 5 % were recalculated."
+        }
+      ],
+      "related": [
+        "mechanical/M-4404",
+        "mechanical/M-4203",
+        "mechanical/M-4407",
+        "mechanical/M-4301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "published": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-4405.yaml"
+      },
+      "name_zh": "齿轮胶合风险（接触温度概率法）",
+      "keywords": [
+        "scuffing risk",
+        "scuffing probability",
+        "AGMA 925",
+        "flash temperature",
+        "Blok equation",
+        "contact temperature gear",
+        "gear scoring",
+        "hot scoring",
+        "胶合概率",
+        "胶合风险",
+        "闪温",
+        "齿轮胶合",
+        "接触温度",
+        "my gears scuff with hot oil",
+        "油温高了齿轮会不会胶合"
+      ],
+      "group": "cylindrical-gears",
+      "slug": "m-4405-gear-scuffing-risk",
+      "guidance": "Use this for fast or heavily loaded gears with thin or hot oil. The teeth slide on each other and heat up for an instant; if the contact gets too hot, the oil film fails and the flanks weld and tear. The result is the chance of that. Get the scuffing temperature from the oil maker or from an FZG test. Cooler oil, smoother flanks, tip relief and an EP oil lower the risk.",
+      "updated": "2026-12-23T16:09:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 542,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/542"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-4405-P1"
     },
     {
       "id": "mechanical/M-4407",
@@ -489372,6 +490091,714 @@
       "featured_case": "M-6303-X1"
     },
     {
+      "id": "mechanical/M-6304",
+      "name": "Roller chain selection (ISO 10823)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Corrected power for choosing a roller chain from the capacity chart of its maker, with the factors for shocks and for the teeth of the small wheel, and then speed, number of links and centre distance of the chain drive.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "power",
+          "description": "Power at the driving wheel. Give this or torque.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "torque",
+          "description": "Torque at the driving wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "driver_speed",
+          "description": "Speed of the driving wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_1"
+        },
+        {
+          "name": "driver_teeth",
+          "description": "Teeth of the driving wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{1}"
+        },
+        {
+          "name": "driven_teeth",
+          "description": "Teeth of the driven wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z_{2}"
+        },
+        {
+          "name": "driver_machine",
+          "description": "smooth: electric motor, turbine, engine with hydraulic coupling; slight: engine with six or more cylinders and mechanical coupling, motor started more than twice a day; moderate: engine with fewer than six cylinders.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "smooth",
+            "slight",
+            "moderate"
+          ],
+          "default": {
+            "value": "smooth",
+            "reason": "electric motor"
+          }
+        },
+        {
+          "name": "driven_machine",
+          "description": "smooth: centrifugal pumps, fans, evenly loaded conveyors, mixers for liquids; moderate: pumps with three or more cylinders, concrete mixers, unevenly loaded conveyors; heavy: excavators, mills, presses, shears, pumps with one or two cylinders, drilling rigs.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "smooth",
+            "moderate",
+            "heavy"
+          ]
+        },
+        {
+          "name": "strands",
+          "description": "Number of strands of the chain.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simplex",
+            "duplex",
+            "triplex"
+          ],
+          "default": {
+            "value": "simplex",
+            "reason": "single strand"
+          }
+        },
+        {
+          "name": "chart_teeth",
+          "description": "Teeth of the small wheel for which the capacity chart is drawn: 19 in ISO 10823:2004, 25 in the edition of 1996.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 19.0,
+            "reason": "ISO 10823:2004",
+            "unit": "1"
+          },
+          "symbol_latex": "z_c"
+        },
+        {
+          "name": "chart_rating",
+          "description": "Power that the chart of the maker allows for one strand at the speed of the small wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_R",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{R}"
+        },
+        {
+          "name": "pitch",
+          "description": "Pitch of the chosen chain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Wanted centre distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "corrected_power",
+          "description": "Corrected power.",
+          "unit": "kW",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "chart_power",
+          "description": "Power to look up in the chart of a single strand.",
+          "unit": "kW",
+          "symbol": "P_1",
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "application_factor",
+          "description": "Factor for shocks.",
+          "unit": "1",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "tooth_factor",
+          "description": "Factor for the teeth of the small wheel.",
+          "unit": "1",
+          "symbol": "f_2",
+          "symbol_latex": "f_2"
+        },
+        {
+          "name": "utilization",
+          "description": "Chart power over rating of the chain.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Speed ratio.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "driven_speed",
+          "description": "Speed of the driven wheel.",
+          "unit": "rpm",
+          "symbol": "n_2",
+          "symbol_latex": "n_{2}"
+        },
+        {
+          "name": "small_speed",
+          "description": "Speed of the small wheel, for the chart.",
+          "unit": "rpm",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "power_result",
+          "description": "Power without factors.",
+          "unit": "kW",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "chain_speed",
+          "description": "Speed of the chain.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "chain_force",
+          "description": "Pull of the chain without factors.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "links_exact",
+          "description": "Links before rounding.",
+          "unit": "1",
+          "symbol": "X_0",
+          "symbol_latex": "X_{0}"
+        },
+        {
+          "name": "links",
+          "description": "Links, rounded up to an even number.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "centre_distance_result",
+          "description": "Largest centre distance with these links.",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_0 = M·n_1/9550, i = n_1/n_2 = z_2/z_1",
+          "latex": "P_0 = \\frac{M n_1}{9550}, \\quad i = \\frac{n_1}{n_2} = \\frac{z_2}{z_1}"
+        },
+        {
+          "text": "P_c = P_0·f_1·f_2, P_1 = P_c/m (m = 1, 1.7, 2.5 for one, two, three strands)",
+          "latex": "P_c = P_0 f_1 f_2, \\quad P_1 = \\frac{P_c}{m}, \\quad m = 1, \\; 1.7, \\; 2.5"
+        },
+        {
+          "text": "f_1 = 1.0 to 2.1 from both machines; f_2 = (z_c/z_s)^1.08, z_s = min(z_1, z_2)",
+          "latex": "f_2 = \\left(\\frac{z_c}{z_s}\\right)^{1.08}, \\quad z_s = \\min(z_1, z_2)"
+        },
+        {
+          "text": "u = P_1/P_R",
+          "latex": "u = \\frac{P_1}{P_R}"
+        },
+        {
+          "text": "v = n_1·z_1·p/60000, F = P_0/v",
+          "latex": "v = \\frac{n_1 z_1 p}{60000}, \\quad F = \\frac{P_0}{v}"
+        },
+        {
+          "text": "X_0 = 2·a_0/p + (z_1 + z_2)/2 + [(z_2 − z_1)/(2·π)]²·p/a_0",
+          "latex": "X_0 = \\frac{2 a_0}{p} + \\frac{z_1 + z_2}{2} + \\left(\\frac{z_2 - z_1}{2 \\pi}\\right)^2 \\frac{p}{a_0}, \\quad X = 2 \\left\\lceil \\frac{X_0}{2} \\right\\rceil"
+        },
+        {
+          "text": "a: X·p = length of the chain line around circles with the circumference z·p",
+          "latex": "a: \\; X p = \\text{length around circles with the circumference } z p"
+        }
+      ],
+      "assumptions": [
+        "Two wheels on parallel horizontal shafts, in line, with a clean and well oiled chain between −5 °C and +70 °C.",
+        "The chart stands for about 15 000 hours with 120 links.",
+        "The factor for the teeth is the power law of the Autodesk help; the standard gives it as a graph."
+      ],
+      "limitations": [
+        "The rating of the chain has to come from its maker or from mechanical/M-6305.",
+        "At high speed the small wheel should have at least 25 hardened teeth.",
+        "The edition of 1996 counts 1.75 instead of 1.7 for a duplex chain of type B.",
+        "The oil supply is chosen with mechanical/M-6309."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 10823, Guidelines for the selection of roller chain drives, editions 1996 and 2004",
+          "license_status": "cite_only",
+          "publisher": "ISO",
+          "section": "4 to 9 (1996), 4 to 7.2.2 (2004)",
+          "url": "https://cdn.standards.iteh.ai/samples/31532/94e9bcec312b4eccaebe9012a88ec82e/ISO-10823-2004.pdf",
+          "note": "Read in the free preview pages of both editions. The capacity charts are not reproduced: they stand for typical chains, and the standard itself sends the reader to the chart of the chain maker."
+        },
+        {
+          "title": "Roller Chain Calculation Basics and Roller Chain Strength Check (Autodesk Inventor help)",
+          "license_status": "cite_only",
+          "publisher": "Autodesk",
+          "section": "lubrication; power rating; teeth factor",
+          "url": "https://help.autodesk.com/view/INVNTOR/2024/ENU/?guid=GUID-F7B55633-DDE2-4740-A642-8E2099E3A031",
+          "note": "Speed limits of the kinds of lubrication, the oil by temperature, the tooth factor (19/z)^1.08 and the rating equations. Two of the printed rating equations carry misprints; they were corrected with published rating tables."
+        }
+      ],
+      "related": [
+        "mechanical/M-6305",
+        "mechanical/M-6309",
+        "mechanical/M-6303",
+        "mechanical/M-6307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 20,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 2,
+          "hand_calculation": 2,
+          "published": 11,
+          "reject": 3
+        },
+        "file": "validation/mechanical/M-6304.yaml"
+      },
+      "name_zh": "滚子链选型（ISO 10823）",
+      "keywords": [
+        "ISO 10823",
+        "roller chain selection",
+        "chain drive design",
+        "chain application factor",
+        "corrected power chain",
+        "duplex chain rating",
+        "choose chain size",
+        "滚子链选型",
+        "链传动设计计算",
+        "链条工况系数",
+        "小链轮齿数系数",
+        "双排链",
+        "GB/T 18150",
+        "which roller chain size do I need",
+        "要选多大的滚子链"
+      ],
+      "group": "chain-drives",
+      "slug": "m-6304-roller-chain-selection",
+      "guidance": "Use this as the first step when you choose a roller chain. It turns the power of your drive into the power that you look up in the chart of a chain maker. Then give the pitch of the chain you picked to get its speed, pull and number of links. Take at least 17 teeth on the small wheel, and 25 if the drive is fast or takes blows.",
+      "updated": "2026-12-23T16:09:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 542,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/542"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6304-H1"
+    },
+    {
+      "id": "mechanical/M-6305",
+      "name": "Roller chain power rating (ANSI chain, ACA equations)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rated power of a roller chain of the ANSI standard series from pitch, speed and teeth of the small wheel: fatigue of the link plates at low speed and impact of rollers and bushings at high speed, with strands and service factor.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pitch",
+          "description": "Pitch of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 6.3,
+            "hard_min_exclusive": false,
+            "hard_max": 77.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "small_teeth",
+          "description": "Teeth of the small wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z_s"
+        },
+        {
+          "name": "small_speed",
+          "description": "Speed of the small wheel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_s",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 12000.0,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "strands",
+          "description": "Number of strands.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "default": {
+            "value": "1",
+            "reason": "single strand"
+          }
+        },
+        {
+          "name": "driver_machine",
+          "description": "Machine that drives: an engine with hydraulic coupling, an electric motor, or an engine with mechanical coupling.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "electric_motor",
+            "hydraulic_engine",
+            "mechanical_engine"
+          ],
+          "default": {
+            "value": "electric_motor",
+            "reason": "most common driver"
+          }
+        },
+        {
+          "name": "driven_machine",
+          "description": "How evenly the driven machine runs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "smooth",
+            "moderate",
+            "heavy"
+          ],
+          "default": {
+            "value": "smooth",
+            "reason": "even load"
+          }
+        },
+        {
+          "name": "service_factor",
+          "description": "Service factor in place of the one from the two machines.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_S",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "K_S"
+        },
+        {
+          "name": "power",
+          "description": "Power to be transmitted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rating",
+          "description": "Rated power of one strand.",
+          "unit": "kW",
+          "symbol": "P_R",
+          "symbol_latex": "P_{R}"
+        },
+        {
+          "name": "allowable_power",
+          "description": "Power the drive may transmit, with strands and service factor.",
+          "unit": "kW",
+          "symbol": "P_all",
+          "symbol_latex": "P_{all}"
+        },
+        {
+          "name": "utilization",
+          "description": "Power over allowable power.",
+          "unit": "1",
+          "symbol": "u",
+          "symbol_latex": "u"
+        },
+        {
+          "name": "plate_rating",
+          "description": "Limit by fatigue of the link plates.",
+          "unit": "kW",
+          "symbol": "P_R1",
+          "symbol_latex": "P_{R1}"
+        },
+        {
+          "name": "impact_rating",
+          "description": "Limit by impact of rollers and bushings.",
+          "unit": "kW",
+          "symbol": "P_R2",
+          "symbol_latex": "P_{R2}"
+        },
+        {
+          "name": "best_speed",
+          "description": "Speed at which the rating is largest.",
+          "unit": "rpm",
+          "symbol": "n_opt",
+          "symbol_latex": "n_{opt}"
+        },
+        {
+          "name": "chain_speed",
+          "description": "Speed of the chain.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "service_factor_used",
+          "description": "Service factor.",
+          "unit": "1",
+          "symbol": "K_1",
+          "symbol_latex": "K_1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "p' = p/25.4 (inch), 1 hp = 0.7457 kW",
+          "latex": "p' = \\frac{p}{25.4}, \\quad 1 \\, \\text{hp} = 0.7457 \\, \\text{kW}"
+        },
+        {
+          "text": "P_R1 = 0.0044·z_s·n_s^0.96·p'^(3 − 0.07·p') hp",
+          "latex": "P_{R1} = 0.0044 \\, z_s n_s^{0.96} p'^{\\,3 - 0.07 p'} \\, \\text{hp}"
+        },
+        {
+          "text": "P_R2 = K_r·z_s^1.5·p'^0.8/n_s^1.5 hp, K_r = 29 000 (p ≤ 9.525 mm), 17 000 (p ≥ 12.7 mm)",
+          "latex": "P_{R2} = \\frac{K_r z_s^{1.5} p'^{\\,0.8}}{n_s^{1.5}} \\, \\text{hp}, \\quad K_r = 29000 \\; (p \\le 9.525), \\; 17000 \\; (p \\ge 12.7)"
+        },
+        {
+          "text": "P_R = min(P_R1, P_R2), P_all = m·P_R/K_1, m = 1, 1.7, 2.5, 3.3",
+          "latex": "P_R = \\min(P_{R1}, P_{R2}), \\quad P_{all} = \\frac{m P_R}{K_1}, \\quad m = 1, \\; 1.7, \\; 2.5, \\; 3.3"
+        },
+        {
+          "text": "u = P/P_all",
+          "latex": "u = \\frac{P}{P_{all}}"
+        },
+        {
+          "text": "n_opt: P_R1 = P_R2",
+          "latex": "n_{opt}: \\; P_{R1} = P_{R2}"
+        },
+        {
+          "text": "v = n_s·z_s·p/60000",
+          "latex": "v = \\frac{n_s z_s p}{60000}"
+        }
+      ],
+      "assumptions": [
+        "Standard series of ANSI B29.1 (type A of ISO 606), about 100 links and 15 000 hours of full load.",
+        "The chain gets the oil supply that mechanical/M-6309 names for its speed."
+      ],
+      "limitations": [
+        "Not for the light chain No. 41, for the heavy series and for type B chains; use the tables of the maker.",
+        "Galling between pin and bushing limits the drive at very high speed and is not calculated. Where the table of the maker is empty, the drive is not allowed.",
+        "The equations come from a program manual and were checked against published tables, not against ANSI B29.1 itself."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Roller Chain Calculation Basics and Roller Chain Strength Check (Autodesk Inventor help)",
+          "license_status": "cite_only",
+          "publisher": "Autodesk",
+          "section": "lubrication; power rating; teeth factor",
+          "url": "https://help.autodesk.com/view/INVNTOR/2024/ENU/?guid=GUID-F7B55633-DDE2-4740-A642-8E2099E3A031",
+          "note": "Speed limits of the kinds of lubrication, the oil by temperature, the tooth factor (19/z)^1.08 and the rating equations. Two of the printed rating equations carry misprints; they were corrected with published rating tables."
+        },
+        {
+          "title": "Horsepower rating tables of roller chain drives: American Chain Association 2001 and Timken Drives catalogue 10910",
+          "license_status": "cite_only",
+          "publisher": "American Chain Association; The Timken Company",
+          "url": "https://www.timken.com/wp-content/uploads/2016/10/10910_Drives-Product-Catalog-1.pdf",
+          "note": "The equations reproduce the compared values of the chains 25, 35, 40, 50, 60, 80, 100, 120, 140 and 240 for 11, 17 and 25 teeth to the printed digits."
+        }
+      ],
+      "related": [
+        "mechanical/M-6304",
+        "mechanical/M-6309",
+        "mechanical/M-6302",
+        "mechanical/M-6310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 29,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 2,
+          "hand_calculation": 1,
+          "published": 23,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6305.yaml"
+      },
+      "name_zh": "滚子链额定功率（ANSI 链，ACA 公式）",
+      "keywords": [
+        "roller chain power rating",
+        "chain horsepower rating",
+        "link plate fatigue",
+        "roller bushing impact",
+        "ANSI B29.1",
+        "American Chain Association",
+        "No. 40 chain horsepower",
+        "滚子链额定功率",
+        "链板疲劳",
+        "滚子套筒冲击疲劳",
+        "链条功率曲线",
+        "多排链系数",
+        "can a number 40 chain carry",
+        "号链条在 1800 转时能传"
+      ],
+      "group": "chain-drives",
+      "slug": "m-6305-roller-chain-power-rating",
+      "guidance": "Use this to see how much power a roller chain can carry at your speed. At low speed the link plates tire; at high speed the rollers break when they hit the teeth, and the rating falls again. If you are past the peak, do not take a larger chain. A smaller pitch with two or three strands runs better. Compare the result with the table of the chain maker before you order.",
+      "updated": "2026-12-23T16:09:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 542,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/542"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6305-H1"
+    },
+    {
       "id": "mechanical/M-6306",
       "name": "Polygon effect of a chain drive",
       "version": "1.0.0",
@@ -489987,6 +491414,259 @@
         }
       ],
       "featured_case": "M-6307-V1"
+    },
+    {
+      "id": "mechanical/M-6309",
+      "name": "Roller chain lubrication method and oil",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least oil supply that a roller chain needs at its speed, from a brush by hand to forced feed, with the speed limits of each kind for the pitch of the chain, and the viscosity grade of the oil for the temperature around the drive.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pitch",
+          "description": "Pitch of the chain.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 115.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "chain_speed",
+          "description": "Speed of the chain. Give this or wheel_speed with teeth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "wheel_speed",
+          "description": "Speed of one wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "teeth",
+          "description": "Teeth of the same wheel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 9.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "ambient_temperature",
+          "description": "Temperature around the drive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -5.0,
+            "hard_min_exclusive": false,
+            "hard_max": 70.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "indoor drive",
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "supply",
+          "description": "Planned oil supply, to be checked.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "not_chosen",
+            "manual",
+            "drip",
+            "bath_or_disc",
+            "forced_feed"
+          ],
+          "default": {
+            "value": "not_chosen",
+            "reason": "only the answer is wanted"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "method",
+          "description": "1 brush or oil can, 2 drip, 3 oil bath or disc, 4 forced feed.",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "viscosity_grade",
+          "description": "Viscosity grade of the oil (ISO VG).",
+          "unit": "1",
+          "symbol": "VG",
+          "symbol_latex": "\\mathrm{VG}"
+        },
+        {
+          "name": "chain_speed_result",
+          "description": "Speed of the chain.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "manual_limit",
+          "description": "Highest speed with oiling by hand.",
+          "unit": "m/s",
+          "symbol": "v_1",
+          "symbol_latex": "v_1"
+        },
+        {
+          "name": "drip_limit",
+          "description": "Highest speed with drip oiling.",
+          "unit": "m/s",
+          "symbol": "v_2",
+          "symbol_latex": "v_{2}"
+        },
+        {
+          "name": "bath_limit",
+          "description": "Highest speed with an oil bath or disc.",
+          "unit": "m/s",
+          "symbol": "v_3",
+          "symbol_latex": "v_{3}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "v_0 = n·z·p/60000",
+          "latex": "v_0 = \\frac{n z p}{60000}"
+        },
+        {
+          "text": "v_1 = 2.8·p^(−0.56), v_2 = 7·p^(−0.56), v_3 = 35·p^(−0.56) (p in mm, v in m/s)",
+          "latex": "v_1 = 2.8 \\, p^{-0.56}, \\quad v_2 = 7 \\, p^{-0.56}, \\quad v_3 = 35 \\, p^{-0.56}"
+        },
+        {
+          "text": "R = 1 (v_0 ≤ v_1), 2 (≤ v_2), 3 (≤ v_3), 4 above",
+          "latex": "R = 1 \\; (v_0 \\le v_1), \\quad 2 \\; (v_0 \\le v_2), \\quad 3 \\; (v_0 \\le v_3), \\quad 4 \\; (v_0 > v_3)"
+        },
+        {
+          "text": "VG 68 up to 5 °C, 100 up to 25 °C, 150 up to 45 °C, 220 up to 70 °C",
+          "latex": "\\text{VG } 68 \\; (t \\le 5\\,^\\circ\\text{C}), \\; 100 \\; (t \\le 25\\,^\\circ\\text{C}), \\; 150 \\; (t \\le 45\\,^\\circ\\text{C}), \\; 220 \\; (t \\le 70\\,^\\circ\\text{C})"
+        }
+      ],
+      "assumptions": [
+        "Clean surroundings; the oil reaches the gaps between the link plates on the slack side.",
+        "On the border between two temperature ranges the thinner oil is named."
+      ],
+      "limitations": [
+        "The limits are the least supply for normal wear. Dust, water or hot chains need the advice of the maker.",
+        "Chains with dry-running bushings and stainless chains follow other rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ISO 10823, Guidelines for the selection of roller chain drives, editions 1996 and 2004",
+          "license_status": "cite_only",
+          "publisher": "ISO",
+          "section": "4 to 9 (1996), 4 to 7.2.2 (2004)",
+          "url": "https://cdn.standards.iteh.ai/samples/31532/94e9bcec312b4eccaebe9012a88ec82e/ISO-10823-2004.pdf",
+          "note": "Read in the free preview pages of both editions. The capacity charts are not reproduced: they stand for typical chains, and the standard itself sends the reader to the chart of the chain maker."
+        },
+        {
+          "title": "Roller Chain Calculation Basics and Roller Chain Strength Check (Autodesk Inventor help)",
+          "license_status": "cite_only",
+          "publisher": "Autodesk",
+          "section": "lubrication; power rating; teeth factor",
+          "url": "https://help.autodesk.com/view/INVNTOR/2024/ENU/?guid=GUID-F7B55633-DDE2-4740-A642-8E2099E3A031",
+          "note": "Speed limits of the kinds of lubrication, the oil by temperature, the tooth factor (19/z)^1.08 and the rating equations. Two of the printed rating equations carry misprints; they were corrected with published rating tables."
+        }
+      ],
+      "related": [
+        "mechanical/M-6304",
+        "mechanical/M-6305",
+        "mechanical/M-6310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 5,
+          "published": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/M-6309.yaml"
+      },
+      "name_zh": "滚子链润滑方式与润滑油粘度",
+      "keywords": [
+        "chain lubrication",
+        "roller chain oil",
+        "drip lubrication chain",
+        "oil bath chain",
+        "forced feed lubrication",
+        "chain oil viscosity",
+        "ISO 10823 lubrication",
+        "链条润滑方式",
+        "链传动润滑",
+        "滴油润滑",
+        "油浴润滑",
+        "压力喷油",
+        "链条润滑油粘度",
+        "chain drive need an oil bath",
+        "链条传动用滴油还是油浴"
+      ],
+      "group": "chain-drives",
+      "slug": "m-6309-chain-lubrication-method",
+      "guidance": "Use this to choose how a roller chain gets its oil. The faster the chain and the larger its pitch, the more oil it needs. A brush or an oil can is enough for a slow chain; a fast one needs an oil bath or a pump. Bring the oil to the inside of the loop, on the slack side, so that it gets between the plates. A better supply than the least one makes the chain last longer.",
+      "updated": "2026-12-23T16:09:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 542,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/542"
+            }
+          ]
+        }
+      ],
+      "featured_case": "M-6309-H1"
     },
     {
       "id": "mechanical/M-6310",

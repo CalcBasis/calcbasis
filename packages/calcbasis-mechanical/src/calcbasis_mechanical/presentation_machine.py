@@ -204,6 +204,26 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "K_fG": r"K_{fG}",
+    "K_fP": r"K_{fP}",
+    "P_R1": r"P_{R1}",
+    "P_R2": r"P_{R2}",
+    "n_opt": r"n_{opt}",
+    "r_fG": r"r_{fG}",
+    "r_fP": r"r_{fP}",
+    "v_r1": r"v_{r1}",
+    "v_r2": r"v_{r2}",
+    "Δs*": r"\Delta s*",
+    "θ_10": r"\theta_{10}",
+    "θ_B": r"\theta_B",
+    "θ_M": r"\theta_M",
+    "θ_M0": r"\theta_{M0}",
+    "θ_S": r"\theta_S",
+    "θ_f0": r"\theta_{f0}",
+    "θ_f10": r"\theta_{f10}",
+    "θ_fl": r"\theta_{fl}",
+    "θ_oil": r"\theta_{oil}",
+    "μ": r"\mu",
     "I_in": r"I_{in}",
     "K_1B": r"K_{1B}",
     "K_1S": r"K_{1S}",
@@ -4851,6 +4871,27 @@ MACHINE = {
             r"\sigma_c = C_p \sqrt{\frac{W_t}{d_P F I}}",
         ],
     },
+    "mechanical/M-4304": {
+        "group": "cylindrical-gears",
+        "slug": "m-4304-bending-geometry-factor-j",
+        "featured_case": "M-4304-P1",
+        "guidance": (
+            "Use this to get the factor J that the AGMA bending stress needs, without reading it from a "
+            "chart. Give the teeth of both wheels, and the profile shift if there is one. Take the load at "
+            "the tip only for rough gears; it gives a smaller J. A larger J means a lower stress. More teeth "
+            "and a positive shift of the pinion raise the factor of the pinion."
+        ),
+        "formulas_latex": [
+            r"J = \frac{Y}{K_f m_N}, \quad m_N = 1",
+            r"Y = \left[\frac{\cos\varphi_L}{\cos\varphi} \left(\frac{6 h}{t^2} - \frac{\tan\varphi_L}{t}\right)\right]^{-1}",
+            r"K_f = H + \left(\frac{t}{r_f}\right)^L \left(\frac{t}{h}\right)^M",
+            r"\begin{gathered} H = 0.34 - 0.4583662 \varphi, \quad L = 0.316 - 0.4583662 \varphi \\ M = 0.290 + 0.4583662 \varphi \end{gathered}",
+            r"r_f = r_T + \frac{(b - r_T)^2}{z/2 + b - r_T}, \quad b = b^* \mp x_P",
+            r"\tan\varphi_W = \frac{\sqrt{r_a^2 - r_b^2}}{r_b}, \quad \text{single contact: } \tan\varphi_W - \frac{2 \pi (m_p - 1)}{z}",
+            r"m_p = \frac{\sqrt{r_{aP}^2 - r_{bP}^2} + \sqrt{r_{aG}^2 - r_{bG}^2} - (r_P + r_G) \sin\varphi}{\pi \cos\varphi}",
+            r"t, h: \; \min \frac{t^2}{h} \text{ along the root curve}",
+        ],
+    },
     "mechanical/M-4305": {
         "group": "cylindrical-gears",
         "slug": "m-4305-agma-dynamic-factor",
@@ -4969,6 +5010,24 @@ MACHINE = {
             r"U = \frac{\eta_0 u}{E' \rho_n}, \quad G = \alpha E', \quad W = \frac{w}{E' \rho_n}",
             r"h_{min} = 2.65 \rho_n U^{0.70} G^{0.54} W^{-0.13}, \quad h_c = 3.06 \rho_n U^{0.69} G^{0.56} W^{-0.10}",
             r"\Lambda = \frac{h_{min}}{\sqrt{R_{q1}^2 + R_{q2}^2}}",
+        ],
+    },
+    "mechanical/M-4405": {
+        "group": "cylindrical-gears",
+        "slug": "m-4405-gear-scuffing-risk",
+        "featured_case": "M-4405-P1",
+        "guidance": (
+            "Use this for fast or heavily loaded gears with thin or hot oil. The teeth slide on each other "
+            "and heat up for an instant; if the contact gets too hot, the oil film fails and the flanks weld "
+            "and tear. The result is the chance of that. Get the scuffing temperature from the oil maker or "
+            "from an FZG test. Cooler oil, smoother flanks, tip relief and an EP oil lower the risk."
+        ),
+        "formulas_latex": [
+            r"\theta_{fl} = 31.62 \cdot 0.8 \, \mu X_\Gamma \frac{w_n}{\sqrt{b_H}} \cdot \frac{|v_{r1} - v_{r2}|}{B_M (\sqrt{v_{r1}} + \sqrt{v_{r2}})}",
+            r"\theta_M = k \theta_{oil} + 0.56 \theta_{fl}, \quad k = 1 \text{ (splash)}, \; 1.2 \text{ (spray)}",
+            r"\theta_B = \theta_M + \theta_{fl}, \quad R_S = \frac{\theta_B}{\theta_S}",
+            r"Q = \Phi\left(\frac{\theta_B - \theta_S}{0.15 \theta_S}\right)",
+            r"\theta_{10} = \theta_S (1 - 0.15 \cdot 1.2816), \quad \theta_{f10} = \frac{\theta_{10} - k \theta_{oil}}{1.56}",
         ],
     },
     "mechanical/M-4407": {
@@ -6886,6 +6945,46 @@ MACHINE = {
             r"L = X p",
         ],
     },
+    "mechanical/M-6304": {
+        "group": "chain-drives",
+        "slug": "m-6304-roller-chain-selection",
+        "featured_case": "M-6304-H1",
+        "guidance": (
+            "Use this as the first step when you choose a roller chain. It turns the power of your drive into "
+            "the power that you look up in the chart of a chain maker. Then give the pitch of the chain you "
+            "picked to get its speed, pull and number of links. Take at least 17 teeth on the small wheel, "
+            "and 25 if the drive is fast or takes blows."
+        ),
+        "formulas_latex": [
+            r"P_0 = \frac{M n_1}{9550}, \quad i = \frac{n_1}{n_2} = \frac{z_2}{z_1}",
+            r"P_c = P_0 f_1 f_2, \quad P_1 = \frac{P_c}{m}, \quad m = 1, \; 1.7, \; 2.5",
+            r"f_2 = \left(\frac{z_c}{z_s}\right)^{1.08}, \quad z_s = \min(z_1, z_2)",
+            r"u = \frac{P_1}{P_R}",
+            r"v = \frac{n_1 z_1 p}{60000}, \quad F = \frac{P_0}{v}",
+            r"X_0 = \frac{2 a_0}{p} + \frac{z_1 + z_2}{2} + \left(\frac{z_2 - z_1}{2 \pi}\right)^2 \frac{p}{a_0}, \quad X = 2 \left\lceil \frac{X_0}{2} \right\rceil",
+            r"a: \; X p = \text{length around circles with the circumference } z p",
+        ],
+    },
+    "mechanical/M-6305": {
+        "group": "chain-drives",
+        "slug": "m-6305-roller-chain-power-rating",
+        "featured_case": "M-6305-H1",
+        "guidance": (
+            "Use this to see how much power a roller chain can carry at your speed. At low speed the link "
+            "plates tire; at high speed the rollers break when they hit the teeth, and the rating falls "
+            "again. If you are past the peak, do not take a larger chain. A smaller pitch with two or three "
+            "strands runs better. Compare the result with the table of the chain maker before you order."
+        ),
+        "formulas_latex": [
+            r"p' = \frac{p}{25.4}, \quad 1 \, \text{hp} = 0.7457 \, \text{kW}",
+            r"P_{R1} = 0.0044 \, z_s n_s^{0.96} p'^{\,3 - 0.07 p'} \, \text{hp}",
+            r"P_{R2} = \frac{K_r z_s^{1.5} p'^{\,0.8}}{n_s^{1.5}} \, \text{hp}, \quad K_r = 29000 \; (p \le 9.525), \; 17000 \; (p \ge 12.7)",
+            r"P_R = \min(P_{R1}, P_{R2}), \quad P_{all} = \frac{m P_R}{K_1}, \quad m = 1, \; 1.7, \; 2.5, \; 3.3",
+            r"u = \frac{P}{P_{all}}",
+            r"n_{opt}: \; P_{R1} = P_{R2}",
+            r"v = \frac{n_s z_s p}{60000}",
+        ],
+    },
     "mechanical/M-6306": {
         "group": "chain-drives",
         "slug": "m-6306-chain-polygon-effect",
@@ -6924,6 +7023,23 @@ MACHINE = {
             r"F_1 = K_A F_u + F_c + F_f, \quad F_2 = F_c + F_f",
             r"F_s = K_A F_u + 2 F_f",
             r"S = \frac{F_B}{F_1}, \quad p_r = \frac{F_1}{A}",
+        ],
+    },
+    "mechanical/M-6309": {
+        "group": "chain-drives",
+        "slug": "m-6309-chain-lubrication-method",
+        "featured_case": "M-6309-H1",
+        "guidance": (
+            "Use this to choose how a roller chain gets its oil. The faster the chain and the larger its "
+            "pitch, the more oil it needs. A brush or an oil can is enough for a slow chain; a fast one needs "
+            "an oil bath or a pump. Bring the oil to the inside of the loop, on the slack side, so that it "
+            "gets between the plates. A better supply than the least one makes the chain last longer."
+        ),
+        "formulas_latex": [
+            r"v_0 = \frac{n z p}{60000}",
+            r"v_1 = 2.8 \, p^{-0.56}, \quad v_2 = 7 \, p^{-0.56}, \quad v_3 = 35 \, p^{-0.56}",
+            r"R = 1 \; (v_0 \le v_1), \quad 2 \; (v_0 \le v_2), \quad 3 \; (v_0 \le v_3), \quad 4 \; (v_0 > v_3)",
+            r"\text{VG } 68 \; (t \le 5\,^\circ\text{C}), \; 100 \; (t \le 25\,^\circ\text{C}), \; 150 \; (t \le 45\,^\circ\text{C}), \; 220 \; (t \le 70\,^\circ\text{C})",
         ],
     },
     "mechanical/M-6310": {
