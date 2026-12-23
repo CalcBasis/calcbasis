@@ -8920,4 +8920,26 @@ STEEL = {
             r"\frac{C_f}{C_r} + \frac{U_{1x} M_{fx}}{M_{rx}} + \frac{U_{1y} M_{fy}}{M_{ry}} \le 1",
         ],
     },
+    "mechanical/G-4607": {
+        "group": "steel-combined",
+        "slug": "g-4607-aij-allowable-stress",
+        "featured_case": "G-4607-V1",
+        "guidance": (
+            "Use this to check a Japanese H-section by allowable stress design. Enter F, the section properties, for example from mechanical/G-1316, the buckling lengths and whether the loads are long-term or short-term. The result gives the allowable stresses f_c, f_b, f_t and f_s and the stress ratios."
+        ),
+        "formulas_latex": [
+            r"f_t = \frac{F}{1.5}, \quad f_s = \frac{F}{1.5 \sqrt{3}}",
+            r"\lambda \le \Lambda: \quad f_c = \frac{F}{\nu} \left[ 1 - 0.4 \left( \frac{\lambda}{\Lambda} \right)^2 \right], \quad \nu = \frac{3}{2} + \frac{2}{3} \left( \frac{\lambda}{\Lambda} \right)^2",
+            r"\lambda > \Lambda: \quad f_c = \frac{18}{65} \cdot \frac{F}{(\lambda / \Lambda)^2}",
+            r"\Lambda = \sqrt{\frac{\pi^2 E}{0.6 F}}",
+            r"\begin{aligned} \lambda_b \le \lambda_p: \quad f_b &= \frac{F}{\nu_b} \\ \nu_b &= \frac{3}{2} + \frac{2}{3} \left( \frac{\lambda_b}{\lambda_e} \right)^2, \quad \lambda_e = \frac{1}{\sqrt{0.6}} \end{aligned}",
+            r"\lambda_p < \lambda_b \le \lambda_e: \quad f_b = \frac{F}{\nu_b} \left[ 1 - 0.4 \frac{\lambda_b - \lambda_p}{\lambda_e - \lambda_p} \right]",
+            r"\lambda_b > \lambda_e: \quad f_b = \frac{F}{2.17 \lambda_b^2}",
+            r"\lambda_b = \sqrt{\frac{F Z_x}{M_e}}",
+            r"M_e = C \sqrt{\frac{\pi^4 E I_y E I_w}{l_b^4} + \frac{\pi^2 E I_y G J}{l_b^2}}",
+            r"\begin{aligned} C &= 1.75 + 1.05 \frac{M_2}{M_1} + 0.3 \left( \frac{M_2}{M_1} \right)^2 \le 2.3 \\ \lambda_p &= 0.6 + 0.3 \frac{M_2}{M_1} \end{aligned}",
+            r"\frac{N}{A f_c} + \frac{M_x}{Z_x f_b} + \frac{M_y}{Z_y f_t} \le 1",
+            r"\frac{M_x / Z_x + M_y / Z_y - N / A}{f_t} \le 1, \quad \frac{Q}{A_w f_s} \le 1",
+        ],
+    },
 }

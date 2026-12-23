@@ -212,6 +212,7 @@ from . import (  # noqa: F401
     g4603_as_member_capacity,
     g4605_bs_member_design,
     g4606_is_member_design,
+    g4607_aij_allowable_stress,
     g4609_hk_member_design,
     g4610_column_code_comparison,
     g5001_plate_buckling_stress,

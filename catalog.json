@@ -539,7 +539,7 @@
     }
   },
   "counts": {
-    "available": 1986,
+    "available": 1987,
     "hosted": 192,
     "planned": 0
   },
@@ -107312,7 +107312,7 @@
       "group": "steel-sections",
       "slug": "g-1407-aisc-seismic-slenderness",
       "guidance": "Use this to see whether a flange, a web or an HSS wall meets the highly ductile or moderately ductile limit of AISC 341. Choose the edition of your building code, the element, F_y and R_y. Webs of beams and columns also need the axial force ratio C_a. For the ordinary limits of AISC 360 use mechanical/G-1401 and mechanical/G-1402.",
-      "updated": "2026-12-23T00:01:20+00:00",
+      "updated": "2026-12-23T00:02:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -153845,7 +153845,7 @@
       "group": "steel-combined",
       "slug": "g-4602-csa-beam-column",
       "guidance": "Use this to check a rolled W-shape or a welded wide-flange member of a braced frame to CSA S16. Enter Z_x and Z_y for class 1 and 2, or S_x and S_y for class 3. The result gives C_r, M_r with lateral torsional buckling and the three strength checks. For the American specification use mechanical/G-4005.",
-      "updated": "2026-12-23T00:01:20+00:00",
+      "updated": "2026-12-23T00:02:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -154418,7 +154418,7 @@
       "group": "steel-combined",
       "slug": "g-4603-as-member-capacity",
       "guidance": "Use this to check a doubly symmetric steel beam, column or beam-column to AS 4100. Take the section properties, k_f and Z_e from a section table such as mechanical/G-1317. The result gives the section and member capacities and one utilisation for compression with bending about one or both axes. For the Indian standard use mechanical/G-4606.",
-      "updated": "2026-12-23T00:01:20+00:00",
+      "updated": "2026-12-23T00:02:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -155050,7 +155050,7 @@
       "group": "steel-combined",
       "slug": "g-4605-bs-member-design",
       "guidance": "Use this to check a rolled universal beam or column in an existing building that was designed to BS 5950-1:2000. Take the moduli, u and x from a section table and choose the class of the section yourself. The result gives P_c, M_c, M_b and the simplified checks for compression with bending. For new design in the UK use the Eurocode calculations, for example mechanical/G-2101.",
-      "updated": "2026-12-23T00:01:20+00:00",
+      "updated": "2026-12-23T00:02:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -155616,6 +155616,558 @@
         }
       ],
       "featured_case": "G-4606-V1"
+    },
+    {
+      "id": "mechanical/G-4607",
+      "name": "Japanese allowable stress design of a steel H-section (AIJ)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable compressive, bending and shear stress of an H-section for long-term and short-term loads by the Japanese allowable stress design, and the stress ratios under compression, bending and shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reference_strength",
+          "description": "Reference strength F of the steel, for example 235 MPa for the 400 N class up to 40 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "duration",
+          "description": "long: permanent loads. short: with wind, earthquake or snow, 1.5 times the long-term stresses.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "long",
+            "short"
+          ]
+        },
+        {
+          "name": "area",
+          "description": "Area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "major_modulus",
+          "description": "Elastic modulus, strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "minor_modulus",
+          "description": "Elastic modulus, weak axis, needed with a weak-axis moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_y",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_{y}"
+        },
+        {
+          "name": "major_gyration_radius",
+          "description": "Radius of gyration, strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_x"
+        },
+        {
+          "name": "minor_gyration_radius",
+          "description": "Radius of gyration, weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_w",
+          "unit": "mm^6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^6"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "major_effective_length",
+          "description": "Buckling length about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_kx",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{kx}}"
+        },
+        {
+          "name": "minor_effective_length",
+          "description": "Buckling length about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_ky",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{ky}}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Distance between lateral supports of the compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "moment_shape",
+          "description": "Moment diagram between the lateral supports. linear: from end to end. largest_inside: the largest moment is not at an end.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "largest_inside",
+            "linear"
+          ],
+          "default": {
+            "value": "largest_inside",
+            "reason": "C = 1, on the safe side."
+          }
+        },
+        {
+          "name": "end_moment_ratio",
+          "description": "Smaller over larger end moment, positive in double curvature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_2/M_1",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_2/M_1"
+        },
+        {
+          "name": "axial_compression",
+          "description": "Axial compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such action.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "major_moment",
+          "description": "Bending moment about the strong axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such action.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "minor_moment",
+          "description": "Bending moment about the weak axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such action.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force in the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No such action.",
+            "unit": "kN"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "web_area",
+          "description": "Web area for the shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_w",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Largest stress ratio.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "compression_side_ratio",
+          "description": "Stress ratio of the compression side.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "tension_side_ratio",
+          "description": "Stress ratio of the tension side.",
+          "unit": "1",
+          "symbol": "U_t",
+          "symbol_latex": "U_{t}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Shear stress ratio.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_s"
+        },
+        {
+          "name": "allowable_compression",
+          "description": "Allowable compressive stress.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "allowable_bending",
+          "description": "Allowable bending stress, strong axis.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "allowable_tension",
+          "description": "Allowable tensile stress, also for bending about the weak axis.",
+          "unit": "MPa",
+          "symbol": "f_t",
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "allowable_shear",
+          "description": "Allowable shear stress.",
+          "unit": "MPa",
+          "symbol": "f_s",
+          "symbol_latex": "f_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Larger slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "limit_slenderness",
+          "description": "Limit slenderness.",
+          "unit": "1",
+          "symbol": "Λ",
+          "symbol_latex": "Λ"
+        },
+        {
+          "name": "bending_slenderness",
+          "description": "Slenderness for lateral buckling.",
+          "unit": "1",
+          "symbol": "λ_b",
+          "symbol_latex": "\\lambda_b"
+        },
+        {
+          "name": "plastic_limit",
+          "description": "Plastic limit of the bending slenderness.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "\\bar{\\lambda}_p"
+        },
+        {
+          "name": "moment_factor",
+          "description": "Factor for the moment diagram.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "elastic_moment",
+          "description": "Elastic lateral buckling moment.",
+          "unit": "kN*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_t = F/1.5, f_s = F/(1.5·√3)",
+          "latex": "f_t = \\frac{F}{1.5}, \\quad f_s = \\frac{F}{1.5 \\sqrt{3}}"
+        },
+        {
+          "text": "λ ≤ Λ: f_c = F·[1 − 0.4·(λ/Λ)²]/ν, ν = 3/2 + (2/3)·(λ/Λ)²",
+          "latex": "\\lambda \\le \\Lambda: \\quad f_c = \\frac{F}{\\nu} \\left[ 1 - 0.4 \\left( \\frac{\\lambda}{\\Lambda} \\right)^2 \\right], \\quad \\nu = \\frac{3}{2} + \\frac{2}{3} \\left( \\frac{\\lambda}{\\Lambda} \\right)^2"
+        },
+        {
+          "text": "λ > Λ: f_c = (18/65)·F/(λ/Λ)²",
+          "latex": "\\lambda > \\Lambda: \\quad f_c = \\frac{18}{65} \\cdot \\frac{F}{(\\lambda / \\Lambda)^2}"
+        },
+        {
+          "text": "Λ = √[π²·E/(0.6·F)]",
+          "latex": "\\Lambda = \\sqrt{\\frac{\\pi^2 E}{0.6 F}}"
+        },
+        {
+          "text": "λ_b ≤ λ_p: f_b = F/ν_b, ν_b = 3/2 + (2/3)·(λ_b/λ_e)², λ_e = 1/√0.6",
+          "latex": "\\begin{aligned} \\lambda_b \\le \\lambda_p: \\quad f_b &= \\frac{F}{\\nu_b} \\\\ \\nu_b &= \\frac{3}{2} + \\frac{2}{3} \\left( \\frac{\\lambda_b}{\\lambda_e} \\right)^2, \\quad \\lambda_e = \\frac{1}{\\sqrt{0.6}} \\end{aligned}"
+        },
+        {
+          "text": "λ_p < λ_b ≤ λ_e: f_b = [1 − 0.4·(λ_b − λ_p)/(λ_e − λ_p)]·F/ν_b",
+          "latex": "\\lambda_p < \\lambda_b \\le \\lambda_e: \\quad f_b = \\frac{F}{\\nu_b} \\left[ 1 - 0.4 \\frac{\\lambda_b - \\lambda_p}{\\lambda_e - \\lambda_p} \\right]"
+        },
+        {
+          "text": "λ_b > λ_e: f_b = F/(2.17·λ_b²)",
+          "latex": "\\lambda_b > \\lambda_e: \\quad f_b = \\frac{F}{2.17 \\lambda_b^2}"
+        },
+        {
+          "text": "λ_b = √(F·Z_x/M_e)",
+          "latex": "\\lambda_b = \\sqrt{\\frac{F Z_x}{M_e}}"
+        },
+        {
+          "text": "M_e = C·√[π⁴·E·I_y·E·I_w/l_b⁴ + π²·E·I_y·G·J/l_b²]",
+          "latex": "M_e = C \\sqrt{\\frac{\\pi^4 E I_y E I_w}{l_b^4} + \\frac{\\pi^2 E I_y G J}{l_b^2}}"
+        },
+        {
+          "text": "linear: C = 1.75 + 1.05·(M_2/M_1) + 0.3·(M_2/M_1)² ≤ 2.3, λ_p = 0.6 + 0.3·(M_2/M_1)",
+          "latex": "\\begin{aligned} C &= 1.75 + 1.05 \\frac{M_2}{M_1} + 0.3 \\left( \\frac{M_2}{M_1} \\right)^2 \\le 2.3 \\\\ \\lambda_p &= 0.6 + 0.3 \\frac{M_2}{M_1} \\end{aligned}"
+        },
+        {
+          "text": "N/(A·f_c) + M_x/(Z_x·f_b) + M_y/(Z_y·f_t) ≤ 1",
+          "latex": "\\frac{N}{A f_c} + \\frac{M_x}{Z_x f_b} + \\frac{M_y}{Z_y f_t} \\le 1"
+        },
+        {
+          "text": "(M_x/Z_x + M_y/Z_y − N/A)/f_t ≤ 1, Q/(A_w·f_s) ≤ 1",
+          "latex": "\\frac{M_x / Z_x + M_y / Z_y - N / A}{f_t} \\le 1, \\quad \\frac{Q}{A_w f_s} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "E = 205 000 MPa, G = 79 000 MPa. The stresses f are the long-term values; short-term is 1.5 times as much.",
+        "With the largest moment between the supports, C = 1 and λ_p = 0.3."
+      ],
+      "limitations": [
+        "Doubly symmetric H-sections. Thin plates that need an effective width are not covered.",
+        "The bending rule is that of the current AIJ standard, not the simpler rule of the building ministry notice.",
+        "Holes, axial tension and the interaction of shear with bending are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "鋼構造許容応力度設計規準 (Design standard for steel structures based on allowable stress concept)",
+          "license_status": "method_cited",
+          "publisher": "Architectural Institute of Japan",
+          "section": "Chapter 5, (5.7) to (5.16)",
+          "note": "The standard itself was not read. The rules come from the publications listed below, which quote it."
+        },
+        {
+          "title": "塑性限界細長比、許容曲げ応力度の補正係数 (comparison of the second and the current edition)",
+          "license_status": "method_cited",
+          "publisher": "eonet.ne.jp/~bachimebaru",
+          "url": "http://www.eonet.ne.jp/~bachimebaru/manyuaru/manyuaru43.html",
+          "note": "f_b with λ_b, the two limits, C and M_e, equations (5.7) to (5.16)."
+        },
+        {
+          "title": "許容曲げ応力度の新旧規準式の算出根拠および適応範囲の比較分析について",
+          "license_status": "method_cited",
+          "publisher": "Nihon University, College of Science and Technology",
+          "url": "https://www.cst.nihon-u.ac.jp/research/gakujutu/63/pdf/B-62.pdf",
+          "note": "Repeats the same bending equations and the sign of M_2/M_1: positive in double curvature."
+        },
+        {
+          "title": "鋼材の許容応力度等",
+          "license_status": "method_cited",
+          "publisher": "kenchikuchishiki.com",
+          "url": "https://kenchikuchishiki.com/kouzou/structuredesign/kyoyououryokudo/steel/",
+          "note": "Tension, shear and compression formulas, Λ, and the factor 1.5 for short-term loads."
+        },
+        {
+          "title": "鋼構造設計便覧, chapter 4, tables 2 and 5 of f_c",
+          "license_status": "method_cited",
+          "publisher": "JFE Steel",
+          "url": "https://www.jfe-steel.co.jp/products/building/assets/pdf/binran/binran_chapter04.pdf",
+          "note": "Six printed values of f_c are used as verification cases."
+        },
+        {
+          "title": "間柱の設計",
+          "license_status": "method_cited",
+          "publisher": "structural-design-apps.com",
+          "url": "https://structural-design-apps.com/stud/",
+          "note": "Sum of the stress ratios for compression with bending."
+        }
+      ],
+      "related": [
+        "mechanical/G-1316",
+        "mechanical/G-4606",
+        "mechanical/G-4603"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-4607.yaml"
+      },
+      "name_zh": "日本规范：H 型钢构件的许用应力度设计（长期与短期）",
+      "keywords": [
+        "Japanese steel design",
+        "AIJ allowable stress design",
+        "allowable compressive stress fc Japan F 235",
+        "allowable bending stress fb lateral buckling AIJ",
+        "long-term short-term allowable stress",
+        "鋼構造 許容応力度",
+        "許容圧縮応力度 許容曲げ応力度",
+        "日本规范 钢结构 许用应力",
+        "日标 H型钢 长期 短期 许用应力",
+        "日本 钢构件 压弯 许用应力度"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4607-aij-allowable-stress",
+      "guidance": "Use this to check a Japanese H-section by allowable stress design. Enter F, the section properties, for example from mechanical/G-1316, the buckling lengths and whether the loads are long-term or short-term. The result gives the allowable stresses f_c, f_b, f_t and f_s and the stress ratios.",
+      "updated": "2026-12-23T00:05:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4607-V1"
     },
     {
       "id": "mechanical/G-4609",

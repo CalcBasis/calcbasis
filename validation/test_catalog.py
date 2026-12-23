@@ -1275,6 +1275,7 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-4607": "g-4607-aij-allowable-stress",
         "mechanical/G-4602": "g-4602-csa-beam-column",
         "mechanical/G-1407": "g-1407-aisc-seismic-slenderness",
         "mechanical/G-4603": "g-4603-as-member-capacity",
