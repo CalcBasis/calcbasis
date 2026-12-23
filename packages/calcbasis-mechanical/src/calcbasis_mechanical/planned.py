@@ -4803,6 +4803,30 @@ _PLANNED = (
         keywords=('crane girder design', 'crane runway beam', 'runway girder complete check', 'GB 50017 crane girder', 'crane beam deflection', 'crane beam fatigue', 'moving wheel loads girder', '吊车梁 成套校核', '吊车梁设计', '吊车梁 验算', '行车梁 计算', '吊车梁 强度 稳定 挠度 疲劳', '轮压 吊车梁'),
         related=('mechanical/G-8205', 'mechanical/G-8211', 'mechanical/G-8207', 'mechanical/G-5206'),
     ),
+    PlannedCalculation(
+        id="mechanical/L-4110",
+        name="Wind load on light portal frames (GB 51022)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind coefficients μw and characteristic wind pressures on the main frames of light gabled or monopitch portal frame buildings after GB 51022-2015 4.2: wind across and along the building, enclosed, partially enclosed and open, with end zones and the line loads of an inner frame."
+        ),
+        methods=("GB 51022-2015 Section 4.2.2, Tables 4.2.2-1 and 4.2.2-2",),
+        keywords=("GB 51022", "portal frame wind load", "light steel building wind", "gabled frame wind coefficient", "end zone 1E 2E 3E 4E", "partially enclosed building wind", "门式刚架风荷载", "门式刚架风荷载系数", "主刚架横向风荷载系数", "主刚架纵向风荷载系数", "轻型房屋风荷载", "部分封闭式",),
+        related=("mechanical/L-4111", "mechanical/L-4102", "mechanical/L-4003", "mechanical/L-5205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4111",
+        name="Wind load on purlins, girts and panels of portal frame buildings (GB 51022)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Wind coefficients μw and pressures on purlins, girts, roof and wall panels and their fixings of light portal frame buildings after GB 51022-2015 4.2: walls, gable, multispan gable, monopitch and sawtooth roofs and eaves overhangs, by zone and effective area, for suction and inward pressure."
+        ),
+        methods=("GB 51022-2015 Sections 4.2.2 and 4.2.3, Tables 4.2.2-3a to 4.2.2-7b",),
+        keywords=("GB 51022", "purlin wind load", "girt wind load", "roof panel wind uplift", "cladding wind coefficient", "effective wind area", "sawtooth roof wind", "檩条风荷载", "墙梁风荷载", "屋面板风吸力", "围护结构风荷载系数", "有效风荷载面积", "挑檐风荷载系数", "锯齿形屋面风荷载",),
+        related=("mechanical/L-4110", "mechanical/L-4007", "mechanical/L-4108",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
