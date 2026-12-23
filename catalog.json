@@ -559,7 +559,7 @@
     }
   },
   "counts": {
-    "available": 2127,
+    "available": 2130,
     "hosted": 259,
     "planned": 0
   },
@@ -243045,7 +243045,7 @@
       "group": "steel-systems",
       "slug": "g-7611-live-load-distribution",
       "guidance": "Use this first for a straight steel girder bridge. Multiply the moment and shear of one lane from mechanical/G-7613 by these factors. Use the fatigue factors for mechanical/G-7195.",
-      "updated": "2026-12-23T03:55:01+00:00",
+      "updated": "2026-12-23T03:55:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243271,7 +243271,7 @@
       "group": "steel-systems",
       "slug": "g-7612-tub-girder-distribution",
       "guidance": "Use this for straight bridges with two or more steel tubs. Take the lane moment and shear from mechanical/G-7613. For I-girders use mechanical/G-7611.",
-      "updated": "2026-12-23T03:55:01+00:00",
+      "updated": "2026-12-23T03:55:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243569,7 +243569,7 @@
       "group": "steel-systems",
       "slug": "g-7613-hl93-simple-span",
       "guidance": "Use this for the live load of one lane on a simple span. Then multiply by the distribution factors of mechanical/G-7611 and by the load factor of the limit state.",
-      "updated": "2026-12-23T03:55:01+00:00",
+      "updated": "2026-12-23T03:55:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -243985,7 +243985,7 @@
       "group": "steel-systems",
       "slug": "g-7614-construction-wind-girders",
       "guidance": "Use this for the time between erection and casting of the deck. When the deflection is too large, add a braced panel near the piers and use the end condition propped or fixed.",
-      "updated": "2026-12-23T03:55:01+00:00",
+      "updated": "2026-12-23T03:55:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244343,7 +244343,7 @@
       "group": "steel-systems",
       "slug": "g-7615-v-load-curved-girders",
       "guidance": "Use this for a first design of a curved bridge or as a check of a grid model. Then check the outer girder with mechanical/G-7616 and the flanges with mechanical/G-7183.",
-      "updated": "2026-12-23T03:55:01+00:00",
+      "updated": "2026-12-23T03:55:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244813,7 +244813,7 @@
       "group": "steel-composite",
       "slug": "g-7616-noncompact-composite-section",
       "guidance": "Use this for curved girders and for sections that miss a limit of the compact class. Take the moments of a curved bridge from mechanical/G-7615. For the Service II check use mechanical/G-7194.",
-      "updated": "2026-12-23T03:55:01+00:00",
+      "updated": "2026-12-23T03:55:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -244830,6 +244830,1017 @@
         }
       ],
       "featured_case": "G-7616-V1"
+    },
+    {
+      "id": "mechanical/G-7617",
+      "name": "Centrifugal force and wheel load factors on a curved bridge (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Share of the truck weight that acts as radial force on a curved bridge, and the factors that raise the outer and lower the inner wheel loads, with superelevation, for strength and fatigue.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_speed",
+          "description": "Design speed of the road.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v",
+          "unit": "km/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "km/h"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the bridge centreline or of the traffic lane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "superelevation",
+          "description": "Cross slope of the deck, up towards the outer side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.15,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Level deck, the safe side for the outer wheels.",
+            "unit": "1"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "axle_load",
+          "description": "Weight whose radial force is wanted: an axle or the whole truck, without dynamic allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "speed_factor",
+          "description": "Factor f for load combinations other than fatigue.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.3333333333333333,
+            "reason": "AASHTO value of 4/3.",
+            "unit": "1"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "force_height",
+          "description": "Height of the centre of gravity above the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.8288,
+            "reason": "6 ft.",
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wheel_spacing",
+          "description": "Distance between the wheel lines.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 1.8288,
+            "reason": "6 ft.",
+            "unit": "m"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "gravity",
+          "description": "Acceleration due to gravity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "m/s^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s^2"
+          },
+          "default": {
+            "value": 9.81,
+            "reason": "Standard value.",
+            "unit": "m/s^2"
+          },
+          "symbol_latex": "g"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "centrifugal_factor",
+          "description": "Centrifugal factor for strength and service.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "outer_wheel_factor",
+          "description": "Factor on the outer wheel loads.",
+          "unit": "1",
+          "symbol": "F_o",
+          "symbol_latex": "F_{o}"
+        },
+        {
+          "name": "inner_wheel_factor",
+          "description": "Factor on the inner wheel loads.",
+          "unit": "1",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "radial_force",
+          "description": "Radial force of the given weight.",
+          "unit": "kN",
+          "symbol": "CF",
+          "symbol_latex": "\\mathrm{CF}"
+        },
+        {
+          "name": "fatigue_factor",
+          "description": "Centrifugal factor for fatigue.",
+          "unit": "1",
+          "symbol": "C_f",
+          "symbol_latex": "C_f"
+        },
+        {
+          "name": "fatigue_outer_factor",
+          "description": "Fatigue factor on the outer wheel loads.",
+          "unit": "1",
+          "symbol": "F_of",
+          "symbol_latex": "F_{\\mathrm{of}}"
+        },
+        {
+          "name": "fatigue_inner_factor",
+          "description": "Fatigue factor on the inner wheel loads.",
+          "unit": "1",
+          "symbol": "F_if",
+          "symbol_latex": "F_{\\mathrm{if}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C = f·v²/(g·R), f = 4/3, for fatigue f = 1",
+          "latex": "C = \\frac{f v^2}{g R}, \\quad f = \\frac{4}{3}, \\quad \\text{for fatigue } f = 1"
+        },
+        {
+          "text": "F_o = 2·[0.5 − (h/s)·e + C·h/s]",
+          "latex": "F_o = 2 \\left( 0.5 - \\frac{h}{s} e + \\frac{C h}{s} \\right)"
+        },
+        {
+          "text": "F_i = 2 − F_o",
+          "latex": "F_i = 2 - F_o"
+        },
+        {
+          "text": "CF = C·W",
+          "latex": "CF = C W"
+        }
+      ],
+      "assumptions": [
+        "The radial force acts at the centre of gravity of the truck, 1.83 m above the deck.",
+        "Superelevation acts on the weight only, as in the example.",
+        "The lane load takes no centrifugal force, because fast vehicles keep a distance."
+      ],
+      "limitations": [
+        "Check the case without centrifugal force too (factors of 1.0): a vehicle at rest loads the inner girder more.",
+        "The bearings and the substructure must take the radial force.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "5.3 (pages 19 to 22)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42896",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives C = 0.156, F = 1.212 and 0.788. For fatigue it gives 0.117, 1.134 and 0.866."
+        }
+      ],
+      "related": [
+        "mechanical/G-7615",
+        "mechanical/G-7613",
+        "mechanical/G-7611"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7617.yaml"
+      },
+      "name_zh": "弯桥车辆离心力与内外侧轮重系数（AASHTO LRFD）",
+      "keywords": [
+        "centrifugal force curved bridge AASHTO 3.6.3",
+        "unit wheel load factors superelevation",
+        "truck radial force design speed radius",
+        "curved girder bridge wheel load overturning",
+        "弯桥 车辆 离心力 AASHTO",
+        "曲线桥 离心力系数 设计车速",
+        "超高 轮重系数 曲线梁桥"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7617-bridge-centrifugal-force",
+      "guidance": "Use this for bridges in a curve. Put the wheel factors into the grid model, or use the outer factor in the lever rule. The moments from curvature itself come from mechanical/G-7615.",
+      "updated": "2026-12-23T03:59:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7617-V1"
+    },
+    {
+      "id": "mechanical/G-7618",
+      "name": "Internal pier diaphragm of a steel tub girder (AASHTO LRFD)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear stress in the diaphragm over the bearings from bending shear and torsion of the tub, before and after the deck acts, with bending over the bearing, the combined stress and the shear resistance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "noncomposite_shear",
+          "description": "Factored shear of the critical web on the bare steel section, from bending and torsion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "noncomposite_torque",
+          "description": "Factored torque on the bare steel section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No torque.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "noncomposite_area",
+          "description": "Area enclosed by the bare tub with its lateral bracing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_o1",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{o1}}"
+        },
+        {
+          "name": "composite_shear",
+          "description": "Factored shear of the critical web on the composite section, from bending and torsion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{2}"
+        },
+        {
+          "name": "composite_torque",
+          "description": "Factored torque on the composite section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No torque.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "composite_area",
+          "description": "Area enclosed by the tub and the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_o2",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{\\mathrm{o2}}"
+        },
+        {
+          "name": "diaphragm_depth",
+          "description": "Vertical depth of the diaphragm web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "diaphragm_thickness",
+          "description": "Thickness of the diaphragm web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the diaphragm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "bearing_eccentricity",
+          "description": "Distance from the middle of the girder web to the bearing centreline. Without it, bending is left out.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of the diaphragm with its effective flange strips.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "cm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm^4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "extreme_distance",
+          "description": "Distance from the neutral axis to the edge of the diaphragm web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "shear_buckling_ratio",
+          "description": "Ratio of the shear buckling resistance to the shear yield strength of the diaphragm, from mechanical/G-7182.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Stocky diaphragm web.",
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "shear_factor",
+          "description": "Resistance factor for shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "AASHTO LRFD value used in the examples.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{v}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress_ratio",
+          "description": "Combined stress over the yield strength.",
+          "unit": "1",
+          "symbol": "U_σ",
+          "symbol_latex": "U_{\\sigma}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Shear over the shear resistance.",
+          "unit": "1",
+          "symbol": "U_V",
+          "symbol_latex": "U_{V}"
+        },
+        {
+          "name": "combined_stress",
+          "description": "Combined stress after von Mises.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Design shear resistance of the diaphragm.",
+          "unit": "kN",
+          "symbol": "φ_v·V_n",
+          "symbol_latex": "\\varphi_{\\mathrm{v·V_n}}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Total shear stress.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "torsion_shear_stress",
+          "description": "Shear stress from torsion.",
+          "unit": "MPa",
+          "symbol": "f_vT",
+          "symbol_latex": "f_{\\mathrm{vT}}"
+        },
+        {
+          "name": "bending_shear_stress",
+          "description": "Shear stress from bending of the tub.",
+          "unit": "MPa",
+          "symbol": "f_vb",
+          "symbol_latex": "f_{\\mathrm{vb}}"
+        },
+        {
+          "name": "bending_shear",
+          "description": "Vertical shear from bending of the tub.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress in the diaphragm over the bearing.",
+          "unit": "MPa",
+          "symbol": "σ_y",
+          "symbol_latex": "\\sigma_y"
+        },
+        {
+          "name": "diaphragm_moment",
+          "description": "Moment in the diaphragm over the bearing.",
+          "unit": "kN*m",
+          "symbol": "M_d",
+          "symbol_latex": "M_d"
+        },
+        {
+          "name": "principal_tension",
+          "description": "Larger principal stress.",
+          "unit": "MPa",
+          "symbol": "σ_1",
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "principal_compression",
+          "description": "Smaller principal stress.",
+          "unit": "MPa",
+          "symbol": "σ_2",
+          "symbol_latex": "\\sigma_2"
+        },
+        {
+          "name": "noncomposite_shear_flow",
+          "description": "Shear flow from torsion of the bare tub.",
+          "unit": "N/mm",
+          "symbol": "q_1",
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "composite_shear_flow",
+          "description": "Shear flow from torsion of the composite section.",
+          "unit": "N/mm",
+          "symbol": "q_2",
+          "symbol_latex": "q_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q_i = T_i/(2·A_oi), i = 1 (steel tub), 2 (composite)",
+          "latex": "q_i = \\frac{T_i}{2 A_{oi}}, \\quad i = 1 \\ \\text{(steel tub)},\\ 2 \\ \\text{(composite)}"
+        },
+        {
+          "text": "V_b = Σ(V_i − q_i·D)",
+          "latex": "V_b = \\sum (V_i - q_i D)"
+        },
+        {
+          "text": "f_v = Σq_i/t_w + V_b/(D·t_w)",
+          "latex": "f_v = \\frac{\\sum q_i}{t_w} + \\frac{V_b}{D t_w}"
+        },
+        {
+          "text": "M_d = V_b·a, σ_y = M_d·c/I",
+          "latex": "M_d = V_b a, \\quad \\sigma_y = \\frac{M_d c}{I}"
+        },
+        {
+          "text": "σ_1, σ_2 = σ_y/2 ± √[(σ_y/2)² + f_v²]",
+          "latex": "\\sigma_1, \\sigma_2 = \\frac{\\sigma_y}{2} \\pm \\sqrt{\\left( \\frac{\\sigma_y}{2} \\right)^2 + f_v^2}"
+        },
+        {
+          "text": "σ_c = √(σ_1² − σ_1·σ_2 + σ_2²) = √(σ_y² + 3·f_v²) ≤ F_y",
+          "latex": "\\begin{aligned} \\sigma_c &= \\sqrt{\\sigma_1^2 - \\sigma_1 \\sigma_2 + \\sigma_2^2} \\\\ &= \\sqrt{\\sigma_y^2 + 3 f_v^2} \\le F_y \\end{aligned}"
+        },
+        {
+          "text": "V_b ≤ φ_v·V_n = φ_v·C·0.58·F_y·D·t_w",
+          "latex": "V_b \\le \\phi_v V_n = \\phi_v C \\cdot 0.58 F_y D t_w"
+        }
+      ],
+      "assumptions": [
+        "The tub stands on two bearings. The whole shear of each web goes through the diaphragm.",
+        "Shear from torsion and from bending add up in the critical web.",
+        "The access hole is not included."
+      ],
+      "limitations": [
+        "For one bearing under the tub the bending stress matters more. Enter the eccentricity and the section values.",
+        "The bearing stiffeners must be checked separately. See mechanical/G-7187.",
+        "The example enters both principal stresses as positive and prints 44.05 ksi. With the right sign of the smaller one the combined stress is 33.7 ksi.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 25, Steel Bridge Design Handbook, Design Example 5: Curved Tub Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "7.12.1 (pages 110 to 115)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42896",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 2.56, 15.46, 18.02 and 12.66 ksi and a resistance of 2,262 kip."
+        }
+      ],
+      "related": [
+        "mechanical/G-7182",
+        "mechanical/G-7187",
+        "mechanical/G-5405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7618.yaml"
+      },
+      "name_zh": "钢槽形梁墩顶内横隔板验算：剪力、扭矩与折算应力（AASHTO LRFD）",
+      "keywords": [
+        "tub girder internal diaphragm at pier",
+        "steel box girder support diaphragm shear torsion",
+        "St. Venant shear flow T/(2 A_o) box girder",
+        "von Mises stress diaphragm web bearing",
+        "钢箱梁 支点 横隔板 抗剪",
+        "槽形梁 墩顶 横隔板 扭矩 剪力流",
+        "箱梁 支座 横隔板 折算应力"
+      ],
+      "group": "steel-plates",
+      "slug": "g-7618-tub-pier-diaphragm",
+      "guidance": "Use this at the piers and abutments of tub girders. Take the shear buckling ratio from mechanical/G-7182 and check the bearing stiffeners with mechanical/G-7187.",
+      "updated": "2026-12-23T03:59:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7618-V1"
+    },
+    {
+      "id": "mechanical/G-7619",
+      "name": "Wind load on a bridge superstructure (AASHTO LRFD 2014)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design wind speed at the height of the bridge, wind pressure on beams and horizontal wind load per metre, with the wind on vehicles and the vertical wind for overturning.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the superstructure above low ground or water.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "exposed_height",
+          "description": "Height of the area seen by the wind: barrier, deck and girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_exp",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{exp}}"
+        },
+        {
+          "name": "wind_speed",
+          "description": "Wind speed at 9.1 m (30 ft) above low ground.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_30",
+          "unit": "km/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "km/h"
+          },
+          "default": {
+            "value": 160.9344,
+            "reason": "Base wind speed of 100 mph.",
+            "unit": "km/h"
+          },
+          "symbol_latex": "V_{\\mathrm{30}}"
+        },
+        {
+          "name": "friction_velocity",
+          "description": "Friction velocity of the terrain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_o",
+          "unit": "km/h",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "km/h"
+          },
+          "default": {
+            "value": 13.1966208,
+            "reason": "Open country, 8.20 mph.",
+            "unit": "km/h"
+          },
+          "symbol_latex": "V_{o}"
+        },
+        {
+          "name": "friction_length",
+          "description": "Friction length of the terrain.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_o",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.070104,
+            "reason": "Open country, 0.23 ft.",
+            "unit": "m"
+          },
+          "symbol_latex": "Z_{o}"
+        },
+        {
+          "name": "base_pressure",
+          "description": "Base wind pressure at 100 mph.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_B",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 2.394012949,
+            "reason": "Beams, 0.050 kip/ft².",
+            "unit": "kPa"
+          },
+          "symbol_latex": "P_{B}"
+        },
+        {
+          "name": "deck_width",
+          "description": "Width of the deck, for the vertical wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "span",
+          "description": "Length of bridge whose wind force is wanted.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_load",
+          "description": "Horizontal wind load on the superstructure, at least the minimum.",
+          "unit": "kN/m",
+          "symbol": "WS",
+          "symbol_latex": "\\mathrm{WS}"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Design wind pressure.",
+          "unit": "kPa",
+          "symbol": "P_D",
+          "symbol_latex": "P_{D}"
+        },
+        {
+          "name": "span_force",
+          "description": "Wind force on the length.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "live_load_wind",
+          "description": "Wind on vehicles, 1.83 m (6 ft) above the deck.",
+          "unit": "kN/m",
+          "symbol": "WL",
+          "symbol_latex": "\\mathrm{WL}"
+        },
+        {
+          "name": "vertical_load",
+          "description": "Vertical wind load for the overturning check.",
+          "unit": "kN/m",
+          "symbol": "WS_v",
+          "symbol_latex": "\\mathrm{WS}_{v}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_wind_speed",
+          "description": "Design wind speed at the height of the bridge.",
+          "unit": "km/h",
+          "symbol": "V_DZ",
+          "symbol_latex": "V_{\\mathrm{DZ}}"
+        },
+        {
+          "name": "calculated_load",
+          "description": "Wind load without the minimum.",
+          "unit": "kN/m",
+          "symbol": "WS_c",
+          "symbol_latex": "\\mathrm{WS}_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Z > 9.14 m: V_DZ = 2.5·V_o·(V_30/V_B)·ln(Z/Z_o), otherwise V_DZ = V_30",
+          "latex": "\\begin{aligned} &Z > 9.14\\ \\text{m: } V_{DZ} = 2.5 V_o \\frac{V_{30}}{V_B} \\ln \\frac{Z}{Z_o}, \\\\ &\\text{otherwise } V_{DZ} = V_{30} \\end{aligned}"
+        },
+        {
+          "text": "V_B = 160.9 km/h (100 mph)",
+          "latex": "V_B = 160.9\\ \\text{km/h (100 mph)}"
+        },
+        {
+          "text": "P_D = P_B·(V_DZ/V_B)²",
+          "latex": "P_D = P_B \\left( \\frac{V_{DZ}}{V_B} \\right)^2"
+        },
+        {
+          "text": "WS = P_D·h_exp ≥ 4.38 kN/m (0.3 kip/ft)",
+          "latex": "WS = P_D h_{exp} \\ge 4.38\\ \\text{kN/m (0.3 kip/ft)}"
+        },
+        {
+          "text": "WL = 1.46 kN/m (0.1 kip/ft)",
+          "latex": "WL = 1.46\\ \\text{kN/m (0.1 kip/ft)}"
+        },
+        {
+          "text": "WS_v = 0.958 kPa·w (0.020 kip/ft²)",
+          "latex": "WS_v = 0.958\\ \\text{kPa} \\cdot w \\ \\text{(0.020 kip/ft}^2\\text{)}"
+        }
+      ],
+      "assumptions": [
+        "The wind blows at right angles to the bridge.",
+        "The pressure is the same over the exposed height.",
+        "The default terrain is open country."
+      ],
+      "limitations": [
+        "Skewed wind and the values of other terrains are not included.",
+        "Later editions of AASHTO LRFD use another wind model with 3-second gust speeds.",
+        "Load factors are not applied.",
+        "The handbook follows the 2014 edition of AASHTO LRFD. Check the edition that your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "FHWA-HIF-16-002 Vol. 20, Steel Bridge Design Handbook, Design Example 1: Three-Span Straight I-Girder Bridge (2015)",
+          "license_status": "public_domain",
+          "publisher": "US Federal Highway Administration",
+          "section": "6.3 (pages 21 to 23)",
+          "url": "https://rosap.ntl.bts.gov/view/dot/42904",
+          "note": "Read on 2026-12-23 from the copy in the US national transportation library. The example gives 103.0 mph, 0.053 kip/ft² and 0.55 kip/ft."
+        }
+      ],
+      "related": [
+        "mechanical/G-7614",
+        "mechanical/G-7181",
+        "mechanical/G-7613"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7619.yaml"
+      },
+      "name_zh": "桥梁上部结构风荷载：设计风速与风压（AASHTO LRFD 2014）",
+      "keywords": [
+        "bridge superstructure wind pressure AASHTO",
+        "design wind velocity V_DZ friction length",
+        "wind on live load WL 0.1 klf",
+        "horizontal wind pressure girder bridge P_D",
+        "桥梁 上部结构 风荷载 AASHTO",
+        "钢桥 设计风压 P_D 设计风速",
+        "桥面 车辆 风荷载 竖向风"
+      ],
+      "group": "steel-systems",
+      "slug": "g-7619-bridge-wind-pressure",
+      "guidance": "Use this for the wind on the finished bridge under the 2014 rules. For the bare steel before the deck is cast, put the pressure into mechanical/G-7614.",
+      "updated": "2026-12-23T03:59:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 522,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/522"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7619-V1"
     },
     {
       "id": "mechanical/G-8001",

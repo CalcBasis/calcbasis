@@ -10695,4 +10695,51 @@ STEEL = {
             r"f_c \le 0.6 f'_c",
         ],
     },
+    "mechanical/G-7617": {
+        "group": "steel-systems",
+        "slug": "g-7617-bridge-centrifugal-force",
+        "featured_case": "G-7617-V1",
+        "guidance": (
+            "Use this for bridges in a curve. Put the wheel factors into the grid model, or use the outer factor in the lever rule. The moments from curvature itself come from mechanical/G-7615."
+        ),
+        "formulas_latex": [
+            r"C = \frac{f v^2}{g R}, \quad f = \frac{4}{3}, \quad \text{for fatigue } f = 1",
+            r"F_o = 2 \left( 0.5 - \frac{h}{s} e + \frac{C h}{s} \right)",
+            r"F_i = 2 - F_o",
+            r"CF = C W",
+        ],
+    },
+    "mechanical/G-7618": {
+        "group": "steel-plates",
+        "slug": "g-7618-tub-pier-diaphragm",
+        "featured_case": "G-7618-V1",
+        "guidance": (
+            "Use this at the piers and abutments of tub girders. Take the shear buckling ratio from mechanical/G-7182 and check the bearing stiffeners with mechanical/G-7187."
+        ),
+        "formulas_latex": [
+            r"q_i = \frac{T_i}{2 A_{oi}}, \quad i = 1 \ \text{(steel tub)},\ 2 \ \text{(composite)}",
+            r"V_b = \sum (V_i - q_i D)",
+            r"f_v = \frac{\sum q_i}{t_w} + \frac{V_b}{D t_w}",
+            r"M_d = V_b a, \quad \sigma_y = \frac{M_d c}{I}",
+            r"\sigma_1, \sigma_2 = \frac{\sigma_y}{2} \pm \sqrt{\left( \frac{\sigma_y}{2} \right)^2 + f_v^2}",
+            r"\begin{aligned} \sigma_c &= \sqrt{\sigma_1^2 - \sigma_1 \sigma_2 + \sigma_2^2} \\ &= \sqrt{\sigma_y^2 + 3 f_v^2} \le F_y \end{aligned}",
+            r"V_b \le \phi_v V_n = \phi_v C \cdot 0.58 F_y D t_w",
+        ],
+    },
+    "mechanical/G-7619": {
+        "group": "steel-systems",
+        "slug": "g-7619-bridge-wind-pressure",
+        "featured_case": "G-7619-V1",
+        "guidance": (
+            "Use this for the wind on the finished bridge under the 2014 rules. For the bare steel before the deck is cast, put the pressure into mechanical/G-7614."
+        ),
+        "formulas_latex": [
+            r"\begin{aligned} &Z > 9.14\ \text{m: } V_{DZ} = 2.5 V_o \frac{V_{30}}{V_B} \ln \frac{Z}{Z_o}, \\ &\text{otherwise } V_{DZ} = V_{30} \end{aligned}",
+            r"V_B = 160.9\ \text{km/h (100 mph)}",
+            r"P_D = P_B \left( \frac{V_{DZ}}{V_B} \right)^2",
+            r"WS = P_D h_{exp} \ge 4.38\ \text{kN/m (0.3 kip/ft)}",
+            r"WL = 1.46\ \text{kN/m (0.1 kip/ft)}",
+            r"WS_v = 0.958\ \text{kPa} \cdot w \ \text{(0.020 kip/ft}^2\text{)}",
+        ],
+    },
 }
