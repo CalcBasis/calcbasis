@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **3,001** in total: 2,586 open source, 415 closed source in the hosted service |
-| **Verification cases** | **17,254**: 1,413 from published literature, 7,399 hand calculations, 780 cross-checks, 3,315 boundary and 4,347 reject cases |
+| **Calculations** | **3,020** in total: 2,605 open source, 415 closed source in the hosted service |
+| **Verification cases** | **17,377**: 1,419 from published literature, 7,453 hand calculations, 791 cross-checks, 3,334 boundary and 4,380 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -271,13 +271,13 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 </details>
 
 <details>
-<summary><b>🪟 Aluminium structures</b> · 132 open, more being added</summary>
+<summary><b>🪟 Aluminium structures</b> · 151 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 13 |
+| [Aluminium: strength, limits and heat-affected zones](https://calcbasis.com/calculations/mechanical/aluminium-basis/) | 16 |
 | [Aluminium: local buckling of plates](https://calcbasis.com/calculations/mechanical/aluminium-plates/) | 11 |
 | [Aluminium: tension and compression members](https://calcbasis.com/calculations/mechanical/aluminium-members/) | 19 |
 | [Aluminium: beams](https://calcbasis.com/calculations/mechanical/aluminium-beams/) | 17 |
@@ -286,7 +286,9 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 | [Aluminium: bolts, rivets and welds](https://calcbasis.com/calculations/mechanical/aluminium-joints/) | 20 |
 | [Aluminium: fatigue](https://calcbasis.com/calculations/mechanical/aluminium-fatigue/) | 12 |
 | [Aluminium: fire](https://calcbasis.com/calculations/mechanical/aluminium-fire/) | 9 |
-| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 7 |
+| [Aluminium: roof and wall panels](https://calcbasis.com/calculations/mechanical/aluminium-panels/) | 15 |
+| [Aluminium: shells and tanks](https://calcbasis.com/calculations/mechanical/aluminium-shells/) | 4 |
+| [Aluminium: curtain walls and railings](https://calcbasis.com/calculations/mechanical/aluminium-facades/) | 4 |
 
 Design strengths, deflection and slenderness limits, strength and width of the heat-affected zone, width-to-thickness
 limits, effective thickness of slender and of welded plates, tension members, columns with one or two axes of symmetry,
@@ -294,7 +296,7 @@ bending and shear strength, elastic critical moment and lateral buckling, bolts 
 and fillet welds and the metal beside them, plates with ribs, section properties after welding, buckling lengths in trusses,
 frames and domes, second-order effects, beam-columns, high-strength bolts, hole spacing, anodic coatings, and roof panels
 with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section classes, heat-affected zones, tension, buckling,
-bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
+bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, sheeting, shells, curtain walls, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
 sheeting (EN 1999-1-4).
 
 </details>
@@ -634,7 +636,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 2,586 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 2,605 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a

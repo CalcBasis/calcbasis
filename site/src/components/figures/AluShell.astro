@@ -1,0 +1,22 @@
+---
+/** Standing cylinder. Slots: r (radius), t (wall), l (length), sx (stress along the axis), q (pressure from outside), tau (shear). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="A standing thin cylinder with its radius, wall thickness and height marked. Arrows show compression from above, pressure from outside and shear in the wall.">
+  <Defs />
+  <path d="M150 64 V222 A80 26 0 0 0 310 222 V64" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <ellipse cx="230" cy="64" rx="80" ry="26" fill="#ffffff" stroke="#14232b" stroke-width="4" />
+  <path d="M150 222 A80 26 0 0 1 310 222" fill="none" stroke="#14232b" stroke-width="1" stroke-dasharray="5 4" />
+  {l.sx && <><line x1="160" y1="14" x2="160" y2="46" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="300" y1="14" x2="300" y2="46" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /></>}
+  {l.q && <><line x1="100" y1="110" x2="144" y2="110" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="100" y1="150" x2="144" y2="150" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="100" y1="190" x2="144" y2="190" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /></>}
+  {l.tau && <><line x1="200" y1="130" x2="256" y2="130" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="256" y1="170" x2="200" y2="170" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /></>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="230" y1="64" x2="304" y2="64" marker-end="url(#ah)" /><path d="M318 64 H360 M318 222 H360" /><line x1="352" y1="66" x2="352" y2="220" marker-start="url(#ah)" marker-end="url(#ah)" />
+    {l.t && <><line x1="350" y1="36" x2="314" y2="56" marker-end="url(#ah)" /></>}
+  </g>
+  <g class="sym"><Sym s={l.r} x={262} y={59} anchor="middle" /><Sym s={l.l} x={360} y={148} /><Sym s={l.t} x={356} y={34} /></g>
+  <g class="sym load"><Sym s={l.sx} x={146} y={28} anchor="end" /><Sym s={l.q} x={94} y={154} anchor="end" /><Sym s={l.tau} x={228} y={120} anchor="middle" /></g>
+</svg>

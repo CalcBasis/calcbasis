@@ -1,0 +1,201 @@
+calculation: mechanical/A-9010
+cases:
+- id: A-9010-V1
+  title: Sheet of 40 m fixed in the middle
+  kind: hand_calculation
+  source: '60 K up and 40 K down on 20 m: 27.6 and 18.4 mm.'
+  inputs:
+    sheet_length:
+      value: 40.0
+      unit: m
+    fixed_point:
+      value: 20.0
+      unit: m
+    highest_temperature:
+      value: 80.0
+      unit: degC
+    lowest_temperature:
+      value: -20.0
+      unit: degC
+    fixing_temperature:
+      value: 20.0
+      unit: degC
+    clip_travel:
+      value: 35.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      eaves_expansion:
+        value: 27.6
+        unit: mm
+        rel_tol: 1.0e-06
+      eaves_contraction:
+        value: 18.4
+        unit: mm
+        rel_tol: 1.0e-06
+      total_movement:
+        value: 46.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.788571429
+        unit: '1'
+        rel_tol: 1.0e-06
+      longest_run:
+        value: 25362.3188
+        unit: mm
+        rel_tol: 1.0e-06
+      locked_stress:
+        value: 96.6
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-9010-V2
+  title: The same fixed at the ridge
+  kind: hand_calculation
+  source: All of the movement goes to the eaves.
+  inputs:
+    sheet_length:
+      value: 40.0
+      unit: m
+    fixed_point:
+      value: 40.0
+      unit: m
+    highest_temperature:
+      value: 80.0
+      unit: degC
+    lowest_temperature:
+      value: -20.0
+      unit: degC
+    fixing_temperature:
+      value: 20.0
+      unit: degC
+    clip_travel:
+      value: 35.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      eaves_expansion:
+        value: 55.2
+        unit: mm
+        rel_tol: 1.0e-06
+      ridge_expansion:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      total_movement:
+        value: 92.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9010-V3
+  title: Steel structure that moves the other way
+  kind: hand_calculation
+  source: '0.012 mm/m·K · 10 K more: (1.38 + 0.12) mm/m on 20 m.'
+  inputs:
+    sheet_length:
+      value: 40.0
+      unit: m
+    fixed_point:
+      value: 20.0
+      unit: m
+    highest_temperature:
+      value: 80.0
+      unit: degC
+    lowest_temperature:
+      value: -20.0
+      unit: degC
+    fixing_temperature:
+      value: 20.0
+      unit: degC
+    substructure_expansion:
+      value: 1.2e-05
+      unit: 1/K
+    substructure_range:
+      value: 10.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      eaves_expansion:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ridge_contraction:
+        value: 20.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9010-B1
+  title: Fixed at the hottest temperature
+  kind: boundary
+  source: The sheet can only shrink.
+  inputs:
+    sheet_length:
+      value: 40.0
+      unit: m
+    fixed_point:
+      value: 20.0
+      unit: m
+    highest_temperature:
+      value: 80.0
+      unit: degC
+    lowest_temperature:
+      value: -20.0
+      unit: degC
+    fixing_temperature:
+      value: 80.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      eaves_expansion:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      eaves_contraction:
+        value: 46.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9010-R1
+  title: Fixed point beyond the sheet
+  kind: reject
+  source: 50 m on a sheet of 40 m.
+  inputs:
+    sheet_length:
+      value: 40.0
+      unit: m
+    fixed_point:
+      value: 50.0
+      unit: m
+    highest_temperature:
+      value: 80.0
+      unit: degC
+    lowest_temperature:
+      value: -20.0
+      unit: degC
+    fixing_temperature:
+      value: 20.0
+      unit: degC
+  expect_error: invalid_value
+- id: A-9010-R2
+  title: Temperature at fixing outside the range
+  kind: reject
+  source: 90 °C.
+  inputs:
+    sheet_length:
+      value: 40.0
+      unit: m
+    fixed_point:
+      value: 20.0
+      unit: m
+    highest_temperature:
+      value: 80.0
+      unit: degC
+    lowest_temperature:
+      value: -20.0
+      unit: degC
+    fixing_temperature:
+      value: 90.0
+      unit: degC
+  expect_error: invalid_value

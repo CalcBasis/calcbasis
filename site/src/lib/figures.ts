@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb' | 'alu-haz' | 'alu-plates' | 'alu-plate-stress' | 'alu-channel' | 'alu-load-height' | 'alu-weld-section' | 'alu-ribs' | 'alu-truss-lengths' | 'alu-panel' | 'alu-clip' | 'alu-curve' | 'alu-web-load' | 'alu-sn' | 'alu-hot-strength' | 'alu-fire-heating' | 'alu-fire-section' | 'alu-sheet-screw' | 'alu-stagger' | 'alu-built-up' | 'alu-shear-lag' | 'alu-girder' | 'alu-rib-plate' | 'alu-pin' | 'alu-shell' | 'alu-mullion' | 'alu-transom' | 'alu-spans' | 'alu-railing' | 'alu-roof-move' | 'alu-folded-flange'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'crane-spectrum' | 'crane-skew' | 'crane-buffer' | 'crane-hook-wind' | 'crane-wind-girders' | 'crane-tower' | 'crane-box' | 'crane-deflection' | 'crane-wheel-loads' | 'crane-outriggers' | 'crane-pad' | 'crane-tipping' | 'crane-mobile' | 'crane-drift' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-bottom-plates' | 'tank-rolling-ladder' | 'tank-strap' | 'tank-dike' | 'tank-gap' | 'tank-horizontal' | 'tank-buried' | 'tank-small-vertical' | 'tank-sphere' | 'tank-proportions' | 'tank-hot-corner' | 'tank-bleeder' | 'tank-cold' | 'silo-hopper' | 'tank-plates' | 'tank-volume' | 'tank-roof-loads' | 'tank-ringwall' | 'tank-level-survey' | 'tank-footing' | 'tank-walkway' | 'silo-pressure' | 'tank-alarms' | 'tank-holding-time' | 'tank-nozzle-move' | 'tank-water-test' | 'tank-rafter-load' | 'tank-girder-ring' | 'tank-roof-column' | 'tank-wall-panel' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
@@ -410,10 +410,65 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { t1: 't_1', t2: 't_2', H: 'H', Ls: 'L_s' },
     caption: 'On the left the clip seen along the seam, on the right from the side.',
   },
+  'mechanical/A-9010': {
+    figure: 'alu-roof-move', title: 'Roof sheet with one fixed point',
+    labels: { L: 'L', xf: 'x_f', de: 'Δ_e1', dr: 'Δ_r1' },
+    caption: 'The black support holds the sheet. All other clips let it slide, so both ends move away from the fixed point when it gets warm.',
+  },
+  'mechanical/A-9101': {
+    figure: 'alu-folded-flange', title: 'Flange with a folded stiffener',
+    labels: { bp: 'b_p', bs: 'b_s', t: 't' },
+    caption: 'The flat strips beside the fold buckle first. The fold holds them until it bows itself.',
+  },
+  'mechanical/A-9103': {
+    figure: 'alu-panel', title: 'Web of the sheeting',
+    labels: { theta: 'φ', t: 't' },
+    caption: 'Each sloping web carries its share of the shear force.',
+  },
+  'mechanical/A-9104': {
+    figure: 'alu-panel', title: 'Webs over a support',
+    labels: { theta: 'φ', t: 't' },
+    caption: 'The support presses on the corners of the sheet. Every web takes its share.',
+  },
   'mechanical/A-9107': {
     figure: 'alu-sheet-screw', title: 'Screw through the sheet',
     labels: { Ft: 'F_t,Ed', Fv: 'F_v,Ed', t: 't', ts: 't_s', dw: 'd_w', d: 'd' },
     caption: 'Wind suction lifts the sheet. It can tear over the washer, or the screw can come out of the support.',
+  },
+  'mechanical/A-9201': {
+    figure: 'alu-shell', title: 'Cylinder pressed along its axis',
+    labels: { r: 'r', t: 't', l: 'l', sx: 'σ_x,Ed' },
+    caption: 'The wall folds into small diamonds. Dents from fabrication make this happen earlier.',
+  },
+  'mechanical/A-9202': {
+    figure: 'alu-shell', title: 'Cylinder under pressure from outside',
+    labels: { r: 'r', t: 't', l: 'l', q: 'q_s' },
+    caption: 'The wall buckles into long upright waves between the rings.',
+  },
+  'mechanical/A-9203': {
+    figure: 'alu-shell', title: 'Cylinder with three stresses',
+    labels: { r: 'r', t: 't', l: 'l', sx: 'σ_x,Ed', q: 'σ_θ,Ed', tau: 'τ_Ed' },
+    caption: 'Compression, pressure from outside and shear can act at the same place.',
+  },
+  'mechanical/A-9401': {
+    figure: 'alu-mullion', title: 'Mullion between two floors',
+    labels: { l: 'l', q: 'q_k', N: 'N' },
+    caption: 'The wind bends the mullion. Its weight pulls when it hangs from the upper bracket.',
+  },
+  'mechanical/A-9402': {
+    figure: 'alu-transom', title: 'Transom below a pane of glass',
+    labels: { l: 'l', g: 'g_k', w: 'w_k' },
+    caption: 'The glass weighs on the transom while the wind pushes it sideways.',
+  },
+  'mechanical/A-9406': {
+    figure: 'alu-spans', title: 'Mullion over two spans, drawn lying down',
+    labels: { q: 'q', l: 'l_i', Ms: 'M_s', Mf: 'M_f' },
+    caption: 'The moment is largest over the inner bracket.',
+  },
+  'mechanical/A-9603': {
+    figure: 'alu-railing', title: 'Posts and handrail',
+    labels: { a: 'a', h: 'h', q: 'q_h', M: 'M_p' },
+    caption: 'Each post takes the push on one bay and bends most at its base.',
   },
   'mechanical/D-1001': {
     figure: 'humidity-chart', title: 'State of humid air',
