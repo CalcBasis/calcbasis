@@ -1,0 +1,330 @@
+calculation: mechanical/G-7647
+cases:
+- id: G-7647-V1
+  title: 'Manual example: welds of the top flange'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.6.4.3.7.2.1: 5.02 kip/in of shear flow, 0.11 in of weld needed, 5/16 in least
+    size.'
+  inputs:
+    weld_size: 0.3125 in
+    weld_count: 2
+    electrode_strength: 70 ksi
+    thicker_part: 1 in
+    thinner_part: 0.5 in
+    base_strength: 70 ksi
+    stages:
+    - shear: 108.75 kip
+      first_moment: 626 in^3
+      inertia: 62658 in^4
+    - shear: 16.25 kip
+      first_moment: 1627 in^3
+      inertia: 122232 in^4
+    - shear: 19.5 kip
+      first_moment: 1627 in^3
+      inertia: 122232 in^4
+    - shear: 243.25 kip
+      first_moment: 2366 in^3
+      inertia: 166612 in^4
+  expect:
+    no_warnings: true
+    results:
+      weld_resistance:
+        value: 1300.05
+        unit: N/mm
+        rel_tol: 1.0e-05
+      size_for_load:
+        value: 2.68201
+        unit: mm
+        rel_tol: 1.0e-05
+      least_size:
+        value: 7.9375
+        unit: mm
+        rel_tol: 1.0e-05
+      total_shear_flow:
+        value: 878.552
+        unit: N/mm
+        rel_tol: 1.0e-05
+      flow_ratio:
+        value: 0.337891
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 2844.06
+        unit: N/mm
+        rel_tol: 1.0e-05
+      weld_stress_resistance:
+        value: 231.664
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7647-V2
+  title: 'Manual example: welds of the bottom flange'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.6.4.3.7.2.1: 3.86 kip/in of shear flow.'
+  inputs:
+    weld_size: 0.3125 in
+    weld_count: 2
+    electrode_strength: 70 ksi
+    thicker_part: 1.375 in
+    thinner_part: 0.5 in
+    base_strength: 70 ksi
+    stages:
+    - shear: 108.75 kip
+      first_moment: 769 in^3
+      inertia: 62658 in^4
+    - shear: 16.25 kip
+      first_moment: 1187 in^3
+      inertia: 122232 in^4
+    - shear: 19.5 kip
+      first_moment: 1187 in^3
+      inertia: 122232 in^4
+    - shear: 243.25 kip
+      first_moment: 1496 in^3
+      inertia: 166612 in^4
+  expect:
+    no_warnings: true
+    results:
+      weld_resistance:
+        value: 1300.05
+        unit: N/mm
+        rel_tol: 1.0e-05
+      size_for_load:
+        value: 2.06683
+        unit: mm
+        rel_tol: 1.0e-05
+      least_size:
+        value: 7.9375
+        unit: mm
+        rel_tol: 1.0e-05
+      total_shear_flow:
+        value: 677.038
+        unit: N/mm
+        rel_tol: 1.0e-05
+      flow_ratio:
+        value: 0.260388
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 2844.06
+        unit: N/mm
+        rel_tol: 1.0e-05
+      weld_stress_resistance:
+        value: 231.664
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7647-V3
+  title: 'Manual example: bearing stiffener welds'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 6.6.4.3.7.2.1: 5.95 kip/in per weld, 16.2 kip/in for the base metal, 1,523 kip
+    for four welds of 64 in against 388 kip. The manual rounds the throat.'
+  inputs:
+    weld_size: 0.25 in
+    weld_count: 4
+    electrode_strength: 70 ksi
+    thicker_part: 0.625 in
+    thinner_part: 0.5 in
+    base_strength: 70 ksi
+    weld_length: 64 in
+    force: 388 kip
+  expect:
+    no_warnings: true
+    results:
+      weld_resistance:
+        value: 1040.04
+        unit: N/mm
+        rel_tol: 1.0e-05
+      size_for_load:
+        value: 1.62057
+        unit: mm
+        rel_tol: 1.0e-05
+      least_size:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-05
+      group_resistance:
+        value: 6762.78
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.255207
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 2844.06
+        unit: N/mm
+        rel_tol: 1.0e-05
+      weld_stress_resistance:
+        value: 231.664
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7647-V4
+  title: Lap weld along an edge
+  kind: hand_calculation
+  source: Largest size with a shear flow added by hand and a force.
+  inputs:
+    weld_size: 0.3125 in
+    weld_count: 2
+    electrode_strength: 80 ksi
+    thicker_part: 0.75 in
+    thinner_part: 0.375 in
+    base_strength: 65 ksi
+    edge_weld: 'yes'
+    shear_flow: 2.5 kip/in
+    weld_length: 10 in
+    force: 90 kip
+  expect:
+    no_warnings: true
+    results:
+      weld_resistance:
+        value: 1485.78
+        unit: N/mm
+        rel_tol: 1.0e-05
+      size_for_load:
+        value: 4.21013
+        unit: mm
+        rel_tol: 1.0e-05
+      least_size:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-05
+      largest_size:
+        value: 7.9375
+        unit: mm
+        rel_tol: 1.0e-05
+      total_shear_flow:
+        value: 437.817
+        unit: N/mm
+        rel_tol: 1.0e-05
+      flow_ratio:
+        value: 0.147336
+        unit: '1'
+        rel_tol: 1.0e-05
+      group_resistance:
+        value: 754.774
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.53041
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 1980.68
+        unit: N/mm
+        rel_tol: 1.0e-05
+      weld_stress_resistance:
+        value: 264.759
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7647-V5
+  title: Thicker part of exactly 3/4 in
+  kind: boundary
+  source: The least size is still 1/4 in.
+  inputs:
+    weld_size: 0.25 in
+    weld_count: 2
+    electrode_strength: 70 ksi
+    thicker_part: 0.75 in
+    thinner_part: 0.5 in
+    base_strength: 70 ksi
+  expect:
+    no_warnings: true
+    results:
+      weld_resistance:
+        value: 1040.04
+        unit: N/mm
+        rel_tol: 1.0e-05
+      least_size:
+        value: 6.35
+        unit: mm
+        rel_tol: 1.0e-05
+      least_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 2844.06
+        unit: N/mm
+        rel_tol: 1.0e-05
+      weld_stress_resistance:
+        value: 231.664
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7647-V6
+  title: Weld too small, short and overstressed
+  kind: boundary
+  source: Warnings weld_too_small, weld_too_short and overstressed.
+  inputs:
+    weld_size: 0.1875 in
+    weld_count: 2
+    electrode_strength: 70 ksi
+    thicker_part: 1 in
+    thinner_part: 0.5 in
+    base_strength: 70 ksi
+    weld_length: 1.25 in
+    force: 20 kip
+  expect:
+    warnings:
+    - overstressed
+    - weld_too_short
+    - weld_too_small
+    results:
+      weld_resistance:
+        value: 780.032
+        unit: N/mm
+        rel_tol: 1.0e-05
+      size_for_load:
+        value: 8.55392
+        unit: mm
+        rel_tol: 1.0e-05
+      least_size:
+        value: 7.9375
+        unit: mm
+        rel_tol: 1.0e-05
+      group_resistance:
+        value: 49.5321
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 1.7961
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_length:
+        value: 38.1
+        unit: mm
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 2844.06
+        unit: N/mm
+        rel_tol: 1.0e-05
+      weld_stress_resistance:
+        value: 231.664
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7647-V7
+  title: Force without a length
+  kind: reject
+  source: The length of the weld is needed.
+  inputs:
+    weld_size: 0.25 in
+    weld_count: 2
+    electrode_strength: 70 ksi
+    thicker_part: 0.75 in
+    thinner_part: 0.5 in
+    base_strength: 70 ksi
+    force: 50 kN
+  expect_error: missing_input

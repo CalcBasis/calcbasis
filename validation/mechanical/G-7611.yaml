@@ -1,0 +1,608 @@
+calculation: mechanical/G-7611
+cases:
+- id: G-7611-V1
+  title: Design example 1, positive bending
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20, section 7.2: 0.528, 0.807, 1.082, 0.950, 0.950, fatigue 0.440, 0.750, 0.700
+    and deflection 0.638 lanes.'
+  inputs:
+    girder_spacing: 12 ft
+    span: 140 ft
+    deck_thickness: 9 in
+    girders: 4
+    curb_distance: 2 ft
+    steel_inertia: 62658 in^4
+    steel_area: 75.25 in^2
+    deck_eccentricity: 46.63 in
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.806905
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 1.08245
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.439875
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.6375
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.52785
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.806905
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.98978
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 1.03985
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_parameter:
+        value: 75347300.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7611-V2
+  title: Design example 1, negative bending
+  kind: published
+  source: 'FHWA-HIF-16-002 Vol. 20, section 7.2: 0.524 and 0.809 lanes, fatigue 0.437, with L = 157.5 ft.'
+  inputs:
+    girder_spacing: 12 ft
+    span: 157.5 ft
+    deck_thickness: 9 in
+    girders: 4
+    curb_distance: 2 ft
+    steel_inertia: 111027 in^4
+    steel_area: 114.8 in^2
+    deck_eccentricity: 43.74 in
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.808809
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 1.08245
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.436312
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.6375
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.523575
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.808809
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.98978
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 1.0674
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_parameter:
+        value: 110105000.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7611-V3
+  title: First design without the stiffness term
+  kind: hand_calculation
+  source: K_g/(12·L·t_s³) = 1.
+  inputs:
+    girder_spacing: 10 ft
+    span: 100 ft
+    deck_thickness: 8 in
+    girders: 4
+    curb_distance: 1.5 ft
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.725678
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.83
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 0.951701
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.83
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.415063
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.633333
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.498075
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.725678
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.83
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.934835
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7611-V4
+  title: Narrow roadway with two lanes
+  kind: hand_calculation
+  source: 'w = 3·6 + 2·1.5 = 21 ft: two lanes of 10.5 ft each.'
+  inputs:
+    girder_spacing: 6 ft
+    span: 80 ft
+    deck_thickness: 8 in
+    girders: 4
+    curb_distance: 1.5 ft
+    steel_inertia: 20000 in^4
+    steel_area: 50 in^2
+    deck_eccentricity: 28 in
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.52546
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.63
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 0.670612
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.63
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.321978
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.525
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.386373
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.52546
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.458333
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.63
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.934835
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 0.996293
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_parameter:
+        value: 19712700.0
+        unit: cm^4
+        rel_tol: 1.0e-05
+- id: G-7611-V5
+  title: One lane
+  kind: hand_calculation
+  source: w = 3·5 + 2·1 = 17 ft holds one lane. The lever rule has only one wheel on the beam side.
+  inputs:
+    girder_spacing: 5 ft
+    span: 60 ft
+    deck_thickness: 7.5 in
+    girders: 4
+    curb_distance: 1 ft
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.374328
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.552
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 0.56
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.552
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.31194
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.46
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.466667
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.374328
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.488915
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.552
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.87989
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7611-V6
+  title: Girder outside the curb
+  kind: hand_calculation
+  source: 'd_e = −0.5 ft: the lever rule arms are 7.5 and 1.5 ft of 10 ft.'
+  inputs:
+    girder_spacing: 10 ft
+    span: 120 ft
+    deck_thickness: 8.5 in
+    girders: 4
+    curb_distance: -0.5 ft
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.702378
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.71
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 0.951701
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.71
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.395631
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.535
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.633333
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.474758
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.702378
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.71
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.715055
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7611-V7
+  title: Longest span of the formulas
+  kind: boundary
+  source: L = 240 ft is the limit.
+  inputs:
+    girder_spacing: 12 ft
+    span: 240 ft
+    deck_thickness: 9 in
+    girders: 4
+    curb_distance: 2 ft
+  expect:
+    no_warnings: true
+    results:
+      interior_moment:
+        value: 0.706929
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_moment:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear:
+        value: 1.08245
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_shear:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_moment_fatigue:
+        value: 0.368956
+        unit: '1'
+        rel_tol: 1.0e-05
+      exterior_fatigue:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      interior_shear_fatigue:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 0.6375
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_lanes:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      one_lane_moment:
+        value: 0.442747
+        unit: '1'
+        rel_tol: 1.0e-05
+      two_lane_moment:
+        value: 0.706929
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_rule:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_section:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_correction:
+        value: 0.98978
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_correction:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_term:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7611-V8
+  title: Girder spacing too wide
+  kind: reject
+  source: S = 17 ft is above 16 ft.
+  inputs:
+    girder_spacing: 17 ft
+    span: 140 ft
+    deck_thickness: 9 in
+    girders: 4
+    curb_distance: 2 ft
+  expect_error: out_of_scope
+- id: G-7611-V9
+  title: Four lanes
+  kind: reject
+  source: w = 5·10 + 2·3 = 56 ft holds 4 lanes.
+  inputs:
+    girder_spacing: 10 ft
+    span: 140 ft
+    deck_thickness: 9 in
+    girders: 6
+    curb_distance: 3 ft
+  expect_error: out_of_scope
+- id: G-7611-V10
+  title: Incomplete girder data
+  kind: reject
+  source: steel_area and deck_eccentricity are missing.
+  inputs:
+    girder_spacing: 12 ft
+    span: 140 ft
+    deck_thickness: 9 in
+    girders: 4
+    curb_distance: 2 ft
+    steel_inertia: 62658 in^4
+  expect_error: missing_input
+- id: G-7611-V11
+  title: Overhang too long
+  kind: reject
+  source: d_e = 6 ft is above 5.5 ft.
+  inputs:
+    girder_spacing: 12 ft
+    span: 140 ft
+    deck_thickness: 9 in
+    girders: 4
+    curb_distance: 6 ft
+  expect_error: out_of_scope

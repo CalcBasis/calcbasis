@@ -1,0 +1,287 @@
+calculation: mechanical/G-7651
+cases:
+- id: G-7651-V1
+  title: End span of 140 ft with a 69 in web
+  kind: hand_calculation
+  source: 'Plates of the example girder in the manual: 1/2 in web, flanges 1 × 16 in and 1 3/8 × 18 in. Pieces of
+    100 ft.'
+  inputs:
+    span: 140 ft
+    position: end
+    curved: 'no'
+    tension_yield: 50 ksi
+    web_depth: 69 in
+    piece_length: 100 ft
+    web_thickness: 0.5 in
+    compression_width: 16 in
+    compression_thickness: 1 in
+    tension_width: 18 in
+    tension_thickness: 1.375 in
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 1152.14
+        unit: mm
+        rel_tol: 1.0e-05
+      least_overall_depth:
+        value: 1365.5
+        unit: mm
+        rel_tol: 1.0e-05
+      least_web_thickness:
+        value: 11.684
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_width:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-05
+      least_compression_width:
+        value: 358.588
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_thickness:
+        value: 19.05
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 0.657391
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 0.882353
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.510787
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_along_web:
+        value: 1752.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7651-V2
+  title: Curved interior span with a 70 ksi bottom flange
+  kind: hand_calculation
+  source: The least depth grows with the root of the yield strength.
+  inputs:
+    span: 210 ft
+    position: interior
+    curved: 'yes'
+    tension_yield: 70 ksi
+    web_depth: 84 in
+    web_thickness: 0.5625 in
+    compression_width: 20 in
+    compression_thickness: 1 in
+    tension_width: 21 in
+    tension_thickness: 1.5 in
+  expect:
+    warnings:
+    - shallow_girder
+    results:
+      least_depth:
+        value: 2423.53
+        unit: mm
+        rel_tol: 1.0e-05
+      least_web_thickness:
+        value: 14.224
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_width:
+        value: 355.6
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_thickness:
+        value: 19.05
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 1.13589
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.995556
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.575892
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_along_web:
+        value: 2133.6
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7651-V3
+  title: Simple span, sizes from the least depth
+  kind: hand_calculation
+  source: No plates chosen yet.
+  inputs:
+    span: 120 ft
+    position: simple
+    curved: 'no'
+    tension_yield: 50 ksi
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 1207.01
+        unit: mm
+        rel_tol: 1.0e-05
+      least_overall_depth:
+        value: 1463.04
+        unit: mm
+        rel_tol: 1.0e-05
+      least_web_thickness:
+        value: 8.04672
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_width:
+        value: 304.8
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_along_web:
+        value: 1207.01
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7651-V4
+  title: Tub girder with webs of 4 to 1
+  kind: boundary
+  source: The slope is at the limit, so there is no warning flat_web.
+  inputs:
+    span: 160 ft
+    position: end
+    curved: 'yes'
+    tension_yield: 50 ksi
+    web_slope: 4
+    web_depth: 78 in
+    web_thickness: 0.5625 in
+    compression_width: 16 in
+    compression_thickness: 1 in
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 1755.65
+        unit: mm
+        rel_tol: 1.0e-05
+      least_web_thickness:
+        value: 13.6145
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_width:
+        value: 340.362
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_thickness:
+        value: 19.05
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 0.886154
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.952896
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 0.837506
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_along_web:
+        value: 2042.17
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7651-V5
+  title: Slender web, narrow and thin flanges
+  kind: boundary
+  source: Warnings proportions, thin_web and shallow_girder. The web has a longitudinal stiffener.
+  inputs:
+    span: 300 ft
+    position: interior
+    curved: 'no'
+    tension_yield: 50 ksi
+    longitudinal_stiffener: 'yes'
+    web_depth: 96 in
+    web_thickness: 0.375 in
+    compression_width: 14 in
+    compression_thickness: 0.625 in
+    tension_width: 36 in
+    tension_thickness: 1 in
+  expect:
+    warnings:
+    - proportions
+    - shallow_girder
+    - thin_web
+    results:
+      least_depth:
+        value: 2468.88
+        unit: mm
+        rel_tol: 1.0e-05
+      least_overall_depth:
+        value: 2926.08
+        unit: mm
+        rel_tol: 1.0e-05
+      least_web_thickness:
+        value: 8.128
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_width:
+        value: 406.4
+        unit: mm
+        rel_tol: 1.0e-05
+      least_flange_thickness:
+        value: 19.05
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 1.0125
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 0.853333
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      inertia_ratio:
+        value: 0.0367584
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_along_web:
+        value: 2438.4
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7651-V6
+  title: Flange width without a thickness
+  kind: reject
+  source: Both sizes are needed.
+  inputs:
+    span: 120 ft
+    position: simple
+    curved: 'no'
+    tension_yield: 50 ksi
+    compression_width: 400 mm
+  expect_error: missing_input

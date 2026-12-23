@@ -23,11 +23,32 @@ _VOLUMES = {
         "FHWA-HIF-16-002 Vol. 18, Steel Bridge Design Handbook: Load Rating of Steel Bridges (2015)",
     ),
     "fatigue": (42898, "FHWA-HIF-16-002 Vol. 12, Steel Bridge Design Handbook: Design for Fatigue (2015)"),
+    "superstructures": (
+        43721,
+        "FHWA-NHI-15-047, Load and Resistance Factor Design (LRFD) for Highway Bridge Superstructures, Reference Manual (2015)",
+    ),
+    "orthotropic": (
+        41395,
+        "FHWA-IF-12-027, Manual for Design, Construction, and Maintenance of Orthotropic Steel Deck Bridges (2012)",
+    ),
+    "gusset_rating": (
+        49981,
+        "FHWA-IF-09-014, Load Rating Guidance and Examples for Bolted and Riveted Gusset Plates in Truss Bridges (2009)",
+    ),
     "bracing": (49752, "FHWA-IF-12-052 Vol. 13, Steel Bridge Design Handbook: Bracing System Design (2012)"),
     "splice": (49753, "FHWA-IF-12-052 Vol. 14, Steel Bridge Design Handbook: Splice Design (2012)"),
     "straight_tub": (
         42899,
         "FHWA-HIF-16-002 Vol. 24, Steel Bridge Design Handbook, Design Example 4: Straight Tub Girder Bridge (2015)",
+    ),
+    "analysis": (49747, "FHWA-IF-12-052 Vol. 8, Steel Bridge Design Handbook: Structural Analysis (2012)"),
+    "curved_i": (
+        42903,
+        "FHWA-HIF-16-002 Vol. 23, Steel Bridge Design Handbook, Design Example 3: Curved I-Girder Bridge (2015)",
+    ),
+    "fatigue_fracture": (
+        42864,
+        "FHWA-NHI-16-016, Design and Evaluation of Steel Bridges for Fatigue and Fracture, Reference Manual (2016)",
     ),
     "curved_tub": (
         42896,

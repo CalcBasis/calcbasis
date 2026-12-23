@@ -1,0 +1,230 @@
+calculation: mechanical/G-7621
+cases:
+- id: G-7621-V1
+  title: Ramp girder of 45 m on a radius of 200 m
+  kind: hand_calculation
+  source: The torque follows from moments about the chord, the moment from half the girder. The M/R torque agrees
+    within 1 %.
+  inputs:
+    radius: 200 m
+    arc_length: 45 m
+    line_load: 60 kN/m
+    bearing_spacing: 2.4 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 15268.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torque:
+        value: 1144.86
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 1350.0
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_bearing:
+        value: 1152.02
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bearing:
+        value: 197.976
+        unit: kN
+        rel_tol: 1.0e-05
+      straight_moment:
+        value: 15187.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      approximate_torque:
+        value: 1139.06
+        unit: kN*m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 12.8916
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7621-V2
+  title: Line load and a truck near the outer edge
+  kind: hand_calculation
+  source: Both eccentricities raise the torque.
+  inputs:
+    radius: 150 m
+    arc_length: 40 m
+    line_load: 80 kN/m
+    line_eccentricity: 0.1 m
+    point_load: 320 kN
+    point_eccentricity: 1.8 m
+    bearing_spacing: 3 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 19387.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torque:
+        value: 2098.87
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 1760.0
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_bearing:
+        value: 1579.62
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bearing:
+        value: 180.377
+        unit: kN
+        rel_tol: 1.0e-05
+      straight_moment:
+        value: 19200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      approximate_torque:
+        value: 2083.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 15.2789
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7621-V3
+  title: Tight curve on narrow bearings
+  kind: hand_calculation
+  source: 'R_v/2 − T/s is negative: the warning uplift is given.'
+  inputs:
+    radius: 50 m
+    arc_length: 35 m
+    line_load: 50 kN/m
+    line_eccentricity: 0.2 m
+    bearing_spacing: 1.5 m
+  expect:
+    warnings:
+    - uplift
+    results:
+      moment:
+        value: 8099.79
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torque:
+        value: 2061.08
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 875.0
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_bearing:
+        value: 1811.55
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bearing:
+        value: -936.551
+        unit: kN
+        rel_tol: 1.0e-05
+      straight_moment:
+        value: 7656.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      approximate_torque:
+        value: 1961.46
+        unit: kN*m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 40.107
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7621-V4
+  title: Very large radius
+  kind: boundary
+  source: The moment tends to q·L²/8.
+  inputs:
+    radius: 50000 m
+    arc_length: 30 m
+    line_load: 40 kN/m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 4500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torque:
+        value: 0.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      straight_moment:
+        value: 4500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      approximate_torque:
+        value: 0.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 0.0343775
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7621-V5
+  title: Load at mid-span on the inner side
+  kind: hand_calculation
+  source: An inward offset takes torque away.
+  inputs:
+    radius: 120 m
+    arc_length: 30 m
+    line_load: 0 kN/m
+    point_load: 500 kN
+    point_eccentricity: -0.5 m
+    bearing_spacing: 2 m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 3753.95
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torque:
+        value: 109.928
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-05
+      outer_bearing:
+        value: 179.964
+        unit: kN
+        rel_tol: 1.0e-05
+      inner_bearing:
+        value: 70.0362
+        unit: kN
+        rel_tol: 1.0e-05
+      straight_moment:
+        value: 3750.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      approximate_torque:
+        value: 109.375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      central_angle:
+        value: 14.3239
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-7621-V6
+  title: Turn of more than 90 degrees
+  kind: reject
+  source: L/R = 2 rad.
+  inputs:
+    radius: 20 m
+    arc_length: 40 m
+    line_load: 30 kN/m
+  expect_error: out_of_scope

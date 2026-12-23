@@ -1,0 +1,374 @@
+calculation: mechanical/G-7649
+cases:
+- id: G-7649-V1
+  title: 'Manual example: two spans of 100 ft at 0.4 L'
+  kind: published
+  source: 'FHWA-NHI-15-047, section 4.4.3.1: 1,838 kip-ft with a distribution factor of 0.813, and a fatigue shear
+    range of 37.5 kip with 0.752. The manual uses straight lines between tenth points; the exact values are 0.6
+    % lower and 0.3 % higher.'
+  inputs:
+    spans:
+    - length: 100 ft
+    - length: 100 ft
+    section: 40 ft
+  expect:
+    no_warnings: true
+    results:
+      moment_max:
+        value: 3046.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_min:
+        value: -697.726
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_max:
+        value: 216.176
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_min:
+        value: -205.21
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment_range:
+        value: 1993.08
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fatigue_shear_range:
+        value: 222.632
+        unit: kN
+        rel_tol: 1.0e-05
+      vehicle_moment_max:
+        value: 2222.08
+        unit: kN*m
+        rel_tol: 1.0e-05
+      vehicle_moment_min:
+        value: -480.795
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_max:
+        value: 824.337
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_min:
+        value: -216.931
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7649-V2
+  title: Pier of the same bridge
+  kind: hand_calculation
+  source: Two trucks at 90 % govern. Checked with the force method and trucks moved in steps.
+  inputs:
+    spans:
+    - length: 100 ft
+    - length: 100 ft
+    section: 100 ft
+    uniform_load: 1.0 kip/ft
+  expect:
+    no_warnings: true
+    results:
+      moment_max:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_min:
+        value: -3137.39
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_max:
+        value: 578.836
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_min:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      reaction_max:
+        value: 928.703
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_min:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      fatigue_moment_range:
+        value: 945.772
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fatigue_shear_range:
+        value: 319.74
+        unit: kN
+        rel_tol: 1.0e-05
+      uniform_moment:
+        value: -1694.77
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_shear:
+        value: 278.014
+        unit: kN
+        rel_tol: 1.0e-05
+      uniform_reaction:
+        value: 556.028
+        unit: kN
+        rel_tol: 1.0e-05
+      vehicle_moment_max:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      vehicle_moment_min:
+        value: -1201.99
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_max:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lane_moment_min:
+        value: -1084.65
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7649-V3
+  title: Three spans, middle of the main span
+  kind: hand_calculation
+  source: Checked with the force method and trucks moved in steps.
+  inputs:
+    spans:
+    - length: 140 ft
+    - length: 175 ft
+    - length: 140 ft
+    section: 227.5 ft
+    uniform_load: 1.2 kip/ft
+  expect:
+    no_warnings: true
+    results:
+      moment_max:
+        value: 5226.91
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_min:
+        value: -1335.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_max:
+        value: 266.932
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_min:
+        value: -266.932
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment_range:
+        value: 3054.64
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fatigue_shear_range:
+        value: 279.129
+        unit: kN
+        rel_tol: 1.0e-05
+      uniform_moment:
+        value: 2133.87
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      vehicle_moment_max:
+        value: 3349.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      vehicle_moment_min:
+        value: -596.472
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_max:
+        value: 1877.51
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_min:
+        value: -739.451
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7649-V4
+  title: Four unequal spans at the second pier
+  kind: hand_calculation
+  source: Checked with the force method and trucks moved in steps.
+  inputs:
+    spans:
+    - length: 60 ft
+    - length: 90 ft
+    - length: 75 ft
+    - length: 50 ft
+    section: 150 ft
+  expect:
+    no_warnings: true
+    results:
+      moment_max:
+        value: 251.899
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_min:
+        value: -2025.22
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_max:
+        value: 503.568
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_min:
+        value: -34.4555
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_max:
+        value: 717.2
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_min:
+        value: -56.3316
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment_range:
+        value: 868.616
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fatigue_shear_range:
+        value: 291.071
+        unit: kN
+        rel_tol: 1.0e-05
+      vehicle_moment_max:
+        value: 172.783
+        unit: kN*m
+        rel_tol: 1.0e-05
+      vehicle_moment_min:
+        value: -1007.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_max:
+        value: 79.116
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_min:
+        value: -623.038
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7649-V5
+  title: Short spans, section at the last support
+  kind: boundary
+  source: The moment is zero and the shear is taken just left of the support. Axles are partly off the bridge.
+  inputs:
+    spans:
+    - length: 25 ft
+    - length: 30 ft
+    section: 55 ft
+  expect:
+    no_warnings: true
+    results:
+      moment_max:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moment_min:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear_max:
+        value: 24.3155
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_min:
+        value: -309.92
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_max:
+        value: 309.92
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction_min:
+        value: -24.3155
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment_range:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      fatigue_shear_range:
+        value: 193.778
+        unit: kN
+        rel_tol: 1.0e-05
+      vehicle_moment_max:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      vehicle_moment_min:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lane_moment_max:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lane_moment_min:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: G-7649-V6
+  title: One span
+  kind: boundary
+  source: The same as the simple span of G-7613.
+  inputs:
+    spans:
+    - length: 90 ft
+    section: 45 ft
+  expect:
+    no_warnings: true
+    results:
+      moment_max:
+        value: 3294.91
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_min:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear_max:
+        value: 200.834
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_min:
+        value: -200.834
+        unit: kN
+        rel_tol: 1.0e-05
+      fatigue_moment_range:
+        value: 1690.16
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fatigue_shear_range:
+        value: 219.169
+        unit: kN
+        rel_tol: 1.0e-05
+      vehicle_moment_max:
+        value: 2416.34
+        unit: kN*m
+        rel_tol: 1.0e-05
+      vehicle_moment_min:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lane_moment_max:
+        value: 878.57
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lane_moment_min:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: G-7649-V7
+  title: Section beyond the bridge
+  kind: reject
+  source: The section must lie on the girder.
+  inputs:
+    spans:
+    - length: 100 ft
+    - length: 100 ft
+    section: 210 ft
+  expect_error: invalid_value
