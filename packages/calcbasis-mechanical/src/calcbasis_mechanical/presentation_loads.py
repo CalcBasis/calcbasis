@@ -81,10 +81,11 @@ LOAD_GROUPS = {
         "platform live loads and thermal thrust of pipes and equipment.",
     },
     "load-india": {
-        "name": "Wind and earthquake loads to Indian codes",
-        "name_zh": "风荷载与地震作用（印度规范 IS 875、IS 1893）",
-        "description": "Design wind speed and pressure to IS 875, base shear and storey forces to IS 1893, and the "
-        "earthquake water pressure on dams and walls. Check the edition that is in force for the project.",
+        "name": "Loads to other national codes (Canada, India, Japan, Australia)",
+        "name_zh": "其它国家规范的荷载（加拿大、印度、日本、澳大利亚）",
+        "description": "Wind, snow and earthquake loads to the National Building Code of Canada, the Indian standards "
+        "IS 875 and IS 1893, the Building Standard Law of Japan and AS 1170.4. Check the edition that is in force for the "
+        "project.",
     },
     "wind-gb": {
         "name": "Wind loads to GB 50009",
@@ -95,6 +96,38 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "C_a": r"C_a",
+    "C_a0": r"C_{a0}",
+    "C_au": r"C_{a,u}",
+    "S_s": r"S_s",
+    "S_r": r"S_r",
+    "S/2": r"S/2",
+    "S_u": r"S_u",
+    "x_d": r"x_d",
+    "l_c": r"l_c",
+    "n_c": r"n_c",
+    "w_s1": r"w_{s1}",
+    "l_s1": r"l_{s1}",
+    "w_s2": r"w_{s2}",
+    "w_s3": r"w_{s3}",
+    "l_s3": r"l_{s3}",
+    "h_p1": r"h_{p1}",
+    "h_p2": r"h_{p2}",
+    "I_W": r"I_W",
+    "C_g": r"C_g",
+    "C_gi": r"C_{gi}",
+    "C_pw": r"C_{p,w}",
+    "C_pl": r"C_{p,l}",
+    "F_g": r"F_g",
+    "σ/μ": r"\sigma/\mu",
+    "V_H": r"V_H",
+    "H_h": r"H_h",
+    "f_nD": r"f_{nD}",
+    "C_0": r"C_0",
+    "C_i": r"C_i",
+    "P_B": r"P_B",
+    "W_B": r"W_B",
+    "R_t": r"R_t",
     "S_k3": r"S_{k3}",
     "S_p": r"S_{p}",
     "S_max": r"S_{max}",
@@ -957,6 +990,25 @@ LOAD_SYMBOLS = {
 }
 
 LOADS = {
+    "mechanical/L-8303": {
+        "group": "load-india",
+        "slug": "l-8303-nbc-canada-static-forces",
+        "guidance": (
+            "Use this for the static earthquake forces of a building in Canada. The six spectral values and "
+            "the PGA of the site come from Table C-3 of the code or the hazard calculator of Natural "
+            "Resources Canada. The result warns where the system is not permitted, too high or needs a "
+            "dynamic analysis. It is part of the hosted service."
+        ),
+    },
+    "mechanical/L-8304": {
+        "group": "load-india",
+        "slug": "l-8304-as-1170-static-forces",
+        "guidance": (
+            "Use this for the static earthquake forces of a building in Australia. Give the town and the "
+            "annual probability of exceedance, or your own hazard and probability factors. Check first that "
+            "the earthquake design category allows static analysis. It is part of the hosted service."
+        ),
+    },
     "mechanical/L-4110": {
         "group": "wind-gb",
         "slug": "l-4110-portal-frame-wind-load",
@@ -2888,6 +2940,26 @@ LOADS = {
             r"\text{masts up to 150 m: } \beta_z = 1.6, \ 2.1 \text{ above the last guys}",
         ],
     },
+    "mechanical/L-4301": {
+        "group": "load-india",
+        "slug": "l-4301-nbc-wind-load",
+        "featured_case": "L-4301-V2",
+        "guidance": (
+            "Use this for the main structure of a rectangular building in Canada. The reference pressure q "
+            "comes from Table C-2 of the code. Take the dynamic procedure below 1 Hz, above 60 m or above "
+            "four widths. The snow is in L-5207 and the earthquake in L-8303."
+        ),
+        "formulas_latex": [
+            r"p = I_W q C_e C_t C_g C_p, \quad p_i = I_W q C_{ei} C_t C_{gi} C_{pi}",
+            r"C_e = \left(\dfrac{h}{10}\right)^{0.2} \ge 0.9, \quad 0.7 \left(\dfrac{h}{12}\right)^{0.3} \ge 0.7, \quad C_g = 2.0",
+            r"C_e = \left(\dfrac{h}{10}\right)^{0.28}, \quad 0.5 \left(\dfrac{h}{12.7}\right)^{0.5}, \quad C_e \le 2.5",
+            r"C_g = 1 + g_p \dfrac{\sigma}{\mu}, \quad \dfrac{\sigma}{\mu} = \sqrt{\dfrac{K}{C_{eH}} \left(B + \dfrac{s F_g}{\beta}\right)}, \quad g_p = \sqrt{2 \ln \nu T} + \dfrac{0.577}{\sqrt{2 \ln \nu T}}",
+            r"s = \dfrac{\pi / 3}{\left(1 + \frac{8 f_n H}{3 V_H}\right) \left(1 + \frac{10 f_n w}{V_H}\right)}, \quad F_g = \dfrac{x_0^2}{(1 + x_0^2)^{4/3}}, \quad x_0 = \dfrac{1220 f_n}{V_H}",
+            r"\nu = f_{nD} \sqrt{\dfrac{s F_g}{s F_g + \beta B}}, \quad V_H = \sqrt{\dfrac{2 I_W q C_{eH}}{\rho}}",
+            r"C_t = \left(1 + \dfrac{\Delta S}{C_g}\right) (1 + \Delta S), \quad \Delta S = \Delta S_{max} \left(1 - \dfrac{|x|}{k L_h}\right) e^{-\alpha z / L_h}",
+            r"F = w \int_0^H (p_w - p_l) \, dz, \quad M = w \int_0^H (p_w - p_l) z \, dz",
+        ],
+    },
     "mechanical/L-4303": {
         "group": "load-india",
         "slug": "l-4303-is-875-wind-load",
@@ -3366,6 +3438,24 @@ LOADS = {
             r"\text{mountain site without data: } s = 1.2 s_0",
             r"s = h \rho g, \quad g = 9.8\ \text{m/s}^2",
             r"s_k = \mu_r s",
+        ],
+    },
+    "mechanical/L-5207": {
+        "group": "load-india",
+        "slug": "l-5207-nbc-snow-load",
+        "featured_case": "L-5207-V3",
+        "guidance": (
+            "Use this for the snow on a roof in Canada. S_s and S_r come from Table C-2 of the code. For a "
+            "roof beside a higher one give step_height and the plan of the higher roof; add the lower roof "
+            "areas for the cases II and III."
+        ),
+        "formulas_latex": [
+            r"S = I_s \left[S_s C_b C_w C_s C_a + S_r\right], \quad S_r \le S_s C_b C_w C_s C_a",
+            r"C_b = \dfrac{1}{C_w} \left[1 - (1 - 0.8 C_w) \exp\left(-\dfrac{l_c C_w^2 - 70}{100}\right)\right] \ (l_c > 70 / C_w^2), \quad \text{else } 0.8",
+            r"l_c = 2 w - \dfrac{w^2}{l}, \quad \gamma = \min(4.0,\ 0.43 S_s + 2.2)",
+            r"C_{a0} = \min\left(\beta \dfrac{\gamma h}{C_b S_s},\ \dfrac{F}{C_b}\right), \quad F = 0.35 \beta \sqrt{\dfrac{\gamma (l_{cs} - 5 h_p')}{S_s}} + C_b",
+            r"x_d = 5 \dfrac{C_b S_s}{\gamma} (C_{a0} - 1), \quad C_a = C_{a0} - (C_{a0} - 1) \dfrac{x}{x_d}",
+            r"h_p' = h_p - \dfrac{0.8 S_s}{\gamma}, \quad 0 \le h_p' \le \dfrac{l_{cs}}{5}",
         ],
     },
     "mechanical/L-5210": {
@@ -4350,6 +4440,24 @@ LOADS = {
             r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
             r"V_B = A_h W",
             r"Q_i = V_B \dfrac{W_i h_i^2}{\sum W_j h_j^2}",
+        ],
+    },
+    "mechanical/L-8306": {
+        "group": "load-india",
+        "slug": "l-8306-japan-storey-shear",
+        "featured_case": "L-8306-V3",
+        "guidance": (
+            "Use this for the earthquake forces of a building in Japan. C_0 = 0.2 gives the forces for "
+            "allowable stresses, C_0 = 1.0 the elastic demand for the ultimate check, which you multiply by "
+            "D_s and F_es yourself."
+        ),
+        "formulas_latex": [
+            r"Q_i = C_i \sum_{j \ge i} W_j, \quad C_i = Z R_t A_i C_0",
+            r"T = h (0.02 + 0.01 \alpha)",
+            r"R_t = 1 \ (T < T_c), \quad 1 - 0.2 \left(\dfrac{T}{T_c} - 1\right)^2 \ (T < 2 T_c), \quad \dfrac{1.6 T_c}{T}",
+            r"A_i = 1 + \left(\dfrac{1}{\sqrt{\alpha_i}} - \alpha_i\right) \dfrac{2 T}{1 + 3 T}",
+            r"P_i = Q_i - Q_{i+1}",
+            r"k = 0.1 \left(1 - \dfrac{H}{40}\right) Z, \quad H \le 20 \text{ m}",
         ],
     },
     "mechanical/L-8307": {

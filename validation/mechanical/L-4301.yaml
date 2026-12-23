@@ -1,0 +1,426 @@
+calculation: mechanical/L-4301
+cases:
+- id: L-4301-V1
+  title: Low hall in open terrain, static procedure
+  kind: hand_calculation
+  source: 'NBC 2015 4.1.7.3, 4.1.7.5: C_e = 1.0 at 10 m for all surfaces, H/D = 0.2: C_p = 0.6 and -0.3; F = 0.45·2·0.9·300
+    = 243 kN; internal C_ei = (6/10)^0.2.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 10 m
+    width: 30 m
+    depth: 50 m
+    terrain: open
+  expect:
+    warnings:
+    - edition
+    results:
+      base_shear:
+        value: 243.0
+        unit: kN
+        rel_tol: 2.0e-06
+      base_moment:
+        value: 1215.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      windward_pressure:
+        value: 0.54
+        unit: kPa
+        rel_tol: 2.0e-06
+      leeward_pressure:
+        value: -0.27
+        unit: kPa
+        rel_tol: 2.0e-06
+      side_pressure:
+        value: -0.63
+        unit: kPa
+        rel_tol: 2.0e-06
+      roof_pressure:
+        value: -0.9
+        unit: kPa
+        rel_tol: 2.0e-06
+      roof_pressure_far:
+        value: -0.45
+        unit: kPa
+        rel_tol: 2.0e-06
+      internal_pressure:
+        value: 0.243777722
+        unit: kPa
+        rel_tol: 2.0e-06
+      internal_suction:
+        value: -0.365666583
+        unit: kPa
+        rel_tol: 2.0e-06
+      gust_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4301-V2
+  title: Building of 40 m in a town, H/D = 1
+  kind: hand_calculation
+  source: 'NBC 2015 4.1.7.3.(5)(b), (6)(b): windward C_e(z) integrated in closed form with 0.7 up to 12 m; leeward C_e(20
+    m) = 0.8160.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 40 m
+    width: 25 m
+    depth: 40 m
+    terrain: rough
+    height: 24 m
+  expect:
+    warnings:
+    - edition
+    results:
+      base_shear:
+        value: 958.414086
+        unit: kN
+        rel_tol: 2.0e-06
+      base_moment:
+        value: 20040.1229
+        unit: kN*m
+        rel_tol: 2.0e-06
+      windward_pressure:
+        value: 0.620496784
+        unit: kPa
+        rel_tol: 2.0e-06
+      leeward_pressure:
+        value: -0.3671683
+        unit: kPa
+        rel_tol: 2.0e-06
+      side_pressure:
+        value: -0.632852082
+        unit: kPa
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 0.861801089
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4301-V3
+  title: Steel tower of 100 m by the dynamic procedure
+  kind: hand_calculation
+  source: 'NBC 2015 4.1.7.8: V_H = 31.25 m/s, B = 0.759 (integral and figure), s = 0.0490, F = 0.1592, σ/μ = 0.331, g_p =
+    3.88, C_g = 2.285.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 100 m
+    width: 30 m
+    depth: 30 m
+    terrain: rough
+    procedure: dynamic
+    natural_frequency: 0.4 Hz
+  expect:
+    warnings:
+    - edition
+    results:
+      gust_factor:
+        value: 2.2848015
+        unit: '1'
+        rel_tol: 2.0e-06
+      background_factor:
+        value: 0.759017374
+        unit: '1'
+        rel_tol: 2.0e-06
+      size_reduction_factor:
+        value: 0.0490289178
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_energy_ratio:
+        value: 0.15919597
+        unit: '1'
+        rel_tol: 2.0e-06
+      peak_factor:
+        value: 3.87859918
+        unit: '1'
+        rel_tol: 2.0e-06
+      top_wind_speed:
+        value: 31.2516433
+        unit: m/s
+        rel_tol: 2.0e-06
+      coefficient_of_variation:
+        value: 0.331254001
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 3890.35049
+        unit: kN
+        rel_tol: 2.0e-06
+      base_moment:
+        value: 215185.702
+        unit: kN*m
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 1.40303383
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4301-V4
+  title: Concrete hospital of 80 m in open terrain
+  kind: hand_calculation
+  source: NBC 2015 4.1.7.8 with I_W = 1.25, 0.5 Hz lowest and 0.7 Hz along the wind.
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 80 m
+    width: 40 m
+    depth: 25 m
+    terrain: open
+    procedure: dynamic
+    structure: concrete
+    natural_frequency: 0.5 Hz
+    along_wind_frequency: 0.7 Hz
+    importance_category: post_disaster
+  expect:
+    warnings:
+    - edition
+    results:
+      gust_factor:
+        value: 1.88554032
+        unit: '1'
+        rel_tol: 2.0e-06
+      background_factor:
+        value: 0.740702254
+        unit: '1'
+        rel_tol: 2.0e-06
+      size_reduction_factor:
+        value: 0.0466110413
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_energy_ratio:
+        value: 0.160267522
+        unit: '1'
+        rel_tol: 2.0e-06
+      peak_factor:
+        value: 3.96836516
+        unit: '1'
+        rel_tol: 2.0e-06
+      top_wind_speed:
+        value: 39.4662981
+        unit: m/s
+        rel_tol: 2.0e-06
+      coefficient_of_variation:
+        value: 0.223149908
+        unit: '1'
+        rel_tol: 2.0e-06
+      windward_pressure:
+        value: 1.51884527
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4301-V5
+  title: The hall 50 m behind the edge of an escarpment
+  kind: hand_calculation
+  source: 'NBC 2015 4.1.7.4: L_h = 100 m, ΔS_max = 1.3·0.3, k = 4 downwind: ΔS = 0.39·0.875·e^-0.25 = 0.2658, C_t = 1.434.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 10 m
+    width: 30 m
+    depth: 50 m
+    terrain: open
+    hill: escarpment_2d
+    hill_height: 30 m
+    hill_half_length: 100 m
+    hill_distance: 50 m
+  expect:
+    warnings:
+    - edition
+    results:
+      topographic_factor:
+        value: 1.43396437
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 348.453342
+        unit: kN
+        rel_tol: 2.0e-06
+      internal_pressure:
+        value: 0.36169535
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-4301-V6
+  title: Large single hall with open doors
+  kind: hand_calculation
+  source: 'NBC 2015 4.1.7.3.(10): C_gi = 1 + 1/√(1 + 60000/(6950·4)) = 1.563; C_pi = ±0.7.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 10 m
+    width: 30 m
+    depth: 50 m
+    terrain: open
+    openings: large_open
+    internal_volume: 60000 m^3
+    opening_area: 4 m^2
+    limit_state: serviceability
+  expect:
+    warnings:
+    - edition
+    results:
+      internal_gust_factor:
+        value: 1.5626977
+        unit: '1'
+        rel_tol: 2.0e-06
+      internal_pressure:
+        value: 0.333332025
+        unit: kPa
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 182.25
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-4301-B1
+  title: H/D of exactly 0.25 and height of 6 m
+  kind: boundary
+  source: 'NBC 2015 4.1.7.5.(2): 0.27·2.25 = 0.6075 and -0.27·1.13 = -0.3051; C_e = 0.6^0.2 = 0.9029.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 6 m
+    width: 30 m
+    depth: 24 m
+    terrain: open
+  expect:
+    warnings:
+    - edition
+    results:
+      windward_coefficient:
+        value: 0.6075
+        unit: '1'
+        rel_tol: 2.0e-06
+      leeward_coefficient:
+        value: -0.3051
+        unit: '1'
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 0.902880451
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4301-B2
+  title: Slender tower with the static procedure
+  kind: boundary
+  source: 'NBC 2015 4.1.7.2.(2): 70 m high and 5 widths, so the static procedure is not allowed.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 70 m
+    width: 14 m
+    depth: 14 m
+    terrain: open
+  expect:
+    warnings:
+    - dynamic_procedure_required
+    - edition
+    results:
+      gust_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      windward_coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4301-B3
+  title: Very slender tower of 0.2 Hz
+  kind: boundary
+  source: 'NBC 2015 4.1.7.2.(3): wind tunnel test needed.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 150 m
+    width: 20 m
+    depth: 20 m
+    terrain: open
+    procedure: dynamic
+    natural_frequency: 0.2 Hz
+  expect:
+    warnings:
+    - edition
+    - wind_tunnel_required
+    results:
+      gust_factor:
+        value: 2.70306892
+        unit: '1'
+        rel_tol: 2.0e-06
+      background_factor:
+        value: 0.726283451
+        unit: '1'
+        rel_tol: 2.0e-06
+      size_reduction_factor:
+        value: 0.167105512
+        unit: '1'
+        rel_tol: 2.0e-06
+      gust_energy_ratio:
+        value: 0.282787323
+        unit: '1'
+        rel_tol: 2.0e-06
+      peak_factor:
+        value: 3.76764028
+        unit: '1'
+        rel_tol: 2.0e-06
+      top_wind_speed:
+        value: 38.5470869
+        unit: m/s
+        rel_tol: 2.0e-06
+      coefficient_of_variation:
+        value: 0.452025351
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-4301-B4
+  title: Low hill without effect
+  kind: boundary
+  source: 'NBC 2015 4.1.7.4.(2): H_h/(2·L_h) = 0.05.'
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 10 m
+    width: 30 m
+    depth: 50 m
+    terrain: open
+    hill: ridge_2d
+    hill_height: 10 m
+    hill_half_length: 100 m
+  expect:
+    warnings:
+    - edition
+    results:
+      topographic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 243.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-4301-R1
+  title: Dynamic procedure without a frequency
+  kind: reject
+  source: NBC 2015 4.1.7.8.
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 10 m
+    width: 30 m
+    depth: 50 m
+    terrain: open
+    procedure: dynamic
+  expect_error: missing_input
+- id: L-4301-R2
+  title: Along-wind frequency below the lowest
+  kind: reject
+  source: NBC 2015 4.1.7.8.(4).
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 100 m
+    width: 30 m
+    depth: 30 m
+    terrain: rough
+    procedure: dynamic
+    natural_frequency: 0.4 Hz
+    along_wind_frequency: 0.3 Hz
+  expect_error: conflicting_inputs
+- id: L-4301-R3
+  title: Point above the building
+  kind: reject
+  source: The wall ends at H.
+  inputs:
+    reference_pressure: 0.45 kPa
+    building_height: 10 m
+    width: 30 m
+    depth: 50 m
+    terrain: open
+    height: 11 m
+  expect_error: invalid_value

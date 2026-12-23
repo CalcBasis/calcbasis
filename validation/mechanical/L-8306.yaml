@@ -1,0 +1,260 @@
+calculation: mechanical/L-8306
+cases:
+- id: L-8306-V1
+  title: Concrete building of six storeys, first storey
+  kind: hand_calculation
+  source: Enforcement Order Article 88. T = 0.02·21 = 0.42 s is below T_c = 0.6 s, so R_t = 1; A_1 = 1; Q_1 = 0.2·24000 =
+    4800 kN.
+  inputs:
+    ground_type: type_2_normal
+    floors: &id001
+    - weight: 4000 kN
+      height: 3.5 m
+    - weight: 4000 kN
+      height: 7.0 m
+    - weight: 4000 kN
+      height: 10.5 m
+    - weight: 4000 kN
+      height: 14.0 m
+    - weight: 4000 kN
+      height: 17.5 m
+    - weight: 4000 kN
+      height: 21.0 m
+  expect:
+    warnings:
+    - storey_values
+    results:
+      storey_shear:
+        value: 4800.0
+        unit: kN
+        rel_tol: 2.0e-06
+      storey_shear_coefficient:
+        value: 0.2
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 4800.0
+        unit: kN
+        rel_tol: 2.0e-06
+      period:
+        value: 0.42
+        unit: s
+        rel_tol: 2.0e-06
+      vibration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      distribution_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      storey_moment:
+        value: 70628.4478
+        unit: kN*m
+        rel_tol: 2.0e-06
+      total_weight:
+        value: 24000.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8306-V2
+  title: The same building, fourth storey
+  kind: hand_calculation
+  source: 'Enforcement Order Article 88. α_4 = 0.5: A_4 = 1 + (1/√0.5 - 0.5)·0.84/2.26 = 1.4486.'
+  inputs:
+    ground_type: type_2_normal
+    floors: *id001
+    storey: 4
+  expect:
+    warnings:
+    - storey_values
+    results:
+      distribution_factor:
+        value: 1.33979619
+        unit: '1'
+        rel_tol: 2.0e-06
+      storey_shear:
+        value: 3215.51086
+        unit: kN
+        rel_tol: 2.0e-06
+      floor_force:
+        value: 783.707193
+        unit: kN
+        rel_tol: 2.0e-06
+      storey_moment:
+        value: 24941.353
+        unit: kN*m
+        rel_tol: 2.0e-06
+      weight_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8306-V3
+  title: Steel building of 30 m in zone 0.9
+  kind: hand_calculation
+  source: Enforcement Order Article 88. T = 0.03·30 = 0.9 s, R_t = 1 - 0.2·0.5² = 0.95; top storey α = 2000/7000.
+  inputs:
+    ground_type: type_2_normal
+    zone_factor: 0.9
+    steel_wood_ratio: 1.0
+    floors:
+    - weight: 5000 kN
+      height: 15 m
+    - weight: 2000 kN
+      height: 30 m
+    storey: 2
+  expect:
+    warnings:
+    - storey_values
+    results:
+      vibration_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 1197.0
+        unit: kN
+        rel_tol: 2.0e-06
+      distribution_factor:
+        value: 1.77113674
+        unit: '1'
+        rel_tol: 2.0e-06
+      storey_shear:
+        value: 605.728765
+        unit: kN
+        rel_tol: 2.0e-06
+      storey_moment:
+        value: 9085.93147
+        unit: kN*m
+        rel_tol: 2.0e-06
+- id: L-8306-V4
+  title: Long period on hard ground, ultimate strength
+  kind: hand_calculation
+  source: 'Enforcement Order Article 88. T = 2.0 s: R_t = 1.6·0.4/2.0 = 0.32 with C_0 = 1.0.'
+  inputs:
+    ground_type: type_1_hard
+    period: 2 s
+    standard_shear_coefficient: 1.0
+    floors:
+    - weight: 10000 kN
+      height: 40 m
+  expect:
+    warnings:
+    - storey_values
+    results:
+      vibration_factor:
+        value: 0.32
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 3200.0
+        unit: kN
+        rel_tol: 2.0e-06
+      storey_moment:
+        value: 128000.0
+        unit: kN*m
+        rel_tol: 2.0e-06
+      floor_force:
+        value: 3200.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8306-V5
+  title: Basement part 8 m below the ground
+  kind: hand_calculation
+  source: 'Enforcement Order Article 88. Paragraph 4: k = 0.1·(1 - 8/40)·1.0 = 0.08; 0.08·5000 = 400 kN.'
+  inputs:
+    ground_type: type_2_normal
+    floors: *id001
+    basement_depth: 8 m
+    basement_weight: 5000 kN
+  expect:
+    warnings:
+    - storey_values
+    results:
+      basement_coefficient:
+        value: 0.08
+        unit: '1'
+        rel_tol: 2.0e-06
+      basement_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8306-B1
+  title: Period of exactly 2·T_c
+  kind: boundary
+  source: Enforcement Order Article 88. Both branches give R_t = 0.8.
+  inputs:
+    ground_type: type_3_soft
+    period: 1.6 s
+    floors:
+    - weight: 1000 kN
+      height: 20 m
+  expect:
+    warnings:
+    - storey_values
+    results:
+      vibration_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 160.0
+        unit: kN
+        rel_tol: 2.0e-06
+- id: L-8306-B2
+  title: Period of exactly T_c and basement below 20 m
+  kind: boundary
+  source: Enforcement Order Article 88. R_t = 1; H is limited to 20 m, k = 0.05·0.7.
+  inputs:
+    ground_type: type_1_hard
+    zone_factor: 0.7
+    period: 0.4 s
+    floors:
+    - weight: 1000 kN
+      height: 20 m
+    basement_depth: 35 m
+  expect:
+    warnings:
+    - storey_values
+    results:
+      vibration_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      base_shear:
+        value: 140.0
+        unit: kN
+        rel_tol: 2.0e-06
+      basement_coefficient:
+        value: 0.035
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-8306-R1
+  title: Storey above the top
+  kind: reject
+  source: The building has six storeys.
+  inputs:
+    ground_type: type_2_normal
+    floors: *id001
+    storey: 7
+  expect_error: invalid_value
+- id: L-8306-R2
+  title: Basement weight without a depth
+  kind: reject
+  source: 'Enforcement Order Article 88. '
+  inputs:
+    ground_type: type_2_normal
+    floors: *id001
+    basement_weight: 100 kN
+  expect_error: missing_input
+- id: L-8306-R3
+  title: Floors listed from the top
+  kind: reject
+  source: Heights must rise.
+  inputs:
+    ground_type: type_2_normal
+    floors:
+    - weight: 1 kN
+      height: 8 m
+    - weight: 1 kN
+      height: 4 m
+  expect_error: invalid_value

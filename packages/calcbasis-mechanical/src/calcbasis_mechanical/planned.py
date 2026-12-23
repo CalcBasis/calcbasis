@@ -4827,6 +4827,30 @@ _PLANNED = (
         keywords=("GB 51022", "purlin wind load", "girt wind load", "roof panel wind uplift", "cladding wind coefficient", "effective wind area", "sawtooth roof wind", "檩条风荷载", "墙梁风荷载", "屋面板风吸力", "围护结构风荷载系数", "有效风荷载面积", "挑檐风荷载系数", "锯齿形屋面风荷载",),
         related=("mechanical/L-4110", "mechanical/L-4007", "mechanical/L-4108",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-8303",
+        name="Equivalent static earthquake forces (NBC Canada 2015)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2015, with site factors, R_d and R_o, higher mode factor and height limits taken from the tables."
+        ),
+        methods=("NBC Canada 2015 4.1.8.11",),
+        keywords=("NBCC 2015 seismic", "National Building Code of Canada earthquake", "equivalent static force procedure Canada", "RdRo force modification factors", "higher mode factor Mv", "site coefficient F(T)", "加拿大规范地震作用", "加拿大等效静力法", "延性系数 Rd 超强系数 Ro",),
+        related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8304", "mechanical/L-8305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8304",
+        name="Equivalent static earthquake forces (AS 1170.4, Australia)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear and floor forces of a building in Australia by the equivalent static analysis of AS 1170.4-2007, with the hazard factor of the town, probability factor, spectral shape and ductility taken from the tables."
+        ),
+        methods=("AS 1170.4-2007 Section 6",),
+        keywords=("AS 1170.4", "Australian earthquake code", "equivalent static analysis Australia", "hazard factor Z Sydney Melbourne Perth", "spectral shape factor Ch(T)", "structural ductility factor mu Sp", "澳洲地震作用", "澳大利亚规范 AS 1170.4", "地震危险系数 Z",),
+        related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8303", "mechanical/L-8305",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
