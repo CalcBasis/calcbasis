@@ -4347,6 +4347,42 @@ _PLANNED = (
         keywords=("EN 1991-4 patch load", "eccentric discharge silo", "silo flow channel pressure", "silo outlet eccentricity", "discharge factor silo wall", "筒仓偏心卸料", "料仓局部附加压力", "筒仓卸料超压系数",),
         related=("mechanical/L-1304", "mechanical/T-9301", "mechanical/T-9303",),
     ),
+    PlannedCalculation(
+        id="mechanical/T-1102",
+        name="API 650 minimum design metal temperature of tank plates",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lowest design metal temperature of a tank plate without impact tests, from its API 650 material group and thickness, and the largest thickness for a given cold climate (Figure 4-1)."
+        ),
+        methods=("API 650 Figure 4-1 impact test exemption",),
+        keywords=("API 650 Figure 4-1", "tank plate impact test exemption", "minimum design metal temperature storage tank", "API 650 material group I II III IV V VI", "lowest one-day mean temperature tank steel", "储罐最低设计金属温度", "储罐钢板免冲击试验", "API 650 材料组别", "低温地区储罐选材",),
+        related=("mechanical/T-1101", "mechanical/T-2201", "mechanical/T-2204",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-2205",
+        name="API 650 flush-type cleanout fitting and shell connection",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Reinforcement over a flush-type cleanout or flush shell connection at the bottom of a tank shell, the bottom reinforcing plate and the cover plate (API 650, 5.7.7 and 5.7.8)."
+        ),
+        methods=("API 650 5.7.7 and 5.7.8 flush-type openings",),
+        keywords=("flush-type cleanout fitting", "flush-type shell connection", "API 650 5.7.7 reinforcement", "tank cleanout door cover plate thickness", "Figure 5-11 K1 coefficient", "齐平型清扫孔", "储罐清扫孔补强", "齐平型罐壁接管", "清扫孔盖板厚度",),
+        related=("mechanical/T-2201", "mechanical/T-2204", "mechanical/T-2206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/T-2206",
+        name="API 650 Appendix P limit loads on a tank shell nozzle",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Largest pipe force and moments on a low nozzle of a large storage tank, a check of the given pipe loads, and the shell stiffness for the pipe stress analysis (API 650, Appendix P.2)."
+        ),
+        methods=("API 650 Appendix P.2 nozzle limit loads",),
+        keywords=("API 650 Appendix P nozzle loads", "allowable piping loads tank nozzle", "tank shell nozzle limit load nomogram", "stiffness coefficients KR KL KC tank nozzle", "external loads on tank shell openings", "储罐接管许用外载荷", "罐壁接管管道载荷", "储罐管口刚度系数", "API 650 附录 P",),
+        related=("mechanical/T-2207", "mechanical/T-2201", "mechanical/V-4301",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

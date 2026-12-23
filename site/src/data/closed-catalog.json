@@ -189082,6 +189082,1428 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/T-1102",
+      "name": "API 650 minimum design metal temperature of tank plates",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Lowest design metal temperature of a tank plate without impact tests, from its API 650 material group and thickness, and the largest thickness for a given cold climate (Figure 4-1).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material_group",
+          "description": "Material group of the plate, API 650 Table 4-4. IIA and VIA are for pipe and flanges.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I",
+            "II",
+            "IIA",
+            "III",
+            "IIIA",
+            "IV",
+            "IVA",
+            "V",
+            "VI",
+            "VIA"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate with corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "soft_min": 5.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_metal_temperature",
+          "description": "Design metal temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "coldest_day_mean",
+          "description": "Lowest one-day mean air temperature at the site, in place of the design metal temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_temperature",
+          "description": "Lowest metal temperature without impact tests.",
+          "unit": "degC",
+          "symbol": "T_min",
+          "symbol_latex": "T_{min}"
+        },
+        {
+          "name": "margin",
+          "description": "Design metal temperature above this limit, negative if tests are needed.",
+          "unit": "delta_degC",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        },
+        {
+          "name": "largest_thickness",
+          "description": "Largest thickness without impact tests at the design temperature.",
+          "unit": "mm",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "impact_test_needed",
+          "description": "1 if the plate needs impact tests, otherwise 0.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_temperature",
+          "description": "Design metal temperature that was used.",
+          "unit": "degC",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_min = a·t + b, with a and b for the group and the thickness range",
+          "latex": "T_{min} = a \\, t + b, \\quad a, b = f(\\text{group}, t)"
+        },
+        {
+          "text": "T_d = T_1 + 8 K, if only the lowest one-day mean temperature is known",
+          "latex": "T_d = T_1 + 8 \\text{ K}"
+        },
+        {
+          "text": "ΔT = T_d − T_min ≥ 0",
+          "latex": "\\Delta T = T_d - T_{min} \\ge 0"
+        },
+        {
+          "text": "t_max = (T_d − b)/a, not above the end of the line",
+          "latex": "t_{max} = \\frac{T_d - b}{a}"
+        }
+      ],
+      "assumptions": [
+        "Below the start of a line, 6 mm or 10 mm for group IIA, the temperature stays level."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Look up the group of the steel in Table 4-4 with its notes on killing, normalizing and manganese.",
+        "For shells, shell openings, their reinforcement and annular plates. Refrigerated tanks have other rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "3.6, 4.2.10.3, Figure 4-1a and Table 4-3a",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Straight lines in SI units, compared with the figure. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-1101",
+        "mechanical/T-2201",
+        "mechanical/T-2204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 1,
+          "published": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 650 Figure 4-1",
+        "tank plate impact test exemption",
+        "minimum design metal temperature storage tank",
+        "API 650 material group I II III IV V VI",
+        "lowest one-day mean temperature tank steel",
+        "储罐最低设计金属温度",
+        "储罐钢板免冲击试验",
+        "API 650 材料组别",
+        "低温地区储罐选材"
+      ],
+      "group": "tank-shells",
+      "slug": "t-1102-minimum-metal-temperature",
+      "guidance": "Use this when you choose the plate steel for a cold site. Find the material group of the steel in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one-day mean temperature of the place. If the margin is negative, take a tougher group or have the plates impact tested. It is part of the hosted service.",
+      "updated": "2026-12-23T07:13:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "691c8b80e493b58a",
+      "featured_case": "T-1102-P1",
+      "featured_cases": [
+        {
+          "id": "T-1102-P1",
+          "title": "Group I plate of 13 mm",
+          "kind": "published",
+          "source": "API Standard 650, 11th edition with Addendum 3 (2011), Figure 4-1a, read from the line.",
+          "inputs": {
+            "material_group": "I",
+            "thickness": {
+              "value": 13.0,
+              "unit": "mm"
+            },
+            "design_metal_temperature": {
+              "value": 0.0,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "minimum_temperature": {
+                "value": -7.0,
+                "unit": "degC",
+                "rel_tol": 0.02
+              },
+              "impact_test_needed": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        },
+        {
+          "id": "T-1102-V1",
+          "title": "Group II, 20 mm, from the coldest day",
+          "kind": "hand_calculation",
+          "source": "T_min = 1.243·20 − 39.72, T_d = −20 + 8 and t_max = (−12 + 39.72)/1.243.",
+          "inputs": {
+            "material_group": "II",
+            "thickness": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "coldest_day_mean": {
+              "value": -20.0,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "minimum_temperature": {
+                "value": -14.86,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "design_temperature": {
+                "value": -12.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "margin": {
+                "value": 2.86,
+                "unit": "delta_degC",
+                "rel_tol": 1e-06
+              },
+              "largest_thickness": {
+                "value": 22.300885,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "impact_test_needed": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-2205",
+      "name": "API 650 flush-type cleanout fitting and shell connection",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reinforcement over a flush-type cleanout or flush shell connection at the bottom of a tank shell, the bottom reinforcing plate and the cover plate (API 650, 5.7.7 and 5.7.8).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fitting",
+          "description": "Cleanout fitting with a bolted cover, or connection to a pipe.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cleanout",
+            "connection"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Design liquid level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "opening_height",
+          "description": "Clear height of the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "opening_width",
+          "description": "Clear width of the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "design_thickness",
+          "description": "Calculated thickness of the lowest course for the liquid, with joint efficiency 1 and with corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{d}"
+        },
+        {
+          "name": "test_thickness",
+          "description": "Calculated thickness of the lowest course for the water test, with joint efficiency 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{t}"
+        },
+        {
+          "name": "shell_plate",
+          "description": "Nominal thickness of the shell plate that holds the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "reinforcing_plate",
+          "description": "Nominal thickness of the shell reinforcing plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{r}"
+        },
+        {
+          "name": "neck_plate",
+          "description": "Nominal thickness of the neck plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{n}"
+        },
+        {
+          "name": "reinforcement_height",
+          "description": "Height of the reinforcing plate above the bottom of the opening. Left out, it is the largest allowed one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CA",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no corrosion allowance given",
+            "unit": "mm"
+          },
+          "symbol_latex": "CA"
+        },
+        {
+          "name": "shell_steel",
+          "description": "Material group of the shell steel, API 650 Table 4-4.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "group_1_to_3",
+            "group_4_to_6"
+          ],
+          "default": {
+            "value": "group_1_to_3",
+            "reason": "groups I, II, III and IIIA"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Needed over provided reinforcement.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "required_area",
+          "description": "Reinforcement needed over the opening.",
+          "unit": "mm**2",
+          "symbol": "A_cs",
+          "symbol_latex": "A_{cs}"
+        },
+        {
+          "name": "provided_area",
+          "description": "Reinforcement over the opening.",
+          "unit": "mm**2",
+          "symbol": "A_p",
+          "symbol_latex": "A_{p}"
+        },
+        {
+          "name": "bottom_plate_thickness",
+          "description": "Smallest thickness of the bottom reinforcing plate.",
+          "unit": "mm",
+          "symbol": "t_b",
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "bottom_plate_width",
+          "description": "Smallest width of the bottom reinforcing plate at the opening.",
+          "unit": "mm",
+          "symbol": "w_b",
+          "symbol_latex": "w_{b}"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Smallest thickness of the cover plate and bolting flange.",
+          "unit": "mm",
+          "symbol": "t_c",
+          "symbol_latex": "t_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area_coefficient",
+          "description": "Area coefficient of Figure 5-11.",
+          "unit": "1",
+          "symbol": "K_1",
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "figure_axis",
+          "description": "Value on the vertical axis of Figure 5-11.",
+          "unit": "1",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "counted_height",
+          "description": "Height of reinforcement that counts.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "governing_case",
+          "description": "1 = liquid in service, 2 = water test.",
+          "unit": "1",
+          "symbol": "i",
+          "symbol_latex": "i"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "y = [(H + 8.8)·D + 71.5]/(1.408·h)·√(123·t/(4.9·D·(H − 0.3))), K_1 = f(y); H and D in m, h and t in mm",
+          "latex": "y = \\frac{(H + 8.8) D + 71.5}{1.408 \\, h} \\sqrt{\\frac{123 \\, t}{4.9 \\, D (H - 0.3)}}, \\quad K_1 = f(y)"
+        },
+        {
+          "text": "A_cs = K_1·h·t/2 for t = t_d and t = t_t",
+          "latex": "A_{cs} = \\frac{K_1 h t}{2}, \\quad t = t_d, \\; t_t"
+        },
+        {
+          "text": "A_p = ΔL·(t_r + t_s − t) + t_r·t_n, ΔL = min(L; 1.5·h) − h",
+          "latex": "A_p = \\Delta L \\, (t_r + t_s - t) + t_r t_n, \\quad \\Delta L = \\min (L, \\, 1.5 h) - h"
+        },
+        {
+          "text": "t_b = h²/360000 + b/170·√(H·G) + CA, G ≥ 1",
+          "latex": "t_b = \\frac{h^2}{360000} + \\frac{b}{170} \\sqrt{H G} + CA, \\quad G \\ge 1"
+        },
+        {
+          "text": "w_b = 250 mm + t_s + t_r",
+          "latex": "w_b = 250 \\text{ mm} + t_s + t_r"
+        }
+      ],
+      "assumptions": [
+        "The corrosion allowance is inside t_d and so inside the needed area. The provided area uses nominal thicknesses.",
+        "The cover plate comes from Table 5-10 for the next larger opening and level, with H·G as the level."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "The opening must be welded into a shell plate in the shop and stress-relieved as one piece.",
+        "Pipe loads on a flush connection are not covered. They can ask for a thicker neck.",
+        "Uplift of the shell at a flush connection must be prevented, and the vertical shell stress above it must stay below a tenth of the hoop stress (5.7.8.1)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "5.7.7, 5.7.8, Figure 5-11 and Table 5-10a",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Formulas in SI units. K_1 was digitised from the scanned figure. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2201",
+        "mechanical/T-2204",
+        "mechanical/T-2206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 5,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "flush-type cleanout fitting",
+        "flush-type shell connection",
+        "API 650 5.7.7 reinforcement",
+        "tank cleanout door cover plate thickness",
+        "Figure 5-11 K1 coefficient",
+        "齐平型清扫孔",
+        "储罐清扫孔补强",
+        "齐平型罐壁接管",
+        "清扫孔盖板厚度"
+      ],
+      "group": "tank-shells",
+      "slug": "t-2205-flush-type-cleanout",
+      "guidance": "Use this for a cleanout door or a pipe connection that sits flush with the tank bottom. The opening cuts the most loaded course, and only the plate above it can carry the hoop force around it. Take the calculated shell thicknesses from the one-foot method with joint efficiency 1. It is part of the hosted service.",
+      "updated": "2026-12-23T07:13:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5c14f5110a93a9ef",
+      "featured_case": "T-2205-P1",
+      "featured_cases": [
+        {
+          "id": "T-2205-P1",
+          "title": "Cleanout 914 mm x 1219 mm under 10.4 m of water",
+          "kind": "published",
+          "source": "API Standard 650, 11th edition with Addendum 3 (2011), Table 5-10a. The table rounds the bottom plate to whole millimetres and uses the nominal opening.",
+          "inputs": {
+            "fitting": "cleanout",
+            "diameter": {
+              "value": 30.0,
+              "unit": "m"
+            },
+            "liquid_level": {
+              "value": 10.4,
+              "unit": "m"
+            },
+            "specific_gravity": 1.0,
+            "opening_height": {
+              "value": 914.0,
+              "unit": "mm"
+            },
+            "opening_width": {
+              "value": 1219.0,
+              "unit": "mm"
+            },
+            "design_thickness": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "test_thickness": {
+              "value": 18.0,
+              "unit": "mm"
+            },
+            "shell_plate": {
+              "value": 25.0,
+              "unit": "mm"
+            },
+            "reinforcing_plate": {
+              "value": 25.0,
+              "unit": "mm"
+            },
+            "neck_plate": {
+              "value": 25.0,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "results": {
+              "cover_thickness": {
+                "value": 19.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "bottom_plate_thickness": {
+                "value": 25.0,
+                "unit": "mm",
+                "rel_tol": 0.04
+              }
+            }
+          }
+        },
+        {
+          "id": "T-2205-V1",
+          "title": "Large tank: the area coefficient is 1",
+          "kind": "hand_calculation",
+          "source": "y is above 0.907, so K_1 = 1. A_cs = h·t_d/2 and A_p = 305·(t_r + t_s − t_d) + t_r·t_n.",
+          "inputs": {
+            "fitting": "cleanout",
+            "diameter": {
+              "value": 60.0,
+              "unit": "m"
+            },
+            "liquid_level": {
+              "value": 12.0,
+              "unit": "m"
+            },
+            "specific_gravity": 0.85,
+            "opening_height": {
+              "value": 610.0,
+              "unit": "mm"
+            },
+            "opening_width": {
+              "value": 610.0,
+              "unit": "mm"
+            },
+            "design_thickness": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "test_thickness": {
+              "value": 19.0,
+              "unit": "mm"
+            },
+            "shell_plate": {
+              "value": 28.0,
+              "unit": "mm"
+            },
+            "reinforcing_plate": {
+              "value": 28.0,
+              "unit": "mm"
+            },
+            "neck_plate": {
+              "value": 28.0,
+              "unit": "mm"
+            },
+            "corrosion_allowance": {
+              "value": 2.0,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "figure_axis": {
+                "value": 1.29920554,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "area_coefficient": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "required_area": {
+                "value": 6100.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "provided_area": {
+                "value": 11764.0,
+                "unit": "mm**2",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 51.8531112,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              },
+              "governing_case": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "bottom_plate_thickness": {
+                "value": 15.4636228,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "bottom_plate_width": {
+                "value": 306.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "cover_thickness": {
+                "value": 15.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/T-2206",
+      "name": "API 650 Appendix P limit loads on a tank shell nozzle",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest pipe force and moments on a low nozzle of a large storage tank, a check of the given pipe loads, and the shell stiffness for the pipe stress analysis (API 650, Appendix P.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal tank diameter, at the centreline of the bottom shell course.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the shell at the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "liquid_level",
+          "description": "Largest filling height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "specific_gravity",
+          "description": "Specific gravity of the stored liquid, water = 1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "opening_diameter",
+          "description": "Outside diameter of the nozzle neck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "opening_height",
+          "description": "Height of the centre of the opening above the tank bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "radial_force",
+          "description": "Radial pipe force on the shell, positive when it pulls outwards.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_R",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "no load in this direction",
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{R}"
+        },
+        {
+          "name": "longitudinal_moment",
+          "description": "Moment in the vertical plane, positive when it pulls at the lower edge of the opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_L",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "no load in this direction",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{L}"
+        },
+        {
+          "name": "circumferential_moment",
+          "description": "Moment in the horizontal plane. Its sign does not matter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_C",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "no load in this direction",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_C"
+        },
+        {
+          "name": "reinforcement",
+          "description": "Reinforcement of the opening: a plate on the shell or a thick nozzle neck only.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "shell",
+            "neck"
+          ],
+          "default": {
+            "value": "shell",
+            "reason": "reinforcing plate on the shell"
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the shell at the design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199000.0,
+            "reason": "API 650 Table P-1a at 93 °C",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "interpolation",
+          "description": "Rule between the lines for a/R of the stiffness figures.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "linear",
+            "logarithmic"
+          ],
+          "default": {
+            "value": "linear",
+            "reason": "closest to the worked example of P.2.9 and stiffer"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Use of the limit by the given pipe loads together.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "outward_force_limit",
+          "description": "Largest outward force without moments.",
+          "unit": "kN",
+          "symbol": "F_o",
+          "symbol_latex": "F_{o}"
+        },
+        {
+          "name": "inward_force_limit",
+          "description": "Largest inward force without moments.",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_{i}"
+        },
+        {
+          "name": "positive_moment_limit",
+          "description": "Largest positive longitudinal moment alone.",
+          "unit": "kN*m",
+          "symbol": "M_Lp",
+          "symbol_latex": "M_{Lp}"
+        },
+        {
+          "name": "negative_moment_limit",
+          "description": "Largest negative longitudinal moment alone.",
+          "unit": "kN*m",
+          "symbol": "M_Ln",
+          "symbol_latex": "M_{Ln}"
+        },
+        {
+          "name": "circumferential_moment_limit",
+          "description": "Largest circumferential moment alone.",
+          "unit": "kN*m",
+          "symbol": "M_Cl",
+          "symbol_latex": "M_{Cl}"
+        },
+        {
+          "name": "radial_stiffness",
+          "description": "Stiffness for the radial force.",
+          "unit": "kN/mm",
+          "symbol": "K_R",
+          "symbol_latex": "K_{R}"
+        },
+        {
+          "name": "longitudinal_stiffness",
+          "description": "Stiffness for the longitudinal moment.",
+          "unit": "kN*m/rad",
+          "symbol": "K_L",
+          "symbol_latex": "K_{L}"
+        },
+        {
+          "name": "circumferential_stiffness",
+          "description": "Stiffness for the circumferential moment.",
+          "unit": "kN*m/rad",
+          "symbol": "K_C",
+          "symbol_latex": "K_{C}"
+        },
+        {
+          "name": "pressure_end_load",
+          "description": "Pressure end load on the opening.",
+          "unit": "kN",
+          "symbol": "F_P",
+          "symbol_latex": "F_{P}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "radial_coefficient",
+          "description": "Stiffness coefficient K_R/(E·d_o).",
+          "unit": "1",
+          "symbol": "k_R",
+          "symbol_latex": "k_{R}"
+        },
+        {
+          "name": "longitudinal_coefficient",
+          "description": "Stiffness coefficient K_L/(E·d_o³).",
+          "unit": "1",
+          "symbol": "k_L",
+          "symbol_latex": "k_{L}"
+        },
+        {
+          "name": "circumferential_coefficient",
+          "description": "Stiffness coefficient K_C/(E·d_o³).",
+          "unit": "1",
+          "symbol": "k_C",
+          "symbol_latex": "k_{C}"
+        },
+        {
+          "name": "size_parameter",
+          "description": "Size of the opening.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "force_factor",
+          "description": "Factor of Figure P-4A for the force.",
+          "unit": "1",
+          "symbol": "Y_F",
+          "symbol_latex": "Y_{F}"
+        },
+        {
+          "name": "longitudinal_factor",
+          "description": "Factor of Figure P-4A for the moment.",
+          "unit": "1",
+          "symbol": "Y_L",
+          "symbol_latex": "Y_{L}"
+        },
+        {
+          "name": "circumferential_factor",
+          "description": "Factor of Figure P-4B.",
+          "unit": "1",
+          "symbol": "Y_C",
+          "symbol_latex": "Y_{C}"
+        },
+        {
+          "name": "force_coordinate",
+          "description": "Force in the nomogram.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "longitudinal_coordinate",
+          "description": "Longitudinal moment in the nomogram.",
+          "unit": "1",
+          "symbol": "y",
+          "symbol_latex": "y"
+        },
+        {
+          "name": "circumferential_coordinate",
+          "description": "Circumferential moment in the nomogram.",
+          "unit": "1",
+          "symbol": "z",
+          "symbol_latex": "z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = a/√(R·t), a = d_o/2, F_P = π·a²·ρ·g·G·(H − L)",
+          "latex": "\\lambda = \\frac{a}{\\sqrt{R t}}, \\quad a = \\frac{d_o}{2}, \\quad F_P = \\pi a^2 \\rho g G (H - L)"
+        },
+        {
+          "text": "x = λ·F_R/(2·Y_F·F_P), y = λ·M_L/(a·Y_L·F_P), z = λ·|M_C|/(a·Y_C·F_P)",
+          "latex": "x = \\frac{\\lambda F_R}{2 Y_F F_P}, \\quad y = \\frac{\\lambda M_L}{a Y_L F_P}, \\quad z = \\frac{\\lambda |M_C|}{a Y_C F_P}"
+        },
+        {
+          "text": "c_A, c_B, c_C = max(0.1; 1 − 0.75·X/√(R·t)) with X = L + a, L − a and L",
+          "latex": "c_{A,B,C} = \\max \\left( 0.1, \\; 1 - \\frac{0.75 X}{\\sqrt{R t}} \\right), \\quad X = L + a, \\; L - a, \\; L"
+        },
+        {
+          "text": "η = max(|y| − x; (x + y)/c_B; (x − y)/c_A; z − x; (x + z)/c_C) ≤ 1",
+          "latex": "\\eta = \\max \\left( |y| - x, \\; \\frac{x + y}{c_B}, \\; \\frac{x - y}{c_A}, \\; z - x, \\; \\frac{x + z}{c_C} \\right) \\le 1"
+        },
+        {
+          "text": "K_R = k_R·E·d_o, K_L = k_L·E·d_o³, K_C = k_C·E·d_o³, k from R/t, a/R and L/d_o",
+          "latex": "K_R = k_R E d_o, \\quad K_L = k_L E d_o^3, \\quad K_C = k_C E d_o^3"
+        }
+      ],
+      "assumptions": [
+        "Shear forces and the torque on the nozzle are left out, as in API 650.",
+        "The curves and lines were read from the figures. The factors are within about 1 % of the figures, the stiffness coefficients within about 2 %.",
+        "Between L/2a = 1.0 and 1.5 the stiffness coefficients change linearly."
+      ],
+      "limitations": [
+        "Follows API 650, 11th edition with Addendum 3 (2011). Later editions were not read; compare with the edition that applies to your tank.",
+        "Only for openings in the lower half of the bottom course, with the reinforcement of Tables 5-6. API 650 asks for this check above 36 m tank diameter.",
+        "The worked example reads Y_C = 13.4 where the line of Figure P-4B gives about 15.5, so its moment limit is 15 % lower than the one given here.",
+        "The movement of the full tank adds loads to the pipe. Take it from mechanical/T-2207."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "API Standard 650, Welded Tanks for Oil Storage, 11th edition, June 2007, with Addenda 1 to 3 (2008, 2009, 2011) and the errata of October 2011",
+          "license_status": "method_cited",
+          "publisher": "American Petroleum Institute",
+          "year": 2011,
+          "section": "Appendix P, P.2, Figures P-2A to P-4B, example P.2.9",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/002/api.650.2007.pdf",
+          "note": "Lines and curves digitised from the scanned figures. Read in the copy that US federal regulations incorporate by reference (49 CFR 195)."
+        }
+      ],
+      "related": [
+        "mechanical/T-2207",
+        "mechanical/T-2201",
+        "mechanical/V-4301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "API 650 Appendix P nozzle loads",
+        "allowable piping loads tank nozzle",
+        "tank shell nozzle limit load nomogram",
+        "stiffness coefficients KR KL KC tank nozzle",
+        "external loads on tank shell openings",
+        "储罐接管许用外载荷",
+        "罐壁接管管道载荷",
+        "储罐管口刚度系数",
+        "API 650 附录 P"
+      ],
+      "group": "tank-shells",
+      "slug": "t-2206-nozzle-limit-loads",
+      "guidance": "Use this for the large nozzles near the bottom of big tanks, where the shell bulges and turns when the tank fills. First give the stiffness to the pipe stress program together with the shell movement of mechanical/T-2207. Then enter the pipe loads that come out and check that the use stays below 100 %. It is part of the hosted service.",
+      "updated": "2026-12-23T07:13:57+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9e0a232c8e8e9865",
+      "featured_case": "T-2206-P1",
+      "featured_cases": [
+        {
+          "id": "T-2206-P1",
+          "title": "Example P.2.9: nozzle of 24 in on a tank of 80 m",
+          "kind": "published",
+          "source": "API Standard 650, 11th edition with Addendum 3 (2011), P.2.9 example. The factors are read from log-log figures, so the tolerances allow for the reading.",
+          "inputs": {
+            "diameter": {
+              "value": 80.0,
+              "unit": "m"
+            },
+            "shell_thickness": {
+              "value": 34.0,
+              "unit": "mm"
+            },
+            "liquid_level": {
+              "value": 19.2,
+              "unit": "m"
+            },
+            "specific_gravity": 1.0,
+            "opening_diameter": {
+              "value": 610.0,
+              "unit": "mm"
+            },
+            "opening_height": {
+              "value": 630.0,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "size_parameter": {
+                "value": 0.262,
+                "unit": "1",
+                "rel_tol": 0.003
+              },
+              "pressure_end_load": {
+                "value": 53.2,
+                "unit": "kN",
+                "rel_tol": 0.003
+              },
+              "force_factor": {
+                "value": 1.9,
+                "unit": "1",
+                "rel_tol": 0.07
+              },
+              "longitudinal_factor": {
+                "value": 7.2,
+                "unit": "1",
+                "rel_tol": 0.03
+              },
+              "outward_force_limit": {
+                "value": 310.0,
+                "unit": "kN",
+                "rel_tol": 0.07
+              },
+              "negative_moment_limit": {
+                "value": 180.0,
+                "unit": "kN*m",
+                "rel_tol": 0.04
+              },
+              "radial_coefficient": {
+                "value": 0.00031,
+                "unit": "1",
+                "rel_tol": 0.19
+              },
+              "longitudinal_coefficient": {
+                "value": 0.00044,
+                "unit": "1",
+                "rel_tol": 0.14
+              },
+              "circumferential_coefficient": {
+                "value": 0.00094,
+                "unit": "1",
+                "rel_tol": 0.02
+              }
+            }
+          }
+        },
+        {
+          "id": "T-2206-V1",
+          "title": "Three pipe loads together",
+          "kind": "hand_calculation",
+          "source": "λ = 0.40, a point of the figures: Y_F = 1.209 and Y_L = 3.881. x = 0.2, y = 0.1 and z = 0.15 by choice of the loads.",
+          "inputs": {
+            "diameter": {
+              "value": 60.0,
+              "unit": "m"
+            },
+            "shell_thickness": {
+              "value": 25.0,
+              "unit": "mm"
+            },
+            "liquid_level": {
+              "value": 15.0,
+              "unit": "m"
+            },
+            "specific_gravity": 0.9,
+            "opening_diameter": {
+              "value": 692.820323028,
+              "unit": "mm"
+            },
+            "opening_height": {
+              "value": 700.0,
+              "unit": "mm"
+            },
+            "radial_force": {
+              "value": 57.5250019529,
+              "unit": "kN"
+            },
+            "longitudinal_moment": {
+              "value": 15.9920675536,
+              "unit": "kN*m"
+            },
+            "circumferential_moment": {
+              "value": 37.898307047,
+              "unit": "kN*m"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "size_parameter": {
+                "value": 0.4,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "pressure_end_load": {
+                "value": 47.5806468,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "force_factor": {
+                "value": 1.209,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "longitudinal_factor": {
+                "value": 3.881,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "circumferential_factor": {
+                "value": 6.13151194,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "inward_force_limit": {
+                "value": 287.62501,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "outward_force_limit": {
+                "value": 28.762501,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "positive_moment_limit": {
+                "value": 110.950121,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "negative_moment_limit": {
+                "value": 15.9920676,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "circumferential_moment_limit": {
+                "value": 99.4911959,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "force_coordinate": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "longitudinal_coordinate": {
+                "value": 0.1,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "circumferential_coordinate": {
+                "value": 0.15,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 100.0,
+                "unit": "percent",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

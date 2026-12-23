@@ -334,9 +334,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/T-1003` 1.0.0 · added · First release. ([#517](https://github.com/CalcBasis/calcbasis/pull/517))
 - `mechanical/T-1005` 1.0.0 · added · First release. ([#517](https://github.com/CalcBasis/calcbasis/pull/517))
 - `mechanical/T-1007` 1.0.0 · added · First release. ([#524](https://github.com/CalcBasis/calcbasis/pull/524))
+- `mechanical/T-1102` 1.0.0 · added · First release.
 - `mechanical/T-1202` 1.0.0 · added · First release. ([#517](https://github.com/CalcBasis/calcbasis/pull/517))
 - `mechanical/T-2002` 1.0.0 · added · First release.
 - `mechanical/T-2105` 1.0.0 · added · First release.
+- `mechanical/T-2205` 1.0.0 · added · First release.
+- `mechanical/T-2206` 1.0.0 · added · First release.
 - `mechanical/T-3006` 1.0.0 · added · First release. ([#520](https://github.com/CalcBasis/calcbasis/pull/520))
 - `mechanical/T-3008` 1.0.0 · added · First release. ([#524](https://github.com/CalcBasis/calcbasis/pull/524))
 - `mechanical/T-3101` 1.0.0 · added · First release. ([#517](https://github.com/CalcBasis/calcbasis/pull/517))

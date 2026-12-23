@@ -129,6 +129,36 @@ TANK_GROUPS = {
 }
 
 TANKS = {
+    "mechanical/T-1102": {
+        "group": "tank-shells",
+        "slug": "t-1102-minimum-metal-temperature",
+        "guidance": (
+            "Use this when you choose the plate steel for a cold site. Find the material group of the steel "
+            "in API 650 Table 4-4, give the thickness and the design metal temperature, or the lowest one- "
+            "day mean temperature of the place. If the margin is negative, take a tougher group or have the "
+            "plates impact tested. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-2205": {
+        "group": "tank-shells",
+        "slug": "t-2205-flush-type-cleanout",
+        "guidance": (
+            "Use this for a cleanout door or a pipe connection that sits flush with the tank bottom. The "
+            "opening cuts the most loaded course, and only the plate above it can carry the hoop force "
+            "around it. Take the calculated shell thicknesses from the one-foot method with joint efficiency "
+            "1. It is part of the hosted service."
+        ),
+    },
+    "mechanical/T-2206": {
+        "group": "tank-shells",
+        "slug": "t-2206-nozzle-limit-loads",
+        "guidance": (
+            "Use this for the large nozzles near the bottom of big tanks, where the shell bulges and turns "
+            "when the tank fills. First give the stiffness to the pipe stress program together with the "
+            "shell movement of mechanical/T-2207. Then enter the pipe loads that come out and check that the "
+            "use stays below 100 %. It is part of the hosted service."
+        ),
+    },
     "mechanical/T-2002": {
         "group": "tank-shells",
         "slug": "t-2002-variable-design-point",
