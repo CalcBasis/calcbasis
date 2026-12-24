@@ -1,0 +1,16 @@
+---
+/** Pile that stands out of the ground, section. Slots: N, l0, h, d, As, lc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 364" role="img" aria-label="A pile stands partly above the ground and carries a load at its head. The dashed line shows how it can buckle.">
+  <Defs />
+  <rect x="10" y="150" width="420" height="200" fill="#efe6d5" /><path d="M10 150 H430" stroke="#7d6b45" stroke-width="2" />
+  <rect x="150" y="40" width="140" height="26" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="200.0" y="66" width="40" height="264" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M208 66 V200 M232 66 V200" fill="none" stroke="#b93a0a" stroke-width="2.5" />
+  {l.lc && <path d="M220 66 C262 110 262 190 220 250" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" />}
+  {l.N && <line x1="220" y1="4" x2="220" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.l0 && <g><path d="M294 66 H356" /><line x1="348" y1="68" x2="348" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<path d="M244 330 H356" />{l.h && <g><line x1="348" y1="152" x2="348" y2="328" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}<line x1="200" y1="290" x2="240" y2="290" marker-start="url(#ah)" marker-end="url(#ah)" />{l.lc && <g><path d="M100 66 H146 M100 250 H196" /><line x1="108" y1="68" x2="108" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.As && <g><path d="M204 100 H160" /></g>}</g>
+  <g class="sym"><Sym s={l.l0} x={354} y={112} /><Sym s={l.h} x={354} y={244} /><Sym s={l.d} x={246} y={295} /><Sym s={l.lc} x={84} y={190} /></g><g class="sym load"><Sym s={l.N} x={230} y={28} /><Sym s={l.As} x={134} y={105} /></g>
+</svg>

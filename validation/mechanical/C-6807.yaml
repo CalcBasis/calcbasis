@@ -1,0 +1,291 @@
+calculation: mechanical/C-6807
+cases:
+- id: C-6807-V1
+  title: Pressed pipe pile
+  kind: hand_calculation
+  source: 3·500 mm = 1.5 m; 0.6 % of the full circle; 35·20 mm.
+  inputs:
+    pile_diameter:
+      value: 500.0
+      unit: mm
+    inner_diameter:
+      value: 300.0
+      unit: mm
+    core_length:
+      value: 1.5
+      unit: m
+    bar_count:
+      value: 6.0
+      unit: '1'
+    bar_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      core_length_needed:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+      bar_area_needed:
+        value: 1178.09725
+        unit: mm**2
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 1884.95559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      anchorage:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6807-V2
+  title: 'Uplift pile: core and bars'
+  kind: hand_calculation
+  source: 900 kN over 0.8·π·300·0.35 N/mm = 3.41 m; 900 000/360 mm².
+  inputs:
+    load_type: uplift
+    pile_diameter:
+      value: 500.0
+      unit: mm
+    inner_diameter:
+      value: 300.0
+      unit: mm
+    uplift:
+      value: 900.0
+      unit: kN
+    core_length:
+      value: 3.5
+      unit: m
+    bar_count:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      core_length_needed:
+        value: 3.41046307
+        unit: m
+        rel_tol: 1.0e-06
+      bar_area_needed:
+        value: 2500.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      core_capacity:
+        value: 923.62824
+        unit: kN
+        rel_tol: 1.0e-06
+      bars_capacity:
+        value: 904.778684
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_capacity:
+        value: 904.778684
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 99.4718394
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6807-V3
+  title: Weld and end plate
+  kind: hand_calculation
+  source: π/4·(480² − 456²)·160 N; 11·π·(20 + 12)·(20 − 7.5)·60 N.
+  inputs:
+    load_type: uplift
+    pile_diameter:
+      value: 500.0
+      unit: mm
+    inner_diameter:
+      value: 300.0
+      unit: mm
+    uplift:
+      value: 900.0
+      unit: kN
+    weld_outer:
+      value: 480.0
+      unit: mm
+    weld_inner:
+      value: 456.0
+      unit: mm
+    weld_strength:
+      value: 160.0
+      unit: MPa
+    wire_count:
+      value: 11.0
+      unit: '1'
+    hole_top:
+      value: 20.0
+      unit: mm
+    hole_bottom:
+      value: 12.0
+      unit: mm
+    hole_step:
+      value: 5.0
+      unit: mm
+    hole_taper:
+      value: 10.0
+      unit: mm
+    plate_thickness:
+      value: 20.0
+      unit: mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      weld_capacity:
+        value: 2822.90949
+        unit: kN
+        rel_tol: 1.0e-06
+      plate_capacity:
+        value: 829.380461
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_capacity:
+        value: 829.380461
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6807-V4
+  title: Large lateral load
+  kind: hand_calculation
+  source: 6·600 mm = 3.6 m.
+  inputs:
+    load_type: lateral
+    pile_diameter:
+      value: 600.0
+      unit: mm
+    inner_diameter:
+      value: 340.0
+      unit: mm
+    core_length:
+      value: 3.0
+      unit: m
+    bar_count:
+      value: 3.0
+      unit: '1'
+    bar_diameter:
+      value: 18.0
+      unit: mm
+  expect:
+    warnings:
+    - core_too_short
+    - too_little_steel
+    - too_few_bars
+    results:
+      core_length_needed:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6807-B1
+  title: Small uplift
+  kind: boundary
+  source: The least depth of 3 m counts.
+  inputs:
+    load_type: uplift
+    pile_diameter:
+      value: 400.0
+      unit: mm
+    inner_diameter:
+      value: 210.0
+      unit: mm
+    uplift:
+      value: 100.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      core_length_needed:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+      bar_area_needed:
+        value: 277.777778
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-6807-B2
+  title: Pile of 400 mm in compression
+  kind: boundary
+  source: Three diameters are 1.2 m; 1.5 m counts.
+  inputs:
+    pile_diameter:
+      value: 400.0
+      unit: mm
+    inner_diameter:
+      value: 210.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      core_length_needed:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6807-R1
+  title: Uplift pile without its load
+  kind: reject
+  source: uplift is missing.
+  inputs:
+    load_type: uplift
+    pile_diameter:
+      value: 400.0
+      unit: mm
+    inner_diameter:
+      value: 210.0
+      unit: mm
+  expect_error: missing_input
+- id: C-6807-R2
+  title: Holes deeper than the plate
+  kind: reject
+  source: Nothing is left to shear.
+  inputs:
+    load_type: uplift
+    pile_diameter:
+      value: 400.0
+      unit: mm
+    inner_diameter:
+      value: 210.0
+      unit: mm
+    uplift:
+      value: 100.0
+      unit: kN
+    wire_count:
+      value: 7.0
+      unit: '1'
+    hole_top:
+      value: 20.0
+      unit: mm
+    hole_bottom:
+      value: 12.0
+      unit: mm
+    hole_step:
+      value: 18.0
+      unit: mm
+    hole_taper:
+      value: 22.0
+      unit: mm
+    plate_thickness:
+      value: 18.0
+      unit: mm
+  expect_error: invalid_value
+- id: C-6807-R3
+  title: Half of the weld
+  kind: reject
+  source: weld_inner and weld_strength are missing.
+  inputs:
+    load_type: uplift
+    pile_diameter:
+      value: 400.0
+      unit: mm
+    inner_diameter:
+      value: 210.0
+      unit: mm
+    uplift:
+      value: 100.0
+      unit: kN
+    weld_outer:
+      value: 380.0
+      unit: mm
+  expect_error: missing_input

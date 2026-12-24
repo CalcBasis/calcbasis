@@ -1,0 +1,273 @@
+calculation: mechanical/C-9008
+cases:
+- id: C-9008-V1
+  title: Whole ring pressed
+  kind: hand_calculation
+  source: A = π·(43² − 37.5²) = 1390.9 m²; N = 2π·40·500 + 30·A; M = π·40²·200 + 8000·2.5.
+  inputs:
+    shell_radius:
+      value: 40.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 500.0
+      unit: kN/m
+    varying_line_load:
+      value: 200.0
+      unit: kN/m
+    push:
+      value: 8000.0
+      unit: kN
+    push_height:
+      value: 2.5
+      unit: m
+    footing_pressure:
+      value: 30.0
+      unit: kPa
+    thrust:
+      value: 120.0
+      unit: kN/m
+    thrust_height:
+      value: 0.4
+      unit: m
+    seismic_capacity:
+      value: 180.0
+      unit: kPa
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      total_load:
+        value: 167391.911
+        unit: kN
+        rel_tol: 1.0e-06
+      total_moment:
+        value: 1025309.65
+        unit: kN*m
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 120.344438
+        unit: kPa
+        rel_tol: 1.0e-06
+      maximum_pressure:
+        value: 159.292935
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_pressure:
+        value: 81.3959413
+        unit: kPa
+        rel_tol: 1.0e-06
+      free_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      even_pressure:
+        value: 139.818687
+        unit: kPa
+        rel_tol: 1.0e-06
+      ring_tension:
+        value: 4800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tension_steel:
+        value: 13333.3333
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pressure_radius:
+        value: 40.3126294
+        unit: m
+        rel_tol: 1.0e-06
+      ring_moment:
+        value: 4332.58799
+        unit: kN*m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 73.7467292
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9008-V2
+  title: Ring that lifts off within 30° to 90°
+  kind: cross_check
+  source: Pressure without tension solved on a fine polar grid.
+  inputs:
+    shell_radius:
+      value: 40.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 300.0
+      unit: kN/m
+    varying_line_load:
+      value: 330.0
+      unit: kN/m
+  expect:
+    warnings:
+    - lifts_off_too_far
+    results:
+      maximum_pressure:
+        value: 118.069473
+        unit: kPa
+        rel_tol: 0.0001
+      free_angle:
+        value: 68.4449847
+        unit: deg
+        rel_tol: 0.002
+      minimum_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-9008-V3
+  title: Ring that lifts off a little
+  kind: cross_check
+  source: The same grid; the angle stays below 30°.
+  inputs:
+    shell_radius:
+      value: 40.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 300.0
+      unit: kN/m
+    varying_line_load:
+      value: 285.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      maximum_pressure:
+        value: 108.625706
+        unit: kPa
+        rel_tol: 0.0001
+      free_angle:
+        value: 10.129707
+        unit: deg
+        rel_tol: 0.02
+- id: C-9008-V4
+  title: Inward push of the columns
+  kind: hand_calculation
+  source: T = −50·40 = −2000 kN; M_r = 500·40·(r_p − 40) + 50·40·0.5.
+  inputs:
+    shell_radius:
+      value: 40.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 500.0
+      unit: kN/m
+    varying_line_load:
+      value: 0.0
+      unit: kN/m
+    thrust:
+      value: -50.0
+      unit: kN/m
+    thrust_height:
+      value: 0.5
+      unit: m
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      ring_tension:
+        value: -2000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      ring_moment:
+        value: 7252.58799
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-9008-B1
+  title: Soil just used up
+  kind: boundary
+  source: No moment, f_aE = N/A.
+  inputs:
+    shell_radius:
+      value: 40.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 500.0
+      unit: kN/m
+    varying_line_load:
+      value: 0.0
+      unit: kN/m
+    seismic_capacity:
+      value: 90.3444381705
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9008-R1
+  title: Shell beside the ring
+  kind: reject
+  source: r_s = 45 m > r_2.
+  inputs:
+    shell_radius:
+      value: 45.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 500.0
+      unit: kN/m
+    varying_line_load:
+      value: 0.0
+      unit: kN/m
+  expect_error: invalid_value
+- id: C-9008-R2
+  title: Tower tips over
+  kind: reject
+  source: The varying load is far above the weight.
+  inputs:
+    shell_radius:
+      value: 40.0
+      unit: m
+    inner_radius:
+      value: 37.5
+      unit: m
+    outer_radius:
+      value: 43.0
+      unit: m
+    line_load:
+      value: 100.0
+      unit: kN/m
+    varying_line_load:
+      value: 300.0
+      unit: kN/m
+  expect_error: out_of_scope

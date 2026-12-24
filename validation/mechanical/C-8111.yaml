@@ -1,0 +1,245 @@
+calculation: mechanical/C-8111
+cases:
+- id: C-8111-V1
+  title: Round base with a radius of 2 m
+  kind: hand_calculation
+  source: 'ν = 1/3, G = 80 MPa: K_v = 4·G·2/(2/3), K_h = 32·(2/3)·G·2/(13/3), K_r = 8·G·8/2, K_t = 16·G·8/3; damping
+    ratios as C/(2·√(K·m)).'
+  inputs:
+    shear_modulus:
+      value: 80.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.333333333333
+      unit: '1'
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+    shape: round
+    base_width:
+      value: 4.0
+      unit: m
+    mass:
+      value: 100.0
+      unit: t
+    rocking_inertia:
+      value: 200.0
+      unit: t*m**2
+    torsional_inertia:
+      value: 180.0
+      unit: t*m**2
+  expect:
+    results:
+      vertical_stiffness:
+        value: 960000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_stiffness:
+        value: 787692.308
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rocking_stiffness:
+        value: 2560000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      torsional_stiffness:
+        value: 3413333.33
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      vertical_dashpot:
+        value: 7741.25571
+        unit: kN*s/m
+        rel_tol: 1.0e-06
+      vertical_damping:
+        value: 0.395044301
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_damping:
+        value: 0.242068013
+        unit: '1'
+        rel_tol: 0.003
+      vertical_frequency:
+        value: 15.593936
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8111-V2
+  title: Rocking and twisting of the same base
+  kind: hand_calculation
+  source: ζ = C/(2·√(K·I)).
+  inputs:
+    shear_modulus:
+      value: 80.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.333333333333
+      unit: '1'
+    soil_density:
+      value: 1.8
+      unit: t/m**3
+    shape: round
+    base_width:
+      value: 4.0
+      unit: m
+    rocking_inertia:
+      value: 200.0
+      unit: t*m**2
+    torsional_inertia:
+      value: 180.0
+      unit: t*m**2
+  expect:
+    no_warnings: true
+    results:
+      rocking_dashpot:
+        value: 3900.25217
+        unit: kN*m*s/rad
+        rel_tol: 1.0e-06
+      rocking_damping:
+        value: 0.0861842111
+        unit: '1'
+        rel_tol: 0.001
+      torsional_damping:
+        value: 0.0689655172
+        unit: '1'
+        rel_tol: 1.0e-06
+      torsional_dashpot:
+        value: 3418.90944
+        unit: kN*m*s/rad
+        rel_tol: 1.0e-06
+      rocking_frequency:
+        value: 18.0063263
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8111-V3
+  title: Rectangular base
+  kind: hand_calculation
+  source: 'The equal circles have the same area, I and I_p: πr⁴/4 = L·B³/12, πr⁴/2 = B·L·(B² + L²)/12.'
+  inputs:
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.4
+      unit: '1'
+    soil_density:
+      value: 1.9
+      unit: t/m**3
+    base_width:
+      value: 3.0
+      unit: m
+    base_length:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      translation_radius:
+        value: 2.18509686
+        unit: m
+        rel_tol: 1.0e-06
+      rocking_radius:
+        value: 1.94543023
+        unit: m
+        rel_tol: 1.0e-06
+      torsion_radius:
+        value: 2.28069528
+        unit: m
+        rel_tol: 1.0e-06
+      rocking_stiffness:
+        value: 1636192.76
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+- id: C-8111-B1
+  title: Soil without change of volume
+  kind: boundary
+  source: 'ν = 0.5: K_v = 8·G·r, K_h = 16·G·r/3.'
+  inputs:
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.5
+      unit: '1'
+    soil_density:
+      value: 1.9
+      unit: t/m**3
+    shape: round
+    base_width:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      vertical_stiffness:
+        value: 400000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_stiffness:
+        value: 266666.667
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-8111-B2
+  title: Tall block that rocks
+  kind: boundary
+  source: B_r above 1.
+  inputs:
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.5
+      unit: '1'
+    soil_density:
+      value: 2.0
+      unit: t/m**3
+    shape: round
+    base_width:
+      value: 2.0
+      unit: m
+    rocking_inertia:
+      value: 32.0
+      unit: t*m**2
+  expect:
+    warnings:
+    - little_rocking_damping
+    results:
+      rocking_damping:
+        value: 0.0216506351
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8111-R1
+  title: Impossible Poisson ratio
+  kind: reject
+  source: 0.6 is above 0.5.
+  inputs:
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.6
+      unit: '1'
+    soil_density:
+      value: 1.9
+      unit: t/m**3
+    shape: round
+    base_width:
+      value: 2.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-8111-R2
+  title: One side only
+  kind: reject
+  source: base_length is missing.
+  inputs:
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.4
+      unit: '1'
+    soil_density:
+      value: 1.9
+      unit: t/m**3
+    base_width:
+      value: 2.0
+      unit: m
+  expect_error: missing_input

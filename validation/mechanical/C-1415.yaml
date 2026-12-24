@@ -1,0 +1,523 @@
+calculation: mechanical/C-1415
+cases:
+- id: C-1415-V1
+  title: Footing slab to EN 1992
+  kind: cross_check
+  source: Neutral axis by bisection and stress from the inertia of the cracked section.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - crack_too_wide
+    results:
+      crack_width:
+        value: 0.204890684
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 175.246478
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 93.9601078
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.525739434
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_spacing:
+        value: 389.71907
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 6.0907705
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-V2
+  title: The same slab in Hong Kong
+  kind: cross_check
+  source: Neutral axis by bisection and stress from the inertia of the cracked section. Half of the modulus 25.1
+    kN/mm².
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.161550267
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 182.275664
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 141.240489
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.751583642
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_distance:
+        value: 86.0468636
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 15.9407251
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-V3
+  title: The same slab in India, with creep
+  kind: cross_check
+  source: Neutral axis by bisection and stress from the inertia of the cracked section.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    creep_coefficient:
+      value: 1.6
+      unit: '1'
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.165884492
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 183.87349
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 151.483682
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.77554323
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_distance:
+        value: 86.0468636
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 18.9877153
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-V4
+  title: Plain bars, short load, with creep
+  kind: cross_check
+  source: Neutral axis by bisection and stress from the inertia of the cracked section.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    creep_coefficient:
+      value: 1.5
+      unit: '1'
+    duration: short
+    bar_surface: plain
+    allowed_width:
+      value: 0.4
+      unit: mm
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crack_width:
+        value: 0.306139635
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 181.874614
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 138.641215
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.545623842
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_spacing:
+        value: 561.081851
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 15.2269263
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-B1
+  title: Bars far apart
+  kind: boundary
+  source: 320 mm is above 5·58 mm.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_spacing:
+      value: 320.0
+      unit: mm
+    moment:
+      value: 60.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - wide_spacing
+    results:
+      crack_width:
+        value: 0.539173064
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 225.301186
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 54.4625403
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.675903558
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_spacing:
+        value: 797.707096
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 442.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 6.0907705
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-B2
+  title: Hardly loaded
+  kind: boundary
+  source: The concrete in tension takes more than the whole strain.
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 30.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - not_cracked
+    results:
+      crack_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      mean_strain:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-1415-B3
+  title: Limit of 0.1 mm in Hong Kong
+  kind: boundary
+  source: 'Equation 7.2(a): the tension of the concrete counts 1.5 times.'
+  inputs:
+    code: hk2013
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    allowed_width:
+      value: 0.1
+      unit: mm
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - crack_too_wide
+    results:
+      crack_width:
+        value: 0.124705518
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 182.275664
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 141.240489
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 0.580170053
+        unit: '1'
+        rel_tol: 1.0e-06
+      bar_distance:
+        value: 86.0468636
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 15.9407251
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-B4
+  title: Steel near yield
+  kind: boundary
+  source: Above 0.8·f_yk.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 400.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - steel_stress_high
+    - crack_too_wide
+    results:
+      crack_width:
+        value: 0.750980019
+        unit: mm
+        rel_tol: 1.0e-06
+      steel_stress:
+        value: 467.323942
+        unit: MPa
+        rel_tol: 1.0e-06
+      neutral_axis:
+        value: 93.9601078
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_strain:
+        value: 1.92697786
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_spacing:
+        value: 389.71907
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_depth:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-06
+      modular_ratio:
+        value: 6.0907705
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1415-R1
+  title: No room for the bars
+  kind: reject
+  source: Cover of 500 mm.
+  inputs:
+    code: en1992
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 500.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 150.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-1415-R2
+  title: Bars overlap
+  kind: reject
+  source: Spacing below the diameter.
+  inputs:
+    code: is456
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    thickness:
+      value: 500.0
+      unit: mm
+    cover:
+      value: 50.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_spacing:
+      value: 15.0
+      unit: mm
+    moment:
+      value: 150.0
+      unit: kN*m/m
+    steel_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value

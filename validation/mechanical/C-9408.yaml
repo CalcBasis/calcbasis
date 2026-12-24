@@ -1,0 +1,299 @@
+calculation: mechanical/C-9408
+cases:
+- id: C-9408-V1
+  title: FHWA NHI-06-089, Example 10-1
+  kind: published
+  source: Earth pressure 258.1 and 516.6 psf, water 748.8 psf at the base of a wall of 18 ft with water 12 ft high.
+  inputs:
+    wall_height:
+      value: 5.4864
+      unit: m
+    water_height:
+      value: 3.6576
+      unit: m
+    earth_factor:
+      value: 0.374
+      unit: '1'
+    unit_weight:
+      value: 18.0650583423
+      unit: kN/m**3
+    saturated_unit_weight:
+      value: 18.8504956615
+      unit: kN/m**3
+    base_width:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      earth_pressure_at_water:
+        value: 12.3578948
+        unit: kPa
+        rel_tol: 0.001
+      earth_pressure_at_base:
+        value: 24.7349418
+        unit: kPa
+        rel_tol: 0.001
+      heel_pressure:
+        value: 35.8527379
+        unit: kPa
+        rel_tol: 0.001
+- id: C-9408-V2
+  title: Still water and a load on the ground
+  kind: cross_check
+  source: Total stress less water pressure, summed over 200000 strips.
+  inputs:
+    wall_height:
+      value: 6.0
+      unit: m
+    water_height:
+      value: 4.0
+      unit: m
+    front_water_height:
+      value: 1.0
+      unit: m
+    earth_factor:
+      value: 0.33
+      unit: '1'
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    saturated_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    surcharge:
+      value: 10.0
+      unit: kPa
+    base_width:
+      value: 3.5
+      unit: m
+    seepage: 'no'
+  expect:
+    no_warnings: true
+    results:
+      earth_thrust:
+        value: 106.110444
+        unit: kN/m
+        rel_tol: 1.0e-05
+      water_thrust:
+        value: 78.4532
+        unit: kN/m
+        rel_tol: 1.0e-05
+      total_thrust:
+        value: 184.563644
+        unit: kN/m
+        rel_tol: 1.0e-05
+      thrust_height:
+        value: 1.89834168
+        unit: m
+        rel_tol: 1.0e-05
+      heel_pressure:
+        value: 39.2266
+        unit: kPa
+        rel_tol: 1.0e-06
+      toe_pressure:
+        value: 9.80665
+        unit: kPa
+        rel_tol: 1.0e-06
+      front_thrust:
+        value: 4.903325
+        unit: kN/m
+        rel_tol: 1.0e-06
+      base_uplift:
+        value: 85.8081875
+        unit: kN/m
+        rel_tol: 1.0e-06
+      drained_thrust:
+        value: 126.72
+        unit: kN/m
+        rel_tol: 1.0e-06
+      thrust_ratio:
+        value: 1.45646815
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 1.2822605
+        unit: '1'
+        rel_tol: 1.0e-05
+      head_loss:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-9408-V3
+  title: Water that seeps below the wall
+  kind: cross_check
+  source: Total stress less water pressure, summed over 200000 strips. i = 3/8.5.
+  inputs:
+    wall_height:
+      value: 6.0
+      unit: m
+    water_height:
+      value: 4.0
+      unit: m
+    front_water_height:
+      value: 1.0
+      unit: m
+    earth_factor:
+      value: 0.33
+      unit: '1'
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    saturated_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    surcharge:
+      value: 10.0
+      unit: kPa
+    base_width:
+      value: 3.5
+      unit: m
+    seepage: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      earth_thrust:
+        value: 115.247934
+        unit: kN/m
+        rel_tol: 1.0e-05
+      water_thrust:
+        value: 50.7638353
+        unit: kN/m
+        rel_tol: 1.0e-05
+      total_thrust:
+        value: 166.01177
+        unit: kN/m
+        rel_tol: 1.0e-05
+      thrust_height:
+        value: 1.96148157
+        unit: m
+        rel_tol: 1.0e-05
+      heel_pressure:
+        value: 25.3819176
+        unit: kPa
+        rel_tol: 1.0e-06
+      toe_pressure:
+        value: 13.2678206
+        unit: kPa
+        rel_tol: 1.0e-06
+      front_thrust:
+        value: 6.63391029
+        unit: kN/m
+        rel_tol: 1.0e-06
+      base_uplift:
+        value: 67.6370419
+        unit: kN/m
+        rel_tol: 1.0e-06
+      drained_thrust:
+        value: 126.72
+        unit: kN/m
+        rel_tol: 1.0e-06
+      thrust_ratio:
+        value: 1.31006763
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 1.19173264
+        unit: '1'
+        rel_tol: 1.0e-05
+      head_loss:
+        value: 0.352941176
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9408-B1
+  title: Dry wall
+  kind: boundary
+  source: The thrust is the drained thrust, K·γ·H²/2 at H/3.
+  inputs:
+    wall_height:
+      value: 3.0
+      unit: m
+    water_height:
+      value: 0.0
+      unit: m
+    earth_factor:
+      value: 0.3
+      unit: '1'
+    unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    saturated_unit_weight:
+      value: 21.0
+      unit: kN/m**3
+    base_width:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      total_thrust:
+        value: 27.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      thrust_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      thrust_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_thrust:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+- id: C-9408-R1
+  title: Water above the ground
+  kind: reject
+  source: h_w = 7 m, H = 6 m.
+  inputs:
+    wall_height:
+      value: 6.0
+      unit: m
+    water_height:
+      value: 7.0
+      unit: m
+    earth_factor:
+      value: 0.3
+      unit: '1'
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    saturated_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    base_width:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value
+- id: C-9408-R2
+  title: Water in front above the water behind
+  kind: reject
+  source: The wall would be pushed the other way.
+  inputs:
+    wall_height:
+      value: 6.0
+      unit: m
+    water_height:
+      value: 2.0
+      unit: m
+    front_water_height:
+      value: 3.0
+      unit: m
+    earth_factor:
+      value: 0.3
+      unit: '1'
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    saturated_unit_weight:
+      value: 20.0
+      unit: kN/m**3
+    base_width:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value

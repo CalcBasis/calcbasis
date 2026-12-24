@@ -1,0 +1,245 @@
+calculation: mechanical/C-8405
+cases:
+- id: C-8405-V1
+  title: Pump on a block
+  kind: hand_calculation
+  source: '2.5·4·0.8 = 8 t: ratio 4; 10 t on 4 m²; 0.2/2.5·2/10.'
+  inputs:
+    machine_mass:
+      value: 2.0
+      unit: t
+    base_x:
+      value: 2.5
+      unit: m
+    base_y:
+      value: 1.6
+      unit: m
+    height:
+      value: 0.8
+      unit: m
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+    machine_x:
+      value: 0.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      foundation_mass:
+        value: 8.0
+        unit: t
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure:
+        value: 24.516625
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 25.538151
+        unit: percent
+        rel_tol: 1.0e-06
+      mass_use:
+        value: 62.5
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 1.6
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_use:
+        value: 32.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8405-V2
+  title: The same with vibration
+  kind: cross_check
+  source: Amplitude of the complex equation F/(K − m·ω² + i·ω·c) with c = 2·ζ·√(K·m).
+  inputs:
+    machine_mass:
+      value: 2.0
+      unit: t
+    base_x:
+      value: 2.5
+      unit: m
+    base_y:
+      value: 1.6
+      unit: m
+    height:
+      value: 0.8
+      unit: m
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+    coefficient:
+      value: 60000.0
+      unit: kN/m**3
+    speed:
+      value: 980.0
+      unit: rpm
+    exciting_force:
+      value: 3.0
+      unit: kN
+    damping:
+      value: 0.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 20.1423625
+        unit: um
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 24.6561778
+        unit: Hz
+        rel_tol: 1.0e-06
+      vibration_use:
+        value: 10.0711812
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8405-V3
+  title: Block too light, machine at the edge
+  kind: hand_calculation
+  source: '4 t: ratio 2; 1·2/6 over 2.5 m.'
+  inputs:
+    machine_mass:
+      value: 2.0
+      unit: t
+    base_x:
+      value: 2.5
+      unit: m
+    base_y:
+      value: 1.6
+      unit: m
+    height:
+      value: 0.4
+      unit: m
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+    machine_x:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - not_enough
+    results:
+      mass_use:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 13.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 266.666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8405-B1
+  title: Mass ratio at the limit
+  kind: boundary
+  source: 5 t below 2 t.
+  inputs:
+    machine_mass:
+      value: 2.0
+      unit: t
+    base_x:
+      value: 2.5
+      unit: m
+    base_y:
+      value: 1.6
+      unit: m
+    height:
+      value: 0.5
+      unit: m
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      mass_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8405-B2
+  title: Speed close to the natural frequency
+  kind: boundary
+  source: 'r = 1 and ζ = 0.2: D = 2.5.'
+  inputs:
+    machine_mass:
+      value: 2.0
+      unit: t
+    base_x:
+      value: 2.5
+      unit: m
+    base_y:
+      value: 1.6
+      unit: m
+    height:
+      value: 0.8
+      unit: m
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+    coefficient:
+      value: 60000.0
+      unit: kN/m**3
+    speed:
+      value: 1479.37066575
+      unit: rpm
+    exciting_force:
+      value: 3.0
+      unit: kN
+    damping:
+      value: 0.2
+      unit: '1'
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      displacement:
+        value: 31.25
+        unit: um
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8405-R1
+  title: Vibration with half of the data
+  kind: reject
+  source: speed, exciting_force and damping are missing.
+  inputs:
+    machine_mass:
+      value: 2.0
+      unit: t
+    base_x:
+      value: 2.5
+      unit: m
+    base_y:
+      value: 1.6
+      unit: m
+    height:
+      value: 0.8
+      unit: m
+    bearing_capacity:
+      value: 120.0
+      unit: kPa
+    coefficient:
+      value: 60000.0
+      unit: kN/m**3
+  expect_error: missing_input

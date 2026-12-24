@@ -1,0 +1,301 @@
+calculation: mechanical/C-5101
+cases:
+- id: C-5101-V1
+  title: Six columns on a raft of 24 by 12 m
+  kind: hand_calculation
+  source: e_x = 4400/14800 = 0.297 m against 24/60 = 0.4 m; e_y = 4000/14800 = 0.270 m against 0.2 m.
+  inputs:
+    length:
+      value: 24.0
+      unit: m
+    width:
+      value: 12.0
+      unit: m
+    columns:
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+      load:
+        value: 2000.0
+        unit: kN
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 11.0
+        unit: m
+      load:
+        value: 2200.0
+        unit: kN
+    - x:
+        value: 12.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+      load:
+        value: 3000.0
+        unit: kN
+    - x:
+        value: 12.0
+        unit: m
+      y:
+        value: 11.0
+        unit: m
+      load:
+        value: 3000.0
+        unit: kN
+    - x:
+        value: 23.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+      load:
+        value: 2000.0
+        unit: kN
+    - x:
+        value: 23.0
+        unit: m
+      y:
+        value: 11.0
+        unit: m
+      load:
+        value: 2600.0
+        unit: kN
+  expect:
+    warnings:
+    - too_far_from_the_centre
+    results:
+      eccentricity_x:
+        value: 0.297297297
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity_y:
+        value: 0.27027027
+        unit: m
+        rel_tol: 1.0e-06
+      limit_x:
+        value: 0.4
+        unit: m
+        rel_tol: 1.0e-06
+      limit_y:
+        value: 0.2
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 135.135135
+        unit: percent
+        rel_tol: 1.0e-06
+      extension_y:
+        value: 0.540540541
+        unit: m
+        rel_tol: 1.0e-06
+      total_load:
+        value: 14800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 51.3888889
+        unit: kPa
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 62.1527778
+        unit: kPa
+        rel_tol: 1.0e-06
+      min_pressure:
+        value: 40.625
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-5101-V2
+  title: The same with the weight of the raft
+  kind: hand_calculation
+  source: 7200 kN at the centre pull the resultant inwards.
+  inputs:
+    length:
+      value: 24.0
+      unit: m
+    width:
+      value: 12.0
+      unit: m
+    columns:
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+      load:
+        value: 2000.0
+        unit: kN
+    - x:
+        value: 1.0
+        unit: m
+      y:
+        value: 11.0
+        unit: m
+      load:
+        value: 2200.0
+        unit: kN
+    - x:
+        value: 12.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+      load:
+        value: 3000.0
+        unit: kN
+    - x:
+        value: 12.0
+        unit: m
+      y:
+        value: 11.0
+        unit: m
+      load:
+        value: 3000.0
+        unit: kN
+    - x:
+        value: 23.0
+        unit: m
+      y:
+        value: 1.0
+        unit: m
+      load:
+        value: 2000.0
+        unit: kN
+    - x:
+        value: 23.0
+        unit: m
+      y:
+        value: 11.0
+        unit: m
+      load:
+        value: 2600.0
+        unit: kN
+    raft_weight:
+      value: 7200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_y:
+        value: 0.181818182
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.9090909
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5101-B1
+  title: Resultant exactly at the limit
+  kind: boundary
+  source: A moment of 0.5 m times the load on a raft of 30 m.
+  inputs:
+    length:
+      value: 30.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    columns:
+    - x:
+        value: 15.0
+        unit: m
+      y:
+        value: 5.0
+        unit: m
+      load:
+        value: 1000.0
+        unit: kN
+      moment_x:
+        value: 500.0
+        unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-5101-B2
+  title: Load near a corner
+  kind: boundary
+  source: The base lifts, so no pressures are given.
+  inputs:
+    length:
+      value: 10.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    columns:
+    - x:
+        value: 8.0
+        unit: m
+      y:
+        value: 5.0
+        unit: m
+      load:
+        value: 1000.0
+        unit: kN
+  expect:
+    warnings:
+    - too_far_from_the_centre
+    - edge_lifts
+    results:
+      eccentricity_x:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-5101-R1
+  title: Column beside the raft
+  kind: reject
+  source: x must lie on the raft.
+  inputs:
+    length:
+      value: 10.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    columns:
+    - x:
+        value: 11.0
+        unit: m
+      y:
+        value: 5.0
+        unit: m
+      load:
+        value: 1000.0
+        unit: kN
+  expect_error: invalid_value
+- id: C-5101-R2
+  title: Raft pulled up
+  kind: reject
+  source: No pressure is left.
+  inputs:
+    length:
+      value: 10.0
+      unit: m
+    width:
+      value: 10.0
+      unit: m
+    columns:
+    - x:
+        value: 5.0
+        unit: m
+      y:
+        value: 5.0
+        unit: m
+      load:
+        value: -1000.0
+        unit: kN
+  expect_error: out_of_scope

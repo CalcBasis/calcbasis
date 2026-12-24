@@ -1,0 +1,391 @@
+calculation: mechanical/C-9201
+cases:
+- id: C-9201-V1
+  title: Self-weight collapse in Guanzhong
+  kind: cross_check
+  source: Sum over slices of 1 mm with the factors of the tables; Δ_zs = 0.9·(4·20 + 5·25 + 4·20 + 3·16) = 299.7
+    mm.
+  inputs:
+    region: guanzhong
+    water_from_below: 'no'
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.01
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.06
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.025
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.012
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 2.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - self_weight_site
+    results:
+      self_weight_collapse:
+        value: 299.7
+        unit: mm
+        rel_tol: 1.0e-06
+      total_collapse:
+        value: 807.0
+        unit: mm
+        rel_tol: 1.0e-05
+      collapsible_depth:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9201-V2
+  title: No self-weight collapse, counted to 10 m
+  kind: cross_check
+  source: Sum over slices of 1 mm; Δ_zs = 0.5·4·16 = 32 mm, layers with 0.012 or less do not count.
+  inputs:
+    region: other
+    water_from_below: 'no'
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.045
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      self_weight_collapse:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      total_collapse:
+        value: 540.0
+        unit: mm
+        rel_tol: 1.0e-05
+      counted_depth:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9201-V3
+  title: Wide raft with a deep compression depth
+  kind: cross_check
+  source: The same to 14 m below the base.
+  inputs:
+    region: other
+    water_from_below: 'no'
+    compression_depth:
+      value: 14.0
+      unit: m
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.04
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.05
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.045
+        unit: '1'
+      self_weight_collapse:
+        value: 0.016
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      collapse:
+        value: 0.03
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 6.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_collapse:
+        value: 576.0
+        unit: mm
+        rel_tol: 1.0e-05
+      counted_depth:
+        value: 14.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9201-V4
+  title: Thirty metres of loess in Longxi
+  kind: hand_calculation
+  source: 20·(1.5·5 + 1.5·5 + 1.5·0.9·10 + 1.5·0.6·5 + 1.5·0.5·5) = 735 mm; with rising water 20·1.5·30 = 900 mm.
+  inputs:
+    region: longxi
+    water_from_below: 'no'
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 30.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 1.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - self_weight_site
+    results:
+      total_collapse:
+        value: 735.0
+        unit: mm
+        rel_tol: 1.0e-06
+      self_weight_collapse:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9201-V5
+  title: The same with rising ground water
+  kind: hand_calculation
+  source: 20·1.5·30 = 900 mm.
+  inputs:
+    region: longxi
+    water_from_below: 'yes'
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 30.0
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.02
+        unit: '1'
+    - thickness:
+        value: 1.0
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect:
+    warnings:
+    - self_weight_site
+    results:
+      total_collapse:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9201-B1
+  title: Coefficient of exactly 0.015
+  kind: boundary
+  source: 'The layer counts: 1.5·15·4 = 90 mm; Δ_zs = 0.5·15·4 = 30 mm.'
+  inputs:
+    region: other
+    water_from_below: 'no'
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.0
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      collapse:
+        value: 0.015
+        unit: '1'
+      self_weight_collapse:
+        value: 0.015
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      total_collapse:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-06
+      self_weight_collapse:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9201-R1
+  title: Base below the layers
+  kind: reject
+  source: Nothing is left.
+  inputs:
+    region: other
+    water_from_below: 'no'
+    base_depth:
+      value: 2.0
+      unit: m
+    layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      collapse:
+        value: 0.02
+        unit: '1'
+      self_weight_collapse:
+        value: 0.0
+        unit: '1'
+  expect_error: invalid_value

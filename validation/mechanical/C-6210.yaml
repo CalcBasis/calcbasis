@@ -1,0 +1,251 @@
+calculation: mechanical/C-6210
+cases:
+- id: C-6210-V1
+  title: Prestressed pile of FHWA Example 9-4
+  kind: published
+  source: 'FHWA NHI-06-089, Example 9-4: f''c = 4000 psi, f_pe = 700 psi: 2700 psi allowed in compression, 1960
+    psi computed, no tension, 63 blows per foot.'
+  inputs:
+    pile_type: prestressed
+    concrete_strength:
+      value: 27.5790291727
+      unit: MPa
+    prestress:
+      value: 4.82633010522
+      unit: MPa
+    environment: normal
+    compression_stress:
+      value: 13.5137242946
+      unit: MPa
+    tension_stress:
+      value: 0.0
+      unit: MPa
+    blows:
+      value: 63.0
+      unit: '1'
+  expect:
+    warnings:
+    - low_prestress
+    - weak_concrete
+    results:
+      driving_compression:
+        value: 18.6158447
+        unit: MPa
+        rel_tol: 1.0e-06
+      compression_use:
+        value: 72.5925926
+        unit: percent
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      blows_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      driving_tension:
+        value: 6.1392236
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 7.7979705
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6210-V2
+  title: H-pile with load tests
+  kind: hand_calculation
+  source: 0.33·345, 0.9·345; 141 cm².
+  inputs:
+    pile_type: steel
+    yield_strength:
+      value: 345.0
+      unit: MPa
+    load_tests: confirmed
+    steel_area:
+      value: 141.0
+      unit: cm**2
+    compression_stress:
+      value: 280.0
+      unit: MPa
+    blows:
+      value: 100.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      design_stress:
+        value: 113.85
+        unit: MPa
+        rel_tol: 1.0e-06
+      driving_compression:
+        value: 310.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1605.285
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_use:
+        value: 90.1771337
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6210-V3
+  title: Pipe filled with concrete
+  kind: hand_calculation
+  source: 0.25·241 on 100 cm² and 0.4·28 on 600 cm².
+  inputs:
+    pile_type: filled_pipe
+    yield_strength:
+      value: 241.0
+      unit: MPa
+    concrete_strength:
+      value: 28.0
+      unit: MPa
+    steel_area:
+      value: 100.0
+      unit: cm**2
+    concrete_area:
+      value: 600.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      design_load:
+        value: 1274.5
+        unit: kN
+        rel_tol: 1.0e-06
+      design_stress:
+        value: 60.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      driving_tension:
+        value: 216.9
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6210-V4
+  title: Pile with ordinary bars
+  kind: hand_calculation
+  source: 0.33·35, 0.85·35, 0.7·420.
+  inputs:
+    pile_type: reinforced
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 420.0
+      unit: MPa
+    concrete_area:
+      value: 900.0
+      unit: cm**2
+    compression_stress:
+      value: 32.0
+      unit: MPa
+    blows:
+      value: 20.0
+      unit: '1'
+  expect:
+    warnings:
+    - overstressed
+    - blow_count
+    results:
+      design_stress:
+        value: 11.55
+        unit: MPa
+        rel_tol: 1.0e-06
+      driving_compression:
+        value: 29.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      driving_tension:
+        value: 294.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_load:
+        value: 1039.5
+        unit: kN
+        rel_tol: 1.0e-06
+      compression_use:
+        value: 107.563025
+        unit: percent
+        rel_tol: 1.0e-06
+      blows_ok:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-6210-V5
+  title: Timber pile
+  kind: hand_calculation
+  source: 3·8 MPa while driving.
+  inputs:
+    pile_type: timber
+    timber_stress:
+      value: 8.0
+      unit: MPa
+    concrete_area:
+      value: 500.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      driving_compression:
+        value: 24.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      design_load:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6210-B1
+  title: Corrosive ground and the last allowed blow count
+  kind: boundary
+  source: Only the prestress takes tension; 144 blows.
+  inputs:
+    pile_type: prestressed
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    prestress:
+      value: 6.0
+      unit: MPa
+    tension_stress:
+      value: 6.0
+      unit: MPa
+    blows:
+      value: 144.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      driving_tension:
+        value: 6.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_use:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      blows_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6210-R1
+  title: Steel pile without its strength
+  kind: reject
+  source: yield_strength is missing.
+  inputs:
+    pile_type: steel
+  expect_error: missing_input
+- id: C-6210-R2
+  title: Prestress above the strength
+  kind: reject
+  source: 0.33·40 < 0.27·60.
+  inputs:
+    pile_type: prestressed
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    prestress:
+      value: 60.0
+      unit: MPa
+  expect_error: invalid_value

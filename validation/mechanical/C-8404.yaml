@@ -1,0 +1,154 @@
+calculation: mechanical/C-8404
+cases:
+- id: C-8404-V1
+  title: Lathe of 5 m
+  kind: hand_calculation
+  source: 0.3 + 0.07·5 = 0.65 m; 5.6·2·0.65 = 7.28 m³, 182 kN; (120 + 20 + 182)/11.2 kPa.
+  inputs:
+    machine: horizontal_lathe
+    machine_length:
+      value: 5.0
+      unit: m
+    base_length:
+      value: 5.6
+      unit: m
+    base_width:
+      value: 2.0
+      unit: m
+    machine_weight:
+      value: 120.0
+      unit: kN
+    workpiece_weight:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 0.65
+        unit: m
+        rel_tol: 1.0e-06
+      volume:
+        value: 7.28
+        unit: m**3
+        rel_tol: 1.0e-06
+      block_weight:
+        value: 182.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_pressure:
+        value: 28.75
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-8404-V2
+  title: Radial drill of 3.5 m height
+  kind: hand_calculation
+  source: 0.2 + 0.13·3.5 m.
+  inputs:
+    machine: radial_drill
+    machine_height:
+      value: 3.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 0.655
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8404-V3
+  title: Heavy jig borer on soft ground
+  kind: hand_calculation
+  source: 0.5 + 0.15·4 = 1.1 m; 2·(400 + 50) = 900 kN of preload.
+  inputs:
+    machine: jig_borer
+    machine_length:
+      value: 4.0
+      unit: m
+    machine_weight:
+      value: 400.0
+      unit: kN
+    workpiece_weight:
+      value: 50.0
+      unit: kN
+    precise_on_soft_ground: 'yes'
+  expect:
+    warnings:
+    - preload
+    results:
+      thickness:
+        value: 1.1
+        unit: m
+        rel_tol: 1.0e-06
+      preload:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8404-B1
+  title: Shaper with its range
+  kind: boundary
+  source: 0.6 to 1.0 m; the upper value is used.
+  inputs:
+    machine: shaper
+  expect:
+    no_warnings: true
+    results:
+      thickness:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8404-W1
+  title: Long gantry mill
+  kind: boundary
+  source: 0.3 + 0.075·12 = 1.2 m; more than 11 m long.
+  inputs:
+    machine: gantry_mill
+    machine_length:
+      value: 12.0
+      unit: m
+    base_length:
+      value: 13.0
+      unit: m
+  expect:
+    warnings:
+    - design_as_beam
+    results:
+      thickness:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8404-W2
+  title: Block of 8 m, shorter than the machine
+  kind: boundary
+  source: Mesh between 6 and 11 m.
+  inputs:
+    machine: deep_hole_drill
+    machine_length:
+      value: 9.0
+      unit: m
+    base_length:
+      value: 8.0
+      unit: m
+  expect:
+    warnings:
+    - short_block
+    - mesh_needed
+    results:
+      thickness:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-8404-R1
+  title: No height for a vertical lathe
+  kind: reject
+  source: The table counts the height.
+  inputs:
+    machine: vertical_lathe
+    machine_length:
+      value: 4.0
+      unit: m
+  expect_error: missing_input

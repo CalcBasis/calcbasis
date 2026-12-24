@@ -1,0 +1,146 @@
+calculation: mechanical/C-9312
+cases:
+- id: C-9312-V1
+  title: Hammer of 20 t from 15 m on loess
+  kind: hand_calculation
+  source: E = 20·9.80665·15 = 2942 kN·m; z_1 = 4 + 0.942 m; 200 kN over a round base of 2.4 m.
+  inputs:
+    soil: fine
+    hammer_mass:
+      value: 20.0
+      unit: t
+    drop_height:
+      value: 15.0
+      unit: m
+    hammer_diameter:
+      value: 2.4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      energy_used:
+        value: 2941.995
+        unit: kJ
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 4.941995
+        unit: m
+        rel_tol: 1.0e-06
+      most_depth:
+        value: 5.941995
+        unit: m
+        rel_tol: 1.0e-06
+      last_blow_settlement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_spacing:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      most_spacing:
+        value: 8.4
+        unit: m
+        rel_tol: 1.0e-06
+      edge_extension:
+        value: 3.29466333
+        unit: m
+        rel_tol: 1.0e-06
+      hammer_pressure:
+        value: 43.3549117
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9312-V2
+  title: Energy for 8.5 m in sand
+  kind: hand_calculation
+  source: The row of 6000 kN·m starts at 8.5 m; 4000 kN·m gives 7 m only.
+  inputs:
+    soil: coarse
+    energy:
+      value: 4000.0
+      unit: kJ
+    wanted_depth:
+      value: 8.5
+      unit: m
+    liquefiable: 'yes'
+  expect:
+    warnings:
+    - too_shallow
+    results:
+      energy_needed:
+        value: 6000.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      least_depth:
+        value: 7.0
+        unit: m
+        rel_tol: 1.0e-06
+      last_blow_settlement:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_extension:
+        value: 5.66666667
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9312-V3
+  title: Between two rows
+  kind: hand_calculation
+  source: '9000 kN·m in clay: 8.25 to 8.75 m; 8.25 m needs 9000 kN·m.'
+  inputs:
+    soil: fine
+    energy:
+      value: 9000.0
+      unit: kJ
+    wanted_depth:
+      value: 8.25
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 8.25
+        unit: m
+        rel_tol: 1.0e-06
+      most_depth:
+        value: 8.75
+        unit: m
+        rel_tol: 1.0e-06
+      energy_needed:
+        value: 9000.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      last_blow_settlement:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9312-B1
+  title: Last row
+  kind: boundary
+  source: 12000 kN·m.
+  inputs:
+    soil: coarse
+    energy:
+      value: 12000.0
+      unit: kJ
+  expect:
+    no_warnings: true
+    results:
+      least_depth:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      most_depth:
+        value: 11.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9312-R1
+  title: Above the table
+  kind: reject
+  source: 15000 kN·m.
+  inputs:
+    soil: coarse
+    energy:
+      value: 15000.0
+      unit: kJ
+  expect_error: out_of_scope

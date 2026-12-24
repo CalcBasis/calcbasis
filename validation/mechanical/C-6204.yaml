@@ -1,0 +1,638 @@
+calculation: mechanical/C-6204
+cases:
+- id: C-6204-V1
+  title: Eslami, clay over sand
+  kind: cross_check
+  source: Shaft from 1.2 million slices, geometric mean from 480 000.
+  inputs:
+    method: eslami
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 1.0
+        unit: MPa
+      sleeve_friction:
+        value: 20.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 5.0
+        unit: m
+      cone_resistance:
+        value: 3.0
+        unit: MPa
+      sleeve_friction:
+        value: 30.0
+        unit: kPa
+      pore_pressure:
+        value: 50.0
+        unit: kPa
+    - depth:
+        value: 10.0
+        unit: m
+      cone_resistance:
+        value: 8.0
+        unit: MPa
+      sleeve_friction:
+        value: 60.0
+        unit: kPa
+      pore_pressure:
+        value: 80.0
+        unit: kPa
+    - depth:
+        value: 12.0
+        unit: m
+      cone_resistance:
+        value: 12.0
+        unit: MPa
+      sleeve_friction:
+        value: 90.0
+        unit: kPa
+      pore_pressure:
+        value: 90.0
+        unit: kPa
+    - depth:
+        value: 15.0
+        unit: m
+      cone_resistance:
+        value: 14.0
+        unit: MPa
+      sleeve_friction:
+        value: 100.0
+        unit: kPa
+      pore_pressure:
+        value: 120.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      factor:
+        value: 2.5
+        unit: '1'
+      clay:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      factor:
+        value: 0.4
+        unit: '1'
+      clay:
+        value: 0.0
+        unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 637.469362
+        unit: kN
+        rel_tol: 1.0e-05
+      mean_cone:
+        value: 9.88073979
+        unit: MPa
+        rel_tol: 0.0001
+      nominal_resistance:
+        value: 1879.11974
+        unit: kN
+        rel_tol: 0.0001
+- id: C-6204-V2
+  title: Schmertmann with the sleeve friction, square pile
+  kind: cross_check
+  source: 8·d = 3.2 m lies in the clay; shaft by slices. The path grows steadily, so x = 0.7.
+  inputs:
+    method: schmertmann_sleeve
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 1.0
+        unit: MPa
+      sleeve_friction:
+        value: 20.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 5.0
+        unit: m
+      cone_resistance:
+        value: 3.0
+        unit: MPa
+      sleeve_friction:
+        value: 30.0
+        unit: kPa
+      pore_pressure:
+        value: 50.0
+        unit: kPa
+    - depth:
+        value: 10.0
+        unit: m
+      cone_resistance:
+        value: 8.0
+        unit: MPa
+      sleeve_friction:
+        value: 60.0
+        unit: kPa
+      pore_pressure:
+        value: 80.0
+        unit: kPa
+    - depth:
+        value: 12.0
+        unit: m
+      cone_resistance:
+        value: 12.0
+        unit: MPa
+      sleeve_friction:
+        value: 90.0
+        unit: kPa
+      pore_pressure:
+        value: 90.0
+        unit: kPa
+    - depth:
+        value: 15.0
+        unit: m
+      cone_resistance:
+        value: 14.0
+        unit: MPa
+      sleeve_friction:
+        value: 100.0
+        unit: kPa
+      pore_pressure:
+        value: 120.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      factor:
+        value: 0.8
+        unit: '1'
+      clay:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      factor:
+        value: 1.0
+        unit: '1'
+      clay:
+        value: 0.0
+        unit: '1'
+    shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+    toe_limit:
+      value: 15.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 749.44
+        unit: kN
+        rel_tol: 1.0e-05
+      cone_below:
+        value: 12.0933333
+        unit: MPa
+        rel_tol: 0.001
+      cone_above:
+        value: 9.025
+        unit: MPa
+        rel_tol: 0.001
+      path_depth:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_toe:
+        value: 10.5591667
+        unit: MPa
+        rel_tol: 0.001
+- id: C-6204-V3
+  title: Weak seam below the tip
+  kind: cross_check
+  source: The path of least resistance by a finer search; sand with half of the friction down to 8·d.
+  inputs:
+    method: schmertmann_sleeve
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 4.0
+        unit: MPa
+      sleeve_friction:
+        value: 40.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 9.9
+        unit: m
+      cone_resistance:
+        value: 10.0
+        unit: MPa
+      sleeve_friction:
+        value: 80.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 10.5
+        unit: m
+      cone_resistance:
+        value: 12.0
+        unit: MPa
+      sleeve_friction:
+        value: 80.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 10.9
+        unit: m
+      cone_resistance:
+        value: 12.0
+        unit: MPa
+      sleeve_friction:
+        value: 80.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 11.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 30.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 11.4
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 30.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 11.5
+        unit: m
+      cone_resistance:
+        value: 13.0
+        unit: MPa
+      sleeve_friction:
+        value: 90.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 14.0
+        unit: m
+      cone_resistance:
+        value: 14.0
+        unit: MPa
+      sleeve_friction:
+        value: 90.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      factor:
+        value: 1.0
+        unit: '1'
+      clay:
+        value: 0.0
+        unit: '1'
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+    toe_limit:
+      value: 15.0
+      unit: MPa
+    resistance_factor:
+      value: 0.5
+      unit: '1'
+    load:
+      value: 500.0
+      unit: kN
+  expect:
+    results:
+      cone_below:
+        value: 7.20450047
+        unit: MPa
+        rel_tol: 0.01
+      cone_above:
+        value: 5.0
+        unit: MPa
+        rel_tol: 0.01
+      shaft_resistance:
+        value: 663.072796
+        unit: kN
+        rel_tol: 1.0e-05
+- id: C-6204-V4
+  title: Shaft from the cone resistance
+  kind: hand_calculation
+  source: '0.012·57.5 MN/m·U; mechanical cone: toe times 0.6, held at 5.03 MPa.'
+  inputs:
+    method: schmertmann_cone
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 1.0
+        unit: MPa
+      sleeve_friction:
+        value: 20.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 5.0
+        unit: m
+      cone_resistance:
+        value: 3.0
+        unit: MPa
+      sleeve_friction:
+        value: 30.0
+        unit: kPa
+      pore_pressure:
+        value: 50.0
+        unit: kPa
+    - depth:
+        value: 10.0
+        unit: m
+      cone_resistance:
+        value: 8.0
+        unit: MPa
+      sleeve_friction:
+        value: 60.0
+        unit: kPa
+      pore_pressure:
+        value: 80.0
+        unit: kPa
+    - depth:
+        value: 12.0
+        unit: m
+      cone_resistance:
+        value: 12.0
+        unit: MPa
+      sleeve_friction:
+        value: 90.0
+        unit: kPa
+      pore_pressure:
+        value: 90.0
+        unit: kPa
+    - depth:
+        value: 15.0
+        unit: m
+      cone_resistance:
+        value: 14.0
+        unit: MPa
+      sleeve_friction:
+        value: 100.0
+        unit: kPa
+      pore_pressure:
+        value: 120.0
+        unit: kPa
+    pile_kind: precast_concrete
+    pile_size:
+      value: 0.4
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    warnings:
+    - toe_limited
+    results:
+      shaft_resistance:
+        value: 867.079572
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_toe:
+        value: 5.03
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6204-B1
+  title: Pile wider than 16 in
+  kind: boundary
+  source: '0.5 m: C_p = 0.3048/0.5; constant cone 5 MPa.'
+  inputs:
+    method: eslami
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 20.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      factor:
+        value: 1.0
+        unit: '1'
+      clay:
+        value: 0.0
+        unit: '1'
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      toe_factor:
+        value: 0.6096
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_cone:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_resistance:
+        value: 785.398163
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6204-R1
+  title: Sounding ends at the tip
+  kind: reject
+  source: Nothing is known below the pile.
+  inputs:
+    method: eslami
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 10.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      factor:
+        value: 1.0
+        unit: '1'
+      clay:
+        value: 0.0
+        unit: '1'
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+  expect_error: missing_input
+- id: C-6204-R2
+  title: Readings not sorted
+  kind: reject
+  source: 5 m after 6 m.
+  inputs:
+    method: eslami
+    readings:
+    - depth:
+        value: 0.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 6.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 5.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    - depth:
+        value: 20.0
+        unit: m
+      cone_resistance:
+        value: 5.0
+        unit: MPa
+      sleeve_friction:
+        value: 50.0
+        unit: kPa
+      pore_pressure:
+        value: 0.0
+        unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      factor:
+        value: 1.0
+        unit: '1'
+      clay:
+        value: 0.0
+        unit: '1'
+    pile_size:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+  expect_error: invalid_value

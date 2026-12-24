@@ -1,0 +1,14 @@
+---
+/** Settlement over the logarithm of the time. Slots: tp, t, ss, ca. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 244" role="img" aria-label="The settlement grows in a steep curve first. After the water has left it goes on along a flatter straight line.">
+  <Defs />
+  <path d="M60 30 V230 M60 40 H420" fill="none" stroke="#14232b" stroke-width="1.5" /><path d="M60 52 C130 58 160 90 200 130 C224 154 240 164 262 170" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M262 170 L410 206" fill="none" stroke="#2f6f8f" stroke-width="2.5" />
+  <circle cx="262" cy="170" r="5" fill="#14232b" /><text x="414" y="28" text-anchor="end" font-size="13" fill="#3a4a52">time (log)</text><text x="68" y="226" text-anchor="start" font-size="13" fill="#3a4a52">settlement</text><text x="118" y="120" text-anchor="middle" font-size="13" fill="#3a4a52">water leaves</text><text x="330" y="164" text-anchor="middle" font-size="13" fill="#3a4a52">creep</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.tp && <g><path d="M262 170 V32" stroke-dasharray="5 4" /></g>}{l.t && <g><path d="M390 201 V32" stroke-dasharray="5 4" /></g>}{l.ss && <g><path d="M262 170 H424 M390 201 H424" /></g>}</g>
+  <g class="sym"><Sym s={l.tp} x={254} y={20} /><Sym s={l.t} x={330} y={60} /><Sym s={l.ss} x={404} y={192} /><Sym s={l.ca} x={300} y={204} /></g>
+</svg>

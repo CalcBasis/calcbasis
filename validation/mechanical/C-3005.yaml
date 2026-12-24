@@ -1,0 +1,190 @@
+calculation: mechanical/C-3005
+cases:
+- id: C-3005-V1
+  title: Clay loaded again to half
+  kind: hand_calculation
+  source: 1.19·20·54/108 = 11.9 mm.
+  inputs:
+    rebound:
+      value: 20.0
+      unit: mm
+    removed_pressure:
+      value: 108.0
+      unit: kPa
+    load_pressure:
+      value: 54.0
+      unit: kPa
+    soil: clay
+  expect:
+    no_warnings: true
+    results:
+      recompression:
+        value: 11.9
+        unit: mm
+        rel_tol: 1.0e-06
+      total_settlement:
+        value: 11.9
+        unit: mm
+        rel_tol: 1.0e-06
+      reloaded_share:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      extra_pressure:
+        value: 0.0
+        unit: kPa
+        abs_tol: 1.0e-09
+- id: C-3005-V2
+  title: Building heavier than the soil
+  kind: hand_calculation
+  source: 1.10·15 = 16.5 mm for the first 100 kPa, and 22 mm for the other 60.
+  inputs:
+    rebound:
+      value: 15.0
+      unit: mm
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    load_pressure:
+      value: 160.0
+      unit: kPa
+    soil: sand
+    further_settlement:
+      value: 22.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      recompression:
+        value: 16.5
+        unit: mm
+        rel_tol: 1.0e-06
+      total_settlement:
+        value: 38.5
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_pressure:
+        value: 60.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      reloaded_pressure:
+        value: 100.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-3005-V3
+  title: Factor from a test
+  kind: hand_calculation
+  source: 1.3·20·80/100.
+  inputs:
+    rebound:
+      value: 20.0
+      unit: mm
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    load_pressure:
+      value: 80.0
+      unit: kPa
+    soil: tested
+    increase_factor:
+      value: 1.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      recompression:
+        value: 20.8
+        unit: mm
+        rel_tol: 1.0e-06
+      used_factor:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3005-B1
+  title: Load equal to the soil removed
+  kind: boundary
+  source: The full factor.
+  inputs:
+    rebound:
+      value: 20.0
+      unit: mm
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    load_pressure:
+      value: 100.0
+      unit: kPa
+    soil: clay
+  expect:
+    no_warnings: true
+    results:
+      recompression:
+        value: 23.8
+        unit: mm
+        rel_tol: 1.0e-06
+      reloaded_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3005-B2
+  title: Heavier, but no further settlement given
+  kind: boundary
+  source: Only the recompression, with a warning.
+  inputs:
+    rebound:
+      value: 20.0
+      unit: mm
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    load_pressure:
+      value: 120.0
+      unit: kPa
+    soil: clay
+  expect:
+    warnings:
+    - further_settlement_missing
+    results:
+      total_settlement:
+        value: 23.8
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_pressure:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-3005-R1
+  title: Test without a factor
+  kind: reject
+  source: The factor is needed.
+  inputs:
+    rebound:
+      value: 20.0
+      unit: mm
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    load_pressure:
+      value: 80.0
+      unit: kPa
+    soil: tested
+  expect_error: missing_input
+- id: C-3005-R2
+  title: Further settlement of a light building
+  kind: reject
+  source: Nothing is left above the old load.
+  inputs:
+    rebound:
+      value: 20.0
+      unit: mm
+    removed_pressure:
+      value: 100.0
+      unit: kPa
+    load_pressure:
+      value: 80.0
+      unit: kPa
+    soil: clay
+    further_settlement:
+      value: 5.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,13 @@
+---
+/** Bars for effect and resistance without and with an earthquake. Slots: s1, s2, r1, r2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Two pairs of bars. The resistance with an earthquake is higher, so a larger effect may act.">
+  <Defs />
+  <path d="M40 24 V230 H420" fill="none" stroke="#14232b" stroke-width="1.5" /><rect x="76" y="120" width="50" height="110" fill="#b93a0a" stroke="#14232b" stroke-width="1.5" opacity="0.75" /><rect x="134" y="102" width="50" height="128" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="266" y="74" width="50" height="156" fill="#b93a0a" stroke="#14232b" stroke-width="1.5" opacity="0.75" /><rect x="324" y="60" width="50" height="170" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M184 102 H374" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" />
+  <text x="130" y="250" text-anchor="middle" font-size="13" fill="#3a4a52">without earthquake</text><text x="320" y="250" text-anchor="middle" font-size="13" fill="#3a4a52">with earthquake</text>
+  <g class="sym"><Sym s={l.s1} x={88} y={112} /><Sym s={l.r1} x={148} y={94} /><Sym s={l.s2} x={278} y={66} /><Sym s={l.r2} x={334} y={52} /></g>
+</svg>

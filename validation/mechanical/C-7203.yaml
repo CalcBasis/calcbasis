@@ -1,0 +1,122 @@
+calculation: mechanical/C-7203
+cases:
+- id: C-7203-V1
+  title: The anchored end governs
+  kind: hand_calculation
+  source: min(0.63·1000, 0.5·1200) = 600; 480 kN usable; 2500/480 = 5.2, so 6 anchors.
+  inputs:
+    anchor_strength:
+      value: 1000.0
+      unit: kN
+    end_strength:
+      value: 1200.0
+      unit: kN
+    pull:
+      value: 360.0
+      unit: kN
+    total_pull:
+      value: 2500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      prestress:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_left:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchors_needed:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      balanced_end_strength:
+        value: 1260.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7203-V2
+  title: The anchor governs, overloaded
+  kind: hand_calculation
+  source: 0.63·500 = 315; 252 kN.
+  inputs:
+    anchor_strength:
+      value: 500.0
+      unit: kN
+    end_strength:
+      value: 900.0
+      unit: kN
+    pull:
+      value: 300.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      prestress:
+        value: 315.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 252.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 119.047619
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7203-B1
+  title: Both equal
+  kind: boundary
+  source: 0.5·1260 = 0.63·1000 = 630; 504 kN; exactly two anchors for 1008 kN.
+  inputs:
+    anchor_strength:
+      value: 1000.0
+      unit: kN
+    end_strength:
+      value: 1260.0
+      unit: kN
+    total_pull:
+      value: 1008.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      prestress:
+        value: 630.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 504.0
+        unit: kN
+        rel_tol: 1.0e-06
+      anchors_needed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7203-R1
+  title: No strength of the end
+  kind: reject
+  source: end_strength is needed.
+  inputs:
+    anchor_strength:
+      value: 1000.0
+      unit: kN
+  expect_error: missing_input

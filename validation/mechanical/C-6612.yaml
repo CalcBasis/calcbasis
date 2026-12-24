@@ -1,0 +1,246 @@
+calculation: mechanical/C-6612
+cases:
+- id: C-6612-V1
+  title: Long pile with a growing soil modulus
+  kind: cross_check
+  source: A beam on 4000 springs, solved for the load. The stiffness matrix is the inverse of its movements.
+  inputs:
+    method: gec3
+    rigidity:
+      value: 250000.0
+      unit: kN*m**2
+    modulus_growth:
+      value: 12.0
+      unit: MN/m**3
+    pile_length:
+      value: 20.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_length:
+        value: 1.83548886
+        unit: m
+        rel_tol: 1.0e-06
+      lateral_stiffness:
+        value: 43571.4184
+        unit: kN/m
+        rel_tol: 0.003
+      rotational_stiffness:
+        value: 204139.882
+        unit: kN*m
+        rel_tol: 0.003
+      coupling_stiffness:
+        value: 74143.1113
+        unit: kN
+        rel_tol: 0.003
+      free_head_stiffness:
+        value: 16642.8199
+        unit: kN/m
+        rel_tol: 0.004
+- id: C-6612-V2
+  title: EN 1998-5, modulus that grows evenly
+  kind: hand_calculation
+  source: 'E_p/E_s = 1000 and d = 1 m: 0.60·1000^0.35·30 MN/m.'
+  inputs:
+    method: en1998
+    soil_model: linear
+    pile_diameter:
+      value: 1.0
+      unit: m
+    pile_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 30.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lateral_stiffness:
+        value: 201963.322
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rotational_stiffness:
+        value: 1054992.3
+        unit: kN*m
+        rel_tol: 1.0e-06
+      coupling_stiffness:
+        value: 321788.246
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6612-V3
+  title: EN 1998-5, modulus that grows with the square root
+  kind: hand_calculation
+  source: E_p/E_s = 800, second row of Table C.1.
+  inputs:
+    method: en1998
+    soil_model: square_root
+    pile_diameter:
+      value: 0.8
+      unit: m
+    pile_modulus:
+      value: 32000.0
+      unit: MPa
+    soil_modulus:
+      value: 40.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lateral_stiffness:
+        value: 164301.779
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rotational_stiffness:
+        value: 528202.56
+        unit: kN*m
+        rel_tol: 1.0e-06
+      coupling_stiffness:
+        value: 212367.913
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6612-V4
+  title: EN 1998-5, constant modulus
+  kind: hand_calculation
+  source: E_p/E_s = 500, third row of Table C.1.
+  inputs:
+    method: en1998
+    soil_model: constant
+    pile_diameter:
+      value: 1.2
+      unit: m
+    pile_modulus:
+      value: 30000.0
+      unit: MPa
+    soil_modulus:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lateral_stiffness:
+        value: 286774.118
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rotational_stiffness:
+        value: 1754052.04
+        unit: kN*m
+        rel_tol: 1.0e-06
+      coupling_stiffness:
+        value: 425031.801
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6612-V5
+  title: Spring along the pile
+  kind: hand_calculation
+  source: Shortening 1000·15/5·10⁶ m = 3 mm; movement 4 + 1.5 mm.
+  inputs:
+    method: gec3
+    rigidity:
+      value: 250000.0
+      unit: kN*m**2
+    modulus_growth:
+      value: 12.0
+      unit: MN/m**3
+    pile_length:
+      value: 15.0
+      unit: m
+    axial_rigidity:
+      value: 5000000.0
+      unit: kN
+    axial_load:
+      value: 1000.0
+      unit: kN
+    stiff_pile_movement:
+      value: 4.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      full_shortening:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      head_settlement:
+        value: 5.5
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_stiffness:
+        value: 181818.182
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-6612-B1
+  title: Pile of exactly four stiffness lengths
+  kind: boundary
+  source: No warning yet.
+  inputs:
+    rigidity:
+      value: 250000.0
+      unit: kN*m**2
+    modulus_growth:
+      value: 12.0
+      unit: MN/m**3
+    pile_length:
+      value: 7.3419554317
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_length:
+        value: 1.83548886
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6612-B2
+  title: Short pile
+  kind: boundary
+  source: Three stiffness lengths.
+  inputs:
+    rigidity:
+      value: 250000.0
+      unit: kN*m**2
+    modulus_growth:
+      value: 12.0
+      unit: MN/m**3
+    pile_length:
+      value: 5.50646657377
+      unit: m
+  expect:
+    warnings:
+    - short_pile
+    results:
+      stiffness_length:
+        value: 1.83548886
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6612-R1
+  title: EN 1998-5 without the soil
+  kind: reject
+  source: soil_modulus is missing.
+  inputs:
+    method: en1998
+    pile_diameter:
+      value: 1.0
+      unit: m
+    pile_modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-6612-R2
+  title: Load along the pile without its length
+  kind: reject
+  source: pile_length is missing.
+  inputs:
+    rigidity:
+      value: 250000.0
+      unit: kN*m**2
+    modulus_growth:
+      value: 12.0
+      unit: MN/m**3
+    axial_rigidity:
+      value: 5000000.0
+      unit: kN
+    axial_load:
+      value: 1000.0
+      unit: kN
+  expect_error: missing_input

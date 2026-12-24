@@ -1,0 +1,176 @@
+calculation: mechanical/C-9307
+cases:
+- id: C-9307-V1
+  title: Driven sand columns in loose sand
+  kind: hand_calculation
+  source: e_1 = 0.95 − 0.75·0.35 = 0.6875; s = 0.95·0.5·√(1.85/0.1625); m = d²/(1.05·s)².
+  inputs:
+    method: driven
+    diameter:
+      value: 0.5
+      unit: m
+    pattern: triangle
+    void_ratio:
+      value: 0.85
+      unit: '1'
+    target_density:
+      value: 75.0
+      unit: percent
+    loosest_void_ratio:
+      value: 0.95
+      unit: '1'
+    densest_void_ratio:
+      value: 0.6
+      unit: '1'
+    soil_capacity:
+      value: 130.0
+      unit: kPa
+    stress_ratio:
+      value: 2.0
+      unit: '1'
+    liquefiable_depth:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      target_void_ratio_used:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 1.60270205
+        unit: m
+        rel_tol: 1.0e-06
+      void_ratio_after:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-06
+      density_after:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      composite_capacity:
+        value: 141.476228
+        unit: kPa
+        rel_tol: 1.0e-06
+      edge_extension:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9307-V2
+  title: Vibrated columns at a chosen spacing
+  kind: cross_check
+  source: 'Volume balance of one cell: the column pushes its own volume into the soil around, 1 + e_a = (1 + e_0)·(1
+    − A_p/s²). The factor 0.89 of the standard is √(π/4) = 0.886.'
+  inputs:
+    method: vibro
+    diameter:
+      value: 0.9
+      unit: m
+    pattern: square
+    void_ratio:
+      value: 0.8
+      unit: '1'
+    target_void_ratio:
+      value: 0.6
+      unit: '1'
+    spacing:
+      value: 1.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      void_ratio_after:
+        value: 0.446570826
+        unit: '1'
+        rel_tol: 0.01
+      largest_spacing:
+        value: 2.403
+        unit: m
+        rel_tol: 1.0e-06
+      replacement_ratio:
+        value: 0.195786671
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9307-V3
+  title: Too far apart
+  kind: hand_calculation
+  source: s_max = 0.95·1.1·0.8·√(1.9/0.2) = 2.577 m; at 3 m e_a = 0.9 − 1.9·(0.836/3)².
+  inputs:
+    method: vibro
+    diameter:
+      value: 0.8
+      unit: m
+    pattern: triangle
+    void_ratio:
+      value: 0.9
+      unit: '1'
+    target_void_ratio:
+      value: 0.7
+      unit: '1'
+    vibration_factor:
+      value: 1.1
+      unit: '1'
+    spacing:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - too_far_apart
+    results:
+      largest_spacing:
+        value: 2.57672505
+        unit: m
+        rel_tol: 1.0e-06
+      void_ratio_after:
+        value: 0.752455289
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9307-B1
+  title: Chosen spacing equal to the largest
+  kind: boundary
+  source: The target is just reached.
+  inputs:
+    method: driven
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: square
+    void_ratio:
+      value: 0.8
+      unit: '1'
+    target_void_ratio:
+      value: 0.6
+      unit: '1'
+    spacing:
+      value: 1.068
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      largest_spacing:
+        value: 1.068
+        unit: m
+        rel_tol: 1.0e-06
+      void_ratio_after:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9307-R1
+  title: Soil already dense
+  kind: reject
+  source: e_0 is below the target.
+  inputs:
+    method: driven
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: square
+    void_ratio:
+      value: 0.55
+      unit: '1'
+    target_void_ratio:
+      value: 0.6
+      unit: '1'
+  expect_error: invalid_value

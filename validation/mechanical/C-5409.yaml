@@ -1,0 +1,186 @@
+calculation: mechanical/C-5409
+cases:
+- id: C-5409-V1
+  title: Cast frame of 130 m indoors
+  kind: hand_calculation
+  source: '55 m: three sections of 43.3 m; closing 10⁻⁵·20·43 333 mm = 8.67 mm, half of the joint: 17.3 mm.'
+  inputs:
+    structure: frame
+    exposure: covered
+    length:
+      value: 130.0
+      unit: m
+    temperature_rise:
+      value: 20.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      allowed_spacing:
+        value: 55.0
+        unit: m
+        rel_tol: 1.0e-06
+      section_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      section_length:
+        value: 43.3333333
+        unit: m
+        rel_tol: 1.0e-06
+      joint_closing:
+        value: 8.66666667
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_joint_width:
+        value: 17.3333333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5409-V2
+  title: Basement wall, joints at 40 m
+  kind: hand_calculation
+  source: 30 m in the soil; opening 40 000·(15·10⁻⁵ + 2·10⁻⁴).
+  inputs:
+    structure: retaining_wall
+    exposure: covered
+    joint_spacing:
+      value: 40.0
+      unit: m
+    temperature_fall:
+      value: 15.0
+      unit: delta_degC
+    shrinkage:
+      value: 200.0
+      unit: '1'
+  expect:
+    warnings:
+    - joints_too_far
+    results:
+      spacing_utilization:
+        value: 133.333333
+        unit: percent
+        rel_tol: 1.0e-06
+      joint_opening:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5409-V3
+  title: Cast tank on soil, covered, 25 mm joints
+  kind: hand_calculation
+  source: '30 m; 10⁻⁵·30·30 000 = 9 mm; filler 30 %: 30 mm.'
+  inputs:
+    structure: tank
+    exposure: covered
+    ground: soil
+    temperature_rise:
+      value: 30.0
+      unit: delta_degC
+    filler_compression:
+      value: 30.0
+      unit: percent
+    joint_width:
+      value: 25.0
+      unit: mm
+  expect:
+    warnings:
+    - joint_too_narrow
+    results:
+      allowed_spacing:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+      joint_closing:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_joint_width:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5409-V4
+  title: Plain concrete channel on rock
+  kind: hand_calculation
+  source: 5 m in open air; the joint is 20 mm at least.
+  inputs:
+    structure: tank
+    material: plain_concrete
+    length:
+      value: 48.0
+      unit: m
+    temperature_rise:
+      value: 25.0
+      unit: delta_degC
+  expect:
+    no_warnings: true
+    results:
+      allowed_spacing:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+      section_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_joint_width:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5409-B1
+  title: Length equal to the limit
+  kind: boundary
+  source: One section, no joint.
+  inputs:
+    structure: shear_wall
+    exposure: covered
+    length:
+      value: 45.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      section_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_count:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-5409-B2
+  title: Settlement joint of a tank, 30 mm
+  kind: boundary
+  source: 30 mm is just enough.
+  inputs:
+    structure: tank
+    joint_kind: settlement
+    joint_width:
+      value: 30.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowed_spacing:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-5409-R1
+  title: Covered brick tank
+  kind: reject
+  source: The table has no value.
+  inputs:
+    structure: tank
+    material: brick
+    exposure: covered
+  expect_error: out_of_scope
+- id: C-5409-R2
+  title: Cast bent frame
+  kind: reject
+  source: The table has precast bent frames only.
+  inputs:
+    structure: bent_frame
+    exposure: covered
+  expect_error: out_of_scope

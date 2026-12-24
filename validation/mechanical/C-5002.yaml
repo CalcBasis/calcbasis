@@ -1,0 +1,173 @@
+calculation: mechanical/C-5002
+cases:
+- id: C-5002-V1
+  title: Strip of 2 m by 0.6 m on sand
+  kind: hand_calculation
+  source: R_E = 320/1080 = 0.2963; its twelfth root is 0.9036.
+  inputs:
+    rule: beam_stiffness
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    width:
+      value: 2.0
+      unit: m
+    poisson:
+      value: 0.3
+      unit: '1'
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    thickness:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.296296296
+        unit: '1'
+        rel_tol: 1.0e-06
+      subgrade_modulus:
+        value: 6.45430003
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      line_modulus:
+        value: 12.9086001
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-5002-V2
+  title: Square footing from its settlement
+  kind: hand_calculation
+  source: 10/((1 − 0.25)·3·0.82).
+  inputs:
+    rule: settlement
+    soil_modulus:
+      value: 10.0
+      unit: MPa
+    width:
+      value: 3.0
+      unit: m
+    poisson:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 5.4200542
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      factor:
+        value: 1.2195122
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5002-V3
+  title: Beam with a given moment of inertia
+  kind: hand_calculation
+  source: The same strip, I = 0.036 m⁴.
+  inputs:
+    rule: beam_stiffness
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    width:
+      value: 2.0
+      unit: m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    moment_of_inertia:
+      value: 36000000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 6.45430003
+        unit: MPa/m
+        rel_tol: 1.0e-06
+- id: C-5002-B1
+  title: Stiffness ratio of 1
+  kind: boundary
+  source: The root is 1.
+  inputs:
+    rule: beam_stiffness
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    width:
+      value: 2.0
+      unit: m
+    poisson:
+      value: 0.0
+      unit: '1'
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+    moment_of_inertia:
+      value: 10666666666.7
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      subgrade_modulus:
+        value: 6.5
+        unit: MPa/m
+        rel_tol: 1.0e-06
+- id: C-5002-R1
+  title: No stiffness for the beam formula
+  kind: reject
+  source: thickness or moment_of_inertia is needed.
+  inputs:
+    rule: beam_stiffness
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    width:
+      value: 2.0
+      unit: m
+    concrete_modulus:
+      value: 30000.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-5002-R2
+  title: Beam data for the settlement rule
+  kind: reject
+  source: They would not be used.
+  inputs:
+    rule: settlement
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    width:
+      value: 2.0
+      unit: m
+    thickness:
+      value: 600.0
+      unit: mm
+  expect_error: invalid_value
+- id: C-5002-R3
+  title: Poisson's ratio above 0.5
+  kind: reject
+  source: No soil has this.
+  inputs:
+    rule: settlement
+    soil_modulus:
+      value: 20.0
+      unit: MPa
+    width:
+      value: 2.0
+      unit: m
+    poisson:
+      value: 0.6
+      unit: '1'
+  expect_error: out_of_scope

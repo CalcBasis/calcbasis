@@ -1,0 +1,144 @@
+calculation: mechanical/C-8701
+cases:
+- id: C-8701-V1
+  title: Bolt M24 cast in
+  kind: hand_calculation
+  source: 25·24 mm; 5·24 = 120 mm is less than 150 mm.
+  inputs:
+    bolt_diameter:
+      value: 24.0
+      unit: mm
+    placing: cast_in
+  expect:
+    no_warnings: true
+    results:
+      least_embedment:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover_below:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 650.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8701-V2
+  title: Bolt M36 with a plate in a pocket
+  kind: hand_calculation
+  source: 20·36 mm; 200/2 + 100 mm is more than 5·36 mm.
+  inputs:
+    bolt_diameter:
+      value: 36.0
+      unit: mm
+    bolt_type: type_3
+    placing: pocket
+    pocket_size:
+      value: 200.0
+      unit: mm
+    pocket_depth:
+      value: 800.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_embedment:
+        value: 720.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_edge_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_cover_below:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_height:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8701-B1
+  title: Everything just enough
+  kind: boundary
+  source: All distances at their limits.
+  inputs:
+    bolt_diameter:
+      value: 30.0
+      unit: mm
+    placing: cast_in
+    embedment:
+      value: 750.0
+      unit: mm
+    edge_distance:
+      value: 150.0
+      unit: mm
+    block_height:
+      value: 800.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      least_height:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8701-B2
+  title: Everything too small
+  kind: boundary
+  source: One millimetre less.
+  inputs:
+    bolt_diameter:
+      value: 30.0
+      unit: mm
+    placing: cast_in
+    embedment:
+      value: 749.0
+      unit: mm
+    edge_distance:
+      value: 149.0
+      unit: mm
+    block_height:
+      value: 799.0
+      unit: mm
+  expect:
+    warnings:
+    - too_short
+    - too_close_to_the_edge
+    - block_too_low
+    results:
+      least_embedment:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8701-R1
+  title: Pocket without a size
+  kind: reject
+  source: pocket_size is missing.
+  inputs:
+    bolt_diameter:
+      value: 30.0
+      unit: mm
+    placing: pocket
+  expect_error: missing_input
+- id: C-8701-R2
+  title: Pocket shorter than the bolt
+  kind: reject
+  source: 600 mm for a bolt of 750 mm.
+  inputs:
+    bolt_diameter:
+      value: 30.0
+      unit: mm
+    placing: pocket
+    pocket_size:
+      value: 150.0
+      unit: mm
+    pocket_depth:
+      value: 600.0
+      unit: mm
+  expect_error: invalid_value

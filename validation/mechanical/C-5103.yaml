@@ -1,0 +1,278 @@
+calculation: mechanical/C-5103
+cases:
+- id: C-5103-P1
+  title: Built raft below a core of 24 by 24 m
+  kind: published
+  source: 'GB 50007-2011, commentary to 8.4.8, Table 17: effective depth 3.58 m. The characteristic loads of the
+    table are multiplied by 1.35.'
+  inputs:
+    load:
+      value: 970444.8
+      unit: kN
+    net_pressure:
+      value: 648.0
+      unit: kPa
+    core_length:
+      value: 24.0
+      unit: m
+    core_width:
+      value: 24.0
+      unit: m
+    height:
+      value: 3650.0
+      unit: mm
+    effective_depth:
+      value: 3580.0
+      unit: mm
+    tensile_strength:
+      value: 1.71
+      unit: MPa
+  expect:
+    results:
+      needed_depth:
+        value: 3580.0
+        unit: mm
+        rel_tol: 0.01
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 0.015
+- id: C-5103-P2
+  title: Built raft below a core of 24 by 24 m
+  kind: published
+  source: 'GB 50007-2011, commentary to 8.4.8, Table 17: effective depth 2.28 m. The characteristic loads of the
+    table are multiplied by 1.35.'
+  inputs:
+    load:
+      value: 454896.0
+      unit: kN
+    net_pressure:
+      value: 303.75
+      unit: kPa
+    core_length:
+      value: 24.0
+      unit: m
+    core_width:
+      value: 24.0
+      unit: m
+    height:
+      value: 2350.0
+      unit: mm
+    effective_depth:
+      value: 2280.0
+      unit: mm
+    tensile_strength:
+      value: 1.71
+      unit: MPa
+  expect:
+    results:
+      needed_depth:
+        value: 2280.0
+        unit: mm
+        rel_tol: 0.01
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 0.015
+- id: C-5103-P3
+  title: Built raft below a core of 12.6 by 27.2 m
+  kind: published
+  source: 'GB 50007-2011, commentary to 8.4.8, Table 17: effective depth 2.72 m. The characteristic loads of the
+    table are multiplied by 1.35.'
+  inputs:
+    load:
+      value: 573162.75
+      unit: kN
+    net_pressure:
+      value: 611.685
+      unit: kPa
+    core_length:
+      value: 12.6
+      unit: m
+    core_width:
+      value: 27.2
+      unit: m
+    height:
+      value: 2790.0
+      unit: mm
+    effective_depth:
+      value: 2720.0
+      unit: mm
+    tensile_strength:
+      value: 1.71
+      unit: MPa
+  expect:
+    results:
+      needed_depth:
+        value: 2720.0
+        unit: mm
+        rel_tol: 0.01
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 0.015
+- id: C-5103-V1
+  title: Core with a moment
+  kind: cross_check
+  source: Critical section summed over small areas; the depth by bisection.
+  inputs:
+    load:
+      value: 180000.0
+      unit: kN
+    net_pressure:
+      value: 450.0
+      unit: kPa
+    core_length:
+      value: 12.0
+      unit: m
+    core_width:
+      value: 14.0
+      unit: m
+    height:
+      value: 2200.0
+      unit: mm
+    effective_depth:
+      value: 2130.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    core_moment:
+      value: 60000.0
+      unit: kN*m
+  expect:
+    results:
+      utilization:
+        value: 50.1023298
+        unit: percent
+        rel_tol: 1.0e-05
+      max_stress:
+        value: 0.396449715
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength:
+        value: 0.79128
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 46391.58
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 60.52
+        unit: m
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 1454.66417
+        unit: mm
+        rel_tol: 1.0e-05
+- id: C-5103-B1
+  title: Raft of exactly 2000 mm
+  kind: boundary
+  source: β_hp reaches 0.9.
+  inputs:
+    load:
+      value: 90000.0
+      unit: kN
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    core_length:
+      value: 10.0
+      unit: m
+    core_width:
+      value: 11.0
+      unit: m
+    height:
+      value: 2000.0
+      unit: mm
+    effective_depth:
+      value: 1930.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect:
+    results:
+      utilization:
+        value: 11.0123766
+        unit: percent
+        rel_tol: 1.0e-05
+      max_stress:
+        value: 0.0793684009
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength:
+        value: 0.72072
+        unit: MPa
+        rel_tol: 1.0e-06
+      punching_force:
+        value: 7616.16
+        unit: kN
+        rel_tol: 1.0e-06
+      perimeter:
+        value: 49.72
+        unit: m
+        rel_tol: 1.0e-06
+      needed_depth:
+        value: 900.102488
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5103-R1
+  title: Pressure larger than the load
+  kind: reject
+  source: The ground below the core carries it all.
+  inputs:
+    load:
+      value: 90000.0
+      unit: kN
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    core_length:
+      value: 20.0
+      unit: m
+    core_width:
+      value: 20.0
+      unit: m
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-5103-R2
+  title: Effective depth above the thickness
+  kind: reject
+  source: h_0 must be below h.
+  inputs:
+    load:
+      value: 90000.0
+      unit: kN
+    net_pressure:
+      value: 400.0
+      unit: kPa
+    core_length:
+      value: 10.0
+      unit: m
+    core_width:
+      value: 11.0
+      unit: m
+    height:
+      value: 1200.0
+      unit: mm
+    effective_depth:
+      value: 1300.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+  expect_error: invalid_value

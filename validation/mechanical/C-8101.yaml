@@ -1,0 +1,192 @@
+calculation: mechanical/C-8101
+cases:
+- id: C-8101-V1
+  title: Compressor below its natural frequency
+  kind: cross_check
+  source: Amplitude of the complex equation F/(K − m·ω² + i·ω·c) with c = 2·ζ·√(K·m).
+  inputs:
+    force:
+      value: 12.0
+      unit: kN
+    speed:
+      value: 450.0
+      unit: rpm
+    stiffness:
+      value: 480000.0
+      unit: kN/m
+    damping:
+      value: 0.15
+      unit: '1'
+    foundation_mass:
+      value: 60.0
+      unit: t
+    machine_mass:
+      value: 10.0
+      unit: t
+    soil_mass:
+      value: 5.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 36.9543836
+        unit: um
+        rel_tol: 1.0e-06
+      velocity:
+        value: 1.7414343
+        unit: mm/s
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 0.0820631581
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 12.7323954
+        unit: Hz
+        rel_tol: 1.0e-06
+      static_displacement:
+        value: 25.0
+        unit: um
+        rel_tol: 1.0e-06
+      mass:
+        value: 75.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: C-8101-V2
+  title: Fast machine, ground from the tables
+  kind: cross_check
+  source: Amplitude of the complex equation F/(K − m·ω² + i·ω·c) with c = 2·ζ·√(K·m). Times 0.7.
+  inputs:
+    force:
+      value: 5.0
+      unit: kN
+    speed:
+      value: 1500.0
+      unit: rpm
+    stiffness:
+      value: 480000.0
+      unit: kN/m
+    damping:
+      value: 0.15
+      unit: '1'
+    foundation_mass:
+      value: 75.0
+      unit: t
+    stiffness_source: calculated_ground
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 2.50105082
+        unit: um
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 1.96349541
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8101-B1
+  title: At resonance
+  kind: boundary
+  source: D = 1/(2·ζ).
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 763.943726841
+      unit: rpm
+    stiffness:
+      value: 480000.0
+      unit: kN/m
+    damping:
+      value: 0.1
+      unit: '1'
+    foundation_mass:
+      value: 75.0
+      unit: t
+  expect:
+    warnings:
+    - resonance
+    results:
+      dynamic_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8101-B2
+  title: Very slow force
+  kind: boundary
+  source: Only the static displacement.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 0.6
+      unit: rpm
+    stiffness:
+      value: 480000.0
+      unit: kN/m
+    damping:
+      value: 0.0
+      unit: '1'
+    foundation_mass:
+      value: 75.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      dynamic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      displacement:
+        value: 20.8333333
+        unit: um
+        rel_tol: 1.0e-05
+- id: C-8101-R1
+  title: Resonance without damping
+  kind: reject
+  source: The vibration has no limit.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 763.943726841
+      unit: rpm
+    stiffness:
+      value: 480000.0
+      unit: kN/m
+    damping:
+      value: 0.0
+      unit: '1'
+    foundation_mass:
+      value: 75.0
+      unit: t
+  expect_error: out_of_scope
+- id: C-8101-R2
+  title: Damping in percent typed as a number
+  kind: reject
+  source: 15 is above 1.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 450.0
+      unit: rpm
+    stiffness:
+      value: 480000.0
+      unit: kN/m
+    damping:
+      value: 15.0
+      unit: '1'
+    foundation_mass:
+      value: 75.0
+      unit: t
+  expect_error: out_of_scope

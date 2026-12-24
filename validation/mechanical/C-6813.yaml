@@ -1,0 +1,292 @@
+calculation: mechanical/C-6813
+cases:
+- id: C-6813-V1
+  title: Bored pile to IS 2911
+  kind: hand_calculation
+  source: 0.25·30·A, 0.4 % of A.
+  inputs:
+    rule: is2911_bored
+    load:
+      value: 1200.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    pile_size:
+      value: 600.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowed_load:
+        value: 2120.57504
+        unit: kN
+        rel_tol: 1.0e-06
+      least_steel:
+        value: 1130.97336
+        unit: mm**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.5884242
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6813-V2
+  title: Precast pile, 35 widths long
+  kind: hand_calculation
+  source: 1.5 % of 400².
+  inputs:
+    rule: is2911_precast
+    load:
+      value: 800.0
+      unit: kN
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    shape: square
+    pile_size:
+      value: 400.0
+      unit: mm
+    pile_length:
+      value: 14.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_steel:
+        value: 2400.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 35.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      working_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6813-V3
+  title: Prestressed pile
+  kind: hand_calculation
+  source: 0.25·50 − 4 = 8.5 MPa; least prestress 0.07·40 = 2.8.
+  inputs:
+    rule: is2911_prestressed
+    load:
+      value: 900.0
+      unit: kN
+    concrete_strength:
+      value: 50.0
+      unit: MPa
+    shape: square
+    pile_size:
+      value: 400.0
+      unit: mm
+    pile_length:
+      value: 16.0
+      unit: m
+    prestress:
+      value: 4.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowed_stress:
+        value: 8.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 1360.0
+        unit: kN
+        rel_tol: 1.0e-06
+      least_prestress:
+        value: 2.8
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6813-V4
+  title: Steel pile in a bored hole, Hong Kong
+  kind: hand_calculation
+  source: 0.5·440·28 500; bond 400·1.5 = 600 with studs, grout in the dry.
+  inputs:
+    rule: hk_steel_bored
+    load:
+      value: 4500.0
+      unit: kN
+    section_area:
+      value: 28500.0
+      unit: mm**2
+    yield_strength:
+      value: 440.0
+      unit: MPa
+    bond_perimeter:
+      value: 1.5
+      unit: m
+    shear_studs: 'yes'
+    under_water: 'no'
+  expect:
+    no_warnings: true
+    results:
+      allowed_load:
+        value: 6270.0
+        unit: kN
+        rel_tol: 1.0e-06
+      allowed_bond:
+        value: 600.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bond_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6813-V5
+  title: Driven steel pile with wind, Hong Kong
+  kind: hand_calculation
+  source: 0.3·355·1.25.
+  inputs:
+    rule: hk_steel_driven
+    load:
+      value: 2000.0
+      unit: kN
+    section_area:
+      value: 20000.0
+      unit: mm**2
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    wind: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowed_stress:
+        value: 133.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 2662.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6813-V6
+  title: Precast concrete, Hong Kong, hollow section
+  kind: hand_calculation
+  source: 0.2·60·100 000.
+  inputs:
+    rule: hk_precast
+    load:
+      value: 1000.0
+      unit: kN
+    section_area:
+      value: 100000.0
+      unit: mm**2
+    concrete_strength:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowed_load:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6813-B1
+  title: Concrete under water, Hong Kong
+  kind: boundary
+  source: 0.8·45.
+  inputs:
+    rule: hk_cast_in_place
+    load:
+      value: 5000.0
+      unit: kN
+    pile_size:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 45.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      design_cube_strength:
+        value: 36.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      working_stress:
+        value: 6.36619772
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-6813-B2
+  title: Precast pile at exactly 30 widths
+  kind: boundary
+  source: 30 belongs to 1.5 %.
+  inputs:
+    rule: is2911_precast
+    load:
+      value: 800.0
+      unit: kN
+    concrete_strength:
+      value: 40.0
+      unit: MPa
+    shape: square
+    pile_size:
+      value: 400.0
+      unit: mm
+    pile_length:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      steel_ratio:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6813-B3
+  title: Overloaded bored pile
+  kind: boundary
+  source: 3000 kN on 2121 kN.
+  inputs:
+    rule: is2911_bored
+    load:
+      value: 3000.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    pile_size:
+      value: 600.0
+      unit: mm
+  expect:
+    warnings:
+    - overloaded
+    results:
+      utilization:
+        value: 141.471061
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6813-R1
+  title: Wind with IS 2911
+  kind: reject
+  source: Not in that code.
+  inputs:
+    rule: is2911_bored
+    load:
+      value: 1200.0
+      unit: kN
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    pile_size:
+      value: 600.0
+      unit: mm
+    wind: 'yes'
+  expect_error: out_of_scope
+- id: C-6813-R2
+  title: Steel pile without its yield strength
+  kind: reject
+  source: Missing.
+  inputs:
+    rule: hk_steel_driven
+    load:
+      value: 1200.0
+      unit: kN
+    section_area:
+      value: 20000.0
+      unit: mm**2
+  expect_error: missing_input

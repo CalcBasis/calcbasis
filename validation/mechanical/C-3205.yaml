@@ -1,0 +1,321 @@
+calculation: mechanical/C-3205
+cases:
+- id: C-3205-V1
+  title: Readings on a hyperbola
+  kind: hand_calculation
+  source: 's_0 = 40 mm, a = 0.25, b = 0.005: s_f = 40 + 200 = 240 mm.'
+  inputs:
+    readings:
+    - time:
+        value: 30.0
+        unit: day
+      settlement:
+        value: 40.0
+        unit: mm
+    - time:
+        value: 60.0
+        unit: day
+      settlement:
+        value: 115.0
+        unit: mm
+    - time:
+        value: 100.0
+        unit: day
+      settlement:
+        value: 156.666666667
+        unit: mm
+    - time:
+        value: 150.0
+        unit: day
+      settlement:
+        value: 181.176470588
+        unit: mm
+    - time:
+        value: 210.0
+        unit: day
+      settlement:
+        value: 196.52173913
+        unit: mm
+    - time:
+        value: 300.0
+        unit: day
+      settlement:
+        value: 208.75
+        unit: mm
+    later_time:
+      value: 500.0
+      unit: day
+  expect:
+    no_warnings: true
+    results:
+      final_settlement:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      consolidation_degree:
+        value: 86.9791667
+        unit: percent
+        rel_tol: 1.0e-06
+      rest_settlement:
+        value: 31.25
+        unit: mm
+        rel_tol: 1.0e-06
+      later_settlement:
+        value: 220.769231
+        unit: mm
+        rel_tol: 1.0e-06
+      settlement_after:
+        value: 19.2307692
+        unit: mm
+        rel_tol: 1.0e-06
+      fit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3205-V2
+  title: Readings on the first term of Terzaghi's series
+  kind: hand_calculation
+  source: 's = 180·(1 − 0.81·e^(−0.012·t)), Δt = 30 d: β₁ = e^(−0.36); c_v = 0.012·4·H²/π².'
+  inputs:
+    method: asaoka
+    readings:
+    - time:
+        value: 30.0
+        unit: day
+      settlement:
+        value: 78.2787916588
+        unit: mm
+    - time:
+        value: 60.0
+        unit: day
+      settlement:
+        value: 109.031521081
+        unit: mm
+    - time:
+        value: 90.0
+        unit: day
+      settlement:
+        value: 130.486972361
+        unit: mm
+    - time:
+        value: 120.0
+        unit: day
+      settlement:
+        value: 145.455932784
+        unit: mm
+    - time:
+        value: 150.0
+        unit: day
+      settlement:
+        value: 155.899422097
+        unit: mm
+    later_time:
+      value: 365.0
+      unit: day
+    drainage_path:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      final_settlement:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.697676326
+        unit: '1'
+        rel_tol: 1.0e-06
+      consolidation_degree:
+        value: 86.6107901
+        unit: percent
+        rel_tol: 1.0e-06
+      later_settlement:
+        value: 178.173803
+        unit: mm
+        rel_tol: 1.0e-06
+      consolidation_coefficient:
+        value: 28.4218079
+        unit: m**2/year
+        rel_tol: 1.0e-06
+      fit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3205-V3
+  title: Three points
+  kind: hand_calculation
+  source: '(100² − 60·… ): s_f = (s₂² − s₁·s₃)/(2·s₂ − s₁ − s₃) = (10000 − 7200)/20 = 140 mm.'
+  inputs:
+    method: asaoka
+    readings:
+    - time:
+        value: 50.0
+        unit: day
+      settlement:
+        value: 60.0
+        unit: mm
+    - time:
+        value: 100.0
+        unit: day
+      settlement:
+        value: 100.0
+        unit: mm
+    - time:
+        value: 150.0
+        unit: day
+      settlement:
+        value: 120.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      final_settlement:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      rest_settlement:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3205-V4
+  title: Scattered readings
+  kind: cross_check
+  source: Best line by a least squares routine.
+  inputs:
+    readings:
+    - time:
+        value: 10.0
+        unit: day
+      settlement:
+        value: 20.0
+        unit: mm
+    - time:
+        value: 50.0
+        unit: day
+      settlement:
+        value: 85.0
+        unit: mm
+    - time:
+        value: 100.0
+        unit: day
+      settlement:
+        value: 130.0
+        unit: mm
+    - time:
+        value: 200.0
+        unit: day
+      settlement:
+        value: 190.0
+        unit: mm
+    - time:
+        value: 400.0
+        unit: day
+      settlement:
+        value: 230.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      final_settlement:
+        value: 304.758176
+        unit: mm
+        rel_tol: 1.0e-06
+      fit:
+        value: 0.998376284
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3205-B1
+  title: Early readings give a warning
+  kind: boundary
+  source: Only 40 % of the final settlement.
+  inputs:
+    readings:
+    - time:
+        value: 1.0e-09
+        unit: day
+      settlement:
+        value: 1.99999999998e-09
+        unit: mm
+    - time:
+        value: 20.0
+        unit: day
+      settlement:
+        value: 33.3333333333
+        unit: mm
+    - time:
+        value: 40.0
+        unit: day
+      settlement:
+        value: 57.1428571429
+        unit: mm
+    - time:
+        value: 60.0
+        unit: day
+      settlement:
+        value: 75.0
+        unit: mm
+  expect:
+    warnings:
+    - early_readings
+    results:
+      final_settlement:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3205-R1
+  title: Unequal steps for Asaoka
+  kind: reject
+  source: Steps of 30 and 40 days.
+  inputs:
+    method: asaoka
+    readings:
+    - time:
+        value: 0.0
+        unit: day
+      settlement:
+        value: 10.0
+        unit: mm
+    - time:
+        value: 30.0
+        unit: day
+      settlement:
+        value: 40.0
+        unit: mm
+    - time:
+        value: 70.0
+        unit: day
+      settlement:
+        value: 60.0
+        unit: mm
+  expect_error: invalid_value
+- id: C-3205-R2
+  title: Settlement speeds up
+  kind: reject
+  source: β₁ is above 1.
+  inputs:
+    method: asaoka
+    readings:
+    - time:
+        value: 0.0
+        unit: day
+      settlement:
+        value: 10.0
+        unit: mm
+    - time:
+        value: 30.0
+        unit: day
+      settlement:
+        value: 20.0
+        unit: mm
+    - time:
+        value: 60.0
+        unit: day
+      settlement:
+        value: 40.0
+        unit: mm
+  expect_error: out_of_scope

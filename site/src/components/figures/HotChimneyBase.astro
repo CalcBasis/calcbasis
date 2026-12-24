@@ -1,0 +1,15 @@
+---
+/** Foundation below a chimney with hot gas inside, section. Slots: Tg, d0, ti, H, Th, Tc. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 326" role="img" aria-label="Hot gas fills the inside of a round foundation wall. Lining, insulation and concrete keep the heat from the soil.">
+  <Defs />
+  <rect x="10" y="90" width="420" height="230" fill="#efe6d5" /><path d="M10 90 H92 M348 90 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="120" y="30" width="200" height="232" fill="#fbe3d9" stroke="none" />
+  <rect x="66" y="262" width="308" height="40" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="92" y="30" width="28" height="232" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="320" y="30" width="28" height="232" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="120" y="30" width="14" height="232" fill="#f3ead2" stroke="#7d6b45" stroke-width="1.2" /><rect x="306" y="30" width="14" height="232" fill="#f3ead2" stroke="#7d6b45" stroke-width="1.2" /><rect x="134" y="30" width="14" height="232" fill="#d79a7f" stroke="#7d3b22" stroke-width="1.2" /><rect x="292" y="30" width="14" height="232" fill="#d79a7f" stroke="#7d3b22" stroke-width="1.2" /><rect x="134" y="248" width="172" height="14" fill="#d79a7f" stroke="#7d3b22" stroke-width="1.2" />
+  {l.Tg && <g><path d="M180 226 C166 206 194 192 180 172" stroke="#b93a0a" stroke-width="2.2" fill="none" marker-end="url(#af)" /><path d="M220 226 C206 206 234 192 220 172" stroke="#b93a0a" stroke-width="2.2" fill="none" marker-end="url(#af)" /><path d="M260 226 C246 206 274 192 260 172" stroke="#b93a0a" stroke-width="2.2" fill="none" marker-end="url(#af)" /></g>}<circle cx="320" cy="150" r="4.5" fill="#b93a0a" /><circle cx="348" cy="150" r="4.5" fill="#2f6f8f" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.d0 && <g><path d="M148 60 V60" /><line x1="150" y1="64" x2="290" y2="64" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.H && <g><path d="M92 262 H30" stroke-dasharray="4 4" /><line x1="44" y1="92" x2="44" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ti && <g><path d="M127 120 L168 104 M141 134 L168 110" stroke-width="1.2" /></g>}</g>
+  <g class="sym"><Sym s={l.d0} x={212} y={54} /><Sym s={l.H} x={22} y={180} /><Sym s={l.ti} x={172} y={110} /><Sym s={l.Th} x={270} y={154} /><Sym s={l.Tc} x={358} y={154} /></g><g class="sym load"><Sym s={l.Tg} x={208} y={158} /></g>
+</svg>

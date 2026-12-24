@@ -1,0 +1,232 @@
+calculation: mechanical/C-6308
+cases:
+- id: C-6308-V1
+  title: Cased length of the FHWA sample design
+  kind: published
+  source: 'FHWA NHI-05-039: 5.5 in casing with 0.415 in wall, 80 ksi, grout 4 ksi: 6.63 in² of steel, 17.13 in²
+    of grout, 276 kips.'
+  inputs:
+    casing_diameter:
+      value: 139.7
+      unit: mm
+    casing_wall:
+      value: 10.541
+      unit: mm
+    casing_strength:
+      value: 551.580583453
+      unit: MPa
+    bar_area:
+      value: 0.0
+      unit: mm**2
+    grout_strength:
+      value: 27.5790291727
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      cased_load:
+        value: 1227.70917
+        unit: kN
+        rel_tol: 0.004
+      casing_area:
+        value: 4277.4108
+        unit: mm**2
+        rel_tol: 0.001
+      grout_area:
+        value: 11051.5908
+        unit: mm**2
+        rel_tol: 0.001
+- id: C-6308-V2
+  title: Casing with a bar, load and moment
+  kind: hand_calculation
+  source: F_y = 500 MPa of the bar; hole of 200 mm below the casing.
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    casing_wall:
+      value: 10.0
+      unit: mm
+    casing_strength:
+      value: 550.0
+      unit: MPa
+    bar_area:
+      value: 1500.0
+      unit: mm**2
+    bar_strength:
+      value: 500.0
+      unit: MPa
+    grout_strength:
+      value: 28.0
+      unit: MPa
+    bond_diameter:
+      value: 200.0
+      unit: mm
+    load:
+      value: 600.0
+      unit: kN
+    moment:
+      value: 20.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      cased_load:
+        value: 1793.56346
+        unit: kN
+        rel_tol: 1.0e-06
+      uncased_load:
+        value: 687.558377
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 687.558377
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_moment:
+        value: 63.3576489
+        unit: kN*m
+        rel_tol: 1.0e-06
+      cased_use:
+        value: 65.0197842
+        unit: percent
+        rel_tol: 1.0e-06
+      uncased_use:
+        value: 87.2653174
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 87.2653174
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6308-V3
+  title: Tension in aggressive ground
+  kind: hand_calculation
+  source: 'Only the bar: 0.55·420·2000.'
+  inputs:
+    direction: tension
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    casing_wall:
+      value: 10.0
+      unit: mm
+    casing_strength:
+      value: 550.0
+      unit: MPa
+    bar_area:
+      value: 2000.0
+      unit: mm**2
+    grout_strength:
+      value: 28.0
+      unit: MPa
+    bond_diameter:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      cased_load:
+        value: 462.0
+        unit: kN
+        rel_tol: 1.0e-06
+      uncased_load:
+        value: 462.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6308-V4
+  title: Tension in harmless ground, corroded casing
+  kind: hand_calculation
+  source: 0.55·420·(2000 + A_c), 1.6 mm lost.
+  inputs:
+    direction: tension
+    ground: harmless
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    casing_wall:
+      value: 10.0
+      unit: mm
+    casing_strength:
+      value: 550.0
+      unit: MPa
+    corrosion:
+      value: 1.6
+      unit: mm
+    bar_area:
+      value: 2000.0
+      unit: mm**2
+    grout_strength:
+      value: 28.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      casing_area:
+        value: 4385.91467
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cased_load:
+        value: 1475.14629
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6308-B1
+  title: Very strong bar
+  kind: boundary
+  source: 830 MPa counts as 600 MPa in compression.
+  inputs:
+    bar_area:
+      value: 1000.0
+      unit: mm**2
+    bar_strength:
+      value: 830.0
+      unit: MPa
+    grout_strength:
+      value: 28.0
+      unit: MPa
+    bond_diameter:
+      value: 150.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      uncased_load:
+        value: 468.720337
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6308-R1
+  title: Corrosion eats the wall
+  kind: reject
+  source: 12 mm of a 10 mm wall.
+  inputs:
+    casing_diameter:
+      value: 177.8
+      unit: mm
+    casing_wall:
+      value: 10.0
+      unit: mm
+    casing_strength:
+      value: 550.0
+      unit: MPa
+    corrosion:
+      value: 12.0
+      unit: mm
+    bar_area:
+      value: 0.0
+      unit: mm**2
+    grout_strength:
+      value: 28.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-6308-R2
+  title: No casing and no hole
+  kind: reject
+  source: Nothing describes the section.
+  inputs:
+    bar_area:
+      value: 1000.0
+      unit: mm**2
+    grout_strength:
+      value: 28.0
+      unit: MPa
+  expect_error: missing_input

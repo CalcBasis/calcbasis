@@ -146,3 +146,76 @@ def need(value: float | None, name: str, calc_id: str, why: str) -> float:
     if value is None:
         raise CalcError("missing_input", f"{calc_id}: {name} is missing.", hint=why)
     return value
+
+
+def _panels(f: Callable[[float], float], low: float, high: float, count: int = 24) -> float:
+    half = (high - low) / (2.0 * count)
+    return sum(
+        half * weight * (f(mid + half * x) + (f(mid - half * x) if x else 0.0))
+        for mid in (low + (2 * i + 1) * half for i in range(count))
+        for x, weight in _NODES
+    )
+
+
+def round_area(radius: float, x: float, z: float) -> tuple[float, float]:
+    """Integral of the vertical stress from the surface to the depth z, below a point at the distance x from the
+    centre of a loaded circle, for an even load of 1 and for the load (place along x)/radius.
+
+    The stress of Boussinesq is integrated over the depth and along each ray from the point in closed form.
+    """
+    if z <= 0.0:
+        return 0.0, 0.0
+
+    def even(d: float) -> float:
+        s = math.hypot(d, z)
+        return 2.0 * d - 2.0 * s + z * z / s + z
+
+    def rising(d: float) -> float:
+        return d * d - d**3 / math.hypot(d, z) if d > 0.0 else 0.0
+
+    return _over_circle(radius, x, even, rising)
+
+
+def round_stress(radius: float, x: float, z: float) -> tuple[float, float]:
+    """Vertical stress at the depth z > 0, for the same point and the same two loads as round_area."""
+
+    def even(d: float) -> float:
+        return 1.0 - (z / math.hypot(d, z)) ** 3
+
+    def rising(d: float) -> float:
+        return z * (d / math.hypot(d, z)) ** 3
+
+    return _over_circle(radius, x, even, rising)
+
+
+def _over_circle(
+    radius: float, x: float, even: Callable[[float], float], rising: Callable[[float], float]
+) -> tuple[float, float]:
+    """Sum over all rays from the point; even and rising are the integrals along a ray up to a distance."""
+    if x <= radius:
+
+        def reach(t: float) -> float:
+            return max(math.sqrt(max(radius**2 - (x * math.sin(t)) ** 2, 0.0)) - x * math.cos(t), 0.0)
+
+        parts = ((0.0, math.pi / 2.0), (math.pi / 2.0, math.pi))
+        first = sum(_panels(lambda t: even(reach(t)), a, b) for a, b in parts) / math.pi
+        second = sum(_panels(lambda t: math.cos(t) * rising(reach(t)), a, b) for a, b in parts) / math.pi
+    else:
+
+        def ray(p: float) -> tuple[float, float, float, float]:
+            sine = radius / x * math.sin(p)
+            cosine = math.sqrt(1.0 - sine * sine)
+            chord = radius * math.cos(p)
+            return x * cosine - chord, x * cosine + chord, cosine, chord / (x * cosine)
+
+        def flat(p: float) -> float:
+            near, far, _, turn = ray(p)
+            return (even(far) - even(near)) * turn
+
+        def slope(p: float) -> float:
+            near, far, cosine, turn = ray(p)
+            return -cosine * (rising(far) - rising(near)) * turn
+
+        first = _panels(flat, 0.0, math.pi / 2.0) / math.pi
+        second = _panels(slope, 0.0, math.pi / 2.0) / math.pi
+    return first, (x * first + second) / radius

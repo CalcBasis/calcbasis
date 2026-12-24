@@ -1,0 +1,263 @@
+calculation: mechanical/C-9301
+cases:
+- id: C-9301-V1
+  title: Strip on 1.5 m of gravel
+  kind: hand_calculation
+  source: 'z/b = 0.75: θ = 30°, tan θ = 0.5774. p_z = 2·132/(2 + 3·0.5774); f_az = 70 + 45/2.5·2.'
+  inputs:
+    thickness:
+      value: 1.5
+      unit: m
+    layer_capacity:
+      value: 70.0
+      unit: kPa
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    soil_pressure_base:
+      value: 18.0
+      unit: kPa
+    soil_pressure_layer:
+      value: 45.0
+      unit: kPa
+  expect:
+    warnings:
+    - layer_overloaded
+    results:
+      used_angle:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-06
+      added_pressure:
+        value: 70.7385868
+        unit: kPa
+        rel_tol: 1.0e-06
+      total_pressure:
+        value: 115.738587
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 106.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 109.187346
+        unit: percent
+        rel_tol: 1.0e-06
+      bottom_width:
+        value: 3.73205081
+        unit: m
+        rel_tol: 1.0e-06
+      top_width:
+        value: 2.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9301-V2
+  title: Rectangle on compacted clay
+  kind: hand_calculation
+  source: 'z/b = 0.4: θ = 6 + 17·0.6 = 16.2°. Spread in both directions.'
+  inputs:
+    pressure:
+      value: 160.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    thickness:
+      value: 1.2
+      unit: m
+    material: clay_or_fly_ash
+    soil_pressure_base:
+      value: 27.0
+      unit: kPa
+    soil_pressure_layer:
+      value: 48.6
+      unit: kPa
+    layer_capacity:
+      value: 110.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      used_angle:
+        value: 16.2
+        unit: deg
+        rel_tol: 1.0e-06
+      added_pressure:
+        value: 91.898275
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 149.6
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_length:
+        value: 4.69726446
+        unit: m
+        rel_tol: 1.0e-06
+      top_length:
+        value: 4.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9301-V3
+  title: Lime soil, thin cushion
+  kind: hand_calculation
+  source: Lime soil spreads with 28° at any thickness.
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 0.8
+      unit: m
+    material: lime_soil
+    soil_pressure_base:
+      value: 18.0
+      unit: kPa
+    soil_pressure_layer:
+      value: 32.4
+      unit: kPa
+    layer_capacity:
+      value: 130.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      used_angle:
+        value: 28.0
+        unit: deg
+        rel_tol: 1.0e-06
+      added_pressure:
+        value: 108.849482
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9301-B1
+  title: Thin gravel cushion
+  kind: boundary
+  source: 'z/b = 0.2: no spread of the pressure, but the width uses 20°.'
+  inputs:
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 0.8
+      unit: m
+    soil_pressure_base:
+      value: 18.0
+      unit: kPa
+    soil_pressure_layer:
+      value: 32.4
+      unit: kPa
+    layer_capacity:
+      value: 160.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      used_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      added_pressure:
+        value: 132.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      bottom_width:
+        value: 4.58235237
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9301-B2
+  title: Angle from tests
+  kind: boundary
+  source: The angle replaces the table; 0.4 m is thinner than recommended.
+  inputs:
+    pressure:
+      value: 120.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 0.4
+      unit: m
+    spread_angle:
+      value: 25.0
+      unit: deg
+    soil_pressure_base:
+      value: 18.0
+      unit: kPa
+    soil_pressure_layer:
+      value: 25.2
+      unit: kPa
+    layer_capacity:
+      value: 150.0
+      unit: kPa
+  expect:
+    warnings:
+    - thickness
+    results:
+      used_angle:
+        value: 25.0
+        unit: deg
+        rel_tol: 1.0e-06
+      added_pressure:
+        value: 85.9654592
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9301-R1
+  title: Length below width
+  kind: reject
+  source: Swap the sides.
+  inputs:
+    length:
+      value: 1.0
+      unit: m
+    thickness:
+      value: 1.5
+      unit: m
+    layer_capacity:
+      value: 70.0
+      unit: kPa
+    pressure:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 1.0
+      unit: m
+    soil_pressure_base:
+      value: 18.0
+      unit: kPa
+    soil_pressure_layer:
+      value: 45.0
+      unit: kPa
+  expect_error: invalid_value

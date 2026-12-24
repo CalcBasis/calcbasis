@@ -1,0 +1,199 @@
+calculation: mechanical/C-6002
+cases:
+- id: C-6002-V1
+  title: Eccentric load without an earthquake
+  kind: hand_calculation
+  source: 800/1000 = 80 %; 1140/1200 = 95 %.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    mean_load:
+      value: 800.0
+      unit: kN
+    max_load:
+      value: 1140.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      mean_utilization:
+        value: 80.0
+        unit: percent
+        rel_tol: 1.0e-06
+      max_utilization:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 95.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_capacity:
+        value: 950.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6002-V2
+  title: Earthquake with a horizontal load
+  kind: hand_calculation
+  source: 1100/1250 = 88 %; 1650/1500 = 110 %; 45/50 = 90 %.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    mean_load:
+      value: 1100.0
+      unit: kN
+    max_load:
+      value: 1650.0
+      unit: kN
+    combination: earthquake
+    horizontal_load:
+      value: 45.0
+      unit: kN
+    horizontal_capacity:
+      value: 50.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      mean_limit:
+        value: 1250.0
+        unit: kN
+        rel_tol: 1.0e-06
+      max_limit:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_utilization:
+        value: 88.0
+        unit: percent
+        rel_tol: 1.0e-06
+      max_utilization:
+        value: 110.0
+        unit: percent
+        rel_tol: 1.0e-06
+      horizontal_utilization:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 110.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6002-V3
+  title: Pipe pile with a horizontal load in an earthquake
+  kind: hand_calculation
+  source: 60/(1.25·50) = 96 %.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    mean_load:
+      value: 900.0
+      unit: kN
+    combination: earthquake
+    horizontal_load:
+      value: 60.0
+      unit: kN
+    horizontal_capacity:
+      value: 50.0
+      unit: kN
+    horizontal_rule: pipe_pile
+  expect:
+    no_warnings: true
+    results:
+      horizontal_utilization:
+        value: 96.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 96.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6002-B1
+  title: Both limits just met
+  kind: boundary
+  source: N_k = R and N_kmax = 1.2·R.
+  inputs:
+    pile_capacity:
+      value: 1500.0
+      unit: kN
+    mean_load:
+      value: 1500.0
+      unit: kN
+    max_load:
+      value: 1800.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      mean_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      max_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      needed_capacity:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6002-B2
+  title: The higher horizontal limit is for earthquakes only
+  kind: boundary
+  source: Without an earthquake 60/50 = 120 %.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    mean_load:
+      value: 900.0
+      unit: kN
+    horizontal_load:
+      value: 60.0
+      unit: kN
+    horizontal_capacity:
+      value: 50.0
+      unit: kN
+    horizontal_rule: pipe_pile
+  expect:
+    warnings:
+    - overloaded
+    results:
+      horizontal_utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6002-R1
+  title: Largest load below the mean
+  kind: reject
+  source: The two values cannot belong together.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    mean_load:
+      value: 800.0
+      unit: kN
+    max_load:
+      value: 700.0
+      unit: kN
+  expect_error: invalid_value
+- id: C-6002-R2
+  title: Horizontal load without a capacity
+  kind: reject
+  source: The capacity is needed.
+  inputs:
+    pile_capacity:
+      value: 1000.0
+      unit: kN
+    mean_load:
+      value: 800.0
+      unit: kN
+    horizontal_load:
+      value: 20.0
+      unit: kN
+  expect_error: missing_input

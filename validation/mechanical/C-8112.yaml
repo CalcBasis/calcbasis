@@ -1,0 +1,229 @@
+calculation: mechanical/C-8112
+cases:
+- id: C-8112-V1
+  title: Square footing on the surface
+  kind: cross_check
+  source: Rigid plate on the half-space, 784 cells with the exact settlement of each; the fitted formula is within
+    3 % for the vertical stiffness and up to 14 % low for rocking.
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_stiffness:
+        value: 493247.408
+        unit: kN/m
+        rel_tol: 0.03
+      rocking_x_stiffness:
+        value: 999565.892
+        unit: kN*m/rad
+        rel_tol: 0.14
+      rocking_y_stiffness:
+        value: 999565.892
+        unit: kN*m/rad
+        rel_tol: 0.12
+- id: C-8112-V2
+  title: Long footing on the surface
+  kind: cross_check
+  source: The same for sides of 1 to 3.
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 6.0
+      unit: m
+    shear_modulus:
+      value: 80.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.35
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      vertical_stiffness:
+        value: 1044579.33
+        unit: kN/m
+        rel_tol: 0.03
+      rocking_x_stiffness:
+        value: 1290552.77
+        unit: kN*m/rad
+        rel_tol: 0.1
+      rocking_y_stiffness:
+        value: 6418729.37
+        unit: kN*m/rad
+        rel_tol: 0.1
+- id: C-8112-V3
+  title: Embedded footing in an earthquake
+  kind: hand_calculation
+  source: 'F_v·S_1 = 0.4: k_G = 0.375. B = 3, L = 4, D = 2, d = 1.'
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    shear_modulus:
+      value: 60.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    depth:
+      value: 2.0
+      unit: m
+    side_contact:
+      value: 1.0
+      unit: m
+    ground_motion:
+      value: 0.4
+      unit: '1'
+  expect:
+    warnings:
+    - vary_stiffness
+    results:
+      modulus_factor:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_stiffness:
+        value: 348361.503
+        unit: kN/m
+        rel_tol: 1.0e-06
+      sliding_y_factor:
+        value: 2.18014717
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_x_factor:
+        value: 2.25739841
+        unit: '1'
+        rel_tol: 1.0e-06
+      rocking_x_factor:
+        value: 2.3970891
+        unit: '1'
+        rel_tol: 1.0e-06
+      rocking_y_factor:
+        value: 2.15696835
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8112-V4
+  title: Sliding both ways and rock below
+  kind: hand_calculation
+  source: ν = 0.25; H = 6 m, R = √(8/π).
+  inputs:
+    width:
+      value: 2.0
+      unit: m
+    length:
+      value: 4.0
+      unit: m
+    shear_modulus:
+      value: 40.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.25
+      unit: '1'
+    layer_thickness:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sliding_y_stiffness:
+        value: 350844.581
+        unit: kN/m
+        rel_tol: 1.0e-06
+      sliding_x_surface:
+        value: 293665.083
+        unit: kN/m
+        rel_tol: 1.0e-06
+      vertical_layer_factor:
+        value: 1.34574998
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8112-B1
+  title: Base at depth, sides without contact
+  kind: boundary
+  source: 'Only the depth factor stays: 1 + 0.095·(1 + 1.3) = 1.2185.'
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    depth:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      vertical_factor:
+        value: 1.2185
+        unit: '1'
+        rel_tol: 1.0e-06
+      rocking_x_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8112-R1
+  title: Block deeper than wide
+  kind: reject
+  source: d = 4 m, B = 3 m.
+  inputs:
+    width:
+      value: 3.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    side_contact:
+      value: 4.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-8112-R2
+  title: Sides swapped
+  kind: reject
+  source: B > L.
+  inputs:
+    width:
+      value: 5.0
+      unit: m
+    length:
+      value: 3.0
+      unit: m
+    shear_modulus:
+      value: 50.0
+      unit: MPa
+    poisson_ratio:
+      value: 0.3
+      unit: '1'
+  expect_error: invalid_value

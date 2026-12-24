@@ -1,0 +1,16 @@
+---
+/** Concrete core in a column of cement soil, section and plan. Slots: N, D, uc, lc, qs, qc, qp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 334" role="img" aria-label="A strong core stands inside a wide column of soil mixed with cement.">
+  <Defs />
+  <rect x="10" y="40" width="420" height="100" fill="#efe6d5" /><rect x="10" y="140" width="420" height="190" fill="#e6d9bd" stroke="none" /><path d="M10 40 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 140 H430" stroke="#7d6b45" stroke-dasharray="6 4" />
+  <rect x="90" y="40" width="120" height="250" fill="#cdd6cb" stroke="#5c7a62" stroke-width="1.8" /><rect x="128" y="40" width="44" height="200" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />{l.N && <line x1="150" y1="0" x2="150" y2="36" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  {l.qs && <g><line x1="80" y1="126" x2="80" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="80" y1="216" x2="80" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="126" x2="220" y2="90" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="216" x2="220" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.qc && <g><line x1="119" y1="140" x2="119" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="119" y1="200" x2="119" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="181" y1="140" x2="181" y2="110" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="181" y1="200" x2="181" y2="170" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.qp && <g><line x1="110" y1="326" x2="110" y2="296" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="150" y1="326" x2="150" y2="296" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="190" y1="326" x2="190" y2="296" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <circle cx="330" cy="220" r="60" fill="#cdd6cb" stroke="#5c7a62" stroke-width="1.8" /><circle cx="330" cy="220" r="22" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.lc && <g><path d="M124 240 H34" stroke-dasharray="4 4" /><line x1="44" y1="42" x2="44" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M270 220 V300 M390 220 V300" stroke-dasharray="4 4" /><line x1="272" y1="294" x2="388" y2="294" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.uc && <g><path d="M346 204 L372 150" /></g>}</g>
+  <g class="sym"><Sym s={l.lc} x={22} y={150} /><Sym s={l.D} x={324} y={316} /><Sym s={l.uc} x={374} y={146} /></g><g class="sym load"><Sym s={l.N} x={160} y={18} /><Sym s={l.qs} x={230} y={204} /><Sym s={l.qc} x={190} y={160} /><Sym s={l.qp} x={200} y={322} /></g>
+</svg>

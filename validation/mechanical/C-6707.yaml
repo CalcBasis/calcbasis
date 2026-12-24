@@ -1,0 +1,268 @@
+calculation: mechanical/C-6707
+cases:
+- id: C-6707-V1
+  title: Friction piles in clay
+  kind: cross_check
+  source: Δp in the middle of three layers by hand, immediate settlement by integrating Boussinesq's surface solution.
+  inputs:
+    group_load:
+      value: 9000.0
+      unit: kN
+    group_width:
+      value: 4.0
+      unit: m
+    group_length:
+      value: 5.0
+      unit: m
+    pile_length:
+      value: 15.0
+      unit: m
+    support: friction
+    layers_mv:
+    - thickness:
+        value: 3.0
+        unit: m
+      volume_compressibility:
+        value: 0.15
+        unit: 1/MPa
+    - thickness:
+        value: 3.0
+        unit: m
+      volume_compressibility:
+        value: 0.12
+        unit: 1/MPa
+    - thickness:
+        value: 6.0
+        unit: m
+      volume_compressibility:
+        value: 0.1
+        unit: 1/MPa
+    undrained_modulus:
+      value: 20.0
+      unit: MPa
+    pile_load:
+      value: 600.0
+      unit: kN
+    axial_rigidity:
+      value: 5000.0
+      unit: MN
+    pore_pressure_factor:
+      value: 0.7
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      oedometer_settlement:
+        value: 183.080882
+        unit: mm
+        rel_tol: 1.0e-06
+      consolidation_settlement:
+        value: 128.156617
+        unit: mm
+        rel_tol: 1.0e-06
+      immediate_settlement:
+        value: 84.3721176
+        unit: mm
+        rel_tol: 1.0e-05
+      pile_shortening:
+        value: 1.8
+        unit: mm
+        rel_tol: 1.0e-06
+      raft_depth:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6707-V2
+  title: End bearing on stiff clay, compression index
+  kind: hand_calculation
+  source: Two layers with C_c·H/(1 + e)·log10((p0 + Δp)/p0).
+  inputs:
+    group_load:
+      value: 6000.0
+      unit: kN
+    group_width:
+      value: 3.0
+      unit: m
+    group_length:
+      value: 3.0
+      unit: m
+    pile_length:
+      value: 12.0
+      unit: m
+    support: end_bearing
+    layers_cc:
+    - thickness:
+        value: 2.0
+        unit: m
+      compression_index:
+        value: 0.2
+        unit: '1'
+      void_ratio:
+        value: 0.8
+        unit: '1'
+      effective_stress:
+        value: 130.0
+        unit: kPa
+    - thickness:
+        value: 5.0
+        unit: m
+      compression_index:
+        value: 0.25
+        unit: '1'
+      void_ratio:
+        value: 0.9
+        unit: '1'
+      effective_stress:
+        value: 170.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 270.116173
+        unit: mm
+        rel_tol: 1.0e-06
+      raft_depth:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      first_stress:
+        value: 375.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6707-V3
+  title: Only part of the load reaches the tip
+  kind: hand_calculation
+  source: (800 + 200)/2·20/4000 = 2.5 mm.
+  inputs:
+    group_load:
+      value: 4000.0
+      unit: kN
+    group_width:
+      value: 5.0
+      unit: m
+    group_length:
+      value: 5.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    support: friction
+    layers_mv:
+    - thickness:
+        value: 8.0
+        unit: m
+      volume_compressibility:
+        value: 0.1
+        unit: 1/MPa
+    pile_load:
+      value: 800.0
+      unit: kN
+    tip_load:
+      value: 200.0
+      unit: kN
+    axial_rigidity:
+      value: 4000.0
+      unit: MN
+  expect:
+    no_warnings: true
+    results:
+      pile_shortening:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      consolidation_settlement:
+        value: 39.5061728
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6707-B1
+  title: Layers end too early
+  kind: boundary
+  source: '1 m of clay only: the stress has hardly fallen.'
+  inputs:
+    group_load:
+      value: 4000.0
+      unit: kN
+    group_width:
+      value: 5.0
+      unit: m
+    group_length:
+      value: 5.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    support: friction
+    layers_mv:
+    - thickness:
+        value: 1.0
+        unit: m
+      volume_compressibility:
+        value: 0.1
+        unit: 1/MPa
+  expect:
+    warnings:
+    - layers_too_shallow
+    results:
+      settlement:
+        value: 13.2231405
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6707-R1
+  title: No layers
+  kind: reject
+  source: Nothing to compress.
+  inputs:
+    group_load:
+      value: 4000.0
+      unit: kN
+    group_width:
+      value: 5.0
+      unit: m
+    group_length:
+      value: 5.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    support: friction
+  expect_error: missing_input
+- id: C-6707-R2
+  title: Both kinds of layers
+  kind: reject
+  source: Only one table is allowed.
+  inputs:
+    group_load:
+      value: 4000.0
+      unit: kN
+    group_width:
+      value: 5.0
+      unit: m
+    group_length:
+      value: 5.0
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    support: friction
+    layers_mv:
+    - thickness:
+        value: 1.0
+        unit: m
+      volume_compressibility:
+        value: 0.1
+        unit: 1/MPa
+    layers_cc:
+    - thickness:
+        value: 2.0
+        unit: m
+      compression_index:
+        value: 0.2
+        unit: '1'
+      void_ratio:
+        value: 0.8
+        unit: '1'
+      effective_stress:
+        value: 130.0
+        unit: kPa
+  expect_error: invalid_value

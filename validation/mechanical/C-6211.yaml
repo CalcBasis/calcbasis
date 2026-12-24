@@ -1,0 +1,167 @@
+calculation: mechanical/C-6211
+cases:
+- id: C-6211-V1
+  title: Gates formula
+  kind: hand_calculation
+  source: E_r = 29 502 ft·lb; 3 mm per blow are 8.47 blows per inch.
+  inputs:
+    hammer_energy:
+      value: 40.0
+      unit: kJ
+    penetration:
+      value: 3.0
+      unit: mm
+    load:
+      value: 500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 2132.66212
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 609.332035
+        unit: kN
+        rel_tol: 1.0e-06
+      blows_per_foot:
+        value: 101.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 82.0570676
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6211-V2
+  title: Penetration for a wanted load
+  kind: hand_calculation
+  source: 10·N_b = 10^x.
+  inputs:
+    hammer_energy:
+      value: 60.0
+      unit: kJ
+    wanted_capacity:
+      value: 600.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      needed_penetration:
+        value: 7.09265093
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_blows:
+        value: 42.9740591
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6211-V3
+  title: Engineering News, single acting hammer
+  kind: hand_calculation
+  source: E_r = 29.5 ft·kip, s = 0.197 in, k = 0.1 in.
+  inputs:
+    formula: engineering_news
+    hammer: single_acting
+    hammer_energy:
+      value: 40.0
+      unit: kJ
+    penetration:
+      value: 5.0
+      unit: mm
+    wanted_capacity:
+      value: 700.0
+      unit: kN
+  expect:
+    warnings:
+    - poor_formula
+    results:
+      allowable_load:
+        value: 884.173298
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_penetration:
+        value: 6.98380952
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6211-V4
+  title: Engineering News, drop hammer
+  kind: hand_calculation
+  source: k = 1 in.
+  inputs:
+    formula: engineering_news
+    hammer_energy:
+      value: 30.0
+      unit: kJ
+    penetration:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - poor_formula
+    results:
+      allowable_load:
+        value: 141.242938
+        unit: kN
+        rel_tol: 1.0e-06
+      blows_per_foot:
+        value: 30.48
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6211-B1
+  title: Hard driving
+  kind: boundary
+  source: '1.5 mm per blow: more than 144 blows per foot, more than 600 kips with a large hammer.'
+  inputs:
+    hammer_energy:
+      value: 150.0
+      unit: kJ
+    penetration:
+      value: 1.5
+      unit: mm
+  expect:
+    warnings:
+    - large_capacity
+    - hard_driving
+    results:
+      ultimate_capacity:
+        value: 5325.88839
+        unit: kN
+        rel_tol: 1.0e-06
+      blows_per_foot:
+        value: 203.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6211-R1
+  title: Pile that goes in too easily
+  kind: reject
+  source: 254 mm in one blow.
+  inputs:
+    hammer_energy:
+      value: 20.0
+      unit: kJ
+    penetration:
+      value: 100.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-6211-R2
+  title: Neither penetration nor load
+  kind: reject
+  source: Both are missing.
+  inputs:
+    hammer_energy:
+      value: 60.0
+      unit: kJ
+  expect_error: missing_input
+- id: C-6211-R3
+  title: Hammer too small
+  kind: reject
+  source: The pile would have to move back.
+  inputs:
+    formula: engineering_news
+    hammer_energy:
+      value: 10.0
+      unit: kJ
+    wanted_capacity:
+      value: 1000.0
+      unit: kN
+  expect_error: out_of_scope

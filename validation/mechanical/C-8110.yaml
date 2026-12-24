@@ -1,0 +1,365 @@
+calculation: mechanical/C-8110
+cases:
+- id: C-8110-V1
+  title: Jaw crusher at the speed of the table
+  kind: published
+  source: 'IS 2974 (Part 4):1979, 6.2.1.1: 1500 × 1200 mm at 135 rev/min has 9.00 t.'
+  inputs:
+    machine: jaw_1500x1200
+    speed:
+      value: 135.0
+      unit: rpm
+    natural_frequency:
+      value: 10.0
+      unit: Hz
+    amplitude:
+      value: 150.0
+      unit: um
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 88.25985
+        unit: kN
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      dead_pressure:
+        value: 73.549875
+        unit: kPa
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 45.9686719
+        unit: percent
+        rel_tol: 1.0e-06
+      machine_design_load:
+        value: 1470.9975
+        unit: kN
+        rel_tol: 1.0e-06
+      amplitude_utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      frequency_gap:
+        value: 344.444444
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8110-V2
+  title: Cone crusher that runs faster
+  kind: hand_calculation
+  source: 1.5 t·(300/240)².
+  inputs:
+    machine: flat_cone_1650
+    speed:
+      value: 300.0
+      unit: rpm
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 22.9843359
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8110-V3
+  title: Reversible hammer crusher
+  kind: hand_calculation
+  source: 4 t·2 mm·(2π·12.5)²; limit 0.1 mm.
+  inputs:
+    machine: hammer_reversible
+    speed:
+      value: 750.0
+      unit: rpm
+    rotor_mass:
+      value: 4.0
+      unit: t
+    common_mat: 'yes'
+    amplitude:
+      value: 65.0
+      unit: um
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 49.348022
+        unit: kN
+        rel_tol: 1.0e-06
+      amplitude_limit:
+        value: 130.0
+        unit: um
+        rel_tol: 1.0e-06
+      amplitude_utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8110-V4
+  title: Long tube mill
+  kind: hand_calculation
+  source: 20 % of 80 t.
+  inputs:
+    machine: tube_mill
+    speed:
+      value: 18.0
+      unit: rpm
+    rotor_mass:
+      value: 80.0
+      unit: t
+    drum_length:
+      value: 9.0
+      unit: m
+    drum_diameter:
+      value: 3.0
+      unit: m
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 300.0
+      unit: t
+    base_area:
+      value: 60.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 156.9064
+        unit: kN
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8110-V5
+  title: Motor generator
+  kind: hand_calculation
+  source: M = 2·(2π/60)·3·8 kN·m; limit 0.04 mm.
+  inputs:
+    machine: motor_generator
+    speed:
+      value: 1000.0
+      unit: rpm
+    rotor_inertia:
+      value: 3.0
+      unit: t*m**2
+    speed_change:
+      value: 8.0
+      unit: rpm/s
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      torque:
+        value: 5.02654825
+        unit: kN*m
+        rel_tol: 1.0e-06
+      amplitude_limit:
+        value: 40.0
+        unit: um
+        rel_tol: 1.0e-06
+      load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8110-V6
+  title: Pump with seven blades
+  kind: hand_calculation
+  source: 7·1480/60.
+  inputs:
+    machine: pump
+    speed:
+      value: 1480.0
+      unit: rpm
+    blade_count:
+      value: 7.0
+      unit: '1'
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_frequency:
+        value: 172.666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      machine_design_load:
+        value: 882.5985
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8110-B1
+  title: Short drum, twice the diameter
+  kind: boundary
+  source: 10 % counts up to L = 2·D.
+  inputs:
+    machine: tube_mill
+    speed:
+      value: 18.0
+      unit: rpm
+    rotor_mass:
+      value: 80.0
+      unit: t
+    drum_length:
+      value: 6.0
+      unit: m
+    drum_diameter:
+      value: 3.0
+      unit: m
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      dynamic_force:
+        value: 78.4532
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8110-B2
+  title: Hammer crusher at 300 rev/min
+  kind: boundary
+  source: The higher limit still holds.
+  inputs:
+    machine: hammer_one_way
+    speed:
+      value: 300.0
+      unit: rpm
+    rotor_mass:
+      value: 5.0
+      unit: t
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      amplitude_limit:
+        value: 300.0
+        unit: um
+        rel_tol: 1.0e-06
+      dynamic_force:
+        value: 4.9348022
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8110-R1
+  title: Too fast
+  kind: reject
+  source: 3000 rev/min.
+  inputs:
+    machine: pump
+    speed:
+      value: 3000.0
+      unit: rpm
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-8110-R2
+  title: Hammer crusher without rotor mass
+  kind: reject
+  source: The force follows from the rotor.
+  inputs:
+    machine: hammer_one_way
+    speed:
+      value: 700.0
+      unit: rpm
+    machine_mass:
+      value: 30.0
+      unit: t
+    foundation_mass:
+      value: 90.0
+      unit: t
+    base_area:
+      value: 16.0
+      unit: m**2
+    allowable_pressure:
+      value: 200.0
+      unit: kPa
+  expect_error: missing_input

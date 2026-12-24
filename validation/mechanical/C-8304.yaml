@@ -1,0 +1,221 @@
+calculation: mechanical/C-8304
+cases:
+- id: C-8304-V1
+  title: Sawtooth pulse, table value
+  kind: published
+  source: 'GB 50040-2020, Table D.0.2-1: 0.9834 for t_0/T_n = 0.60 and ζ = 0.20.'
+  inputs:
+    pulse_time:
+      value: 60.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.2
+      unit: '1'
+    peak_force:
+      value: 1000.0
+      unit: kN
+    stiffness:
+      value: 1000000.0
+      unit: kN/m
+    pulse_shape: sawtooth
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 0.9834
+        unit: '1'
+        rel_tol: 0.0002
+      equivalent_force:
+        value: 983.4
+        unit: kN
+        rel_tol: 0.0002
+      displacement:
+        value: 0.9834
+        unit: mm
+        rel_tol: 0.0002
+- id: C-8304-V2
+  title: Triangular pulse, table value
+  kind: published
+  source: 'GB 50040-2020, Table D.0.2-2: 1.4164 for 0.90 and ζ = 0.05.'
+  inputs:
+    pulse_time:
+      value: 90.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.05
+      unit: '1'
+    pulse_shape: triangle
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 1.4164
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-8304-V3
+  title: Rectangular pulse, table value
+  kind: published
+  source: 'GB 50040-2020, Table D.0.2-3: 1.7063 for 0.45 and ζ = 0.10.'
+  inputs:
+    pulse_time:
+      value: 45.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.1
+      unit: '1'
+    pulse_shape: rectangle
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 1.7063
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-8304-V4
+  title: Half sine, table value
+  kind: published
+  source: 'GB 50040-2020, Table D.0.2-4: 1.5405 for 0.80 and ζ = 0.10.'
+  inputs:
+    pulse_time:
+      value: 80.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.1
+      unit: '1'
+    pulse_shape: half_sine
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 1.5405
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-8304-V5
+  title: Versine, table value
+  kind: published
+  source: 'GB 50040-2020, Table D.0.2-5: 1.3071 for 0.90 and ζ = 0.20.'
+  inputs:
+    pulse_time:
+      value: 90.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.2
+      unit: '1'
+    pulse_shape: versine
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 1.3071
+        unit: '1'
+        rel_tol: 0.0001
+- id: C-8304-V6
+  title: Long rectangular pulse, closed solution
+  kind: hand_calculation
+  source: 1 + e^(−π·ζ/√(1 − ζ²)) at half a damped period.
+  inputs:
+    pulse_time:
+      value: 200.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.2
+      unit: '1'
+    pulse_shape: rectangle
+  expect:
+    warnings:
+    - outside_table
+    results:
+      shock_factor:
+        value: 1.5266206
+        unit: '1'
+        rel_tol: 1.0e-05
+      peak_time:
+        value: 51.0310363
+        unit: ms
+        rel_tol: 0.002
+- id: C-8304-V7
+  title: Short rectangular pulse without damping
+  kind: hand_calculation
+  source: 2·sin(π·t_0/T_n) = 2·sin 18°.
+  inputs:
+    pulse_time:
+      value: 10.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.0
+      unit: '1'
+    pulse_shape: rectangle
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 0.618033989
+        unit: '1'
+        rel_tol: 1.0e-06
+      free_factor:
+        value: 0.618033989
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8304-B1
+  title: 'Half sine of half a period: resonance'
+  kind: boundary
+  source: The limit of the formula is π/2.
+  inputs:
+    pulse_time:
+      value: 50.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 0.0
+      unit: '1'
+    pulse_shape: half_sine
+  expect:
+    no_warnings: true
+    results:
+      shock_factor:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 2.0e-06
+      time_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8304-R1
+  title: No vibration at critical damping
+  kind: reject
+  source: ζ = 1.
+  inputs:
+    pulse_time:
+      value: 50.0
+      unit: ms
+    natural_period:
+      value: 100.0
+      unit: ms
+    damping_ratio:
+      value: 1.0
+      unit: '1'
+    pulse_shape: rectangle
+  expect_error: out_of_scope

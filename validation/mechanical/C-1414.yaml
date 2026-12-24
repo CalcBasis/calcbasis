@@ -1,0 +1,508 @@
+calculation: mechanical/C-1414
+cases:
+- id: C-1414-V1
+  title: Raft strip in bending
+  kind: hand_calculation
+  source: σ = 200·10⁶/(0.87·545·3142) = 134 MPa; the steel ratio of 1.05 % is just above the lower limit.
+  inputs:
+    member: bending
+    moment:
+      value: 200.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 545.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: C30
+  expect:
+    no_warnings: true
+    results:
+      steel_stress_used:
+        value: 134.26548
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 3141.59265
+        unit: mm**2
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0607885102
+        unit: mm
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 1.04719755
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 30.3942551
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-1414-V2
+  title: Tie in tension
+  kind: hand_calculation
+  source: A_te is the whole section; stress given.
+  inputs:
+    member: tension
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 360.0
+      unit: mm
+    bar_diameter:
+      value: 18.0
+      unit: mm
+    bar_count:
+      value: 8.0
+      unit: '1'
+    cover:
+      value: 30.0
+      unit: mm
+    steel_stress:
+      value: 250.0
+      unit: MPa
+    concrete_grade: C35
+    allowed_width:
+      value: 0.3
+      unit: mm
+  expect:
+    warnings:
+    - crack_too_wide
+    results:
+      crack_width:
+        value: 0.365282829
+        unit: mm
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.762827306
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-1414-V3
+  title: Column with a large eccentricity
+  kind: hand_calculation
+  source: e = 760 mm, z = 0.805·560 mm.
+  inputs:
+    member: eccentric_compression
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 28.0
+      unit: mm
+    concrete_grade: C30
+    axial_force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    effective_length:
+      value: 3000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_stress_used:
+        value: 83.8762396
+        unit: MPa
+        rel_tol: 1.0e-06
+      steel_area:
+        value: 2454.36926
+        unit: mm**2
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0533203957
+        unit: mm
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.528819899
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_ratio:
+        value: 2.72707696
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 26.6601979
+        unit: percent
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1414-V4
+  title: Slender column
+  kind: hand_calculation
+  source: l_0/h = 20 raises the eccentricity.
+  inputs:
+    member: eccentric_compression
+    allowed_width:
+      value: 0.3
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 28.0
+      unit: mm
+    concrete_grade: C30
+    axial_force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    effective_length:
+      value: 12000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_stress_used:
+        value: 96.7139144
+        unit: MPa
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.070296017
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1414-V5
+  title: Pulled wall with moment
+  kind: hand_calculation
+  source: σ = N·(e_0 + h/2 − a_s)/(A_s·(h_0 − a_s)).
+  inputs:
+    member: eccentric_tension
+    allowed_width:
+      value: 0.4
+      unit: mm
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 28.0
+      unit: mm
+    concrete_grade: C30
+    axial_force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+    effective_length:
+      value: 3000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      steel_stress_used:
+        value: 178.645302
+        unit: MPa
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.225645744
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1414-B1
+  title: Little steel and a deep cover
+  kind: boundary
+  source: The ratio rises to 1 % and the cover falls to 65 mm; ψ = 1.1 − 0.65·1.78/1.8.
+  inputs:
+    member: bending
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 494.0
+      unit: mm
+    bar_diameter:
+      value: 12.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 100.0
+      unit: mm
+    steel_stress:
+      value: 180.0
+      unit: MPa
+    concrete_grade: C25
+  expect:
+    warnings:
+    - cover_limited
+    results:
+      steel_ratio:
+        value: 1.0
+        unit: percent
+        rel_tol: 1.0e-06
+      strain_factor:
+        value: 0.457222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.171616075
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1414-B2
+  title: Hardly cracked
+  kind: boundary
+  source: ψ would be negative and stays at 0.2.
+  inputs:
+    member: bending
+    steel_stress:
+      value: 100.0
+      unit: MPa
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 545.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: C30
+  expect:
+    no_warnings: true
+    results:
+      strain_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.0452748616
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1414-B3
+  title: Plain bars and a repeated load
+  kind: boundary
+  source: ψ = 1, ν = 0.7, E_s = 2.1·10⁵ MPa.
+  inputs:
+    member: bending
+    steel_stress:
+      value: 300.0
+      unit: MPa
+    bar_surface: plain
+    repeated_load: 'yes'
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 545.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: C30
+  expect:
+    warnings:
+    - crack_too_wide
+    results:
+      strain_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      crack_width:
+        value: 0.824517584
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-1414-R1
+  title: Small eccentricity
+  kind: reject
+  source: e_0 = 250 mm is below 0.55·560 mm.
+  inputs:
+    member: eccentric_compression
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 28.0
+      unit: mm
+    concrete_grade: C30
+    axial_force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 75.0
+      unit: kN*m
+    effective_length:
+      value: 3000.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-1414-R4
+  title: Column without its length
+  kind: reject
+  source: The slenderness matters.
+  inputs:
+    member: eccentric_compression
+    width:
+      value: 300.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 560.0
+      unit: mm
+    bar_diameter:
+      value: 25.0
+      unit: mm
+    bar_count:
+      value: 5.0
+      unit: '1'
+    cover:
+      value: 28.0
+      unit: mm
+    concrete_grade: C30
+    axial_force:
+      value: 300.0
+      unit: kN
+    moment:
+      value: 150.0
+      unit: kN*m
+  expect_error: missing_input
+- id: C-1414-R2
+  title: No load
+  kind: reject
+  source: Neither a moment nor a stress.
+  inputs:
+    member: bending
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 545.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: C30
+  expect_error: missing_input
+- id: C-1414-R3
+  title: Bars outside
+  kind: reject
+  source: h_0 is above h.
+  inputs:
+    member: bending
+    moment:
+      value: 100.0
+      unit: kN*m
+    width:
+      value: 1000.0
+      unit: mm
+    height:
+      value: 600.0
+      unit: mm
+    effective_depth:
+      value: 610.0
+      unit: mm
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_count:
+      value: 10.0
+      unit: '1'
+    cover:
+      value: 45.0
+      unit: mm
+    concrete_grade: C30
+  expect_error: invalid_value

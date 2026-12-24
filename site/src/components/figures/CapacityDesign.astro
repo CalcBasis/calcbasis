@@ -1,0 +1,16 @@
+---
+/** Column that yields at its foot above a strong footing. Slots: N, M, V, R, g. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 308" role="img" aria-label="An earthquake bends a column. The column yields at its foot, and the footing below stays whole.">
+  <Defs />
+  <rect x="10" y="190" width="420" height="110" fill="#efe6d5" /><path d="M10 190 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M196 196 C196 130 206 80 226 20 L268 20 C248 80 238 130 238 196 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M196 196 V60 H238 V196" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" fill="none" /><rect x="130" y="196" width="174" height="48" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <ellipse cx="217" cy="180" rx="34" ry="14" fill="#b93a0a" opacity="0.3" stroke="#b93a0a" stroke-width="1.5" /><line x1="150" y1="40" x2="212" y2="40" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.N && <line x1="330" y1="128" x2="330" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M296 150 A40 34 0 0 0 250 122" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.V && <line x1="120" y1="184" x2="186" y2="184" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <text x="120" y="30" text-anchor="middle" font-size="13" fill="#3a4a52">earthquake</text><text x="217" y="274" text-anchor="middle" font-size="13" fill="#3a4a52">footing</text>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.R && <g><path d="M186 172 L120 130" /></g>}</g>
+  <g class="sym"><Sym s={l.R} x={92} y={130} /></g><g class="sym load"><Sym s={l.N} x={340} y={150} /><Sym s={l.M} x={290} y={120} /><Sym s={l.V} x={80} y={180} /></g>
+</svg>

@@ -1,0 +1,270 @@
+calculation: mechanical/C-7102
+cases:
+- id: C-7102-V1
+  title: Two piles
+  kind: cross_check
+  source: Balance of one pile head in space, three equations. σ = P/(A_p·sin²θ); 0.85·0.88·20 MPa.
+  inputs:
+    load:
+      value: 2400.0
+      unit: kN
+    pile_count: two
+    spacing:
+      value: 1.8
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tie_force:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tie_steel:
+        value: 2300.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pile_strut_stress:
+        value: 7.19144558
+        unit: MPa
+        rel_tol: 1.0e-06
+      pile_node_strength:
+        value: 14.96
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_node_strength:
+        value: 17.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_strut_stress:
+        value: 11.2962963
+        unit: MPa
+        rel_tol: 1.0e-06
+      truss_depth_used:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 64.1835017
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7102-V2
+  title: Four square piles
+  kind: cross_check
+  source: 'Balance of one pile head in space, three equations. Ties run two ways: 0.75.'
+  inputs:
+    load:
+      value: 3200.0
+      unit: kN
+    pile_count: four
+    spacing:
+      value: 1.5
+      unit: m
+    spacing_across:
+      value: 1.8
+      unit: m
+    pile_shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    column_x:
+      value: 0.5
+      unit: m
+    column_y:
+      value: 0.7
+      unit: m
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    truss_depth:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 35.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tie_steel:
+        value: 1150.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      tie_steel_across:
+        value: 1334.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+      pile_node_strength:
+        value: 15.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      pile_node_use:
+        value: 63.6627907
+        unit: percent
+        rel_tol: 1.0e-06
+      column_node_use:
+        value: 87.3089701
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7102-V3
+  title: Three slender piles, overloaded
+  kind: cross_check
+  source: Balance of one pile head in space, three equations.
+  inputs:
+    load:
+      value: 3000.0
+      unit: kN
+    pile_count: three
+    spacing:
+      value: 1.8
+      unit: m
+    pile_size:
+      value: 0.35
+      unit: m
+    column_x:
+      value: 0.6
+      unit: m
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    warnings:
+    - flat_struts
+    - node_overloaded
+    - strut_may_split
+    results:
+      tie_force:
+        value: 666.666667
+        unit: kN
+        rel_tol: 1.0e-06
+      strut_force:
+        value: 1527.52523
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_strut_stress:
+        value: 24.2521818
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-7102-B1
+  title: Struts at 45 degrees
+  kind: boundary
+  source: 's/2 − c/4 = z = 0.9 m: sin²θ = 0.5.'
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_count: two
+    spacing:
+      value: 2.0
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strut_angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      tie_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      pile_strut_stress:
+        value: 3.53677651
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-7102-R1
+  title: Truss higher than the cap
+  kind: reject
+  source: truss_depth must stay below effective_depth.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_count: two
+    spacing:
+      value: 2.0
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    truss_depth:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value
+- id: C-7102-R2
+  title: Concrete out of the range
+  kind: reject
+  source: f_ck above 90 MPa.
+  inputs:
+    load:
+      value: 1000.0
+      unit: kN
+    pile_count: two
+    spacing:
+      value: 2.0
+      unit: m
+    pile_size:
+      value: 0.6
+      unit: m
+    column_x:
+      value: 0.4
+      unit: m
+    effective_depth:
+      value: 1000.0
+      unit: mm
+    concrete_strength:
+      value: 100.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect_error: out_of_scope

@@ -1,0 +1,13 @@
+---
+/** Tower and podium on one raft that settles more in the middle. Slots: s1, sm, s2, L, D, sp, lp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 322" role="img" aria-label="A tower and a low hall beside it stand on one raft. The raft sinks most below the middle of the tower.">
+  <Defs />
+  <path d="M40 190 H430" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" /><path d="M50 14 H270 V204 H50 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M270 130 H420 V198 H270 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 44 H270" stroke="#7c8a91" stroke-width="1" fill="none" /><path d="M50 74 H270" stroke="#7c8a91" stroke-width="1" fill="none" /><path d="M50 104 H270" stroke="#7c8a91" stroke-width="1" fill="none" /><path d="M50 134 H270" stroke="#7c8a91" stroke-width="1" fill="none" /><path d="M50 164 H270" stroke="#7c8a91" stroke-width="1" fill="none" /><path d="M50 212 Q160 270 270 218 Q320 200 420 198 V216 Q320 218 270 236 Q160 288 50 230 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M50 204 V214 M270 198 V220" stroke="#3a4a52" stroke-width="1" stroke-dasharray="10 4 2 4" fill="none" /><path d="M50 221 L270 227" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <g><path d="M50 234 V300 M270 240 V300" /><line x1="52" y1="292" x2="268" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.lp && <g><path d="M350 212 V300" /><line x1="272" y1="292" x2="348" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.D && <g><path d="M160 224 V252" /></g>}</g>
+  <g class="sym"><Sym s={l.L} x={160} y={312} /><Sym s={l.lp} x={310} y={312} /><Sym s={l.D} x={176} y={244} /><Sym s={l.s1} x={32} y={226} /><Sym s={l.sm} x={120} y={276} /><Sym s={l.s2} x={290} y={250} /><Sym s={l.sp} x={366} y={236} /></g>
+</svg>

@@ -1,0 +1,15 @@
+---
+/** Reinforced concrete in bending with cracks on the tension side. Slots: M, w, c, h, h0, d, sr, x, s. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 244" role="img" aria-label="Side view of concrete that is bent. Cracks open from the lower face and cross the steel bar.">
+  <Defs />
+  <path d="M80 60 H360 V190 H80 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M80 164 H360" stroke="#2f6f8f" stroke-width="7" fill="none" />
+  <path d="M137 190 L140 104 L143 190 Z M217 190 L220 98 L223 190 Z M297 190 L300 104 L303 190 Z" fill="#b93a0a" stroke="#b93a0a" stroke-width="1" />
+  {l.M && <g><path d="M66 176 A56 56 0 0 1 66 72" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M374 176 A56 56 0 0 0 374 72" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.w && <g><path d="M194 206 H215 M246 206 H225" marker-end="url(#ah)" /><path d="M217 194 V214 M223 194 V214" /></g>}{l.sr && <g><path d="M140 100 V32 M220 94 V32" /><line x1="142" y1="40" x2="218" y2="40" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M364 60 H432 M364 190 H432" /><line x1="424" y1="62" x2="424" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h0 && <g><path d="M346 60 V56" stroke-width="0" /><line x1="322" y1="62" x2="322" y2="162" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.x && <g><path d="M80 98 H360" stroke-dasharray="7 5" /><line x1="256" y1="62" x2="256" y2="96" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c && <g><line x1="100" y1="170" x2="100" y2="188" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M100 188 V214" /></g>}{l.d && <g><path d="M270 164 L286 216" /></g>}</g>
+  <g class="sym"><Sym s={l.sr} x={172} y={28} /><Sym s={l.h} x={430} y={130} /><Sym s={l.h0} x={328} y={124} /><Sym s={l.x} x={264} y={86} /><Sym s={l.c} x={94} y={230} /><Sym s={l.d} x={284} y={232} /></g><g class="sym load"><Sym s={l.w} x={214} y={232} /><Sym s={l.M} x={20} y={60} /></g>
+</svg>

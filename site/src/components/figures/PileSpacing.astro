@@ -1,0 +1,14 @@
+---
+/** Two piles side by side, section. Slots: s, d, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 298" role="img" aria-label="Two piles in the ground with the distance between their centres.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="230" fill="#efe6d5" /><path d="M10 60 H430" stroke="#7d6b45" stroke-width="2" />
+  {l.D ? <g><path d="M114 60 H146 V200 L176 250 H84 L114 200 Z M294 60 H326 V200 L356 250 H264 L294 200 Z" fill="#dfe5e7" /><path d="M114 60 V200 L84 250 H176 L146 200 V60" fill="none" stroke="#14232b" stroke-width="2" /><path d="M294 60 V200 L264 250 H356 L326 200 V60" fill="none" stroke="#14232b" stroke-width="2" /></g> : <g><rect x="114.0" y="60" width="32" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="294.0" y="60" width="32" height="190" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M130 50 V268 M310 50 V268" stroke-dasharray="10 4 2 4" /><path d="M130 50 V22 M310 50 V22" /><line x1="132" y1="28" x2="308" y2="28" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="116" y1="110" x2="144" y2="110" marker-start="url(#ah)" marker-end="url(#ah)" />{l.D && <g><path d="M264 254 V282 M356 254 V282" /><line x1="266" y1="276" x2="354" y2="276" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.s} x={214} y={22} /><Sym s={l.d} x={154} y={116} /><Sym s={l.D} x={318} y={270} /></g>
+</svg>

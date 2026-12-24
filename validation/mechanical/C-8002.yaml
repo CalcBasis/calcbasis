@@ -1,0 +1,262 @@
+calculation: mechanical/C-8002
+cases:
+- id: C-8002-V1
+  title: Block 4 by 3 m on the surface
+  kind: hand_calculation
+  source: C_z·12; 0.7; 2.15·C_z·4·27/12 = 9 m⁴; 2.15·C_z·3·64/12 = 16 m⁴; 1.05·C_z·25.
+  inputs:
+    coefficient:
+      value: 40000.0
+      unit: kN/m**3
+    base_x:
+      value: 4.0
+      unit: m
+    base_y:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      vertical_stiffness:
+        value: 480000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_stiffness:
+        value: 336000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rocking_stiffness_x:
+        value: 774000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      rocking_stiffness_y:
+        value: 1376000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      torsional_stiffness:
+        value: 1050000.0
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+- id: C-8002-V2
+  title: Embedded block with a floor
+  kind: hand_calculation
+  source: 'δ_d = 1.2/4 = 0.3: 1.12² and 1.36²·1.2.'
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 4.0
+      unit: m
+    base_y:
+      value: 4.0
+      unit: m
+    embedment_depth:
+      value: 1.2
+      unit: m
+    bearing_capacity:
+      value: 180.0
+      unit: kPa
+    floor_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      embedment_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 1.2544
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_factor:
+        value: 2.21952
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_stiffness:
+        value: 602112.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      horizontal_stiffness:
+        value: 745758.72
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-8002-V3
+  title: Round base
+  kind: hand_calculation
+  source: A = 4π; I = 4π·4²/16 = 4π m⁴.
+  inputs:
+    coefficient:
+      value: 50000.0
+      unit: kN/m**3
+    shape: round
+    base_x:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      base_area:
+        value: 12.5663706
+        unit: m**2
+        rel_tol: 1.0e-06
+      vertical_stiffness:
+        value: 628318.531
+        unit: kN/m
+        rel_tol: 1.0e-06
+      rocking_stiffness_x:
+        value: 1350884.84
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+      torsional_stiffness:
+        value: 1319468.91
+        unit: kN*m/rad
+        rel_tol: 1.0e-06
+- id: C-8002-B1
+  title: Deep block
+  kind: boundary
+  source: 'δ_d stops at 0.6: 1.24² and 1.72².'
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+    embedment_depth:
+      value: 3.0
+      unit: m
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      embedment_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 1.5376
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_factor:
+        value: 2.9584
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8002-B2
+  title: Strong soil
+  kind: boundary
+  source: From 350 kPa on embedment does not count.
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+    embedment_depth:
+      value: 1.0
+      unit: m
+    bearing_capacity:
+      value: 350.0
+      unit: kPa
+  expect:
+    warnings:
+    - embedment_ignored
+    results:
+      vertical_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_stiffness:
+        value: 120000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-8002-B3
+  title: Loose backfill
+  kind: boundary
+  source: 0.8 is below 0.85.
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+    embedment_depth:
+      value: 1.0
+      unit: m
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+    backfill_density_ratio:
+      value: 0.8
+      unit: '1'
+  expect:
+    warnings:
+    - embedment_ignored
+    results:
+      other_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8002-R1
+  title: Embedment without the soil
+  kind: reject
+  source: bearing_capacity decides if it counts.
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+    embedment_depth:
+      value: 1.0
+      unit: m
+  expect_error: missing_input
+- id: C-8002-R2
+  title: One side only
+  kind: reject
+  source: base_y is missing.
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 2.0
+      unit: m
+  expect_error: missing_input
+- id: C-8002-R3
+  title: Floor factor too large
+  kind: reject
+  source: 1.4 is the upper value.
+  inputs:
+    coefficient:
+      value: 30000.0
+      unit: kN/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+    floor_factor:
+      value: 1.6
+      unit: '1'
+  expect_error: out_of_scope

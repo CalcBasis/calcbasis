@@ -1,0 +1,349 @@
+calculation: mechanical/C-6106
+cases:
+- id: C-6106-V1
+  title: Wet pile with a grouted tip
+  kind: hand_calculation
+  source: '28 m long: 12 m above the tip improve, 4 m of clay and 8 m of fine sand. β_s = 1.4 and 1.6, β_p = 2.4.'
+  inputs:
+    drilling: wet
+    pile_diameter:
+      value: 0.8
+      unit: m
+    tip_resistance:
+      value: 1500.0
+      unit: kPa
+    load:
+      value: 3500.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 80.0
+        unit: kPa
+      soil:
+        value: 3.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 7137.69851
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3568.84925
+        unit: kN
+        rel_tol: 1.0e-06
+      grouted_side:
+        value: 3418.05281
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_side:
+        value: 1910.08833
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 1809.55737
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      grouted_length:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      gain:
+        value: 46.3917526
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 98.0708276
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6106-V2
+  title: Large pile, tip and shaft grouted
+  kind: hand_calculation
+  source: '40 m; sections at 28 and 16 m each improve 12 m above them, the tip the last 12 m, so 4 to 40 m. Middle
+    of the ranges: 1.6, 2.7, 3.6; size factors with 0.8/1.2.'
+  inputs:
+    drilling: wet
+    pile_diameter:
+      value: 1.2
+      unit: m
+    tip_resistance:
+      value: 4000.0
+      unit: kPa
+    range_place:
+      value: 0.5
+      unit: '1'
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 20.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+    - thickness:
+        value: 16.0
+        unit: m
+      side_resistance:
+        value: 110.0
+        unit: kPa
+      soil:
+        value: 6.0
+        unit: '1'
+    shaft_grouting:
+    - depth:
+        value: 28.0
+        unit: m
+    - depth:
+        value: 16.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      grouted_side:
+        value: 21211.8842
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_side:
+        value: 278.101194
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 14227.1457
+        unit: kN
+        rel_tol: 1.0e-06
+      grouted_length:
+        value: 36.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6106-V3
+  title: Dry pile in sand
+  kind: hand_calculation
+  source: 20 m; tip improves 14 to 20 m, a section at 9 m improves 3 to 15 m; together 3 to 20 m. β_p = 0.8·2.6
+    = 2.08.
+  inputs:
+    drilling: dry
+    pile_diameter:
+      value: 1.0
+      unit: m
+    tip_resistance:
+      value: 2500.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 45.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+    - thickness:
+        value: 12.0
+        unit: m
+      side_resistance:
+        value: 70.0
+        unit: kPa
+      soil:
+        value: 4.0
+        unit: '1'
+    shaft_grouting:
+    - depth:
+        value: 9.0
+        unit: m
+  expect:
+    no_warnings: true
+    results:
+      grouted_length:
+        value: 17.0
+        unit: m
+        rel_tol: 1.0e-06
+      grouted_side:
+        value: 5111.02193
+        unit: kN
+        rel_tol: 1.0e-06
+      plain_side:
+        value: 405.603448
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 2.08
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 3791.31516
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6106-V4
+  title: Dry pile ending in clay
+  kind: hand_calculation
+  source: β_p = 0.6·2.5 at the high end; size factor (0.8/1)^(1/4).
+  inputs:
+    drilling: dry
+    pile_diameter:
+      value: 1.0
+      unit: m
+    tip_resistance:
+      value: 1200.0
+      unit: kPa
+    range_place:
+      value: 1.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tip_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 1337.0107
+        unit: kN
+        rel_tol: 1.0e-06
+      grouted_side:
+        value: 1622.41379
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6106-B1
+  title: Pile shorter than the improved length
+  kind: boundary
+  source: 'Wet, 10 m: the whole shaft improves.'
+  inputs:
+    drilling: wet
+    pile_diameter:
+      value: 0.8
+      unit: m
+    tip_resistance:
+      value: 1800.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 55.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      grouted_length:
+        value: 10.0
+        unit: m
+        rel_tol: 1.0e-06
+      plain_side:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      grouted_side:
+        value: 1935.22107
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6106-R1
+  title: Tip in mud
+  kind: reject
+  source: No factor for mud.
+  inputs:
+    drilling: wet
+    pile_diameter:
+      value: 0.8
+      unit: m
+    tip_resistance:
+      value: 300.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 55.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: 15.0
+        unit: kPa
+      soil:
+        value: 1.0
+        unit: '1'
+  expect_error: out_of_scope
+- id: C-6106-R2
+  title: Section below the tip
+  kind: reject
+  source: 30 m for a pile of 20 m.
+  inputs:
+    drilling: wet
+    pile_diameter:
+      value: 0.8
+      unit: m
+    tip_resistance:
+      value: 1800.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      side_resistance:
+        value: 55.0
+        unit: kPa
+      soil:
+        value: 2.0
+        unit: '1'
+    shaft_grouting:
+    - depth:
+        value: 30.0
+        unit: m
+  expect_error: invalid_value

@@ -1,0 +1,359 @@
+calculation: mechanical/C-6302
+cases:
+- id: C-6302-P1
+  title: 'Example 9-5: shaft of 3 ft in sand'
+  kind: published
+  source: 'FHWA NHI-06-089, Example 9-5: 355.1 tons on the side, 89.1 tons at the tip, 444.2 tons together.'
+  inputs:
+    shaft_diameter:
+      value: 0.9144
+      unit: m
+    layers:
+    - thickness:
+        value: 1.2192
+        unit: m
+      unit_weight:
+        value: 18.06505836
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 7.9248
+        unit: m
+      unit_weight:
+        value: 8.2628006064
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 9.144
+        unit: m
+      unit_weight:
+        value: 8.2628006064
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    tip_blows:
+      value: 21.0
+      unit: '1'
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    load:
+      value: 1512.39534919
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 3159.12699
+        unit: kN
+        rel_tol: 0.01
+      tip_resistance:
+        value: 792.673092
+        unit: kN
+        rel_tol: 0.002
+      ultimate_capacity:
+        value: 3951.80008
+        unit: kN
+        rel_tol: 0.005
+      highest_beta:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      lowest_beta:
+        value: 0.59
+        unit: '1'
+        rel_tol: 0.01
+- id: C-6302-P2
+  title: 'Example 9-6: the sand part of a shaft in clay on sand'
+  kind: published
+  source: 'FHWA NHI-06-089, Example 9-6: 192 tons on the side and 106 tons at the tip. The clay only adds stress.'
+  inputs:
+    shaft_diameter:
+      value: 0.9144
+      unit: m
+    layers:
+    - thickness:
+        value: 5.1816
+        unit: m
+      unit_weight:
+        value: 19.635933
+        unit: kN/m**3
+      counts:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 4.572
+        unit: m
+      unit_weight:
+        value: 9.8336752464
+        unit: kN/m**3
+      counts:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 5.4864
+        unit: m
+      unit_weight:
+        value: 8.2628006064
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    tip_blows:
+      value: 25.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 1708.1171
+        unit: kN
+        rel_tol: 0.01
+      tip_resistance:
+        value: 943.022982
+        unit: kN
+        rel_tol: 0.002
+- id: C-6302-V1
+  title: Shaft of 1.2 m with weight and fill
+  kind: cross_check
+  source: Mean stress of each layer from 200000 slices.
+  inputs:
+    shaft_diameter:
+      value: 1.2
+      unit: m
+    layers:
+    - thickness:
+        value: 3.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 7.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    tip_blows:
+      value: 40.0
+      unit: '1'
+    ground_pressure:
+      value: 15.0
+      unit: kPa
+    shaft_weight:
+      value: 300.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 6688.74497
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 2599.26226
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 8988.00724
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_capacity:
+        value: 4982.12148
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6302-V2
+  title: Long shaft, largest friction of 191 kPa
+  kind: cross_check
+  source: Mean stress of each layer from 200000 slices. With 250 kPa on the ground the upper layer reaches the limit.
+  inputs:
+    shaft_diameter:
+      value: 1.5
+      unit: m
+    layers:
+    - thickness:
+        value: 20.0
+        unit: m
+      unit_weight:
+        value: 11.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 20.0
+        unit: m
+      unit_weight:
+        value: 11.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    tip_blows:
+      value: 60.0
+      unit: '1'
+    ground_pressure:
+      value: 250.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 31667.2539
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 6092.02093
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 37759.2749
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_capacity:
+        value: 22167.0778
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6302-B1
+  title: Blow count of 75
+  kind: boundary
+  source: The tip reaches 90 ksf.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    tip_blows:
+      value: 75.0
+      unit: '1'
+  expect:
+    results:
+      unit_tip:
+        value: 4309.22331
+        unit: kPa
+        rel_tol: 1.0e-05
+      side_resistance:
+        value: 1497.31711
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 3384.45607
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 4881.77318
+        unit: kN
+        rel_tol: 1.0e-06
+      uplift_capacity:
+        value: 1048.12198
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6302-B2
+  title: Middle of the layer 100 ft deep
+  kind: boundary
+  source: 1.5 − 0.135·10 = 0.15 is below the least value of 0.25.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 6.096
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      counts:
+        value: 0.0
+        unit: '1'
+    - thickness:
+        value: 48.768
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      counts:
+        value: 1.0
+        unit: '1'
+    tip_blows:
+      value: 0.0
+      unit: '1'
+  expect:
+    results:
+      lowest_beta:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6302-R1
+  title: No layer counts and no tip
+  kind: reject
+  source: Nothing holds the shaft.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      counts:
+        value: 0.0
+        unit: '1'
+    tip_blows:
+      value: 0.0
+      unit: '1'
+  expect_error: invalid_value
+- id: C-6302-R2
+  title: Half a layer
+  kind: reject
+  source: counts is 0 or 1.
+  inputs:
+    shaft_diameter:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      counts:
+        value: 0.5
+        unit: '1'
+    tip_blows:
+      value: 10.0
+      unit: '1'
+  expect_error: out_of_scope

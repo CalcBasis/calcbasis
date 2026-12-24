@@ -1,0 +1,386 @@
+calculation: mechanical/C-8007
+cases:
+- id: C-8007-V1
+  title: One box
+  kind: hand_calculation
+  source: 60 t; J = 60·(b² + h²)/12.
+  inputs:
+    blocks:
+    - size_x:
+        value: 4.0
+        unit: m
+      size_y:
+        value: 3.0
+        unit: m
+      size_z:
+        value: 2.0
+        unit: m
+      x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 1.0
+        unit: m
+      density:
+        value: 2.5
+        unit: t/m**3
+    base_x:
+      value: 4.0
+      unit: m
+    base_y:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mass:
+        value: 60.0
+        unit: t
+        rel_tol: 1.0e-06
+      centre_height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      inertia_x:
+        value: 65.0
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      inertia_y:
+        value: 100.0
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      inertia_z:
+        value: 125.0
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      base_inertia_x:
+        value: 125.0
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      base_inertia_y:
+        value: 160.0
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: C-8007-V2
+  title: Stepped block with a pit and two machines
+  kind: cross_check
+  source: All boxes are cut into cubes of 0.1 m and summed; the pit counts with a negative density.
+  inputs:
+    blocks:
+    - size_x:
+        value: 5.0
+        unit: m
+      size_y:
+        value: 4.0
+        unit: m
+      size_z:
+        value: 1.0
+        unit: m
+      x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 0.5
+        unit: m
+      density:
+        value: 2.5
+        unit: t/m**3
+    - size_x:
+        value: 3.0
+        unit: m
+      size_y:
+        value: 1.6
+        unit: m
+      size_z:
+        value: 1.2
+        unit: m
+      x:
+        value: 0.2
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 1.6
+        unit: m
+      density:
+        value: 2.5
+        unit: t/m**3
+    - size_x:
+        value: 1.0
+        unit: m
+      size_y:
+        value: 0.5
+        unit: m
+      size_z:
+        value: 0.6
+        unit: m
+      x:
+        value: 0.5
+        unit: m
+      y:
+        value: 0.2
+        unit: m
+      z:
+        value: 1.9
+        unit: m
+      density:
+        value: -2.5
+        unit: t/m**3
+    machines:
+    - mass:
+        value: 6.0
+        unit: t
+      x:
+        value: 0.4
+        unit: m
+      y:
+        value: 0.1
+        unit: m
+      z:
+        value: 2.8
+        unit: m
+    - mass:
+        value: 2.5
+        unit: t
+      x:
+        value: -1.2
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 2.6
+        unit: m
+    base_x:
+      value: 5.0
+      unit: m
+    base_y:
+      value: 4.0
+      unit: m
+    machine_type: reciprocating
+  expect:
+    no_warnings: true
+    results:
+      mass:
+        value: 72.15
+        unit: t
+        rel_tol: 1.0e-06
+      centre_x:
+        value: 0.0264033264
+        unit: m
+        rel_tol: 1.0e-06
+      centre_y:
+        value: 0.00623700624
+        unit: m
+        rel_tol: 1.0e-06
+      centre_height:
+        value: 0.969022869
+        unit: m
+        rel_tol: 1.0e-06
+      inertia_x:
+        value: 118.469668
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      inertia_y:
+        value: 168.521801
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      inertia_z:
+        value: 189.552603
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      eccentricity_x:
+        value: 0.528066528
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8007-B1
+  title: Eccentricity at the limit
+  kind: boundary
+  source: '10 t at 1 m on 100 t: 0.1 m of 2 m is 5 %.'
+  inputs:
+    blocks:
+    - size_x:
+        value: 2.0
+        unit: m
+      size_y:
+        value: 2.0
+        unit: m
+      size_z:
+        value: 9.0
+        unit: m
+      x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 4.5
+        unit: m
+      density:
+        value: 2.5
+        unit: t/m**3
+    machines:
+    - mass:
+        value: 10.0
+        unit: t
+      x:
+        value: 1.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 9.0
+        unit: m
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_x:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8007-B2
+  title: The same with a piston machine
+  kind: boundary
+  source: The limit is 3 %.
+  inputs:
+    blocks:
+    - size_x:
+        value: 2.0
+        unit: m
+      size_y:
+        value: 2.0
+        unit: m
+      size_z:
+        value: 9.0
+        unit: m
+      x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 4.5
+        unit: m
+      density:
+        value: 2.5
+        unit: t/m**3
+    machines:
+    - mass:
+        value: 10.0
+        unit: t
+      x:
+        value: 1.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 9.0
+        unit: m
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+    machine_type: reciprocating
+  expect:
+    warnings:
+    - eccentricity_exceeded
+    results:
+      utilization:
+        value: 166.666667
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8007-R1
+  title: Only a hole
+  kind: reject
+  source: The mass is negative.
+  inputs:
+    blocks:
+    - size_x:
+        value: 1.0
+        unit: m
+      size_y:
+        value: 1.0
+        unit: m
+      size_z:
+        value: 1.0
+        unit: m
+      x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 0.5
+        unit: m
+      density:
+        value: -2.5
+        unit: t/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value
+- id: C-8007-R2
+  title: Flat box
+  kind: reject
+  source: The height is zero.
+  inputs:
+    blocks:
+    - size_x:
+        value: 1.0
+        unit: m
+      size_y:
+        value: 1.0
+        unit: m
+      size_z:
+        value: 0.0
+        unit: m
+      x:
+        value: 0.0
+        unit: m
+      y:
+        value: 0.0
+        unit: m
+      z:
+        value: 0.5
+        unit: m
+      density:
+        value: 2.5
+        unit: t/m**3
+    base_x:
+      value: 2.0
+      unit: m
+    base_y:
+      value: 2.0
+      unit: m
+  expect_error: invalid_value

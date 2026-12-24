@@ -1,0 +1,195 @@
+calculation: mechanical/C-2512
+cases:
+- id: C-2512-V1
+  title: Silo on clay
+  kind: hand_calculation
+  source: 1.3·200 = 260; 1.2·260 = 312.
+  inputs:
+    intensity: '8'
+    shape: regular
+    structure_height:
+      value: 30.0
+      unit: m
+    structure_width:
+      value: 12.0
+      unit: m
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    capacity_factor:
+      value: 1.3
+      unit: '1'
+    mean_pressure:
+      value: 180.0
+      unit: kPa
+    max_pressure:
+      value: 290.0
+      unit: kPa
+    lift_off:
+      value: 10.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      seismic_capacity:
+        value: 260.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.9487179
+        unit: percent
+        rel_tol: 1.0e-06
+      allowed_lift_off:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2512-V2
+  title: Pipe rack on piles
+  kind: hand_calculation
+  source: 1.25·800 = 1000 kN; 1.25·40 = 50 kN.
+  inputs:
+    support: piles
+    intensity: '8'
+    structure_height:
+      value: 15.0
+      unit: m
+    structure_width:
+      value: 6.0
+      unit: m
+    pile_capacity:
+      value: 800.0
+      unit: kN
+    pile_load:
+      value: 700.0
+      unit: kN
+    pile_shear_capacity:
+      value: 40.0
+      unit: kN
+    pile_shear:
+      value: 45.0
+      unit: kN
+  expect:
+    warnings:
+    - liquefaction
+    results:
+      pile_seismic_capacity:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2512-V3
+  title: Slender tower that lifts off
+  kind: hand_calculation
+  source: 'H/B = 5: no lift-off is allowed.'
+  inputs:
+    intensity: '7'
+    structure_height:
+      value: 30.0
+      unit: m
+    structure_width:
+      value: 6.0
+      unit: m
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    mean_pressure:
+      value: 150.0
+      unit: kPa
+    max_pressure:
+      value: 300.0
+      unit: kPa
+    lift_off:
+      value: 5.0
+      unit: percent
+  expect:
+    warnings:
+    - lift_off
+    - overloaded
+    results:
+      allowed_lift_off:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      utilization:
+        value: 125.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2512-B1
+  title: Low structure on good soil
+  kind: boundary
+  source: 24 m and 101 kPa at 8 degrees.
+  inputs:
+    intensity: '8'
+    structure_height:
+      value: 24.0
+      unit: m
+    structure_width:
+      value: 6.0
+      unit: m
+    characteristic_capacity:
+      value: 101.0
+      unit: kPa
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+    mean_pressure:
+      value: 150.0
+      unit: kPa
+    max_pressure:
+      value: 180.0
+      unit: kPa
+  expect:
+    warnings:
+    - not_needed
+    results:
+      check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-2512-R1
+  title: Pile data missing
+  kind: reject
+  source: piles need capacity and load.
+  inputs:
+    support: piles
+    intensity: '8'
+    structure_height:
+      value: 15.0
+      unit: m
+    structure_width:
+      value: 6.0
+      unit: m
+  expect_error: missing_input
+- id: C-2512-R2
+  title: Mean above the highest pressure
+  kind: reject
+  source: Not possible.
+  inputs:
+    intensity: '8'
+    structure_height:
+      value: 24.0
+      unit: m
+    structure_width:
+      value: 6.0
+      unit: m
+    bearing_capacity:
+      value: 150.0
+      unit: kPa
+    mean_pressure:
+      value: 150.0
+      unit: kPa
+    max_pressure:
+      value: 120.0
+      unit: kPa
+  expect_error: invalid_value

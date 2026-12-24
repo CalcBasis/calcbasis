@@ -1,0 +1,344 @@
+calculation: mechanical/C-4506
+cases:
+- id: C-4506-V1
+  title: Smooth pocket, friction 0.3
+  kind: cross_check
+  source: The three equations of balance solved as a linear system.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 500.0
+      unit: mm
+    pocket_depth:
+      value: 750.0
+      unit: mm
+    axial_force:
+      value: 900.0
+      unit: kN
+    moment:
+      value: 250.0
+      unit: kN*m
+    shear_force:
+      value: 60.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    column_width:
+      value: 400.0
+      unit: mm
+    tie_strength:
+      value: 435.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_force:
+        value: 393.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_force:
+        value: 333.333333
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 882.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 6555.55556
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_ties:
+        value: 904.214559
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 265.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 333.333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4506-V2
+  title: With friction at the base
+  kind: cross_check
+  source: The same with μ·F_3 below the column.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 600.0
+      unit: mm
+    pocket_depth:
+      value: 900.0
+      unit: mm
+    axial_force:
+      value: 700.0
+      unit: kN
+    moment:
+      value: 400.0
+      unit: kN*m
+    shear_force:
+      value: 80.0
+      unit: kN
+    friction:
+      value: 0.25
+      unit: '1'
+    column_width:
+      value: 600.0
+      unit: mm
+    tie_strength:
+      value: 435.0
+      unit: MPa
+    base_friction: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      upper_force:
+        value: 538.390805
+        unit: kN
+        rel_tol: 1.0e-06
+      lower_force:
+        value: 298.390805
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 640.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 4985.10004
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_ties:
+        value: 1237.68001
+        unit: mm**2
+        rel_tol: 1.0e-06
+      wall_moment:
+        value: 436.096552
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_shear:
+        value: 458.390805
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4506-V3
+  title: Without friction
+  kind: hand_calculation
+  source: F_2 = (200 + 0.1·50·0.6)/(0.8·0.6) = 422.9; F_1 = 472.9; base 500.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 400.0
+      unit: mm
+    pocket_depth:
+      value: 600.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    shear_force:
+      value: 50.0
+      unit: kN
+    friction:
+      value: 0.0
+      unit: '1'
+    column_width:
+      value: 400.0
+      unit: mm
+    tie_strength:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      lower_force:
+        value: 422.916667
+        unit: kN
+        rel_tol: 1.0e-06
+      upper_force:
+        value: 472.916667
+        unit: kN
+        rel_tol: 1.0e-06
+      base_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_ties:
+        value: 1182.29167
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-4506-V4
+  title: Keyed pocket
+  kind: hand_calculation
+  source: 620 + 85 = 705 mm.
+  inputs:
+    surface: keyed
+    column_depth:
+      value: 400.0
+      unit: mm
+    pocket_depth:
+      value: 750.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 200.0
+      unit: kN*m
+    shear_force:
+      value: 50.0
+      unit: kN
+    lap_length:
+      value: 620.0
+      unit: mm
+    bar_gap:
+      value: 85.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      needed_lap:
+        value: 705.0
+        unit: mm
+        rel_tol: 1.0e-06
+      lap_utilization:
+        value: 94.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4506-B1
+  title: Least depth, axial force only
+  kind: boundary
+  source: l = 1.2·h; no moment, so no side forces.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 500.0
+      unit: mm
+    pocket_depth:
+      value: 600.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 0.0
+      unit: kN*m
+    shear_force:
+      value: 0.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    column_width:
+      value: 500.0
+      unit: mm
+    tie_strength:
+      value: 435.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      upper_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      base_force:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-4506-R1
+  title: Smooth pocket too shallow
+  kind: reject
+  source: 500 < 1.2·500.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 500.0
+      unit: mm
+    pocket_depth:
+      value: 500.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear_force:
+      value: 20.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    column_width:
+      value: 500.0
+      unit: mm
+    tie_strength:
+      value: 435.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-4506-R2
+  title: Friction missing
+  kind: reject
+  source: A smooth pocket needs it.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 500.0
+      unit: mm
+    pocket_depth:
+      value: 700.0
+      unit: mm
+    axial_force:
+      value: 500.0
+      unit: kN
+    moment:
+      value: 100.0
+      unit: kN*m
+    shear_force:
+      value: 20.0
+      unit: kN
+    column_width:
+      value: 500.0
+      unit: mm
+    tie_strength:
+      value: 435.0
+      unit: MPa
+  expect_error: missing_input
+- id: C-4506-R3
+  title: Full base friction with a small moment
+  kind: reject
+  source: The friction would be larger than the shear needs.
+  inputs:
+    surface: smooth
+    column_depth:
+      value: 500.0
+      unit: mm
+    pocket_depth:
+      value: 700.0
+      unit: mm
+    axial_force:
+      value: 1000.0
+      unit: kN
+    moment:
+      value: 10.0
+      unit: kN*m
+    shear_force:
+      value: 20.0
+      unit: kN
+    friction:
+      value: 0.3
+      unit: '1'
+    column_width:
+      value: 500.0
+      unit: mm
+    tie_strength:
+      value: 435.0
+      unit: MPa
+    base_friction: 'yes'
+  expect_error: out_of_scope

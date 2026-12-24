@@ -1,0 +1,272 @@
+calculation: mechanical/C-4601
+cases:
+- id: C-4601-V1
+  title: Chimney footing with radial bars
+  kind: cross_check
+  source: Balance of a slab wedge with the pressure summed over thin rings.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    load:
+      value: 30000.0
+      unit: kN
+    moment:
+      value: 60000.0
+      unit: kN*m
+    bar_layout: radial
+    effective_depth:
+      value: 1400.0
+      unit: mm
+    steel_strength:
+      value: 360.0
+      unit: MPa
+  expect:
+    warnings:
+    - steel_on_top_outside
+    results:
+      pressure:
+        value: 324.289396
+        unit: kPa
+        rel_tol: 1.0e-06
+      radial_moment:
+        value: 829.741713
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      hoop_moment:
+        value: 414.870856
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      inside_moment:
+        value: 270.241164
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      radial_steel:
+        value: 1829.23658
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      hoop_steel:
+        value: 914.61829
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      inside_steel:
+        value: 595.769761
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+- id: C-4601-V2
+  title: The same slab with a square mesh
+  kind: cross_check
+  source: The mesh bends about one straight line across each wedge.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    bar_layout: mesh
+    bar_diameter:
+      value: 25.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      radial_moment:
+        value: 655.013333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      hoop_moment:
+        value: 655.013333
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      inside_moment:
+        value: 416.666667
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      free_radius:
+        value: 1.625
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-4601-V3
+  title: Overhang that is too wide
+  kind: cross_check
+  source: r_1/r_z = 2. The hoop moment follows from the balance of the wedge.
+  inputs:
+    outer_radius:
+      value: 10.0
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    bar_layout: radial
+  expect:
+    warnings:
+    - wide_overhang
+    - no_steel_on_top
+    results:
+      radial_moment:
+        value: 3055.4434
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      hoop_moment:
+        value: 2500.0
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4601-B1
+  title: r_1/r_z of exactly 1.8
+  kind: boundary
+  source: The formulas for the normal shape still hold.
+  inputs:
+    outer_radius:
+      value: 9.0
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 200.0
+      unit: kPa
+    bar_layout: radial
+  expect:
+    warnings:
+    - no_steel_on_top
+    results:
+      radial_moment:
+        value: 1487.07226
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      hoop_moment:
+        value: 743.536131
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      inside_moment:
+        value: -919.047619
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      radius_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4601-B2
+  title: One edge lifts under the net load
+  kind: boundary
+  source: M·r_1/I − N/A = 176.84 − 88.42 kPa.
+  inputs:
+    outer_radius:
+      value: 6.0
+      unit: m
+    wall_outer_radius:
+      value: 4.0
+      unit: m
+    wall_inner_radius:
+      value: 3.5
+      unit: m
+    load:
+      value: 10000.0
+      unit: kN
+    moment:
+      value: 30000.0
+      unit: kN*m
+    bar_layout: mesh
+  expect:
+    warnings:
+    - steel_on_top_outside
+    results:
+      top_pressure:
+        value: 88.4194128
+        unit: kPa
+        rel_tol: 1.0e-06
+      top_moment:
+        value: 176.838826
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      pressure:
+        value: 235.785101
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-4601-R1
+  title: Wall outside the slab
+  kind: reject
+  source: The radii must fall.
+  inputs:
+    outer_radius:
+      value: 5.0
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    bar_layout: mesh
+  expect_error: invalid_value
+- id: C-4601-R2
+  title: Load and pressure together
+  kind: reject
+  source: Only one of them.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    net_pressure:
+      value: 300.0
+      unit: kPa
+    load:
+      value: 1000.0
+      unit: kN
+    bar_layout: mesh
+  expect_error: invalid_value
+- id: C-4601-R3
+  title: No load at all
+  kind: reject
+  source: Load or pressure is needed.
+  inputs:
+    outer_radius:
+      value: 7.5
+      unit: m
+    wall_outer_radius:
+      value: 5.3
+      unit: m
+    wall_inner_radius:
+      value: 4.7
+      unit: m
+    bar_layout: mesh
+  expect_error: missing_input

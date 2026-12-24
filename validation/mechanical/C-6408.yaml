@@ -1,0 +1,482 @@
+calculation: mechanical/C-6408
+cases:
+- id: C-6408-V1
+  title: Pile of 0.6 m in three layers of clay
+  kind: hand_calculation
+  source: 'Each formula written again: α by API, 0.55 for drilled shafts, Figure 2 of IS 2911, π·d·Σq·l.'
+  inputs:
+    diameter:
+      value: 0.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 50.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 45.0
+        unit: kPa
+    - thickness:
+        value: 7.0
+        unit: m
+      unit_weight:
+        value: 9.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 80.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 6.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 120.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 80.0
+        unit: kPa
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_driven:
+        value: 1717.91627
+        unit: kN
+        rel_tol: 0.0001
+      tip_driven:
+        value: 305.362806
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_driven:
+        value: 2023.27907
+        unit: kN
+        rel_tol: 0.0001
+      side_drilled:
+        value: 1317.59527
+        unit: kN
+        rel_tol: 0.0001
+      tip_drilled:
+        value: 305.362806
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_drilled:
+        value: 1622.95807
+        unit: kN
+        rel_tol: 0.0001
+      side_is2911:
+        value: 1481.87669
+        unit: kN
+        rel_tol: 0.0001
+      tip_is2911:
+        value: 305.362806
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_is2911:
+        value: 1787.23949
+        unit: kN
+        rel_tol: 0.0001
+      side_jgj94:
+        value: 2120.57504
+        unit: kN
+        rel_tol: 0.0001
+      tip_jgj94:
+        value: 254.469005
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_jgj94:
+        value: 2375.04405
+        unit: kN
+        rel_tol: 0.0001
+      lowest:
+        value: 1622.95807
+        unit: kN
+        rel_tol: 0.0001
+      highest:
+        value: 2375.04405
+        unit: kN
+        rel_tol: 0.0001
+      spread:
+        value: 1.46340444
+        unit: '1'
+        rel_tol: 0.0001
+      safe_load:
+        value: 649.18323
+        unit: kN
+        rel_tol: 0.0001
+      length:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6408-V2
+  title: Clay above sand, tip in sand
+  kind: cross_check
+  source: Stresses by integration; N_q = 50 of Figure 1 for 35°, critical depth 17.5·d.
+  inputs:
+    diameter:
+      value: 0.5
+      unit: m
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 40.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 35.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      friction_angle:
+        value: 35.0
+        unit: deg
+      beta:
+        value: 0.35
+        unit: '1'
+      side_resistance:
+        value: 70.0
+        unit: kPa
+    toe_factor:
+      value: 40.0
+      unit: '1'
+    tip_blows:
+      value: 30.0
+      unit: '1'
+    tip_resistance:
+      value: 3000.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_driven:
+        value: 1403.76181
+        unit: kN
+        rel_tol: 0.0001
+      tip_driven:
+        value: 1916.37152
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_driven:
+        value: 3320.13333
+        unit: kN
+        rel_tol: 0.0001
+      side_drilled:
+        value: 2108.10936
+        unit: kN
+        rel_tol: 0.0001
+      tip_drilled:
+        value: 338.445544
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_drilled:
+        value: 2446.55491
+        unit: kN
+        rel_tol: 0.0001
+      side_is2911:
+        value: 1334.02332
+        unit: kN
+        rel_tol: 0.0001
+      tip_is2911:
+        value: 1510.92384
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_is2911:
+        value: 2844.94716
+        unit: kN
+        rel_tol: 0.0001
+      side_jgj94:
+        value: 1539.3804
+        unit: kN
+        rel_tol: 0.0001
+      tip_jgj94:
+        value: 589.048623
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_jgj94:
+        value: 2128.42902
+        unit: kN
+        rel_tol: 0.0001
+      lowest:
+        value: 2128.42902
+        unit: kN
+        rel_tol: 0.0001
+      highest:
+        value: 3320.13333
+        unit: kN
+        rel_tol: 0.0001
+      spread:
+        value: 1.55989854
+        unit: '1'
+        rel_tol: 0.0001
+      safe_load:
+        value: 851.371609
+        unit: kN
+        rel_tol: 0.0001
+      length:
+        value: 18.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6408-V3
+  title: Sand above clay, no values for JGJ 94
+  kind: hand_calculation
+  source: The method of JGJ 94 is left out without side resistances.
+  inputs:
+    diameter:
+      value: 0.8
+      unit: m
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      friction_angle:
+        value: 30.0
+        unit: deg
+      beta:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      unit_weight:
+        value: 20.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 150.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      side_driven:
+        value: 2127.03144
+        unit: kN
+        rel_tol: 0.0001
+      tip_driven:
+        value: 678.584013
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_driven:
+        value: 2805.61546
+        unit: kN
+        rel_tol: 0.0001
+      side_drilled:
+        value: 2175.17072
+        unit: kN
+        rel_tol: 0.0001
+      tip_drilled:
+        value: 678.584013
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_drilled:
+        value: 2853.75474
+        unit: kN
+        rel_tol: 0.0001
+      side_is2911:
+        value: 1232.00698
+        unit: kN
+        rel_tol: 0.0001
+      tip_is2911:
+        value: 678.584013
+        unit: kN
+        rel_tol: 0.0001
+      ultimate_is2911:
+        value: 1910.59099
+        unit: kN
+        rel_tol: 0.0001
+      lowest:
+        value: 1910.59099
+        unit: kN
+        rel_tol: 0.0001
+      highest:
+        value: 2853.75474
+        unit: kN
+        rel_tol: 0.0001
+      spread:
+        value: 1.49365027
+        unit: '1'
+        rel_tol: 0.0001
+      safe_load:
+        value: 764.236395
+        unit: kN
+        rel_tol: 0.0001
+      length:
+        value: 14.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6408-B1
+  title: Sand without toe values
+  kind: boundary
+  source: Only IS 2911 is left.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 12.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      friction_angle:
+        value: 30.0
+        unit: deg
+      beta:
+        value: 0.3
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+  expect:
+    warnings:
+    - driven_left_out
+    - drilled_left_out
+    results:
+      ultimate_is2911:
+        value: 367.541833
+        unit: kN
+        rel_tol: 0.0001
+      spread:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6408-R1
+  title: Tip in a layer without strength
+  kind: reject
+  source: The last layer has no values.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 50.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      friction_angle:
+        value: 0.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+  expect_error: invalid_value
+- id: C-6408-R2
+  title: Friction angle without beta
+  kind: reject
+  source: Both belong together.
+  inputs:
+    diameter:
+      value: 0.4
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      friction_angle:
+        value: 30.0
+        unit: deg
+      beta:
+        value: 0.0
+        unit: '1'
+      side_resistance:
+        value: 0.0
+        unit: kPa
+  expect_error: missing_input

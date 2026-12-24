@@ -1,0 +1,200 @@
+calculation: mechanical/C-2406
+cases:
+- id: C-2406-V1
+  title: Dry sand
+  kind: hand_calculation
+  source: tan 35°/tan 25°.
+  inputs:
+    slope_angle:
+      value: 25.0
+      unit: deg
+    slip_depth:
+      value: 2.0
+      unit: m
+    cohesion:
+      value: 0.0
+      unit: kPa
+    friction_angle:
+      value: 35.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    water_height:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.50159991
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2406-V2
+  title: Seepage up to the surface
+  kind: hand_calculation
+  source: F_S = (c' + γ'·z·cos²β·tan φ')/(γ_sat·z·sin β·cos β).
+  inputs:
+    slope_angle:
+      value: 20.0
+      unit: deg
+    slip_depth:
+      value: 3.0
+      unit: m
+    cohesion:
+      value: 5.0
+      unit: kPa
+    friction_angle:
+      value: 28.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    water_height:
+      value: 3.0
+      unit: m
+    saturated_weight:
+      value: 20.0
+      unit: kN/m**3
+  expect:
+    warnings:
+    - slope_not_safe
+    results:
+      safety:
+        value: 1.00383999
+        unit: '1'
+        rel_tol: 1.0e-06
+      pore_pressure:
+        value: 25.9784696
+        unit: kPa
+        rel_tol: 1.0e-06
+      allowed_depth:
+        value: 1.02967064
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2406-V3
+  title: Water in the lower part
+  kind: cross_check
+  source: Forces on a slice of 1 m measured along the slope.
+  inputs:
+    slope_angle:
+      value: 20.0
+      unit: deg
+    slip_depth:
+      value: 2.5
+      unit: m
+    cohesion:
+      value: 8.0
+      unit: kPa
+    friction_angle:
+      value: 25.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    water_height:
+      value: 1.0
+      unit: m
+    saturated_weight:
+      value: 21.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.53799472
+        unit: '1'
+        rel_tol: 1.0e-06
+      normal_stress:
+        value: 42.3850666
+        unit: kPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 15.4269026
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-2406-B1
+  title: Clay at the allowed depth
+  kind: boundary
+  source: 'φ = 0: z = c/(F·γ·sin β·cos β) gives exactly the wanted safety.'
+  inputs:
+    slope_angle:
+      value: 30.0
+      unit: deg
+    slip_depth:
+      value: 5.1320023928
+      unit: m
+    cohesion:
+      value: 60.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    water_height:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      safety:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_depth:
+        value: 5.13200239
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-2406-R1
+  title: Water above the ground
+  kind: reject
+  source: h_w above z.
+  inputs:
+    slope_angle:
+      value: 30.0
+      unit: deg
+    slip_depth:
+      value: 2.0
+      unit: m
+    cohesion:
+      value: 60.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    water_height:
+      value: 3.0
+      unit: m
+    saturated_weight:
+      value: 20.0
+      unit: kN/m**3
+  expect_error: invalid_value
+- id: C-2406-R2
+  title: Water without the saturated weight
+  kind: reject
+  source: It is needed.
+  inputs:
+    slope_angle:
+      value: 30.0
+      unit: deg
+    slip_depth:
+      value: 2.0
+      unit: m
+    cohesion:
+      value: 60.0
+      unit: kPa
+    friction_angle:
+      value: 0.0
+      unit: deg
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    water_height:
+      value: 1.0
+      unit: m
+  expect_error: missing_input
