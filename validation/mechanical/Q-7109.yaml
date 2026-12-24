@@ -1,0 +1,148 @@
+calculation: mechanical/Q-7109
+cases:
+- id: Q-7109-V1
+  title: Hot and humid day on a high site
+  kind: cross_check
+  source: Moles of air and water, vapour pressure from IAPWS-IF97, work as ∫v·dp (scipy quad).
+  inputs:
+    dry_air_flow: 10000 m**3/h
+    gauge_pressure: 65 kPa
+    inlet_temperature: 35 degC
+    relative_humidity: 0.8
+    atmospheric_pressure: 85 kPa
+    inlet_loss: 2 kPa
+    isentropic_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      inlet_flow:
+        value: 14562.0979
+        unit: m**3/h
+        rel_tol: 0.0001
+      shaft_power:
+        value: 288.630833
+        unit: kW
+        rel_tol: 0.0001
+      head:
+        value: 58.2279019
+        unit: kJ/kg
+        rel_tol: 0.0001
+      pressure_ratio:
+        value: 1.80722892
+        unit: '1'
+        rel_tol: 1.0e-06
+      curve_pressure_rise:
+        value: 89.1928108
+        unit: kPa
+        rel_tol: 0.0001
+      outlet_temperature:
+        value: 110.689792
+        unit: degC
+        rel_tol: 0.0001
+      mass_flow:
+        value: 13383.6739
+        unit: kg/hour
+        rel_tol: 0.0001
+      inlet_density:
+        value: 0.919075945
+        unit: kg/m**3
+        rel_tol: 0.0001
+- id: Q-7109-V2
+  title: Cold dry winter day
+  kind: cross_check
+  source: The same blower at sea level and −10 °C.
+  inputs:
+    dry_air_flow: 10000 m**3/h
+    gauge_pressure: 65 kPa
+    inlet_temperature: -10 degC
+    relative_humidity: 0
+    atmospheric_pressure: 101.325 kPa
+    isentropic_efficiency: 0.75
+  expect:
+    no_warnings: true
+    results:
+      inlet_flow:
+        value: 9633.90079
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 192.489494
+        unit: kW
+        rel_tol: 1.0e-06
+      curve_pressure_rise:
+        value: 57.2661462
+        unit: kPa
+        rel_tol: 1.0e-06
+      outlet_temperature:
+        value: 43.3735487
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-7109-B1
+  title: Conditions of the curve
+  kind: boundary
+  source: 'Dry air of 20 °C at 101.325 kPa: the rise on the curve is the real one.'
+  inputs:
+    dry_air_flow: 1000 m**3/h
+    gauge_pressure: 60 kPa
+    inlet_temperature: 20 degC
+    relative_humidity: 0
+    atmospheric_pressure: 101.325 kPa
+    isentropic_efficiency: 0.7
+  expect:
+    no_warnings: true
+    results:
+      curve_pressure_rise:
+        value: 60.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      inlet_flow:
+        value: 1073.21984
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-7109-B2
+  title: High ratio
+  kind: boundary
+  source: 250 kPa gauge.
+  inputs:
+    dry_air_flow: 10000 m**3/h
+    gauge_pressure: 250 kPa
+    inlet_temperature: 35 degC
+    relative_humidity: 0.8
+    atmospheric_pressure: 85 kPa
+    inlet_loss: 2 kPa
+    isentropic_efficiency: 0.75
+  expect:
+    warnings:
+    - compressor
+    results:
+      pressure_ratio:
+        value: 4.03614458
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-7109-R1
+  title: Humidity in percent
+  kind: reject
+  source: 80 instead of 0.80.
+  inputs:
+    dry_air_flow: 10000 m**3/h
+    gauge_pressure: 65 kPa
+    inlet_temperature: 35 degC
+    relative_humidity: 80
+    atmospheric_pressure: 85 kPa
+    inlet_loss: 2 kPa
+    isentropic_efficiency: 0.75
+  expect_error: out_of_scope
+- id: Q-7109-R2
+  title: Pressure and altitude
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    dry_air_flow: 10000 m**3/h
+    gauge_pressure: 65 kPa
+    inlet_temperature: 35 degC
+    relative_humidity: 0.8
+    atmospheric_pressure: 85 kPa
+    inlet_loss: 2 kPa
+    isentropic_efficiency: 0.75
+    altitude: 1500 m
+  expect_error: invalid_value

@@ -19,18 +19,19 @@ ROTATING_GROUPS = {
         "name": "Centrifugal pumps",
         "name_zh": "离心泵",
         "description": (
-            "Speed control and impeller trimming against a system curve, unequal pumps in parallel, the "
-            "share of a control valve, liquids of other density, height above the water, head from gauge "
-            "readings, theoretical head from the velocity triangles, motor overload over the curve, and "
-            "the blade pass frequency."
+            "Speed control and impeller trimming against a system curve, unequal pumps in parallel, "
+            "bypass lines for the least flow, the share of a control valve, liquids of other density or "
+            "with dissolved gas, height above the water, head from gauge readings, theoretical head from "
+            "the velocity triangles, motor overload over the curve, and the blade pass frequency."
         ),
     },
     "displacement-pumps": {
         "name": "Positive displacement and metering pumps",
         "name_zh": "容积泵与计量泵",
         "description": (
-            "Flow and pulsation of plunger and piston pumps, their flow over the crank angle, and the "
-            "setting of chemical metering pumps."
+            "Flow and pulsation of plunger and piston pumps, their flow over the crank angle and the "
+            "acceleration head in the suction line, slip of gear, lobe and screw pumps, and the setting "
+            "of chemical metering pumps."
         ),
     },
     "pump-stations": {
@@ -38,8 +39,8 @@ ROTATING_GROUPS = {
         "name_zh": "泵站",
         "description": (
             "Wet wells with their volume and switching levels, starting time and run-down of pumps, "
-            "pressure tanks, closed loops with their expansion vessel, solar pumps, booster stations on "
-            "long pipelines, and pumping from tank to tank."
+            "pressure tanks, closed loops with their expansion vessel, irrigation and solar pumps, "
+            "booster stations on long pipelines, and pumping from tank to tank."
         ),
     },
     "fans-ducts": {
@@ -47,8 +48,8 @@ ROTATING_GROUPS = {
         "name_zh": "风机与风道",
         "description": (
             "Total and static pressure of fans, their efficiencies and operating point, the correction "
-            "for altitude, temperature and compressibility, the heat that a fan gives the air, duct sizes "
-            "by equal friction, and jet fans in tunnels."
+            "for altitude, temperature and compressibility, the heat that a fan gives the air, pressure "
+            "loss of a duct run, duct sizes by equal friction and static regain, and jet fans in tunnels."
         ),
     },
     "gas-compression": {
@@ -57,16 +58,16 @@ ROTATING_GROUPS = {
         "description": (
             "Work and discharge temperature of a compression, efficiencies, flow at actual, normal and "
             "standard conditions, stages with intercooling, heat and condensate of coolers, settle-out "
-            "pressure, surge margin and recycle flow, and the pressure of aeration blowers."
+            "pressure, surge margin and recycle flow, and aeration blowers with their site conditions."
         ),
     },
     "displacement-compressors": {
         "name": "Reciprocating and rotary compressors, blowers",
         "name_zh": "往复与回转压缩机、鼓风机",
         "description": (
-            "Capacity, cylinder size, clearance pockets, power and rod load of reciprocating compressors, "
-            "volume ratio and oil injection of screw compressors, lobe blowers, and the ventilation of "
-            "compressor rooms."
+            "Capacity, cylinder size, clearance pockets, indicated and shaft power and rod load of "
+            "reciprocating compressors, volume ratio and oil injection of screw compressors, lobe "
+            "blowers, and the ventilation of compressor rooms."
         ),
     },
     "vacuum-systems": {
@@ -81,8 +82,9 @@ ROTATING_GROUPS = {
         "name": "Expanders, drives, upkeep and noise",
         "name_zh": "膨胀机、驱动、维护与噪声",
         "description": (
-            "Power and outlet temperature of gas expanders, fluid couplings for speed control, the best "
-            "time to overhaul a worn machine, and the noise of several machines at a distance."
+            "Power and outlet temperature of gas expanders, motors on frequency converters, fluid "
+            "couplings for speed control, the best time to overhaul a worn machine, and the noise of "
+            "several machines at a distance."
         ),
     },
 }
@@ -329,6 +331,22 @@ ROTATING = {
             r"h = 1 + \frac{\ln (K_v / K_{vs})}{\ln R}",
         ],
     },
+    "mechanical/Q-2009": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2009-minimum-flow-bypass",
+        "featured_case": "Q-2009-V1",
+        "guidance": (
+            "Get the least flow from the maker or from mechanical/P-344. An orifice wastes its flow all "
+            "year; a valve that opens only below the least flow wastes it only then. For a control valve "
+            "use mechanical/Q-2008."
+        ),
+        "formulas_latex": [
+            r"Q_b = Q_{min} - Q_p",
+            r"\Delta p = \rho g (H - H_s - h_f)",
+            r"v_j = \sqrt{\frac{2 \Delta p}{\rho}}, \quad d = \sqrt{\frac{4 Q_b}{\pi C_d v_j}}",
+            r"K_v = Q_b \sqrt{\frac{100\ \mathrm{kPa}}{\Delta p} \cdot \frac{\rho}{1000}}, \quad P_b = \frac{\rho g Q_b H}{\eta}",
+        ],
+    },
     "mechanical/Q-2010": {
         "group": "centrifugal-pumps",
         "slug": "q-2010-pump-motor-overload-check",
@@ -372,6 +390,22 @@ ROTATING = {
             r"p_s = p_a \ \text{or} \ 101.325\, (1 - 2.25577 \cdot 10^{-5} Z)^{5.2559}",
             r"H_a = \frac{p_s + p_g}{\rho g}, \quad H_v = \frac{p_v(t)}{\rho g}",
             r"z_{max} = H_a - H_v - h_f - NPSH_r - m_N",
+        ],
+    },
+    "mechanical/Q-2110": {
+        "group": "centrifugal-pumps",
+        "slug": "q-2110-npsh-with-dissolved-gas",
+        "featured_case": "Q-2110-V1",
+        "guidance": (
+            "Use this for liquids from absorbers, separators and pressurized vessels, where the plain "
+            "suction head looks ample. Take the allowed gas share from the maker of the pump; normal "
+            "centrifugal pumps stand only a few percent."
+        ),
+        "formulas_latex": [
+            r"\beta = \alpha \frac{T}{273.15}",
+            r"\frac{V_g}{V_l} = \beta \left( \frac{p_0 - p_v}{p - p_v} - 1 \right)",
+            r"p_g = p_v + \frac{p_0 - p_v}{1 + \frac{y}{(1 - y)\, \beta}}",
+            r"NPSH_g = \frac{p_1 - p_g}{\rho g}",
         ],
     },
     "mechanical/Q-2302": {
@@ -456,6 +490,22 @@ ROTATING = {
             r"\Delta V = \max_\varphi \int (q - q_m)\, d\varphi - \min_\varphi \int (q - q_m)\, d\varphi",
         ],
     },
+    "mechanical/Q-4005": {
+        "group": "displacement-pumps",
+        "slug": "q-4005-reciprocating-pump-npsh",
+        "featured_case": "Q-4005-V1",
+        "guidance": (
+            "Use this for plunger, piston and diaphragm pumps. With a damper close to the pump give only "
+            "the length between the two. The friction loss comes from mechanical/P-303 and the like; for "
+            "centrifugal pumps use mechanical/P-337."
+        ),
+        "formulas_latex": [
+            r"q(\varphi) = \frac{\pi Q}{n} \sum_j \max(0, x'(\varphi_j)), \quad x' = \sin \varphi + \frac{\lambda \sin \varphi \cos \varphi}{\sqrt{1 - \lambda^2 \sin^2 \varphi}}",
+            r"h(\varphi) = \frac{L}{g A} \frac{dq}{dt} + h_f \left( \frac{q}{Q} \right)^2, \quad h_w = \max_\varphi h(\varphi)",
+            r"NPSH_m = \frac{p_s - p_v}{\rho g} + H_z - h_f",
+            r"NPSH_a = \frac{p_s - p_v}{\rho g} + H_z - h_w",
+        ],
+    },
     "mechanical/Q-4008": {
         "group": "displacement-pumps",
         "slug": "q-4008-dosing-pump-setting",
@@ -470,6 +520,22 @@ ROTATING = {
             r"q_s = \frac{1000\, m_d}{w \rho_s}",
             r"y_q = \frac{q_s}{q_{max}} = x_s x_f",
             r"V_d = 24 q_s, \quad t_T = \frac{V_T}{V_d}",
+        ],
+    },
+    "mechanical/Q-4101": {
+        "group": "displacement-pumps",
+        "slug": "q-4101-rotary-pump-slip",
+        "featured_case": "Q-4101-V1",
+        "guidance": (
+            "Take the slip from one point of the maker's curve or from your own test: displacement times "
+            "speed less the flow. For water-like liquids choose turbulent. Pumps of oil hydraulics are in "
+            "mechanical/F-2101."
+        ),
+        "formulas_latex": [
+            r"Q_{th} = V_g N, \quad Q = Q_{th} - Q_s, \quad \eta_v = \frac{Q}{Q_{th}}",
+            r"\text{laminar: } Q_s = Q_{s0} \frac{\Delta p}{\Delta p_0} \cdot \frac{\mu_0}{\mu}",
+            r"\text{turbulent: } Q_s = Q_{s0} \sqrt{\frac{\Delta p}{\Delta p_0}}",
+            r"P_h = \Delta p\, Q, \quad P = \frac{\Delta p\, Q_{th}}{\eta_m}, \quad N_0 = \frac{Q_s}{V_g}",
         ],
     },
     "mechanical/Q-4207": {
@@ -601,6 +667,22 @@ ROTATING = {
             r"h_x = \max h(x) \leq h_{max}",
         ],
     },
+    "mechanical/Q-5206": {
+        "group": "pump-stations",
+        "slug": "q-5206-irrigation-pump-energy",
+        "featured_case": "Q-5206-V1",
+        "guidance": (
+            "Use this to size a pump for a field and to budget power or diesel. Give the heating value of "
+            "the fuel for an engine and leave it out for an electric motor. For a solar drive use "
+            "mechanical/Q-4207."
+        ),
+        "formulas_latex": [
+            r"V = \frac{A d}{\eta_a}, \quad Q = \frac{V}{t_d t_h}",
+            r"P = \frac{\rho g Q H}{\eta_p}, \quad \rho = 1000\ \mathrm{kg/m^3}",
+            r"E = \frac{P t_d t_h}{\eta_d}, \quad e = \frac{E}{V}",
+            r"V_f = \frac{E}{q_f}, \quad q_h = \frac{V_f}{t_d t_h}",
+        ],
+    },
     "mechanical/Q-5208": {
         "group": "pump-stations",
         "slug": "q-5208-tank-to-tank-transfer",
@@ -696,6 +778,21 @@ ROTATING = {
             r"s_t = \frac{\Delta t}{p_{tF}}",
         ],
     },
+    "mechanical/Q-6104": {
+        "group": "fans-ducts",
+        "slug": "q-6104-duct-system-pressure-loss",
+        "featured_case": "Q-6104-V1",
+        "guidance": (
+            "List the sections from the intake to the farthest outlet; that run decides the fan. Then "
+            "give the loss of a shorter run to see what its damper must take. Size the ducts with "
+            "mechanical/Q-6105 first."
+        ),
+        "formulas_latex": [
+            r"\Delta p_t = \sum \left[ \left( f \frac{L}{D_h} + \sum \zeta \right) \frac{\rho v^2}{2} + \Delta p_e \right]",
+            r"D_h = D \ \text{or} \ \frac{2 a b}{a + b}, \quad v = \frac{Q}{A}",
+            r"p_{tF} = (1 + s)\, \Delta p_t, \quad \Delta p_d = \Delta p_t - \Delta p_b",
+        ],
+    },
     "mechanical/Q-6105": {
         "group": "fans-ducts",
         "slug": "q-6105-duct-size-equal-friction",
@@ -711,6 +808,21 @@ ROTATING = {
             r"\text{round:} \ D_h = D, \quad \text{rectangular:} \ D_h = \frac{2 a b}{a + b}",
             r"u = \frac{Q}{A} \leq u_x, \quad Re = \frac{\rho u D_h}{\mu}",
             r"p_d = \frac{\rho u^2}{2}, \quad \Delta p = R_1 L",
+        ],
+    },
+    "mechanical/Q-6106": {
+        "group": "fans-ducts",
+        "slug": "q-6106-duct-static-regain",
+        "featured_case": "Q-6106-V1",
+        "guidance": (
+            "Use this for long supply ducts with many equal outlets, so that each sees the same static "
+            "pressure. For ordinary ducts equal friction, mechanical/Q-6105, is simpler and gives smaller "
+            "sizes."
+        ),
+        "formulas_latex": [
+            r"R \frac{\rho}{2} (v_1^2 - v_2^2) = \left( f \frac{L}{D_h} + \zeta \right) \frac{\rho}{2} v_2^2",
+            r"Q = v_2 \frac{\pi D^2}{4} \ \text{or} \ v_2 a b",
+            r"D_h = D \ \text{or} \ \frac{2 a b}{a + b}",
         ],
     },
     "mechanical/Q-6206": {
@@ -813,6 +925,23 @@ ROTATING = {
             r"m_k = \frac{3600\, q}{4.186\, \Delta t_w}",
         ],
     },
+    "mechanical/Q-7109": {
+        "group": "gas-compression",
+        "slug": "q-7109-blower-site-correction",
+        "featured_case": "Q-7109-V1",
+        "guidance": (
+            "Enter the hottest and most humid summer day to size flow and curve point, and the coldest "
+            "day to size the motor. The gauge pressure comes from mechanical/Q-7110. Lobe blowers follow "
+            "mechanical/Q-8101 instead."
+        ),
+        "formulas_latex": [
+            r"p_1 = p_a - \Delta p_i, \quad p_w = \varphi\, p_s(t_1), \quad r = \frac{p_a + p_e}{p_1}",
+            r"Q_1 = Q_n \frac{101.325}{p_1 - p_w} \cdot \frac{T_1}{273.15}",
+            r"\rho_1 = \frac{(p_1 - p_w) M_a + p_w M_w}{R T_1}",
+            r"h_s = \frac{p_1}{\rho_1} \cdot \frac{r^\kappa - 1}{\kappa}, \quad \kappa = \frac{0.4}{1.4}, \quad P = \frac{\rho_1 Q_1 h_s}{\eta_s}",
+            r"\Delta p_r = p_r \left[ \left( 1 + \frac{\kappa h_s M_a}{R T_r} \right)^{1/\kappa} - 1 \right]",
+        ],
+    },
     "mechanical/Q-7110": {
         "group": "gas-compression",
         "slug": "q-7110-aeration-blower-pressure",
@@ -890,6 +1019,21 @@ ROTATING = {
             r"\eta_v = 1 + c - c \left( \frac{p_2}{p_1} \right)^{1/n} - y_l, \quad V_h = \frac{Q_1}{\eta_v}",
             r"\text{single:} \ D^2 = \frac{V_h}{60 N z s\, \pi / 4}, \quad \text{double:} \ D^2 = \frac{1}{2} \left( \frac{V_h}{60 N z s\, \pi / 4} + d^2 \right)",
             r"u_m = \frac{2 s N}{60}, \quad r_s = \frac{s}{D}",
+        ],
+    },
+    "mechanical/Q-8004": {
+        "group": "displacement-compressors",
+        "slug": "q-8004-indicated-and-shaft-power",
+        "featured_case": "Q-8004-V1",
+        "guidance": (
+            "Use this after a test with an indicator to see if the loss is in the gas or in the friction. "
+            "Without a diagram use mechanical/Q-8002 for the ideal power and an overall efficiency."
+        ),
+        "formulas_latex": [
+            r"P_i = N \sum_j p_{mi,j} A_j s_j",
+            r"P_f = P - P_i, \quad \eta_m = \frac{P_i}{P}",
+            r"\eta_i = \frac{P_t}{P_i}, \quad \eta = \frac{P_t}{P} = \eta_i \eta_m",
+            r"p_f = \frac{P_f}{N \sum_j A_j s_j}",
         ],
     },
     "mechanical/Q-8006": {
@@ -1051,6 +1195,21 @@ ROTATING = {
             r"w = \eta_s w_s, \quad P = \frac{m\, w\, \eta_m}{3600}",
             r"T_2 = T_1 \left\{ 1 - \eta_s \left[ 1 - \left( \frac{p_2}{p_1} \right)^{(k-1)/k} \right] \right\}",
             r"T_n = T_x \frac{T_1}{T_2}, \quad q_v = \frac{m}{3600} \cdot \frac{Z R}{M} \cdot \frac{k}{k - 1} (T_n - T_1)",
+        ],
+    },
+    "mechanical/Q-9106": {
+        "group": "expanders-drives-noise",
+        "slug": "q-9106-square-torque-converter-motor",
+        "featured_case": "Q-9106-V1",
+        "guidance": (
+            "Use this to choose the motor of a variable speed fan or pump and to see if it may run above "
+            "50 or 60 Hz. Take the derating for converter, altitude and heat from the maker of the motor."
+        ),
+        "formulas_latex": [
+            r"P(n) = P_0 \left( \frac{n}{n_0} \right)^3, \quad T = \frac{P}{2 \pi n}, \quad f = f_N \frac{n}{n_N}",
+            r"P_{req} = \frac{1 + s}{k_d} P_{max} \max \left( 1, \frac{n_N}{n_{max}} \right)",
+            r"y = \frac{P_{max} \max(1, n_N / n_{max})}{k_d P_N}",
+            r"m_r = m_k \frac{T_N}{T_{max}} \min \left[ 1, \left( \frac{n_N}{n_{max}} \right)^2 \right]",
         ],
     },
     "mechanical/Q-9108": {

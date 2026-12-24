@@ -1,0 +1,159 @@
+calculation: mechanical/Q-9106
+cases:
+- id: Q-9106-V1
+  title: Fan at 60 Hz on a motor for 50 Hz
+  kind: hand_calculation
+  source: 1.2³ = 1.728 times the power; above the rated speed the breakdown torque falls to 1/1.44.
+  inputs:
+    load_power: 30 kW
+    load_speed: 1450 rpm
+    largest_speed: 1740 rpm
+    motor_speed: 1450 rpm
+    motor_frequency: 50 Hz
+    least_speed: 725 rpm
+    motor_rating: 55 kW
+    reserve: 0.1
+    derating: 0.95
+    breakdown_ratio: 2.5
+  expect:
+    no_warnings: true
+    results:
+      power_at_largest_speed:
+        value: 51.84
+        unit: kW
+        rel_tol: 1.0e-06
+      torque_at_largest_speed:
+        value: 284.503181
+        unit: N*m
+        rel_tol: 1.0e-06
+      largest_frequency:
+        value: 60.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 60.0252632
+        unit: kW
+        rel_tol: 1.0e-06
+      power_at_least_speed:
+        value: 3.75
+        unit: kW
+        rel_tol: 1.0e-06
+      least_frequency:
+        value: 25.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 0.99215311
+        unit: '1'
+        rel_tol: 1.0e-06
+      breakdown_reserve:
+        value: 2.21032665
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_at_full_load:
+        value: 1744.57515
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-9106-V2
+  title: Motor of 30 kW at 60 Hz
+  kind: hand_calculation
+  source: 51.84 kW against 30 kW; its limit is 1450 rpm.
+  inputs:
+    load_power: 30 kW
+    load_speed: 1450 rpm
+    largest_speed: 1740 rpm
+    motor_speed: 1450 rpm
+    motor_frequency: 50 Hz
+    motor_rating: 30 kW
+  expect:
+    warnings:
+    - motor_overloaded
+    results:
+      motor_load:
+        value: 1.728
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_at_full_load:
+        value: 1450.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-9106-V3
+  title: Below the rated speed the torque decides
+  kind: hand_calculation
+  source: '0.8 of the speed: 15.36 kW, but the torque asks for 0.64·30 = 19.2 kW.'
+  inputs:
+    load_power: 30 kW
+    load_speed: 1450 rpm
+    largest_speed: 1160 rpm
+    motor_speed: 1450 rpm
+    motor_frequency: 50 Hz
+    motor_rating: 22 kW
+  expect:
+    no_warnings: true
+    results:
+      power_at_largest_speed:
+        value: 15.36
+        unit: kW
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 19.2
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 0.872727273
+        unit: '1'
+        rel_tol: 1.0e-06
+      speed_at_full_load:
+        value: 1241.70582
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: Q-9106-B1
+  title: Rated point
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    load_power: 30 kW
+    load_speed: 1450 rpm
+    largest_speed: 1450 rpm
+    motor_speed: 1450 rpm
+    motor_frequency: 50 Hz
+    motor_rating: 30 kW
+  expect:
+    no_warnings: true
+    results:
+      needed_rating:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+      motor_load:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_frequency:
+        value: 50.0
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: Q-9106-R1
+  title: Least speed above the largest
+  kind: reject
+  source: 2000 against 1740 rpm.
+  inputs:
+    load_power: 30 kW
+    load_speed: 1450 rpm
+    largest_speed: 1740 rpm
+    motor_speed: 1450 rpm
+    motor_frequency: 50 Hz
+    least_speed: 2000 rpm
+  expect_error: invalid_value
+- id: Q-9106-R2
+  title: Breakdown torque without a motor
+  kind: reject
+  source: The rating is missing.
+  inputs:
+    load_power: 30 kW
+    load_speed: 1450 rpm
+    largest_speed: 1740 rpm
+    motor_speed: 1450 rpm
+    motor_frequency: 50 Hz
+    breakdown_ratio: 2.5
+  expect_error: missing_input

@@ -1,0 +1,163 @@
+calculation: mechanical/Q-4005
+cases:
+- id: Q-4005-V1
+  title: Triplex pump with 6 m of suction line
+  kind: cross_check
+  source: Velocity and acceleration of the plungers by numerical differences on 720 000 angles (numpy).
+  inputs:
+    cylinders: 3
+    flow: 20 m**3/h
+    speed: 200 rpm
+    rod_ratio: 0.2
+    pipe_length: 6 m
+    pipe_diameter: 100 mm
+    surface_pressure: 101.325 kPa
+    suction_height: 2 m
+    friction_loss: 0.3 m
+    vapour_pressure: 2.34 kPa
+    density: 998 kg/m**3
+    required_suction_head: 3 m
+  expect:
+    no_warnings: true
+    results:
+      acceleration_head:
+        value: 5.69552848
+        unit: m
+        rel_tol: 0.0001
+      worst_loss:
+        value: 5.89470698
+        unit: m
+        rel_tol: 0.0001
+      available_suction_head:
+        value: 6.21918173
+        unit: m
+        rel_tol: 0.0001
+      mean_suction_head:
+        value: 11.8138887
+        unit: m
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 0.707355303
+        unit: m/s
+        rel_tol: 1.0e-06
+      margin:
+        value: 3.21918173
+        unit: m
+        rel_tol: 0.0001
+- id: Q-4005-V2
+  title: One plunger with sine motion
+  kind: hand_calculation
+  source: At the dead centre the acceleration is π·v·ω/g·L with no friction; the friction alone peaks at π² times
+    0.5 m.
+  inputs:
+    cylinders: 1
+    flow: 5 m**3/h
+    speed: 120 rpm
+    rod_ratio: 0
+    pipe_length: 10 m
+    pipe_diameter: 80 mm
+    surface_pressure: 101.325 kPa
+    suction_height: 2 m
+    friction_loss: 0.5 m
+    vapour_pressure: 2.34 kPa
+    density: 998 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      acceleration_head:
+        value: 11.1233783
+        unit: m
+        rel_tol: 1.0e-06
+      worst_loss:
+        value: 11.1233979
+        unit: m
+        rel_tol: 0.0001
+- id: Q-4005-B1
+  title: No line
+  kind: boundary
+  source: 'Only the friction is left: 0.3·(π/3)² for a triplex pump with sine motion.'
+  inputs:
+    cylinders: 3
+    flow: 20 m**3/h
+    speed: 200 rpm
+    rod_ratio: 0
+    pipe_length: 0 m
+    pipe_diameter: 100 mm
+    surface_pressure: 101.325 kPa
+    suction_height: 2 m
+    friction_loss: 0.3 m
+    vapour_pressure: 2.34 kPa
+    density: 998 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      acceleration_head:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-06
+      worst_loss:
+        value: 0.328986813
+        unit: m
+        rel_tol: 1.0e-06
+- id: Q-4005-B2
+  title: Long thin line
+  kind: boundary
+  source: The column breaks.
+  inputs:
+    cylinders: 2
+    flow: 20 m**3/h
+    speed: 300 rpm
+    rod_ratio: 0.25
+    pipe_length: 25 m
+    pipe_diameter: 80 mm
+    surface_pressure: 101.325 kPa
+    suction_height: 2 m
+    friction_loss: 1 m
+    vapour_pressure: 2.34 kPa
+    density: 998 kg/m**3
+  expect:
+    warnings:
+    - column_breaks
+    results:
+      acceleration_head:
+        value: 173.804036
+        unit: m
+        rel_tol: 0.0001
+      worst_loss:
+        value: 173.80404
+        unit: m
+        rel_tol: 0.0001
+- id: Q-4005-R1
+  title: Two and a half plungers
+  kind: reject
+  source: The number must be whole.
+  inputs:
+    cylinders: 2.5
+    flow: 20 m**3/h
+    speed: 200 rpm
+    rod_ratio: 0.2
+    pipe_length: 6 m
+    pipe_diameter: 100 mm
+    surface_pressure: 101.325 kPa
+    suction_height: 2 m
+    friction_loss: 0.3 m
+    vapour_pressure: 2.34 kPa
+    density: 998 kg/m**3
+  expect_error: out_of_scope
+- id: Q-4005-R2
+  title: No diameter
+  kind: reject
+  source: The diameter must be positive.
+  inputs:
+    cylinders: 3
+    flow: 20 m**3/h
+    speed: 200 rpm
+    rod_ratio: 0.2
+    pipe_length: 6 m
+    pipe_diameter: 0 mm
+    surface_pressure: 101.325 kPa
+    suction_height: 2 m
+    friction_loss: 0.3 m
+    vapour_pressure: 2.34 kPa
+    density: 998 kg/m**3
+  expect_error: out_of_scope

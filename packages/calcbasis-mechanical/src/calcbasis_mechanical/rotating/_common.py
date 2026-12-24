@@ -199,3 +199,29 @@ def annuity(interest: float, growth: float, years: float) -> float:
     """Sum of [(1 + growth)/(1 + interest)]^j for j = 1 to years."""
     x = (1.0 + growth) / (1.0 + interest)
     return sum(x**j for j in range(1, round(years) + 1))
+
+
+FLUID_COLUMN = _own(
+    "Acceleration of a rigid liquid column",
+    "Newton's law for the liquid in the suction line, with the flow that the plungers ask for at each crank angle.",
+)
+SLIP_FLOW = _own(
+    "Slip through the gaps of a rotary pump",
+    "In narrow gaps a laminar flow grows with pressure over viscosity and a turbulent one with the root of the pressure.",
+)
+REGAIN = _own(
+    "Static regain",
+    "Energy balance of the air behind a branch: part of the velocity pressure that is given up returns as static pressure.",
+)
+INDICATED = _own(
+    "Indicated power",
+    "Work of the mean effective pressure over the stroke, added over the working ends of the cylinders.",
+)
+DISSOLVED = _own(
+    "Gas that leaves a liquid at lower pressure",
+    "Henry's law and Dalton's law for a liquid that is saturated with gas at the pressure of its source.",
+)
+SQUARE_TORQUE = _own(
+    "Load with square torque on a converter",
+    "Similarity laws for the load; constant flux up to the rated frequency and constant voltage above it for the motor.",
+)

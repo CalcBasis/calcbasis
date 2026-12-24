@@ -27,6 +27,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
   | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'unequal-pumps' | 'tunnel-jet-fans' | 'surge-map' | 'heating-loop' | 'coupling-loss' | 'triplex-flow'
+  | 'suction-acceleration' | 'static-regain' | 'converter-motor'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8250,6 +8251,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { qx: 'q_max', qm: 'Q' },
     caption: 'Each plunger delivers for half a turn. The sum of three ripples about the mean; the thin lines are single plungers.',
   },
+  'mechanical/Q-4005': {
+    figure: 'suction-acceleration', title: 'Head to speed up the liquid',
+    labels: { ha: 'h_a' },
+    caption: 'Each time a plunger starts to draw, the whole suction column must be sped up. The largest value adds to the friction.',
+  },
   'mechanical/Q-5001': {
     figure: 'wet-well', title: 'Volume between start and stop',
     labels: { Qi: 'Q_i', Qp: 'Q_p', V: 'V_a', dh: 'h_a', A: 'A' },
@@ -8285,6 +8291,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { px: 'p_x', p: 'p', Q: 'Q' },
     caption: 'The fan works where the curves cross. Left of its largest pressure flow and pressure may swing.',
   },
+  'mechanical/Q-6106': {
+    figure: 'static-regain', title: 'Duct behind a branch',
+    labels: { v1: 'v_1', v2: 'v_2', Q: 'Q', L: 'L', D: 'D' },
+    caption: 'Behind the branch the air is slower. The pressure won back pays for the way to the next outlet.',
+  },
   'mechanical/Q-6206': {
     figure: 'tunnel-jet-fans', title: 'Jet fans in a tunnel',
     labels: { L: 'L', vt: 'v_t', vj: 'v_j', pa: 'Δ p_a', At: 'A_t' },
@@ -8314,6 +8325,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'lobe-blower', title: 'Gas carried between lobes and casing',
     labels: { Q1: 'Q_1', t1: 't_1', p1: 'p_1', p2: 'p_2', t2: 't_2', N: 'N', Vg: 'V_g' },
     caption: 'Nothing is compressed on the way. The gas on the discharge side flows back into each pocket and compresses it at once.',
+  },
+  'mechanical/Q-9106': {
+    figure: 'converter-motor', title: 'Torque of motor and fan',
+    labels: { nN: 'n_N', nmax: 'n_max', Tmax: 'T_max' },
+    caption: 'Up to the rated speed the motor holds its torque; above it the power is the limit, while the fan asks for more and more.',
   },
   'mechanical/Q-9108': {
     figure: 'coupling-loss', title: 'Heat in the coupling',

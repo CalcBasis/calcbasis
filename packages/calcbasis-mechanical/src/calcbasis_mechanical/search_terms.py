@@ -2549,6 +2549,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     ),
     "mechanical/Q-2006": ("small pump and big pump together", "大小泵并联", "小泵不出水"),
     "mechanical/Q-2008": ("pressure drop left for control valve", "压差留多少"),
+    "mechanical/Q-2009": ("recirculation line orifice size", "最小流量回流"),
     "mechanical/Q-2010": ("pump runout motor trip", "brine pump motor size", "打盐水电机过载", "流量太大电机过载"),
     "mechanical/Q-2011": ("heavier liquid pump pressure", "specific gravity pump power", "比重变大 出口压力"),
     "mechanical/Q-2102": (
@@ -2559,6 +2560,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "水泵装多高",
         "suction lift at altitude",
     ),
+    "mechanical/Q-2110": ("gas coming out of solution at pump suction", "溶解了气体 泵", "含溶解气"),
     "mechanical/Q-2302": (
         "total dynamic head measurement",
         "TDH from gauges",
@@ -2587,7 +2589,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "柱塞泵流量脉动",
         "三缸柱塞泵脉动有多大",
     ),
+    "mechanical/Q-4005": ("acceleration head in the suction line", "suction line of a plunger pump", "加速度头 吸入管"),
     "mechanical/Q-4008": ("chemical injection rate", "hypochlorite feed", "次氯酸钠投加"),
+    "mechanical/Q-4101": ("lobe pump flow at another viscosity", "凸轮转子泵", "转子泵 粘度"),
     "mechanical/Q-4207": (
         "solar panels for a well pump",
         "solar panels to pump water from a well",
@@ -2638,6 +2642,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "where to put a booster pump on a pipeline",
         "booster pump on long water pipeline",
     ),
+    "mechanical/Q-5206": ("pump size to irrigate a field", "irrigate hectares", "一公顷 灌溉", "亩 灌溉 水泵"),
     "mechanical/Q-5208": (
         "tank unloading time pump",
         "pump out time basin",
@@ -2666,7 +2671,9 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "风机使空气升温",
         "送风升温",
     ),
+    "mechanical/Q-6104": ("fan pressure for a duct system", "风管系统阻力", "风管阻力 选风机"),
     "mechanical/Q-6105": ("ductwork size", "HVAC duct diameter", "风管选型", "风管直径", "风量 风管尺寸"),
+    "mechanical/Q-6106": ("均匀送风 风管 尺寸"),
     "mechanical/Q-6206": ("jet fans road tunnel", "公路隧道 射流风机"),
     "mechanical/Q-7001": (
         "adiabatic compression",
@@ -2714,11 +2721,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "空压机析出多少水",
         "aftercooler condensed water",
     ),
+    "mechanical/Q-7109": ("aeration blower hot humid altitude", "高原 鼓风机 风量", "鼓风机 夏天"),
     "mechanical/Q-7110": ("diffused aeration pressure", "sewage works blower", "曝气风机选型"),
     "mechanical/Q-7201": ("near surge", "离喘振多远"),
     "mechanical/Q-7209": ("settling out pressure", "SOP compressor", "equalised pressure after shutdown", "停机均压"),
     "mechanical/Q-8002": ("piston compressor displacement", "clearance pocket", "活塞式压缩机排气量"),
     "mechanical/Q-8003": ("compressor bore from capacity", "cylinder diameter compressor stage", "压缩机缸径"),
+    "mechanical/Q-8004": ("平均有效压力 指示功率"),
     "mechanical/Q-8006": (
         "frame load compressor",
         "crosshead pin reversal",
@@ -2739,6 +2748,13 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/Q-8207": ("machine room cooling air", "compressor house louvre size", "机房排风量", "泵房通风"),
     "mechanical/Q-8301": ("pump a tank down to mbar", "evacuate a tank", "罐 抽真空 多久"),
     "mechanical/Q-8303": ("vacuum line conductance", "pumping speed at the chamber", "抽气管道流导"),
+    "mechanical/Q-9106": (
+        "run motor above rated frequency fan",
+        "50 Hz motor at 60 Hz",
+        "fan motor at 60 Hz rated 50 Hz",
+        "电机 六十赫兹 过载",
+        "变频 开到 60 赫兹",
+    ),
     "mechanical/Q-9303": ("overhaul worn pump pay", "大修 划算"),
     "mechanical/R-1409": ("slab width that counts for a concrete beam", "梁翼缘有效宽度"),
     "mechanical/R-2001": ("bars of a concrete floor beam with a slab on top", "T形梁底部钢筋"),
