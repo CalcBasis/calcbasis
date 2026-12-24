@@ -1,0 +1,263 @@
+calculation: mechanical/R-5403
+cases:
+- id: R-5403-V1
+  title: Corner wall in the bottom zone
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 9.1.7, 9.1.8, 9.2.2; GB 55008-2021, 4.4.7
+  inputs:
+    thickness:
+      value: 500.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    zone: bottom
+    place: corner
+    layers:
+      value: 3.0
+      unit: '1'
+    horizontal_bars:
+      value: 2010.0
+      unit: mm**2/m
+    vertical_bars:
+      value: 2010.0
+      unit: mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 1500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      opening_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 74.6268657
+        unit: percent
+        rel_tol: 1.0e-06
+      held_length:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: R-5403-V2
+  title: Corner wall above the bottom zone
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 9.1.7, 9.1.8, 9.2.2; GB 55008-2021, 4.4.7
+  inputs:
+    thickness:
+      value: 400.0
+      unit: mm
+    length:
+      value: 6000.0
+      unit: mm
+    zone: upper
+    place: corner
+    horizontal_bars:
+      value: 1130.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - held_ends_above
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 1000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      opening_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 88.4955752
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5403-V3
+  title: Thin inner wall with few bars
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 9.1.7, 9.1.8, 9.2.2; GB 55008-2021, 4.4.7
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 3000.0
+      unit: mm
+    zone: bottom
+    place: inner
+    horizontal_bars:
+      value: 500.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - too_weak
+    results:
+      least_thickness:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.3
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 600.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 300.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      opening_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 120.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5403-V4
+  title: Short pier between openings
+  kind: hand_calculation
+  source: Hand calculation. JGJ 3-2010, 9.1.7, 9.1.8, 9.2.2; GB 55008-2021, 4.4.7
+  inputs:
+    thickness:
+      value: 400.0
+      unit: mm
+    length:
+      value: 1100.0
+      unit: mm
+    zone: upper
+    place: outer_opening
+  expect:
+    warnings:
+    - column_like
+    - narrow_pier
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 1000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      opening_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5403-B1
+  title: Thinnest outside wall
+  kind: boundary
+  source: Hand calculation. JGJ 3-2010, 9.1.7, 9.1.8, 9.2.2; GB 55008-2021, 4.4.7
+  inputs:
+    thickness:
+      value: 200.0
+      unit: mm
+    length:
+      value: 800.0
+      unit: mm
+    zone: upper
+    place: outer
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_ratio:
+        value: 0.25
+        unit: percent
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      least_bars_per_face:
+        value: 250.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      opening_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: R-5403-R1
+  title: No thickness
+  kind: reject
+  source: It is needed.
+  inputs:
+    length: &id001
+      value: 6000.0
+      unit: mm
+    zone: bottom
+    place: corner
+  expect_error: missing_input
+- id: R-5403-R2
+  title: One layer of bars
+  kind: reject
+  source: A core wall has at least two.
+  inputs:
+    thickness: &id002
+      value: 500.0
+      unit: mm
+    length: *id001
+    zone: bottom
+    place: corner
+    layers:
+      value: 1.0
+      unit: '1'
+  expect_error: out_of_scope
+- id: R-5403-R3
+  title: Negative length
+  kind: reject
+  source: A wall has a length.
+  inputs:
+    thickness: *id002
+    length:
+      value: -5.0
+      unit: mm
+    zone: bottom
+    place: corner
+  expect_error: out_of_scope
