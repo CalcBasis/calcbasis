@@ -64,7 +64,7 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           uv sync --locked
-          uv run pytest
+          uv run pytest -n auto --dist worksteal --durations=10
       - name: Decide whether the closed-tier pack is deployed
         id: closed
         if: steps.secrets.outputs.ready == 'true'

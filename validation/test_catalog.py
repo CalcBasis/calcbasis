@@ -1,5 +1,7 @@
 """The committed catalog must match what the code generates (PRD section 11.5)."""
 
+import copy
+import functools
 import json
 from pathlib import Path
 
@@ -10,7 +12,8 @@ ROOT = Path(__file__).parent.parent
 REGENERATE = "uv run python -m calcbasis.catalog --pack calcbasis_mechanical --cases validation"
 
 
-def _catalog():
+@functools.cache
+def _built():
     return catalog.build(
         cases=validation.load_cases(ROOT / "validation"),
         cases_root=ROOT,
@@ -18,6 +21,11 @@ def _catalog():
         planned_source=Path(calcbasis_mechanical.planned.__file__),
         changes=calcbasis_mechanical.CATALOG_CHANGES,
     )
+
+
+def _catalog():
+    """A fresh copy of the catalog for each test; building it takes half a minute, so that happens once."""
+    return copy.deepcopy(_built())
 
 
 def test_catalog_entries_are_complete():

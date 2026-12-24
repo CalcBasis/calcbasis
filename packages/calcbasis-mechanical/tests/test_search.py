@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import multiprocessing
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 import calcbasis_mechanical  # noqa: F401  (registers the calculations and search terms)
@@ -140,13 +142,22 @@ def test_strong_matches_leave_out_group_only_hits() -> None:
     assert 0 < found["strong_matches"] < found["total_matches"]
 
 
+def _found(query: str) -> list[str]:
+    return [c["id"] for c in api.search_calculations(query)["calculations"]]
+
+
 def test_questions_hit_rate() -> None:
-    """Plain questions (search_questions.yaml): how often the answer is first, and within the default five."""
+    """Plain questions (search_questions.yaml): how often the answer is first, and within the default five.
+
+    The rate is over all questions, so they stay one test. There are thousands of them and each one searches the
+    whole catalog, so they are shared out over the processors.
+    """
+    with ProcessPoolExecutor(mp_context=multiprocessing.get_context("spawn")) as pool:
+        answers = list(pool.map(_found, [case["query"] for case in QUESTIONS], chunksize=50))
     first = within_five = 0
     missed = []
-    for case in QUESTIONS:
+    for case, ids in zip(QUESTIONS, answers, strict=True):
         accept = {_full(i) for i in case["accept"]}
-        ids = [c["id"] for c in api.search_calculations(case["query"])["calculations"]]
         assert len(ids) <= 5
         first += bool(ids and ids[0] in accept)
         hit = bool(accept & set(ids))
