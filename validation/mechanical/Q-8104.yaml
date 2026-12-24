@@ -1,0 +1,145 @@
+calculation: mechanical/Q-8104
+cases:
+- id: Q-8104-V1
+  title: Oil for 85 °C at the discharge
+  kind: hand_calculation
+  source: The gas takes 0.21797·60 = 13.08 kW, the oil the rest over 30 K. The dew point comes from the iapws package.
+  inputs:
+    shaft_power: 75 kW
+    gas_flow: 780 kg/hour
+    suction_temperature: 25 degC
+    oil_temperature: 55 degC
+    oil_density: 860 kg/m**3
+    oil_specific_heat: 2 kJ/(kg*K)
+    discharge_temperature: 85 degC
+    relative_humidity: 0.8
+    suction_pressure: 100 kPa
+    discharge_pressure: 800 kPa
+  expect:
+    no_warnings: true
+    results:
+      oil_flow_result:
+        value: 72.0023256
+        unit: litre/min
+        rel_tol: 1.0e-06
+      oil_heat:
+        value: 61.922
+        unit: kW
+        rel_tol: 1.0e-06
+      gas_heat:
+        value: 13.078
+        unit: kW
+        rel_tol: 1.0e-06
+      oil_share:
+        value: 0.825626667
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_ratio:
+        value: 4.76323077
+        unit: '1'
+        rel_tol: 1.0e-06
+      dew_point:
+        value: 60.3662797
+        unit: degC
+        rel_tol: 1.0e-05
+      discharge_result:
+        value: 85.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-8104-V2
+  title: Temperature with 100 litres per minute
+  kind: hand_calculation
+  source: Balance of the powers solved for the temperature by hand.
+  inputs:
+    shaft_power: 75 kW
+    gas_flow: 780 kg/hour
+    suction_temperature: 25 degC
+    oil_temperature: 55 degC
+    oil_density: 860 kg/m**3
+    oil_specific_heat: 2 kJ/(kg*K)
+    oil_flow: 100 litre/min
+  expect:
+    no_warnings: true
+    results:
+      discharge_result:
+        value: 77.19421
+        unit: degC
+        rel_tol: 1.0e-06
+      oil_heat:
+        value: 63.623402
+        unit: kW
+        rel_tol: 1.0e-06
+- id: Q-8104-B1
+  title: Too little oil
+  kind: boundary
+  source: 20 litres per minute leave it above 110 °C.
+  inputs:
+    shaft_power: 75 kW
+    gas_flow: 780 kg/hour
+    suction_temperature: 25 degC
+    oil_temperature: 55 degC
+    oil_density: 860 kg/m**3
+    oil_specific_heat: 2 kJ/(kg*K)
+    oil_flow: 20 litre/min
+  expect:
+    warnings:
+    - hot_oil
+    results:
+      discharge_result:
+        value: 141.517124
+        unit: degC
+        rel_tol: 1.0e-06
+- id: Q-8104-B2
+  title: Too much oil on a humid day
+  kind: boundary
+  source: The mixture leaves below its dew point.
+  inputs:
+    shaft_power: 75 kW
+    gas_flow: 780 kg/hour
+    suction_temperature: 35 degC
+    oil_temperature: 45 degC
+    oil_density: 860 kg/m**3
+    oil_specific_heat: 2 kJ/(kg*K)
+    oil_flow: 300 litre/min
+    relative_humidity: 1
+    suction_pressure: 100 kPa
+    discharge_pressure: 1300 kPa
+  expect:
+    warnings:
+    - water_in_oil
+    results:
+      discharge_result:
+        value: 53.2581774
+        unit: degC
+        rel_tol: 1.0e-06
+      dew_point:
+        value: 91.1022284
+        unit: degC
+        rel_tol: 1.0e-05
+- id: Q-8104-R1
+  title: Oil hotter than the discharge
+  kind: reject
+  source: It could not cool.
+  inputs:
+    shaft_power: 75 kW
+    gas_flow: 780 kg/hour
+    suction_temperature: 25 degC
+    oil_temperature: 55 degC
+    oil_density: 860 kg/m**3
+    oil_specific_heat: 2 kJ/(kg*K)
+    discharge_temperature: 50 degC
+  expect_error: invalid_value
+- id: Q-8104-R2
+  title: Humidity alone
+  kind: reject
+  source: The check needs the pressures.
+  inputs:
+    shaft_power: 75 kW
+    gas_flow: 780 kg/hour
+    suction_temperature: 25 degC
+    oil_temperature: 55 degC
+    oil_density: 860 kg/m**3
+    oil_specific_heat: 2 kJ/(kg*K)
+    oil_flow: 100 litre/min
+    relative_humidity: 0.8
+  expect_error: missing_input

@@ -1,0 +1,140 @@
+calculation: mechanical/Q-6006
+cases:
+- id: Q-6006-V1
+  title: Fan on ducts of 600 Pa at 7000 m³/h
+  kind: cross_check
+  source: Crossing found by root search on the interpolated curve.
+  inputs:
+    fan_points: &id001
+    - flow: 0 m**3/h
+      pressure: 900 Pa
+    - flow: 2000 m**3/h
+      pressure: 980 Pa
+    - flow: 4000 m**3/h
+      pressure: 1000 Pa
+    - flow: 6000 m**3/h
+      pressure: 900 Pa
+    - flow: 8000 m**3/h
+      pressure: 650 Pa
+    - flow: 10000 m**3/h
+      pressure: 200 Pa
+    system_flow: 7000 m**3/h
+    system_loss: 600 Pa
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 7576.62658
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure:
+        value: 702.921678
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_power:
+        value: 1.47938196
+        unit: kW
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 1000.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      flow_over_peak:
+        value: 1.89415664
+        unit: '1'
+        rel_tol: 1.0e-06
+      crossings:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6006-V2
+  title: Two fans at 90 % speed in denser air
+  kind: cross_check
+  source: 'The curve is scaled first: flow by 2·0.9, pressure by 1.1·0.81; 100 Pa are fixed.'
+  inputs:
+    fan_points: *id001
+    system_flow: 12000 m**3/h
+    system_loss: 600 Pa
+    fixed_pressure: 100 Pa
+    speed_ratio: 0.9
+    density_ratio: 1.1
+    parallel_fans: 2
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 12861.3413
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_per_fan:
+        value: 6430.67063
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      pressure:
+        value: 674.35451
+        unit: Pa
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 891.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-6006-B1
+  title: Narrow ducts
+  kind: boundary
+  source: The crossing lies left of the peak at 4000 m³/h.
+  inputs:
+    fan_points: *id001
+    system_flow: 2500 m**3/h
+    system_loss: 1000 Pa
+  expect:
+    warnings:
+    - left_of_peak
+    results:
+      flow:
+        value: 2480.93907
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      flow_over_peak:
+        value: 0.620234769
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6006-B2
+  title: High fixed pressure
+  kind: boundary
+  source: '940 Pa are fixed: the curves meet at about 1000 and again at about 4600 m³/h.'
+  inputs:
+    fan_points: *id001
+    system_flow: 4000 m**3/h
+    system_loss: 970 Pa
+    fixed_pressure: 940 Pa
+  expect:
+    warnings:
+    - several_points
+    results:
+      flow:
+        value: 4455.55209
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      crossings:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: Q-6006-R1
+  title: Wide ducts
+  kind: reject
+  source: The system needs less than the last point of the curve gives.
+  inputs:
+    fan_points: *id001
+    system_flow: 10000 m**3/h
+    system_loss: 100 Pa
+  expect_error: out_of_scope
+- id: Q-6006-R2
+  title: Fixed pressure above the loss
+  kind: reject
+  source: The loss includes the fixed part.
+  inputs:
+    fan_points: *id001
+    system_flow: 10000 m**3/h
+    system_loss: 100 Pa
+    fixed_pressure: 150 Pa
+  expect_error: invalid_value

@@ -24,6 +24,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank'
   | 'humidity-chart' | 'air-mixing' | 'air-coil' | 'evaporator-body' | 'evaporator-train' | 'mixed-crystallizer' | 'drying-curve' | 'wet-surface' | 'slab-diffusion' | 'dryer-balance' | 'crosscurrent-stages' | 'ternary-diagram' | 'leaching-tank'
   | 'speed-curves' | 'velocity-triangle' | 'wet-well' | 'fan-duct' | 'aeration-tank' | 'indicator-diagram' | 'compressor-rod' | 'lobe-blower'
+  | 'grade-line' | 'fan-system' | 'screw-volume-ratio' | 'tank-transfer' | 'wet-well-levels'
   | 'rotary-dryer' | 'rotary-flights' | 'drum-pair' | 'calandria' | 'sorption-curve' | 'cost-curves'
   | 'mixer-settler' | 'rotating-disc-column' | 'film-tubes' | 'submerged-burner' | 'desiccant-wheel' | 'solubility-cross' | 'log-line' | 'nucleus-barrier' | 'pool-surface' | 'board-shrink' | 'moisture-decay'
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
@@ -8047,10 +8048,30 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { Qi: 'Q_i', Qp: 'Q_p', V: 'V_a', dh: 'h_a', A: 'A' },
     caption: 'The pump starts most often when the inflow is half of its flow. The volume between the levels sets how often that is.',
   },
+  'mechanical/Q-5003': {
+    figure: 'wet-well-levels', title: 'Switching levels',
+    labels: { z0: 'z_0', zs2: 'z_s2', z1: 'z_1', z2: 'z_2', za: 'z_a', zf: 'z_f', A: 'A' },
+    caption: 'Each pump has its own volume between start and stop. The second one starts above the first and stops before it.',
+  },
+  'mechanical/Q-5205': {
+    figure: 'grade-line', title: 'Grade line over the ground',
+    labels: { H1: 'H_1', Hb: 'H_b', hm: 'h_min', i: 'i', x1: 'x_1' },
+    caption: 'The line falls with the friction. Where it comes down to the least head above the ground, a booster lifts it again.',
+  },
+  'mechanical/Q-5208': {
+    figure: 'tank-transfer', title: 'From tank to tank',
+    labels: { Hs: 'H_s0', A1: 'A_1', A2: 'A_2', Q: 'Q_a', V: 'V' },
+    caption: 'One level falls and the other rises, so the pump works against a growing head and the flow drops.',
+  },
   'mechanical/Q-6001': {
     figure: 'fan-duct', title: 'Fan between two ducts',
     labels: { ps1: 'p_s1', ps2: 'p_s2', A1: 'A_1', A2: 'A_2', Q: 'Q', pd2: 'p_d2', P: 'P_s' },
     caption: 'The gauges read static pressure. The velocity pressures follow from the flow and the areas, and both together give the total pressure.',
+  },
+  'mechanical/Q-6006': {
+    figure: 'fan-system', title: 'Fan on its ducts',
+    labels: { px: 'p_x', p: 'p', Q: 'Q' },
+    caption: 'The fan works where the curves cross. Left of its largest pressure flow and pressure may swing.',
   },
   'mechanical/Q-7110': {
     figure: 'aeration-tank', title: 'From the filter to the bubbles',
@@ -8156,6 +8177,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'con-deflection', title: 'Beam that sags at midspan',
     labels: { f: 'f', L: 'L', M: 'M_q' },
     caption: 'The deflection is measured from the straight line between the supports. The red area is the bending moment.',
+  },
+  'mechanical/Q-8103': {
+    figure: 'screw-volume-ratio', title: 'Built-in ratio too small',
+    labels: { p1: 'p_1', p2: 'p_2', pi: 'p_i' },
+    caption: 'The outlet opens before the gas has the pressure of the line. Gas flows back, and the red area is work lost.',
   },
   'mechanical/S-1001': {
     figure: 'settling-droplet', title: 'Forces on a falling droplet',

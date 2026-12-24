@@ -1,0 +1,16 @@
+---
+/** Hydraulic grade line over a ground profile with two boosters. Slots: H1 (first station), Hb (booster head), hm (least head), i (slope), x1 (place of the first booster). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="A falling grade line over hilly ground, raised again at two booster stations.">
+  <Defs />
+  <path d="M50.0 243.0 L146.0 216.0 L222.8 247.5 L338.0 189.0 L434.0 198.0 L434.0 262 L50.0 262 Z" fill="#e9e2d6" stroke="#14232b" stroke-width="2" />
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M50.0 144.0 L256.4 221.4 V131.4 L402.0 186.0 V96.0 L434.0 108.0" /></g>
+  <circle cx="50.0" cy="243.0" r="8" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><circle cx="256.4" cy="230.4" r="8" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><circle cx="402.0" cy="195.0" r="8" fill="#eef4f7" stroke="#14232b" stroke-width="2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="36.0" y1="243.0" x2="36.0" y2="144.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="270.4424778761062" y1="221.41592920353983" x2="270.4424778761062" y2="131.4159292035398" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="50.0" y1="272" x2="256.4424778761062" y2="272" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.H1} x={30.0} y={193.5} anchor="end" /><Sym s={l.Hb} x={276.4424778761062} y={180.4159292035398} /><Sym s={l.x1} x={153.2212389380531} y={290} anchor="middle" /><Sym s={l.i} x={136.39999999999998} y={166.39999999999998} /><Sym s={l.hm} x={226.44247787610618} y={225.41592920353983} anchor="end" /></g>
+  <g class="note"><text x="357.2" y="234.0" text-anchor="middle">ground</text><text x="272.4424778761062" y="252.4159292035398">booster</text></g>
+</svg>
