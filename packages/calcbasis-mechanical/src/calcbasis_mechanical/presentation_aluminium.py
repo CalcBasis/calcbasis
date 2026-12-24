@@ -119,6 +119,112 @@ ALUMINIUM_GROUPS = {
 }
 
 ALUMINIUM = {
+    "mechanical/A-1101": {
+        "group": "aluminium-basis",
+        "slug": "a-1101-gb-aluminium-design-strength",
+        "guidance": (
+            "Use this first in any check to the Chinese aluminium code: it gives the design strength of the "
+            "alloy, of the zone beside a weld and of the weld itself. Enter the thickness, because 6063A has "
+            "two rows. For a product the table does not list, take its minimum strengths from A-1102. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/A-1102": {
+        "group": "aluminium-basis",
+        "slug": "a-1102-gb-aluminium-minimum-strength",
+        "guidance": (
+            "Use this when you need the proof strength or tensile strength of a Chinese plate, bar, tube or "
+            "profile, for example to find the class of a section or the strength of an alloy that table "
+            "4.3.4 leaves out. Choose the kind of product with care: drawn and extruded tube differ. It is "
+            "part of the hosted service."
+        ),
+    },
+    "mechanical/A-1103": {
+        "group": "aluminium-basis",
+        "slug": "a-1103-en-aluminium-plate-strength",
+        "guidance": (
+            "Use this at the start of a check to Eurocode 9 for parts cut from sheet or plate. Say how the "
+            "part is welded: TIG welding and thick metal lower the strength beside the weld further. The "
+            "buckling class and the exponent go into the checks of sections and members. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-1104": {
+        "group": "aluminium-basis",
+        "slug": "a-1104-en-aluminium-extrusion-strength",
+        "guidance": (
+            "Use this at the start of a check to Eurocode 9 for extruded profiles, tube and bar or drawn "
+            "tube. Enter the thickest wall first and the thinnest next: if they fall in different rows, the "
+            "lower strength holds for the whole profile. Then use the factors beside welds in the member "
+            "checks. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1105": {
+        "group": "aluminium-basis",
+        "slug": "a-1105-en-aluminium-forging-strength",
+        "guidance": (
+            "Use this for forged nodes, lugs and fittings in a design to Eurocode 9. Check the stress across "
+            "the grain with the transverse values, which are lower. If you do not know the grain direction, "
+            "use the transverse values. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1106": {
+        "group": "aluminium-basis",
+        "slug": "a-1106-en-aluminium-casting-strength",
+        "guidance": (
+            "Use this for cast nodes, brackets and shoes in a design to Eurocode 9. Enter the stresses of an "
+            "elastic analysis at the worst point, or leave them out to get the strengths only. The tensile "
+            "strength often governs, because its partial factor is 2. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-1107": {
+        "group": "aluminium-basis",
+        "slug": "a-1107-us-aluminium-minimum-strength",
+        "guidance": (
+            "Use this to follow or check an old American design: it gives the strengths that the formulas of "
+            "the 1967 specification ask for. For new work take the strengths of the current Aluminum Design "
+            "Manual. Bearing and shear strengths go into the fastener check A-6201. It is part of the hosted "
+            "service."
+        ),
+    },
+    "mechanical/A-1109": {
+        "group": "aluminium-basis",
+        "slug": "a-1109-is-aluminium-permissible-stress",
+        "guidance": (
+            "Use this at the start of a check to the Indian code: it gives the permissible stresses of the "
+            "alloy and the strengths behind them. They hold where nothing buckles; for struts and beams go "
+            "on with the buckling checks. For an alloy the code does not list, use A-1113. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-6003": {
+        "group": "aluminium-joints",
+        "slug": "a-6003-gb-aluminium-fastener-strength",
+        "guidance": (
+            "Use this to get the strengths for a bolted or riveted joint to the Chinese aluminium code, then "
+            "size the joint in A-6001. The thickness ratio tells you which side governs: plates thinner than "
+            "this share of the bolt diameter fail in bearing first. It is part of the hosted service."
+        ),
+    },
+    "mechanical/A-6404": {
+        "group": "aluminium-joints",
+        "slug": "a-6404-en-aluminium-weld-metal",
+        "guidance": (
+            "Use this before you size a butt or fillet weld to Eurocode 9 in A-6405 or A-6406. For two "
+            "alloys the weaker weld metal counts. Compare 5356 with 4043A: the first gives more strength, "
+            "while the choice may rest on cracking, corrosion or colour after anodizing. It is part of the "
+            "hosted service."
+        ),
+    },
+    "mechanical/A-9404": {
+        "group": "aluminium-facades",
+        "slug": "a-9404-curtain-wall-aluminium-strength",
+        "guidance": (
+            "Use this for the profiles of a glass curtain wall designed to JGJ 102, then check the mullion "
+            "in A-9401. The values are lower than those of the general aluminium code, because the "
+            "specification keeps a total safety factor of 1.8. It is part of the hosted service."
+        ),
+    },
     "mechanical/A-1001": {
         "group": "aluminium-basis",
         "slug": "a-1001-gb-design-strength",

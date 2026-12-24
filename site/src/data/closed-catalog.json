@@ -247751,6 +247751,3458 @@
           }
         }
       ]
+    },
+    {
+      "id": "mechanical/A-1101",
+      "name": "Design strength of aluminium alloys, heat-affected zones and welds (GB 50429)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design strength in tension, compression, bending and shear of 6061, 6063, 6063A, 5083, 3003 and 3004 aluminium, of the heat-affected zone beside welds and of the welds themselves, from GB 50429-2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy_temper",
+          "description": "Alloy and temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6061-T4",
+            "6061-T6",
+            "6063-T5",
+            "6063-T6",
+            "6063A-T5",
+            "6063A-T6",
+            "5083-O",
+            "5083-F",
+            "5083-H112",
+            "3003-H24",
+            "3004-H34",
+            "3004-H36"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "filler",
+          "description": "Filler wire, for the strength of the welds: 5356 (SAlMg-3) or 4043 (SAlSi-1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "5356",
+            "4043"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Many members have no welds."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_strength",
+          "description": "Design strength in tension, compression and bending.",
+          "unit": "MPa",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design strength in shear.",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "haz_strength",
+          "description": "Design strength of the heat-affected zone in tension, compression and bending.",
+          "unit": "MPa",
+          "symbol": "f_u,haz",
+          "symbol_latex": "f_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_shear_strength",
+          "description": "Design strength of the heat-affected zone in shear.",
+          "unit": "MPa",
+          "symbol": "f_v,haz",
+          "symbol_latex": "f_{v,\\mathrm{haz}}"
+        },
+        {
+          "name": "butt_weld_strength",
+          "description": "Butt weld in tension and compression, with a filler.",
+          "unit": "MPa",
+          "symbol": "f_t^w",
+          "symbol_latex": "f_{\\mathrm{t^w}}"
+        },
+        {
+          "name": "butt_weld_shear",
+          "description": "Butt weld in shear, with a filler.",
+          "unit": "MPa",
+          "symbol": "f_v^w",
+          "symbol_latex": "f_{\\mathrm{v^w}}"
+        },
+        {
+          "name": "fillet_weld_strength",
+          "description": "Fillet weld in any direction, with a filler.",
+          "unit": "MPa",
+          "symbol": "f_f^w",
+          "symbol_latex": "f_{\\mathrm{f^w}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "haz_ratio",
+          "description": "Strength of the heat-affected zone over that of the alloy.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f, f_v, f_u,haz, f_v,haz = table 4.3.4 (alloy, temper, t)",
+          "latex": "f, f_v, f_{u,haz}, f_{v,haz} = \\text{table 4.3.4 (alloy, temper, } t)"
+        },
+        {
+          "text": "f_t^w, f_v^w, f_f^w = table 4.3.6 (alloy, filler)",
+          "latex": "f_t^w, f_v^w, f_f^w = \\text{table 4.3.6 (alloy, filler)}"
+        },
+        {
+          "text": "r = f_u,haz/f",
+          "latex": "r = \\frac{f_{u,haz}}{f}"
+        }
+      ],
+      "assumptions": [
+        "The material and the filler wire meet their product standards.",
+        "The strength of the heat-affected zone rests on the tensile strength and is used in checks of welded joints."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project.",
+        "For two different alloys in one weld take the smaller weld strength.",
+        "For soft tempers the heat-affected zone value can be above f, because it rests on the tensile strength.",
+        "Members softened by welding are checked with a reduced thickness (A-1201, A-1208), not with these values."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "4.3.4 and 4.3.6; tables 4.3.4 and 4.3.6",
+          "note": "Design strengths of alloys and welds. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1102",
+        "mechanical/A-6003",
+        "mechanical/A-1001",
+        "mechanical/A-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 4,
+          "published": 9,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "GB 50429 design strength table",
+        "6061-T6 design strength Chinese code",
+        "6063-T5 design strength China",
+        "aluminium weld design strength GB 50429",
+        "铝合金 强度设计值 表",
+        "6061-T6 强度设计值",
+        "6063-T5 强度设计值",
+        "铝合金 热影响区 强度设计值",
+        "铝合金 焊缝 强度设计值"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1101-gb-aluminium-design-strength",
+      "guidance": "Use this first in any check to the Chinese aluminium code: it gives the design strength of the alloy, of the zone beside a weld and of the weld itself. Enter the thickness, because 6063A has two rows. For a product the table does not list, take its minimum strengths from A-1102. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c027bc3785074110",
+      "featured_case": "A-1101-P1",
+      "featured_cases": [
+        {
+          "id": "A-1101-P1",
+          "title": "6061-T6, 8 mm, filler 5356",
+          "kind": "published",
+          "source": "GB 50429-2007 table 4.3.4: 200, 115, 100, 60; table 4.3.6: 145, 85, 85 N/mm².",
+          "inputs": {
+            "alloy_temper": "6061-T6",
+            "thickness": "8 mm",
+            "filler": "5356"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_strength": {
+                "value": 200.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_strength": {
+                "value": 115.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_strength": {
+                "value": 100.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 60.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "butt_weld_strength": {
+                "value": 145.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "butt_weld_shear": {
+                "value": 85.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "fillet_weld_strength": {
+                "value": 85.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_ratio": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1102",
+      "name": "Minimum proof and tensile strength of structural aluminium products (GB 50429 appendix A)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Minimum 0.2 % proof strength, tensile strength and elongation of Chinese aluminium plate, strip, bar, tube and profiles by alloy, temper and size, with the design strengths that follow, from appendix A of GB 50429-2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3003",
+            "3004",
+            "5005",
+            "5052",
+            "5083",
+            "5454",
+            "6060",
+            "6061",
+            "6063",
+            "6063A",
+            "6082"
+          ]
+        },
+        {
+          "name": "temper",
+          "description": "Temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "O",
+            "H12",
+            "H22",
+            "H14",
+            "H24",
+            "H16",
+            "H26",
+            "H18",
+            "H112",
+            "H32",
+            "H34",
+            "H36",
+            "H38",
+            "T5",
+            "T6",
+            "T4"
+          ]
+        },
+        {
+          "name": "product",
+          "description": "Kind of product. Drawn tube and extruded tube have their own rows.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled_plate",
+            "cold_rolled_strip",
+            "extruded_bar",
+            "drawn_tube",
+            "extruded_tube",
+            "extruded_profile"
+          ]
+        },
+        {
+          "name": "size",
+          "description": "Thickness of plate or strip, wall thickness of tube or profile, or bar diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_strength",
+          "description": "Minimum 0.2 % proof strength.",
+          "unit": "MPa",
+          "symbol": "f_02",
+          "symbol_latex": "f_{\\mathrm{02}}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Minimum tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "tensile_strength_limit",
+          "description": "Upper limit of the tensile strength, where given.",
+          "unit": "MPa",
+          "symbol": "f_u,max",
+          "symbol_latex": "f_{u,\\max}"
+        },
+        {
+          "name": "elongation",
+          "description": "Minimum elongation in percent; the smallest of a printed range.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength to the nearest 5 N/mm².",
+          "unit": "MPa",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design strength in shear to the nearest 5 N/mm².",
+          "unit": "MPa",
+          "symbol": "f_v",
+          "symbol_latex": "f_v"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_ratio",
+          "description": "Proof strength over tensile strength.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_02, f_u, f_u,max, A = table A-1 or A-2 (alloy, temper, product, t)",
+          "latex": "f_{0.2}, f_u, f_{u,max}, A = \\text{table A-1 or A-2 (alloy, temper, product, } t)"
+        },
+        {
+          "text": "f = f_02/1.2, f_v = f/√3",
+          "latex": "f = \\frac{f_{0.2}}{1.2}, \\quad f_v = \\frac{f}{\\sqrt{3}}"
+        },
+        {
+          "text": "r = f_02/f_u",
+          "latex": "r = \\frac{f_{0.2}}{f_u}"
+        }
+      ],
+      "assumptions": [
+        "The product meets the Chinese product standard named in the code.",
+        "The design strengths are rounded to the nearest 5 N/mm² as the code comments ask."
+      ],
+      "limitations": [
+        "The appendix rests on product standards of 1996 to 2000. Newer standards can have other minimum values.",
+        "Where table 4.3.4 lists the alloy, use its values (A-1101); a few differ from the rounded ones here.",
+        "At a size where two rows meet, the row for the thinner product is used.",
+        "The row for 6061-O strip is left out, because it gives upper limits only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "Appendix A, tables A-1 and A-2; 4.3.4 and comments",
+          "note": "Minimum strengths of the products. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1101",
+        "mechanical/A-1001",
+        "mechanical/A-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 4,
+          "published": 10,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "GB 50429 appendix A",
+        "6061-T6 proof strength extrusion China",
+        "6063-T6 minimum tensile strength",
+        "3004 H34 sheet strength",
+        "characteristic strength aluminium Chinese code",
+        "铝合金 强度标准值 附录A",
+        "铝合金 名义屈服强度 f0.2",
+        "铝合金板 力学性能 标准值",
+        "铝合金型材 抗拉强度 标准值"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1102-gb-aluminium-minimum-strength",
+      "guidance": "Use this when you need the proof strength or tensile strength of a Chinese plate, bar, tube or profile, for example to find the class of a section or the strength of an alloy that table 4.3.4 leaves out. Choose the kind of product with care: drawn and extruded tube differ. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "4ffcff24384f3bec",
+      "featured_case": "A-1102-P1",
+      "featured_cases": [
+        {
+          "id": "A-1102-P1",
+          "title": "6061-T6 extruded profile, 6 mm",
+          "kind": "published",
+          "source": "GB 50429-2007 table A-2: f_0.2 240, f_u 265 N/mm². f = 240/1.2 = 200.0, rounded to 200; f_v = 115.5, rounded to 115.",
+          "inputs": {
+            "alloy": "6061",
+            "temper": "T6",
+            "product": "extruded_profile",
+            "size": "6 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "tensile_strength": {
+                "value": 265.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 8.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_strength": {
+                "value": 240.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "design_strength": {
+                "value": 200.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_strength": {
+                "value": 115.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "strength_ratio": {
+                "value": 0.90566038,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1103",
+      "name": "Strength of aluminium sheet and plate with heat-affected zone (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Proof and tensile strength of aluminium sheet, strip and plate by alloy, temper and thickness, with the strengths beside a weld, the buckling class and the hardening exponent, from table 3.2a of EN 1999-1-1:2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy, EN AW number. 5005 also stands for 5005A.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3004",
+            "3005",
+            "3103",
+            "5005",
+            "5052",
+            "5049",
+            "5454",
+            "5754",
+            "5083",
+            "6061",
+            "6082",
+            "7020",
+            "8011A"
+          ]
+        },
+        {
+          "name": "temper",
+          "description": "Temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "H14",
+            "H24",
+            "H34",
+            "H16",
+            "H26",
+            "H36",
+            "O",
+            "H111",
+            "H12",
+            "H22",
+            "H32",
+            "T4",
+            "T451",
+            "T6",
+            "T651",
+            "T61",
+            "T6151"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "welding",
+          "description": "Welding process, for the values beside a weld.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "MIG",
+            "TIG"
+          ],
+          "default": {
+            "value": "MIG",
+            "reason": "The table values hold for MIG welding."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_strength",
+          "description": "Characteristic 0.2 % proof strength.",
+          "unit": "MPa",
+          "symbol": "f_o",
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Characteristic tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "haz_proof_strength",
+          "description": "Proof strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_o,haz",
+          "symbol_latex": "f_{o,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_tensile_strength",
+          "description": "Tensile strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_u,haz",
+          "symbol_latex": "f_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_shear_strength",
+          "description": "Shear strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_v,haz",
+          "symbol_latex": "f_{v,\\mathrm{haz}}"
+        },
+        {
+          "name": "proof_factor",
+          "description": "Factor on the proof strength in the heat-affected zone.",
+          "unit": "1",
+          "symbol": "ρ_o,haz",
+          "symbol_latex": "\\rho_{o,\\mathrm{haz}}"
+        },
+        {
+          "name": "tensile_factor",
+          "description": "Factor on the tensile strength in the heat-affected zone.",
+          "unit": "1",
+          "symbol": "ρ_u,haz",
+          "symbol_latex": "\\rho_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "elongation",
+          "description": "Minimum elongation in percent.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the material: 1 for A, 2 for B.",
+          "unit": "1",
+          "symbol": "BC",
+          "symbol_latex": "\\mathrm{BC}"
+        },
+        {
+          "name": "hardening_exponent",
+          "description": "Exponent of the Ramberg-Osgood curve, for plastic analysis.",
+          "unit": "1",
+          "symbol": "n_p",
+          "symbol_latex": "n_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "haz_adjustment",
+          "description": "Factor on the table values for TIG welding and thickness.",
+          "unit": "1",
+          "symbol": "k_haz",
+          "symbol_latex": "k_{\\mathrm{haz}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_o, f_u, f_o,haz, f_u,haz, BC, n_p = table 3.2a (alloy, temper, t)",
+          "latex": "f_o, f_u, f_{o,haz}, f_{u,haz}, BC, n_p = \\text{table 3.2a (alloy, temper, } t)"
+        },
+        {
+          "text": "f_o,haz = k_haz·f_o,haz (table), f_u,haz = k_haz·f_u,haz (table)",
+          "latex": "f_{o,haz} = k_{haz} f_{o,haz}^{table}, \\quad f_{u,haz} = k_{haz} f_{u,haz}^{table}"
+        },
+        {
+          "text": "ρ_o,haz = f_o,haz/f_o, ρ_u,haz = f_u,haz/f_u",
+          "latex": "\\rho_{o,haz} = \\frac{f_{o,haz}}{f_o}, \\quad \\rho_{u,haz} = \\frac{f_{u,haz}}{f_u}"
+        },
+        {
+          "text": "f_v,haz = f_u,haz/√3",
+          "latex": "f_{v,haz} = \\frac{f_{u,haz}}{\\sqrt{3}}"
+        }
+      ],
+      "assumptions": [
+        "The material meets its European product standard, in the temper named, at normal temperature.",
+        "For 6xxx and 7xxx alloys the zone beside a weld loses a further 20 % with TIG welding and a further 20 % above 15 mm (MIG) or 6 mm (TIG). For 3xxx, 5xxx and 8011A only the thickness counts, with 10 %. Temper O is not reduced."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The two factors are worked out from the strengths; the table prints them rounded to two decimals.",
+        "The elongation holds mostly for the thinner materials of each row; see EN 485-2."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2, table 3.2a with its notes; 6.1.6.2; 8.6.2(3)",
+          "note": "Strengths of sheet, strip and plate. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1104",
+        "mechanical/A-1203",
+        "mechanical/A-1204",
+        "mechanical/A-6404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 3,
+          "published": 10,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "EN 1999-1-1 table 3.2a",
+        "5083-H22 plate strength Eurocode 9",
+        "6082-T6 plate proof strength HAZ",
+        "aluminium sheet characteristic strength Eurocode",
+        "buckling class aluminium plate",
+        "欧标 铝板 强度 热影响区",
+        "欧标 铝合金 屈曲类别 板材",
+        "EN 1999 表3.2a"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1103-en-aluminium-plate-strength",
+      "guidance": "Use this at the start of a check to Eurocode 9 for parts cut from sheet or plate. Say how the part is welded: TIG welding and thick metal lower the strength beside the weld further. The buckling class and the exponent go into the checks of sections and members. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b05b8fdae7048f2d",
+      "featured_case": "A-1103-P1",
+      "featured_cases": [
+        {
+          "id": "A-1103-P1",
+          "title": "5083-H22, 10 mm",
+          "kind": "published",
+          "source": "EN 1999-1-1:2007 table 3.2a: f_o 215, f_u 305, beside welds 155 and 275 N/mm², class B, n_p 14.",
+          "inputs": {
+            "alloy": "5083",
+            "temper": "H22",
+            "thickness": "10 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "proof_strength": {
+                "value": 215.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 305.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_proof_strength": {
+                "value": 155.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_tensile_strength": {
+                "value": 275.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 158.77132,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_factor": {
+                "value": 0.72093023,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_factor": {
+                "value": 0.90163934,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 5.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "buckling_class": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "haz_adjustment": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hardening_exponent": {
+                "value": 14.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1103-H1",
+          "title": "Thick plate, MIG",
+          "kind": "hand_calculation",
+          "source": "EN 1999-1-1:2007 table 3.2a: f_o 240, f_u 295, beside welds 125 and 185 N/mm², class A, n_p 21. Above 15 mm times 0.8: 100 and 148 N/mm², factors 0.41667 and 0.50169.",
+          "inputs": {
+            "alloy": "6082",
+            "temper": "T651",
+            "thickness": "20 mm"
+          },
+          "expect": {
+            "warnings": [
+              "haz_reduced"
+            ],
+            "results": {
+              "proof_strength": {
+                "value": 240.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 295.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_proof_strength": {
+                "value": 100.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_tensile_strength": {
+                "value": 148.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 85.44784,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_factor": {
+                "value": 0.41666667,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_factor": {
+                "value": 0.50169492,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 7.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "buckling_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "haz_adjustment": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hardening_exponent": {
+                "value": 21.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1104",
+      "name": "Strength of aluminium extrusions and drawn tube with heat-affected zone (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Proof and tensile strength of extruded aluminium profiles, tube, rod and bar and of drawn tube by alloy, temper and thickness, with the strengths beside a weld, the buckling class and the hardening exponent, from table 3.2b of EN 1999-1-1:2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy, EN AW number.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "5083",
+            "5454",
+            "5754",
+            "6060",
+            "6061",
+            "6063",
+            "6005A",
+            "6106",
+            "6082",
+            "7020"
+          ]
+        },
+        {
+          "name": "temper",
+          "description": "Temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "O",
+            "H111",
+            "F",
+            "H112",
+            "H12",
+            "H22",
+            "H32",
+            "H14",
+            "H24",
+            "H34",
+            "T5",
+            "T6",
+            "T64",
+            "T66",
+            "T4"
+          ]
+        },
+        {
+          "name": "product",
+          "description": "Kind of product.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "open_profile",
+            "hollow_profile",
+            "extruded_tube",
+            "rod_bar",
+            "drawn_tube"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "welding",
+          "description": "Welding process, for the values beside a weld.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "MIG",
+            "TIG"
+          ],
+          "default": {
+            "value": "MIG",
+            "reason": "The table values hold for MIG welding."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_strength",
+          "description": "Characteristic 0.2 % proof strength.",
+          "unit": "MPa",
+          "symbol": "f_o",
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Characteristic tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "haz_proof_strength",
+          "description": "Proof strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_o,haz",
+          "symbol_latex": "f_{o,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_tensile_strength",
+          "description": "Tensile strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_u,haz",
+          "symbol_latex": "f_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_shear_strength",
+          "description": "Shear strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_v,haz",
+          "symbol_latex": "f_{v,\\mathrm{haz}}"
+        },
+        {
+          "name": "proof_factor",
+          "description": "Factor on the proof strength in the heat-affected zone.",
+          "unit": "1",
+          "symbol": "ρ_o,haz",
+          "symbol_latex": "\\rho_{o,\\mathrm{haz}}"
+        },
+        {
+          "name": "tensile_factor",
+          "description": "Factor on the tensile strength in the heat-affected zone.",
+          "unit": "1",
+          "symbol": "ρ_u,haz",
+          "symbol_latex": "\\rho_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "elongation",
+          "description": "Minimum elongation in percent.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the material: 1 for A, 2 for B.",
+          "unit": "1",
+          "symbol": "BC",
+          "symbol_latex": "\\mathrm{BC}"
+        },
+        {
+          "name": "hardening_exponent",
+          "description": "Exponent of the Ramberg-Osgood curve, for plastic analysis.",
+          "unit": "1",
+          "symbol": "n_p",
+          "symbol_latex": "n_p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "haz_adjustment",
+          "description": "Factor on the table values for TIG welding and thickness.",
+          "unit": "1",
+          "symbol": "k_haz",
+          "symbol_latex": "k_{\\mathrm{haz}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_o, f_u, f_o,haz, f_u,haz, BC, n_p = table 3.2b (alloy, temper, product, t)",
+          "latex": "f_o, f_u, f_{o,haz}, f_{u,haz}, BC, n_p = \\text{table 3.2b (alloy, temper, product, } t)"
+        },
+        {
+          "text": "f_o,haz = k_haz·f_o,haz (table), f_u,haz = k_haz·f_u,haz (table)",
+          "latex": "f_{o,haz} = k_{haz} f_{o,haz}^{table}, \\quad f_{u,haz} = k_{haz} f_{u,haz}^{table}"
+        },
+        {
+          "text": "ρ_o,haz = f_o,haz/f_o, ρ_u,haz = f_u,haz/f_u",
+          "latex": "\\rho_{o,haz} = \\frac{f_{o,haz}}{f_o}, \\quad \\rho_{u,haz} = \\frac{f_{u,haz}}{f_u}"
+        },
+        {
+          "text": "f_v,haz = f_u,haz/√3",
+          "latex": "f_{v,haz} = \\frac{f_{u,haz}}{\\sqrt{3}}"
+        }
+      ],
+      "assumptions": [
+        "The material meets its European product standard, in the temper named, at normal temperature.",
+        "For 6xxx and 7xxx alloys the zone beside a weld loses a further 20 % with TIG welding and a further 20 % above 15 mm (MIG) or 6 mm (TIG). For 3xxx, 5xxx and 8011A only the thickness counts, with 10 %. Temper O is not reduced."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The two factors are worked out from the strengths; the table prints them rounded to two decimals.",
+        "If a profile has thin and thick parts that fall in different rows, use the lowest strength for all of it.",
+        "Product standards allow higher strengths or greater thickness for some forms; the table does not."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2, table 3.2b with its notes; 6.1.6.2; 8.6.2(3)",
+          "note": "Strengths of extrusions and drawn tube. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1103",
+        "mechanical/A-1203",
+        "mechanical/A-1204",
+        "mechanical/A-6404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 20,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 2,
+          "published": 12,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "EN 1999-1-1 table 3.2b",
+        "6082-T6 extrusion proof strength",
+        "6060-T66 characteristic strength",
+        "6063-T6 fo fu haz Eurocode 9",
+        "EN AW-6005A T6 hollow profile strength",
+        "欧标 铝型材 强度 热影响区",
+        "欧标 6082-T6 屈服强度",
+        "EN 1999 表3.2b"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1104-en-aluminium-extrusion-strength",
+      "guidance": "Use this at the start of a check to Eurocode 9 for extruded profiles, tube and bar or drawn tube. Enter the thickest wall first and the thinnest next: if they fall in different rows, the lower strength holds for the whole profile. Then use the factors beside welds in the member checks. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2ac65048bcc6682d",
+      "featured_case": "A-1104-P1",
+      "featured_cases": [
+        {
+          "id": "A-1104-P1",
+          "title": "6082-T6 open profile, 8 mm",
+          "kind": "published",
+          "source": "EN 1999-1-1:2007 table 3.2b: f_o 260, f_u 310, beside welds 125 and 185 N/mm², class A, n_p 25.",
+          "inputs": {
+            "alloy": "6082",
+            "temper": "T6",
+            "product": "open_profile",
+            "thickness": "8 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "proof_strength": {
+                "value": 260.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 310.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_proof_strength": {
+                "value": 125.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_tensile_strength": {
+                "value": 185.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 106.8098,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_factor": {
+                "value": 0.48076923,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_factor": {
+                "value": 0.59677419,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 10.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "buckling_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "haz_adjustment": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hardening_exponent": {
+                "value": 25.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1104-H1",
+          "title": "Thick 7020 profile, TIG",
+          "kind": "hand_calculation",
+          "source": "EN 1999-1-1:2007 table 3.2b: f_o 275, f_u 350, beside welds 205 and 280 N/mm², class A, n_p 19. Times 0.8 and 0.8: 131.2 and 179.2 N/mm².",
+          "inputs": {
+            "alloy": "7020",
+            "temper": "T6",
+            "product": "open_profile",
+            "thickness": "20 mm",
+            "welding": "TIG"
+          },
+          "expect": {
+            "warnings": [
+              "haz_reduced"
+            ],
+            "results": {
+              "proof_strength": {
+                "value": 275.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 350.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_proof_strength": {
+                "value": 131.2,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_tensile_strength": {
+                "value": 179.2,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 103.46117,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_factor": {
+                "value": 0.47709091,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_factor": {
+                "value": 0.512,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 10.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "buckling_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "haz_adjustment": {
+                "value": 0.64,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "hardening_exponent": {
+                "value": 19.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1105",
+      "name": "Strength of aluminium forgings with heat-affected zone (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Proof and tensile strength of forgings in 5754, 5083 and 6082 along and across the grain, with the strengths beside a weld and the buckling class, from table 3.2c of EN 1999-1-1:2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy_temper",
+          "description": "Alloy and temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "5754-H112",
+            "5083-H112",
+            "6082-T6"
+          ]
+        },
+        {
+          "name": "direction",
+          "description": "Direction of the stress to the grain of the forging.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "longitudinal",
+            "transverse"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "welding",
+          "description": "Welding process, for the values beside a weld.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "MIG",
+            "TIG"
+          ],
+          "default": {
+            "value": "MIG",
+            "reason": "The table values hold for MIG welding."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_strength",
+          "description": "Characteristic 0.2 % proof strength.",
+          "unit": "MPa",
+          "symbol": "f_o",
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Characteristic tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "haz_proof_strength",
+          "description": "Proof strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_o,haz",
+          "symbol_latex": "f_{o,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_tensile_strength",
+          "description": "Tensile strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_u,haz",
+          "symbol_latex": "f_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "haz_shear_strength",
+          "description": "Shear strength in the heat-affected zone.",
+          "unit": "MPa",
+          "symbol": "f_v,haz",
+          "symbol_latex": "f_{v,\\mathrm{haz}}"
+        },
+        {
+          "name": "proof_factor",
+          "description": "Factor on the proof strength in the heat-affected zone.",
+          "unit": "1",
+          "symbol": "ρ_o,haz",
+          "symbol_latex": "\\rho_{o,\\mathrm{haz}}"
+        },
+        {
+          "name": "tensile_factor",
+          "description": "Factor on the tensile strength in the heat-affected zone.",
+          "unit": "1",
+          "symbol": "ρ_u,haz",
+          "symbol_latex": "\\rho_{u,\\mathrm{haz}}"
+        },
+        {
+          "name": "elongation",
+          "description": "Minimum elongation in percent.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the material: 1 for A, 2 for B.",
+          "unit": "1",
+          "symbol": "BC",
+          "symbol_latex": "\\mathrm{BC}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "haz_adjustment",
+          "description": "Factor on the table values for TIG welding and thickness.",
+          "unit": "1",
+          "symbol": "k_haz",
+          "symbol_latex": "k_{\\mathrm{haz}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_o, f_u, f_o,haz, f_u,haz, BC = table 3.2c (alloy, temper, direction, t)",
+          "latex": "f_o, f_u, f_{o,haz}, f_{u,haz}, BC = \\text{table 3.2c (alloy, temper, direction, } t)"
+        },
+        {
+          "text": "f_o,haz = k_haz·f_o,haz (table), f_u,haz = k_haz·f_u,haz (table)",
+          "latex": "f_{o,haz} = k_{haz} f_{o,haz}^{table}, \\quad f_{u,haz} = k_{haz} f_{u,haz}^{table}"
+        },
+        {
+          "text": "ρ_o,haz = f_o,haz/f_o, ρ_u,haz = f_u,haz/f_u",
+          "latex": "\\rho_{o,haz} = \\frac{f_{o,haz}}{f_o}, \\quad \\rho_{u,haz} = \\frac{f_{u,haz}}{f_u}"
+        },
+        {
+          "text": "f_v,haz = f_u,haz/√3",
+          "latex": "f_{v,haz} = \\frac{f_{u,haz}}{\\sqrt{3}}"
+        }
+      ],
+      "assumptions": [
+        "The material meets its European product standard, in the temper named, at normal temperature.",
+        "For 6082 the zone beside a weld loses a further 20 % with TIG welding and a further 20 % above 15 mm (MIG) or 6 mm (TIG). The table names no such reduction for 5754 and 5083."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The table gives no transverse values for 5754 and no hardening exponents."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2, table 3.2c with its notes; 6.1.6.2; 8.6.2(3)",
+          "note": "Strengths of forgings. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1103",
+        "mechanical/A-1104",
+        "mechanical/A-1106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 5,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "EN 1999-1-1 table 3.2c",
+        "6082-T6 forging strength",
+        "aluminium forging characteristic strength Eurocode",
+        "欧标 铝合金锻件 强度",
+        "EN 1999 表3.2c"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1105-en-aluminium-forging-strength",
+      "guidance": "Use this for forged nodes, lugs and fittings in a design to Eurocode 9. Check the stress across the grain with the transverse values, which are lower. If you do not know the grain direction, use the transverse values. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6f093f506a7867a5",
+      "featured_case": "A-1105-P1",
+      "featured_cases": [
+        {
+          "id": "A-1105-P1",
+          "title": "6082-T6 forging, longitudinal",
+          "kind": "published",
+          "source": "EN 1999-1-1:2007 table 3.2c: f_o 260, f_u 310, beside welds 125 and 185 N/mm², class A.",
+          "inputs": {
+            "alloy_temper": "6082-T6",
+            "direction": "longitudinal",
+            "thickness": "12 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "proof_strength": {
+                "value": 260.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 310.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_proof_strength": {
+                "value": 125.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_tensile_strength": {
+                "value": 185.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 106.8098,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_factor": {
+                "value": 0.48076923,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_factor": {
+                "value": 0.59677419,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "buckling_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "haz_adjustment": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1105-H1",
+          "title": "Thick forging, TIG",
+          "kind": "hand_calculation",
+          "source": "EN 1999-1-1:2007 table 3.2c: f_o 260, f_u 310, beside welds 125 and 185 N/mm², class A. Times 0.8 and 0.8: 80 and 118.4 N/mm².",
+          "inputs": {
+            "alloy_temper": "6082-T6",
+            "direction": "longitudinal",
+            "thickness": "40 mm",
+            "welding": "TIG"
+          },
+          "expect": {
+            "warnings": [
+              "haz_reduced"
+            ],
+            "results": {
+              "proof_strength": {
+                "value": 260.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 310.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_proof_strength": {
+                "value": 80.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_tensile_strength": {
+                "value": 118.4,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "haz_shear_strength": {
+                "value": 68.358272,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_factor": {
+                "value": 0.30769231,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "tensile_factor": {
+                "value": 0.38193548,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 6.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "buckling_class": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "haz_adjustment": {
+                "value": 0.64,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1106",
+      "name": "Strength and stress check of aluminium castings (EN 1999-1-1 annex C)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Characteristic and design strength of gravity castings such as EN AC-42100-T6 by alloy, casting process and temper, and the check of the equivalent stress, from table 3.3 and annex C of EN 1999-1-1:2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Casting alloy, EN AC number.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "42100",
+            "42200",
+            "43000",
+            "43300",
+            "44200",
+            "51300"
+          ]
+        },
+        {
+          "name": "process",
+          "description": "Casting process.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "permanent_mould",
+            "sand_cast"
+          ]
+        },
+        {
+          "name": "temper",
+          "description": "Temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "T6",
+            "T64",
+            "F"
+          ]
+        },
+        {
+          "name": "stress_x",
+          "description": "Design normal stress in the first direction, tension positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_x",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "No stress entered: only the strengths are wanted.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_x"
+        },
+        {
+          "name": "stress_y",
+          "description": "Design normal stress in the second direction, tension positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_y",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "No stress entered: only the strengths are wanted.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_y"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Design shear stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "MPa",
+          "default": {
+            "value": 0.0,
+            "reason": "No stress entered: only the strengths are wanted.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "proof_partial",
+          "description": "Partial factor on the proof strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Mo,c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value of annex C for buildings.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Mo},c}"
+        },
+        {
+          "name": "tensile_partial",
+          "description": "Partial factor on the tensile strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Mu,c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Recommended value of annex C for buildings.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Mu},c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_strength",
+          "description": "Characteristic 0.2 % proof strength.",
+          "unit": "MPa",
+          "symbol": "f_oc",
+          "symbol_latex": "f_{\\mathrm{oc}}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Characteristic tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_uc",
+          "symbol_latex": "f_{\\mathrm{uc}}"
+        },
+        {
+          "name": "elongation",
+          "description": "Elongation in percent.",
+          "unit": "1",
+          "symbol": "A_50",
+          "symbol_latex": "A_{\\mathrm{50}}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the casting.",
+          "unit": "MPa",
+          "symbol": "σ_Rd",
+          "symbol_latex": "\\sigma_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "Equivalent design stress.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "utilization",
+          "description": "Equivalent stress over design strength.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "proof_limit",
+          "description": "Limit from the proof strength.",
+          "unit": "MPa",
+          "symbol": "σ_o",
+          "symbol_latex": "\\sigma_o"
+        },
+        {
+          "name": "tensile_limit",
+          "description": "Limit from the tensile strength.",
+          "unit": "MPa",
+          "symbol": "σ_u",
+          "symbol_latex": "\\sigma_u"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_oc, f_uc, A_50 = table 3.3 (alloy, process, temper)",
+          "latex": "f_{oc}, f_{uc}, A_{50} = \\text{table 3.3 (alloy, process, temper)}"
+        },
+        {
+          "text": "σ_o = f_oc/γ_Mo,c, σ_u = f_uc/γ_Mu,c, σ_Rd = min(σ_o, σ_u)",
+          "latex": "\\sigma_o = \\frac{f_{oc}}{\\gamma_{Mo,c}}, \\quad \\sigma_u = \\frac{f_{uc}}{\\gamma_{Mu,c}}, \\quad \\sigma_{Rd} = \\min(\\sigma_o, \\sigma_u)"
+        },
+        {
+          "text": "σ_eq = √(σ_x² + σ_y² − σ_x·σ_y + 3·τ²)",
+          "latex": "\\sigma_{eq} = \\sqrt{\\sigma_x^2 + \\sigma_y^2 - \\sigma_x \\sigma_y + 3 \\tau^2}"
+        },
+        {
+          "text": "η = σ_eq/σ_Rd",
+          "latex": "\\eta = \\frac{\\sigma_{eq}}{\\sigma_{Rd}}"
+        }
+      ],
+      "assumptions": [
+        "Stresses come from a linear elastic analysis, and the part cannot buckle.",
+        "The casting is not bent or welded and has no sharp machined inner corners.",
+        "The foundry proves the strength in every part of the casting, as the standard asks."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The values are 70 % of those for separately cast test bars. Do not compare them with a bar certificate.",
+        "Annex C also sets limits for pores, cracks and test pieces; they are not checked here.",
+        "Pressure die castings are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.3, table 3.3; C.3.4.1, C.3.4.2",
+          "note": "Strengths of castings and stress check. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1104",
+        "mechanical/A-1105",
+        "mechanical/A-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "published": 11,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "EN 1999-1-1 table 3.3 castings",
+        "EN AC-42100 T6 design strength",
+        "cast aluminium design Eurocode 9 annex C",
+        "aluminium casting equivalent stress check",
+        "欧标 铝铸件 强度",
+        "铸造铝合金 设计强度 等效应力",
+        "EN AC-43300 砂型 强度"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1106-en-aluminium-casting-strength",
+      "guidance": "Use this for cast nodes, brackets and shoes in a design to Eurocode 9. Enter the stresses of an elastic analysis at the worst point, or leave them out to get the strengths only. The tensile strength often governs, because its partial factor is 2. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "d9cce58b600e1d91",
+      "featured_case": "A-1106-P1",
+      "featured_cases": [
+        {
+          "id": "A-1106-P1",
+          "title": "EN AC-42100-T6, permanent mould",
+          "kind": "published",
+          "source": "EN 1999-1-1:2007 table 3.3: 147, 203 N/mm², 2.0 %; divided by 1.1 and 2.0.",
+          "inputs": {
+            "alloy": "42100",
+            "process": "permanent_mould",
+            "temper": "T6"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "proof_strength": {
+                "value": 147.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 203.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "design_strength": {
+                "value": 101.5,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "equivalent_stress": {
+                "value": 0.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_limit": {
+                "value": 133.63636,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_limit": {
+                "value": 101.5,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1106-H1",
+          "title": "Bracket with biaxial stress",
+          "kind": "hand_calculation",
+          "source": "60² + 30² + 60·30 + 3·20² = 7500, root 86.603 N/mm². Design strength min(147/1.1, 203/2) = 101.5 N/mm², so 0.85323.",
+          "inputs": {
+            "alloy": "42100",
+            "process": "permanent_mould",
+            "temper": "T6",
+            "stress_x": "60 MPa",
+            "stress_y": "-30 MPa",
+            "shear_stress": "20 MPa"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "proof_strength": {
+                "value": 147.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_strength": {
+                "value": 203.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "design_strength": {
+                "value": 101.5,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "equivalent_stress": {
+                "value": 86.60254,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "utilization": {
+                "value": 0.853227,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_limit": {
+                "value": 133.63636,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_limit": {
+                "value": 101.5,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1107",
+      "name": "Minimum strengths of aluminum products (US specification, 1967)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Minimum tensile, compressive, shear and bearing strengths and the modulus of aluminum sheet, plate, extrusions, bar, tube and pipe by alloy, temper and thickness, from table 3.3.1a of the US specification of 1967. An old edition, for reference only.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1100",
+            "2014",
+            "Alclad_2014",
+            "3003",
+            "Alclad_3003",
+            "3004",
+            "Alclad_3004",
+            "3005",
+            "5005",
+            "5050",
+            "5052",
+            "5083",
+            "5086",
+            "5454",
+            "5456",
+            "6061",
+            "6063"
+          ]
+        },
+        {
+          "name": "temper",
+          "description": "Temper.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "H12",
+            "H14",
+            "T6",
+            "T651",
+            "T6510",
+            "T6511",
+            "H16",
+            "H18",
+            "H32",
+            "H34",
+            "H36",
+            "H131",
+            "H241",
+            "H341",
+            "H151",
+            "H261",
+            "H361",
+            "H25",
+            "H111",
+            "H321",
+            "H323",
+            "H343",
+            "H112",
+            "T5"
+          ]
+        },
+        {
+          "name": "product",
+          "description": "Kind of product.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sheet",
+            "plate",
+            "rolled_rod_bar",
+            "drawn_tube",
+            "extrusion",
+            "pipe"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the metal; for rod and bar the diameter or thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tensile_ultimate",
+          "description": "Tensile strength.",
+          "unit": "MPa",
+          "symbol": "F_tu",
+          "symbol_latex": "F_{\\mathrm{tu}}"
+        },
+        {
+          "name": "tensile_yield",
+          "description": "Tensile yield strength.",
+          "unit": "MPa",
+          "symbol": "F_ty",
+          "symbol_latex": "F_{\\mathrm{ty}}"
+        },
+        {
+          "name": "compressive_yield",
+          "description": "Compressive yield strength.",
+          "unit": "MPa",
+          "symbol": "F_cy",
+          "symbol_latex": "F_{\\mathrm{cy}}"
+        },
+        {
+          "name": "shear_ultimate",
+          "description": "Shear strength.",
+          "unit": "MPa",
+          "symbol": "F_su",
+          "symbol_latex": "F_{\\mathrm{su}}"
+        },
+        {
+          "name": "shear_yield",
+          "description": "Shear yield strength.",
+          "unit": "MPa",
+          "symbol": "F_sy",
+          "symbol_latex": "F_{\\mathrm{sy}}"
+        },
+        {
+          "name": "bearing_ultimate",
+          "description": "Bearing strength.",
+          "unit": "MPa",
+          "symbol": "F_bu",
+          "symbol_latex": "F_{\\mathrm{bu}}"
+        },
+        {
+          "name": "bearing_yield",
+          "description": "Bearing yield strength.",
+          "unit": "MPa",
+          "symbol": "F_by",
+          "symbol_latex": "F_{\\mathrm{by}}"
+        },
+        {
+          "name": "modulus",
+          "description": "Compressive modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "deflection_modulus",
+          "description": "Average modulus for deflections.",
+          "unit": "MPa",
+          "symbol": "E_d",
+          "symbol_latex": "E_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_ratio",
+          "description": "Tensile yield strength over tensile strength.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_tu, F_ty, F_cy, F_su, F_sy, F_bu, F_by, E = table 3.3.1a (alloy, temper, product, t)",
+          "latex": "F_{tu}, F_{ty}, F_{cy}, F_{su}, F_{sy}, F_{bu}, F_{by}, E = \\text{table 3.3.1a}"
+        },
+        {
+          "text": "E_d = E − 100 ksi",
+          "latex": "E_d = E - 100 \\text{ ksi}"
+        },
+        {
+          "text": "r = F_ty/F_tu",
+          "latex": "r = \\frac{F_{ty}}{F_{tu}}"
+        }
+      ],
+      "assumptions": [
+        "The metal is not softened by welding within 1 inch (25.4 mm) of the point checked.",
+        "A thickness between two printed ranges belongs to the thicker range."
+      ],
+      "limitations": [
+        "Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.",
+        "Tensile values are specified minimums, the others expected minimums of 1967. Newer standards differ, and some tempers of the table have other names today.",
+        "The tensile values of Alclad 3004-H14 and H16 and the yield strength of Alclad 3003-H18 are expected, not specified, minimums.",
+        "For 3003-H12 drawn tube the table prints a compressive yield strength of 10 ksi, but the buckling constants of table 3.3.1b rest on 11 ksi. The printed 10 ksi is returned.",
+        "Strengths beside welds are not given."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "Table 3.3.1a with its notes",
+          "note": "Minimum mechanical properties of aluminum alloys. Method cited; text not reproduced. Read from the public copy of the second printing (1968) at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1006",
+        "mechanical/A-1205",
+        "mechanical/A-3201",
+        "mechanical/A-6201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 3,
+          "published": 14,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "6061-T6 minimum mechanical properties Aluminum Association",
+        "aluminum alloy Ftu Fty Fcy Fsu table",
+        "6063-T5 yield strength ksi extrusion",
+        "5083-H321 plate strength ksi",
+        "bearing strength aluminum alloy Fbu Fby",
+        "美标 铝合金 最低强度 表",
+        "6061-T6 美标 屈服强度 抗拉强度",
+        "美国铝业协会 1967 材料强度"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1107-us-aluminium-minimum-strength",
+      "guidance": "Use this to follow or check an old American design: it gives the strengths that the formulas of the 1967 specification ask for. For new work take the strengths of the current Aluminum Design Manual. Bearing and shear strengths go into the fastener check A-6201. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3e9c0dc04ba3a3c8",
+      "featured_case": "A-1107-P1",
+      "featured_cases": [
+        {
+          "id": "A-1107-P1",
+          "title": "6061-T6 extrusion, 0.25 in",
+          "kind": "published",
+          "source": "Specification of 1967, table 3.3.1a: 38, 35, 35, 24, 20, 80, 56, 10100 ksi; 1 ksi = 6.894757 MPa. Average modulus 10000 ksi.",
+          "inputs": {
+            "alloy": "6061",
+            "temper": "T6",
+            "product": "extrusion",
+            "thickness": "6.35 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "tensile_ultimate": {
+                "value": 262.00078,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tensile_yield": {
+                "value": 241.31651,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "compressive_yield": {
+                "value": 241.31651,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_ultimate": {
+                "value": 165.47418,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_yield": {
+                "value": 137.89515,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bearing_ultimate": {
+                "value": 551.58058,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bearing_yield": {
+                "value": 386.10641,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "modulus": {
+                "value": 69637.049,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "deflection_modulus": {
+                "value": 68947.573,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "yield_ratio": {
+                "value": 0.92105263,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-1109",
+      "name": "Strengths and permissible stresses of Indian aluminium alloys (IS 8147)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Minimum strengths, modulus and density of 64430, 65032, 63400, 54300 and four secondary alloys by condition, form and thickness, with the permissible stresses in tension, compression, bending, shear and bearing, from IS 8147:1976.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy by its Indian number.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "64430",
+            "65032",
+            "63400",
+            "54300",
+            "24345",
+            "31000",
+            "52000",
+            "53000"
+          ]
+        },
+        {
+          "name": "condition",
+          "description": "Condition (temper).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "WP",
+            "P",
+            "M",
+            "O",
+            "W",
+            "H4",
+            "H1"
+          ]
+        },
+        {
+          "name": "form",
+          "description": "Form of the product. Take hollow_extrusion for round tube and hollow sections.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "extrusion",
+            "hollow_extrusion",
+            "sheet",
+            "plate",
+            "drawn_tube",
+            "clad_sheet",
+            "clad_plate"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "proof_tension",
+          "description": "0.2 % proof stress in tension.",
+          "unit": "MPa",
+          "symbol": "f_2t",
+          "symbol_latex": "f_{\\mathrm{2t}}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "elongation",
+          "description": "Minimum elongation on 50 mm in percent.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "proof_compression",
+          "description": "0.2 % proof stress in compression.",
+          "unit": "MPa",
+          "symbol": "f_2c",
+          "symbol_latex": "f_{\\mathrm{2c}}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Bearing strength.",
+          "unit": "MPa",
+          "symbol": "f_b",
+          "symbol_latex": "f_b"
+        },
+        {
+          "name": "modulus",
+          "description": "Modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "density",
+          "description": "Density.",
+          "unit": "kg/m**3",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "axial_tension",
+          "description": "Permissible stress in axial tension.",
+          "unit": "MPa",
+          "symbol": "p_t",
+          "symbol_latex": "p_t"
+        },
+        {
+          "name": "axial_compression",
+          "description": "Permissible stress in axial compression without buckling.",
+          "unit": "MPa",
+          "symbol": "p_c",
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "bending_tension",
+          "description": "Permissible stress in bending, tension side.",
+          "unit": "MPa",
+          "symbol": "p_bt",
+          "symbol_latex": "p_{\\mathrm{bt}}"
+        },
+        {
+          "name": "bending_compression",
+          "description": "Permissible stress in bending, compression side.",
+          "unit": "MPa",
+          "symbol": "p_bc",
+          "symbol_latex": "p_{\\mathrm{bc}}"
+        },
+        {
+          "name": "shear",
+          "description": "Permissible shear stress.",
+          "unit": "MPa",
+          "symbol": "p_q",
+          "symbol_latex": "p_{q}"
+        },
+        {
+          "name": "bearing",
+          "description": "Permissible bearing stress in single shear.",
+          "unit": "MPa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "buckling_limit",
+          "description": "Slenderness where the hyperbola of the buckling curve starts.",
+          "unit": "1",
+          "symbol": "λ_s",
+          "symbol_latex": "λ_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rigidity_modulus",
+          "description": "Modulus of rigidity.",
+          "unit": "MPa",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_2t, f_u, A, f_2c, f_b, E, ρ = table 1 or 24 (alloy, condition, form, t)",
+          "latex": "f_{2t}, f_u, A, f_{2c}, f_b, E, \\rho = \\text{table 1 or 24}"
+        },
+        {
+          "text": "p_t, p_c, p_bt, p_bc, p_q, p_b, λ_s = table 4 or 25 (alloy, condition, form, t)",
+          "latex": "p_t, p_c, p_{bt}, p_{bc}, p_q, p_b, \\lambda_s = \\text{table 4 or 25}"
+        },
+        {
+          "text": "G = 0.38·E",
+          "latex": "G = 0.38 E"
+        }
+      ],
+      "assumptions": [
+        "The permissible stresses hold for working loads and only where buckling does not govern.",
+        "The metal is not softened by welding."
+      ],
+      "limitations": [
+        "Follows IS 8147:1976 (reaffirmed in 2021), a code with permissible stresses for working loads. Do not mix its values with the partial factors of limit state codes.",
+        "The strengths of the products are those of 1976. Check them against the current product standards.",
+        "The elongation is the smallest value where the table prints a range.",
+        "For fatigue and for metal beside welds the code has lower values (A-1207, A-7106)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 8147:1976, Code of practice for use of aluminium alloys in structures",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "section": "4.3, 7.4 and appendix C; tables 1, 4, 24 and 25",
+          "note": "Properties and permissible stresses of alloys. Method cited; text not reproduced. Read from the public copy at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1113",
+        "mechanical/A-1007",
+        "mechanical/A-2401",
+        "mechanical/A-1207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 1,
+          "published": 9,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "IS 8147 table 4 permissible stress",
+        "64430 WP permissible stress",
+        "63400 WP allowable stress aluminium India",
+        "IS 8147 table 1 principal alloys",
+        "H30 WP aluminium proof stress",
+        "印标 铝合金 许用应力 表",
+        "IS 8147 64430 强度",
+        "印度 铝合金 63400 许用应力"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1109-is-aluminium-permissible-stress",
+      "guidance": "Use this at the start of a check to the Indian code: it gives the permissible stresses of the alloy and the strengths behind them. They hold where nothing buckles; for struts and beams go on with the buckling checks. For an alloy the code does not list, use A-1113. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "b9376db28645414f",
+      "featured_case": "A-1109-P1",
+      "featured_cases": [
+        {
+          "id": "A-1109-P1",
+          "title": "64430-WP extrusion, 5 mm",
+          "kind": "published",
+          "source": "IS 8147:1976 tables 1 and 4: 255, 295, 7, 255, 618, 68900, 2710, 139, 139, 154, 154, 83, 222, 61; G = 0.38·E.",
+          "inputs": {
+            "alloy": "64430",
+            "condition": "WP",
+            "form": "extrusion",
+            "thickness": "5 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "proof_tension": {
+                "value": 255.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "ultimate_strength": {
+                "value": 295.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "elongation": {
+                "value": 7.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "proof_compression": {
+                "value": 255.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bearing_strength": {
+                "value": 618.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "modulus": {
+                "value": 68900.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "density": {
+                "value": 2710.0,
+                "unit": "kg/m**3",
+                "rel_tol": 1e-06
+              },
+              "axial_tension": {
+                "value": 139.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "axial_compression": {
+                "value": 139.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bending_tension": {
+                "value": 154.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bending_compression": {
+                "value": 154.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear": {
+                "value": 83.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bearing": {
+                "value": 222.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "buckling_limit": {
+                "value": 61.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "rigidity_modulus": {
+                "value": 26182.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-1109-H1",
+          "title": "Permissible stresses worked out from the strengths",
+          "kind": "hand_calculation",
+          "source": "IS 8147:1976 appendix F: 0.44·255 + 0.09·295 = 138.75; 0.44·255 + 0.14·295 = 153.5; 0.6·138.75 = 83.25; √(340000/(0.44·255 − 0.02·295 − 15)) = 60.8.",
+          "inputs": {
+            "alloy": "64430",
+            "condition": "WP",
+            "form": "extrusion",
+            "thickness": "6 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "axial_tension": {
+                "value": 138.75,
+                "unit": "MPa",
+                "rel_tol": 0.005
+              },
+              "bending_tension": {
+                "value": 153.5,
+                "unit": "MPa",
+                "rel_tol": 0.005
+              },
+              "shear": {
+                "value": 83.25,
+                "unit": "MPa",
+                "rel_tol": 0.005
+              },
+              "buckling_limit": {
+                "value": 60.8,
+                "unit": "1",
+                "rel_tol": 0.005
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-6003",
+      "name": "Design strength of bolts and rivets in aluminium joints (GB 50429)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design strength in tension, shear and bearing for aluminium, stainless and steel bolts and aluminium rivets in aluminium members, and the plate thickness at which bearing equals single shear, from GB 50429-2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "fastener",
+          "description": "Bolt or rivet by material or property class.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bolt_2B11",
+            "bolt_2A90",
+            "bolt_A2-50",
+            "bolt_A4-50",
+            "bolt_A2-70",
+            "bolt_A4-70",
+            "bolt_steel_4.6",
+            "bolt_steel_4.8",
+            "rivet_5B05-HX8",
+            "rivet_2A01-T4",
+            "rivet_2A10-T4"
+          ]
+        },
+        {
+          "name": "member",
+          "description": "Alloy and temper of the connected member.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6061-T4",
+            "6061-T6",
+            "6063-T5",
+            "6063-T6",
+            "6063A-T5",
+            "6063A-T6",
+            "5083-O",
+            "5083-F",
+            "5083-H112"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tension_strength",
+          "description": "Bolt in tension; not given for rivets.",
+          "unit": "MPa",
+          "symbol": "f_t",
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Bolt or rivet in shear.",
+          "unit": "MPa",
+          "symbol": "f_vb",
+          "symbol_latex": "f_{\\mathrm{vb}}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Member in bearing at the hole.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "balance_ratio",
+          "description": "Plate thickness over fastener diameter at which bearing equals single shear on the full shank.",
+          "unit": "1",
+          "symbol": "t/d",
+          "symbol_latex": "\\mathrm{t/d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_t, f_vb = table 4.3.5-1 or 4.3.5-2 (fastener)",
+          "latex": "f_t, f_{vb} = \\text{table 4.3.5-1 or 4.3.5-2 (fastener)}"
+        },
+        {
+          "text": "f_c = table 4.3.5-1 or 4.3.5-2 (alloy, temper)",
+          "latex": "f_c = \\text{table 4.3.5-1 or 4.3.5-2 (alloy, temper)}"
+        },
+        {
+          "text": "t/d = π·f_vb/(4·f_c)",
+          "latex": "\\frac{t}{d} = \\frac{\\pi f_{vb}}{4 f_c}"
+        }
+      ],
+      "assumptions": [
+        "Hole spacing and edge distances meet the code; the bearing values rest on the smallest ones.",
+        "The tension value already allows for prying as the code does."
+      ],
+      "limitations": [
+        "GB 50429-2007 is the first edition of the code. Check whether a newer edition applies to your project.",
+        "High-strength friction bolts have other rules (A-6004).",
+        "The code allows aluminium rivets in shear only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50429-2007, Code for design of aluminium structures (铝合金结构设计规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "4.3.5; tables 4.3.5-1 and 4.3.5-2",
+          "note": "Design strengths of bolts and rivets. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-6001",
+        "mechanical/A-6002",
+        "mechanical/A-1101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 7,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "GB 50429 bolt design strength",
+        "A2-70 bolt aluminium structure strength China",
+        "aluminium rivet shear strength GB 50429",
+        "bearing strength 6061-T6 bolt",
+        "铝合金结构 螺栓 强度设计值",
+        "不锈钢螺栓 A2-70 强度设计值",
+        "铝合金铆钉 抗剪强度设计值",
+        "铝合金 孔壁承压 强度设计值"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6003-gb-aluminium-fastener-strength",
+      "guidance": "Use this to get the strengths for a bolted or riveted joint to the Chinese aluminium code, then size the joint in A-6001. The thickness ratio tells you which side governs: plates thinner than this share of the bolt diameter fail in bearing first. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c4a7329b65f22561",
+      "featured_case": "A-6003-P1",
+      "featured_cases": [
+        {
+          "id": "A-6003-P1",
+          "title": "bolt A2-70 in 6061-T6",
+          "kind": "published",
+          "source": "GB 50429-2007 table 4.3.5-1: tension 280, shear 265, bearing 305 N/mm².",
+          "inputs": {
+            "fastener": "bolt_A2-70",
+            "member": "6061-T6"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "tension_strength": {
+                "value": 280.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_strength": {
+                "value": 265.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bearing_strength": {
+                "value": 305.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-6003-H1",
+          "title": "Thickness where bearing equals shear",
+          "kind": "hand_calculation",
+          "source": "A 12 mm bolt A2-70 in single shear: 265·π/4·12² = 29971 N. In 6061-T6 the same force needs 29971/(305·12) = 8.1888 mm, which is 0.6824 of the diameter.",
+          "inputs": {
+            "fastener": "bolt_A2-70",
+            "member": "6061-T6"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "balance_ratio": {
+                "value": 0.68239513,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-6404",
+      "name": "Weld metal strength for aluminium by alloy and filler (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Characteristic strength of the weld metal for an aluminium alloy, or a joint of two alloys, with filler 5356, 4043A and similar wires, and the design stresses of butt welds, from table 8.8 of EN 1999-1-1:2007.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy",
+          "description": "Alloy of the joined parts, EN AW number.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3103",
+            "5052",
+            "5083",
+            "5454",
+            "6060",
+            "6005A",
+            "6061",
+            "6082",
+            "7020",
+            "8011A",
+            "5754",
+            "5049",
+            "6063",
+            "3005",
+            "5005",
+            "6106",
+            "3004"
+          ]
+        },
+        {
+          "name": "filler",
+          "description": "Filler wire.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "5356",
+            "5056",
+            "5356A",
+            "5556A",
+            "5556B",
+            "5183",
+            "5183A",
+            "4043A",
+            "4047A",
+            "3103"
+          ]
+        },
+        {
+          "name": "second_alloy",
+          "description": "Alloy of the other part, if it differs.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "same",
+            "3103",
+            "5052",
+            "5083",
+            "5454",
+            "6060",
+            "6005A",
+            "6061",
+            "6082",
+            "7020",
+            "8011A",
+            "5754",
+            "5049",
+            "6063",
+            "3005",
+            "5005",
+            "6106",
+            "3004"
+          ],
+          "default": {
+            "value": "same",
+            "reason": "Most joints connect parts of one alloy."
+          }
+        },
+        {
+          "name": "weld_partial",
+          "description": "Partial factor for welds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Mw",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of the standard.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{Mw}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "weld_strength",
+          "description": "Characteristic strength of the weld metal.",
+          "unit": "MPa",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "normal_design",
+          "description": "Design stress across a butt weld.",
+          "unit": "MPa",
+          "symbol": "σ_w,Rd",
+          "symbol_latex": "\\sigma_{w,\\mathrm{Rd}}"
+        },
+        {
+          "name": "shear_design",
+          "description": "Design shear stress along a butt weld.",
+          "unit": "MPa",
+          "symbol": "τ_w,Rd",
+          "symbol_latex": "\\tau_{w,\\mathrm{Rd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "first_strength",
+          "description": "Weld metal strength for the first alloy.",
+          "unit": "MPa",
+          "symbol": "f_w1",
+          "symbol_latex": "f_{\\mathrm{w1}}"
+        },
+        {
+          "name": "second_strength",
+          "description": "Weld metal strength for the second alloy.",
+          "unit": "MPa",
+          "symbol": "f_w2",
+          "symbol_latex": "f_{\\mathrm{w2}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_w1, f_w2 = table 8.8 (alloy, filler)",
+          "latex": "f_{w1}, f_{w2} = \\text{table 8.8 (alloy, filler)}"
+        },
+        {
+          "text": "f_w = min(f_w1, f_w2)",
+          "latex": "f_w = \\min(f_{w1}, f_{w2})"
+        },
+        {
+          "text": "σ_w,Rd = f_w/γ_Mw, τ_w,Rd = f_w/(√3·γ_Mw)",
+          "latex": "\\sigma_{w,Rd} = \\frac{f_w}{\\gamma_{Mw}}, \\quad \\tau_{w,Rd} = \\frac{f_w}{\\sqrt{3}\\, \\gamma_{Mw}}"
+        }
+      ],
+      "assumptions": [
+        "The pair of alloy and filler is allowed by table 3.6 of the standard."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The table does not say which filler resists cracks or corrosion best; see 3.3.4 of the standard.",
+        "The zone beside the weld is often weaker than the weld. Check it as well (A-1103, A-1104, A-6407)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "8.6.3.1, table 8.8 with its notes; 8.6.3.2.3; table 8.1",
+          "note": "Strength of weld metal. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-6405",
+        "mechanical/A-6406",
+        "mechanical/A-6407",
+        "mechanical/A-1104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 11,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "EN 1999-1-1 table 8.8",
+        "weld metal strength fw aluminium",
+        "5356 or 4043A filler strength 6082",
+        "aluminium filler metal strength Eurocode 9",
+        "欧标 铝合金 焊缝金属强度",
+        "5356 4043A 焊丝 强度 欧标",
+        "EN 1999 表8.8"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6404-en-aluminium-weld-metal",
+      "guidance": "Use this before you size a butt or fillet weld to Eurocode 9 in A-6405 or A-6406. For two alloys the weaker weld metal counts. Compare 5356 with 4043A: the first gives more strength, while the choice may rest on cracking, corrosion or colour after anodizing. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3ba315c9eba4fb56",
+      "featured_case": "A-6404-P1",
+      "featured_cases": [
+        {
+          "id": "A-6404-P1",
+          "title": "6082 with 5356",
+          "kind": "published",
+          "source": "EN 1999-1-1:2007 table 8.8: 210 N/mm²; 210/1.25 = 168, divided by √3 96.9948.",
+          "inputs": {
+            "alloy": "6082",
+            "filler": "5356"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "weld_strength": {
+                "value": 210.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "normal_design": {
+                "value": 168.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_design": {
+                "value": 96.994845,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "first_strength": {
+                "value": 210.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "second_strength": {
+                "value": 210.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-6404-H1",
+          "title": "Joint of two alloys: the weaker one counts",
+          "kind": "hand_calculation",
+          "source": "EN 1999-1-1:2007 table 8.8: 210 and 160 N/mm²; 160/1.25 = 128, divided by √3 73.9008.",
+          "inputs": {
+            "alloy": "6082",
+            "filler": "5356",
+            "second_alloy": "6060"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "weld_strength": {
+                "value": 160.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "normal_design": {
+                "value": 128.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_design": {
+                "value": 73.900834,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "first_strength": {
+                "value": 210.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "second_strength": {
+                "value": 160.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/A-9404",
+      "name": "Design strength of aluminium profiles in glass curtain walls (JGJ 102)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Design strength in tension, compression, shear and local bearing of 6061, 6063 and 6063A profiles for curtain wall mullions and transoms, from table 5.2.2 of JGJ 102-2003.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "alloy_temper",
+          "description": "Alloy and temper of the profile.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6061-T4",
+            "6061-T6",
+            "6063-T5",
+            "6063-T6",
+            "6063A-T5",
+            "6063A-T6"
+          ]
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the profile.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_strength",
+          "description": "Design strength in tension and compression.",
+          "unit": "MPa",
+          "symbol": "f_a",
+          "symbol_latex": "f_a"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design strength in shear.",
+          "unit": "MPa",
+          "symbol": "f_av",
+          "symbol_latex": "f_{\\mathrm{av}}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Design strength in local bearing.",
+          "unit": "MPa",
+          "symbol": "f_ab",
+          "symbol_latex": "f_{\\mathrm{ab}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "proof_strength",
+          "description": "Proof strength that belongs to it.",
+          "unit": "MPa",
+          "symbol": "f_ak",
+          "symbol_latex": "f_{\\mathrm{ak}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_a, f_av, f_ab = table 5.2.2 (alloy, temper, t)",
+          "latex": "f_a, f_{av}, f_{ab} = \\text{table 5.2.2 (alloy, temper, } t)"
+        },
+        {
+          "text": "f_ak = 1.286·f_a",
+          "latex": "f_{ak} = 1.286 f_a"
+        }
+      ],
+      "assumptions": [
+        "The profile meets the Chinese standard for architectural profiles, GB 5237.",
+        "Loads are combined by the same specification, with 1.4 on the wind load."
+      ],
+      "limitations": [
+        "These values are 5 to 8 % below those of GB 50429 (A-1101). Do not mix the two in one check.",
+        "JGJ 102-2003 is an older edition. Check which specification applies to your project.",
+        "Strengths beside welds are not given."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 102-2003, Technical code for glass curtain wall engineering (玻璃幕墙工程技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.2.2 with comments; table 5.2.2",
+          "note": "Design strengths of aluminium profiles. Method cited; text not reproduced. Read from a public online copy with the formula images on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1101",
+        "mechanical/A-9401",
+        "mechanical/A-9405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 7,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "JGJ 102 aluminium design strength",
+        "curtain wall mullion 6063-T5 design strength",
+        "6063-T6 curtain wall strength China",
+        "幕墙 铝型材 强度设计值",
+        "JGJ 102 表5.2.2",
+        "玻璃幕墙 6063-T5 强度设计值",
+        "幕墙立柱 铝合金 强度设计值"
+      ],
+      "group": "aluminium-facades",
+      "slug": "a-9404-curtain-wall-aluminium-strength",
+      "guidance": "Use this for the profiles of a glass curtain wall designed to JGJ 102, then check the mullion in A-9401. The values are lower than those of the general aluminium code, because the specification keeps a total safety factor of 1.8. It is part of the hosted service.",
+      "updated": "2026-12-24T03:38:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0d3fe264858e7ccd",
+      "featured_case": "A-9404-P1",
+      "featured_cases": [
+        {
+          "id": "A-9404-P1",
+          "title": "6063-T5, 3 mm",
+          "kind": "published",
+          "source": "JGJ 102-2003 table 5.2.2: 85.5, 49.6, 120 N/mm²; 1.286·85.5 = 109.953.",
+          "inputs": {
+            "alloy_temper": "6063-T5",
+            "wall_thickness": "3 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_strength": {
+                "value": 85.5,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shear_strength": {
+                "value": 49.6,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "bearing_strength": {
+                "value": 120.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "proof_strength": {
+                "value": 109.953,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "A-9404-H1",
+          "title": "Design strength from the proof strength",
+          "kind": "hand_calculation",
+          "source": "GB 5237 proof strength 180 N/mm² of 6063-T6 (180 in the comments of GB 50429, table A-2) over 1.286 = 139.97, printed 140.0.",
+          "inputs": {
+            "alloy_temper": "6063-T6",
+            "wall_thickness": "3 mm"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_strength": {
+                "value": 139.9689,
+                "unit": "MPa",
+                "rel_tol": 0.001
+              },
+              "proof_strength": {
+                "value": 180.0,
+                "unit": "MPa",
+                "rel_tol": 0.001
+              }
+            }
+          }
+        }
+      ]
     }
   ]
 }

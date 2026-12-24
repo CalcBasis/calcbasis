@@ -252,6 +252,17 @@ def test_schema_2_fields_for_the_website():
 def test_published_slugs_never_change():
     """A slug is a public URL. Add new ones here; never edit or remove a line."""
     frozen = {
+        "mechanical/A-1101": "a-1101-gb-aluminium-design-strength",
+        "mechanical/A-1102": "a-1102-gb-aluminium-minimum-strength",
+        "mechanical/A-1103": "a-1103-en-aluminium-plate-strength",
+        "mechanical/A-1104": "a-1104-en-aluminium-extrusion-strength",
+        "mechanical/A-1105": "a-1105-en-aluminium-forging-strength",
+        "mechanical/A-1106": "a-1106-en-aluminium-casting-strength",
+        "mechanical/A-1107": "a-1107-us-aluminium-minimum-strength",
+        "mechanical/A-1109": "a-1109-is-aluminium-permissible-stress",
+        "mechanical/A-6003": "a-6003-gb-aluminium-fastener-strength",
+        "mechanical/A-6404": "a-6404-en-aluminium-weld-metal",
+        "mechanical/A-9404": "a-9404-curtain-wall-aluminium-strength",
         "mechanical/A-1001": "a-1001-gb-design-strength",
         "mechanical/A-1002": "a-1002-gb-deflection-limits",
         "mechanical/A-1003": "a-1003-gb-slenderness-limits",

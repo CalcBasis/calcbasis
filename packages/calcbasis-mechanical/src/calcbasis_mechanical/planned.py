@@ -5643,6 +5643,138 @@ _PLANNED = (
         keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
         related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
+    PlannedCalculation(
+        id="mechanical/A-1101",
+        name="Design strength of aluminium alloys, heat-affected zones and welds (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength in tension, compression, bending and shear of 6061, 6063, 6063A, 5083, 3003 and 3004 aluminium, of the heat-affected zone beside welds and of the welds themselves, from GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 tables 4.3.4 and 4.3.6",),
+        keywords=("GB 50429 design strength table", "6061-T6 design strength Chinese code", "6063-T5 design strength China", "aluminium weld design strength GB 50429", "铝合金 强度设计值 表", "6061-T6 强度设计值", "6063-T5 强度设计值", "铝合金 热影响区 强度设计值", "铝合金 焊缝 强度设计值",),
+        related=("mechanical/A-1102", "mechanical/A-6003", "mechanical/A-1001", "mechanical/A-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1102",
+        name="Minimum proof and tensile strength of structural aluminium products (GB 50429 appendix A)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum 0.2 % proof strength, tensile strength and elongation of Chinese aluminium plate, strip, bar, tube and profiles by alloy, temper and size, with the design strengths that follow, from appendix A of GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 appendix A",),
+        keywords=("GB 50429 appendix A", "6061-T6 proof strength extrusion China", "6063-T6 minimum tensile strength", "3004 H34 sheet strength", "characteristic strength aluminium Chinese code", "铝合金 强度标准值 附录A", "铝合金 名义屈服强度 f0.2", "铝合金板 力学性能 标准值", "铝合金型材 抗拉强度 标准值",),
+        related=("mechanical/A-1101", "mechanical/A-1001", "mechanical/A-1201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1103",
+        name="Strength of aluminium sheet and plate with heat-affected zone (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof and tensile strength of aluminium sheet, strip and plate by alloy, temper and thickness, with the strengths beside a weld, the buckling class and the hardening exponent, from table 3.2a of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.2a",),
+        keywords=("EN 1999-1-1 table 3.2a", "5083-H22 plate strength Eurocode 9", "6082-T6 plate proof strength HAZ", "aluminium sheet characteristic strength Eurocode", "buckling class aluminium plate", "欧标 铝板 强度 热影响区", "欧标 铝合金 屈曲类别 板材", "EN 1999 表3.2a",),
+        related=("mechanical/A-1104", "mechanical/A-1203", "mechanical/A-1204", "mechanical/A-6404",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1104",
+        name="Strength of aluminium extrusions and drawn tube with heat-affected zone (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof and tensile strength of extruded aluminium profiles, tube, rod and bar and of drawn tube by alloy, temper and thickness, with the strengths beside a weld, the buckling class and the hardening exponent, from table 3.2b of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.2b",),
+        keywords=("EN 1999-1-1 table 3.2b", "6082-T6 extrusion proof strength", "6060-T66 characteristic strength", "6063-T6 fo fu haz Eurocode 9", "EN AW-6005A T6 hollow profile strength", "欧标 铝型材 强度 热影响区", "欧标 6082-T6 屈服强度", "EN 1999 表3.2b",),
+        related=("mechanical/A-1103", "mechanical/A-1203", "mechanical/A-1204", "mechanical/A-6404",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1105",
+        name="Strength of aluminium forgings with heat-affected zone (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Proof and tensile strength of forgings in 5754, 5083 and 6082 along and across the grain, with the strengths beside a weld and the buckling class, from table 3.2c of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.2c",),
+        keywords=("EN 1999-1-1 table 3.2c", "6082-T6 forging strength", "aluminium forging characteristic strength Eurocode", "欧标 铝合金锻件 强度", "EN 1999 表3.2c",),
+        related=("mechanical/A-1103", "mechanical/A-1104", "mechanical/A-1106",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1106",
+        name="Strength and stress check of aluminium castings (EN 1999-1-1 annex C)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Characteristic and design strength of gravity castings such as EN AC-42100-T6 by alloy, casting process and temper, and the check of the equivalent stress, from table 3.3 and annex C of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 3.3 and annex C",),
+        keywords=("EN 1999-1-1 table 3.3 castings", "EN AC-42100 T6 design strength", "cast aluminium design Eurocode 9 annex C", "aluminium casting equivalent stress check", "欧标 铝铸件 强度", "铸造铝合金 设计强度 等效应力", "EN AC-43300 砂型 强度",),
+        related=("mechanical/A-1104", "mechanical/A-1105", "mechanical/A-1004",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1107",
+        name="Minimum strengths of aluminum products (US specification, 1967)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum tensile, compressive, shear and bearing strengths and the modulus of aluminum sheet, plate, extrusions, bar, tube and pipe by alloy, temper and thickness, from table 3.3.1a of the US specification of 1967. An old edition, for reference only."
+        ),
+        methods=("Aluminum Association specification of 1967, table 3.3.1a",),
+        keywords=("6061-T6 minimum mechanical properties Aluminum Association", "aluminum alloy Ftu Fty Fcy Fsu table", "6063-T5 yield strength ksi extrusion", "5083-H321 plate strength ksi", "bearing strength aluminum alloy Fbu Fby", "美标 铝合金 最低强度 表", "6061-T6 美标 屈服强度 抗拉强度", "美国铝业协会 1967 材料强度",),
+        related=("mechanical/A-1006", "mechanical/A-1205", "mechanical/A-3201", "mechanical/A-6201",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-1109",
+        name="Strengths and permissible stresses of Indian aluminium alloys (IS 8147)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Minimum strengths, modulus and density of 64430, 65032, 63400, 54300 and four secondary alloys by condition, form and thickness, with the permissible stresses in tension, compression, bending, shear and bearing, from IS 8147:1976."
+        ),
+        methods=("IS 8147:1976 tables 1, 4, 24 and 25",),
+        keywords=("IS 8147 table 4 permissible stress", "64430 WP permissible stress", "63400 WP allowable stress aluminium India", "IS 8147 table 1 principal alloys", "H30 WP aluminium proof stress", "印标 铝合金 许用应力 表", "IS 8147 64430 强度", "印度 铝合金 63400 许用应力",),
+        related=("mechanical/A-1113", "mechanical/A-1007", "mechanical/A-2401", "mechanical/A-1207",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-6003",
+        name="Design strength of bolts and rivets in aluminium joints (GB 50429)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength in tension, shear and bearing for aluminium, stainless and steel bolts and aluminium rivets in aluminium members, and the plate thickness at which bearing equals single shear, from GB 50429-2007."
+        ),
+        methods=("GB 50429-2007 table 4.3.5",),
+        keywords=("GB 50429 bolt design strength", "A2-70 bolt aluminium structure strength China", "aluminium rivet shear strength GB 50429", "bearing strength 6061-T6 bolt", "铝合金结构 螺栓 强度设计值", "不锈钢螺栓 A2-70 强度设计值", "铝合金铆钉 抗剪强度设计值", "铝合金 孔壁承压 强度设计值",),
+        related=("mechanical/A-6001", "mechanical/A-6002", "mechanical/A-1101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-6404",
+        name="Weld metal strength for aluminium by alloy and filler (EN 1999-1-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Characteristic strength of the weld metal for an aluminium alloy, or a joint of two alloys, with filler 5356, 4043A and similar wires, and the design stresses of butt welds, from table 8.8 of EN 1999-1-1:2007."
+        ),
+        methods=("EN 1999-1-1:2007 table 8.8",),
+        keywords=("EN 1999-1-1 table 8.8", "weld metal strength fw aluminium", "5356 or 4043A filler strength 6082", "aluminium filler metal strength Eurocode 9", "欧标 铝合金 焊缝金属强度", "5356 4043A 焊丝 强度 欧标", "EN 1999 表8.8",),
+        related=("mechanical/A-6405", "mechanical/A-6406", "mechanical/A-6407", "mechanical/A-1104",),
+    ),
+    PlannedCalculation(
+        id="mechanical/A-9404",
+        name="Design strength of aluminium profiles in glass curtain walls (JGJ 102)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Design strength in tension, compression, shear and local bearing of 6061, 6063 and 6063A profiles for curtain wall mullions and transoms, from table 5.2.2 of JGJ 102-2003."
+        ),
+        methods=("JGJ 102-2003 table 5.2.2",),
+        keywords=("JGJ 102 aluminium design strength", "curtain wall mullion 6063-T5 design strength", "6063-T6 curtain wall strength China", "幕墙 铝型材 强度设计值", "JGJ 102 表5.2.2", "玻璃幕墙 6063-T5 强度设计值", "幕墙立柱 铝合金 强度设计值",),
+        related=("mechanical/A-1101", "mechanical/A-9401", "mechanical/A-9405",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
