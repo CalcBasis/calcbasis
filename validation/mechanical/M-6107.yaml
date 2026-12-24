@@ -1,0 +1,331 @@
+calculation: mechanical/M-6107
+cases:
+- id: M-6107-P1
+  title: Grinding spindle, 13 kW, belt 10 PL 1075
+  kind: published
+  source: 'Optibelt, Technical Manual Ribbed Belt Drives, pages 22 to 24: P_B = 20.8 kW, a = 367.65 mm (approximate
+    formula), v = 16.61 m/s, c_3 = 0.86, z = 9.74 (with c_1 = 1.0), T ≈ 75 N, S_a ≈ 1500 N.'
+  inputs:
+    profile: PL
+    power:
+      value: 13
+      unit: kW
+    service_factor:
+      value: 1.6
+      unit: '1'
+    small_diameter:
+      value: 93
+      unit: mm
+    large_diameter:
+      value: 123
+      unit: mm
+    belt_length:
+      value: 1075
+      unit: mm
+    small_pulley_speed:
+      value: 3173
+      unit: rpm
+    rated_power:
+      value: 2.48
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      rib_count:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_power:
+        value: 20.8
+        unit: kW
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 367.65
+        unit: mm
+        rel_tol: 0.001
+      belt_speed:
+        value: 16.61
+        unit: m/s
+        rel_tol: 0.001
+      length_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 0.001
+      rib_count_exact:
+        value: 9.74
+        unit: '1'
+        rel_tol: 0.006
+      static_tension:
+        value: 75.0
+        unit: N
+        rel_tol: 0.005
+      shaft_load:
+        value: 1500.0
+        unit: N
+        rel_tol: 0.005
+      arc_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.004
+      speed_ratio:
+        value: 1.30039012
+        unit: '1'
+        rel_tol: 0.001
+- id: M-6107-H1
+  title: Equal pulleys and a belt of the base length
+  kind: hand_calculation
+  source: 'Both factors are 1: z = 2.6/0.19 = 13.68, so 14. Centre distance (1016 − 60·π)/2.'
+  inputs:
+    profile: PJ
+    power:
+      value: 2
+      unit: kW
+    service_factor:
+      value: 1.3
+      unit: '1'
+    small_diameter:
+      value: 60
+      unit: mm
+    large_diameter:
+      value: 60
+      unit: mm
+    belt_length:
+      value: 1016
+      unit: mm
+    small_pulley_speed:
+      value: 3000
+      unit: rpm
+    rated_power:
+      value: 0.19
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      rib_count:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      arc_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      centre_distance:
+        value: 413.75222
+        unit: mm
+        rel_tol: 1.0e-06
+      span_length:
+        value: 413.75222
+        unit: mm
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 9.81747704
+        unit: m/s
+        rel_tol: 1.0e-06
+      static_tension:
+        value: 10.6095471
+        unit: N
+        rel_tol: 1.0e-06
+      first_tension:
+        value: 13.7924113
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 297.06732
+        unit: N
+        rel_tol: 1.0e-06
+      belt_width:
+        value: 32.76
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6107-H2
+  title: Heavy drive with a large ratio
+  kind: hand_calculation
+  source: Arc of contact from the tangent angle asin((D − d)/(2·a)), arc factor between 133° and 150°.
+  inputs:
+    profile: PM
+    power:
+      value: 80
+      unit: kW
+    service_factor:
+      value: 1.4
+      unit: '1'
+    small_diameter:
+      value: 200
+      unit: mm
+    large_diameter:
+      value: 600
+      unit: mm
+    belt_length:
+      value: 2388
+      unit: mm
+    small_pulley_speed:
+      value: 1450
+      unit: rpm
+    rated_power:
+      value: 9.0
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      rib_count:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      arc_of_contact:
+        value: 135.418245
+        unit: deg
+        rel_tol: 1.0e-06
+      arc_factor:
+        value: 0.954267491
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_factor:
+        value: 0.886592585
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_tension:
+        value: 295.230523
+        unit: N
+        rel_tol: 1.0e-06
+      shaft_load:
+        value: 8195.03946
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-6107-B1
+  title: Smallest pulley at the highest speed
+  kind: boundary
+  source: 13 mm is the smallest PH pulley. At 78 000 rpm the belt runs at 59.6 m/s, just below 60 m/s.
+  inputs:
+    profile: PH
+    power:
+      value: 0.05
+      unit: kW
+    service_factor:
+      value: 1.0
+      unit: '1'
+    small_diameter:
+      value: 13
+      unit: mm
+    large_diameter:
+      value: 13
+      unit: mm
+    belt_length:
+      value: 813
+      unit: mm
+    small_pulley_speed:
+      value: 78000
+      unit: rpm
+    rated_power:
+      value: 0.05
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      rib_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_speed:
+        value: 59.6274286
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-6107-B2
+  title: Pulley below the smallest size and belt wider than the pulley
+  kind: boundary
+  source: 40 mm is below 45 mm; 20 ribs of 3.56 mm are 71 mm wide.
+  inputs:
+    profile: PK
+    power:
+      value: 10
+      unit: kW
+    service_factor:
+      value: 1.0
+      unit: '1'
+    small_diameter:
+      value: 40
+      unit: mm
+    large_diameter:
+      value: 40
+      unit: mm
+    belt_length:
+      value: 1600
+      unit: mm
+    small_pulley_speed:
+      value: 3000
+      unit: rpm
+    rated_power:
+      value: 0.5
+      unit: kW
+  expect:
+    warnings:
+    - small_pulley
+    - wide_belt
+    results:
+      rib_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      belt_width:
+        value: 71.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6107-R1
+  title: Pulleys exchanged
+  kind: reject
+  source: The small pulley is larger than the large one.
+  inputs:
+    profile: PL
+    power:
+      value: 13
+      unit: kW
+    service_factor:
+      value: 1.6
+      unit: '1'
+    small_diameter:
+      value: 123
+      unit: mm
+    large_diameter:
+      value: 93
+      unit: mm
+    belt_length:
+      value: 1075
+      unit: mm
+    small_pulley_speed:
+      value: 3173
+      unit: rpm
+    rated_power:
+      value: 2.48
+      unit: kW
+  expect_error: invalid_value
+- id: M-6107-R2
+  title: Belt too short
+  kind: reject
+  source: The pulleys would touch.
+  inputs:
+    profile: PL
+    power:
+      value: 13
+      unit: kW
+    service_factor:
+      value: 1.6
+      unit: '1'
+    small_diameter:
+      value: 93
+      unit: mm
+    large_diameter:
+      value: 123
+      unit: mm
+    belt_length:
+      value: 500
+      unit: mm
+    small_pulley_speed:
+      value: 3173
+      unit: rpm
+    rated_power:
+      value: 2.48
+      unit: kW
+  expect_error: invalid_value

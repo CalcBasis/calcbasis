@@ -1,0 +1,402 @@
+calculation: mechanical/M-3406
+cases:
+- id: M-3406-P1
+  title: Bush for a 20 mm shaft, greased once
+  kind: published
+  source: 'Rexroth catalog R999000490, worked example: p = 2.5 MPa, pv = 26.2 N/cm²·m/s, permissible 31; Δθ about
+    51 K; clearance 0.096 mm.'
+  inputs:
+    load:
+      value: 1000
+      unit: N
+    bore:
+      value: 20
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    wall:
+      value: 0.8
+      unit: mm
+    speed:
+      value: 100
+      unit: rpm
+    lubrication: greased_once
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 2.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 0.105
+        unit: m/s
+        rel_tol: 0.005
+      pv:
+        value: 0.262
+        unit: MPa*m/s
+        rel_tol: 0.002
+      permissible_pv:
+        value: 0.31
+        unit: MPa*m/s
+        rel_tol: 0.02
+      temperature_rise:
+        value: 51.0
+        unit: delta_degC
+        rel_tol: 0.02
+      assembly_clearance:
+        value: 0.096
+        unit: mm
+        rel_tol: 0.005
+      housing_bore:
+        value: 21.7
+        unit: mm
+        rel_tol: 0.001
+- id: M-3406-P2
+  title: Short bearing of 4 mm, dry
+  kind: published
+  source: 'Rexroth catalog R999000490, table 6, R1320 504 00: 24 N/cm²·m/s; 4 mm long without the flange, wall 0.6
+    mm.'
+  inputs:
+    load:
+      value: 20
+      unit: N
+    bore:
+      value: 4
+      unit: mm
+    length:
+      value: 4
+      unit: mm
+    wall:
+      value: 0.6
+      unit: mm
+    speed:
+      value: 200
+      unit: rpm
+    lubrication: dry
+  expect:
+    no_warnings: true
+    results:
+      permissible_pv:
+        value: 0.24
+        unit: MPa*m/s
+        rel_tol: 0.01
+- id: M-3406-P3
+  title: Bearing with two flanges, 8 mm, grease store
+  kind: published
+  source: 'Rexroth catalog R999000490, table 6, R1320 708 00: 135 N/cm²·m/s; 2 mm long, wall 0.8 mm.'
+  inputs:
+    load:
+      value: 20
+      unit: N
+    bore:
+      value: 8
+      unit: mm
+    length:
+      value: 2
+      unit: mm
+    wall:
+      value: 0.8
+      unit: mm
+    speed:
+      value: 200
+      unit: rpm
+    lubrication: greased_continuously
+  expect:
+    no_warnings: true
+    results:
+      permissible_pv:
+        value: 1.35
+        unit: MPa*m/s
+        rel_tol: 0.01
+- id: M-3406-H1
+  title: Dry bush of 30 mm at 40 °C
+  kind: hand_calculation
+  source: 'v = 0.2356 m/s, Q = 0.35·600·v = 49.5 W, k = 373/2 + 373·8.33/40 = 264.2 W/(m²·K): far too hot.'
+  inputs:
+    load:
+      value: 600
+      unit: N
+    bore:
+      value: 30
+      unit: mm
+    length:
+      value: 40
+      unit: mm
+    wall:
+      value: 2
+      unit: mm
+    speed:
+      value: 150
+      unit: rpm
+    lubrication: dry
+    ambient_temperature:
+      value: 40
+      unit: degC
+  expect:
+    warnings:
+    - bearing_too_hot
+    results:
+      sliding_speed:
+        value: 0.235619449
+        unit: m/s
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 49.4800843
+        unit: W
+        rel_tol: 1.0e-06
+      heat_transfer:
+        value: 264.17725
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 156.082341
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bearing_temperature:
+        value: 196.082341
+        unit: degC
+        rel_tol: 1.0e-06
+      permissible_pv:
+        value: 0.0301916857
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      pv_use:
+        value: 3.90205852
+        unit: '1'
+        rel_tol: 1.0e-06
+      assembly_clearance:
+        value: 0.211954583
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3406-H2
+  title: Bush in water
+  kind: hand_calculation
+  source: No heat balance; h_1 = 3·3·0.02 = 0.18 mm, h_0 = 0.16 mm, D = 40 + 6 + 0.34 mm.
+  inputs:
+    load:
+      value: 8000
+      unit: N
+    bore:
+      value: 40
+      unit: mm
+    length:
+      value: 60
+      unit: mm
+    wall:
+      value: 3
+      unit: mm
+    speed:
+      value: 60
+      unit: rpm
+    lubrication: water
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 3.33333333
+        unit: MPa
+        rel_tol: 1.0e-06
+      friction_result:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 40.212386
+        unit: W
+        rel_tol: 1.0e-06
+      least_clearance:
+        value: 0.16
+        unit: mm
+        rel_tol: 1.0e-06
+      wall_growth:
+        value: 0.18
+        unit: mm
+        rel_tol: 1.0e-06
+      assembly_clearance:
+        value: 0.34
+        unit: mm
+        rel_tol: 1.0e-06
+      housing_bore:
+        value: 46.34
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3406-H3
+  title: Acetal bush with its own data
+  kind: hand_calculation
+  source: 'λ = 0.25 W/(m·K): k = 373·0.25/0.23 + 373·8.33/15.'
+  inputs:
+    load:
+      value: 100
+      unit: N
+    bore:
+      value: 12
+      unit: mm
+    length:
+      value: 15
+      unit: mm
+    wall:
+      value: 1
+      unit: mm
+    speed:
+      value: 300
+      unit: rpm
+    lubrication: dry
+    friction_coefficient:
+      value: 0.2
+      unit: '1'
+    thermal_conductivity:
+      value: 0.25
+      unit: W/(m*K)
+    expansion:
+      value: 110
+      unit: um/(m*K)
+    highest_temperature:
+      value: 100
+      unit: degC
+    permissible_pressure:
+      value: 18
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      heat_transfer:
+        value: 612.574116
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 34.1900686
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      permissible_pv:
+        value: 0.245029646
+        unit: MPa*m/s
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 0.0308641975
+        unit: '1'
+        rel_tol: 1.0e-06
+      wall_growth:
+        value: 0.0202827226
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3406-B1
+  title: Shaft that stands still under the full pressure
+  kind: boundary
+  source: 'F = 25·20·20 N: p at the limit, no heat, clearance for moisture only.'
+  inputs:
+    load:
+      value: 10000
+      unit: N
+    bore:
+      value: 20
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    wall:
+      value: 0.8
+      unit: mm
+    speed:
+      value: 0
+      unit: rpm
+    lubrication: greased_once
+  expect:
+    no_warnings: true
+    results:
+      pressure_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      temperature_rise:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+      bearing_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      assembly_clearance:
+        value: 0.0872
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3406-B2
+  title: Speed at which the bush just reaches 80 °C
+  kind: boundary
+  source: pv = pv_max.
+  inputs:
+    load:
+      value: 1000
+      unit: N
+    bore:
+      value: 20
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    wall:
+      value: 0.8
+      unit: mm
+    speed:
+      value: 118.717714576
+      unit: rpm
+    lubrication: greased_once
+  expect:
+    no_warnings: true
+    results:
+      pv_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      bearing_temperature:
+        value: 80.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-3406-R1
+  title: Surroundings hotter than the plastic allows
+  kind: reject
+  source: The heat could not leave.
+  inputs:
+    load:
+      value: 100
+      unit: N
+    bore:
+      value: 20
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    wall:
+      value: 1
+      unit: mm
+    speed:
+      value: 100
+      unit: rpm
+    lubrication: dry
+    ambient_temperature:
+      value: 90
+      unit: degC
+  expect_error: invalid_value
+- id: M-3406-R2
+  title: Far too much heat
+  kind: reject
+  source: Several hundred degrees by the balance.
+  inputs:
+    load:
+      value: 5000
+      unit: N
+    bore:
+      value: 20
+      unit: mm
+    length:
+      value: 20
+      unit: mm
+    wall:
+      value: 1
+      unit: mm
+    speed:
+      value: 1500
+      unit: rpm
+    lubrication: dry
+  expect_error: out_of_scope

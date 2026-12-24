@@ -1,0 +1,16 @@
+---
+/** Splined shaft that slides in a hub under torque. Slots: d, L, T, Fa, p. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Side view of a splined shaft through a hub in section. The teeth touch over the length of the hub. A torque turns the shaft and a force slides it.">
+  <Defs />
+  <rect x="80.0" y="82.0" width="280.0" height="72.0" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="88.0" y1="92.0" x2="352.0" y2="92.0"  /><line x1="88.0" y1="104.0" x2="352.0" y2="104.0"  /><line x1="88.0" y1="132.0" x2="352.0" y2="132.0"  /><line x1="88.0" y1="144.0" x2="352.0" y2="144.0"  /></g>
+  <rect x="150.0" y="34.0" width="120.0" height="48.0" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" /><rect x="150.0" y="154.0" width="120.0" height="48.0" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <rect x="150" y="82" width="120" height="72" fill="#e6b8a5" fill-opacity="0.55" stroke="#b93a0a" stroke-width="1.6" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="150.0" y1="204.0" x2="150.0" y2="226.0" stroke-dasharray="2 4" /><line x1="270.0" y1="204.0" x2="270.0" y2="226.0" stroke-dasharray="2 4" /><line x1="150.0" y1="218.0" x2="270.0" y2="218.0" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="312.0" y1="84.0" x2="312.0" y2="152.0" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="362.0" y1="118.0" x2="402.0" y2="118.0" marker-end="url(#af)" /><path d="M66 88 A14 34 0 0 0 66 148" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.d} x="320" y="112" /><Sym s={l.L} x="210" y="234" anchor="middle" /></g><g class="sym load halo"><Sym s={l.p} x="210" y="123" anchor="middle" /><Sym s={l.Fa} x="382" y="106" anchor="middle" /><Sym s={l.T} x="38" y="123" anchor="middle" /></g>
+</svg>

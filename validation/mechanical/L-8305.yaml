@@ -3,12 +3,12 @@ cases:
 - id: L-8305-V1
   title: Four storeys with infill in zone IV
   kind: hand_calculation
-  source: T = 0.09 x 14/4 = 0.315 s; Ah = 0.12 x 0.2 x 2.5 = 0.06; V = 0.06 x 3600
+  source: T = 0.09 x 14/4 = 0.315 s; Ah = 0.12 x 0.2 x 2.5 = 0.06; V = 0.06 x 3600; Av = 2/3 x 0.024 x 2.5
   inputs:
     zone: IV
     soil: medium
     response_reduction: 5.0
-    floors: &id001
+    floors:
     - weight:
         value: 1000.0
         unit: kN
@@ -33,17 +33,21 @@ cases:
       height:
         value: 14.0
         unit: m
-    base_dimension: &id002
+    base_dimension:
       value: 16.0
       unit: m
   expect:
     warnings:
-    - edition
+    - dynamic_analysis
     - floor_forces
     results:
       period:
         value: 0.315
         unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 2.5
+        unit: '1'
         rel_tol: 1.0e-06
       horizontal_coefficient:
         value: 0.06
@@ -65,47 +69,91 @@ cases:
         value: 87.8644068
         unit: kN
         rel_tol: 1.0e-06
-      spectral_coefficient:
-        value: 2.5
-        unit: '1'
-        rel_tol: 1.0e-06
       vertical_coefficient:
         value: 0.04
         unit: '1'
         rel_tol: 1.0e-06
 - id: L-8305-V2
-  title: Second floor of the same building
+  title: Second floor of a building in zone II
   kind: hand_calculation
-  source: Q2 = V W h²/ΣWh²; shear of floors 2 to 4
+  source: Height below 15 m in zone II, so the static method is enough; Q2 = V W h²/ΣWh²; shear of floors 2 to 4
   inputs:
-    zone: IV
+    zone: II
     soil: medium
-    response_reduction: 5.0
-    floors: *id001
-    base_dimension: *id002
+    response_reduction: 3.0
+    floors:
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 3.5
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 7.0
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 10.5
+        unit: m
+    - weight:
+        value: 600.0
+        unit: kN
+      height:
+        value: 14.0
+        unit: m
+    base_dimension:
+      value: 16.0
+      unit: m
     floor: 2
   expect:
     warnings:
-    - edition
+    - floor_forces
     results:
+      period:
+        value: 0.315
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-06
       floor_force:
-        value: 36.6101695
+        value: 25.4237288
         unit: kN
         rel_tol: 1.0e-06
       floor_shear:
-        value: 206.847458
+        value: 143.644068
         unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0277777778
+        unit: '1'
         rel_tol: 1.0e-06
 - id: L-8305-V3
   title: Hospital with concrete frames on soft soil
   kind: hand_calculation
-  source: T = 0.075 x 40^0.75 = 1.193 s; Sa/g = 1.67/T
+  source: T = 0.075 x 40^0.75 = 1.193 s; Sa/g = 1.67/T; I = 1.5
   inputs:
     zone: V
     soil: soft
     response_reduction: 5.0
-    importance_factor: 1.5
-    frame: rc_moment_frame
     floors:
     - weight:
         value: 20000.0
@@ -113,9 +161,11 @@ cases:
       height:
         value: 40.0
         unit: m
+    importance_factor: 1.5
+    frame: rc_moment_frame
   expect:
     warnings:
-    - edition
+    - dynamic_analysis
     results:
       period:
         value: 1.19290609
@@ -133,20 +183,30 @@ cases:
         value: 1511.93796
         unit: kN
         rel_tol: 1.0e-06
+      seismic_weight:
+        value: 20000.0
+        unit: kN
+        rel_tol: 1.0e-06
       floor_force:
         value: 1511.93796
         unit: kN
         rel_tol: 1.0e-06
+      floor_shear:
+        value: 1511.93796
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.09
+        unit: '1'
+        rel_tol: 1.0e-06
 - id: L-8305-V4
-  title: Steel frame on rock with 2 % damping
+  title: Steel frame on rock
   kind: hand_calculation
-  source: T = 0.085 x 30^0.75; Sa/g = 1.4/T with the damping factor 1.4 of Table 3
+  source: T = 0.085 x 30^0.75; Sa/g = 1.00/T with 5 % damping as for every material
   inputs:
     zone: III
     soil: rock_or_hard
     response_reduction: 4.0
-    damping_factor: 1.4
-    frame: steel_moment_frame
     floors:
     - weight:
         value: 5000.0
@@ -154,33 +214,51 @@ cases:
       height:
         value: 30.0
         unit: m
+    frame: steel_moment_frame
   expect:
     warnings:
-    - edition
+    - dynamic_analysis
     results:
       period:
         value: 1.08958187
         unit: s
         rel_tol: 1.0e-06
       spectral_coefficient:
-        value: 1.28489657
+        value: 0.917783262
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0183556652
         unit: '1'
         rel_tol: 1.0e-06
       base_shear:
-        value: 128.489657
+        value: 91.7783262
         unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 5000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 91.7783262
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 91.7783262
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0333333333
+        unit: '1'
         rel_tol: 1.0e-06
 - id: L-8305-V5
   title: Very stiff structure
   kind: hand_calculation
-  source: 'T = 0.05 s: 0.05 x 0.2 x 1.75 = 0.0175 is raised to Z/2 = 0.05'
+  source: 'The static method keeps Sa/g = 2.5 below 0.1 s: 0.05 x 0.2 x 2.5 = 0.025'
   inputs:
     zone: II
     soil: rock_or_hard
     response_reduction: 5.0
-    period:
-      value: 0.05
-      unit: s
     floors:
     - weight:
         value: 100.0
@@ -188,50 +266,412 @@ cases:
       height:
         value: 3.0
         unit: m
+    period:
+      value: 0.05
+      unit: s
   expect:
     warnings:
-    - minimum_coefficient
-    - edition
+    - floor_forces
     results:
+      period:
+        value: 0.05
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 2.5
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 2.5
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 2.5
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0166666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V6
+  title: Tall building where the least force of Table 7 governs
+  kind: hand_calculation
+  source: 'T = 4.5 s, medium soil: Sa/g = 0.34; 0.18 x 1.2/5 x 0.34 = 0.0147 is raised to 2.4 %'
+  inputs:
+    zone: V
+    soil: medium
+    response_reduction: 5.0
+    floors:
+    - weight:
+        value: 50000.0
+        unit: kN
+      height:
+        value: 60.0
+        unit: m
+    - weight:
+        value: 50000.0
+        unit: kN
+      height:
+        value: 120.0
+        unit: m
+    importance_factor: 1.2
+    period:
+      value: 4.5
+      unit: s
+  expect:
+    warnings:
+    - minimum_force
+    - dynamic_analysis
+    results:
+      period:
+        value: 4.5
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.024
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 2400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 100000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 1920.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 1920.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.072
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V7
+  title: Composite frame
+  kind: hand_calculation
+  source: T = 0.080 x 24^0.75 = 0.867 s
+  inputs:
+    zone: IV
+    soil: soft
+    response_reduction: 5.0
+    floors:
+    - weight:
+        value: 8000.0
+        unit: kN
+      height:
+        value: 24.0
+        unit: m
+    frame: composite_moment_frame
+  expect:
+    warnings:
+    - dynamic_analysis
+    results:
+      period:
+        value: 0.867457923
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 1.92516542
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0462039701
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 369.631761
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 8000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 369.631761
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 369.631761
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.04
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V8
+  title: Concrete walls
+  kind: hand_calculation
+  source: A_w = 2 x 2 x (0.2 + (8/30)²) + 1 x (0.2 + (4/30)²) = 1.30222 m²; T = 0.075 x 30^0.75/√A_w
+  inputs:
+    zone: III
+    soil: medium
+    response_reduction: 4.0
+    floors:
+    - weight:
+        value: 30000.0
+        unit: kN
+      height:
+        value: 30.0
+        unit: m
+    frame: rc_structural_walls
+    base_dimension:
+      value: 25.0
+      unit: m
+    walls:
+    - area:
+        value: 2.0
+        unit: m^2
+      length:
+        value: 8.0
+        unit: m
+    - area:
+        value: 2.0
+        unit: m^2
+      length:
+        value: 8.0
+        unit: m
+    - area:
+        value: 1.0
+        unit: m^2
+      length:
+        value: 4.0
+        unit: m
+  expect:
+    warnings:
+    - dynamic_analysis
+    results:
+      period:
+        value: 0.842480104
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 1.61428145
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0322856289
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 968.568867
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 30000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 968.568867
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 968.568867
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V9
+  title: Few concrete walls, period limited to the frame value
+  kind: boundary
+  source: A_w = 0.105 m² would give 2.97 s; 7.6.2.1 limits T to 0.075 x 30^0.75
+  inputs:
+    zone: III
+    soil: medium
+    response_reduction: 4.0
+    floors:
+    - weight:
+        value: 30000.0
+        unit: kN
+      height:
+        value: 30.0
+        unit: m
+    frame: rc_structural_walls
+    base_dimension:
+      value: 25.0
+      unit: m
+    walls:
+    - area:
+        value: 0.5
+        unit: m^2
+      length:
+        value: 3.0
+        unit: m
+  expect:
+    warnings:
+    - dynamic_analysis
+    results:
+      period:
+        value: 0.961395764
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 1.41460994
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0282921987
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_shear:
+        value: 848.765961
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 30000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 848.765961
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 848.765961
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V10
+  title: Many concrete walls, period limited from below
+  kind: boundary
+  source: 'L/h is cut to 0.9: A_w = 40 x 1.01 = 40.4 m² gives 0.151 s; not below 0.09 x 30/5 = 0.54 s'
+  inputs:
+    zone: III
+    soil: medium
+    response_reduction: 4.0
+    floors:
+    - weight:
+        value: 30000.0
+        unit: kN
+      height:
+        value: 30.0
+        unit: m
+    frame: rc_structural_walls
+    base_dimension:
+      value: 25.0
+      unit: m
+    walls:
+    - area:
+        value: 40.0
+        unit: m^2
+      length:
+        value: 29.0
+        unit: m
+  expect:
+    warnings:
+    - dynamic_analysis
+    results:
+      period:
+        value: 0.54
+        unit: s
+        rel_tol: 1.0e-06
+      spectral_coefficient:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
       horizontal_coefficient:
         value: 0.05
         unit: '1'
         rel_tol: 1.0e-06
       base_shear:
-        value: 5.0
+        value: 1500.0
         unit: kN
         rel_tol: 1.0e-06
-- id: L-8305-V6
-  title: Period at the end of the curve
+      seismic_weight:
+        value: 30000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-V11
+  title: Height of 15 m in zone II
   kind: boundary
-  source: 'T = 4.0 s on medium soil: 1.36/4 = 0.34'
+  source: The static method alone is allowed for less than 15 m
   inputs:
-    zone: V
+    zone: II
     soil: medium
     response_reduction: 3.0
-    period:
-      value: 4.0
-      unit: s
     floors:
     - weight:
-        value: 100.0
+        value: 1000.0
         unit: kN
       height:
-        value: 3.0
+        value: 15.0
         unit: m
+    period:
+      value: 0.5
+      unit: s
   expect:
     warnings:
-    - edition
+    - dynamic_analysis
     results:
+      period:
+        value: 0.5
+        unit: s
+        rel_tol: 1.0e-06
       spectral_coefficient:
-        value: 0.34
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_coefficient:
+        value: 0.0416666667
         unit: '1'
         rel_tol: 1.0e-06
       base_shear:
-        value: 2.04
+        value: 41.6666667
         unit: kN
         rel_tol: 1.0e-06
-- id: L-8305-V7
+      seismic_weight:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_force:
+        value: 41.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      floor_shear:
+        value: 41.6666667
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.0277777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8305-R1
   title: Building without a plan dimension
   kind: reject
   source: 0.09 h/√d needs d
@@ -239,19 +679,104 @@ cases:
     zone: IV
     soil: medium
     response_reduction: 5.0
-    floors: *id001
+    floors:
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 3.5
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 7.0
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 10.5
+        unit: m
+    - weight:
+        value: 600.0
+        unit: kN
+      height:
+        value: 14.0
+        unit: m
   expect_error: missing_input
-- id: L-8305-V8
-  title: Period above 4 s
+- id: L-8305-R2
+  title: Period above 6 s
   kind: reject
-  source: The curve of 6.4.5 ends at 4 s
+  source: The design spectrum is defined up to 6 s
   inputs:
     zone: IV
     soil: medium
     response_reduction: 5.0
-    floors: *id001
-    base_dimension: *id002
+    floors:
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 3.5
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 7.0
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 10.5
+        unit: m
+    - weight:
+        value: 600.0
+        unit: kN
+      height:
+        value: 14.0
+        unit: m
     period:
-      value: 4.1
+      value: 6.1
       unit: s
   expect_error: out_of_scope
+- id: L-8305-R3
+  title: Structural walls without a list of walls
+  kind: reject
+  source: A_w needs the walls
+  inputs:
+    zone: IV
+    soil: medium
+    response_reduction: 5.0
+    floors:
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 3.5
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 7.0
+        unit: m
+    - weight:
+        value: 1000.0
+        unit: kN
+      height:
+        value: 10.5
+        unit: m
+    - weight:
+        value: 600.0
+        unit: kN
+      height:
+        value: 14.0
+        unit: m
+    frame: rc_structural_walls
+    base_dimension:
+      value: 16.0
+      unit: m
+  expect_error: missing_input

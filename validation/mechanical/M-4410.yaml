@@ -1,0 +1,207 @@
+calculation: mechanical/M-4410
+cases:
+- id: M-4410-P1
+  title: Two drives that failed with VG 68, 3000 ft/min
+  kind: published
+  source: 'R. Errichello, Gear Technology, July/August 1991, equation 2: ν = 7000/3000^0.5 = 128 cSt. ISO VG 150
+    was right.'
+  inputs:
+    pitch_line_speed:
+      value: 15.24
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      viscosity_40:
+        value: 128.0
+        unit: mm**2/s
+        rel_tol: 0.002
+      viscosity_grade:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      base_grade:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_steps:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-4410-P2
+  title: Speed increaser with scuffed teeth, 400 ft/min
+  kind: published
+  source: 'R. Errichello, Gear Technology, July/August 1991, equation 3: ν = 7000/400^0.5 = 350 cSt, close to ISO
+    VG 320. VG 100 was too thin.'
+  inputs:
+    pitch_line_speed:
+      value: 2.032
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      viscosity_40:
+        value: 350.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 320.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4410-H1
+  title: Pinion of 120 mm at 1480 rpm in a hot hall
+  kind: hand_calculation
+  source: 'v = π·120·1480/60000 = 9.30 m/s = 1831 ft/min, ν = 163.6 mm²/s: VG 150. 42 °C around the drive asks for
+    one grade more. Pour point 5 K below the start at −10 °C.'
+  inputs:
+    pitch_diameter:
+      value: 120
+      unit: mm
+    pinion_speed:
+      value: 1480
+      unit: rpm
+    ambient_temperature:
+      value: 42
+      unit: degC
+    start_temperature:
+      value: -10
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      viscosity_40:
+        value: 163.609721
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      base_grade:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 220.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_steps:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      pour_point:
+        value: -15.0
+        unit: degC
+        rel_tol: 1.0e-06
+      pitch_line_speed_result:
+        value: 9.29911425
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4410-H2
+  title: High-speed drive with a cooler and very hot oil
+  kind: hand_calculation
+  source: '62.8 m/s = 12,368 ft/min, ν = 62.9 mm²/s: VG 68. Oil at 92 °C: two grades more.'
+  inputs:
+    pitch_diameter:
+      value: 200
+      unit: mm
+    pinion_speed:
+      value: 6000
+      unit: rpm
+    cooled_oil_temperature:
+      value: 92
+      unit: degC
+  expect:
+    warnings:
+    - high_speed
+    - hot_oil
+    results:
+      viscosity_40:
+        value: 62.9419164
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      base_grade:
+        value: 68.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_steps:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4410-B1
+  title: Exactly 35 °C and 5000 ft/min
+  kind: boundary
+  source: Both limits still count as normal. ν = 98.99 mm²/s.
+  inputs:
+    pitch_line_speed:
+      value: 25.4
+      unit: m/s
+    ambient_temperature:
+      value: 35
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      viscosity_40:
+        value: 98.9949494
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      grade_steps:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-4410-B2
+  title: Slowest gear pair in the thickest oil
+  kind: boundary
+  source: ν = 7000/√4.785 = 3200 mm²/s. No thicker grade exists, so the heat step has no effect.
+  inputs:
+    pitch_line_speed:
+      value: 0.02430859375
+      unit: m/s
+    ambient_temperature:
+      value: 60
+      unit: degC
+  expect:
+    results:
+      viscosity_40:
+        value: 3200.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_grade:
+        value: 3200.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4410-R1
+  title: Speed given twice
+  kind: reject
+  source: Pitch line speed together with the pinion speed.
+  inputs:
+    pitch_line_speed:
+      value: 5
+      unit: m/s
+    pinion_speed:
+      value: 1000
+      unit: rpm
+  expect_error: conflicting_inputs
+- id: M-4410-R2
+  title: No speed at all
+  kind: reject
+  source: Only the diameter is given.
+  inputs:
+    pitch_diameter:
+      value: 100
+      unit: mm
+  expect_error: missing_input
+- id: M-4410-R3
+  title: Gears that hardly turn
+  kind: reject
+  source: 0.001 m/s would ask for 15,800 mm²/s.
+  inputs:
+    pitch_line_speed:
+      value: 0.001
+      unit: m/s
+  expect_error: out_of_scope

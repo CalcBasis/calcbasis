@@ -1,0 +1,275 @@
+calculation: mechanical/M-1405
+cases:
+- id: M-1405-P1
+  title: 'RBC example 1: follower S 56 L with 3000 lbf'
+  kind: published
+  source: RBC gets 149 800 psi with 3237·√(F/(l·D)) and a track of about 33 HRC.
+  inputs:
+    outer_ring: cylindrical
+    load:
+      value: 3000
+      unit: lbf
+    track_hardness:
+      value: 40
+      unit: '1'
+    outer_diameter:
+      value: 1.75
+      unit: in
+    contact_length:
+      value: 0.8
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      contact_pressure:
+        value: 1032.83464
+        unit: MPa
+        rel_tol: 0.003
+      pressure_hardness:
+        value: 33.0
+        unit: '1'
+        rel_tol: 0.01
+- id: M-1405-P2
+  title: Factor of IKO at 50 HRC
+  kind: published
+  source: 'IKO table 6: 1760 MPa, 2.80 for a crowned ring. THK gives 5.29 kN · 2.84 = 15.0 kN for its own follower.'
+  inputs:
+    outer_ring: crowned
+    load:
+      value: 10
+      unit: kN
+    track_hardness:
+      value: 50
+      unit: '1'
+    track_capacity:
+      value: 5.29
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1760.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_factor:
+        value: 2.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 15.0
+        unit: kN
+        rel_tol: 0.02
+- id: M-1405-H1
+  title: Cylindrical follower on a track of 27 HRC
+  kind: hand_calculation
+  source: f_H = 0.46 + 0.4·0.12 = 0.508, R_m = 884 MPa; p_0 = √(4000·113 187/(π·20·14)) = 717 MPa.
+  inputs:
+    outer_ring: cylindrical
+    load:
+      value: 4
+      unit: kN
+    track_hardness:
+      value: 27
+      unit: '1'
+    track_capacity:
+      value: 9.8
+      unit: kN
+    outer_diameter:
+      value: 40
+      unit: mm
+    contact_length:
+      value: 14
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 884.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_factor:
+        value: 0.508
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_load:
+        value: 4.9784
+        unit: kN
+        rel_tol: 1.0e-06
+      load_use:
+        value: 0.803470995
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_hardness:
+        value: 22.1201814
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 717.420793
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 0.811561983
+        unit: '1'
+        rel_tol: 1.0e-06
+      pressure_load:
+        value: 6.07318627
+        unit: kN
+        rel_tol: 1.0e-06
+      pressure_hardness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1405-H2
+  title: Overloaded track
+  kind: hand_calculation
+  source: f_H = 1.00, so F_a = 9 kN; 30/9 = 3.33 is less than 3.39, so 57.7 HRC would do. p_0 is above 1250 MPa.
+  inputs:
+    outer_ring: cylindrical
+    load:
+      value: 30
+      unit: kN
+    track_hardness:
+      value: 40
+      unit: '1'
+    track_capacity:
+      value: 9
+      unit: kN
+    outer_diameter:
+      value: 35
+      unit: mm
+    contact_length:
+      value: 12
+      unit: mm
+  expect:
+    warnings:
+    - track_overloaded
+    - pressure_high
+    results:
+      allowed_load:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+      load_use:
+        value: 3.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_hardness:
+        value: 57.7301587
+        unit: '1'
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 2268.68375
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_use:
+        value: 1.814947
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1405-B1
+  title: Load equal to the track capacity at 58 HRC
+  kind: boundary
+  source: 6.26·4 = 25.04 kN gives u = 1 and 58 HRC.
+  inputs:
+    outer_ring: crowned
+    load:
+      value: 25.04
+      unit: kN
+    track_hardness:
+      value: 58
+      unit: '1'
+    track_capacity:
+      value: 4
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      load_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_hardness:
+        value: 58.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity_factor:
+        value: 6.26
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1405-B2
+  title: Softest track in the table
+  kind: boundary
+  source: '20 HRC: 760 MPa and 0.22. A small load needs no more than that.'
+  inputs:
+    outer_ring: crowned
+    load:
+      value: 0.1
+      unit: kN
+    track_hardness:
+      value: 20
+      unit: '1'
+    track_capacity:
+      value: 4
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 760.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      capacity_factor:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_hardness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1405-R1
+  title: Contact length of a crowned ring
+  kind: reject
+  source: A crowned ring touches in a small ellipse.
+  inputs:
+    outer_ring: crowned
+    load:
+      value: 1
+      unit: kN
+    track_hardness:
+      value: 40
+      unit: '1'
+    outer_diameter:
+      value: 35
+      unit: mm
+    contact_length:
+      value: 12
+      unit: mm
+  expect_error: out_of_scope
+- id: M-1405-R2
+  title: Contact length without the diameter
+  kind: reject
+  source: The pressure needs both.
+  inputs:
+    outer_ring: cylindrical
+    load:
+      value: 1
+      unit: kN
+    track_hardness:
+      value: 40
+      unit: '1'
+    contact_length:
+      value: 12
+      unit: mm
+  expect_error: missing_input
+- id: M-1405-R3
+  title: Track of 62 HRC
+  kind: reject
+  source: The table ends at 58 HRC.
+  inputs:
+    outer_ring: cylindrical
+    load:
+      value: 1
+      unit: kN
+    track_hardness:
+      value: 62
+      unit: '1'
+  expect_error: out_of_scope

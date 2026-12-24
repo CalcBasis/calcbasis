@@ -4996,6 +4996,30 @@ _PLANNED = (
         related=("mechanical/L-4110", "mechanical/L-4007", "mechanical/L-4108",),
     ),
     PlannedCalculation(
+        id="mechanical/L-8303",
+        name="Equivalent static earthquake forces (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2025, with the Seismic Category, R_d and R_o, higher mode factor and height limits taken from the tables."
+        ),
+        methods=("NBC Canada 2025 4.1.8.11",),
+        keywords=("NBCC 2025 seismic", "National Building Code of Canada earthquake", "equivalent static force procedure Canada", "RdRo force modification factors", "higher mode factor Mv", "seismic category SC1 SC4 Canada", "加拿大规范地震作用", "加拿大等效静力法", "延性系数 Rd 超强系数 Ro",),
+        related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8304", "mechanical/L-8305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8304",
+        name="Equivalent static earthquake forces (AS 1170.4, Australia)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear and floor forces of a building in Australia by the equivalent static analysis of AS 1170.4-2007, with the hazard factor of the town, probability factor, spectral shape and ductility taken from the tables."
+        ),
+        methods=("AS 1170.4-2007 Section 6",),
+        keywords=("AS 1170.4", "Australian earthquake code", "equivalent static analysis Australia", "hazard factor Z Sydney Melbourne Perth", "spectral shape factor Ch(T)", "structural ductility factor mu Sp", "澳洲地震作用", "澳大利亚规范 AS 1170.4", "地震危险系数 Z",),
+        related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8303", "mechanical/L-8305",),
+    ),
+    PlannedCalculation(
         id="mechanical/M-1313",
         name="Fatigue check with the local elastic stress at a notch (FKM)",
         tier="cloud",
@@ -5006,6 +5030,390 @@ _PLANNED = (
         methods=("FKM guideline local stress method as given in an open paper",),
         keywords=("FKM local stress", "notch stress fatigue", "finite element fatigue check", "pseudo-stress life curve", "stress gradient support factor", "load spectrum damage", "FKM örtliche Spannungen", "局部应力法", "有限元疲劳校核", "缺口应力疲劳", "FKM 局部应力", "应力梯度支撑系数",),
         related=("mechanical/M-1312", "mechanical/M-1314", "mechanical/M-1316", "mechanical/M-1310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1112",
+        name="Friction coefficients of material pairs, dry and greasy",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Static and sliding friction coefficients of 48 material pairs, dry or with one of 23 lubricants, with the lowest and highest test value, and the friction forces that follow from a normal force."
+        ),
+        methods=("Test values of Marks' Handbook as reprinted in NASA RP-1228",),
+        keywords=("coefficient of friction table", "static friction coefficient steel on steel", "sliding friction coefficient", "friction coefficient cast iron bronze", "PTFE friction coefficient", "greasy friction coefficient", "摩擦系数表", "钢对钢摩擦系数", "静摩擦系数", "动摩擦系数", "材料副摩擦系数",),
+        related=("mechanical/M-1415", "mechanical/M-1416", "mechanical/M-3301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2017",
+        name="Shaft steels: strength, fatigue limit and allowable stress",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile, yield and fatigue strength of 26 SAE carbon and alloy steels for shafts, from 1018 to 4340, and the allowable bending stress for a wanted life, fatigue factor and safety."
+        ),
+        methods=("NASA RP-1123 table of shaft steels and S-N line",),
+        keywords=("shaft material properties", "shaft steel strength", "SAE 1045 properties", "4140 fatigue limit", "4340 yield strength", "allowable stress shaft steel", "轴的常用材料", "轴的许用应力", "1045 钢 强度", "4140 疲劳极限", "轴用钢材性能",),
+        related=("mechanical/M-1103", "mechanical/M-2007", "mechanical/M-2009",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4218",
+        name="Tooth flank fracture of case-hardened gears: exposure below the flank",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Highest material exposure inside the tooth below a rolling flank contact, from contact pressure, relative radius, hardness curve and residual stress, with its depth and the contact pressure that is allowed."
+        ),
+        methods=("Material exposure below the flank, after open papers on ISO/TS 6336-4",),
+        keywords=("tooth flank fracture", "tooth flank breakage", "subsurface fatigue gear", "ISO/TS 6336-4", "case hardening depth check", "material exposure", "Flankenbruch", "Zahnflankenbruch", "齿面断裂", "齿面次表面疲劳", "渗碳层深度校核", "深层疲劳",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-1401", "mechanical/M-1310",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4406",
+        name="Slow-speed wear of lubricated gears: flank loss and service life (Winter and Plewe)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flank wear of slow spur and helical gears from the oil film thickness, the contact stress, the size and the sliding of the teeth, with the wear after the running time and the life until the allowed wear."
+        ),
+        methods=("Winter and Plewe wear coefficient from the oil film thickness",),
+        keywords=("slow speed gear wear", "low speed wear of gears", "gear abrasive wear life", "Plewe wear coefficient", "Verschleiß Zahnrad", "Langsamlaufverschleiß", "wear of ring gear", "低速磨损", "齿轮磨损寿命", "齿面磨损量", "开式齿轮磨损", "齿面磨掉", "慢速大齿轮磨损",),
+        related=("mechanical/M-4404", "mechanical/M-4405", "mechanical/M-4212", "mechanical/M-4218",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4502",
+        name="Face-milled spiral and Zerol bevel gear geometry",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Blank dimensions of a spiral or Zerol bevel gear set with parallel tooth depth, the blade point radii of the face-mill cutters, and the basic machine settings of a conjugate pair."
+        ),
+        methods=("Face-milled geometry after Stadtfeld, Gear Technology 2015",),
+        keywords=("spiral bevel gear geometry", "Zerol bevel gear", "face milled bevel gear", "bevel gear blank dimensions", "cutter radius spiral bevel", "machine settings bevel gear", "Spiralkegelrad Geometrie", "弧齿锥齿轮几何", "零度锥齿轮", "螺旋锥齿轮尺寸", "铣刀盘半径",),
+        related=("mechanical/M-4501", "mechanical/M-4504", "mechanical/M-4505",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4609",
+        name="Double-enveloping (globoid) worm gear geometry",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Main dimensions of a double-enveloping worm gear from centre distance and numbers of teeth: diameters, pitch, lead angle, base circle, tooth depth, worm length and the arc of the worm."
+        ),
+        methods=("Double-enveloping worm gear dimensions after open sources",),
+        keywords=("double enveloping worm gear", "globoid worm", "hourglass worm", "cone drive geometry", "Globoidschnecke", "base circle worm gear", "环面蜗杆", "包络环面蜗杆", "直廓环面蜗杆", "球面蜗杆尺寸",),
+        related=("mechanical/M-4601", "mechanical/M-4602", "mechanical/M-4603",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1106",
+        name="SAE carbon and alloy steels: strength by condition and bar size",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Typical tensile and yield strength, elongation, reduction of area, Brinell hardness and Izod energy of 11 SAE steels from 1018 to 8620, hot rolled, annealed, normalized, quenched and tempered or case hardened, for bars up to 4 in."
+        ),
+        methods=("EMJ reference book, mechanical properties of steel bars",),
+        keywords=("SAE steel properties", "AISI steel strength", "4140 4142 strength", "4340 strength", "8620 core strength", "mass effect", "quenched and tempered strength by size", "1018 yield strength", "美标钢材性能", "美标碳钢 合金钢 强度", "调质钢 尺寸效应", "4140 屈服强度", "SAE 钢 硬度",),
+        related=("mechanical/M-2017", "mechanical/M-1103", "mechanical/M-1105",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2207",
+        name="Parallel keys: surface pressure and safety after method B of DIN 6892",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Pressure on shaft keyway, hub keyway and key for the lasting and the maximum torque, with chamfers, uneven load along the key, stepped hubs, one or two keys and the friction of the fit, and the safety of each part."
+        ),
+        methods=("DIN 6892 method B as given in the eAssistant handbook",),
+        keywords=("parallel key calculation", "DIN 6892 method B", "key surface pressure", "keyway bearing stress", "feather key strength", "load distribution factor key", "two keys", "平键强度", "平键挤压应力", "键连接计算", "DIN 6892", "键槽压强",),
+        related=("mechanical/M-2201", "mechanical/M-2203", "mechanical/M-4205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4205",
+        name="Application factor K_A of gear drives (DIN 3990-1 and ship rules)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Application factor for the shocks of the driving and the driven machine, from the names of the machines or their shock class, or from the ship rules for main and auxiliary gears, and the equivalent torque."
+        ),
+        methods=("DIN 3990-1 table and ship rules for the application factor",),
+        keywords=("application factor", "K_A", "service factor gear", "shock factor", "DIN 3990", "ISO 6336-6 application factor", "gear overload factor", "使用系数", "工况系数", "KA", "齿轮使用系数", "冲击系数",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4204", "mechanical/M-4216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4215",
+        name="Thin gear rims and internal gears: fillet stresses and safety against rim cracks (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Rim bending, tension and tooth bending at the 75° tangent of the root fillets of a thin rim, an internal gear or a planet, the permissible stress ranges, and the simple thin rim factor Y_B for comparison."
+        ),
+        methods=("DNV Classification Notes 41.2, thin rims",),
+        keywords=("thin rim gear", "rim thickness factor", "internal gear root stress", "annulus stress", "ring gear strength", "planet gear rim", "Y_B factor", "薄轮缘齿轮", "内齿圈强度", "齿圈断裂", "轮缘厚度系数", "行星齿轮轮缘",),
+        related=("mechanical/M-4213", "mechanical/M-4214", "mechanical/M-4217", "mechanical/M-4216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4216",
+        name="Gear life under a load spectrum (Miner sum, DNV 41.2 curves)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Damage sums of the flanks and the tooth root of one gear for a table of torques and load cycles, the real safety factors for this spectrum, the life compared with the planned one, and equivalent torques."
+        ),
+        methods=("DNV Classification Notes 41.2, load spectrum",),
+        keywords=("gear load spectrum", "gear cumulative damage", "Palmgren-Miner gear", "ISO 6336-6", "gear service life", "equivalent torque gear", "齿轮载荷谱", "齿轮累积损伤", "齿轮寿命", "变载荷齿轮", "等效扭矩",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4217", "mechanical/M-1306", "mechanical/M-1308",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4217",
+        name="Gear static strength under rare peak loads (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Static safety of the flanks and the tooth root of one gear for up to 1000 peak loads, such as starting, braking or short circuit, from the stresses of the normal rating, and the largest overload that the gear can take."
+        ),
+        methods=("DNV Classification Notes 41.2, static strength",),
+        keywords=("gear static strength", "gear overload", "peak torque gear", "gear yielding", "static safety factor gear", "jacking gear", "ISO 6336 static", "齿轮静强度", "齿轮过载", "尖峰载荷", "启动扭矩校核", "齿根屈服",),
+        related=("mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4214", "mechanical/M-4216",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4506",
+        name="Spiral bevel gears: contact stress and safety against pitting (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact stress of a spiral bevel gear pair on its virtual helical gears at mid-face, the pitting strength of pinion and wheel with oil, speed, roughness, hardness and life, the safety factors and the torque limit."
+        ),
+        methods=("DNV Classification Notes 41.2, bevel gears",),
+        keywords=("bevel gear contact strength", "spiral bevel gear pitting", "ISO 10300-2", "DNV classification note 41.2", "bevel gear surface durability", "marine bevel gear", "锥齿轮接触强度", "弧齿锥齿轮", "螺旋锥齿轮点蚀", "伞齿轮齿面强度", "船用齿轮",),
+        related=("mechanical/M-4507", "mechanical/M-4505", "mechanical/M-4502", "mechanical/M-4504", "mechanical/M-4212",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4507",
+        name="Spiral bevel gears: tooth root stress and safety against breakage (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tooth root stress of a spiral bevel gear pair on its virtual spur gears at mid-face, the root strength of pinion and wheel with notch, surface, size, load reversal and life, the safety factors and the torque limit."
+        ),
+        methods=("DNV Classification Notes 41.2, bevel gears",),
+        keywords=("bevel gear bending strength", "spiral bevel tooth root stress", "ISO 10300-3", "DNV classification note 41.2", "bevel gear tooth breakage", "marine bevel gear", "锥齿轮弯曲强度", "弧齿锥齿轮", "螺旋锥齿轮断齿", "伞齿轮齿根强度", "船用齿轮",),
+        related=("mechanical/M-4506", "mechanical/M-4505", "mechanical/M-4502", "mechanical/M-4504", "mechanical/M-4213",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-6408",
+        name="Wire ropes over sheaves: bending cycles until discard and breakage (Feyrer)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of simple bending cycles that a running wire rope lasts, as mean value and with at most 10 % failures, for 11 rope constructions, from rope force, sheave diameter, bending length and groove."
+        ),
+        methods=("Feyrer bending cycle formula for wire ropes over sheaves",),
+        keywords=("wire rope bending fatigue", "rope life over sheaves", "Feyrer equation", "bending cycles wire rope", "rope discard number", "crane rope life", "D/d ratio rope life", "钢丝绳弯曲寿命", "钢丝绳疲劳寿命", "弯曲次数", "滑轮直径比", "钢丝绳报废",),
+        related=("mechanical/M-6409", "mechanical/M-6413", "mechanical/M-6410",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5010",
+        name="Standard diameter and tolerance of spring wire (EN 10270-1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Picks the standard diameter of cold drawn spring wire next to a calculated one, with its tolerance, its neighbours in the series and the effect on the spring rate and the stress."
+        ),
+        methods=("IS 4454-1 tables of standard wire diameters and their tolerances",),
+        keywords=("standard spring wire sizes", "preferred wire diameters", "spring wire diameter tolerance", "EN 10270-1 diameter tolerance", "IS 4454-1", "music wire metric sizes", "wire ovality", "弹簧钢丝 标准直径", "标准线径系列", "弹簧线径 公差", "GB/T 4357",),
+        related=("mechanical/M-5001", "mechanical/M-5002", "mechanical/M-5003", "mechanical/M-5101",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5304",
+        name="Manufacturing tolerances of torsion springs (GB/T 1239.3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Tolerances of the torque, the coil diameter, the free angle, the free length and the arms of a cold coiled torsion spring in three grades of accuracy."
+        ),
+        methods=("GB/T 1239.3 tables of torsion spring tolerances",),
+        keywords=("torsion spring tolerance", "torsion spring torque tolerance", "free angle tolerance", "GB/T 1239.3", "DIN 2194", "torsion spring manufacturing grade", "spring coil diameter tolerance", "扭转弹簧 制造公差", "扭簧 公差", "扭簧 扭矩偏差", "扭簧 自由角度公差", "弹簧 精度等级",),
+        related=("mechanical/M-5301", "mechanical/M-5302", "mechanical/M-5303",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-8213",
+        name="Groove of a reciprocating hydraulic seal (ISO 7425 style)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Groove diameter, width and radius, the O-ring section, the largest clearance and the lead-in chamfer for a PTFE rod or piston seal that is energised by an O-ring."
+        ),
+        methods=("Trelleborg installation tables of rod and piston seals",),
+        keywords=("hydraulic seal groove dimensions", "ISO 7425", "ISO 5597", "Stepseal groove", "Glyd Ring groove", "rod seal housing", "piston seal housing", "PTFE seal groove", "extrusion gap rod seal", "液压密封沟槽尺寸", "往复密封 沟槽", "斯特封 沟槽", "格莱圈 沟槽", "活塞杆密封 沟槽",),
+        related=("mechanical/M-8201", "mechanical/M-8203", "mechanical/M-8206",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1004",
+        name="Choose a preferred fit from the clearance or interference you allow",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Finds which of the ten preferred fits, from H11/c11 to H7/u6, stays between the least and the most clearance you allow, with its limit deviations and the same fit on the other basis."
+        ),
+        methods=("Search of the preferred ISO fits by the limits of clearance",),
+        keywords=("choose a fit", "preferred fits selection", "which ISO fit for clearance", "hole basis to shaft basis conversion", "H7/g6 or H8/f7", "recommended fits", "优先配合 选择", "常用配合推荐", "基孔制 基轴制 换算", "按间隙选配合", "按过盈量选配合",),
+        related=("mechanical/M-1006", "mechanical/M-1002", "mechanical/M-1003", "mechanical/M-1014", "mechanical/M-2401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1005",
+        name="Inch fits RC, LC, LT, LN and FN: limits of hole and shaft (ANSI B4.1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limits of hole and shaft and the largest and smallest clearance or interference of the 34 inch fits RC1 to RC9, LC1 to LC11, LT1 to LT6, LN1 to LN3 and FN1 to FN5, for sizes up to 19.69 in."
+        ),
+        methods=("ANSI B4.1 tables of inch fits",),
+        keywords=("ANSI B4.1", "ASME B4.1 inch fits", "RC running and sliding fit", "LC locational clearance fit", "LT transition fit", "LN locational interference fit", "FN force and shrink fit", "FN2 press fit interference", "RC4 clearance", "英制配合", "RC LC LT LN FN 配合", "美标英制公差配合", "英制过盈配合 FN2",),
+        related=("mechanical/M-1003", "mechanical/M-1006", "mechanical/M-1014", "mechanical/M-2401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-1006",
+        name="Preferred metric fits: limits of hole and shaft (ANSI B4.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limits of hole and shaft and the largest and smallest clearance of the ten preferred metric fits, from loose running to force fit, on the hole basis or the shaft basis, for sizes up to 500 mm."
+        ),
+        methods=("ANSI B4.2 tables of preferred metric fits",),
+        keywords=("ANSI B4.2", "preferred metric fits", "H7/g6 sliding fit limits", "H7/p6 press fit limits", "H8/f7 running fit", "locational clearance fit", "medium drive fit", "force fit H7/u6", "优先配合", "美标公制配合", "H7/g6 极限间隙", "H7/p6 过盈量",),
+        related=("mechanical/M-1002", "mechanical/M-1003", "mechanical/M-1004", "mechanical/M-2401",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2202",
+        name="Inch keys and keyseats for a shaft diameter (ANSI B17.1)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Width and height of the square or rectangular inch key for a shaft from 5/16 to 13 in, the depth of the keyseat, the dimensions to measure on shaft and hub, and the stresses in the key."
+        ),
+        methods=("ANSI B17.1 tables of keys and keyseats",),
+        keywords=("ANSI B17.1", "ASME B17.1 key size", "inch key size for shaft diameter", "keyway dimensions inch", "keyseat depth", "square key rectangular key", "keyway depth S and T dimension", "英制平键尺寸", "英制键槽 尺寸", "美标 平键 键槽深度",),
+        related=("mechanical/M-2201", "mechanical/M-2203", "mechanical/M-2205",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4403",
+        name="Gear micropitting: specific oil film and safety factor",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Specific oil film along the path of contact of a spur or helical gear pair with the film equation of ISO/TS 6336-22, and the safety against micropitting from the failure load stage of the oil."
+        ),
+        methods=("Local film thickness and permissible film after open papers on ISO/TS 6336-22",),
+        keywords=("micropitting", "grey staining", "gray staining", "frosting of gear teeth", "ISO/TS 6336-22", "ISO/TR 15144-1", "specific lubricant film thickness", "FVA 54 micropitting test", "failure load stage SKS", "lambda ratio gear teeth", "齿轮微点蚀", "灰斑", "微点蚀安全系数", "比膜厚",),
+        related=("mechanical/M-4401", "mechanical/M-4402", "mechanical/M-4404", "mechanical/M-4405",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3304",
+        name="Journal bearing with full oil film: load, friction, oil flow and temperature (ISO 7902)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Film temperature, eccentricity, smallest film, friction power and oil flow of a plain journal bearing with an arc of 360°, 180°, 150°, 120° or 90°, cooled by air or by the oil, with the tables of ISO 7902-2."
+        ),
+        methods=("ISO 7902-1 procedure with the ISO 7902-2 tables",),
+        keywords=("ISO 7902", "DIN 31652", "journal bearing calculation", "Sommerfeld number table", "partial arc bearing", "hydrodynamic plain bearing heat balance", "minimum film thickness journal bearing", "oil flow journal bearing", "滑动轴承计算", "动压径向滑动轴承", "液体动压滑动轴承", "索氏数", "部分瓦轴承", "最小油膜厚度", "GB/T 21466",),
+        related=("mechanical/M-3305", "mechanical/M-3306", "mechanical/M-3301", "mechanical/M-3308",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-3305",
+        name="Smallest allowed oil film of a journal bearing (ISO 7902-3)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Limit of the oil film thickness of a plain journal bearing from the empirical table for shaft diameter and speed, and from roughness, tilt, bending and waviness of the surfaces."
+        ),
+        methods=("ISO 7902-3 table and roughness, tilt and bending of the surfaces",),
+        keywords=("minimum permissible film thickness", "h_lim plain bearing", "ISO 7902-3", "DIN 31652-3", "transition to mixed friction film thickness", "bearing waviness", "allowable oil film thickness", "许用最小油膜厚度", "滑动轴承油膜厚度限值", "最小油膜厚度许用值", "轴承表面波纹度",),
+        related=("mechanical/M-3304", "mechanical/M-3306", "mechanical/M-3307",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2021",
+        name="Shaft system check: shaft fatigue, bearing life and key from one set of loads",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "A shaft with one gear, two rolling bearings and a coupling end: gear forces, bearing reactions, fatigue and yield safety of all sections, life of both bearings, key pressure, and the torque that the weakest part allows."
+        ),
+        methods=("own statics, NASA RP-1123 shaft fatigue, ISO 281 bearing life and key pressure",),
+        keywords=("shaft system", "shaft design check", "gear shaft", "shaft with bearings and key", "gearbox shaft", "weakest part of a shaft", "轴系校核", "轴系设计", "轴、轴承和键", "齿轮轴校核", "减速器轴", "轴承寿命",),
+        related=("mechanical/M-2003", "mechanical/M-2007", "mechanical/M-3005", "mechanical/M-3101", "mechanical/M-2205", "mechanical/M-1301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4509",
+        name="Spiral bevel gears: scuffing by the flash temperature (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Flash temperature along the path of contact of a spiral bevel gear pair, tooth and contact temperature, the scuffing temperature from the FZG load stage of the oil, and the safety against scuffing."
+        ),
+        methods=("DNV Classification Notes 41.2, flash temperature of bevel gears",),
+        keywords=("bevel gear scuffing", "spiral bevel gear scoring", "flash temperature bevel gear", "ISO/TR 13989", "ISO/TS 10300-20", "DNV classification note 41.2", "FZG load stage", "scuffing temperature", "锥齿轮胶合", "弧齿锥齿轮胶合", "螺旋锥齿轮闪温", "伞齿轮胶合强度", "锥齿轮闪温法",),
+        related=("mechanical/M-4506", "mechanical/M-4507", "mechanical/M-4401", "mechanical/M-4502", "mechanical/M-1419",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4607",
+        name="Wear rating of a worm gear pair (AGMA 6034)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable output torque, output power and input power of a cylindrical worm gear pair with a bronze wheel and a hardened steel worm by the wear rating of ANSI/AGMA 6034, with friction loss and efficiency."
+        ),
+        methods=("AGMA 6034 wear rating of worm gears with size, ratio and velocity factors",),
+        keywords=("AGMA 6034", "worm gear rating", "worm gear power rating", "worm gear torque capacity", "worm gearbox wear rating", "bronze worm wheel", "ratio correction factor", "worm gear efficiency AGMA", "蜗杆传动额定功率", "蜗轮磨损强度", "蜗轮许用转矩", "蜗杆减速器功率", "美标蜗杆",),
+        related=("mechanical/M-4601", "mechanical/M-4603", "mechanical/M-4604", "mechanical/M-4605",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-4708",
+        name="Planetary gear set strength: pitting and tooth breakage of sun, planets and ring (DNV 41.2)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Contact and tooth root stress in both meshes of a planetary stage from the sun torque, with load sharing, planets bent both ways and the internal ring gear, the safety factors of all gears and the torque limit."
+        ),
+        methods=("DNV 41.2 flank and root rating of both meshes with load sharing",),
+        keywords=("planetary gear strength", "epicyclic gear rating", "planet gear bending", "ring gear strength", "sun gear pitting", "ISO 6336 planetary", "行星齿轮强度", "行星传动强度校核", "太阳轮接触强度", "行星轮弯曲强度", "内齿圈强度", "行星减速器",),
+        related=("mechanical/M-4703", "mechanical/M-4705", "mechanical/M-4702", "mechanical/M-4212", "mechanical/M-4213", "mechanical/M-4215",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-5406",
+        name="Fatigue life of a disc spring",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Number of load cycles of a disc spring (Belleville washer) between two deflections from the stresses at its lower face and the strength diagrams of DIN 2093, with the largest stroke for a required life."
+        ),
+        methods=("DIN 2092 stresses at the lower face and the fatigue diagrams of DIN 2093",),
+        keywords=("disc spring fatigue", "Belleville washer fatigue life", "Belleville spring cycles", "DIN 2093", "DIN EN 16983", "DIN EN 16984", "EN 16984", "disc spring endurance", "disc spring service life", "碟簧疲劳寿命", "碟形弹簧疲劳", "碟簧循环次数", "碟簧疲劳强度", "GB/T 1972",),
+        related=("mechanical/M-5401", "mechanical/M-5404", "mechanical/M-5407",),
+    ),
+    PlannedCalculation(
+        id="mechanical/M-2310",
+        name="Involute spline strength: tooth sides, tooth shear, shaft and hub",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Complete strength check of an involute spline after Dudley: pressure and wear of the tooth sides, shear of the teeth, torsion of the shaft under the teeth and bursting of the hub, with factors for shock, misalignment and life, and the torque that the weakest part allows."
+        ),
+        methods=("Dudley formulas for shear, compression, wear and bursting of splines with Lewis bending",),
+        keywords=("spline strength", "spline load capacity", "Dudley spline", "spline wear life", "spline fatigue life factor", "spline misalignment", "bursting of internal spline", "GB/T 17855", "花键强度", "花键承载能力", "渐开线花键强度", "花键磨损", "内花键胀裂", "花键齿面压力",),
+        related=("mechanical/M-2307", "mechanical/M-2312", "mechanical/M-2313", "mechanical/M-2301",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-5211",
+        name="Ground snow load, wind pressure and temperature by Canadian place (NBC 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Climatic design data of 680 places in Canada from Table C-2 of the National Building Code 2025: ground snow and rain load, hourly wind pressure, winter wind and temperature for drifts, design temperatures and rain."
+        ),
+        methods=("NBC Canada 2025 Table C-2",),
+        keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
+        related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
 )  # fmt: skip
 
