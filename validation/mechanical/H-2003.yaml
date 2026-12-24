@@ -1,0 +1,102 @@
+calculation: mechanical/H-2003
+cases:
+- id: H-2003-P1
+  title: Thermometer in a bath that warms
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.1: T − (T_i + b·t) = b·T·(exp(−t/T) − 1). With b = 6 K/min, T = 20 s and
+    t = 40 s: 2·(e⁻² − 1) K.'
+  inputs:
+    change: ramp
+    time_constant: 20 s
+    ambient_temperature: 15 degC
+    ramp_rate: 6 delta_degC/min
+    time: 40 s
+  expect:
+    no_warnings: true
+    results:
+      error:
+        value: -1.72932943
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      temperature:
+        value: 17.2706706
+        unit: degC
+        rel_tol: 1.0e-06
+      ambient_now:
+        value: 19.0
+        unit: degC
+        rel_tol: 1.0e-06
+      steady_lag:
+        value: 20.0
+        unit: s
+        rel_tol: 1.0e-06
+      steady_error:
+        value: -2.0
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: H-2003-V1
+  title: Water tank over the day
+  kind: cross_check
+  source: Runge-Kutta solution of the balance; swing and lag from (1 + (ω·τ_c)²).
+  inputs:
+    change: sine
+    time_constant: 20000 s
+    ambient_temperature: 15 degC
+    amplitude: 8 delta_degC
+    period: 1 day
+    initial_temperature: 25 degC
+    time: 50000 s
+  expect:
+    no_warnings: true
+    results:
+      temperature:
+        value: 18.1961182
+        unit: degC
+        rel_tol: 1.0e-06
+      ambient_now:
+        value: 11.203197
+        unit: degC
+        rel_tol: 1.0e-06
+      damping:
+        value: 0.566556439
+        unit: '1'
+        rel_tol: 1.0e-06
+      body_amplitude:
+        value: 4.53245151
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      steady_lag:
+        value: 13317.4936
+        unit: s
+        rel_tol: 1.0e-06
+- id: H-2003-B1
+  title: Very quick sensor
+  kind: boundary
+  source: With a time constant of 1 ms it follows at once.
+  inputs:
+    change: sine
+    time_constant: 0.001 s
+    ambient_temperature: 0 degC
+    amplitude: 10 delta_degC
+    period: 60 s
+    time: 15 s
+  expect:
+    results:
+      temperature:
+        value: 10.0
+        unit: degC
+        rel_tol: 1.0e-06
+      damping:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-2003-R1
+  title: Ramp without its rate
+  kind: reject
+  source: The rate is needed.
+  inputs:
+    change: ramp
+    time_constant: 20 s
+    ambient_temperature: 15 degC
+    time: 40 s
+  expect_error: missing_input

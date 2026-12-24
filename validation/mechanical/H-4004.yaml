@@ -1,0 +1,267 @@
+calculation: mechanical/H-4004
+cases:
+- id: H-4004-P1
+  title: Triangular duct
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.10: −1294 W/m to the copper base at 100 °C with walls at 500 °C.'
+  inputs:
+    surfaces:
+    - area: 0.5 m**2
+      emissivity: 0.15
+      temperature: 99.85 degC
+      to_2: 0.4
+      to_3: 0.6
+    - area: 0.3 m**2
+      emissivity: 0.5
+      temperature: 499.85 degC
+      to_1: 0.6666666666666666
+      to_3: 0.3333333333333333
+    - area: 0.4 m**2
+      emissivity: 0.5
+      temperature: 499.85 degC
+      to_1: 0.75
+      to_2: 0.25
+  expect:
+    no_warnings: true
+    results:
+      heat_flow_1:
+        value: -1294.0
+        unit: W
+        rel_tol: 0.003
+      largest_mismatch:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-4004-P2
+  title: Strips with an insulated reflector
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.9 (b): 198 W/m, radiosities 987.7, 657.4 and 822.6 W/m², reflector at
+    347 K.'
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.3
+      temperature: 126.85 degC
+      to_2: 0.2
+      to_3: 0.8
+    - area: 1 m**2
+      emissivity: 0.5
+      temperature: 26.85 degC
+      to_1: 0.2
+      to_3: 0.8
+    - area: 4.8 m**2
+      emissivity: 0.5
+      to_1: 0.16666666666666669
+      to_2: 0.16666666666666669
+      to_3: 0.6666666666666666
+  expect:
+    no_warnings: true
+    results:
+      heat_flow_1:
+        value: 198.0
+        unit: W
+        rel_tol: 0.003
+      heat_flow_3:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      radiosity_1:
+        value: 987.7
+        unit: W/m**2
+        rel_tol: 0.001
+      radiosity_2:
+        value: 657.4
+        unit: W/m**2
+        rel_tol: 0.001
+      radiosity_3:
+        value: 822.6
+        unit: W/m**2
+        rel_tol: 0.001
+      temperature_3:
+        value: 73.85
+        unit: degC
+        rel_tol: 0.003
+- id: H-4004-P3
+  title: Strips in black surroundings
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 10.9 (a): radiosities 612.1 and 379.5 W/m² with surroundings at 250 K.'
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.3
+      temperature: 126.85 degC
+      to_2: 0.2
+      to_3: 0.8
+    - area: 1 m**2
+      emissivity: 0.5
+      temperature: 26.85 degC
+      to_1: 0.2
+      to_3: 0.8
+    - area: 4.8 m**2
+      emissivity: 1
+      temperature: -23.15 degC
+      to_1: 0.16666666666666669
+      to_2: 0.16666666666666669
+      to_3: 0.6666666666666666
+  expect:
+    no_warnings: true
+    results:
+      radiosity_1:
+        value: 612.1
+        unit: W/m**2
+        rel_tol: 0.001
+      radiosity_2:
+        value: 379.5
+        unit: W/m**2
+        rel_tol: 0.001
+- id: H-4004-V1
+  title: Cubic oven with a heated side wall
+  kind: cross_check
+  source: The light is followed through 4000 reflections instead of solving the equations; opposite faces of a cube have
+    F = 0.199825.
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.8
+      temperature: 900 degC
+      to_2: 0.199825
+      to_3: 0.20004375
+      to_4: 0.20004375
+      to_5: 0.20004375
+      to_6: 0.20004375
+    - area: 1 m**2
+      emissivity: 0.6
+      temperature: 200 degC
+      to_1: 0.199825
+      to_3: 0.20004375
+      to_4: 0.20004375
+      to_5: 0.20004375
+      to_6: 0.20004375
+    - area: 1 m**2
+      emissivity: 0.7
+      heat_flow: 500 W
+      to_1: 0.20004375
+      to_2: 0.20004375
+      to_4: 0.199825
+      to_5: 0.20004375
+      to_6: 0.20004375
+    - area: 1 m**2
+      emissivity: 0.7
+      to_1: 0.20004375
+      to_2: 0.20004375
+      to_3: 0.199825
+      to_5: 0.20004375
+      to_6: 0.20004375
+    - area: 1 m**2
+      emissivity: 0.7
+      to_1: 0.20004375
+      to_2: 0.20004375
+      to_3: 0.20004375
+      to_4: 0.20004375
+      to_6: 0.199825
+    - area: 1 m**2
+      emissivity: 0.7
+      to_1: 0.20004375
+      to_2: 0.20004375
+      to_3: 0.20004375
+      to_4: 0.20004375
+      to_5: 0.199825
+  expect:
+    no_warnings: true
+    results:
+      heat_flow_1:
+        value: 40182.0514
+        unit: W
+        rel_tol: 1.0e-06
+      heat_flow_2:
+        value: -40682.0514
+        unit: W
+        rel_tol: 1.0e-06
+      heat_flow_3:
+        value: 500.0
+        unit: W
+        rel_tol: 1.0e-06
+      temperature_3:
+        value: 759.583569
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_4:
+        value: 757.048433
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-4004-B1
+  title: Two parallel plates
+  kind: boundary
+  source: σ·(T_1⁴ − T_2⁴)/(1/ε_1 + 1/ε_2 − 1).
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.5
+      temperature: 300 degC
+      to_2: 1
+    - area: 1 m**2
+      emissivity: 0.2
+      temperature: 20 degC
+      to_1: 1
+  expect:
+    results:
+      heat_flow_1:
+        value: 950.049511
+        unit: W
+        rel_tol: 1.0e-06
+      heat_flow_2:
+        value: -950.049511
+        unit: W
+        rel_tol: 1.0e-06
+- id: H-4004-B2
+  title: Areas that do not match
+  kind: boundary
+  source: 1 x 1 against 2 x 1 breaks the reciprocity.
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.5
+      temperature: 300 degC
+      to_2: 1
+    - area: 2 m**2
+      emissivity: 0.2
+      temperature: 20 degC
+      to_1: 1
+  expect:
+    warnings:
+    - reciprocity
+    results:
+      largest_mismatch:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-4004-R1
+  title: Open space
+  kind: reject
+  source: Surface 1 sees only 0.9.
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.5
+      temperature: 300 degC
+      to_2: 0.9
+    - area: 1 m**2
+      emissivity: 0.2
+      temperature: 20 degC
+      to_1: 1
+  expect_error: out_of_scope
+- id: H-4004-R2
+  title: No temperature at all
+  kind: reject
+  source: The level stays open.
+  inputs:
+    surfaces:
+    - area: 1 m**2
+      emissivity: 0.5
+      heat_flow: 100 W
+      to_2: 1
+    - area: 1 m**2
+      emissivity: 0.2
+      heat_flow: -100 W
+      to_1: 1
+  expect_error: missing_input

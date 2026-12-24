@@ -1,0 +1,126 @@
+calculation: mechanical/H-2009
+cases:
+- id: H-2009-P1
+  title: Heat of an apple
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 5.2: Φ ≈ 0.82 and 44.76 kJ for each apple of 0.5223 kg, 537 kJ for twelve;
+    the text takes Φ from a chart.'
+  inputs:
+    shape: sphere
+    size: 100 mm
+    conductivity: 0.603 W/(m*K)
+    density: 997.6 kg/m**3
+    specific_heat: 4180 J/(kg*K)
+    initial_temperature: 30 degC
+    fluid_temperature: 5 degC
+    coefficient: 6 W/(m**2*K)
+    time: 22475 s
+    mass: 6.26810566 kg
+  expect:
+    no_warnings: true
+    results:
+      progress:
+        value: 0.82
+        unit: '1'
+        rel_tol: 0.012
+      heat:
+        value: 0.537
+        unit: MJ
+        rel_tol: 0.012
+- id: H-2009-V1
+  title: Steel balls in oil
+  kind: cross_check
+  source: Finite volumes give mean temperature and flux after 120 s.
+  inputs:
+    shape: sphere
+    size: 60 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 850 degC
+    fluid_temperature: 40 degC
+    coefficient: 300 W/(m**2*K)
+    time: 2 min
+    mass: 500 kg
+  expect:
+    no_warnings: true
+    results:
+      progress:
+        value: 0.521139265
+        unit: '1'
+        rel_tol: 0.0003
+      heat_per_mass:
+        value: 253.273683
+        unit: kJ/kg
+        rel_tol: 0.0003
+      greatest_per_mass:
+        value: 486.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      heat_per_surface:
+        value: 19755.3473
+        unit: kJ/m**2
+        rel_tol: 0.0003
+      heat_flux:
+        value: 111261.34
+        unit: W/m**2
+        rel_tol: 0.0003
+      mean_flux:
+        value: 164627.894
+        unit: W/m**2
+        rel_tol: 0.0003
+      heat:
+        value: 126.636841
+        unit: MJ
+        rel_tol: 0.0003
+      power:
+        value: 713.213716
+        unit: kW
+        rel_tol: 0.0003
+      mean_temperature:
+        value: 427.877195
+        unit: degC
+        rel_tol: 0.0003
+- id: H-2009-B1
+  title: Long time
+  kind: boundary
+  source: All the heat c·Δt = 0.6 x 880 kJ/kg has passed.
+  inputs:
+    shape: plate
+    size: 20 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 900 degC
+    coefficient: 150 W/(m**2*K)
+    time: 10 hour
+  expect:
+    results:
+      progress:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_per_mass:
+        value: -528.0
+        unit: kJ/kg
+        rel_tol: 1.0e-06
+      mean_temperature:
+        value: 900.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-2009-R1
+  title: No time
+  kind: reject
+  source: Nothing has passed.
+  inputs:
+    shape: plate
+    size: 20 mm
+    conductivity: 40 W/(m*K)
+    density: 7800 kg/m**3
+    specific_heat: 600 J/(kg*K)
+    initial_temperature: 20 degC
+    fluid_temperature: 900 degC
+    coefficient: 150 W/(m**2*K)
+    time: 0 s
+  expect_error: out_of_scope
