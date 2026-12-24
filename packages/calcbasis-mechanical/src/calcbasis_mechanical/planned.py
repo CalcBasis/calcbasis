@@ -5643,6 +5643,42 @@ _PLANNED = (
         keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
         related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
+    PlannedCalculation(
+        id="mechanical/L-4311",
+        name="Wind on the structure of a low building (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "External pressures on all surfaces of a low gable or flat building in Canada for the wind across and along the ridge, with the end zones, the horizontal force and the uplift of the main structure, from Table 4.1.7.6 of the National Building Code 2025."
+        ),
+        methods=("NBC Canada 2025 4.1.7.6, Table 4.1.7.6 and Figure 4.1.7.6.-A",),
+        keywords=("NBCC 2025 low building wind", "NBCC low-rise building wind load end zone", "CgCp Canada", "Figure 4.1.7.6.-A", "metal building frame wind Canada", "load case A load case B wind", "end zone 1E 2E 3E 4E", "加拿大低层建筑风荷载", "加拿大门式刚架风荷载", "轻钢厂房风荷载 加拿大",),
+        related=("mechanical/L-4312", "mechanical/L-4301", "mechanical/L-5211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-4312",
+        name="Wind on cladding of a low building (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Outward and inward wind pressure on cladding, purlins, girts and fasteners of a low building in Canada, by zone and tributary area, for walls and for flat, gable, hip, multi-ridge, monoslope and sawtooth roofs, from the curves of the National Building Code 2025."
+        ),
+        methods=("NBC Canada 2025 4.1.7.6, Figures 4.1.7.6.-B to -H",),
+        keywords=("NBCC 2025 cladding wind", "components and cladding Canada", "Figure 4.1.7.6.-C", "CgCp tributary area", "purlin girt wind Canada", "roof corner uplift Canada", "加拿大围护结构风荷载", "加拿大檩条墙梁风荷载", "屋面角区风吸力 加拿大",),
+        related=("mechanical/L-4311", "mechanical/L-4301", "mechanical/L-5211",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8309",
+        name="Earthquake force on non-structural components (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Lateral earthquake force on cladding, parapets, ceilings, equipment, tanks, pipes, cable trays and racks in a building in Canada, and on their connections, with C_p, A_r and R_p from the table of the National Building Code 2025."
+        ),
+        methods=("NBC Canada 2025 4.1.8.18 and Table 4.1.8.18",),
+        keywords=("NBCC 2025 non-structural components", "Vp = PGA IE Sp Wp", "Sp = Cp Ar Ax / Rp", "seismic restraint equipment Canada", "Table 4.1.8.18", "operational and functional components", "加拿大非结构构件地震力", "加拿大设备抗震支架", "吊顶 管道 设备 地震力 加拿大",),
+        related=("mechanical/L-8303", "mechanical/L-6101", "mechanical/L-8304",),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

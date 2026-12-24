@@ -1,0 +1,231 @@
+calculation: mechanical/L-5212
+cases:
+- id: L-5212-V1
+  title: Rooftop unit 2 m high and 6 m long
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.7.(1): γ = 3.275; 0.67·3.275·2/2.0 = 2.1943; 1.0861·3.275·6/(7.5·2.0) + 1 = 2.4227; x_d = min(6.7,
+    4.0) m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 2 m
+    projection_length: 6 m
+    distance: 1 m
+  expect:
+    warnings:
+    - edition
+    results:
+      drift_factor:
+        value: 2.19425
+        unit: '1'
+        rel_tol: 2.0e-06
+      factor_by_height:
+        value: 2.19425
+        unit: '1'
+        rel_tol: 2.0e-06
+      factor_by_length:
+        value: 2.4227348
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 4.0
+        unit: m
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 4.8885
+        unit: kPa
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      load_at_distance:
+        value: 4.291375
+        unit: kPa
+        rel_tol: 2.0e-06
+      drift_line_load:
+        value: 4.777
+        unit: kN/m
+        rel_tol: 2.0e-06
+- id: L-5212-V2
+  title: Tall chimney 4 m wide, length governs
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.7.(1): F_ws·γ·4/15 + 1 = 1.9485; x_d = min(16.75, 2.667) m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 5 m
+    projection_length: 4 m
+  expect:
+    warnings:
+    - edition
+    results:
+      drift_factor:
+        value: 1.94848986
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 2.66666667
+        unit: m
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 4.39697973
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5212-V3
+  title: Long low penthouse on a High category building
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.7.(1): height governs both: C_a0 = 0.67·3.275·1.1/2.0, x_d = 3.35·1.1 = 3.685 m; I_S = 1.15.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 1.1 m
+    projection_length: 30 m
+    importance_category: high
+  expect:
+    warnings:
+    - edition
+    results:
+      drift_factor:
+        value: 1.2068375
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 3.685
+        unit: m
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 3.35072625
+        unit: kPa
+        rel_tol: 2.0e-06
+      drift_line_load:
+        value: 0.876525616
+        unit: kN/m
+        rel_tol: 2.0e-06
+- id: L-5212-V4
+  title: 'Exposed roof: C_w stays at 1.0 in the drift'
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.2.(3), (4)(b): the uniform load has C_w = 0.804, the drift 1.0; beyond the drift the uniform load
+    applies.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 2 m
+    projection_length: 6 m
+    exposure: exposed
+    distance: 5 m
+  expect:
+    warnings:
+    - edition
+    results:
+      snow_load:
+        value: 2.10809466
+        unit: kPa
+        rel_tol: 2.0e-06
+      drift_factor:
+        value: 2.19425
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 4.8885
+        unit: kPa
+        rel_tol: 2.0e-06
+      load_at_distance:
+        value: 2.10809466
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5212-B1
+  title: Projection shorter than 3 m
+  kind: boundary
+  source: NBC 2025 4.1.6.7.(3).
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 2 m
+    projection_length: 2.9 m
+    distance: 0.5 m
+  expect:
+    warnings:
+    - edition
+    - no_drift
+    results:
+      drift_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      drift_peak_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      load_at_distance:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5212-B2
+  title: Projection too low for a drift
+  kind: boundary
+  source: 'NBC 2025 4.1.6.7.(1): 0.67·3.275·0.8/2.0 = 0.878 is below 1.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 0.8 m
+    projection_length: 6 m
+  expect:
+    warnings:
+    - edition
+    - no_drift
+    results:
+      factor_by_height:
+        value: 0.8777
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5212-R1
+  title: Winter average temperature above freezing
+  kind: reject
+  source: 'NBC 2025 Appendix C: T_ws is at or below 0 °C.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: 3 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    projection_height: 2 m
+    projection_length: 6 m
+  expect_error: out_of_scope
