@@ -9,7 +9,7 @@ import math
 
 from calcbasis import CalcError, Param, Source
 
-from ..unitops._common import ATMOSPHERE, PSYCHROLIB, WATER_HEAT, G, one_of, positive, scope_error, share  # noqa: F401
+from ..unitops._common import ATMOSPHERE, PSYCHROLIB, WATER_HEAT, G, bisect, one_of, positive, scope_error, share  # noqa: F401
 
 R_GAS = 8.314462618  # kJ/(kmol·K), CODATA 2018 (exact)
 KELVIN = 273.15
@@ -167,3 +167,35 @@ DUCT = _own(
     "Friction in ducts",
     "Darcy-Weisbach equation with the hydraulic diameter, solved for the size; the friction factor is that of mechanical/P-303.",
 )
+
+
+PRESENT_VALUE = _own(
+    "Present value of yearly payments",
+    "Sum of a geometric series: each payment is divided by the interest that has run until it falls due.",
+)
+VALVE = _own(
+    "Flow coefficient of a valve",
+    "Definition of Kv as the flow of water in m³/h at 1 bar of pressure drop, and of an equal percentage characteristic.",
+)
+VACUUM_TIME = _own(
+    "Balance of gas in a vessel that is pumped down",
+    "Linear differential equation for the pressure with a constant pumping speed and a constant leak, solved in closed form.",
+)
+MOLECULAR = _own(
+    "Leak rates of different gases",
+    "In free molecular flow the leak rate follows the mean speed of the molecules, the inverse root of the molar mass.",
+)
+SLIP = _own(
+    "Power balance of a slip drive",
+    "Equal torque on both sides, so the share of the power lost is the slip; the largest loss follows from its derivative.",
+)
+WEAR = _own(
+    "Least cost of overhaul and wear",
+    "The cost per hour is the overhaul spread over its interval plus the mean loss by a linear wear; its least value follows from the derivative.",
+)
+
+
+def annuity(interest: float, growth: float, years: float) -> float:
+    """Sum of [(1 + growth)/(1 + interest)]^j for j = 1 to years."""
+    x = (1.0 + growth) / (1.0 + interest)
+    return sum(x**j for j in range(1, round(years) + 1))

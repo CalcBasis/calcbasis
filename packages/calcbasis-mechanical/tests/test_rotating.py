@@ -167,3 +167,52 @@ def test_duct_of_a_square_section_is_wider_than_none():
     width = _run("Q-6105", height=f"{round_duct['diameter']:.12g} mm", **flow)["width"]
     # A square of the same hydraulic diameter has more area, so less width is enough.
     assert width < round_duct["diameter"]
+
+
+def test_equal_pumps_in_parallel_share_the_flow():
+    pump = {"shutoff_head": "40 m", "flow": "100 m**3/h", "head": "32 m"}
+    r = _run(
+        "Q-2006", pumps=[pump] * 3, static_head="10 m", system_flow="200 m**3/h", system_loss="8 m", least_share=0.1
+    )
+    assert r["first_pump_flow"] == pytest.approx(r["flow"] / 3.0, rel=1e-9)
+    assert r["flow_without_weakest"] < r["flow"]
+
+
+def test_added_clearance_and_wanted_share_are_inverse():
+    gas = {"suction_pressure": "200 kPa", "discharge_pressure": "700 kPa", "clearance": 0.12, "expansion_exponent": 1.3}
+    added = _run("Q-8009", capacity_share=0.6, **gas)["pocket_clearance"]
+    assert _run("Q-8009", added_clearance=added, **gas)["share"] == pytest.approx(0.6, rel=1e-12)
+
+
+def test_solar_pump_volume_and_array_are_inverse():
+    site = {"head": "30 m", "sun_energy": "5 kW*hour/m**2", "pump_set_efficiency": 0.45, "array_factor": 0.8}
+    power = _run("Q-4207", daily_volume="35 m**3", **site)["required_array_power"]
+    assert _run("Q-4207", array_power=f"{power:.15g} kW", **site)["water_per_day"] == pytest.approx(35.0, rel=1e-12)
+
+
+def test_rise_test_gives_the_leak_of_the_pump_down():
+    leak = _run("Q-8307", volume="2 m**3", start_pressure="100 Pa", end_pressure="700 Pa", duration="20 min")[
+        "leak_rate"
+    ]
+    down = _run(
+        "Q-8301",
+        volume="2 m**3",
+        pump_speed="90 m**3/h",
+        start_pressure="100000 Pa",
+        end_pressure="1000 Pa",
+        leak_rate=f"{leak:.15g} Pa*m**3/s",
+    )
+    assert down["final_pressure"] == pytest.approx(leak / (90.0 / 3600.0), rel=1e-12)
+    assert down["time"] > down["time_tight"]
+
+
+@pytest.mark.parametrize("plungers", (3, 5, 7, 9))
+def test_odd_numbers_of_plungers_pulsate_less(plungers):
+    odd = _run("Q-4003", cylinders=plungers)["pulsation"]
+    assert odd < _run("Q-4003", cylinders=plungers + 1)["pulsation"]
+
+
+def test_internal_rate_leaves_no_present_value():
+    saving = {"investment": 9000, "energy_saved": "20000 kW*hour", "energy_price": 0.15, "years": 8}
+    rate = _run("Q-1108", interest=0.05, **saving)["internal_rate"]
+    assert _run("Q-1108", interest=rate, **saving)["net_present_value"] == pytest.approx(0.0, abs=1e-6)

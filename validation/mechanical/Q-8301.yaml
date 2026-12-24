@@ -1,0 +1,108 @@
+calculation: mechanical/Q-8301
+cases:
+- id: Q-8301-V1
+  title: Tank of 2 m³ to 10 mbar
+  kind: cross_check
+  source: Balance of the gas integrated in time (scipy solve_ivp) until the pressure is reached.
+  inputs:
+    volume: 2 m**3
+    pump_speed: 100 m**3/h
+    conductance: 300 m**3/h
+    start_pressure: 101325 Pa
+    end_pressure: 1000 Pa
+    leak_rate: 1 Pa*m**3/s
+    ultimate_pressure: 20 Pa
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 7.50093489
+        unit: min
+        rel_tol: 1.0e-06
+      effective_speed:
+        value: 75.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      final_pressure:
+        value: 68.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 1.6
+        unit: min
+        rel_tol: 1.0e-06
+      time_tight:
+        value: 7.38933308
+        unit: min
+        rel_tol: 1.0e-06
+      pump_inlet_pressure:
+        value: 755.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-8301-V2
+  title: Tight vessel
+  kind: hand_calculation
+  source: Five time constants of 1 min bring the pressure to e⁻⁵.
+  inputs:
+    volume: 1 m**3
+    pump_speed: 60 m**3/h
+    start_pressure: 100000 Pa
+    end_pressure: 673.794699909 Pa
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      time_tight:
+        value: 5.0
+        unit: min
+        rel_tol: 1.0e-06
+      final_pressure:
+        value: 0.0
+        unit: Pa
+        abs_tol: 1.0e-06
+- id: Q-8301-B1
+  title: Close to the final pressure
+  kind: boundary
+  source: 'Base 100 Pa and 110 Pa wanted: ln(9900/10) minutes.'
+  inputs:
+    volume: 1 m**3
+    pump_speed: 60 m**3/h
+    start_pressure: 10000 Pa
+    end_pressure: 110 Pa
+    ultimate_pressure: 100 Pa
+  expect:
+    warnings:
+    - near_final
+    results:
+      time:
+        value: 6.89770494
+        unit: min
+        rel_tol: 1.0e-06
+      final_pressure:
+        value: 100.0
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: Q-8301-R1
+  title: Leak too large
+  kind: reject
+  source: The vessel stays at 600 Pa.
+  inputs:
+    volume: 1 m**3
+    pump_speed: 60 m**3/h
+    start_pressure: 10000 Pa
+    end_pressure: 100 Pa
+    leak_rate: 10 Pa*m**3/s
+  expect_error: out_of_scope
+- id: Q-8301-R2
+  title: Pressure should rise
+  kind: reject
+  source: End above start.
+  inputs:
+    volume: 1 m**3
+    pump_speed: 60 m**3/h
+    start_pressure: 100 Pa
+    end_pressure: 1000 Pa
+  expect_error: invalid_value

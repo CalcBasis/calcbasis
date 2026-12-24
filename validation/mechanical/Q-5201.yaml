@@ -1,0 +1,170 @@
+calculation: mechanical/Q-5201
+cases:
+- id: Q-5201-V1
+  title: Heating loop of 5 m³
+  kind: cross_check
+  source: Densities of water from IAPWS-IF97 (iapws package); the filling pressure by root search on the law of
+    Boyle.
+  inputs:
+    flow: 40 m**3/h
+    loop_loss: 120 kPa
+    pump_efficiency: 0.7
+    system_volume: 5000 L
+    fill_temperature: 10 degC
+    largest_temperature: 80 degC
+    static_height: 15 m
+    top_pressure: 50 kPa
+    final_pressure: 450 kPa
+    water_reserve: 0.005
+  expect:
+    no_warnings: true
+    results:
+      pump_head:
+        value: 12.5916424
+        unit: m
+        rel_tol: 0.0002
+      shaft_power:
+        value: 1.9047619
+        unit: kW
+        rel_tol: 1.0e-06
+      gas_pressure:
+        value: 197.055847
+        unit: kPa
+        rel_tol: 0.0002
+      expansion_share:
+        value: 0.0287081265
+        unit: '1'
+        rel_tol: 0.002
+      expansion_volume:
+        value: 143.540633
+        unit: L
+        rel_tol: 0.002
+      vessel_volume:
+        value: 367.356442
+        unit: L
+        rel_tol: 0.002
+      filling_pressure:
+        value: 218.844603
+        unit: kPa
+        rel_tol: 0.001
+- id: Q-5201-V2
+  title: Chilled water loop
+  kind: cross_check
+  source: As before from 6 to 35 °C at 90 kPa, without a reserve.
+  inputs:
+    flow: 40 m**3/h
+    loop_loss: 120 kPa
+    pump_efficiency: 0.7
+    system_volume: 20000 L
+    fill_temperature: 6 degC
+    largest_temperature: 35 degC
+    static_height: 30 m
+    top_pressure: 50 kPa
+    final_pressure: 700 kPa
+    water_reserve: 0
+    atmospheric_pressure: 90 kPa
+  expect:
+    no_warnings: true
+    results:
+      gas_pressure:
+        value: 344.182723
+        unit: kPa
+        rel_tol: 0.0002
+      expansion_share:
+        value: 0.00593985347
+        unit: '1'
+        rel_tol: 0.003
+      vessel_volume:
+        value: 263.758089
+        unit: L
+        rel_tol: 0.003
+      filling_pressure:
+        value: 344.182723
+        unit: kPa
+        rel_tol: 0.0002
+- id: Q-5201-B1
+  title: No change of temperature
+  kind: boundary
+  source: 'The vessel only holds the reserve: 25 L·(450 + 101.325)/(450 − 50).'
+  inputs:
+    flow: 40 m**3/h
+    loop_loss: 120 kPa
+    pump_efficiency: 0.7
+    system_volume: 5000 L
+    fill_temperature: 10 degC
+    largest_temperature: 10 degC
+    static_height: 0 m
+    top_pressure: 50 kPa
+    final_pressure: 450 kPa
+    water_reserve: 0.005
+  expect:
+    warnings:
+    - no_expansion
+    results:
+      expansion_volume:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-06
+      vessel_volume:
+        value: 34.4578125
+        unit: L
+        rel_tol: 1.0e-06
+      gas_pressure:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: Q-5201-B2
+  title: Hot water that boils at the top
+  kind: boundary
+  source: At 120 °C the vapour pressure is 198.7 kPa, 97.3 kPa gauge.
+  inputs:
+    flow: 40 m**3/h
+    loop_loss: 120 kPa
+    pump_efficiency: 0.7
+    system_volume: 5000 L
+    fill_temperature: 10 degC
+    largest_temperature: 120 degC
+    static_height: 15 m
+    top_pressure: 50 kPa
+    final_pressure: 450 kPa
+    water_reserve: 0.005
+  expect:
+    warnings:
+    - may_boil
+    results:
+      gas_pressure:
+        value: 197.055847
+        unit: kPa
+        rel_tol: 0.0002
+- id: Q-5201-R1
+  title: Building too high for the vessel
+  kind: reject
+  source: 60 m need 588 kPa.
+  inputs:
+    flow: 40 m**3/h
+    loop_loss: 120 kPa
+    pump_efficiency: 0.7
+    system_volume: 5000 L
+    fill_temperature: 10 degC
+    largest_temperature: 80 degC
+    static_height: 60 m
+    top_pressure: 50 kPa
+    final_pressure: 450 kPa
+    water_reserve: 0.005
+  expect_error: out_of_scope
+- id: Q-5201-R2
+  title: Temperatures swapped
+  kind: reject
+  source: The highest is below the lowest.
+  inputs:
+    flow: 40 m**3/h
+    loop_loss: 120 kPa
+    pump_efficiency: 0.7
+    system_volume: 5000 L
+    fill_temperature: 10 degC
+    largest_temperature: 5 degC
+    static_height: 15 m
+    top_pressure: 50 kPa
+    final_pressure: 450 kPa
+    water_reserve: 0.005
+  expect_error: invalid_value

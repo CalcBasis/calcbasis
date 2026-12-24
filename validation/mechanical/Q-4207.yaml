@@ -1,0 +1,114 @@
+calculation: mechanical/Q-4207
+cases:
+- id: Q-4207-V1
+  title: 20 m³ a day from 45 m
+  kind: hand_calculation
+  source: 2.452 kWh for the water, 6.129 kWh of electricity.
+  inputs:
+    head: 45 m
+    sun_energy: 5.5 kW*hour/m**2
+    pump_set_efficiency: 0.4
+    array_factor: 0.8
+    daily_volume: 20 m**3
+    module_efficiency: 0.2
+    reserve_days: 2
+  expect:
+    no_warnings: true
+    results:
+      hydraulic_energy:
+        value: 2.4516625
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      electrical_energy:
+        value: 6.12915625
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      required_array_power:
+        value: 1.39299006
+        unit: kW
+        rel_tol: 1.0e-06
+      water_per_day:
+        value: 20.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      peak_flow:
+        value: 3.63636364
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      module_area:
+        value: 6.96495028
+        unit: m**2
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 40.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Q-4207-V2
+  title: Water from a given array
+  kind: hand_calculation
+  source: 2 kW give 8.8 kWh a day, 3.52 kWh of them in the water.
+  inputs:
+    head: 45 m
+    sun_energy: 5.5 kW*hour/m**2
+    pump_set_efficiency: 0.4
+    array_factor: 0.8
+    array_power: 2 kW
+  expect:
+    no_warnings: true
+    results:
+      electrical_energy:
+        value: 8.8
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      hydraulic_energy:
+        value: 3.52
+        unit: kW*hour
+        rel_tol: 1.0e-06
+      water_per_day:
+        value: 28.7152086
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: Q-4207-B1
+  title: No losses
+  kind: boundary
+  source: 1 kW lifts 367.1 m³ by 1 m in each hour of full sun.
+  inputs:
+    array_power: 1 kW
+    head: 1 m
+    sun_energy: 1 kW*hour/m**2
+    pump_set_efficiency: 1
+    array_factor: 1
+  expect:
+    no_warnings: true
+    results:
+      water_per_day:
+        value: 367.097837
+        unit: m**3
+        rel_tol: 1.0e-06
+      peak_flow:
+        value: 367.097837
+        unit: m**3/h
+        rel_tol: 1.0e-06
+- id: Q-4207-R1
+  title: Volume and array
+  kind: reject
+  source: Only one may be given.
+  inputs:
+    head: 45 m
+    sun_energy: 5.5 kW*hour/m**2
+    pump_set_efficiency: 0.4
+    array_factor: 0.8
+    daily_volume: 20 m**3
+    array_power: 2 kW
+  expect_error: invalid_value
+- id: Q-4207-R2
+  title: More sun than space has
+  kind: reject
+  source: 40 kWh/m² a day.
+  inputs:
+    head: 45 m
+    sun_energy: 40 kW*hour/m**2
+    pump_set_efficiency: 0.4
+    array_factor: 0.8
+    daily_volume: 20 m**3
+  expect_error: out_of_scope
