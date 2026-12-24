@@ -1,0 +1,313 @@
+calculation: mechanical/K-6205
+cases:
+- id: K-6205-V1
+  title: Pedestal of a 10 t deck crane
+  kind: cross_check
+  source: Area and second moment of the ring by integration over its radius, in the script of this page.
+  inputs:
+    safe_load:
+      value: 10.0
+      unit: t
+    diameter:
+      value: 1500.0
+      unit: mm
+    thickness:
+      value: 18.0
+      unit: mm
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 490.0
+      unit: MPa
+    moment:
+      value: 3900.0
+      unit: kN*m
+    force:
+      value: 480.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 838.051256
+        unit: cm**2
+        rel_tol: 1.0e-06
+      modulus:
+        value: 30681.7269
+        unit: cm**3
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 127.111489
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 5.7275733
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 132.839062
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 223.65
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 59.3959591
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_utilization:
+        value: 62.365757
+        unit: percent
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 83.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 88.2629108
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6205-V2
+  title: Offshore crane with wind
+  kind: cross_check
+  source: Area and second moment of the ring by integration over its radius, in the script of this page.
+  inputs:
+    safe_load:
+      value: 200.0
+      unit: t
+    diameter:
+      value: 3000.0
+      unit: mm
+    thickness:
+      value: 25.0
+      unit: mm
+    yield_strength:
+      value: 355.0
+      unit: MPa
+    tensile_strength:
+      value: 440.0
+      unit: MPa
+    moment:
+      value: 46000.0
+      unit: kN*m
+    force:
+      value: 5200.0
+      unit: kN
+    loads: with_wind
+  expect:
+    warnings:
+    - overloaded
+    results:
+      area:
+        value: 2336.55954
+        unit: cm**2
+        rel_tol: 1.0e-06
+      modulus:
+        value: 172345.605
+        unit: cm**3
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 266.905559
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 22.2549433
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 289.160502
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 252.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 114.723468
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_utilization:
+        value: 135.756104
+        unit: percent
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 128.450704
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6205-V3
+  title: Thin wall
+  kind: cross_check
+  source: Area and second moment of the ring by integration over its radius, in the script of this page.
+  inputs:
+    safe_load:
+      value: 3.0
+      unit: t
+    diameter:
+      value: 900.0
+      unit: mm
+    thickness:
+      value: 6.0
+      unit: mm
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+    moment:
+      value: 300.0
+      unit: kN*m
+    force:
+      value: 90.0
+      unit: kN
+  expect:
+    warnings:
+    - too_thin
+    - wall_buckling
+    results:
+      area:
+        value: 168.51503
+        unit: cm**2
+        rel_tol: 1.0e-06
+      modulus:
+        value: 3741.37069
+        unit: cm**3
+        rel_tol: 1.0e-06
+      design_strength:
+        value: 235.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 80.1845164
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 5.3407699
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress:
+        value: 85.5252863
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 148.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 57.7678395
+        unit: percent
+        rel_tol: 1.0e-06
+      simple_utilization:
+        value: 60.6562315
+        unit: percent
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 6.75
+        unit: mm
+        rel_tol: 1.0e-06
+      ratio:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6205-B1
+  title: Limits at 5 t
+  kind: boundary
+  source: From 5 t the wall needs 7.5 mm, and D/t is at most 23500/R_e.
+  inputs:
+    safe_load:
+      value: 5.0
+      unit: t
+    diameter:
+      value: 800.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+    moment:
+      value: 100.0
+      unit: kN*m
+    force:
+      value: 0.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 7.5
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ratio:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 148.05
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: K-6205-R1
+  title: Wall thicker than the radius
+  kind: reject
+  source: No tube is left.
+  inputs:
+    safe_load:
+      value: 5.0
+      unit: t
+    diameter:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 50.0
+      unit: mm
+    yield_strength:
+      value: 235.0
+      unit: MPa
+    tensile_strength:
+      value: 400.0
+      unit: MPa
+    moment:
+      value: 10.0
+      unit: kN*m
+    force:
+      value: 0.0
+      unit: kN
+  expect_error: invalid_value

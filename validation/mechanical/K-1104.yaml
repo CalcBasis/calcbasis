@@ -1,0 +1,270 @@
+calculation: mechanical/K-1104
+cases:
+- id: K-1104-V1
+  title: Bridge crane over a step of 1 mm
+  kind: cross_check
+  source: Motion of the mass followed in 6000 time steps, in the script of this page.
+  inputs:
+    fault: step
+    size:
+      value: 1.0
+      unit: mm
+    wheel_radius:
+      value: 315.0
+      unit: mm
+    speed:
+      value: 1.6
+      unit: m/s
+    frequency:
+      value: 4.0
+      unit: Hz
+    wheel_load:
+      value: 180.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      path:
+        value: 25.0798724
+        unit: mm
+        rel_tol: 1.0e-06
+      movement:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 15.6749203
+        unit: ms
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 0.062699681
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_during:
+        value: 0.617533288
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      acceleration_after:
+        value: 0.629336505
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      travel_factor:
+        value: 1.06417446
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_factor:
+        value: 0.935825536
+        unit: '1'
+        rel_tol: 1.0e-05
+      largest_wheel_load:
+        value: 191.551403
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1104-V2
+  title: Gap of 20 mm
+  kind: cross_check
+  source: Motion of the mass followed in 6000 time steps, in the script of this page.
+  inputs:
+    fault: gap
+    size:
+      value: 20.0
+      unit: mm
+    wheel_radius:
+      value: 200.0
+      unit: mm
+    speed:
+      value: 1.0
+      unit: m/s
+    frequency:
+      value: 6.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      path:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+      movement:
+        value: 0.250156446
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 20.0
+        unit: ms
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_during:
+        value: 0.348230587
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      acceleration_after:
+        value: 0.132790811
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      travel_factor:
+        value: 1.03550964
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_factor:
+        value: 0.964490362
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-1104-V3
+  title: Slow crawl over a high step
+  kind: cross_check
+  source: Motion of the mass followed in 6000 time steps, in the script of this page.
+  inputs:
+    fault: step
+    size:
+      value: 3.0
+      unit: mm
+    wheel_radius:
+      value: 250.0
+      unit: mm
+    speed:
+      value: 0.1
+      unit: m/s
+    frequency:
+      value: 5.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      path:
+        value: 38.6134692
+        unit: mm
+        rel_tol: 1.0e-06
+      movement:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 386.134692
+        unit: ms
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 1.93067346
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_during:
+        value: 0.202921544
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      acceleration_after:
+        value: 0.207831329
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      travel_factor:
+        value: 1.0211929
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_factor:
+        value: 0.978807102
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-1104-V4
+  title: Stiff trolley over a high step
+  kind: cross_check
+  source: Motion of the mass followed in 6000 time steps, in the script of this page.
+  inputs:
+    fault: step
+    size:
+      value: 4.0
+      unit: mm
+    wheel_radius:
+      value: 160.0
+      unit: mm
+    speed:
+      value: 1.5
+      unit: m/s
+    frequency:
+      value: 12.0
+      unit: Hz
+  expect:
+    warnings:
+    - wheel_jumps
+    results:
+      path:
+        value: 35.5527777
+        unit: mm
+        rel_tol: 1.0e-06
+      movement:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-06
+      time:
+        value: 23.7018518
+        unit: ms
+        rel_tol: 1.0e-06
+      time_ratio:
+        value: 0.284422221
+        unit: '1'
+        rel_tol: 1.0e-06
+      acceleration_during:
+        value: 15.9690197
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      acceleration_after:
+        value: 21.0668251
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      travel_factor:
+        value: 3.14821831
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_factor:
+        value: -1.14821831
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: K-1104-B1
+  title: Very fast wheel
+  kind: boundary
+  source: A quick step pushes the spring by its full height, so the acceleration is h·ω².
+  inputs:
+    fault: step
+    size:
+      value: 1.0
+      unit: mm
+    wheel_radius:
+      value: 300.0
+      unit: mm
+    speed:
+      value: 20.0
+      unit: m/s
+    frequency:
+      value: 1.0
+      unit: Hz
+  expect:
+    no_warnings: true
+    results:
+      acceleration_after:
+        value: 0.0394784176
+        unit: m/s**2
+        rel_tol: 0.0001
+      path:
+        value: 24.4744765
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-1104-R1
+  title: Step higher than the wheel centre
+  kind: reject
+  source: The wheel cannot climb it.
+  inputs:
+    fault: step
+    size:
+      value: 320.0
+      unit: mm
+    wheel_radius:
+      value: 300.0
+      unit: mm
+    speed:
+      value: 1.0
+      unit: m/s
+    frequency:
+      value: 4.0
+      unit: Hz
+  expect_error: invalid_value

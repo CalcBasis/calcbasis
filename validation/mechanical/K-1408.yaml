@@ -1,0 +1,245 @@
+calculation: mechanical/K-1408
+cases:
+- id: K-1408-V1
+  title: Telescopic crane with 60 m hook height
+  kind: cross_check
+  source: Pressure added up over the height by adaptive integration, permitted wind from a root search, in the script
+    of this page.
+  inputs:
+    mean_speed:
+      value: 7.0
+      unit: m/s
+    top_height:
+      value: 62.0
+      unit: m
+    gust_limit:
+      value: 12.8
+      unit: m/s
+    foot_height:
+      value: 3.0
+      unit: m
+    jib_area:
+      value: 48.0
+      unit: m**2
+    load_mass:
+      value: 8.0
+      unit: t
+  expect:
+    no_warnings: true
+    results:
+      gust_speed:
+        value: 11.8371788
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure:
+        value: 87.5742517
+        unit: Pa
+        rel_tol: 1.0e-06
+      gust_10:
+        value: 9.8
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_10:
+        value: 60.025
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.69102555
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_mean_speed:
+        value: 7.56937115
+        unit: m/s
+        rel_tol: 1.0e-08
+      permitted_gust_10:
+        value: 10.5971196
+        unit: m/s
+        rel_tol: 1.0e-08
+      jib_force:
+        value: 4.2722362
+        unit: kN
+        rel_tol: 1.0e-07
+      jib_moment:
+        value: 135.671201
+        unit: kN*m
+        rel_tol: 1.0e-07
+      jib_force_simple:
+        value: 5.0442769
+        unit: kN
+        rel_tol: 1.0e-06
+      saving:
+        value: 15.30528
+        unit: percent
+        rel_tol: 1.0e-06
+      load_force:
+        value: 0.840712817
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1408-V2
+  title: Lattice jib and a facade panel
+  kind: cross_check
+  source: Pressure added up over the height by adaptive integration, permitted wind from a root search, in the script
+    of this page.
+  inputs:
+    mean_speed:
+      value: 8.5
+      unit: m/s
+    top_height:
+      value: 110.0
+      unit: m
+    gust_limit:
+      value: 9.8
+      unit: m/s
+    foot_height:
+      value: 2.5
+      unit: m
+    jib_area:
+      value: 95.0
+      unit: m**2
+    jib_coefficient:
+      value: 1.6
+      unit: '1'
+    load_mass:
+      value: 2.0
+      unit: t
+    load_area_ratio:
+      value: 4.5
+      unit: m**2/t
+    load_coefficient:
+      value: 1.3
+      unit: '1'
+  expect:
+    warnings:
+    - too_windy
+    - large_sail
+    results:
+      gust_speed:
+        value: 15.2908774
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure:
+        value: 146.131832
+        unit: Pa
+        rel_tol: 1.0e-06
+      gust_10:
+        value: 11.9
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_10:
+        value: 88.50625
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.79892675
+        unit: '1'
+        rel_tol: 1.0e-06
+      permitted_mean_speed:
+        value: 5.44769262
+        unit: m/s
+        rel_tol: 1.0e-08
+      permitted_gust_10:
+        value: 7.62676967
+        unit: m/s
+        rel_tol: 1.0e-08
+      jib_force:
+        value: 18.5542788
+        unit: kN
+        rel_tol: 1.0e-07
+      jib_moment:
+        value: 1082.29474
+        unit: kN*m
+        rel_tol: 1.0e-07
+      jib_force_simple:
+        value: 22.2120385
+        unit: kN
+        rel_tol: 1.0e-06
+      saving:
+        value: 16.4674654
+        unit: percent
+        rel_tol: 1.0e-06
+      load_force:
+        value: 1.70974244
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1408-V3
+  title: Storm region C, crane out of work
+  kind: cross_check
+  source: Pressure added up over the height by adaptive integration, permitted wind from a root search, in the script
+    of this page.
+  inputs:
+    mean_speed:
+      value: 28.0
+      unit: m/s
+    top_height:
+      value: 40.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      gust_speed:
+        value: 45.1974568
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure:
+        value: 1276.75631
+        unit: Pa
+        rel_tol: 1.0e-06
+      gust_10:
+        value: 39.2
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_10:
+        value: 960.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.61419488
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-1408-B1
+  title: At 10 m height
+  kind: boundary
+  source: The gust is 1.4 times the mean wind, and the pressure is 1.225 times its square.
+  inputs:
+    mean_speed:
+      value: 10.0
+      unit: m/s
+    top_height:
+      value: 10.0
+      unit: m
+    gust_limit:
+      value: 14.0
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      gust_speed:
+        value: 14.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure:
+        value: 122.5
+        unit: Pa
+        rel_tol: 1.0e-06
+      permitted_mean_speed:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: K-1408-R1
+  title: Jib foot above the head
+  kind: reject
+  source: The jib must point up.
+  inputs:
+    mean_speed:
+      value: 10.0
+      unit: m/s
+    top_height:
+      value: 10.0
+      unit: m
+    foot_height:
+      value: 12.0
+      unit: m
+    jib_area:
+      value: 20.0
+      unit: m**2
+  expect_error: invalid_value

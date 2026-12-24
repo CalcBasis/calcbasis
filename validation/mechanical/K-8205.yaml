@@ -1,0 +1,232 @@
+calculation: mechanical/K-8205
+cases:
+- id: K-8205-V1
+  title: Five tests of a truck crane
+  kind: cross_check
+  source: Least squares by matrix solution, tipping load from a root search, in the script of this page.
+  inputs:
+    tests:
+    - load:
+        value: 38.0
+        unit: t
+      radius:
+        value: 5.95
+        unit: m
+    - load:
+        value: 24.5
+        unit: t
+      radius:
+        value: 8.5
+        unit: m
+    - load:
+        value: 18.0
+        unit: t
+      radius:
+        value: 11.25
+        unit: m
+    - load:
+        value: 12.0
+        unit: t
+      radius:
+        value: 16.1
+        unit: m
+    - load:
+        value: 8.4
+        unit: t
+      radius:
+        value: 22.7
+        unit: m
+    radius:
+      value: 12.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 180.401879
+        unit: t*m
+        rel_tol: 1.0e-08
+      tipping_line:
+        value: 1.17140188
+        unit: m
+        rel_tol: 1.0e-08
+      largest_deviation:
+        value: 0.651501894
+        unit: percent
+        rel_tol: 1.0e-06
+      tipping_load:
+        value: 16.6597631
+        unit: t
+        rel_tol: 1.0e-08
+      rated_load:
+        value: 12.4948223
+        unit: t
+        rel_tol: 1.0e-08
+- id: K-8205-V2
+  title: With the jib brought to its head
+  kind: cross_check
+  source: Least squares by matrix solution, tipping load from a root search, in the script of this page.
+  inputs:
+    tests:
+    - load:
+        value: 60.0
+        unit: t
+      radius:
+        value: 7.2
+        unit: m
+    - load:
+        value: 31.0
+        unit: t
+      radius:
+        value: 11.1
+        unit: m
+    - load:
+        value: 17.0
+        unit: t
+      radius:
+        value: 17.0
+        unit: m
+    - load:
+        value: 9.5
+        unit: t
+      radius:
+        value: 25.0
+        unit: m
+    head_mass:
+      value: 3.5
+      unit: t
+    radius:
+      value: 28.0
+      unit: m
+    rated_share:
+      value: 85.0
+      unit: percent
+  expect:
+    warnings:
+    - outside_tests
+    results:
+      moment:
+        value: 291.206548
+        unit: t*m
+        rel_tol: 1.0e-08
+      tipping_line:
+        value: 2.66689984
+        unit: m
+        rel_tol: 1.0e-08
+      largest_deviation:
+        value: 0.752368659
+        unit: percent
+        rel_tol: 1.0e-06
+      tipping_load:
+        value: 7.99510114
+        unit: t
+        rel_tol: 1.0e-08
+      rated_load:
+        value: 6.79583597
+        unit: t
+        rel_tol: 1.0e-08
+- id: K-8205-V3
+  title: One bad test
+  kind: cross_check
+  source: Least squares by matrix solution, tipping load from a root search, in the script of this page.
+  inputs:
+    tests:
+    - load:
+        value: 30.0
+        unit: t
+      radius:
+        value: 6.0
+        unit: m
+    - load:
+        value: 20.0
+        unit: t
+      radius:
+        value: 8.6
+        unit: m
+    - load:
+        value: 15.0
+        unit: t
+      radius:
+        value: 9.0
+        unit: m
+    - load:
+        value: 10.0
+        unit: t
+      radius:
+        value: 14.0
+        unit: m
+  expect:
+    warnings:
+    - scatter
+    results:
+      moment:
+        value: 115.2
+        unit: t*m
+        rel_tol: 1.0e-08
+      tipping_line:
+        value: 2.2
+        unit: m
+        rel_tol: 1.0e-08
+      largest_deviation:
+        value: 9.77777778
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-8205-B1
+  title: Two tests give the line exactly
+  kind: boundary
+  source: A moment of 80 t·m about a line at 2 m passes through both tests.
+  inputs:
+    tests:
+    - load:
+        value: 20.0
+        unit: t
+      radius:
+        value: 6.0
+        unit: m
+    - load:
+        value: 10.0
+        unit: t
+      radius:
+        value: 10.0
+        unit: m
+    radius:
+      value: 7.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 80.0
+        unit: t*m
+        rel_tol: 1.0e-06
+      tipping_line:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+      tipping_load:
+        value: 16.0
+        unit: t
+        rel_tol: 1.0e-06
+      rated_load:
+        value: 12.0
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-8205-R1
+  title: Radius that grows with the load
+  kind: reject
+  source: The pairs are mixed up.
+  inputs:
+    tests:
+    - load:
+        value: 10.0
+        unit: t
+      radius:
+        value: 6.0
+        unit: m
+    - load:
+        value: 20.0
+        unit: t
+      radius:
+        value: 10.0
+        unit: m
+  expect_error: invalid_value

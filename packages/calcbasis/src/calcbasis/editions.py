@@ -72,6 +72,28 @@ EDITIONS: tuple[Edition, ...] = (
     ),
     # Australia
     Edition(
+        "EN 13000:2004",
+        r"EN 13000:2004\b",
+        "EN 13000:2010+A1:2014",
+        "https://www.dinmedia.de/en/standard/din-en-13000/205848019",
+        "2026-12-24",
+    ),
+    Edition(
+        "EN 14439:2006",
+        r"EN 14439:2006\b",
+        "EN 14439:2025",
+        "https://standards.iteh.ai/catalog/standards/cen/48c3d834-f7c9-4b16-931a-29d04e40306a/en-14439-2025",
+        "2026-12-24",
+    ),
+    Edition(
+        "SAE J1063 NOV93",
+        r"SAE J1063 NOV93\b",
+        "SAE J1063_202603",
+        "https://saemobilus.sae.org/standards/j1063_201306-cantilevered-boom-crane-structures-method-test",
+        "2026-12-24",
+    ),
+    *_iso("2026-12-24", {"ISO 8686-1:1989": "ISO 8686-1:2012"}),
+    Edition(
         "AS 1170.4-2007",
         r"AS 1170\.4-2007\b",
         "AS 1170.4:2024",
