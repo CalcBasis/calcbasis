@@ -405,10 +405,10 @@ HEAT = {
             "the energy code does not decide. Compare with the resistance from mechanical/H-7001."
         ),
         "formulas_latex": [
-            r"\Delta t_w = 3\ \text{K (wall)}, \ 4\ \text{K (roof) for comfort}; \quad \Delta t_w = t_i - t_d \ \text{for condensation}",
+            r"\begin{gathered} \Delta t_w = 3\ \text{K (wall)}, \ 4\ \text{K (roof) for comfort} \\ \Delta t_w = t_i - t_d \ \text{for condensation} \end{gathered}",
             r"R_n = \frac{(t_i - t_e) R_i}{\Delta t_w} - (R_i + R_e) \ge 0",
-            r"\varepsilon_1 = 1.0\ (\rho \ge 1200), \ 1.2\ (\rho \ge 800), \ 1.3\ (\rho \ge 500), \ 1.4\ \text{(below)}",
-            r"\varepsilon_2 = 1.0\ \text{(outdoor)}, \ 0.8\ \text{(unheated with windows)}, \ 0.5\ \text{(unheated without windows)}",
+            r"\begin{gathered} \varepsilon_1 = 1.0\ (\rho \ge 1200), \ 1.2\ (\rho \ge 800) \\ \varepsilon_1 = 1.3\ (\rho \ge 500), \ 1.4\ \text{(below)} \end{gathered}",
+            r"\begin{gathered} \varepsilon_2 = 1.0\ \text{(outdoor)}, \ 0.8\ \text{(unheated with windows)} \\ \varepsilon_2 = 0.5\ \text{(unheated without windows)} \end{gathered}",
             r"R_w = \varepsilon_1 \varepsilon_2 R_n, \quad K_x = \frac{1}{R_i + R_w + R_e}, \quad u = \frac{R_w}{R}",
             r"\theta_i = t_i - \frac{R_i (t_i - t_e)}{R_i + R + R_e}",
         ],
@@ -423,7 +423,7 @@ HEAT = {
             "mechanical/H-7101."
         ),
         "formulas_latex": [
-            r"\Delta t_g = 2\ \text{K (ground)}, \ 4\ \text{K (basement wall) for comfort}; \quad \Delta t_g = t_i - t_d \ \text{for condensation}",
+            r"\begin{gathered} \Delta t_g = 2\ \text{K (ground)}, \ 4\ \text{K (basement wall) for comfort} \\ \Delta t_g = t_i - t_d \ \text{for condensation} \end{gathered}",
             r"\theta_g = t_i - \Delta t_g, \ \text{not below } \theta_e",
             r"R_g = \frac{(\theta_g - \theta_e) R_i}{\Delta t_g} \ge 0, \quad u = \frac{R_g}{R}",
             r"\theta_i = \frac{t_i R + \theta_e R_i}{R + R_i}",

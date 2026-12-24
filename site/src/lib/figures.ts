@@ -6577,7 +6577,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/H-1306': {
     figure: 'straight-fin', title: 'A rod between two walls',
-    labels: { L: 'L', d: 'd', t1: 't_1', t2: 't_2', te: 't_e', tf: 't_f', xe: 'x_e', h: 'h', Q: 'Q_1', Q2: 'Q_2' },
+    labels: { L: 'L', t1: 't_1', t2: 't_2', te: 't_e', tf: 't_f', xe: 'x_e', h: 'h', Q: 'Q_1', Q2: 'Q_2' },
     caption: 'Both ends feed the heat that the sides give off, so the coldest place lies in between.',
   },
   'mechanical/H-7001': {
@@ -6592,7 +6592,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/H-7003': {
     figure: 'thermal-bridges', title: 'Where a wall unit loses more heat',
-    labels: { K: 'K', dK: 'ΔK', A: 'A', ti: 't_i' },
+    labels: { K: 'K', dK: 'ψ_j', A: 'A', ti: 't_i' },
     caption: 'Edges of windows, slabs and corners are lines of extra heat loss. Their sum is spread over the area of the wall.',
   },
   'mechanical/H-7005': {
@@ -6627,7 +6627,7 @@ export const FIGURES: Record<string, FigureSpec> = {
   },
   'mechanical/H-7303': {
     figure: 'vapor-profile', title: 'Condensation behind the insulation',
-    labels: { Pi: 'P_i', Pe: 'P_e', Pm: 'P_c', Ps: 'P_sc', Hi: 'H_i', He: 'H_e', tc: 'θ_c', ti: 't_i', te: 't_e' },
+    labels: { Pm: 'P_c', Ps: 'P_sc', Hi: 'H_i', He: 'H_e', tc: 'θ_c', ti: 't_i', te: 't_e' },
     caption: 'A high resistance to vapour on the warm side and a low one on the cold side keep the insulation dry.',
   },
   'mechanical/K-1001': {

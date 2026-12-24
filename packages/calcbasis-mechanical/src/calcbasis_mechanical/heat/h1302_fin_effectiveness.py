@@ -50,7 +50,7 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Fin effectiveness: does a fin pay, and how long should it be",
+        name="Fin effectiveness and useful fin length",
         version="1.0.0",
         summary=(
             "How many times more heat a fin gives off than the wall it stands on, the limit no length can exceed, "
