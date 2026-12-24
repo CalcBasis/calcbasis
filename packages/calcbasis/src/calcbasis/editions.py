@@ -79,6 +79,14 @@ EDITIONS: tuple[Edition, ...] = (
         "2026-12-24",
     ),
     Edition(
+        "EN 14439:2006",
+        r"EN 14439:2006\b",
+        "EN 14439:2025",
+        "https://standards.iteh.ai/catalog/standards/cen/48c3d834-f7c9-4b16-931a-29d04e40306a/en-14439-2025",
+        "2026-12-24",
+    ),
+    *_iso("2026-12-24", {"ISO 8686-1:1989": "ISO 8686-1:2012"}),
+    Edition(
         "AS 1170.4-2007",
         r"AS 1170\.4-2007\b",
         "AS 1170.4:2024",

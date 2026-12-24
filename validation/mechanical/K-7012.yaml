@@ -1,0 +1,322 @@
+calculation: mechanical/K-7012
+cases:
+- id: K-7012-V1
+  title: Outriggers, 1 percent, jib that bends
+  kind: cross_check
+  source: Crane kept level and gravity turned, moments as cross products, tipping slope from a root search, in the
+    script of this page.
+  inputs:
+    support: outriggers
+    slope:
+      value: 1.0
+      unit: percent
+    crane_mass:
+      value: 48.0
+      unit: t
+    front_lever:
+      value: 4.1
+      unit: m
+    rear_lever:
+      value: 2.9
+      unit: m
+    crane_height:
+      value: 2.6
+      unit: m
+    load_mass:
+      value: 12.0
+      unit: t
+    load_lever:
+      value: 9.0
+      unit: m
+    head_height:
+      value: 34.0
+      unit: m
+    extra_radius:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      level_tipping_load:
+        value: 21.8666667
+        unit: t
+        rel_tol: 1.0e-06
+      slope_tipping_load:
+        value: 19.6732394
+        unit: t
+        rel_tol: 1.0e-06
+      loss:
+        value: 10.0309172
+        unit: percent
+        rel_tol: 1.0e-06
+      level_ratio:
+        value: 1.82222222
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 1.63943662
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_growth:
+        value: 0.939503037
+        unit: m
+        rel_tol: 1.0e-06
+      release_force:
+        value: 1.2
+        unit: t
+        rel_tol: 1.0e-06
+      rear_hold:
+        value: 137.945103
+        unit: t*m
+        rel_tol: 1.0e-06
+      release_ratio:
+        value: 7.0701107
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_slope:
+        value: 15.3153153
+        unit: percent
+        rel_tol: 1.0e-08
+- id: K-7012-V2
+  title: Crawler crane on a steep pad with a long jib
+  kind: cross_check
+  source: Crane kept level and gravity turned, moments as cross products, tipping slope from a root search, in the
+    script of this page.
+  inputs:
+    support: crawlers
+    slope:
+      value: 5.0
+      unit: percent
+    crane_mass:
+      value: 90.0
+      unit: t
+    front_lever:
+      value: 3.4
+      unit: m
+    rear_lever:
+      value: 0.4
+      unit: m
+    crane_height:
+      value: 3.2
+      unit: m
+    load_mass:
+      value: 16.0
+      unit: t
+    load_lever:
+      value: 16.0
+      unit: m
+    head_height:
+      value: 60.0
+      unit: m
+    release_share:
+      value: 30.0
+      unit: percent
+  expect:
+    warnings:
+    - tips
+    - tips_back
+    results:
+      level_tipping_load:
+        value: 19.125
+        unit: t
+        rel_tol: 1.0e-06
+      slope_tipping_load:
+        value: 15.3473684
+        unit: t
+        rel_tol: 1.0e-06
+      loss:
+        value: 19.752322
+        unit: percent
+        rel_tol: 1.0e-06
+      level_ratio:
+        value: 1.1953125
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 0.959210526
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_growth:
+        value: 2.97629444
+        unit: m
+        rel_tol: 1.0e-06
+      release_force:
+        value: 4.8
+        unit: t
+        rel_tol: 1.0e-06
+      rear_hold:
+        value: 21.5730505
+        unit: t*m
+        rel_tol: 1.0e-06
+      release_ratio:
+        value: 0.267857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_slope:
+        value: 4.00641026
+        unit: percent
+        rel_tol: 1.0e-08
+- id: K-7012-V3
+  title: Slope below the minimum of the standard
+  kind: cross_check
+  source: Crane kept level and gravity turned, moments as cross products, tipping slope from a root search, in the
+    script of this page.
+  inputs:
+    support: tyres
+    slope:
+      value: 0.6
+      unit: percent
+    crane_mass:
+      value: 30.0
+      unit: t
+    front_lever:
+      value: 2.2
+      unit: m
+    rear_lever:
+      value: 1.6
+      unit: m
+    crane_height:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 5.0
+      unit: t
+    load_lever:
+      value: 6.0
+      unit: m
+    head_height:
+      value: 15.0
+      unit: m
+  expect:
+    warnings:
+    - slope_too_small
+    results:
+      level_tipping_load:
+        value: 11.0
+        unit: t
+        rel_tol: 1.0e-06
+      slope_tipping_load:
+        value: 10.7783251
+        unit: t
+        rel_tol: 1.0e-06
+      loss:
+        value: 2.01522615
+        unit: percent
+        rel_tol: 1.0e-06
+      level_ratio:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_ratio:
+        value: 2.15566502
+        unit: '1'
+        rel_tol: 1.0e-06
+      radius_growth:
+        value: 0.089890383
+        unit: m
+        rel_tol: 1.0e-06
+      release_force:
+        value: 0.5
+        unit: t
+        rel_tol: 1.0e-06
+      rear_hold:
+        value: 47.6391425
+        unit: t*m
+        rel_tol: 1.0e-06
+      release_ratio:
+        value: 9.81256437
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_slope:
+        value: 26.6666667
+        unit: percent
+        rel_tol: 1.0e-08
+- id: K-7012-B1
+  title: Level ground
+  kind: boundary
+  source: Without slope nothing is lost.
+  inputs:
+    support: outriggers
+    slope:
+      value: 0.0
+      unit: percent
+    crane_mass:
+      value: 40.0
+      unit: t
+    front_lever:
+      value: 3.0
+      unit: m
+    rear_lever:
+      value: 3.0
+      unit: m
+    crane_height:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 10.0
+      unit: t
+    load_lever:
+      value: 6.0
+      unit: m
+    head_height:
+      value: 20.0
+      unit: m
+  expect:
+    warnings:
+    - slope_too_small
+    results:
+      level_tipping_load:
+        value: 20.0
+        unit: t
+        rel_tol: 1.0e-06
+      slope_tipping_load:
+        value: 20.0
+        unit: t
+        rel_tol: 1.0e-06
+      loss:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      radius_growth:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      release_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tipping_slope:
+        value: 21.4285714
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-7012-R1
+  title: Slope above 30 percent
+  kind: reject
+  source: No crane works on such a slope.
+  inputs:
+    support: outriggers
+    slope:
+      value: 40.0
+      unit: percent
+    crane_mass:
+      value: 40.0
+      unit: t
+    front_lever:
+      value: 3.0
+      unit: m
+    rear_lever:
+      value: 3.0
+      unit: m
+    crane_height:
+      value: 2.0
+      unit: m
+    load_mass:
+      value: 10.0
+      unit: t
+    load_lever:
+      value: 6.0
+      unit: m
+    head_height:
+      value: 20.0
+      unit: m
+  expect_error: out_of_scope
