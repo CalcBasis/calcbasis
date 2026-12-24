@@ -427,7 +427,7 @@ FOUNDATIONS = {
         "slug": "c-4609-octagonal-tower-foundation",
         "guidance": (
             "Use this for the eight-sided slab below a stack, a mast or a process tower when one load case "
-            "decides. It finds width and height if you leave them out, and gives soil pressure with lift- "
+            "decides. It finds width and height if you leave them out, and gives soil pressure with lift-"
             "off, punching, bars at the bottom and the top, and the anchor bolts. For several states of a "
             "vessel together use mechanical/C-8601. It is part of the hosted service."
         ),

@@ -1,0 +1,300 @@
+calculation: mechanical/K-1208
+cases:
+- id: K-1208-V1
+  title: Load follows the boom head
+  kind: cross_check
+  source: Boom cut into 20 000 slices, accelerations from differences of the position, in the script of this page.
+  inputs:
+    boom_length:
+      value: 42.0
+      unit: m
+    boom_mass:
+      value: 9.5
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_angle:
+      value: 55.0
+      unit: deg
+    head_speed:
+      value: 1.2
+      unit: m/s
+    time:
+      value: 6.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.200000001
+        unit: m/s**2
+        rel_tol: 5.0e-07
+      angular_acceleration:
+        value: 0.00476190476
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      boom_inertia:
+        value: 5586.00002
+        unit: t*m**2
+        rel_tol: 5.0e-07
+      load_inertia:
+        value: 35280.0001
+        unit: t*m**2
+        rel_tol: 5.0e-07
+      boom_moment:
+        value: 26.6000001
+        unit: kN*m
+        rel_tol: 5.0e-07
+      load_moment:
+        value: 168.000001
+        unit: kN*m
+        rel_tol: 5.0e-07
+      moment:
+        value: 194.600001
+        unit: kN*m
+        rel_tol: 5.0e-07
+      static_moment:
+        value: 5847.04546
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 3.32817663
+        unit: percent
+        rel_tol: 5.0e-07
+      head_force:
+        value: 4.63333335
+        unit: kN
+        rel_tol: 5.0e-07
+      load_push:
+        value: 3.27660821
+        unit: kN
+        rel_tol: 5.0e-07
+      load_lift:
+        value: 2.29430572
+        unit: kN
+        rel_tol: 5.0e-07
+      inward_force:
+        value: 0.685714286
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1208-V2
+  title: Level luffing
+  kind: cross_check
+  source: Boom cut into 20 000 slices, accelerations from differences of the position, in the script of this page.
+  inputs:
+    boom_length:
+      value: 42.0
+      unit: m
+    boom_mass:
+      value: 9.5
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_angle:
+      value: 55.0
+      unit: deg
+    head_speed:
+      value: 1.2
+      unit: m/s
+    time:
+      value: 6.0
+      unit: s
+    load_path: level
+  expect:
+    no_warnings: true
+    results:
+      acceleration:
+        value: 0.200000001
+        unit: m/s**2
+        rel_tol: 5.0e-07
+      angular_acceleration:
+        value: 0.00476190476
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      boom_inertia:
+        value: 5586.00002
+        unit: t*m**2
+        rel_tol: 5.0e-07
+      load_inertia:
+        value: 23673.2356
+        unit: t*m**2
+        rel_tol: 5.0e-07
+      boom_moment:
+        value: 26.6000001
+        unit: kN*m
+        rel_tol: 5.0e-07
+      load_moment:
+        value: 112.729693
+        unit: kN*m
+        rel_tol: 5.0e-07
+      moment:
+        value: 139.329693
+        unit: kN*m
+        rel_tol: 5.0e-07
+      static_moment:
+        value: 1122.16024
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 12.416203
+        unit: percent
+        rel_tol: 5.0e-07
+      head_force:
+        value: 3.31737365
+        unit: kN
+        rel_tol: 5.0e-07
+      load_push:
+        value: 3.27660821
+        unit: kN
+        rel_tol: 5.0e-07
+      load_lift:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      inward_force:
+        value: 0.685714286
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1208-V3
+  title: Heavy boom foot and a fast start
+  kind: cross_check
+  source: Boom cut into 20 000 slices, accelerations from differences of the position, in the script of this page.
+  inputs:
+    boom_length:
+      value: 42.0
+      unit: m
+    boom_mass:
+      value: 9.5
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_angle:
+      value: 25.0
+      unit: deg
+    head_speed:
+      value: 1.2
+      unit: m/s
+    time:
+      value: 1.5
+      unit: s
+    boom_centre:
+      value: 17.5
+      unit: m
+  expect:
+    warnings:
+    - unusual_acceleration
+    results:
+      acceleration:
+        value: 0.8
+        unit: m/s**2
+        rel_tol: 5.0e-07
+      angular_acceleration:
+        value: 0.019047619
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      boom_inertia:
+        value: 4305.875
+        unit: t*m**2
+        rel_tol: 5.0e-07
+      load_inertia:
+        value: 35280.0
+        unit: t*m**2
+        rel_tol: 5.0e-07
+      boom_moment:
+        value: 82.0166666
+        unit: kN*m
+        rel_tol: 5.0e-07
+      load_moment:
+        value: 672.0
+        unit: kN*m
+        rel_tol: 5.0e-07
+      moment:
+        value: 754.016667
+        unit: kN*m
+        rel_tol: 5.0e-07
+      static_moment:
+        value: 8943.39228
+        unit: kN*m
+        rel_tol: 1.0e-06
+      ratio:
+        value: 8.43099177
+        unit: percent
+        rel_tol: 5.0e-07
+      head_force:
+        value: 17.9527778
+        unit: kN
+        rel_tol: 5.0e-07
+      load_push:
+        value: 6.76189281
+        unit: kN
+        rel_tol: 5.0e-07
+      load_lift:
+        value: 14.5009243
+        unit: kN
+        rel_tol: 5.0e-07
+      inward_force:
+        value: 0.685714286
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1208-B1
+  title: Level boom without load
+  kind: boundary
+  source: The moment of inertia is m·L²/3, and the weight acts at half the length.
+  inputs:
+    boom_length:
+      value: 42.0
+      unit: m
+    boom_mass:
+      value: 9.5
+      unit: t
+    boom_angle:
+      value: 0.0
+      unit: deg
+    head_speed:
+      value: 1.2
+      unit: m/s
+    time:
+      value: 6.0
+      unit: s
+  expect:
+    no_warnings: true
+    results:
+      boom_inertia:
+        value: 5586.0
+        unit: t*m**2
+        rel_tol: 1.0e-06
+      load_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      static_moment:
+        value: 1956.42667
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-1208-R1
+  title: Boom straight up
+  kind: reject
+  source: The angle can be 89.9 degrees at most.
+  inputs:
+    boom_length:
+      value: 42.0
+      unit: m
+    boom_mass:
+      value: 9.5
+      unit: t
+    load_mass:
+      value: 20.0
+      unit: t
+    boom_angle:
+      value: 90.0
+      unit: deg
+    head_speed:
+      value: 1.2
+      unit: m/s
+    time:
+      value: 6.0
+      unit: s
+  expect_error: out_of_scope
