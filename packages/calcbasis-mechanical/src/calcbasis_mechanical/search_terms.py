@@ -440,7 +440,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/A-8102": ("fire board thickness aluminium beam 60 minutes", "铝合金梁防火板厚度 60 分钟"),
     "mechanical/A-8103": ("heated perimeter over area aluminium section", "铝合金型材四面受火形状系数"),
     "mechanical/A-8104": ("aluminium temperature in void behind heat screen", "隔热屏后铝合金构件升温"),
-    "mechanical/A-8201": ("aluminium fire cross-section classification real modulus", "铝合金火灾下截面分类"),
+    "mechanical/A-8201": ("aluminium fire cross-section classification real modulus", "铝合金火灾高温截面等级"),
     "mechanical/A-8202": ("aluminium tie rod in a fire", "铝合金拉杆火灾承载力"),
     "mechanical/A-8203": ("aluminium beam bending resistance in a fire", "铝合金梁火灾抗弯"),
     "mechanical/A-8204": ("aluminium column in a fire buckling creep", "铝合金柱火灾屈曲"),
