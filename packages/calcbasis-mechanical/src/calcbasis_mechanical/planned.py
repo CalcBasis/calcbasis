@@ -4996,6 +4996,30 @@ _PLANNED = (
         related=("mechanical/L-4110", "mechanical/L-4007", "mechanical/L-4108",),
     ),
     PlannedCalculation(
+        id="mechanical/L-8303",
+        name="Equivalent static earthquake forces (NBC Canada 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2025, with the Seismic Category, R_d and R_o, higher mode factor and height limits taken from the tables."
+        ),
+        methods=("NBC Canada 2025 4.1.8.11",),
+        keywords=("NBCC 2025 seismic", "National Building Code of Canada earthquake", "equivalent static force procedure Canada", "RdRo force modification factors", "higher mode factor Mv", "seismic category SC1 SC4 Canada", "加拿大规范地震作用", "加拿大等效静力法", "延性系数 Rd 超强系数 Ro",),
+        related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8304", "mechanical/L-8305",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-8304",
+        name="Equivalent static earthquake forces (AS 1170.4, Australia)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Base shear and floor forces of a building in Australia by the equivalent static analysis of AS 1170.4-2007, with the hazard factor of the town, probability factor, spectral shape and ductility taken from the tables."
+        ),
+        methods=("AS 1170.4-2007 Section 6",),
+        keywords=("AS 1170.4", "Australian earthquake code", "equivalent static analysis Australia", "hazard factor Z Sydney Melbourne Perth", "spectral shape factor Ch(T)", "structural ductility factor mu Sp", "澳洲地震作用", "澳大利亚规范 AS 1170.4", "地震危险系数 Z",),
+        related=("mechanical/L-6104", "mechanical/L-7104", "mechanical/L-8303", "mechanical/L-8305",),
+    ),
+    PlannedCalculation(
         id="mechanical/M-1313",
         name="Fatigue check with the local elastic stress at a notch (FKM)",
         tier="cloud",
@@ -5234,6 +5258,18 @@ _PLANNED = (
         methods=("Diffusion model with dispersion in both phases",),
         keywords=("axial mixing extraction column", "axial dispersion", "backmixing", "diffusion model", "Peclet number column height", "extraction column scale-up", "轴向混合", "轴向返混", "萃取塔高", "扩散模型", "萃取塔放大", "表观传质单元高度",),
         related=("mechanical/D-5310", "mechanical/D-5305", "mechanical/D-5103",),
+    ),
+    PlannedCalculation(
+        id="mechanical/L-5211",
+        name="Ground snow load, wind pressure and temperature by Canadian place (NBC 2025)",
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Climatic design data of 680 places in Canada from Table C-2 of the National Building Code 2025: ground snow and rain load, hourly wind pressure, winter wind and temperature for drifts, design temperatures and rain."
+        ),
+        methods=("NBC Canada 2025 Table C-2",),
+        keywords=("NBC 2025 Table C-2", "NBCC climatic data", "ground snow load by city Canada", "hourly wind pressure by city Canada", "Ss Sr q50 Toronto Montreal Vancouver Calgary", "1/500 wind pressure", "1/1000 snow load", "Canadian design temperature January July", "加拿大城市雪压风压", "加拿大气候设计数据", "多伦多 温哥华 蒙特利尔 雪荷载 风压",),
+        related=("mechanical/L-8303", "mechanical/L-5201",),
     ),
 )  # fmt: skip
 

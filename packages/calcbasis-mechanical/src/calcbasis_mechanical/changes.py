@@ -63,6 +63,15 @@ CATALOG_CHANGES = {
     "mechanical/D-4305": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
     ],
+    "mechanical/L-5211": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/L-8303": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
+    "mechanical/L-8304": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/K-8001": [
         {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 553},
     ],
@@ -7771,6 +7780,9 @@ CATALOG_CHANGES = {
     "mechanical/L-4210": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
     ],
+    "mechanical/L-4301": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 548},
+    ],
     "mechanical/L-4303": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
         {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from IS 875 (Part 3):1987 to IS 875 (Part 3):2015 with amendments 1 and 2. New inputs for the cyclone factor k_4, the directionality factor K_d, the area averaging factor K_a (through the tributary area) and the combination factor K_c. design_pressure is now p_d = K_d K_a K_c p_z, at least 0.70 p_z; the pressure 0.6 V² is the new output wind_pressure. The risk coefficient k_1 was compared with the new Table 1 and has not changed.", "reason": "The 1987 edition has been replaced. Work in India follows the 2015 edition.", "effect_on_results": "None while the new factors stay at their default of 1.0. In the cyclone belt of the east coast and Gujarat the pressure rises by up to 69 % (k_4 = 1.30). The factors K lower it by at most 30 %. Take k_2 from the new Table 2, which has no size classes any more.", "pr": 552},
@@ -7879,6 +7891,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/L-5206": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 496},
+    ],
+    "mechanical/L-5207": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 548},
     ],
     "mechanical/L-5210": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
@@ -8132,6 +8147,9 @@ CATALOG_CHANGES = {
     "mechanical/L-8305": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
         {"version": "2.0.0", "date": "2026-12-23", "kind": "change", "summary": "Moved from IS 1893 (Part 1):2002 to IS 1893 (Part 1):2016 with amendments 1 and 2. The plateau of the spectrum starts at zero period, the base shear is not less than 0.7, 1.1, 1.6 or 2.4 % of the weight, and periods up to 6 s are accepted. Approximate periods for composite frames and for concrete walls were added. The input damping_factor was removed, because the 2016 edition sets 5 % damping for every building. The vertical coefficient uses the plateau value 2.5. A warning says when the code asks for a dynamic analysis.", "reason": "The 2002 edition has been replaced. Work in India follows the 2016 edition; the 2025 edition was withdrawn again.", "effect_on_results": "Buildings with a period from 0.1 s to 4 s and 5 % damping keep the same base shear unless the new least force governs, which happens for long periods. Below 0.1 s the base shear changes: Sa/g is 2.5 instead of 1 + 15 T, and the old lower limit Z/2 is gone. Steel frames that used the 2 % damping factor of 1.4 get a smaller force. The vertical coefficient rises for periods beyond the plateau.", "pr": 552},
+    ],
+    "mechanical/L-8306": [
+        {"version": "1.0.0", "date": "2026-12-23", "kind": "added", "summary": "First release.", "pr": 548},
     ],
     "mechanical/L-8307": [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release.", "pr": 504},
