@@ -2688,6 +2688,23 @@ CONCRETES = {
             r"b_o = b_1 + 2 (h + h_a)",
         ],
     },
+    "mechanical/R-3210": {
+        "group": "concrete-slabs",
+        "slug": "r-3210-crossing-strips",
+        "featured_case": "R-3210-V1",
+        "guidance": (
+            "Use this to estimate the sag of a flat slab or a two-way panel by hand. Take the moment shares "
+            "from the frame analysis."
+        ),
+        "formulas_latex": [
+            r"b_c = 0.5 \min(l_x, l_y), \quad b_m = l_{across} - b_c",
+            r"M_0 = \frac{q l_{across} l^2}{8}",
+            r"M_s = s m_s M_0, \quad M_f = s (1 - m_s) M_0 \text{ for each strip}",
+            r"E = \frac{E_c}{1 + \varphi}, \quad I = \frac{k b h^3}{12}",
+            r"\delta_{strip} = \frac{l^2 [5 (M_f + M_s) - 6 M_s]}{48 E I}",
+            r"\delta = \frac{(\delta_{cx} + \delta_{my}) + (\delta_{cy} + \delta_{mx})}{2}",
+        ],
+    },
     "mechanical/R-3301": {
         "group": "concrete-punching",
         "slug": "r-3301-slab-punching",
@@ -4521,6 +4538,23 @@ CONCRETES = {
             r"H_{max} = 100, \; 80, \; 60 \text{ m for intensity 7, 8 (0.20 g), 8 (0.30 g)}",
         ],
     },
+    "mechanical/R-5107": {
+        "group": "concrete-walls",
+        "slug": "r-5107-framed-shear-wall",
+        "featured_case": "R-5107-V1",
+        "guidance": (
+            "Use this when a shear wall stands between two frame columns. It gives the hidden beam at the "
+            "floor and the length of the wall bars in the columns."
+        ),
+        "formulas_latex": [
+            r"b_{min} = 200 \text{ mm in the bottom zone for grades one and two, else } 160 \text{ mm}",
+            r"b_a = b_w, \quad h_a = 2 b_w \text{ or } h_b",
+            r"\rho_{min} = \max\left(\rho_1, k \frac{f_t}{f_y}\right), \quad A_{sa} = \rho_{min} b_a h_a",
+            r"A_{sw} = 0.25\% \cdot b_w \cdot 1000 \text{ mm}",
+            r"l_{aE} = \zeta_{aE} \alpha \frac{f_y}{f_t} d \ge 200 \text{ mm}",
+            r"l_t = H_n \text{ in the bottom zone or beside an opening, else } \max\left(h_c, \frac{H_n}{6}, 500 \text{ mm}\right)",
+        ],
+    },
     "mechanical/R-5108": {
         "group": "concrete-walls",
         "slug": "r-5108-special-grade-wall",
@@ -5185,6 +5219,25 @@ CONCRETES = {
             r"\text{seismic: } V_{max} = \frac{0.20 f_c b_w h_{w0}}{\gamma_{RE}} \; (\lambda > 2.5), \quad \frac{0.15 f_c b_w h_{w0}}{\gamma_{RE}} \; (\lambda \le 2.5)",
             r"\rho_{sh} = \frac{A_{sh}}{b_w s}",
             r"\mu_N = \frac{N}{f_c (b_w h_w - A_a - A_{sp}) + f_a A_a + f_{sp} A_{sp}}",
+        ],
+    },
+    "mechanical/R-5602": {
+        "group": "concrete-columns",
+        "slug": "r-5602-encased-tube",
+        "featured_case": "R-5602-V1",
+        "guidance": (
+            "Use this for a column with a filled steel tube in its core and ordinary concrete around it. It "
+            "gives the strength in compression, tension and shear."
+        ),
+        "formulas_latex": [
+            r"\alpha_s = \frac{A_s}{A_c}, \quad \xi = \frac{A_s f_y}{A_c f_{ck}}",
+            r"f_{sc} = \frac{(1.14 + 1.02 \xi) f_{ck}}{\gamma_{sc}}",
+            r"N_{cfst} = f_{sc} (A_s + A_c)",
+            r"N_0 = 0.9 (f_c A_{oc} + f_l' A_l + N_{cfst})",
+            r"N_t = f_l A_l + (1.1 - 0.4 \alpha_s) A_s f",
+            r"V_{rc} = 0.45 A_{oc} \sqrt{(2 + 60 \rho) \sqrt{f_{cu}} \, \rho_{sv} f_{yv}}",
+            r"f_{sv} = (0.422 + 0.313 \alpha_s^{2.33}) \xi^{0.134} f_{sc}, \quad V_{cfst} = 0.9 (0.97 + 0.2 \ln\xi) (A_s + A_c) f_{sv}",
+            r"V_u = V_{rc} + V_{cfst}",
         ],
     },
     "mechanical/R-6001": {
@@ -6489,6 +6542,26 @@ CONCRETES = {
             r"I_s = \frac{l_2 h^3}{12}, \quad I_{s1} = \frac{I_s}{(1 - c_2 / l_2)^2}",
         ],
     },
+    "mechanical/R-7305": {
+        "group": "concrete-prestress",
+        "slug": "r-7305-retard-bonded-beam",
+        "featured_case": "R-7305-V1",
+        "guidance": (
+            "Use this for a beam with tendons in slow resin. It checks the beam while the resin is still soft "
+            "and again after it is hard."
+        ),
+        "formulas_latex": [
+            r"\sigma_{l1} = \frac{a}{l} E_p \text{ for a straight tendon}",
+            r"\sigma_{l2} = \sigma_{con} \left(1 - e^{-(\kappa x + \mu \theta)}\right)",
+            r"\sigma_{l4} = 0.125 \left(\frac{\sigma_{con}}{f_{ptk}} - 0.5\right) \sigma_{con} \text{ up to } 0.7 f_{ptk}, \quad 0.2 \left(\frac{\sigma_{con}}{f_{ptk}} - 0.575\right) \sigma_{con} \text{ up to } 0.8 f_{ptk}",
+            r"\sigma_{l5} = \frac{55 + 300 \sigma_{pc} / f_{cu}'}{1 + 15 \rho}, \quad \rho = \frac{A_p + A_s}{A_n}",
+            r"\sigma_{pe} = \sigma_{con} - \max\left(\Sigma \sigma_l, 80 \text{ MPa}\right)",
+            r"\xi_p = \frac{\sigma_{pe} A_p + f_y A_s}{f_c b h_p}",
+            r"\Delta\sigma_p = (240 - 335 \xi_p) \left(0.45 + 5.5 \frac{h}{l_0}\right) \frac{l_2}{l_1}",
+            r"\sigma_{pu} = \sigma_{pe} + \Delta\sigma_p \le f_{py}",
+            r"M_{u1} \text{ with } \sigma_{pu} A_p, \; M_u \text{ with } f_{py} A_p: \quad \alpha_1 f_c b x_c = f_y A_s + \sigma A_p, \quad M = \alpha_1 f_c b x_c \left(h_0 - \frac{x_c}{2}\right)",
+        ],
+    },
     "mechanical/R-7306": {
         "group": "concrete-prestress",
         "slug": "r-7306-aci-unbonded-tendons",
@@ -6549,6 +6622,25 @@ CONCRETES = {
             r"0.40 \le r_{con} = \frac{\sigma_{con}}{f_{ptk}} \le 0.60 \; (0.65)",
         ],
     },
+    "mechanical/R-7402": {
+        "group": "concrete-prestress",
+        "slug": "r-7402-deviator-forces",
+        "featured_case": "R-7402-V1",
+        "guidance": (
+            "Use this when an external tendon bends at a deviator and ends in an anchor block. It gives the "
+            "forces that both parts must carry."
+        ),
+        "formulas_latex": [
+            r"\theta = \theta_1 + \theta_2",
+            r"F_u = 2 f_{ptk} A_p \sin\frac{\theta}{2}",
+            r"F_k = 2 \sigma_{con} A_p \sin\frac{\theta}{2}",
+            r"F_v = f_{ptk} A_p (\sin\theta_1 + \sin\theta_2), \quad F_h = f_{ptk} A_p \left|\cos\theta_1 - \cos\theta_2\right|",
+            r"F_1 = 1.2 \sigma_{con} A_p",
+            r"F_l = \max(1.2 \sigma_{con} A_p, f_{ptk} A_p)",
+            r"A_{sh} = \frac{F_v}{f_y}",
+            r"p_l = \frac{f_{ptk} A_p}{R}, \quad l_b = \theta R, \quad \sigma_b = \frac{p_l}{b_s}",
+        ],
+    },
     "mechanical/R-7403": {
         "group": "concrete-prestress",
         "slug": "r-7403-external-tendon-vibration",
@@ -6603,6 +6695,25 @@ CONCRETES = {
             r"\sigma_n = \sigma_t - \sigma_{pc}",
             r"\sigma_{p1} = \sigma_t - f_{tk} \ge 0, \quad \sigma_{p2} = \sigma_t",
             r"\varepsilon_f = \alpha_c \Delta T_{st}, \quad \Delta_L = \varepsilon_f L",
+        ],
+    },
+    "mechanical/R-7406": {
+        "group": "concrete-prestress",
+        "slug": "r-7406-steel-encased-beam",
+        "featured_case": "R-7406-V1",
+        "guidance": (
+            "Use this for a prestressed beam with a steel I-section inside. It gives the bending and shear strength."
+        ),
+        "formulas_latex": [
+            r"h_0 = h - \frac{f_a A_{af} a_a + f_y A_s a_s + f_{py} A_p a_p}{f_a A_{af} + f_y A_s + f_{py} A_p}",
+            r"\alpha_1 f_c b x = f_y A_s + f_{py} A_p + f_a A_{af} - f_y A_s' - f_a A_{af}' - N_{aw}",
+            r"N_{aw} = [2.5 \xi - (\delta_1 + \delta_2)] t_w h_0 f_a, \quad \xi = \frac{x}{h_0}",
+            r"M_{aw} = \left[0.5 (\delta_1^2 + \delta_2^2) - (\delta_1 + \delta_2) + 2.5 \xi - (1.25 \xi)^2\right] t_w h_0^2 f_a",
+            r"x_s = \frac{\beta_1 h_s}{1 + \dfrac{f_y}{E_s \varepsilon_{cu}}}, \quad x_a = \frac{\beta_1 h_a}{1 + \dfrac{f_a}{E_a \varepsilon_{cu}}}",
+            r"x_p = \frac{\beta_1 h_p}{1 + \dfrac{0.002}{\varepsilon_{cu}} + \dfrac{f_{py} - \sigma_{p0}}{E_p \varepsilon_{cu}}}",
+            r"M_{u0} = \alpha_1 f_c b x \left(h_0 - \frac{x}{2}\right) + f_y A_s' (h_0 - a_s') + f_a A_{af}' (h_0 - a_a') + M_{aw}",
+            r"M_u = M_{u0} - f_a A_{af} (a_a - a_0) - f_{py} A_p (a_p - a_0), \quad a_0 = h - h_0",
+            r"V_u = \alpha_{cv} f_t b h_0 + f_{yv} \frac{A_{sv}}{s} h_0 + 0.58 f_a t_w h_w",
         ],
     },
     "mechanical/R-7501": {
@@ -7895,6 +8006,23 @@ CONCRETES = {
             r"M_\theta = (1 - \nu) M, \quad \sigma_e = \frac{N_\theta}{h} + \frac{6 M_\theta}{h^2}, \quad l_e = \frac{\pi}{\mu_e}",
         ],
     },
+    "mechanical/R-9104": {
+        "group": "concrete-tanks",
+        "slug": "r-9104-ring-prestress",
+        "featured_case": "R-9104-V1",
+        "guidance": (
+            "Use this to place the ring tendons of a round concrete tank. It also finds the moments in the "
+            "wall when the tank is empty."
+        ),
+        "formulas_latex": [
+            r"T(x) = \gamma (H - x) r + \sigma_r t",
+            r"P_1 = A_1 \sigma_{pe}, \quad s = \frac{P_1}{T}, \quad n = \frac{\int T \, dx}{P_1}",
+            r"\text{tendons press on the wall with } p(x) = \frac{T(x)}{r}",
+            r"N'''' + 4 \lambda^4 N = 4 \lambda^4 p r, \quad \lambda^4 = \frac{3 (1 - \nu^2)}{r^2 t^2}",
+            r"M = \frac{N''}{4 \lambda^4 r}",
+            r"\text{full: } p = \frac{\sigma_r t}{r}, \quad \text{empty: } p = \gamma (H - x) + \frac{\sigma_r t}{r}",
+        ],
+    },
     "mechanical/R-9106": {
         "group": "concrete-tanks",
         "slug": "r-9106-tank-tightness-class",
@@ -7933,6 +8061,26 @@ CONCRETES = {
             r"\eta = \frac{w_k}{w_{lim}}",
         ],
     },
+    "mechanical/R-9110": {
+        "group": "concrete-tanks",
+        "slug": "r-9110-pool-earthquake",
+        "featured_case": "R-9110-V1",
+        "guidance": (
+            "Use this to find how hard the water in a rectangular pool pushes on the walls in an earthquake, "
+            "and how high it sloshes."
+        ),
+        "formulas_latex": [
+            r"l = \frac{L}{2}, \quad a = \sqrt{3} \frac{l}{h}, \quad b = \sqrt{2.5} \frac{h}{l}",
+            r"\frac{W_0}{W} = \frac{\tanh a}{a}, \quad \frac{W_1}{W} = \frac{5}{6} \cdot \frac{\tanh b}{b}",
+            r"\omega^2 = \sqrt{2.5} \frac{g}{l} \tanh b, \quad T_1 = \frac{2 \pi}{\omega}",
+            r"h_0 = 0.375 h, \quad h_1 = h \left(1 - \frac{\cosh b - 1}{b \sinh b}\right)",
+            r"P_0 = \frac{k_0 W_0}{2 B}, \; P_1 = \frac{k_1 W_1}{2 B}, \; P = \sqrt{P_0^2 + P_1^2}, \; M_w = \sqrt{(P_0 h_0)^2 + (P_1 h_1)^2}",
+            r"p_0 = k_0 \gamma h \frac{\sqrt{3}}{2} \tanh a",
+            r"h_0' = 0.375 h \left[1 + \frac{4}{3} \left(\frac{W}{W_0} - 1\right)\right], \quad h_1' = h \left(1 - \frac{\cosh b - 2}{b \sinh b}\right)",
+            r"F = \sqrt{(k_0 W_0)^2 + (k_1 W_1)^2}, \quad M_g = \sqrt{(k_0 W_0 h_0')^2 + (k_1 W_1 h_1')^2}",
+            r"d = \frac{5}{6} \cdot \frac{l k_1}{1 - \sqrt{2.5} \, k_1 \tanh b}",
+        ],
+    },
     "mechanical/R-9201": {
         "group": "concrete-tall",
         "slug": "r-9201-tower-shaft-section",
@@ -7969,6 +8117,25 @@ CONCRETES = {
             r"u = u_w + u_t + u_l + \int_0^H (H - z) \frac{\Delta M(z)}{B(z)} dz",
             r"M = M_w + \Delta M",
             r"a = \frac{4 \pi^2}{T_j^2} Y_j",
+        ],
+    },
+    "mechanical/R-9205": {
+        "group": "concrete-tall",
+        "slug": "r-9205-tower-gusts",
+        "featured_case": "R-9205-V1",
+        "guidance": (
+            "Use this for a slender concrete tower in the wind. It gives the period, the extra moment from "
+            "gusts and the movement of the top."
+        ),
+        "formulas_latex": [
+            r"B = 0.85 E_c I",
+            r"\omega^2 m Y = (B Y'')'', \quad T = \frac{2 \pi}{\omega}",
+            r"V_0 = \sqrt{1600 w_0}, \quad \varepsilon = \frac{T V_0}{1200}",
+            r"\xi \text{ from Table 5.2.6 and } \nu \text{ from Table 5.2.7, by straight lines between the values}",
+            r"\eta = \frac{\Sigma Y_i w_i m_i}{\Sigma M_i Y_i^2}",
+            r"F_i = M_i Y_i \nu \xi \eta",
+            r"M = M_s + \Sigma F_i z_i, \quad \beta = \frac{M}{M_s}",
+            r"a_t = \nu \xi \eta, \quad Y_d = \frac{a_t}{\omega^2}",
         ],
     },
     "mechanical/R-9301": {
@@ -8116,6 +8283,27 @@ CONCRETES = {
             r"Q = q a b",
         ],
     },
+    "mechanical/R-9401": {
+        "group": "concrete-columns",
+        "slug": "r-9401-lift-slab-columns",
+        "featured_case": "R-9401-V1",
+        "guidance": (
+            "Use this while slabs are lifted along the columns. It checks that all columns together do not "
+            "buckle, and gives the moment for each column."
+        ),
+        "formulas_latex": [
+            r"l_0 = 2 H_{nl}, \quad H_{nl} = H_j \text{ while lifting, else the height of the highest parked slab}",
+            r"\beta = x - \frac{\sin(\pi x)}{\pi}, \quad x = \frac{H_{il}}{H_{nl}}",
+            r"\gamma_1 = 1 - \frac{0.75 \cos^2(\pi x_1 / 2)}{1 - x_1}, \quad x_1 = \frac{H_l}{H_{nl}}",
+            r"G_{0c} = 0.315 g_{01} H_c \left(\frac{H_c}{H_{nl}}\right)^2",
+            r"F_c = \Sigma G_{0i} \beta_i + G_{01} \gamma_1 + G_{0c} + G_0",
+            r"M = \Sigma W_i H_{il} + \frac{w H_c^2}{2} + \frac{\Sigma G_{0i} H_{il}}{1000}",
+            r"e_0 = \frac{M}{N}, \quad \alpha_s \text{ from Table 4.2.9}",
+            r"F_{cr} = \frac{\pi^2 \alpha_s \xi E I}{l_0^2}",
+            r"\eta = \frac{1}{1 - 1.10 F_c / F_{cr}} \le 3",
+            r"M_d = \eta M",
+        ],
+    },
     "mechanical/R-9402": {
         "group": "concrete-analysis",
         "slug": "r-9402-box-culvert-frame",
@@ -8153,6 +8341,43 @@ CONCRETES = {
             r"-f_y \le \sigma_s = E_s \varepsilon_s \le f_y, \quad \sum \sigma_s A_{si} + \alpha_1 f_c A_c = 0",
             r"\theta \text{ so that } \frac{M_{uh}}{M_{uv}} = \frac{M_h}{M_v}",
             r"M_u = \sqrt{M_{uv}^2 + M_{uh}^2}, \quad \eta_m = \frac{\sqrt{M_v^2 + M_h^2}}{M_u}, \quad \eta = \max (\eta_m, \eta_e)",
+        ],
+    },
+    "mechanical/R-9404": {
+        "group": "concrete-tall",
+        "slug": "r-9404-concrete-pole",
+        "featured_case": "R-9404-V1",
+        "guidance": (
+            "Use this for a round concrete pole that carries a lamp or a line. It gives the moment at the "
+            "ground, with the part that comes from bending over."
+        ),
+        "formulas_latex": [
+            r"w(z) = \gamma_w w_k \mu_s d(z)",
+            r"F = \gamma_w F_w + \gamma_z F_z",
+            r"M_1 = F H + \int w(z) z \, dz, \quad V = F + \int w(z) \, dz",
+            r"B = k E_c I(z), \quad \Delta M = \Sigma \gamma_G G_j Y_j \text{ with the full movement } Y \text{, repeated until it stands still}",
+            r"N = \gamma_G \left(G_t + \int \gamma A(z) \, dz\right)",
+            r"M = M_1 + \Delta M",
+            r"M_u \text{ from GB/T 50010, E.0.3, for a ring with } N",
+        ],
+    },
+    "mechanical/R-9405": {
+        "group": "concrete-walls",
+        "slug": "r-9405-roof-parapet",
+        "featured_case": "R-9405-V1",
+        "guidance": (
+            "Use this for the parapet at the edge of a roof. It finds the bars at its foot for wind, people "
+            "leaning on it and an earthquake."
+        ),
+        "formulas_latex": [
+            r"k_E = \gamma \eta_c \zeta_1 \zeta_2 \alpha_{max}",
+            r"F_E = k_E (G_w + G_c), \quad G_w = \gamma_c t h",
+            r"M_1 = \gamma_G G_c e_c + \gamma_w w_k \frac{h^2}{2}",
+            r"M_2 = \gamma_G G_c e_c + \gamma_Q q_r h + 0.6 \gamma_w w_k \frac{h^2}{2}",
+            r"M_3 = \gamma_G G_c e_c + \gamma_{Eh} k_E \left(G_w \frac{h}{2} + G_c h\right) + 0.2 \gamma_w w_k \frac{h^2}{2}",
+            r"M = \max(M_1, M_2, M_3) = f_y A_{sm} \left(h_0 - \frac{x}{2}\right), \quad x = \frac{f_y A_{sm}}{\alpha_1 f_c b}",
+            r"A_{smin} = \max\left(0.2\%, 0.45 \frac{f_t}{f_y}\right) b t",
+            r"\eta_v = \frac{V}{0.7 f_t b h_0}",
         ],
     },
     "mechanical/R-9501": {
@@ -8548,12 +8773,14 @@ CONCRETE_SYMBOLS = {
     "A_sbn": r"A_{sbn}",
     "A_sc": r"A_{sc}",
     "A_sd": r"A_{sd}",
+    "A_sf": r"A_{sf}",
     "A_sh": r"A_{sh}",
     "A_si": r"A_{si}",
     "A_side": r"A_{side}",
     "A_sk": r"A_{sk}",
     "A_skin": r"A_{skin}",
     "A_sl": r"A_{sl}",
+    "A_sm": r"A_{sm}",
     "A_smin": r"A_{smin}",
     "A_sn": r"A_{sn}",
     "A_sp": r"A_{sp}",
@@ -8608,6 +8835,7 @@ CONCRETE_SYMBOLS = {
     "F_VEd": r"F_{VEd}",
     "F_bt": r"F_{bt}",
     "F_col": r"F_{col}",
+    "F_cr": r"F_{cr}",
     "F_eq": r"F_{eq}",
     "F_hk": r"F_{hk}",
     "F_lim": r"F_{lim}",
@@ -8615,7 +8843,11 @@ CONCRETE_SYMBOLS = {
     "F_max": r"F_{max}",
     "F_per": r"F_{per}",
     "F_vk": r"F_{vk}",
+    "G_01": r"G_{01}",
+    "G_0c": r"G_{0c}",
+    "G_0i": r"G_{0i}",
     "G_xy": r"G_{xy}",
+    "H_1l": r"H_{1l}",
     "H_1x": r"H_{1x}",
     "H_Ed": r"H_{Ed}",
     "H_max": r"H_{max}",
@@ -8699,6 +8931,7 @@ CONCRETE_SYMBOLS = {
     "M_Rs": r"M_{Rs}",
     "M_Ry": r"M_{Ry}",
     "M_Rz": r"M_{Rz}",
+    "M_aw": r"M_{aw}",
     "M_ax": r"M_{ax}",
     "M_ay": r"M_{ay}",
     "M_b1": r"M_{b1}",
@@ -8771,6 +9004,7 @@ CONCRETE_SYMBOLS = {
     "M_tm": r"M_{tm}",
     "M_tua": r"M_{tua}",
     "M_u0": r"M_{u0}",
+    "M_u1": r"M_{u1}",
     "M_uR": r"M_{uR}",
     "M_ua": r"M_{ua}",
     "M_ud": r"M_{ud}",
@@ -8793,8 +9027,10 @@ CONCRETE_SYMBOLS = {
     "N_0u": r"N_{0u}",
     "N_Ed": r"N_{Ed}",
     "N_Rd": r"N_{Rd}",
+    "N_aw": r"N_{aw}",
     "N_ba": r"N_{ba}",
     "N_bal": r"N_{bal}",
+    "N_cfst": r"N_{cfst}",
     "N_ha": r"N_{ha}",
     "N_hb": r"N_{hb}",
     "N_inca": r"N_{inca}",
@@ -8879,6 +9115,7 @@ CONCRETE_SYMBOLS = {
     "V_c1": r"V_{c1}",
     "V_ca": r"V_{ca}",
     "V_cf": r"V_{cf}",
+    "V_cfst": r"V_{cfst}",
     "V_cj": r"V_{cj}",
     "V_cm": r"V_{cm}",
     "V_co": r"V_{co}",
@@ -8903,6 +9140,7 @@ CONCRETE_SYMBOLS = {
     "V_min1": r"V_{min1}",
     "V_min2": r"V_{min2}",
     "V_my": r"V_{my}",
+    "V_rc": r"V_{rc}",
     "V_red": r"V_{red}",
     "V_s1": r"V_{s1}",
     "V_s2": r"V_{s2}",
@@ -8954,6 +9192,8 @@ CONCRETE_SYMBOLS = {
     "a_sw": r"a_{sw}",
     "a_vt": r"a_{vt}",
     "a_θ": r"a_{\theta}",
+    "b'_af": r"b'_{af}",
+    "b_af": r"b_{af}",
     "b_ce": r"b_{ce}",
     "b_col": r"b_{col}",
     "b_cor": r"b_{cor}",
@@ -9400,6 +9640,7 @@ CONCRETE_SYMBOLS = {
     "α_lcc": r"\alpha_{lcc}",
     "α_lct": r"\alpha_{lct}",
     "α_m": r"\alpha_m",
+    "α_max": r"\alpha_{max}",
     "α_min": r"\alpha_{min}",
     "α_n": r"\alpha_n",
     "α_p": r"\alpha_p",
@@ -9443,6 +9684,7 @@ CONCRETE_SYMBOLS = {
     "γ_D": r"\gamma_D",
     "γ_E": r"\gamma_E",
     "γ_E2": r"\gamma_{E2}",
+    "γ_Eh": r"\gamma_{Eh}",
     "γ_Ev": r"\gamma_{Ev}",
     "γ_Ff": r"\gamma_{Ff}",
     "γ_G": r"\gamma_G",
@@ -9464,9 +9706,11 @@ CONCRETE_SYMBOLS = {
     "γ_min": r"\gamma_{min}",
     "γ_p": r"\gamma_p",
     "γ_s": r"\gamma_s",
+    "γ_sc": r"\gamma_{sc}",
     "γ_sfi": r"\gamma_{sfi}",
     "γ_u": r"\gamma_u",
     "γ_w": r"\gamma_w",
+    "γ_z": r"\gamma_z",
     "δ": r"\delta",
     "δ_1": r"\delta_1",
     "δ_1n": r"\delta_{1n}",
@@ -9476,8 +9720,12 @@ CONCRETE_SYMBOLS = {
     "δ_M": r"\delta_M",
     "δ_c": r"\delta_c",
     "δ_cs": r"\delta_{cs}",
+    "δ_cx": r"\delta_{cx}",
+    "δ_cy": r"\delta_{cy}",
     "δ_lim": r"\delta_{lim}",
     "δ_min": r"\delta_{min}",
+    "δ_mx": r"\delta_{mx}",
+    "δ_my": r"\delta_{my}",
     "δ_ns": r"\delta_{ns}",
     "δ_s": r"\delta_s",
     "ε": r"\varepsilon",
@@ -9656,6 +9904,7 @@ CONCRETE_SYMBOLS = {
     "μ_lim": r"\mu_{lim}",
     "μ_p": r"\mu_p",
     "μ_pl": r"\mu_{pl}",
+    "μ_s": r"\mu_s",
     "μ_t": r"\mu_t",
     "μ_u": r"\mu_u",
     "μ_θ": r"\mu_{\theta}",
@@ -9773,6 +10022,7 @@ CONCRETE_SYMBOLS = {
     "σ_j": r"\sigma_j",
     "σ_l": r"\sigma_l",
     "σ_l1": r"\sigma_{l1}",
+    "σ_l1s": r"\sigma_{l1s}",
     "σ_l2": r"\sigma_{l2}",
     "σ_l2s": r"\sigma_{l2s}",
     "σ_l3": r"\sigma_{l3}",

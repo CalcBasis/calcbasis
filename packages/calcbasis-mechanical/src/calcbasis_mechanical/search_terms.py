@@ -1509,7 +1509,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/C-5402": ("two-way basement wall steel", "地下室外墙配筋"),
     "mechanical/C-5403": ("crack width of a slab", "外墙裂缝验算"),
     "mechanical/C-5404": ("hydrostatic slab moments", "抗浮板配筋"),
-    "mechanical/C-5406": ("IS 3370 crack width calculation tank wall", "印度标准水池裂缝宽度计算"),
+    "mechanical/C-5406": (
+        "水池池壁会不会开裂漏水",
+        "IS 3370 crack width calculation tank wall",
+        "印度标准水池裂缝宽度计算",
+    ),
     "mechanical/C-5407": ("concrete tank flotation", "水池抗浮验算"),
     "mechanical/C-5408": ("U shaped channel flotation wall moment cover", "U形地沟 抗浮 侧壁弯矩 盖板"),
     "mechanical/C-5409": ("water tank movement joint GB 50069 6.2.1", "水池 伸缩缝 沉降缝 缝宽 GB 50069 6.2.1"),
@@ -2974,6 +2978,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "ACI 13.7 等效柱刚度 Kec 抗扭构件",
     ),
     "mechanical/R-3209": ("head of a column under a flat slab", "无梁楼盖柱帽尺寸"),
+    "mechanical/R-3210": (
+        "无梁楼盖板格中心的挠度怎么估算",
+        "crossing beam method column strip plus middle strip deflection creep",
+        "柱上板带挠度加跨中板带挠度 交叉梁法 徐变",
+    ),
     "mechanical/R-3301": ("column punches through a flat slab, interior, edge or corner column", "柱子冲穿楼板"),
     "mechanical/R-3302": (
         "无梁楼板 柱边 抗冲切箍筋",
@@ -3038,6 +3047,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/L-7105": ("distribute Eurocode 8 base shear to each floor",),
     "mechanical/L-7108": ("combine 100 % x and 30 % y earthquake Eurocode 8",),
     "mechanical/L-1101": ("钢筋混凝土和隔墙的自重按荷载规范取多少",),
+    "mechanical/L-9007": ("给一段地震加速度记录，求 0.6 秒周期的谱加速度",),
     "mechanical/R-3604": (
         "楼板能不能把地震力传给核心筒",
         "diaphragm interface shear 1.5 fctd overstrength DCH 5.10",
@@ -3234,6 +3244,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-5104": ("least bars at the end of a concrete wall", "剪力墙墙端最少钢筋"),
     "mechanical/R-5105": ("least thickness of a shear wall and its spread bars", "剪力墙最小厚度和分布筋"),
     "mechanical/R-5106": ("wall with short legs", "短肢剪力墙要求"),
+    "mechanical/R-5107": (
+        "does a shear wall between two columns need a beam at each floor",
+        "wall bars anchored in edge columns hidden beam depth twice wall thickness 8.2.2",
+        "带边框剪力墙 暗梁高度 墙厚2倍 水平钢筋锚入边框柱 8.2.2",
+    ),
     "mechanical/R-5108": (
         "JGJ 3 3.10.5 wall edge member 1.4 percent distributed bars 0.40",
         "高规 3.10.5 特一级 约束边缘构件 1.4%",
@@ -3341,6 +3356,11 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-5601": (
         "steel plate reinforced concrete wall 11.4.12 11.4.13 boundary steel shapes",
         "内置钢板 端部型钢 剪力墙 11.4.13",
+    ),
+    "mechanical/R-5602": (
+        "柱子中间放一根钢管混凝土能承受多大压力",
+        "concrete encased concrete filled steel tube confinement factor axial tension shear",
+        "叠合柱 套箍系数 钢管混凝土 轴心受拉 斜截面",
     ),
     "mechanical/R-6001": (
         "shear force in a frame joint",
@@ -3497,9 +3517,17 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "后张预应力梁需要多少根钢绞线，预应力筋数量估算",
     ),
     "mechanical/R-7301": ("torsion constant of the slab strip at a column", "板柱结构受扭刚度 C"),
+    "mechanical/R-7305": (
+        "retard-bonded tendon losses friction before curing unbonded strength",
+        "缓粘结预应力筋 摩擦损失 固化前按无粘结 固化后按有粘结",
+    ),
     "mechanical/R-7306": ("unbonded tendon fps span depth ratio 35 ACI 18.7.2", "ACI 18.9 无粘结 最小粘结钢筋"),
     "mechanical/R-7307": ("joint shear between hollow core units", "空心板板缝抗剪"),
     "mechanical/R-7401": ("stress of external tendons at failure", "体外束应力设计值"),
+    "mechanical/R-7402": (
+        "deviation force 2 fptk Ap sin half angle holding bars saddle radius",
+        "转向块 竖向力 水平力 抗拔钢筋 转向半径",
+    ),
     "mechanical/R-7403": (
         "external post-tensioning tendon natural frequency string stiffness 8 m",
         "体外束自由长度 8m 固有频率 共振",
@@ -3509,6 +3537,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "纤维增强复合材料筋 预应力 JGJ 369 界限受压区高度",
     ),
     "mechanical/R-7405": ("equivalent temperature drop of concrete shrinkage", "收缩当量温差"),
+    "mechanical/R-7406": (
+        "encased steel web force Naw Maw limit depth prestressed composite beam 8.2.3",
+        "型钢腹板 轴向合力 Naw Maw 界限受压区高度 8.2.3",
+    ),
     "mechanical/R-7501": ("seismic check of a prestressed concrete frame beam end", "预应力混凝土框架梁抗震配筋率"),
     "mechanical/R-7502": (
         "prestress strength ratio of a frame column in an earthquake zone",
@@ -3718,12 +3750,24 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-9101": ("round tank wall, hoop pull and moment", "圆形水池池壁内力"),
     "mechanical/R-9102": ("rectangular tank wall moments", "矩形水池池壁弯矩"),
     "mechanical/R-9103": ("wet inside and dry outside wall of a water tank", "池壁湿差当量温差弯矩"),
+    "mechanical/R-9104": (
+        "hoop tendons residual compression wall moment empty tank hinged fixed base",
+        "环向预应力 余压 空池 池壁竖向弯矩 底端固定",
+    ),
     "mechanical/R-9106": ("allowed crack width of a water tank", "水池允许裂缝宽度"),
     "mechanical/R-9107": ("crack width from restrained cooling and shrinkage", "约束收缩裂缝宽度"),
+    "mechanical/R-9110": (
+        "impulsive convective mass rectangular concrete basin wall moment",
+        "脉冲质量 对流质量 矩形池 池壁弯矩 基底弯矩",
+    ),
     "mechanical/R-9201": ("tower shaft with two opposite openings strength", "电视塔筒壁截面极限承载力"),
     "mechanical/R-9202": (
         "concrete tower additional moment from weight and lean stiffness 0.65 EcI",
         "混凝土高塔 附加弯矩 截面刚度 0.65 日照 施工偏差",
+    ),
+    "mechanical/R-9205": (
+        "tower gust factor pulsation growth factor spatial correlation top acceleration",
+        "脉动增大系数 脉动影响系数 塔顶加速度 顺风向风振 5.2.6",
     ),
     "mechanical/R-9301": ("dome edge bending and ring beam tension", "旋转薄壳边缘效应"),
     "mechanical/R-9302": ("lantern ring load on a spherical shell", "壳体局部荷载 开尔文函数"),
@@ -3741,6 +3785,10 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/R-9306": ("cylindrical shell edge beam buckling stress 0.075 Et/r", "圆柱面长壳 边梁 稳定应力 7.1.4"),
     "mechanical/R-9307": ("thermal edge force shell support restraint factor c_t", "壳体温度作用 约束系数 3.7"),
     "mechanical/R-9308": ("saddle shell straight edges qab/2f edge member force", "双曲抛物面扭壳 边梁轴力 伞形"),
+    "mechanical/R-9401": (
+        "lift slab moment magnification factor eta not above 3 converted load",
+        "升板 群柱 折算竖向荷载 增大系数 不大于3 4.2.13",
+    ),
     "mechanical/R-9402": (
         "箱形涵洞内力",
         "forces in a box culvert",
@@ -3748,6 +3796,15 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
         "地下箱形通道闭合框架内力",
     ),
     "mechanical/R-9403": ("concrete beam bending about both axes", "混凝土梁双向受弯承载力"),
+    "mechanical/R-9404": (
+        "spun concrete pole tapered bending wind line pull ground moment",
+        "离心混凝土电杆 锥形 导线拉力 根部弯矩 挠度",
+    ),
+    "mechanical/R-9405": (
+        "屋顶混凝土女儿墙要配多少钢筋",
+        "parapet non-structural equivalent lateral force cornice moment at foot",
+        "女儿墙 非结构构件 等效侧力法 压顶 根部弯矩",
+    ),
     "mechanical/R-9501": (
         "高层混凝土结构 层间侧移",
         "sway per storey of a tall concrete building",

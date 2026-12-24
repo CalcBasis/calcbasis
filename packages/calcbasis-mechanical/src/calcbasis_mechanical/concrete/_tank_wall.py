@@ -13,17 +13,28 @@ from ._plate import _solve
 class RoundWall:
     """Round wall with a free top under liquid pressure up to its top. Lengths in m, load in kN/m2.
 
+    extra: even pressure over the whole height on top of the liquid.
+
     The hoop pull N follows N'''' + 4·λ⁴·N = 4·λ⁴·γ·(H − x)·r, with x from the base. Outward deflection gives N, and
     M = −N''/(4·λ⁴·r) bends the wall in the vertical direction, positive with tension on the outer face.
     """
 
-    def __init__(self, height: float, radius: float, thickness: float, weight: float, poisson: float, base: str):
-        self.h, self.r, self.weight = height, radius, weight
+    def __init__(
+        self,
+        height: float,
+        radius: float,
+        thickness: float,
+        weight: float,
+        poisson: float,
+        base: str,
+        extra: float = 0.0,
+    ):
+        self.h, self.r, self.weight, self.extra = height, radius, weight, extra
         self.rate = (3.0 * (1.0 - poisson**2)) ** 0.25 / math.sqrt(radius * thickness)
         self.parts = [0.0] * 4
         if base == "sliding":
             return
-        load = weight * height * radius
+        load = (weight * height + extra) * radius
         rows = [self._row(0.0, 0), self._row(0.0, 1 if base == "fixed" else 2)]
         rows += [self._row(height, 2), self._row(height, 3)]
         self.parts = _solve(rows, [-load, weight * radius / self.rate if base == "fixed" else 0.0, 0.0, 0.0])
@@ -41,7 +52,7 @@ class RoundWall:
 
     def hoop(self, x: float) -> float:
         """Hoop pull in kN/m."""
-        return self.weight * (self.h - x) * self.r + self._shape(x, 0)
+        return (self.weight * (self.h - x) + self.extra) * self.r + self._shape(x, 0)
 
     def moment(self, x: float) -> float:
         """Vertical moment in kN·m/m."""
