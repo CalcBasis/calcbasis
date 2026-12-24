@@ -9087,7 +9087,7 @@ Bending, shear, lateral buckling and deflection of a simply supported extruded a
 
 When to use: Use this to size a simply supported aluminium beam to the Chinese code in one step. Look at which check governs: if it is lateral buckling, add a side support or choose a box; if it is deflection, a deeper section helps more than a stronger alloy. It is part of the hosted service.
 
-Methods: GB 50429-2007 chapter 6
+Methods: GB 50429-2007 clauses 5.4, 6.1 and 6.2
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
@@ -11306,7 +11306,7 @@ Strength and stability of an extruded aluminium I-section or box under compressi
 
 When to use: Use this for a post or strut with bending to the Chinese code when you know the dimensions of the profile and not its effective values. If buckling about the weak axis governs, shorten that length first. For welded members use G-7407. It is part of the hosted service.
 
-Methods: GB 50429-2007 chapter 9
+Methods: GB 50429-2007 clauses 5.4, 7.2 and 8.1 to 8.2
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
