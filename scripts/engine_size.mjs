@@ -8,6 +8,8 @@
 // It only ever grows, so a peak at start-up counts even if everything is freed again. 113.1 MB has been
 // deployed; 135.8 MB was refused ("Invalid typed array length", code 10021).
 // Upload: the files of the Worker, uncompressed, may add up to 64 MiB.
+// Files: Cloudflare reads at most 10,000 headers of an upload, two for every file. 4,966 files have been
+// deployed; 5,012 were refused ("multipart: message too large", code 10021).
 
 import { appendFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
@@ -16,6 +18,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const MEMORY_MB = { warn: 95, fail: 113.2 };
 const UPLOAD_MIB = { warn: 52, fail: 64 };
+const FILES = { warn: 2500, fail: 4500 };
 
 const engine = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), "../workers/engine"));
 const src = join(engine, "src");
@@ -62,14 +65,15 @@ entry.api.ping()["calculations"]
 const memoryMb = python._module.HEAPU8.length / 1e6;
 
 const results = [
-  ["Memory at start-up", memoryMb, "MB", MEMORY_MB],
-  ["Upload", uploadMib, "MiB", UPLOAD_MIB],
+  ["Memory at start-up", memoryMb.toFixed(1), "MB", MEMORY_MB],
+  ["Upload", uploadMib.toFixed(1), "MiB", UPLOAD_MIB],
+  ["Number of files", files.length, "files", FILES],
 ];
 const lines = [`Engine Worker with ${calculations} calculations in ${files.length} files`, ""];
 lines.push("| | now | warning above | refused above |", "| --- | --- | --- | --- |");
 for (const [what, value, unit, limit] of results) {
-  lines.push(`| ${what} | ${value.toFixed(1)} ${unit} | ${limit.warn} ${unit} | ${limit.fail} ${unit} |`);
-  const text = `${what} of the engine Worker is ${value.toFixed(1)} ${unit}`;
+  lines.push(`| ${what} | ${value} ${unit} | ${limit.warn} ${unit} | ${limit.fail} ${unit} |`);
+  const text = `${what} of the engine Worker is ${value} ${unit}`;
   if (value > limit.fail) {
     console.log(`::error::${text}; the limit is ${limit.fail} ${unit}. See docs/deploy.md.`);
     process.exitCode = 1;

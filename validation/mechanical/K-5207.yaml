@@ -1,0 +1,266 @@
+calculation: mechanical/K-5207
+cases:
+- id: K-5207-V1
+  title: Bracket with eight bolts
+  kind: cross_check
+  source: Bolt forces and pressure from linear equations of balance, in the script of this page.
+  inputs:
+    rod_force:
+      value: 180.0
+      unit: kN
+    rod_angle:
+      value: 35.0
+      unit: deg
+    pin_distance:
+      value: 160.0
+      unit: mm
+    bolts_per_side: 4
+    bolt_spacing:
+      value: 320.0
+      unit: mm
+    plate_length:
+      value: 420.0
+      unit: mm
+    plate_height:
+      value: 400.0
+      unit: mm
+    vertical_force:
+      value: 4.0
+      unit: kN
+    pull_capacity:
+      value: 80.0
+      unit: kN
+    shear_capacity:
+      value: 45.0
+      unit: kN
+    pressure_limit:
+      value: 12.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      normal_force:
+        value: 147.447368
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 103.243759
+        unit: kN
+        rel_tol: 1.0e-06
+      bracket_moment:
+        value: 16.5190014
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 31.3363908
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_pull_push:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bolt_shear:
+        value: 12.915152
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 2.28233989
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 48.5596186
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-5207-V2
+  title: Flat rod angle and a narrow bracket
+  kind: cross_check
+  source: Bolt forces and pressure from linear equations of balance, in the script of this page.
+  inputs:
+    rod_force:
+      value: 220.0
+      unit: kN
+    rod_angle:
+      value: 62.0
+      unit: deg
+    pin_distance:
+      value: 200.0
+      unit: mm
+    bolts_per_side: 2
+    bolt_spacing:
+      value: 180.0
+      unit: mm
+    plate_length:
+      value: 260.0
+      unit: mm
+    plate_height:
+      value: 300.0
+      unit: mm
+    pull_capacity:
+      value: 110.0
+      unit: kN
+    shear_capacity:
+      value: 70.0
+      unit: kN
+    pressure_limit:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    - wall_crushed
+    results:
+      normal_force:
+        value: 103.283744
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 194.24847
+        unit: kN
+        rel_tol: 1.0e-06
+      bracket_moment:
+        value: 38.8496941
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 133.736753
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_pull_push:
+        value: 82.094881
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_shear:
+        value: 48.5621176
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 12.8181429
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 139.979411
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-5207-V3
+  title: Forces on the building only
+  kind: cross_check
+  source: Bolt forces and pressure from linear equations of balance, in the script of this page.
+  inputs:
+    rod_force:
+      value: 95.0
+      unit: kN
+    rod_angle:
+      value: 20.0
+      unit: deg
+    pin_distance:
+      value: 150.0
+      unit: mm
+    bolts_per_side: 3
+    bolt_spacing:
+      value: 250.0
+      unit: mm
+    plate_length:
+      value: 350.0
+      unit: mm
+    plate_height:
+      value: 350.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      normal_force:
+        value: 89.270799
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_shear:
+        value: 32.4919136
+        unit: kN
+        rel_tol: 1.0e-06
+      bracket_moment:
+        value: 4.87378704
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bolt_pull:
+        value: 21.3768492
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_pull_push:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      bolt_shear:
+        value: 5.41531894
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_pressure:
+        value: 1.41078722
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-5207-B1
+  title: Rod square to the wall
+  kind: boundary
+  source: All bolts pull alike, and there is no shear.
+  inputs:
+    rod_force:
+      value: 120.0
+      unit: kN
+    rod_angle:
+      value: 0.0
+      unit: deg
+    pin_distance:
+      value: 150.0
+      unit: mm
+    bolts_per_side: 3
+    bolt_spacing:
+      value: 250.0
+      unit: mm
+    plate_length:
+      value: 400.0
+      unit: mm
+    plate_height:
+      value: 300.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bolt_pull:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      wall_pressure:
+        value: 1.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      bolt_pull_push:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: K-5207-R1
+  title: Bolts outside the plate
+  kind: reject
+  source: The bolt lines must fit on the plate.
+  inputs:
+    rod_force:
+      value: 120.0
+      unit: kN
+    rod_angle:
+      value: 20.0
+      unit: deg
+    pin_distance:
+      value: 150.0
+      unit: mm
+    bolts_per_side: 3
+    bolt_spacing:
+      value: 450.0
+      unit: mm
+    plate_length:
+      value: 400.0
+      unit: mm
+    plate_height:
+      value: 300.0
+      unit: mm
+  expect_error: invalid_value

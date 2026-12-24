@@ -53,8 +53,10 @@ Never put the token in an issue, a chat or a file in the repository.
    imports the module of a calculation when it is first described or run. Importing all of them at start-up
    made the memory snapshot of the Worker too large for Cloudflare (`Invalid typed array length`, code 10021).
    Data that only the catalog and the website need (descriptions, LaTeX, change history) is left out of the copy.
-3. Measures the memory the engine needs at start-up and the size of the upload (`scripts/engine_size.mjs`) and
-   writes both to the run summary. It warns when either gets close to the limit of Cloudflare and stops the
+   The modules of the calculations go into the files of `packed_modules`, some twenty compressed modules to a
+   file, because Cloudflare refuses an upload of more than 5,000 files (`multipart: message too large`, code 10021).
+3. Measures the memory the engine needs at start-up, the size of the upload and the number of files
+   (`scripts/engine_size.mjs`) and writes them to the run summary. It warns when one of them gets close to the limit of Cloudflare and stops the
    deployment when it is over. CI measures the same for every pull request, without the closed-source pack.
 4. Deploys the engine, then the gateway. Cloudflare creates the DNS record and certificate for the
    custom domain on the first deployment.

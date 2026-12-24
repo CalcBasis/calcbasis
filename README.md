@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **4,446** in total: 3,894 open source, 552 closed source in the hosted service |
-| **Verification cases** | **27,420**: 1,967 from published literature, 10,911 hand calculations, 1,693 cross-checks, 5,824 boundary and 7,025 reject cases |
+| **Calculations** | **4,451** in total: 3,899 open source, 552 closed source in the hosted service |
+| **Verification cases** | **27,446**: 1,967 from published literature, 10,911 hand calculations, 1,709 cross-checks, 5,829 boundary and 7,030 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, GB/T 50010, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 21 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -220,17 +220,17 @@ floating roof tanks, true vapour pressure and tank temperatures to AP-42 (June 2
 </details>
 
 <details>
-<summary><b>🪝 Cranes</b> · 173 open, more being added</summary>
+<summary><b>🪝 Cranes</b> · 178 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 27 |
+| [Crane duty and loads](https://calcbasis.com/calculations/mechanical/crane-loads/) | 28 |
 | [Crane strength and buckling](https://calcbasis.com/calculations/mechanical/crane-members/) | 22 |
-| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 34 |
+| [Crane girders and wheel loads](https://calcbasis.com/calculations/mechanical/crane-girders/) | 35 |
 | [Booms, jibs and ropes of cranes](https://calcbasis.com/calculations/mechanical/crane-booms/) | 37 |
-| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 20 |
+| [Tower crane masts and ties](https://calcbasis.com/calculations/mechanical/crane-towers/) | 23 |
 | [Crane stability and supports](https://calcbasis.com/calculations/mechanical/crane-stability/) | 33 |
 
 Group of a crane from its loads and lifts (ISO 4301-1), side forces from skewing, buffers and end stops, wind in service on
@@ -275,6 +275,8 @@ Hoisting, release and rail step factors (ISO 8686-1), collision of a rigid mast,
 jib stresses of harbor cranes, tower cranes during erection (EN 14439), and mobile cranes on a slope with their tipping curve.
 Side forces of each wheel in skewing, gusts over the height (EN 13000), strength and buckling of ship cranes (BV NR526),
 semi-gantry frames, overall buckling of lattice masts, rail skates, and strain gauge tests of booms (SAE J1063).
+Factors for drives, load tests and buffers (ISO 8686-1), the joint of girder and end carriage, mast chords between nodes,
+tie rods of tower cranes and their anchors at the building.
 
 </details>
 
@@ -806,7 +808,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 3,894 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 3,899 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
