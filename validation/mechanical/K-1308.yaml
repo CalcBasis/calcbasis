@@ -1,0 +1,231 @@
+calculation: mechanical/K-1308
+cases:
+- id: K-1308-V1
+  title: Two cranes run toward each other
+  kind: cross_check
+  source: Motion of both cranes solved step by step, in the script of this page. c = 2/(1/600 + 1/400) = 480 kN/m,
+    m_e = 24 t.
+  inputs:
+    first_mass:
+      value: 60.0
+      unit: t
+    second_mass:
+      value: 40.0
+      unit: t
+    first_speed:
+      value: 1.2
+      unit: m/s
+    second_speed:
+      value: 0.8
+      unit: m/s
+    first_stiffness:
+      value: 600.0
+      unit: kN/m
+    second_stiffness:
+      value: 400.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      joint_mass:
+        value: 24.0
+        unit: t
+        rel_tol: 1.0e-06
+      closing_speed:
+        value: 2.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      energy:
+        value: 48.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      total_force:
+        value: 214.662526
+        unit: kN
+        rel_tol: 1.0e-06
+      buffer_force:
+        value: 107.331263
+        unit: kN
+        rel_tol: 1.0e-06
+      first_stroke:
+        value: 178.885438
+        unit: mm
+        rel_tol: 1.0e-06
+      second_stroke:
+        value: 268.328157
+        unit: mm
+        rel_tol: 1.0e-06
+      first_deceleration:
+        value: 3.57770876
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      second_deceleration:
+        value: 5.36656315
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      contact_time:
+        value: 0.702481473
+        unit: s
+        rel_tol: 0.001
+- id: K-1308-V2
+  title: Bare stop on a crane at rest
+  kind: hand_calculation
+  source: 'c = 2·600 = 1200 kN/m, v = 1.2 m/s, F = 1.2·√(1200·24) kN. Against a wall: 1.2·√(1200·60) kN.'
+  inputs:
+    first_mass:
+      value: 60.0
+      unit: t
+    second_mass:
+      value: 40.0
+      unit: t
+    first_speed:
+      value: 1.2
+      unit: m/s
+    first_stiffness:
+      value: 600.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 203.646753
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 321.993789
+        unit: kN
+        rel_tol: 1.0e-06
+      energy:
+        value: 17.28
+        unit: kJ
+        rel_tol: 1.0e-06
+      first_stroke:
+        value: 169.705627
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-1308-V3
+  title: Crane catches up with a slower one
+  kind: hand_calculation
+  source: 'v = 1.2 − 0.5 = 0.7 m/s: E = 24·0.49/2 kJ, F = 0.7·√(480·24) kN.'
+  inputs:
+    first_mass:
+      value: 60.0
+      unit: t
+    second_mass:
+      value: 40.0
+      unit: t
+    first_speed:
+      value: 1.2
+      unit: m/s
+    second_speed:
+      value: -0.5
+      unit: m/s
+    first_stiffness:
+      value: 600.0
+      unit: kN/m
+    second_stiffness:
+      value: 400.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 5.88
+        unit: kJ
+        rel_tol: 1.0e-06
+      total_force:
+        value: 75.131884
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1308-V4
+  title: Buffer too short
+  kind: hand_calculation
+  source: The second buffer needs 268 mm but has 200 mm.
+  inputs:
+    first_mass:
+      value: 60.0
+      unit: t
+    second_mass:
+      value: 40.0
+      unit: t
+    first_speed:
+      value: 1.2
+      unit: m/s
+    second_speed:
+      value: 0.8
+      unit: m/s
+    first_stiffness:
+      value: 600.0
+      unit: kN/m
+    second_stiffness:
+      value: 400.0
+      unit: kN/m
+    buffer_stroke:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - buffer_solid
+    results:
+      second_stroke:
+        value: 268.328157
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-1308-B1
+  title: Very heavy second crane
+  kind: boundary
+  source: 'It acts like a wall: the force equals the one against a fixed stop.'
+  inputs:
+    first_mass:
+      value: 60.0
+      unit: t
+    second_mass:
+      value: 1000000000000.0
+      unit: t
+    first_speed:
+      value: 1.2
+      unit: m/s
+    second_speed:
+      value: 0.0
+      unit: m/s
+    first_stiffness:
+      value: 600.0
+      unit: kN/m
+    second_stiffness:
+      value: 1000000000000.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      total_force:
+        value: 321.993789
+        unit: kN
+        rel_tol: 1.0e-06
+      wall_force:
+        value: 321.993789
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-1308-R1
+  title: Cranes run apart
+  kind: reject
+  source: The second one is faster.
+  inputs:
+    first_mass:
+      value: 60.0
+      unit: t
+    second_mass:
+      value: 40.0
+      unit: t
+    first_speed:
+      value: 1.2
+      unit: m/s
+    second_speed:
+      value: -1.5
+      unit: m/s
+    first_stiffness:
+      value: 600.0
+      unit: kN/m
+    second_stiffness:
+      value: 400.0
+      unit: kN/m
+  expect_error: invalid_value

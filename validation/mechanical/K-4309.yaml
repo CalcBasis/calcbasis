@@ -1,0 +1,322 @@
+calculation: mechanical/K-4309
+cases:
+- id: K-4309-V1
+  title: Outer arm at 60°
+  kind: cross_check
+  source: Vector model with both arms cut into slices, and unit load integration for the hook drop, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 0.5
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    inner_length:
+      value: 3.0
+      unit: m
+    outer_length:
+      value: 2.5
+      unit: m
+    fold_angle:
+      value: 60.0
+      unit: deg
+    inner_mass:
+      value: 0.18
+      unit: t
+    outer_mass:
+      value: 0.09
+      unit: t
+    joint_distance:
+      value: 0.35
+      unit: m
+    column_distance:
+      value: 0.6
+      unit: m
+    inner_inertia:
+      value: 1900.0
+      unit: cm**4
+    inner_torsion:
+      value: 2600.0
+      unit: cm**4
+    outer_inertia:
+      value: 800.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      reach:
+        value: 4.76969601
+        unit: m
+        rel_tol: 1.0e-06
+      joint_moment:
+        value: 15.2003075
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 43.42945
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 29.812216
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_torque:
+        value: 13.1638524
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 32.5891889
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 54.3153149
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 8.28661925
+        unit: kN
+        rel_tol: 1.0e-06
+      hook_drop:
+        value: 90.4841014
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-4309-V2
+  title: Outer arm folded back to 130°
+  kind: cross_check
+  source: Vector model with both arms cut into slices, and unit load integration for the hook drop, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 0.5
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    inner_length:
+      value: 3.0
+      unit: m
+    outer_length:
+      value: 2.5
+      unit: m
+    fold_angle:
+      value: 130.0
+      unit: deg
+    inner_mass:
+      value: 0.18
+      unit: t
+    outer_mass:
+      value: 0.09
+      unit: t
+    joint_distance:
+      value: 0.35
+      unit: m
+    column_distance:
+      value: 0.6
+      unit: m
+    inner_inertia:
+      value: 1900.0
+      unit: cm**4
+    inner_torsion:
+      value: 2600.0
+      unit: cm**4
+    outer_inertia:
+      value: 800.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      reach:
+        value: 2.36816086
+        unit: m
+        rel_tol: 1.0e-06
+      joint_moment:
+        value: 15.2003075
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 43.42945
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 12.4414929
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_torque:
+        value: 11.6441111
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 17.0404246
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 28.4007076
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 8.28661925
+        unit: kN
+        rel_tol: 1.0e-06
+      hook_drop:
+        value: 50.2543942
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-4309-V3
+  title: Arms at a right angle, own mass left out
+  kind: cross_check
+  source: Vector model with both arms cut into slices, and unit load integration for the hook drop, in the script
+    of this page.
+  inputs:
+    load_mass:
+      value: 0.5
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    inner_length:
+      value: 3.0
+      unit: m
+    outer_length:
+      value: 2.5
+      unit: m
+    fold_angle:
+      value: 90.0
+      unit: deg
+    joint_distance:
+      value: 0.35
+      unit: m
+    column_distance:
+      value: 0.6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      reach:
+        value: 3.90512484
+        unit: m
+        rel_tol: 1.0e-06
+      joint_moment:
+        value: 14.0970594
+        unit: kN*m
+        rel_tol: 1.0e-06
+      joint_force:
+        value: 40.2773125
+        unit: kN
+        rel_tol: 1.0e-06
+      inner_moment:
+        value: 16.9164712
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_torque:
+        value: 14.0970594
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_moment:
+        value: 22.0203107
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_force:
+        value: 36.7005178
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_force:
+        value: 5.63882375
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-4309-B1
+  title: Straight jib
+  kind: boundary
+  source: 'Like one arm of 5.5 m: no torque, and the hook sinks by F·l³/(3·E·I) if both arms have the same section.'
+  inputs:
+    load_mass:
+      value: 0.5
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    inner_length:
+      value: 3.0
+      unit: m
+    outer_length:
+      value: 2.5
+      unit: m
+    fold_angle:
+      value: 0.0
+      unit: deg
+    joint_distance:
+      value: 0.35
+      unit: m
+    column_distance:
+      value: 0.6
+      unit: m
+    inner_inertia:
+      value: 1900.0
+      unit: cm**4
+    inner_torsion:
+      value: 2600.0
+      unit: cm**4
+    outer_inertia:
+      value: 1900.0
+      unit: cm**4
+    elastic_modulus:
+      value: 210.0
+      unit: GPa
+  expect:
+    no_warnings: true
+    results:
+      reach:
+        value: 5.5
+        unit: m
+        rel_tol: 1.0e-06
+      inner_torque:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      inner_moment:
+        value: 31.0135306
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hook_drop:
+        value: 78.3758815
+        unit: mm
+        rel_tol: 1.0e-06
+- id: K-4309-R1
+  title: Fold angle above 180°
+  kind: reject
+  source: The angle between the arms ends at 180°.
+  inputs:
+    load_mass:
+      value: 0.5
+      unit: t
+    load_factor:
+      value: 1.15
+      unit: '1'
+    inner_length:
+      value: 3.0
+      unit: m
+    outer_length:
+      value: 2.5
+      unit: m
+    fold_angle:
+      value: 200.0
+      unit: deg
+    inner_mass:
+      value: 0.18
+      unit: t
+    outer_mass:
+      value: 0.09
+      unit: t
+    joint_distance:
+      value: 0.35
+      unit: m
+    column_distance:
+      value: 0.6
+      unit: m
+  expect_error: out_of_scope

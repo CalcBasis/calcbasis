@@ -1,0 +1,225 @@
+calculation: mechanical/K-6207
+cases:
+- id: K-6207-V1
+  title: Hook between two derricks
+  kind: cross_check
+  source: Two equations of equilibrium at the hook, solved with rope directions as vectors, in the script of this
+    page.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    head_distance:
+      value: 18.0
+      unit: m
+    hook_place:
+      value: 7.0
+      unit: m
+    hook_depth:
+      value: 8.0
+      unit: m
+    rope_limit:
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      side_pull:
+        value: 15.731501
+        unit: kN
+        rel_tol: 1.0e-06
+      first_rope:
+        value: 23.8897357
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rope:
+        value: 19.4519589
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_ratio:
+        value: 0.812025027
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_angle:
+        value: 95.1585518
+        unit: deg
+        rel_tol: 1.0e-06
+      first_vertical:
+        value: 17.9788583
+        unit: kN
+        rel_tol: 1.0e-06
+      second_vertical:
+        value: 11.4410917
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 5.02307776
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-6207-V2
+  title: Second head higher, with a dynamic factor
+  kind: cross_check
+  source: Two equations of equilibrium at the hook, solved with rope directions as vectors, in the script of this
+    page.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    head_distance:
+      value: 18.0
+      unit: m
+    hook_place:
+      value: 12.0
+      unit: m
+    hook_depth:
+      value: 8.0
+      unit: m
+    height_difference:
+      value: 2.5
+      unit: m
+    load_factor:
+      value: 1.2
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      side_pull:
+        value: 14.6085269
+        unit: kN
+        rel_tol: 1.0e-06
+      first_rope:
+        value: 17.5572643
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rope:
+        value: 29.4444273
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_ratio:
+        value: 0.834026664
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_angle:
+        value: 86.0548138
+        unit: deg
+        rel_tol: 1.0e-06
+      first_vertical:
+        value: 9.73901793
+        unit: kN
+        rel_tol: 1.0e-06
+      second_vertical:
+        value: 25.5649221
+        unit: kN
+        rel_tol: 1.0e-06
+- id: K-6207-V3
+  title: Hook too high
+  kind: cross_check
+  source: Two equations of equilibrium at the hook, solved with rope directions as vectors, in the script of this
+    page.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    head_distance:
+      value: 18.0
+      unit: m
+    hook_place:
+      value: 7.0
+      unit: m
+    hook_depth:
+      value: 3.0
+      unit: m
+    rope_limit:
+      value: 30.0
+      unit: kN
+  expect:
+    warnings:
+    - angle_too_wide
+    - rope_overloaded
+    results:
+      side_pull:
+        value: 41.9506694
+        unit: kN
+        rel_tol: 1.0e-06
+      first_rope:
+        value: 45.6409686
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rope:
+        value: 43.4828385
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_ratio:
+        value: 1.55136119
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_angle:
+        value: 141.546291
+        unit: deg
+        rel_tol: 1.0e-06
+      first_vertical:
+        value: 17.9788583
+        unit: kN
+        rel_tol: 1.0e-06
+      second_vertical:
+        value: 11.4410917
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_load:
+        value: 1.97191258
+        unit: t
+        rel_tol: 1.0e-06
+- id: K-6207-B1
+  title: Ropes at 120°
+  kind: boundary
+  source: In the middle at 120° each rope pulls as much as the load weighs.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    head_distance:
+      value: 18.0
+      unit: m
+    hook_place:
+      value: 9.0
+      unit: m
+    hook_depth:
+      value: 5.1961524279
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      first_rope:
+        value: 29.41995
+        unit: kN
+        rel_tol: 1.0e-06
+      second_rope:
+        value: 29.41995
+        unit: kN
+        rel_tol: 1.0e-06
+      rope_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rope_angle:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: K-6207-R1
+  title: Hook outside the booms
+  kind: reject
+  source: The hook would be beyond the second boom head.
+  inputs:
+    load_mass:
+      value: 3.0
+      unit: t
+    head_distance:
+      value: 18.0
+      unit: m
+    hook_place:
+      value: 18.0
+      unit: m
+    hook_depth:
+      value: 8.0
+      unit: m
+  expect_error: invalid_value
