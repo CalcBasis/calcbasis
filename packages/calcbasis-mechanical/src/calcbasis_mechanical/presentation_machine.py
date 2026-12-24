@@ -204,6 +204,20 @@ MACHINE_SYMBOLS = {
     "F_a/F_r": r"F_a/F_r",
     "1/D": r"1/D",
     "1/b": r"1/b",
+    "HV_req": r"HV_{req}",
+    "S_Hst": r"S_{Hst}",
+    "S_sub": r"S_{sub}",
+    "s_an": r"s_{an}",
+    "t_300": r"t_{300}",
+    "t_400": r"t_{400}",
+    "t_max": r"t_{max}",
+    "t_req": r"t_{req}",
+    "ρ_F": r"\rho_F",
+    "ρ_c": r"\rho_c",
+    "σ_FE": r"\sigma_{FE}",
+    "σ_H": r"\sigma_H",
+    "σ_HR": r"\sigma_{HR}",
+    "σ_Hst": r"\sigma_{Hst}",
     "C_SF": r"C_{SF}",
     "K_SF": r"K_{SF}",
     "P_bG": r"P_{bG}",
@@ -1124,6 +1138,26 @@ MACHINE = {
             "Use this for the material values that mechanical/M-4212 (contact) and mechanical/M-4213 (tooth "
             "root) ask for. It is part of the hosted service."
         ),
+    },
+    "mechanical/M-4207": {
+        "group": "cylindrical-gears",
+        "slug": "m-4207-gear-case-depth",
+        "featured_case": "M-4207-V1",
+        "guidance": (
+            "Use this to set the case depth on the drawing of a hardened gear, or to check a depth that you "
+            "measured. Take the contact stress from M-4203 and the root strength from M-4206. For cracks deep "
+            "in the core of large gears use M-4218."
+        ),
+        "formulas_latex": [
+            r"\sigma_{HR} = \sigma_H \sqrt{\frac{1 - \varepsilon_\beta + \varepsilon_\beta / \varepsilon_\alpha}{\frac{4 - \varepsilon_\alpha}{3} (1 - \varepsilon_\beta) + \varepsilon_\beta / \varepsilon_\alpha}} \text{ for } \varepsilon_\beta < 1",
+            r"a = \frac{\sigma_{HR} S_H \rho_c}{56300}",
+            r"HV(t) = 0.4 \sigma_{HR} S_H \cos \left( 90^\circ \, \frac{t / (1.2 a) - 0.5}{t / (1.2 a) + 0.5} \right), \quad HV_{req} = 0.4 \sigma_{HR} S_H",
+            r"HV_{st}(t) = 0.19 \sigma_{HR} S_{Hst} \cos \left( 90^\circ \, \frac{t / a - 0.6}{t / a + 0.7} \right)",
+            r"HV(t_H) = 550,\ 400,\ 300 \text{ or } HV_m",
+            r"t_F = \left( \frac{\sigma_{FE}}{c} - 1 \right) \frac{\rho_F + 0.2 m_n}{3}",
+            r"t_{req} = \max(t_H, t_F), \quad t_{max} = \min \left( \frac{m_n}{4}, \frac{s_{an}}{3} \right)",
+            r"Y_C = \min \left[ 1, \frac{c}{\sigma_{FE}} \left( 1 + \frac{3 t}{\rho_F + 0.2 m_n} \right), 1.25 - \frac{t}{m_n} \right]",
+        ],
     },
     "mechanical/M-1009": {
         "group": "fits-tolerances",
