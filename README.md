@@ -81,14 +81,14 @@ Numbers from the catalog on 2026-12-23. New groups are added as they pass their 
 | | |
 | --- | --- |
 | **Calculations** | **3,680** in total: 3,212 open source, 468 closed source in the hosted service |
-| **Verification cases** | **21,621**: 1,721 from published literature, 8,898 hand calculations, 1,251 cross-checks, 4,279 boundary and 5,472 reject cases |
+| **Verification cases** | **21,772**: 1,741 from published literature, 8,937 hand calculations, 1,267 cross-checks, 4,317 boundary and 5,510 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, GB 50429, IS 8147, JGJ 99, JGJ 102, JGJ 386, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, API 650, ISO 4301 / 4302 / 4304 / 4305, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, GB 50007, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
 
 ## What it covers
 
-Thirteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
+Fourteen areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -538,6 +538,26 @@ Extraction: mixture point and lever rule, crosscurrent, countercurrent and fract
 curved equilibrium line, loading of an extractant, pH also for metals, mixers, settlers and their efficiency,
 column diameter and height, best solvent flow, solvent loss, leaching, countercurrent washing, leaching time,
 diffusion out of particles, percolation, supercritical extraction and solubility.
+
+</details>
+
+<details>
+<summary><b>🔥 Heat transfer and insulation</b> · 25 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Heat conduction](https://calcbasis.com/calculations/mechanical/heat-conduction/) | 11 |
+| [Fins](https://calcbasis.com/calculations/mechanical/fins/) | 4 |
+| [Building envelope (GB 50176)](https://calcbasis.com/calculations/mechanical/building-thermal-gb/) | 10 |
+
+Conduction: plane walls, cylinders and spheres of several layers with films and contacts, conductivity that changes with
+temperature, bounds for walls with parallel paths, tapered supports, fasteners through insulation, and the highest
+temperature of plates, rods, tubes and spheres with a heat source. Fins: temperature and heat flow, effectiveness and
+useful length, finned surfaces, rods between two temperatures. Buildings to GB 50176-2016: resistance and heat transfer
+coefficient, mixed walls, thermal bridges, thermal inertia, sol-air temperature, least resistance of walls, roofs,
+floors and basement walls, surface condensation, vapour pressure and condensation inside the wall.
 
 </details>
 

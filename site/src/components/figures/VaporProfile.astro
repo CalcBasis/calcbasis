@@ -1,0 +1,15 @@
+---
+/** Vapour pressure and saturation pressure through a wall of two layers. Slots: Pi, Pe (inside and outside), Pm, Ps (behind the insulation), g (vapour flow), Ri, Re, Hi, He, tc (temperature), ti, te. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 300" role="img" aria-label="Vapour condenses where its pressure line crosses the line of the saturation pressure.">
+  <Defs />
+
+  <rect x="130" y="30" width="80" height="200" fill="#f6ecc9" /><rect x="210" y="30" width="110" height="200" fill="#d7dee2" /><g stroke="#14232b" stroke-width="2"><line x1="130" y1="30" x2="130" y2="230"  /><line x1="210" y1="30" x2="210" y2="230"  /><line x1="320" y1="30" x2="320" y2="230"  /></g>
+  <path d="M130 52 Q160 150 210 176 Q262 188 320 196" stroke="#2f6f8f" stroke-width="2.5" fill="none" /><path d="M60 104 H130 L210 138 L320 204 H400" stroke="#b93a0a" stroke-width="2.5" fill="none" /><g fill="#2f6f8f"><path d="M203 186 q-5 8 0 11 q5 -3 0 -11 z" /><path d="M216 190 q-5 8 0 11 q5 -3 0 -11 z" /><path d="M209 206 q-5 8 0 11 q5 -3 0 -11 z" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="60" y1="218" x2="116" y2="218" marker-end="url(#ah)" /></g><g stroke="#3a4a52" stroke-width="1" fill="none">{l.Hi && <><line x1="130" y1="234" x2="130" y2="262" /><line x1="210" y1="234" x2="210" y2="262" /><line x1="320" y1="234" x2="320" y2="262" /><line x1="132" y1="254" x2="208" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="212" y1="254" x2="318" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.Pi} x={64} y={96} /><Sym s={l.Pe} x={396} y={220} anchor="end" /><Sym s={l.Pm} x={216} y={134} /><Sym s={l.Ps} x={200} y={180} anchor="end" /><Sym s={l.g} x={60} y={208} /><Sym s={l.Hi} x={170} y={276} anchor="middle" /><Sym s={l.He} x={265} y={276} anchor="middle" /><Sym s={l.tc} x={216} y={50} /><Sym s={l.ti} x={64} y={50} /><Sym s={l.te} x={396} y={50} anchor="end" /></g><g class="note"><text x="142" y="48">saturation</text></g>
+</svg>

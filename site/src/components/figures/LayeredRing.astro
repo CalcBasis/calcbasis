@@ -1,0 +1,15 @@
+---
+/** Section through a cylinder or sphere of two layers. Slots: ti, to (fluids), Di, Do, si, so (surfaces), b (between layers), Q (heat flow), hi, ho. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Heat passes outwards through round layers whose area grows with the radius.">
+  <Defs />
+
+  <circle cx="190" cy="140" r="112" fill="#f6ecc9" stroke="#14232b" stroke-width="2" /><circle cx="190" cy="140" r="66" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><circle cx="190" cy="140" r="48" fill="#f3d9cf" stroke="#14232b" stroke-width="2" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="238" y1="140" x2="336" y2="140" marker-end="url(#af)" /><line x1="156" y1="174" x2="87" y2="243" marker-end="url(#af)" /><line x1="190" y1="92" x2="190" y2="8" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Di && <line x1="142" y1="140" x2="238" y2="140" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.Do && <><line x1="78" y1="146" x2="78" y2="272" /><line x1="302" y1="146" x2="302" y2="272" /><line x1="80" y1="264" x2="300" y2="264" marker-start="url(#ah)" marker-end="url(#ah)" /></>}<path d="M223 107 L330 60" /><path d="M254 158 L330 186" /><path d="M296 176 L330 214" /></g>
+  <g class="sym"><Sym s={l.ti} x={190} y={166} anchor="middle" /><Sym s={l.to} x={352} y={30} /><Sym s={l.Di} x={190} y={132} anchor="middle" /><Sym s={l.Do} x={190} y={256} anchor="middle" /><Sym s={l.si} x={336} y={62} /><Sym s={l.b} x={336} y={190} /><Sym s={l.so} x={336} y={222} /><Sym s={l.Q} x={344} y={145} /><Sym s={l.hi} x={168} y={120} anchor="end" /><Sym s={l.ho} x={70} y={96} anchor="end" /></g>
+</svg>

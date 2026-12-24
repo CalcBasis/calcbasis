@@ -1,0 +1,161 @@
+calculation: mechanical/H-1005
+cases:
+- id: H-1005-V1
+  title: Timber frame wall
+  kind: hand_calculation
+  source: Both limits as sums of resistances.
+  inputs:
+    layers:
+    - thickness: 12.5 mm
+      conductivity: 0.21 W/(m*K)
+    - thickness: 140 mm
+      conductivity: 0.035 W/(m*K)
+      conductivity_b: 0.13 W/(m*K)
+    - thickness: 12 mm
+      conductivity: 0.13 W/(m*K)
+    share_b: 0.12
+    film_1: 0.13 m**2*K/W
+    film_2: 0.04 m**2*K/W
+    temperature_difference: 25 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      upper_resistance:
+        value: 3.45532971
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      lower_resistance:
+        value: 3.33907288
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      mean_resistance:
+        value: 3.3972013
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      path_a:
+        value: 4.3218315
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      path_b:
+        value: 1.39875458
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      bridge_share:
+        value: 0.296434823
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flux:
+        value: 7.35899872
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      largest_error:
+        value: 0.0171106775
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1005-V2
+  title: Three paths
+  kind: hand_calculation
+  source: The three conductivities stand side by side in the second layer only.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.04 W/(m*K)
+    - thickness: 200 mm
+      conductivity: 1 W/(m*K)
+      conductivity_b: 0.5 W/(m*K)
+      conductivity_c: 0.2 W/(m*K)
+    share_b: 0.3
+    share_c: 0.2
+  expect:
+    no_warnings: true
+    results:
+      upper_resistance:
+        value: 2.89204306
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      lower_resistance:
+        value: 2.78985507
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      path_c:
+        value: 3.5
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-1005-P1
+  title: Pine and sawdust side by side
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 2.11: U = 1/(2/h + 1/(k_p·A_p/(L·A) + k_s·A_s/(L·A))), the lower limit.
+    With h = 10, k of 0.12 and 0.06, a quarter of pine and 0.1 m: 0.2 + 0.1/0.075.'
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.06 W/(m*K)
+      conductivity_b: 0.12 W/(m*K)
+    share_b: 0.25
+    film_1: 0.1 m**2*K/W
+    film_2: 0.1 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      lower_resistance:
+        value: 1.53333333
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-1005-B1
+  title: Steel studs
+  kind: boundary
+  source: The bounds lie far apart.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.04 W/(m*K)
+      conductivity_b: 50 W/(m*K)
+    - thickness: 12.5 mm
+      conductivity: 0.21 W/(m*K)
+    share_b: 0.002
+  expect:
+    warnings:
+    - wide_bounds
+    results:
+      lower_resistance:
+        value: 0.77421792
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-1005-B2
+  title: Same material in both paths
+  kind: boundary
+  source: The two bounds meet.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.05 W/(m*K)
+    share_b: 0.3
+  expect:
+    results:
+      upper_resistance:
+        value: 2.0
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      lower_resistance:
+        value: 2.0
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      bridge_share:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_error:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: H-1005-R1
+  title: Paths fill more than the wall
+  kind: reject
+  source: 0.6 and 0.5 leave nothing for path A.
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.05 W/(m*K)
+    share_b: 0.6
+    share_c: 0.5
+  expect_error: out_of_scope

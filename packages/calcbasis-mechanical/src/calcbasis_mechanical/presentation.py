@@ -16,6 +16,7 @@ from .presentation_aluminium import ALUMINIUM, ALUMINIUM_GROUPS, ALUMINIUM_SYMBO
 from .presentation_cranes import CRANE_GROUPS, CRANE_SYMBOLS, CRANES
 from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_foundations import FOUNDATION_GROUPS, FOUNDATION_SYMBOLS, FOUNDATIONS
+from .presentation_heat import HEAT, HEAT_GROUPS, HEAT_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_machine import MACHINE, MACHINE_GROUPS, MACHINE_SYMBOLS
 from .presentation_process import PROCESS, PROCESS_GROUPS, PROCESS_SYMBOLS
@@ -6324,6 +6325,9 @@ SYMBOLS.update({k: v for k, v in ALUMINIUM_SYMBOLS.items() if k not in SYMBOLS})
 CALCULATIONS.update(UNITOPS)
 GROUPS.update(UNITOPS_GROUPS)
 SYMBOLS.update({k: v for k, v in UNITOPS_SYMBOLS.items() if k not in SYMBOLS})
+CALCULATIONS.update(HEAT)
+GROUPS.update(HEAT_GROUPS)
+SYMBOLS.update({k: v for k, v in HEAT_SYMBOLS.items() if k not in SYMBOLS})
 
 for _entry in CALCULATIONS.values():
     _entry["symbols_latex"] = SYMBOLS

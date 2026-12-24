@@ -1,0 +1,14 @@
+---
+/** A wall with fins on its outer side. Slots: ti, to (fluids), tr (roots), Ri (inner resistance), Af, Ab (areas), hf, hb, L, d (fin), Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 290" role="img" aria-label="Fins enlarge the outer surface of a wall.">
+  <Defs />
+
+  <path d="M130 30 H170 V56 H320 V68 H170 V112 H320 V124 H170 V168 H320 V180 H170 V224 H320 V236 H170 V250 H130 Z" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="60" y1="140" x2="124" y2="140" marker-end="url(#af)" /></g><g stroke="#b93a0a" stroke-width="1" fill="none"><path d="M210 110 v-16" marker-end="url(#af)" /><path d="M210 166 v-16" marker-end="url(#af)" /><path d="M262 110 v-16" marker-end="url(#af)" /><path d="M262 166 v-16" marker-end="url(#af)" /><line x1="174" y1="146" x2="200" y2="146" marker-end="url(#af)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.L && <><line x1="170" y1="254" x2="170" y2="278" /><line x1="320" y1="240" x2="320" y2="278" /><line x1="172" y1="270" x2="318" y2="270" marker-start="url(#ah)" marker-end="url(#ah)" /></>}{l.d && <><path d="M334 38 V54" marker-end="url(#ah)" /><path d="M334 86 V70" marker-end="url(#ah)" /></>}<path d="M300 118 L346 128" /><path d="M171 200 L346 200" /></g>
+  <g class="sym"><Sym s={l.ti} x={62} y={60} /><Sym s={l.to} x={400} y={60} /><Sym s={l.tr} x={150} y={96} anchor="middle" /><Sym s={l.Ri} x={92} y={196} anchor="middle" /><Sym s={l.Q} x={88} y={132} anchor="middle" /><Sym s={l.L} x={245} y={286} anchor="middle" /><Sym s={l.d} x={342} y={66} /><Sym s={l.Af} x={352} y={133} /><Sym s={l.Ab} x={352} y={205} /><Sym s={l.hf} x={236} y={86} anchor="middle" /><Sym s={l.hb} x={206} y={158} /></g>
+</svg>

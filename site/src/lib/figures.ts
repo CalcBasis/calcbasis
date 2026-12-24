@@ -27,6 +27,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'vapor-recompressor' | 'flash-stages' | 'through-bed' | 'tunnel-dryer' | 'fluid-bed-dryer' | 'flash-dryer' | 'gas-loop' | 'stage-steps' | 'solar-dryer'
   | 'flash-chain' | 'submerged-heater' | 'growth-film' | 'cake-wash' | 'reheat-stages' | 'heat-pump-dryer' | 'grain-bin' | 'extractor-vessels'
   | 'barometric-leg' | 'forced-circulation' | 'recirculating-dryer' | 'belt-dryer' | 'tray-stack' | 'thickener-train' | 'shrinking-core' | 'extraction-column'
+  | 'layered-wall' | 'layered-ring' | 'parallel-paths' | 'tapered-strut' | 'insulation-pins' | 'heated-slab' | 'heated-round' | 'straight-fin' | 'finned-wall' | 'vapor-profile' | 'thermal-bridges' | 'sunlit-roof' | 'ground-floor' | 'bent-profile'
   | 'double-barrel'
   | 'gas-coalescer' | 'steam-drum' | 'fibre-bed' | 'bed-support' | 'float-valve' | 'pulsation-bottle' | 'reflux-drum' | 'structured-packing'
   | 'separator-heights' | 'level-settings' | 'agitator-shaft'
@@ -6503,6 +6504,131 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'pipe-section', title: 'Cross section of the shell',
     labels: { D: 'D_o', t: 't' },
     caption: 'Under external pressure the round section buckles into lobes: two for a long cylinder, more the closer the supports are.',
+  },
+  'mechanical/H-1001': {
+    figure: 'layered-wall', title: 'Temperature through the wall',
+    labels: { t1: 't_1', t2: 't_2', ts1: 't_s1', ts2: 't_s2', b1: 't_b1', b2: 't_b2', q: 'q_A', h1: 'h_1', h2: 'h_2', R: 'R_w' },
+    caption: 'The same heat passes every layer, so the temperature falls most where the resistance is largest.',
+  },
+  'mechanical/H-1002': {
+    figure: 'layered-ring', title: 'Layers around a tube',
+    labels: { ti: 't_i', to: 't_o', Di: 'D_i', Do: 'D_o', si: 't_si', so: 't_so', b: 't_b1', Q: 'Q', hi: 'h_i', ho: 'h_o' },
+    caption: 'The area grows with the radius, so the inner layers count more than the outer ones.',
+  },
+  'mechanical/H-1003': {
+    figure: 'layered-ring', title: 'Section through a sphere',
+    labels: { ti: 't_i', to: 't_o', Di: 'D_i', Do: 'D_o', si: 't_si', so: 't_so', b: 't_b1', Q: 'Q', hi: 'h_i', ho: 'h_o' },
+    caption: 'The area grows with the square of the radius. Further insulation helps less and less.',
+  },
+  'mechanical/H-1004': {
+    figure: 'bent-profile', title: 'A conductivity that rises with the temperature',
+    labels: { t1: 't_1', t2: 't_2', tm: 't_m', tc: 't_mc', k1: 'k_1', k2: 'k_2', d: 'd', q1: 'q_1', q2: 'q_2' },
+    caption: 'Where the material is hot it conducts better and the line is flatter. The dashed line has a constant conductivity.',
+  },
+  'mechanical/H-1005': {
+    figure: 'parallel-paths', title: 'Two paths through the wall',
+    labels: { q: 'q_A', Ra: 'R_a', Rb: 'R_b', fb: 'f_b', R1: 'R_1', R2: 'R_2' },
+    caption: 'If the paths do not exchange heat the resistance is highest. If each plane has one temperature it is lowest.',
+  },
+  'mechanical/H-1006': {
+    figure: 'tapered-strut', title: 'Heat along a leg',
+    labels: { A1: 'A_1', A2: 'A_2', t1: 't_1', t2: 't_2', tm: 't_m', L: 'L', Q: 'Q_1' },
+    caption: 'The thin end holds back the most heat, so the temperature falls fastest there.',
+  },
+  'mechanical/H-1007': {
+    figure: 'insulation-pins', title: 'Pins through the insulation',
+    labels: { d: 'd', df: 'd_f', ki: 'k_i', kf: 'k_f', q: 'q_A', R1: 'R_1' },
+    caption: 'Steel conducts about a thousand times better than insulation. A share of 0.1 % already doubles the conductivity.',
+  },
+  'mechanical/H-1101': {
+    figure: 'heated-slab', title: 'Temperature across the plate',
+    labels: { L: 'L', qv: 'q_v', tm: 't_m', ts: 't_s', tf: 't_f', x: 'x', tx: 't_x', q: 'q_A' },
+    caption: 'Cooled on both faces, the middle is the hottest. The rise grows with the square of the thickness.',
+  },
+  'mechanical/H-1102': {
+    figure: 'heated-round', title: 'Temperature across a rod or tube',
+    labels: { Do: 'D_o', Di: 'D_i', qv: 'q_v', tm: 't_m', ts: 't_s', tf: 't_f', Dx: 'D_x', tx: 't_x', q: 'q_A' },
+    caption: 'The axis of a rod is the hottest place. In a tube it is the face that is not cooled.',
+  },
+  'mechanical/H-1103': {
+    figure: 'heated-round', title: 'Temperature across a ball',
+    labels: { Do: 'D_o', qv: 'q_v', tm: 't_m', ts: 't_s', tf: 't_f', Dx: 'D_x', tx: 't_x', q: 'q_A' },
+    caption: 'The middle is the hottest. Twice the diameter means four times the rise inside.',
+  },
+  'mechanical/H-1105': {
+    figure: 'heated-slab', title: 'The hottest plane moves to the weaker cooling',
+    labels: { L: 'L', qv: 'q_v', tm: 't_m', ts1: 't_s1', ts2: 't_s2', t1: 't_1', t2: 't_2', xm: 'x_m', q1: 'q_1', q2: 'q_2' },
+    caption: 'Heat leaves on both sides of the hottest plane. How much goes each way depends on fluids and coefficients.',
+  },
+  'mechanical/H-1301': {
+    figure: 'straight-fin', title: 'Temperature along a fin',
+    labels: { L: 'L', d: 'd', t0: 't_0', te: 't_e', tf: 't_f', x: 'x', tx: 't_x', h: 'h', Q: 'Q' },
+    caption: 'The heat enters at the root and leaves through the sides. The farther from the root, the less a piece of the fin helps.',
+  },
+  'mechanical/H-1302': {
+    figure: 'straight-fin', title: 'What a longer fin still adds',
+    labels: { L: 'L', d: 'd', h: 'h' },
+    caption: 'Once the end of the fin has almost the temperature of the fluid, more length brings nothing.',
+  },
+  'mechanical/H-1303': {
+    figure: 'finned-wall', title: 'Fins on the outer side',
+    labels: { ti: 't_i', to: 't_o', tr: 't_r', Ri: 'R_i', Af: 'A_f', Ab: 'A_b', hf: 'h_f', hb: 'h_b', L: 'L', d: 'd', Q: 'Q' },
+    caption: 'The fins count with their efficiency, the wall between them counts in full.',
+  },
+  'mechanical/H-1306': {
+    figure: 'straight-fin', title: 'A rod between two walls',
+    labels: { L: 'L', d: 'd', t1: 't_1', t2: 't_2', te: 't_e', tf: 't_f', xe: 'x_e', h: 'h', Q: 'Q_1', Q2: 'Q_2' },
+    caption: 'Both ends feed the heat that the sides give off, so the coldest place lies in between.',
+  },
+  'mechanical/H-7001': {
+    figure: 'layered-wall', title: 'Resistances in a row',
+    labels: { h1: 'R_i', h2: 'R_e', R: 'R' },
+    caption: 'The surfaces inside and outside add their own resistances to that of the layers.',
+  },
+  'mechanical/H-7002': {
+    figure: 'parallel-paths', title: 'Parts side by side',
+    labels: { fb: 'f_b', R1: 'R_i', R2: 'R_e' },
+    caption: 'The code takes the mean of the two limits as long as the parts do not differ by more than 1.5 times.',
+  },
+  'mechanical/H-7003': {
+    figure: 'thermal-bridges', title: 'Where a wall unit loses more heat',
+    labels: { K: 'K', dK: 'ΔK', A: 'A', ti: 't_i' },
+    caption: 'Edges of windows, slabs and corners are lines of extra heat loss. Their sum is spread over the area of the wall.',
+  },
+  'mechanical/H-7005': {
+    figure: 'layered-wall', title: 'Each layer damps the swing',
+    labels: { s1: 'S_1', s2: 'S_2', s3: 'S_3', R: 'D' },
+    caption: 'The product of resistance and storage coefficient of each layer adds to the inertia index.',
+  },
+  'mechanical/H-7006': {
+    figure: 'sunlit-roof', title: 'Sun on a roof',
+    labels: { I: 'I', rs: 'ρ_s', te: 't_e', tse: 't_se', ae: 'α_e', ti: 't_i', q: 'q_A' },
+    caption: 'The absorbed sunshine acts as if the outdoor air were hotter. A light surface absorbs less.',
+  },
+  'mechanical/H-7101': {
+    figure: 'layered-wall', title: 'The inner surface must stay warm',
+    labels: { t1: 't_i', t2: 't_e', ts1: 'θ_i', h1: 'R_i', h2: 'R_e', R: 'R_w', td: 't_d' },
+    caption: 'The more the wall holds back, the closer its inner surface comes to the temperature of the room.',
+  },
+  'mechanical/H-7102': {
+    figure: 'ground-floor', title: 'Floor and wall next to soil',
+    labels: { te: 'θ_e', ti: 't_i', si: 'θ_i', R: 'R' },
+    caption: 'Only the inner surface and the insulation stand between the room and the soil.',
+  },
+  'mechanical/H-7301': {
+    figure: 'layered-wall', title: 'Surface against dew point',
+    labels: { t1: 't_i', t2: 't_e', ts1: 'θ_i', h1: 'R_i', h2: 'R_e', R: 'R', td: 't_d' },
+    caption: 'As long as the inner surface stays above the dew point it stays dry.',
+  },
+  'mechanical/H-7302': {
+    figure: 'vapor-profile', title: 'Vapour pressure against saturation',
+    labels: { Pi: 'P_i', Pe: 'P_e', Pm: 'P_1', Ps: 'P_s1', g: 'g_v', tc: 'θ_1', ti: 't_i', te: 't_e' },
+    caption: 'Where the vapour pressure would exceed the saturation pressure, water condenses.',
+  },
+  'mechanical/H-7303': {
+    figure: 'vapor-profile', title: 'Condensation behind the insulation',
+    labels: { Pi: 'P_i', Pe: 'P_e', Pm: 'P_c', Ps: 'P_sc', Hi: 'H_i', He: 'H_e', tc: 'θ_c', ti: 't_i', te: 't_e' },
+    caption: 'A high resistance to vapour on the warm side and a low one on the cold side keep the insulation dry.',
   },
   'mechanical/K-1001': {
     figure: 'crane-spectrum', title: 'Load spectrum of a crane',
