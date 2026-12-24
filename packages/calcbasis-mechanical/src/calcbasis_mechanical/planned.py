@@ -5424,7 +5424,7 @@ _PLANNED = (
             "External pressures on all surfaces of a low gable or flat building in Canada for the wind across and along the ridge, with the end zones, the horizontal force and the uplift of the main structure, from Table 4.1.7.6 of the National Building Code 2025."
         ),
         methods=("NBC Canada 2025 4.1.7.6, Table 4.1.7.6 and Figure 4.1.7.6.-A",),
-        keywords=("NBCC 2025 low building wind", "CgCp Canada", "Figure 4.1.7.6.-A", "metal building frame wind Canada", "load case A load case B wind", "end zone 1E 2E 3E 4E", "加拿大低层建筑风荷载", "加拿大门式刚架风荷载", "轻钢厂房风荷载 加拿大",),
+        keywords=("NBCC 2025 low building wind", "NBCC low-rise building wind load end zone", "CgCp Canada", "Figure 4.1.7.6.-A", "metal building frame wind Canada", "load case A load case B wind", "end zone 1E 2E 3E 4E", "加拿大低层建筑风荷载", "加拿大门式刚架风荷载", "轻钢厂房风荷载 加拿大",),
         related=("mechanical/L-4312", "mechanical/L-4301", "mechanical/L-5211",),
     ),
     PlannedCalculation(
