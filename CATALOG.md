@@ -99,7 +99,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/A-2207`](#mechanicala-2207) | Torsional buckling slenderness of aluminium angles, tees and channels (EN 1999-1-1) | `open` | available | 1.0.0 | 10 |
 | [`mechanical/A-2301`](#mechanicala-2301) | Allowable stress of aluminium columns (US 1967 edition) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/A-2302`](#mechanicala-2302) | Aluminium columns: member buckling, local buckling and both together (US manual 2020) | `open` | available | 1.0.0 | 14 |
-| [`mechanical/A-2303`](#mechanicala-2303) | Torsional and flexural-torsional buckling of aluminium columns (US manual 2020) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/A-2303`](#mechanicala-2303) | Aluminium columns that twist: equivalent slenderness (US manual 2020) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/A-2304`](#mechanicala-2304) | Aluminium columns with thin flanges (US 1967 edition) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/A-2305`](#mechanicala-2305) | Aluminium columns with welds away from the ends (US 1967 edition) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/A-2401`](#mechanicala-2401) | Aluminium struts in axial compression, permissible load (IS 8147) | `open` | available | 1.0.0 | 6 |
@@ -8700,7 +8700,7 @@ Related: `mechanical/A-1609`, `mechanical/A-2303`, `mechanical/A-2301`, `mechani
 
 ## mechanical/A-2303
 
-**Torsional and flexural-torsional buckling of aluminium columns (US manual 2020)**
+**Aluminium columns that twist: equivalent slenderness (US manual 2020)**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
