@@ -255305,8 +255305,19 @@
       "group": "evaporators",
       "slug": "d-2103-evaporator-feed-arrangements",
       "guidance": "Use this when the feed is cold or the concentrate is viscous, where backward or mixed feed often beats forward feed. The result shows forward feed next to it. Give coefficients that suit the chosen path, since the thick liquid then boils in a hotter effect. It is part of the hosted service.",
-      "updated": "2026-12-24T01:58:02+00:00",
+      "updated": "2026-12-24T07:28:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-24",
+          "kind": "correction",
+          "summary": "liquid_path must be a whole number.",
+          "reason": "The input was declared with an input kind that the engine does not know, so its limits and the whole number check were skipped without a message.",
+          "effect_on_results": "No result changes for a path of whole digits. A fraction was cut off (231.5 was read as 231) and is now refused.",
+          "erratum": "E-0021",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-23",
@@ -260469,8 +260480,19 @@
       "group": "evaporators",
       "slug": "d-2406-natural-circulation-evaporator",
       "guidance": "Use this to check the downtake and the liquid level of a calandria. Try several levels: a low level gives a high vapour share and a dry tube end, a high level moves the start of boiling up. If the losses at the exit dominate, use more tubes; if those in the downtake do, widen it. It is part of the hosted service.",
-      "updated": "2026-12-24T01:58:02+00:00",
+      "updated": "2026-12-24T07:28:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-24",
+          "kind": "correction",
+          "summary": "tube_count and downtake_count must be whole numbers within their limits (1 to 20000 and 1 to 100).",
+          "reason": "The two counts were declared with an input kind that the engine does not know, so their limits and the whole number check were skipped without a message.",
+          "effect_on_results": "No result changes for whole numbers within the limits. A fraction (300.5 tubes) or a number above the limits gave a result and is now refused; zero or a negative number ended in an internal error and is now refused with the allowed range.",
+          "erratum": "E-0019",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",
@@ -284038,8 +284060,19 @@
       "group": "extraction-leaching",
       "slug": "d-5109-extraction-stripping-circuit",
       "guidance": "Use this to balance a copper or similar metal circuit: change the flows and the stages and watch the raffinate and the rich electrolyte together. The stripped organic phase sets the lowest raffinate, so more acid in the electrolyte often helps more than another extraction stage. It is part of the hosted service.",
-      "updated": "2026-12-24T01:58:02+00:00",
+      "updated": "2026-12-24T07:28:47+00:00",
       "changes": [
+        {
+          "version": "1.0.1",
+          "date": "2026-12-24",
+          "kind": "correction",
+          "summary": "extraction_stages and stripping_stages must be whole numbers from 1 to 6.",
+          "reason": "The two counts were declared with an input kind that the engine does not know, so their limits and the whole number check were skipped without a message.",
+          "effect_on_results": "No result changes for 1 to 6 whole stages. A fraction was cut down to the whole number below it (1.5 stages were calculated as 1) and more than 6 stages gave a result; both are now refused. Zero stages ended in an internal error.",
+          "erratum": "E-0020",
+          "reported_by": "Found in our own review",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-24",

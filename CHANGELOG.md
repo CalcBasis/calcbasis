@@ -44,14 +44,17 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/A-9604` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/A-9605` 1.0.0 · added · First release. ([#554](https://github.com/CalcBasis/calcbasis/pull/554))
 - `mechanical/D-2006` 1.0.0 · added · First release.
+- `mechanical/D-2103` 1.0.1 · correction · liquid_path must be a whole number. Reason: The input was declared with an input kind that the engine does not know, so its limits and the whole number check were skipped without a message. Effect on results: No result changes for a path of whole digits. A fraction was cut off (231.5 was read as 231) and is now refused. Erratum E-0021. Reported by Found in our own review.
 - `mechanical/D-2104` 1.0.0 · added · First release.
 - `mechanical/D-2204` 1.0.0 · added · First release.
 - `mechanical/D-2205` 1.0.0 · added · First release.
 - `mechanical/D-2302` 1.0.0 · added · First release.
 - `mechanical/D-2406` 1.0.0 · added · First release.
+- `mechanical/D-2406` 1.0.1 · correction · tube_count and downtake_count must be whole numbers within their limits (1 to 20000 and 1 to 100). Reason: The two counts were declared with an input kind that the engine does not know, so their limits and the whole number check were skipped without a message. Effect on results: No result changes for whole numbers within the limits. A fraction (300.5 tubes) or a number above the limits gave a result and is now refused; zero or a negative number ended in an internal error and is now refused with the allowed range. Erratum E-0019. Reported by Found in our own review.
 - `mechanical/D-4502` 1.0.0 · added · First release.
 - `mechanical/D-5104` 1.0.0 · added · First release.
 - `mechanical/D-5109` 1.0.0 · added · First release.
+- `mechanical/D-5109` 1.0.1 · correction · extraction_stages and stripping_stages must be whole numbers from 1 to 6. Reason: The two counts were declared with an input kind that the engine does not know, so their limits and the whole number check were skipped without a message. Effect on results: No result changes for 1 to 6 whole stages. A fraction was cut down to the whole number below it (1.5 stages were calculated as 1) and more than 6 stages gave a result; both are now refused. Zero stages ended in an internal error. Erratum E-0020. Reported by Found in our own review.
 - `mechanical/D-5311` 1.0.0 · added · First release.
 - `mechanical/D-6003` 1.0.0 · added · First release.
 - `mechanical/D-6102` 1.0.0 · added · First release.
