@@ -1,0 +1,191 @@
+calculation: mechanical/A-2401
+cases:
+- id: A-2401-V1
+  title: Slender strut
+  kind: hand_calculation
+  source: 'λ = 100: 340000/100² = 34 N/mm².'
+  inputs:
+    effective_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    force:
+      value: 30.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 34.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.882352941
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2401-V2
+  title: Medium strut
+  kind: hand_calculation
+  source: 'λ = 40: 138.75 − 47.45·32/(61.03 − 8).'
+  inputs:
+    effective_length:
+      value: 800.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 110.114169
+        unit: MPa
+        rel_tol: 1.0e-06
+      buckling_limit:
+        value: 61.0244775
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2401-V3
+  title: Torsional buckling governs
+  kind: hand_calculation
+  source: λ_t = 80 above l/r = 50.
+  inputs:
+    effective_length:
+      value: 1000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    torsional_slenderness:
+      value: 80.0
+      unit: '1'
+    local_slenderness:
+      value: 60.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 53.125
+        unit: MPa
+        rel_tol: 1.0e-06
+      column_stress:
+        value: 101.165471
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2401-V4
+  title: Euler load with a margin
+  kind: cross_check
+  source: π²·68900/λ² = 6.80·10⁵/λ² is twice the hyperbola of the code.
+  inputs:
+    effective_length:
+      value: 3000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 15.111461
+        unit: MPa
+        rel_tol: 0.001
+- id: A-2401-B1
+  title: Start of the hyperbola
+  kind: boundary
+  source: 'λ = √(3.4·10⁵/91.3): both parts give 91.3 N/mm².'
+  inputs:
+    effective_length:
+      value: 1220.48955039
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 91.3
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2401-R1
+  title: Proof stress too low for the curve
+  kind: reject
+  source: 0.44·40 − 0.02·150 − 15 is below 0.
+  inputs:
+    effective_length:
+      value: 1000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 40.0
+      unit: MPa
+    ultimate_strength:
+      value: 150.0
+      unit: MPa
+  expect_error: invalid_value

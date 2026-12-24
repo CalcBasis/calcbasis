@@ -1,0 +1,208 @@
+calculation: mechanical/A-2404
+cases:
+- id: A-2404-V1
+  title: Single angle
+  kind: hand_calculation
+  source: 'λ = 100: 0.4·34 = 13.6 N/mm².'
+  inputs:
+    arrangement: single
+    effective_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    force:
+      value: 12.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      axial_stress:
+        value: 34.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 13.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      permissible_load:
+        value: 13.6
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.882352941
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2404-V2
+  title: Pair of angles
+  kind: hand_calculation
+  source: 'λ = 80: 53.125 N/mm²; parts 480/10 = 48 ≤ 56.'
+  inputs:
+    arrangement: double
+    effective_length:
+      value: 1600.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    connection_spacing:
+      value: 480.0
+      unit: mm
+    component_radius:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      component_slenderness:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_spacing:
+        value: 560.0
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 53.125
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2404-V3
+  title: Torsional buckling governs
+  kind: hand_calculation
+  source: 'λ_t = 200: 8.5 N/mm² below 0.4·34.'
+  inputs:
+    arrangement: single
+    effective_length:
+      value: 2000.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    torsional_slenderness:
+      value: 200.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      torsional_stress:
+        value: 8.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 8.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2404-V4
+  title: Connections too far apart
+  kind: hand_calculation
+  source: 700/10 = 70 above 0.7·80 = 56, and above a third of the length.
+  inputs:
+    arrangement: double
+    effective_length:
+      value: 1600.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    connection_spacing:
+      value: 700.0
+      unit: mm
+    component_radius:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - spacing
+    - connections
+    results:
+      component_slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2404-B1
+  title: Stocky single angle
+  kind: boundary
+  source: 'λ = 8: 0.4·138.75.'
+  inputs:
+    arrangement: single
+    effective_length:
+      value: 160.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 55.5
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2404-R1
+  title: Pair without its connections
+  kind: reject
+  source: connection_spacing is missing.
+  inputs:
+    arrangement: double
+    effective_length:
+      value: 1600.0
+      unit: mm
+    radius_of_gyration:
+      value: 20.0
+      unit: mm
+    area:
+      value: 1000.0
+      unit: mm**2
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: missing_input

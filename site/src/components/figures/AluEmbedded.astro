@@ -1,0 +1,17 @@
+---
+/** Aluminium post in concrete with its coat of paint. Slots: hc (height of the coat above the concrete). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 240" role="img" aria-label="A post stands in a block of concrete. A dark coat covers the part in the concrete and reaches some way above it.">
+  <Defs />
+  <rect x="110" y="120" width="240" height="100" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="208" y="20" width="44" height="176" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M208 74 V196 H252 V74" fill="none" stroke="#b93a0a" stroke-width="7" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M258 74 H306" /><line x1="296" y1="76" x2="296" y2="118" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="150" y1="60" x2="202" y2="92" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.hc} x={304} y={102} /></g>
+  <g class="note"><text x="146" y="56" text-anchor="end">bitumen paint</text><text x="370" y="176" text-anchor="start">concrete</text></g>
+</svg>

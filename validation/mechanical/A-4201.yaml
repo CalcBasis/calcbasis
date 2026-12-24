@@ -1,0 +1,182 @@
+calculation: mechanical/A-4201
+cases:
+- id: A-4201-V1
+  title: Even load over the span
+  kind: hand_calculation
+  source: F_ec = π²·E/(1.95·50²); 30/90 + 60/(140·(1 − 30/F_ec)).
+  inputs:
+    axial_stress:
+      value: 30.0
+      unit: MPa
+    allowable_axial:
+      value: 90.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    allowable_bending:
+      value: 140.0
+      unit: MPa
+    length:
+      value: 2000.0
+      unit: mm
+    radius_gyration:
+      value: 40.0
+      unit: mm
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      euler_stress:
+        value: 140.982589
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.877753049
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4201-V2
+  title: Moments at the ends only
+  kind: hand_calculation
+  source: 'M_c/M_m = 0.4: plain sum.'
+  inputs:
+    axial_stress:
+      value: 30.0
+      unit: MPa
+    allowable_axial:
+      value: 90.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    allowable_bending:
+      value: 140.0
+      unit: MPa
+    center_ratio:
+      value: 0.4
+      unit: '1'
+    length:
+      value: 2000.0
+      unit: mm
+    radius_gyration:
+      value: 40.0
+      unit: mm
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4201-V3
+  title: Between the limits
+  kind: hand_calculation
+  source: 'M_c/M_m = 0.7: factor 0.4 on f_a/F_ec.'
+  inputs:
+    axial_stress:
+      value: 45.0
+      unit: MPa
+    allowable_axial:
+      value: 90.0
+      unit: MPa
+    bending_stress:
+      value: 80.0
+      unit: MPa
+    allowable_bending:
+      value: 140.0
+      unit: MPa
+    center_ratio:
+      value: 0.7
+      unit: '1'
+    length:
+      value: 2000.0
+      unit: mm
+    radius_gyration:
+      value: 40.0
+      unit: mm
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.1550641
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4201-B1
+  title: M_c/M_m = 0.5
+  kind: boundary
+  source: The middle rule gives the plain sum too.
+  inputs:
+    axial_stress:
+      value: 30.0
+      unit: MPa
+    allowable_axial:
+      value: 90.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    allowable_bending:
+      value: 140.0
+      unit: MPa
+    center_ratio:
+      value: 0.5
+      unit: '1'
+    length:
+      value: 2000.0
+      unit: mm
+    radius_gyration:
+      value: 40.0
+      unit: mm
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.761904762
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-4201-R1
+  title: Axial stress at the elastic limit
+  kind: reject
+  source: 'L/r = 100: F_ec = 35.2 MPa against 40 MPa.'
+  inputs:
+    axial_stress:
+      value: 40.0
+      unit: MPa
+    allowable_axial:
+      value: 90.0
+      unit: MPa
+    bending_stress:
+      value: 60.0
+      unit: MPa
+    allowable_bending:
+      value: 140.0
+      unit: MPa
+    center_ratio:
+      value: 1.0
+      unit: '1'
+    length:
+      value: 4000.0
+      unit: mm
+    radius_gyration:
+      value: 40.0
+      unit: mm
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: out_of_scope

@@ -1,0 +1,161 @@
+calculation: mechanical/A-2206
+cases:
+- id: A-2206-V1
+  title: Column with one fixed end
+  kind: hand_calculation
+  source: 0.85·3000 = 2550 mm; 2550/30 = 85; 85/π·√(200/70000) = 1.4462.
+  inputs:
+    ends: fixed_pinned
+    length:
+      value: 3000.0
+      unit: mm
+    radius:
+      value: 30.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 85.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.44622222
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2206-V2
+  title: Slender section
+  kind: hand_calculation
+  source: λ_rel = √(0.8·f_o/σ_E) with σ_E = π²·70000/100².
+  inputs:
+    ends: pinned_pinned
+    length:
+      value: 3000.0
+      unit: mm
+    radius:
+      value: 30.0
+      unit: mm
+    proof_strength:
+      value: 240.0
+      unit: MPa
+    area_ratio:
+      value: 0.8
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      relative_slenderness:
+        value: 1.66706188
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2206-V3
+  title: Factor for fixed_fixed
+  kind: hand_calculation
+  source: Table value 0.7.
+  inputs:
+    ends: fixed_fixed
+    length:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2206-V4
+  title: Factor for sway_fixed
+  kind: hand_calculation
+  source: Table value 1.25.
+  inputs:
+    ends: sway_fixed
+    length:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 1250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2206-V5
+  title: Factor for sway_partial
+  kind: hand_calculation
+  source: Table value 1.5.
+  inputs:
+    ends: sway_partial
+    length:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      buckling_length:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2206-B1
+  title: Cantilever, the largest factor
+  kind: boundary
+  source: 2.1·L.
+  inputs:
+    ends: cantilever
+    length:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      buckling_length:
+        value: 2100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-2206-R1
+  title: No length
+  kind: reject
+  source: 0 mm.
+  inputs:
+    ends: cantilever
+    length:
+      value: 0.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-2206-R2
+  title: End condition that does not exist
+  kind: reject
+  source: Not in the table.
+  inputs:
+    ends: welded
+    length:
+      value: 3000.0
+      unit: mm
+  expect_error: invalid_value

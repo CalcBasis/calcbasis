@@ -1,0 +1,19 @@
+---
+/** Double angles with packing plates and a star of two angles. Slots: s (distance between connections), L (length). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 260" role="img" aria-label="Left, a strut of two angles from the side with small packing plates between them at even distances. Right, two sections: angles back to back, and angles corner to corner.">
+  <Defs />
+  <rect x="40" y="20" width="22" height="220" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" /><rect x="74" y="20" width="22" height="220" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <rect x="62" y="22" width="12" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="62" y="74" width="12" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="62" y="126" width="12" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="62" y="178" width="12" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="62" y="224" width="12" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <g fill="#dfe5e7" stroke="#14232b" stroke-width="1.8"><path d="M286 40 V108 H278 V48 H222 V40 Z M302 40 V108 H310 V48 H366 V40 Z M302 226 V188 H252 V180 H310 V226 Z M314 134 H322 V172 H372 V180 H314 Z" /></g>
+  <rect x="286" y="40" width="16" height="68" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="302" y="172" width="12" height="16" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M100 82 H150 M100 134 H150 M100 20 H204 M100 240 H204" /><line x1="140" y1="84" x2="140" y2="132" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="194" y1="22" x2="194" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.s} x={150} y={113} /><Sym s={l.L} x={202} y={134} /></g>
+  <g class="note"><text x="294" y="126" text-anchor="middle">side by side</text><text x="312" y="250" text-anchor="middle">star</text></g>
+</svg>

@@ -1,0 +1,20 @@
+---
+/** Rivet with a hollow end through two sheets. Slots: d, c (shear plane to the cavity), t, F (force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 250" role="img" aria-label="A cut through two sheets and a rivet. The lower end of the rivet is hollow and rolled outwards. The cavity ends some way below the plane between the sheets.">
+  <Defs />
+  <rect x="70" y="70" width="230" height="34" fill="url(#hatch)" stroke="#14232b" stroke-width="1.8" /><rect x="160" y="104" width="230" height="46" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M212 70 H248 V150 L262 168 L252 174 L240 158 V134 Q230 124 220 134 V158 L208 174 L198 168 L212 150 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <path d="M200 70 Q206 42 230 42 Q254 42 260 70 Z" fill="#ffffff" stroke="#14232b" stroke-width="1.8" />
+  <line x1="64" y1="87" x2="24" y2="87" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" /><line x1="396" y1="127" x2="436" y2="127" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <path d="M212 40 V16 M248 40 V16" /><line x1="214" y1="22" x2="246" y2="22" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M230 129 H340 M304 104 H340" /><path d="M330 84 V103 M330 150 V130" marker-end="url(#ah)" /><line x1="120" y1="184" x2="157" y2="107" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.d} x={256} y={24} /><Sym s={l.c} x={336} y={92} /></g>
+  <g class="sym load"><Sym s={l.F} x={416} y={112} anchor="middle" /><Sym s={l.F} x={44} y={74} anchor="middle" /></g>
+  <g class="note"><text x="112" y="200" text-anchor="middle">shear plane</text></g>
+</svg>

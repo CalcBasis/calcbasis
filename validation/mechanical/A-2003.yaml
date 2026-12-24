@@ -1,0 +1,115 @@
+calculation: mechanical/A-2003
+cases:
+- id: A-2003-V1
+  title: 6061-T6 extrusion
+  kind: published
+  source: Table 3.3.25 of the specification (6061-T6, buildings), rounded values. 19 ksi.
+  inputs:
+    tensile_yield:
+      value: 35.0
+      unit: ksi
+    tensile_ultimate:
+      value: 38.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 134.359373
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_yield:
+        value: 146.252427
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2003-V2
+  title: 6063-T5 governed by yielding
+  kind: hand_calculation
+  source: 16/1.65 = 9.70 ksi, 22/1.95 = 11.28 ksi.
+  inputs:
+    tensile_yield:
+      value: 16.0
+      unit: ksi
+    tensile_ultimate:
+      value: 22.0
+      unit: ksi
+    net_area:
+      value: 1000.0
+      unit: mm**2
+    force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 66.8582525
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_force:
+        value: 66.8582525
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.747850835
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-2003-V3
+  title: 2014-T6 with its extra factor
+  kind: hand_calculation
+  source: 66/(1.25·1.95) = 27.08 ksi.
+  inputs:
+    tensile_yield:
+      value: 58.0
+      unit: ksi
+    tensile_ultimate:
+      value: 66.0
+      unit: ksi
+    tension_factor:
+      value: 1.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      allowable_stress:
+        value: 186.688813
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2003-B1
+  title: Both limits equal
+  kind: boundary
+  source: F_tu/F_ty = 1.95/1.65.
+  inputs:
+    tensile_yield:
+      value: 33.0
+      unit: ksi
+    tensile_ultimate:
+      value: 39.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      stress_yield:
+        value: 137.895146
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_fracture:
+        value: 137.895146
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 137.895146
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-2003-R1
+  title: Strengths swapped
+  kind: reject
+  source: Tensile below yield.
+  inputs:
+    tensile_yield:
+      value: 38.0
+      unit: ksi
+    tensile_ultimate:
+      value: 35.0
+      unit: ksi
+  expect_error: invalid_value

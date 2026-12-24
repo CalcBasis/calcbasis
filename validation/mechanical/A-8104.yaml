@@ -1,0 +1,203 @@
+calculation: mechanical/A-8104
+cases:
+- id: A-8104-V1
+  title: Void that warms up to 300 °C in an hour
+  kind: hand_calculation
+  source: The step formula run again with numpy.interp for the gas temperature.
+  inputs:
+    history:
+    - time:
+        value: 0.0
+        unit: min
+      void_temperature:
+        value: 20.0
+        unit: degC
+    - time:
+        value: 30.0
+        unit: min
+      void_temperature:
+        value: 200.0
+        unit: degC
+    - time:
+        value: 60.0
+        unit: min
+      void_temperature:
+        value: 300.0
+        unit: degC
+    section_factor:
+      value: 100.0
+      unit: 1/m
+  expect:
+    no_warnings: true
+    results:
+      metal_temperature:
+        value: 267.346127
+        unit: degC
+        rel_tol: 1.0e-06
+      peak_temperature:
+        value: 267.346127
+        unit: degC
+        rel_tol: 1.0e-06
+      time_to_critical:
+        value: 36.71979
+        unit: min
+        rel_tol: 1.0e-06
+      void_temperature_end:
+        value: 300.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: A-8104-V2
+  title: Void that cools again
+  kind: hand_calculation
+  source: The metal lags behind the gas and reaches its highest temperature after 20 min.
+  inputs:
+    history:
+    - time:
+        value: 0.0
+        unit: min
+      void_temperature:
+        value: 20.0
+        unit: degC
+    - time:
+        value: 20.0
+        unit: min
+      void_temperature:
+        value: 400.0
+        unit: degC
+    - time:
+        value: 60.0
+        unit: min
+      void_temperature:
+        value: 50.0
+        unit: degC
+    section_factor:
+      value: 150.0
+      unit: 1/m
+    convection:
+      value: 10.0
+      unit: W/(m**2*K)
+    emissivity:
+      value: 0.3
+      unit: '1'
+  expect:
+    results:
+      metal_temperature:
+        value: 173.088721
+        unit: degC
+        rel_tol: 1.0e-06
+      peak_temperature:
+        value: 278.043657
+        unit: degC
+        rel_tol: 1.0e-06
+- id: A-8104-V3
+  title: Constant gas for a very long time
+  kind: hand_calculation
+  source: The metal reaches the gas temperature of 150 °C and stays below 170 °C.
+  inputs:
+    history:
+    - time:
+        value: 0.0
+        unit: min
+      void_temperature:
+        value: 150.0
+        unit: degC
+    - time:
+        value: 600.0
+        unit: min
+      void_temperature:
+        value: 150.0
+        unit: degC
+    section_factor:
+      value: 200.0
+      unit: 1/m
+  expect:
+    warnings:
+    - not_reached
+    results:
+      metal_temperature:
+        value: 150.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: A-8104-B1
+  title: Gas as warm as the metal
+  kind: boundary
+  source: No flow of heat at 20 °C.
+  inputs:
+    history:
+    - time:
+        value: 0.0
+        unit: min
+      void_temperature:
+        value: 20.0
+        unit: degC
+    - time:
+        value: 30.0
+        unit: min
+      void_temperature:
+        value: 20.0
+        unit: degC
+    section_factor:
+      value: 100.0
+      unit: 1/m
+  expect:
+    warnings:
+    - not_reached
+    results:
+      metal_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      peak_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: A-8104-R1
+  title: Times out of order
+  kind: reject
+  source: 30 min before 10 min.
+  inputs:
+    history:
+    - time:
+        value: 30.0
+        unit: min
+      void_temperature:
+        value: 100.0
+        unit: degC
+    - time:
+        value: 10.0
+        unit: min
+      void_temperature:
+        value: 200.0
+        unit: degC
+    section_factor:
+      value: 100.0
+      unit: 1/m
+  expect_error: invalid_value
+- id: A-8104-R2
+  title: Screen fails
+  kind: reject
+  source: At 900 °C the metal passes 500 °C.
+  inputs:
+    history:
+    - time:
+        value: 0.0
+        unit: min
+      void_temperature:
+        value: 20.0
+        unit: degC
+    - time:
+        value: 5.0
+        unit: min
+      void_temperature:
+        value: 900.0
+        unit: degC
+    - time:
+        value: 60.0
+        unit: min
+      void_temperature:
+        value: 900.0
+        unit: degC
+    section_factor:
+      value: 100.0
+      unit: 1/m
+  expect_error: out_of_scope

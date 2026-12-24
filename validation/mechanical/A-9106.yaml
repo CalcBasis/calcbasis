@@ -1,0 +1,355 @@
+calculation: mechanical/A-9106
+cases:
+- id: A-9106-V1
+  title: Roof between two gables
+  kind: hand_calculation
+  source: V = 3·30/2 = 45 kN, v = 45/15 = 3 kN/m, edge force 3·900/8/15 = 22.5 kN, τ = 3/0.8 = 3.75 MPa against
+    0.25·160/1.1 = 36.36 MPa. Seams 1.5/0.3 = 5 kN/m, edge 1.2/0.2 = 6 kN/m.
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    load:
+      value: 3.0
+      unit: kN/m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 300.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_force:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_flow:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_force:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_limit:
+        value: 36.3636364
+        unit: MPa
+        rel_tol: 1.0e-06
+      diaphragm_flow:
+        value: 5.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      edge_flow:
+        value: 6.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9106-V2
+  title: Shear force given, reserve of other parts
+  kind: hand_calculation
+  source: v = 60/15 = 4 kN/m. Reserves 8.4/(1.4·5) = 1.2 and 7.5/(1.25·5) = 1.2.
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 300.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+    shear_force:
+      value: 60.0
+      unit: kN
+    purlin_flow:
+      value: 8.4
+      unit: kN/m
+    other_flow:
+      value: 7.5
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      purlin_margin:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      other_margin:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9106-V3
+  title: Purlin fasteners too weak, larger openings
+  kind: hand_calculation
+  source: 6.3/7 = 0.9 is below 1; openings of 10 % need a detailed calculation.
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    load:
+      value: 3.0
+      unit: kN/m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 300.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+    purlin_flow:
+      value: 6.3
+      unit: kN/m
+    opening_share:
+      value: 0.1
+      unit: '1'
+  expect:
+    warnings:
+    - brittle_failure
+    - openings
+    results:
+      purlin_margin:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9106-V4
+  title: Shear stress governs in thin soft sheet
+  kind: hand_calculation
+  source: 'f_o = 10 MPa: τ_lim = 2.2727 MPa, U = 3.75/2.2727 = 1.65.'
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    load:
+      value: 3.0
+      unit: kN/m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 10.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 300.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      utilization:
+        value: 1.65
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9106-B1
+  title: Limits of spacing and openings
+  kind: boundary
+  source: '500 mm and 3 % are just allowed: 1.5/0.5 = 3 kN/m, U = 1.'
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    load:
+      value: 3.0
+      unit: kN/m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 500.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+    opening_share:
+      value: 0.03
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      diaphragm_flow:
+        value: 3.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9106-R1
+  title: Seam fasteners too far apart
+  kind: reject
+  source: 600 mm.
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    load:
+      value: 3.0
+      unit: kN/m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 600.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+  expect_error: out_of_scope
+- id: A-9106-R2
+  title: No load
+  kind: reject
+  source: Neither load nor shear force.
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 300.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+  expect_error: missing_input
+- id: A-9106-R3
+  title: Large openings
+  kind: reject
+  source: 20 % of the area.
+  inputs:
+    span:
+      value: 30.0
+      unit: m
+    depth:
+      value: 15.0
+      unit: m
+    load:
+      value: 3.0
+      unit: kN/m
+    thickness:
+      value: 0.8
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    seam_resistance:
+      value: 1.5
+      unit: kN
+    seam_spacing:
+      value: 300.0
+      unit: mm
+    edge_resistance:
+      value: 1.2
+      unit: kN
+    edge_spacing:
+      value: 200.0
+      unit: mm
+    opening_share:
+      value: 0.2
+      unit: '1'
+  expect_error: out_of_scope

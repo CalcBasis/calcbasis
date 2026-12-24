@@ -1,0 +1,211 @@
+calculation: mechanical/A-1405
+cases:
+- id: A-1405-V1
+  title: Good lip
+  kind: hand_calculation
+  source: 'b/t = 30: 1.6·30 = 48; lip 5.1·8 = 40.8; together 5.1·0.2·30 = 30.6.'
+  inputs:
+    stiffener: lip
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    size:
+      value: 16.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_lip:
+        value: 40.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_together:
+        value: 30.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_plain:
+        value: 153.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 102.955211
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1405-V2
+  title: Small lip
+  kind: hand_calculation
+  source: 'c/t = 4: 5.1·0.8·30 = 122.4; 340000/122.4².'
+  inputs:
+    stiffener: lip
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    size:
+      value: 8.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+    stress:
+      value: 30.0
+      unit: MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      slenderness:
+        value: 122.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 22.6942629
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1405-V3
+  title: Bulb on a beam flange
+  kind: hand_calculation
+  source: 'Width 61 mm: 1.6·30.5 = 48.8; bulb d/t = 8: 5.1·0.75·30.5 = 116.6625.'
+  inputs:
+    stiffener: bulb
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    size:
+      value: 16.0
+      unit: mm
+    member: beam
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_flange:
+        value: 48.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 116.6625
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 24.9813762
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: A-1405-V4
+  title: Useful lip found by trial
+  kind: cross_check
+  source: Lip size where the flange with lip and the plate held along both edges give one slenderness, found by
+    bisection.
+  inputs:
+    stiffener: lip
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    size:
+      value: 14.8191714727
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      useful_size:
+        value: 14.8191715
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness_together:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness_flange:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1405-B1
+  title: Bulb no larger than the flange thickness
+  kind: boundary
+  source: 'd/t = 1: 5.1·(255/256)·30.5.'
+  inputs:
+    stiffener: bulb
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    size:
+      value: 2.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_together:
+        value: 154.942383
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-1405-R1
+  title: Bulb smaller than the thickness
+  kind: reject
+  source: 1 mm on a 2 mm flange.
+  inputs:
+    stiffener: bulb
+    width:
+      value: 60.0
+      unit: mm
+    thickness:
+      value: 2.0
+      unit: mm
+    size:
+      value: 1.0
+      unit: mm
+    member: strut
+    proof_compression:
+      value: 255.0
+      unit: MPa
+    ultimate_strength:
+      value: 295.0
+      unit: MPa
+  expect_error: invalid_value

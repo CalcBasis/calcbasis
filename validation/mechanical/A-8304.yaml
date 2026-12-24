@@ -1,0 +1,231 @@
+calculation: mechanical/A-8304
+cases:
+- id: A-8304-P1
+  title: Rating A to steel in severe industrial air
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 21: P and 4.'
+  inputs:
+    durability: A
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: industrial_severe
+    joined_metal: steel_iron_lead
+    fastener: steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_procedure:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      insulate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-8304-P2
+  title: Rating A to galvanized steel in sea water
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 20: none and 5.'
+  inputs:
+    durability: A
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: sea_water
+    joined_metal: galvanized_steel
+    fastener: galvanized_steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      joint_procedure:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      insulate:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-P3
+  title: Rating B, aluminium with galvanized bolts, marine
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 19: thin material P and (4).'
+  inputs:
+    durability: B
+    thickness:
+      value: 3.0
+      unit: mm
+    exposure: marine
+    joined_metal: aluminium
+    fastener: galvanized_steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_procedure:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-P4
+  title: The same with bolts of corrosion-resisting steel
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 19: (3) by the footnote; above 3.15 mm no general protection.'
+  inputs:
+    durability: B
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: marine
+    joined_metal: aluminium
+    fastener: corrosion_resisting_steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      joint_procedure:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-P5
+  title: Rating C to corrosion-resisting steel by the sea
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 22: N and N.'
+  inputs:
+    durability: C
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: marine
+    joined_metal: corrosion_resisting_steel
+    fastener: steel
+  expect:
+    warnings:
+    - not_recommended
+    results:
+      protection_level:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_procedure:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: A-8304-P6
+  title: Rating C to iron in moderate industrial air
+  kind: published
+  source: 'IS 8147:1976, tables 18 and 21: P and 3.'
+  inputs:
+    durability: C
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: industrial_moderate
+    joined_metal: steel_iron_lead
+    fastener: galvanized_steel
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_procedure:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-P7
+  title: Copper in a mild place
+  kind: published
+  source: 'IS 8147:1976, 21.6: procedure 3.'
+  inputs:
+    durability: A
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: mild
+    joined_metal: copper
+    fastener: copper
+  expect:
+    warnings:
+    - avoid_copper
+    results:
+      joint_procedure:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-B1
+  title: Rating B at 3.15 mm
+  kind: boundary
+  source: Only material over 3.15 mm is free of protection.
+  inputs:
+    durability: B
+    thickness:
+      value: 3.15
+      unit: mm
+    exposure: industrial_moderate
+    joined_metal: aluminium
+    fastener: aluminium
+  expect:
+    no_warnings: true
+    results:
+      protection_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      joint_procedure:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-8304-R1
+  title: Steel bolts in galvanized steel
+  kind: reject
+  source: Galvanized bolts are required.
+  inputs:
+    durability: A
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: mild
+    joined_metal: galvanized_steel
+    fastener: steel
+  expect_error: invalid_value
+- id: A-8304-R2
+  title: Corrosion-resisting bolts in sea water
+  kind: reject
+  source: Not allowed.
+  inputs:
+    durability: A
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: sea_water
+    joined_metal: aluminium
+    fastener: corrosion_resisting_steel
+  expect_error: invalid_value
+- id: A-8304-R3
+  title: Rating C on copper
+  kind: reject
+  source: Only ratings A and B may touch copper.
+  inputs:
+    durability: C
+    thickness:
+      value: 5.0
+      unit: mm
+    exposure: mild
+    joined_metal: copper
+    fastener: copper
+  expect_error: invalid_value

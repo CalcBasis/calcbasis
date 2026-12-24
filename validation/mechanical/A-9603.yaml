@@ -1,0 +1,203 @@
+calculation: mechanical/A-9603
+cases:
+- id: A-9603-V1
+  title: Clamped posts at 1.2 m
+  kind: hand_calculation
+  source: 1.5 kN/m · 1.2 m · 1.1 m = 1.98 kN·m; 99 MPa in the post, 45 MPa in the rail.
+  inputs:
+    horizontal_load:
+      value: 1.5
+      unit: kN/m
+    post_spacing:
+      value: 1.2
+      unit: m
+    rail_height:
+      value: 1100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    post_modulus:
+      value: 20000.0
+      unit: mm**3
+    rail_modulus_h:
+      value: 6000.0
+      unit: mm**3
+    post_base: clamped
+    post_inertia:
+      value: 600000.0
+      unit: mm**4
+    load_factor:
+      value: 1.5
+      unit: '1'
+    deflection_limit:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 1.98
+        unit: kN*m
+        rel_tol: 1.0e-06
+      post_force:
+        value: 1.8
+        unit: kN
+        rel_tol: 1.0e-06
+      post_stress:
+        value: 99.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      rail_stress:
+        value: 45.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      post_deflection:
+        value: 12.6761905
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.633809524
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9603-V2
+  title: The same welded to its base
+  kind: hand_calculation
+  source: 'The welded zone has half the strength: 99/(0.5·200) = 0.99.'
+  inputs:
+    horizontal_load:
+      value: 1.5
+      unit: kN/m
+    post_spacing:
+      value: 1.2
+      unit: m
+    rail_height:
+      value: 1100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    post_modulus:
+      value: 20000.0
+      unit: mm**3
+    rail_modulus_h:
+      value: 6000.0
+      unit: mm**3
+    post_base: welded
+    haz_factor:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      post_utilization:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.99
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9603-V3
+  title: Both loads together on a continuous rail
+  kind: hand_calculation
+  source: '1.5·1.2²/10 on 6000 mm³ and 1.8·1.2²/10 on 5000 mm³: 36 + 51.84 MPa.'
+  inputs:
+    horizontal_load:
+      value: 1.5
+      unit: kN/m
+    post_spacing:
+      value: 1.2
+      unit: m
+    rail_height:
+      value: 1100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    post_modulus:
+      value: 20000.0
+      unit: mm**3
+    rail_modulus_h:
+      value: 6000.0
+      unit: mm**3
+    post_base: clamped
+    vertical_load:
+      value: 1.8
+      unit: kN/m
+    rail_modulus_v:
+      value: 5000.0
+      unit: mm**3
+    loads: together
+    rail_continuity: continuous
+  expect:
+    no_warnings: true
+    results:
+      rail_stress:
+        value: 87.84
+        unit: MPa
+        rel_tol: 1.0e-06
+      rail_utilization:
+        value: 0.4392
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9603-B1
+  title: Full use of the post
+  kind: boundary
+  source: 99 MPa against 99 MPa.
+  inputs:
+    horizontal_load:
+      value: 1.5
+      unit: kN/m
+    post_spacing:
+      value: 1.2
+      unit: m
+    rail_height:
+      value: 1100.0
+      unit: mm
+    design_strength:
+      value: 99.0
+      unit: MPa
+    post_modulus:
+      value: 20000.0
+      unit: mm**3
+    rail_modulus_h:
+      value: 6000.0
+      unit: mm**3
+    post_base: clamped
+  expect:
+    no_warnings: true
+    results:
+      post_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9603-R1
+  title: Welded base without its factor
+  kind: reject
+  source: haz_factor is missing.
+  inputs:
+    horizontal_load:
+      value: 1.5
+      unit: kN/m
+    post_spacing:
+      value: 1.2
+      unit: m
+    rail_height:
+      value: 1100.0
+      unit: mm
+    design_strength:
+      value: 200.0
+      unit: MPa
+    post_modulus:
+      value: 20000.0
+      unit: mm**3
+    rail_modulus_h:
+      value: 6000.0
+      unit: mm**3
+    post_base: welded
+  expect_error: invalid_value

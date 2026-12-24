@@ -1,0 +1,351 @@
+calculation: mechanical/A-9101
+cases:
+- id: A-9101-V1
+  title: Flat flange 100 × 1 mm
+  kind: hand_calculation
+  source: λ_p = 1.052·100·√(160/280000) = 2.515, ρ = 0.90/λ − 0.198/λ².
+  inputs:
+    flat_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 2.51476099
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.326577709
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 0.326577709
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 32.6577709
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-9101-V2
+  title: Web in pure bending
+  kind: hand_calculation
+  source: k_σ = 7.81 + 6.26 + 9.78 = 23.85.
+  inputs:
+    flat_width:
+      value: 120.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 200.0
+      unit: MPa
+    stress_ratio:
+      value: -1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      buckling_factor:
+        value: 23.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 1.38171595
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_thickness:
+        value: 0.547652304
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-9101-V3
+  title: Flange at about half of its strength
+  kind: hand_calculation
+  source: σ_com·γ_M1/f_o = 0.55, so the slenderness falls by √0.55.
+  inputs:
+    flat_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stress:
+      value: 80.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 2.51476099
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduction:
+        value: 0.425648798
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9101-V4
+  title: Flange with one stiffener
+  kind: hand_calculation
+  source: The stiffener counts with half of each flat part beside it; no hold from the webs.
+  inputs:
+    flat_width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stiffeners: '1'
+    stiffener_perimeter:
+      value: 22.0
+      unit: mm
+    stiffener_inertia:
+      value: 600.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      stiffener_area:
+        value: 53.8750413
+        unit: mm**2
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 55.572654
+        unit: MPa
+        rel_tol: 1.0e-06
+      distortion_factor:
+        value: 0.312353551
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_thickness:
+        value: 0.124453529
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 48.7031017
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 182.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-9101-V5
+  title: The same with the hold of webs 60 mm high
+  kind: hand_calculation
+  source: 'The buckling wave is longer than two web heights: κ_w = √((s_w + 2·b_d)/(s_w + 0.5·b_d)).'
+  inputs:
+    flat_width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stiffeners: '1'
+    stiffener_perimeter:
+      value: 22.0
+      unit: mm
+    stiffener_inertia:
+      value: 600.0
+      unit: mm**4
+    web_slant_height:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 1.675693
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 93.122707
+        unit: MPa
+        rel_tol: 1.0e-06
+      distortion_factor:
+        value: 0.404337177
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9101-V6
+  title: Flange with two stiffeners, high webs
+  kind: hand_calculation
+  source: The wave is shorter than two web heights, so κ_w lies between 1 and its long value.
+  inputs:
+    flat_width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stiffeners: '2'
+    stiffener_perimeter:
+      value: 22.0
+      unit: mm
+    stiffener_width:
+      value: 18.0
+      unit: mm
+    middle_width:
+      value: 70.0
+      unit: mm
+    stiffener_inertia:
+      value: 600.0
+      unit: mm**4
+    web_slant_height:
+      value: 500.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 1.10682112
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffener_area:
+        value: 53.595495
+        unit: mm**2
+        rel_tol: 1.0e-06
+      critical_stress:
+        value: 27.3680687
+        unit: MPa
+        rel_tol: 1.0e-06
+      distortion_factor:
+        value: 0.21919869
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_area:
+        value: 55.3711658
+        unit: mm**2
+        rel_tol: 1.0e-06
+      gross_area:
+        value: 274.0
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: A-9101-V7
+  title: Stiffener as a strut on an elastic bed
+  kind: cross_check
+  source: σ_cr = 2·√(k·E·I_s)/A_s with the spring k of a plate strip that carries the stiffener in the middle.
+  inputs:
+    flat_width:
+      value: 80.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stiffeners: '1'
+    stiffener_perimeter:
+      value: 0.001
+      unit: mm
+    stiffener_inertia:
+      value: 600.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 111.447057
+        unit: MPa
+        rel_tol: 0.003
+- id: A-9101-B1
+  title: Just stocky enough
+  kind: boundary
+  source: 'λ_p = 0.517: nothing is lost.'
+  inputs:
+    flat_width:
+      value: 20.5586137493
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 0.517
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-9101-R1
+  title: Stress above the strength
+  kind: reject
+  source: 150 MPa against 160/1.1 MPa.
+  inputs:
+    flat_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stress:
+      value: 150.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: A-9101-R2
+  title: Stiffener without its section values
+  kind: reject
+  source: stiffener_perimeter is missing.
+  inputs:
+    flat_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stiffeners: '1'
+  expect_error: missing_input
+- id: A-9101-R3
+  title: Stiffener in a web
+  kind: reject
+  source: Uneven stress.
+  inputs:
+    flat_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 1.0
+      unit: mm
+    proof_strength:
+      value: 160.0
+      unit: MPa
+    stress_ratio:
+      value: 0.5
+      unit: '1'
+    stiffeners: '1'
+    stiffener_perimeter:
+      value: 20.0
+      unit: mm
+    stiffener_inertia:
+      value: 500.0
+      unit: mm**4
+  expect_error: invalid_value

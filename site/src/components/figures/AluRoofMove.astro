@@ -1,0 +1,21 @@
+---
+/** Roof sheet on clips with one fixed point. Slots: L (sheet), xf (fixed point), de, dr (movement at the ends). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 210" role="img" aria-label="A long sloping roof sheet on sliding clips with one fixed point. Arrows at the eaves and the ridge show how the ends move.">
+  <Defs />
+  <g transform="rotate(-8 230 110)">
+  <rect x="40" y="86" width="380" height="8" fill="#dfe5e7" stroke="#14232b" stroke-width="1.8" />
+  <path d="M80 94 V110 M170 94 V110 M350 94 V110" stroke="#14232b" stroke-width="3" /><path d="M260 94 L250 110 H270 Z" fill="#14232b" />
+  <path d="M30 112 H430" stroke="#14232b" stroke-width="3" />
+  <path d="M38 90 H12 M422 90 H448" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M40 118 V172 M260 116 V146 M420 118 V172" /><line x1="42" y1="138" x2="258" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="42" y1="164" x2="418" y2="164" marker-start="url(#ah)" marker-end="url(#ah)" /></g></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+
+  </g>
+  <g class="sym"><Sym s={l.xf} x={150} y={140} anchor="middle" /><Sym s={l.L} x={236} y={190} anchor="middle" /></g>
+  <g class="sym load"><Sym s={l.de} x={24} y={104} anchor="middle" /><Sym s={l.dr} x={436} y={46} anchor="middle" /></g>
+</svg>

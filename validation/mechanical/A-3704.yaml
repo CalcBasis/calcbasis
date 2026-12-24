@@ -1,0 +1,161 @@
+calculation: mechanical/A-3704
+cases:
+- id: A-3704-V1
+  title: Simple beam, even load
+  kind: hand_calculation
+  source: 5·2·3000⁴/(384·70000·15) = 2.00893·10⁶ mm⁴; steel a third.
+  inputs:
+    case: simple_even
+    span:
+      value: 3000.0
+      unit: mm
+    span_ratio:
+      value: 200.0
+      unit: '1'
+    line_load:
+      value: 2.0
+      unit: kN/m
+    inertia:
+      value: 3000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 2008928.57
+        unit: mm**4
+        rel_tol: 1.0e-06
+      steel_inertia:
+        value: 669642.857
+        unit: mm**4
+        rel_tol: 1.0e-06
+      limit:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.669642857
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-3704-V2
+  title: Fixed and pinned beam
+  kind: cross_check
+  source: The moment line integrated twice in 60000 steps.
+  inputs:
+    case: propped_even
+    span:
+      value: 3000.0
+      unit: mm
+    span_ratio:
+      value: 200.0
+      unit: '1'
+    line_load:
+      value: 2.0
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 835630.19
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: A-3704-V3
+  title: Cantilever with a load at the tip and a limit of 5 mm
+  kind: hand_calculation
+  source: 1000·1500³/(3·70000·5).
+  inputs:
+    case: cantilever_tip
+    span:
+      value: 1500.0
+      unit: mm
+    span_ratio:
+      value: 150.0
+      unit: '1'
+    point_load:
+      value: 1.0
+      unit: kN
+    deflection_limit:
+      value: 5.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      limit:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+      required_inertia:
+        value: 3214285.71
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-3704-V4
+  title: Fixed beam, load at midspan, section too small
+  kind: hand_calculation
+  source: P·L³/(192·E·I) = 10000·3000³/(192·70000·10⁶) = 20.09 mm.
+  inputs:
+    case: fixed_midpoint
+    span:
+      value: 3000.0
+      unit: mm
+    span_ratio:
+      value: 200.0
+      unit: '1'
+    point_load:
+      value: 10.0
+      unit: kN
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      deflection:
+        value: 20.0892857
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3704-B1
+  title: Chosen section equals the needed one
+  kind: boundary
+  source: Utilization 1.
+  inputs:
+    case: simple_midpoint
+    span:
+      value: 3000.0
+      unit: mm
+    span_ratio:
+      value: 300.0
+      unit: '1'
+    point_load:
+      value: 7.0
+      unit: kN
+    inertia:
+      value: 5625000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      deflection:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-3704-R1
+  title: Load of the wrong kind
+  kind: reject
+  source: An even load needs line_load.
+  inputs:
+    case: simple_even
+    span:
+      value: 3000.0
+      unit: mm
+    span_ratio:
+      value: 200.0
+      unit: '1'
+    point_load:
+      value: 1.0
+      unit: kN
+  expect_error: missing_input

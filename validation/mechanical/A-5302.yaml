@@ -1,0 +1,142 @@
+calculation: mechanical/A-5302
+cases:
+- id: A-5302-V1
+  title: Wide spacing
+  kind: hand_calculation
+  source: 1.2·50·40²/140 000·(40/30) = 0.9143 in⁴.
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    spacing:
+      value: 762.0
+      unit: mm
+    shear_force:
+      value: 222.411080763
+      unit: kN
+    modulus:
+      value: 10100.0
+      unit: ksi
+    leg_width:
+      value: 60.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_inertia:
+        value: 380554.446
+        unit: mm**4
+        rel_tol: 1.0e-06
+      required_inertia:
+        value: 380554.446
+        unit: mm**4
+        rel_tol: 1.0e-06
+      least_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: A-5302-V2
+  title: Narrow spacing
+  kind: hand_calculation
+  source: 's/h = 0.25: 1.2·50·40²/22 400·0.25.'
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    spacing:
+      value: 254.0
+      unit: mm
+    shear_force:
+      value: 222.411080763
+      unit: kN
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      shear_inertia:
+        value: 445962.242
+        unit: mm**4
+        rel_tol: 1.0e-06
+      spacing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5302-V3
+  title: Bearing stiffener
+  kind: hand_calculation
+  source: '60 kips more: + 60·40²·1.95/(π²·10 100) in⁴.'
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    spacing:
+      value: 762.0
+      unit: mm
+    shear_force:
+      value: 222.411080763
+      unit: kN
+    modulus:
+      value: 10100.0
+      unit: ksi
+    point_load:
+      value: 266.893296916
+      unit: kN
+    inertia:
+      value: 1000000.0
+      unit: mm**4
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      required_inertia:
+        value: 1162217.51
+        unit: mm**4
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.16221751
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: A-5302-B1
+  title: s/h = 0.4
+  kind: boundary
+  source: Both formulas give the same value.
+  inputs:
+    height:
+      value: 1016.0
+      unit: mm
+    spacing:
+      value: 406.4
+      unit: mm
+    shear_force:
+      value: 222.411080763
+      unit: kN
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      shear_inertia:
+        value: 713539.587
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: A-5302-R1
+  title: No height
+  kind: reject
+  source: 0 mm.
+  inputs:
+    height:
+      value: 0.0
+      unit: mm
+    spacing:
+      value: 762.0
+      unit: mm
+    shear_force:
+      value: 222.411080763
+      unit: kN
+    modulus:
+      value: 10100.0
+      unit: ksi
+  expect_error: out_of_scope
