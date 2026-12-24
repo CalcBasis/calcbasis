@@ -1,0 +1,115 @@
+calculation: mechanical/H-7001
+cases:
+- id: H-7001-V1
+  title: Concrete wall with polystyrene
+  kind: hand_calculation
+  source: 0.02/0.93 + 0.2/1.74 + 0.08/(1.2 x 0.039) + 0.02/0.93, with 0.11 and 0.04 for the surfaces.
+  inputs:
+    layers: &id001
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+    - thickness: 200 mm
+      conductivity: 1.74 W/(m*K)
+    - thickness: 80 mm
+      conductivity: 0.039 W/(m*K)
+      correction: 1.2
+    - thickness: 20 mm
+      conductivity: 0.93 W/(m*K)
+    required_transmittance: 0.45 W/(m**2*K)
+    insulation_layer: 3
+  expect:
+    warnings:
+    - not_met
+    results:
+      layer_resistance:
+        value: 1.86735499
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      total_resistance:
+        value: 2.01735499
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.495698578
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      required_resistance:
+        value: 2.07222222
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 89.5877864
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_layer:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7001-V2
+  title: Roof with an air layer
+  kind: hand_calculation
+  source: The resistance of the air layer is added.
+  inputs:
+    layers:
+    - thickness: 120 mm
+      conductivity: 1.74 W/(m*K)
+    - thickness: 100 mm
+      conductivity: 0.03 W/(m*K)
+    air_layer_resistance: 0.18 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      layer_resistance:
+        value: 3.58229885
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7001-P1
+  title: Resistance of the surfaces
+  kind: published
+  source: 'GB 50176-2016 table B.4.1: 1/8.7 and 1/23 are rounded to 0.11 and 0.04. A wall with R = 1 has K = 1/1.15.'
+  inputs:
+    layers:
+    - thickness: 100 mm
+      conductivity: 0.1 W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      transmittance:
+        value: 0.869565217
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7001-B1
+  title: Insulation not needed
+  kind: boundary
+  source: 'The other layers are enough: thickness 0.'
+  inputs:
+    layers:
+    - thickness: 500 mm
+      conductivity: 0.1 W/(m*K)
+    - thickness: 10 mm
+      conductivity: 0.04 W/(m*K)
+    required_transmittance: 0.5 W/(m**2*K)
+    insulation_layer: 2
+  expect:
+    results:
+      required_thickness:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: H-7001-R1
+  title: Layer that does not exist
+  kind: reject
+  source: There are four layers.
+  inputs:
+    layers: *id001
+    required_transmittance: 0.45 W/(m**2*K)
+    insulation_layer: 5
+  expect_error: out_of_scope
+- id: H-7001-R2
+  title: Layer without target
+  kind: reject
+  source: The K to reach is missing.
+  inputs:
+    layers: *id001
+    insulation_layer: 3
+  expect_error: missing_input

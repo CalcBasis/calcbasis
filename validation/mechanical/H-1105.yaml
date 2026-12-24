@@ -1,0 +1,110 @@
+calculation: mechanical/H-1105
+cases:
+- id: H-1105-V1
+  title: Plate between two coolants
+  kind: cross_check
+  source: A Heat Transfer Textbook 6e, equation 4.24, evaluated here; the hottest plane by search.
+  inputs:
+    thickness: 50 mm
+    heat_source: 1e5 W/m**3
+    conductivity: 2 W/(m*K)
+    temperature_1: 80 degC
+    temperature_2: 30 degC
+    coefficient_1: 50 W/(m**2*K)
+    coefficient_2: 200 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      surface_1:
+        value: 95.0
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_2:
+        value: 51.25
+        unit: degC
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 96.40625
+        unit: degC
+        rel_tol: 1.0e-06
+      hottest_position:
+        value: 7.5
+        unit: mm
+        rel_tol: 0.0001
+      flux_1:
+        value: 750.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 4250.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      released_heat:
+        value: 5000.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1105-B1
+  title: Equal sides
+  kind: boundary
+  source: The hottest plane is the middle, q·L²/(8·k) above the faces.
+  inputs:
+    thickness: 100 mm
+    heat_source: 1e4 W/m**3
+    conductivity: 1 W/(m*K)
+    temperature_1: 20 degC
+    temperature_2: 20 degC
+  expect:
+    results:
+      hottest_position:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      highest_temperature:
+        value: 32.5
+        unit: degC
+        rel_tol: 1.0e-06
+      flux_1:
+        value: 500.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1105-B2
+  title: Heat enters on the hot side
+  kind: boundary
+  source: 100 K across 0.1 m carry 1000 W/m², more than the 100 W/m² released.
+  inputs:
+    thickness: 100 mm
+    heat_source: 1e3 W/m**3
+    conductivity: 1 W/(m*K)
+    temperature_1: 120 degC
+    temperature_2: 20 degC
+  expect:
+    warnings:
+    - heat_enters
+    results:
+      hottest_position:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      highest_temperature:
+        value: 120.0
+        unit: degC
+        rel_tol: 1.0e-06
+      flux_1:
+        value: -950.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+      flux_2:
+        value: 1050.0
+        unit: W/m**2
+        rel_tol: 1.0e-06
+- id: H-1105-R1
+  title: No heat source
+  kind: reject
+  source: Use mechanical/H-1001.
+  inputs:
+    thickness: 100 mm
+    heat_source: 0 W/m**3
+    conductivity: 1 W/(m*K)
+    temperature_1: 120 degC
+    temperature_2: 20 degC
+  expect_error: out_of_scope

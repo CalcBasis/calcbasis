@@ -8,6 +8,7 @@ from . import (  # noqa: F401  (import registers the calculations)
     cranes,
     fluidpower,
     foundations,
+    heat,
     loads,
     machine,
     piping,

@@ -1,0 +1,112 @@
+calculation: mechanical/H-7102
+cases:
+- id: H-7102-V1
+  title: Ground floor in a cold town
+  kind: hand_calculation
+  source: (16 + 5) x 0.11/2.
+  inputs:
+    element: ground
+    criterion: comfort
+    soil_temperature: -5 degC
+    actual_resistance: 1.5 m**2*K/W
+  expect:
+    no_warnings: true
+    results:
+      least_resistance:
+        value: 1.155
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      least_surface_temperature:
+        value: 16.0
+        unit: degC
+        rel_tol: 1.0e-06
+      surface_temperature:
+        value: 16.4285714
+        unit: degC
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.77
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7102-P1
+  title: Table D.2
+  kind: published
+  source: 'GB 50176-2016 table D.2: 5 °C in the soil, 18 °C inside and 2 K: 0.57. The formula of the code gives 0.605; the
+    table takes off another 0.04 (here added again).'
+  inputs:
+    element: ground
+    criterion: comfort
+    soil_temperature: 5 degC
+  expect:
+    no_warnings: true
+    results:
+      least_resistance:
+        value: 0.61
+        unit: m**2*K/W
+        rel_tol: 0.01
+- id: H-7102-P2
+  title: Table D.2, 4 K
+  kind: published
+  source: 'GB 50176-2016 table D.2: 1.0 K steps; 4 °C in the soil, 18 °C inside and 4 K: 0.24, with 0.04 added again as
+    in P1.'
+  inputs:
+    element: basement_wall
+    criterion: comfort
+    soil_temperature: 4 degC
+  expect:
+    no_warnings: true
+    results:
+      least_resistance:
+        value: 0.28
+        unit: m**2*K/W
+        rel_tol: 0.02
+- id: H-7102-V2
+  title: Basement wall against condensation
+  kind: hand_calculation
+  source: Dew point by bisection.
+  inputs:
+    element: basement_wall
+    criterion: condensation
+    soil_temperature: 2 degC
+    indoor_humidity: 0.7
+  expect:
+    no_warnings: true
+    results:
+      least_resistance:
+        value: 0.207264241
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      dew_point:
+        value: 12.4525737
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7102-B1
+  title: Warm soil
+  kind: boundary
+  source: The soil has 17 °C.
+  inputs:
+    element: ground
+    criterion: comfort
+    soil_temperature: 17 degC
+  expect:
+    warnings:
+    - no_need
+    results:
+      least_resistance:
+        value: 0.0
+        unit: m**2*K/W
+        abs_tol: 1.0e-09
+      least_surface_temperature:
+        value: 17.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: H-7102-R1
+  title: Dry air
+  kind: reject
+  source: It has no dew point.
+  inputs:
+    element: ground
+    criterion: condensation
+    soil_temperature: 5 degC
+    indoor_humidity: 0
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** A basement or a floor on the ground. Slots: te (soil), ti (room), si (inner surface), R (resistance). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 280" role="img" aria-label="The soil cools the floor and the wall of a basement.">
+  <Defs />
+
+  <path d="M20 70 H130 V240 H330 V70 H440 V270 H20 Z" fill="#e4dccb" /><path d="M20 70 H130 M330 70 H440" stroke="#8a7a4a" stroke-width="2" /><path d="M130 30 H148 V222 H312 V30 H330 V240 H130 Z" fill="#d7dee2" stroke="#14232b" stroke-width="2" /><path d="M148 30 H160 V210 H300 V30 H312 V222 H148 Z" fill="#f6ecc9" stroke="#14232b" stroke-width="1" />
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="156" y1="130" x2="100" y2="130" marker-end="url(#af)" /><line x1="304" y1="130" x2="360" y2="130" marker-end="url(#af)" /><line x1="230" y1="206" x2="230" y2="258" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.ti} x={230} y={110} anchor="middle" /><Sym s={l.si} x={168} y={196} /><Sym s={l.te} x={70} y={160} anchor="middle" /><Sym s={l.R} x={262} y={200} /></g>
+</svg>

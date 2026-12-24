@@ -1,0 +1,110 @@
+calculation: mechanical/H-7002
+cases:
+- id: H-7002-V1
+  title: Two kinds of brick side by side
+  kind: hand_calculation
+  source: Both limits with the surface resistances, then their mean without them.
+  inputs:
+    layers:
+    - &id001
+      thickness: 15 mm
+      conductivity: 0.93 W/(m*K)
+    - thickness: 60 mm
+      conductivity: 0.6 W/(m*K)
+      conductivity_b: 0.4 W/(m*K)
+    - thickness: 15 mm
+      conductivity: 0.93 W/(m*K)
+    share_b: 0.3
+  expect:
+    no_warnings: true
+    results:
+      parallel_resistance:
+        value: 0.29560326
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      isothermal_resistance:
+        value: 0.293369176
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      mean_resistance:
+        value: 0.144486218
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 3.39574465
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+      resistance_ratio:
+        value: 1.37804878
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7002-V2
+  title: Great difference with a given K_m
+  kind: hand_calculation
+  source: 'Clause C.1.2: 1/0.8 − 0.15.'
+  inputs:
+    layers: &id002
+    - *id001
+    - thickness: 190 mm
+      conductivity: 1.5 W/(m*K)
+      conductivity_b: 0.05 W/(m*K)
+    share_b: 0.6
+    mean_transmittance_given: 0.8 W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      mean_resistance:
+        value: 1.1
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      transmittance:
+        value: 0.8
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: H-7002-B1
+  title: Even wall
+  kind: boundary
+  source: Both limits are the same.
+  inputs:
+    layers:
+    - thickness: 240 mm
+      conductivity: 0.8 W/(m*K)
+    share_b: 0.5
+  expect:
+    results:
+      mean_resistance:
+        value: 0.3
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      resistance_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-7002-B2
+  title: Ratio of just 1.5
+  kind: boundary
+  source: 'Still inside the first method: R of 0.1 and 0.15.'
+  inputs:
+    layers:
+    - thickness: 60 mm
+      conductivity: 0.6 W/(m*K)
+      conductivity_b: 0.4 W/(m*K)
+    share_b: 0.5
+  expect:
+    results:
+      resistance_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_resistance:
+        value: 0.121363636
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+- id: H-7002-R1
+  title: Great difference without K_m
+  kind: reject
+  source: Above 1.5 the code wants K_m from linear bridges.
+  inputs:
+    layers: *id002
+    share_b: 0.6
+  expect_error: out_of_scope

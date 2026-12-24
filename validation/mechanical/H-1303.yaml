@@ -1,0 +1,148 @@
+calculation: mechanical/H-1303
+cases:
+- id: H-1303-P1
+  title: Brass pipe with annular fins, 1 m
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.10: 478 W/m with fins, 119 W/m without, 4.02 times as much.'
+  inputs:
+    fin_area: 0.4319689899 m**2
+    bare_area: 0.09047786842 m**2
+    coefficient: 15 W/(m**2*K)
+    bare_coefficient: 20 W/(m**2*K)
+    fin_efficiency: 0.89
+    inner_temperature: 85 degC
+    outer_temperature: 22 degC
+    plain_area: 0.09424777961 m**2
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 478.0
+        unit: W
+        rel_tol: 0.002
+      plain_heat_flow:
+        value: 119.0
+        unit: W
+        rel_tol: 0.003
+      gain:
+        value: 4.02
+        unit: '1'
+        rel_tol: 0.003
+      outer_resistance:
+        value: 0.1318
+        unit: K/W
+        rel_tol: 0.002
+- id: H-1303-P2
+  title: The same with water film and wall
+  kind: published
+  source: 'A Heat Transfer Textbook 6e, example 4.11: 0.01895 + 0.00044 K/W inside give 416.7 W/m.'
+  inputs:
+    fin_area: 0.4319689899 m**2
+    bare_area: 0.09047786842 m**2
+    coefficient: 15 W/(m**2*K)
+    bare_coefficient: 20 W/(m**2*K)
+    fin_efficiency: 0.89
+    inner_temperature: 85 degC
+    outer_temperature: 22 degC
+    plain_area: 0.09424777961 m**2
+    inner_resistance: 0.01939 K/W
+  expect:
+    no_warnings: true
+    results:
+      heat_flow:
+        value: 416.7
+        unit: W
+        rel_tol: 0.002
+      total_resistance:
+        value: 0.1512
+        unit: K/W
+        rel_tol: 0.002
+- id: H-1303-V1
+  title: Heat sink with flat fins
+  kind: hand_calculation
+  source: The efficiency uses the height plus half the thickness.
+  inputs:
+    fin_area: 2 m**2
+    bare_area: 0.3 m**2
+    coefficient: 30 W/(m**2*K)
+    fin_thickness: 1 mm
+    fin_height: 30 mm
+    fin_conductivity: 200 W/(m*K)
+    inner_temperature: 80 degC
+    outer_temperature: 30 degC
+    inner_resistance: 0.005 K/W
+  expect:
+    no_warnings: true
+    results:
+      fin_efficiency_result:
+        value: 0.916305548
+        unit: '1'
+        rel_tol: 1.0e-06
+      surface_efficiency:
+        value: 0.927222215
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_flow:
+        value: 2423.62061
+        unit: W
+        rel_tol: 1.0e-06
+      root_temperature:
+        value: 67.8818969
+        unit: degC
+        rel_tol: 1.0e-06
+      fin_share:
+        value: 0.859327375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: H-1303-B1
+  title: Resistance inside
+  kind: boundary
+  source: Fins outside help little.
+  inputs:
+    fin_area: 0.4319689899 m**2
+    bare_area: 0.09047786842 m**2
+    coefficient: 15 W/(m**2*K)
+    bare_coefficient: 20 W/(m**2*K)
+    fin_efficiency: 0.89
+    inner_temperature: 85 degC
+    outer_temperature: 22 degC
+    plain_area: 0.09424777961 m**2
+    inner_resistance: 1 K/W
+  expect:
+    warnings:
+    - inner_side
+    results:
+      total_resistance:
+        value: 1.1318
+        unit: K/W
+        rel_tol: 0.001
+- id: H-1303-R1
+  title: Efficiency and measures
+  kind: reject
+  source: The measures fix the efficiency.
+  inputs:
+    fin_area: 0.4319689899 m**2
+    bare_area: 0.09047786842 m**2
+    coefficient: 15 W/(m**2*K)
+    bare_coefficient: 20 W/(m**2*K)
+    fin_efficiency: 0.89
+    inner_temperature: 85 degC
+    outer_temperature: 22 degC
+    plain_area: 0.09424777961 m**2
+    fin_thickness: 1 mm
+    fin_height: 30 mm
+    fin_conductivity: 200 W/(m*K)
+  expect_error: invalid_value
+- id: H-1303-R2
+  title: No efficiency
+  kind: reject
+  source: It is needed.
+  inputs:
+    fin_area: 0.4319689899 m**2
+    bare_area: 0.09047786842 m**2
+    coefficient: 15 W/(m**2*K)
+    bare_coefficient: 20 W/(m**2*K)
+    inner_temperature: 85 degC
+    outer_temperature: 22 degC
+    plain_area: 0.09424777961 m**2
+  expect_error: missing_input
