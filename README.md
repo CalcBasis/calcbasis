@@ -308,8 +308,9 @@ with their clips, to GB 50429-2007. To Eurocode 9 (EN 1999-1-1:2007): section cl
 bending, shear, torsion, beam-columns, plate girders, flat and ribbed panels, sheeting, shells, curtain walls, bolts, pins and welds; fatigue (EN 1999-1-3), fire (EN 1999-1-2), and screws and rivets in
 sheeting (EN 1999-1-4). To the Indian code IS 8147:1976: permissible stresses for ties, struts, beams, thin plates, bolts, rivets and
 welds, fatigue, and acceptance tests. To JGJ 102 and JGJ 386: curtain wall profiles, joints and brackets, and aluminium formwork
-with its walers, ties and overall stability. To the US specification of 1967, for existing structures: allowable stresses for
-members, beams, webs, rivets and welds. These are marked as an old edition. Also flat sheet at large deflection, multi-cell
+with its walers, ties and overall stability. Execution classes and corrosion protection at
+contacts with other metals. To the US specification of 1967, for existing structures: allowable stresses for
+members, beams, webs, rivets and welds. Standing seam roofs follow the US rules of 1971. Both are marked as old editions. Also flat sheet at large deflection, multi-cell
 extrusions, profiles with thermal breaks, aluminium fixed to steel, lattice domes and stage trusses.
 
 </details>

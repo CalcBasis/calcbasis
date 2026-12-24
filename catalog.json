@@ -729,7 +729,7 @@
     }
   },
   "counts": {
-    "available": 2824,
+    "available": 2837,
     "hosted": 415,
     "planned": 0
   },
@@ -2059,6 +2059,195 @@
         }
       ],
       "featured_case": "A-1007-V1"
+    },
+    {
+      "id": "mechanical/A-1009",
+      "name": "Execution class of aluminium structures (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Execution class EXC1 to EXC4 from the consequence class, the kind of loading and welding by annex A of Eurocode 9, with the utilization grade for the inspection of welds.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "consequence_class",
+          "description": "Consequence class of EN 1990: CC1 low, CC2 medium, CC3 high.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "CC1",
+            "CC2",
+            "CC3"
+          ]
+        },
+        {
+          "name": "service_category",
+          "description": "SC1 for mostly static loads, SC2 for repeated loads that need a fatigue check.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "SC1",
+            "SC2"
+          ]
+        },
+        {
+          "name": "welded",
+          "description": "yes if the part has welds.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "name": "extreme",
+          "description": "yes for special structures or extreme consequences of a failure.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The usual case."
+          }
+        },
+        {
+          "name": "load_effect",
+          "description": "Characteristic effect of the static loads, for the utilization grade.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "E_{k}"
+        },
+        {
+          "name": "resistance",
+          "description": "Characteristic resistance to the same effect.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "execution_class",
+          "description": "Execution class, 1 to 4.",
+          "unit": "1",
+          "symbol": "EXC",
+          "symbol_latex": "\\mathrm{EXC}"
+        },
+        {
+          "name": "utilization_grade",
+          "description": "Characteristic load effect over characteristic resistance.",
+          "unit": "1",
+          "symbol": "U_k",
+          "symbol_latex": "U_{k}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "CC1: SC1 class 1; SC2 class 1, welded 2",
+          "latex": "\\text{CC1: } EXC = 1 \\text{ (SC1)}, \\; 1 \\text{ (SC2)}, \\; 2 \\text{ (SC2, welded)}"
+        },
+        {
+          "text": "CC2: SC1 class 2; SC2 class 3",
+          "latex": "\\text{CC2: } EXC = 2 \\text{ (SC1)}, \\; 3 \\text{ (SC2)}"
+        },
+        {
+          "text": "CC3: class 3; SC2 with welds class 4",
+          "latex": "\\text{CC3: } EXC = 3, \\; 4 \\text{ (SC2, welded)}"
+        },
+        {
+          "text": "CC3 with extreme consequences: class 4",
+          "latex": "\\text{CC3, extreme consequences: } EXC = 4"
+        },
+        {
+          "text": "U_k = E_k/R_k",
+          "latex": "U_k = \\frac{E_k}{R_k}"
+        }
+      ],
+      "assumptions": [
+        "Without any choice of class the code recommends class 2."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Designer and owner choose the class together, and national rules can ask for more.",
+        "The class can differ between the parts of one structure.",
+        "For moments enter the two values with the same unit in mind; only their ratio is used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex A, A.3 to A.6, tables A.1 to A.3",
+          "note": "Choice of the execution class. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1004",
+        "mechanical/A-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-1009.yaml"
+      },
+      "name_zh": "铝合金结构执行等级 EXC（EN 1999-1-1）",
+      "keywords": [
+        "execution class aluminium EXC1 EXC2 EXC3 EXC4",
+        "aluminum structure EN 1090-3 execution class choice",
+        "consequence class service category production category",
+        "铝结构 执行等级 EXC",
+        "EN 1999 附录 A 后果等级 使用类别",
+        "aluminium execution class EXC consequence service category",
+        "铝合金结构执行等级 EXC"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-1009-en-execution-class",
+      "guidance": "Use this before you write the specification for the workshop. The class sets how much is checked during welding and assembly, so agree it with the client early.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-1009-V1"
     },
     {
       "id": "mechanical/A-1010",
@@ -4950,8 +5139,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -16535,8 +16724,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -20197,8 +20386,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -30459,8 +30648,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -37487,8 +37676,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -38157,8 +38346,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -40415,8 +40604,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -47972,6 +48161,308 @@
       "featured_case": "A-6202-V1"
     },
     {
+      "id": "mechanical/A-6203",
+      "name": "Hollow-end aluminium rivets in shear (US specification 1967)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable load of semi-tubular rivets in aluminium, which count as solid if the cavity ends far enough from the shear plane, by the US specification of 1967.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the rivet hole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "cavity_distance",
+          "description": "Distance from the shear plane to the bottom of the cavity. With two shear planes take the nearer one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Allowable shear stress of a solid rivet of this alloy, table 5.1.1b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Allowable bearing stress of the sheet, table 5.1.1a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_br",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{br}"
+        },
+        {
+          "name": "thickness",
+          "description": "Smaller total thickness of the sheets that push one way.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the centre of the rivet to the edge in the direction of the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "shear_planes",
+          "description": "Number of shear planes.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1,
+            "reason": "Single lap."
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "rivets",
+          "description": "Number of rivets.",
+          "kind": "integer",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 1000,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1,
+            "reason": "Load of one rivet."
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "force",
+          "description": "Working load of the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Allowable load only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "tension",
+          "description": "Tension along the rivets.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_t",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_load",
+          "description": "Allowable load of the joint.",
+          "unit": "kN",
+          "symbol": "P_a",
+          "symbol_latex": "P_a"
+        },
+        {
+          "name": "utilization",
+          "description": "Load over allowable load; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "shear_load",
+          "description": "Allowable load of one rivet in shear.",
+          "unit": "kN",
+          "symbol": "P_s",
+          "symbol_latex": "P_s"
+        },
+        {
+          "name": "bearing_load",
+          "description": "Allowable load of the sheet at one rivet.",
+          "unit": "kN",
+          "symbol": "P_b",
+          "symbol_latex": "P_{b}"
+        },
+        {
+          "name": "least_solid_length",
+          "description": "Least distance from the shear plane to the cavity.",
+          "unit": "mm",
+          "symbol": "c_min",
+          "symbol_latex": "c_{min}"
+        },
+        {
+          "name": "edge_factor",
+          "description": "Factor for a short edge distance.",
+          "unit": "1",
+          "symbol": "k_e",
+          "symbol_latex": "k_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c ≥ c_min = 0.25·d: the rivet counts as solid",
+          "latex": "c \\ge c_{min} = 0.25 d"
+        },
+        {
+          "text": "P_s = F_s·π·d²/4·m",
+          "latex": "P_s = F_s \\frac{\\pi d^2}{4} m"
+        },
+        {
+          "text": "P_b = k_e·F_br·d·t, k_e = e/(2·d) ≤ 1, e ≥ 1.5·d",
+          "latex": "P_b = k_e F_{br} d t, \\quad k_e = \\frac{e}{2 d} \\le 1, \\quad e \\ge 1.5 d"
+        },
+        {
+          "text": "P_a = n·min(P_s, P_b)",
+          "latex": "P_a = n \\min(P_s, P_b)"
+        },
+        {
+          "text": "U = P/P_a",
+          "latex": "U = \\frac{P}{P_a}"
+        }
+      ],
+      "assumptions": [
+        "All rivets carry the same load."
+      ],
+      "limitations": [
+        "Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.",
+        "Blind rivets need the values and hole sizes of their maker. Lockbolts count as bolts if the shank and the bearing areas are not smaller than those of a bolt.",
+        "The net section and block tearing of the sheets are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "5.1.11 to 5.1.15",
+          "note": "Rivets with a hollow end and edge distances. Method cited; text not reproduced. Read from the public copy of the second printing (1968) at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-6201",
+        "mechanical/A-6202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-6203.yaml"
+      },
+      "name_zh": "美标铝合金半空心铆钉受剪（1967 版）",
+      "keywords": [
+        "semi-tubular rivet aluminium shear strength",
+        "hollow end rivet aluminum allowable load",
+        "Aluminum Association 1967 5.1.13 rivets",
+        "美标 1967 半空心铆钉 铝",
+        "空心端铆钉 抗剪 剪切面 距离",
+        "aluminium semi-tubular hollow end rivet shear",
+        "铝合金半空心铆钉受剪"
+      ],
+      "group": "aluminium-joints",
+      "slug": "a-6203-aa-hollow-rivet",
+      "guidance": "Use this for semi-tubular rivets that are set in one stroke. Look at the length of the solid part first, because the hollow end must stay clear of the shear plane.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-6203-V1"
+    },
+    {
       "id": "mechanical/A-6208",
       "name": "Bearing on aluminium surfaces and pins (US 1967 edition)",
       "version": "1.0.0",
@@ -52064,8 +52555,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -52288,8 +52779,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -52573,8 +53064,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -55444,6 +55935,210 @@
       "featured_case": "A-7013-V2"
     },
     {
+      "id": "mechanical/A-7103",
+      "name": "When aluminium structures need a fatigue check (US specification 1967)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Number of full live loads in the life of an aluminium structure against the limits below which the US specification of 1967 asks for static stresses only.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cycles_per_day",
+          "description": "Full live loads per day.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "service_life",
+          "description": "Life of the structure in years.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "days_per_year",
+          "description": "Days of use per year.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 366.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 365.0,
+            "reason": "Every day.",
+            "unit": "1"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "welded",
+          "description": "yes if the member has welds.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "name": "stress_raisers",
+          "description": "yes with sharp inner corners or other places of high local stress.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Smooth shapes, as the rule assumes."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cycles",
+          "description": "Full live loads in the life.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "cycle_limit",
+          "description": "Limit for static design.",
+          "unit": "1",
+          "symbol": "N_lim",
+          "symbol_latex": "N_{lim}"
+        },
+        {
+          "name": "cycle_ratio",
+          "description": "Loads over limit; at most 1 without a fatigue check.",
+          "unit": "1",
+          "symbol": "r_N",
+          "symbol_latex": "r_{N}"
+        },
+        {
+          "name": "years_to_limit",
+          "description": "Years until the limit is reached.",
+          "unit": "1",
+          "symbol": "Y_lim",
+          "symbol_latex": "Y_{lim}"
+        },
+        {
+          "name": "cycles_per_day_limit",
+          "description": "Most full loads per day over the life.",
+          "unit": "1",
+          "symbol": "n_max",
+          "symbol_latex": "n_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "N = n_d·D·Y",
+          "latex": "N = n_d D Y"
+        },
+        {
+          "text": "N_lim = 100 000 without welds, 20 000 with welds",
+          "latex": "N_{lim} = 100\\,000 \\text{ without welds}, \\; 20\\,000 \\text{ with welds}"
+        },
+        {
+          "text": "r_N = N/N_lim",
+          "latex": "r_N = \\frac{N}{N_{lim}}"
+        },
+        {
+          "text": "Y_lim = N_lim/(n_d·D), n_max = N_lim/(D·Y)",
+          "latex": "Y_{lim} = \\frac{N_{lim}}{n_d D}, \\quad n_{max} = \\frac{N_{lim}}{D Y}"
+        }
+      ],
+      "assumptions": [
+        "Each cycle brings the full design live load and takes it off again."
+      ],
+      "limitations": [
+        "Follows the Specifications for Aluminum Structures of 1967, an old edition: for reference only. New work in the United States follows the current Aluminum Design Manual, with other formulas and factors.",
+        "Many smaller loads, wind or vibration can also cause fatigue and are not counted here.",
+        "Newer codes, such as mechanical/A-7007 to Eurocode 9, work with stress ranges instead of a fixed number."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specifications for Aluminum Structures (Aluminum Construction Manual), first edition, 1967",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "4.8",
+          "note": "Number of repetitions without a fatigue analysis. Method cited; text not reproduced. Read from the public copy of the second printing (1968) at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-7007",
+        "mechanical/A-7006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-7103.yaml"
+      },
+      "name_zh": "美标铝合金疲劳验算界限次数（1967 版）",
+      "keywords": [
+        "aluminium fatigue check needed number of cycles",
+        "aluminum 100000 cycles 20000 welded limit",
+        "Aluminum Association 1967 4.8 fatigue repetitions",
+        "美标 1967 铝 疲劳 循环次数 界限",
+        "铝结构 何时 需要 疲劳验算",
+        "aluminium number of repetitions no fatigue check 100000 20000",
+        "铝合金疲劳验算界限次数"
+      ],
+      "group": "aluminium-fatigue",
+      "slug": "a-7103-aa-load-cycles",
+      "guidance": "Use this to see quickly if fatigue matters for a platform, ramp or crane part. Welds lower the limit to a fifth, so a few loads a day can be enough to pass it.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-7103-V1"
+    },
+    {
       "id": "mechanical/A-7106",
       "name": "Permissible fatigue stress of aluminium members (IS 8147)",
       "version": "1.0.0",
@@ -57724,6 +58419,608 @@
       "featured_case": "A-8103-V2"
     },
     {
+      "id": "mechanical/A-8104",
+      "name": "Aluminium members behind a ceiling or heat screen in fire (EN 1999-1-2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Temperature of an aluminium member in the void behind a heat screen, step by step from the measured temperature in the void, by Eurocode 9 part 1-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "history",
+          "description": "Temperature of the gas in the void over time, from a test of the screen. Before the first row the first value holds.",
+          "kind": "table",
+          "required": true,
+          "symbol": "i",
+          "row_fields": [
+            {
+              "name": "time",
+              "description": "Time from the start of the fire.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_i",
+              "unit": "min",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "min"
+              },
+              "symbol_latex": "t_i"
+            },
+            {
+              "name": "void_temperature",
+              "description": "Gas temperature in the void.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "θ_v",
+              "unit": "degC",
+              "range": {
+                "hard_min": -50.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1300.0,
+                "unit": "degC"
+              },
+              "symbol_latex": "\\theta_v"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 60,
+          "symbol_latex": "i"
+        },
+        {
+          "name": "section_factor",
+          "description": "Heated surface over volume of the member (A-8103).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_m/V",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "A_m/V"
+        },
+        {
+          "name": "convection",
+          "description": "Coefficient of heat transfer by convection, from the test or EN 1991-1-2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_c",
+          "unit": "W/(m**2*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "W/(m**2*K)"
+          },
+          "default": {
+            "value": 25.0,
+            "reason": "Value of EN 1991-1-2 for the standard fire; the air in a void moves less, so this is safe.",
+            "unit": "W/(m**2*K)"
+          },
+          "symbol_latex": "\\alpha_c"
+        },
+        {
+          "name": "emissivity",
+          "description": "Emissivity of the surface: 0.3 for clean bare metal, 0.7 if painted or covered with soot.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "Painted or sooty surface, EN 1999-1-2, 2.2. The safe choice.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_m"
+        },
+        {
+          "name": "shadow_factor",
+          "description": "Factor for the shadow effect (A-8103).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_sh",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "No shadow effect, the safe choice.",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{sh}"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Temperature for which you want the time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_cr",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 170.0,
+            "reason": "EN 1999-1-2, 4.2.1(5): up to 170 °C members need no strength check in fire.",
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{cr}"
+        },
+        {
+          "name": "initial_temperature",
+          "description": "Temperature of the metal at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "Start value of the fire curves.",
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_0"
+        },
+        {
+          "name": "time_step",
+          "description": "Time step.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "s"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "Largest step allowed by 4.2.3.1(4).",
+            "unit": "s"
+          },
+          "symbol_latex": "\\Delta t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "peak_temperature",
+          "description": "Highest temperature of the metal.",
+          "unit": "degC",
+          "symbol": "θ_max",
+          "symbol_latex": "\\theta_{max}"
+        },
+        {
+          "name": "time_to_critical",
+          "description": "Time to the critical temperature.",
+          "unit": "min",
+          "symbol": "t_cr",
+          "symbol_latex": "t_{cr}"
+        },
+        {
+          "name": "peak_time",
+          "description": "Time of the highest temperature.",
+          "unit": "min",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "metal_temperature",
+          "description": "Temperature of the metal at the end.",
+          "unit": "degC",
+          "symbol": "θ_al",
+          "symbol_latex": "\\theta_{al}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "void_temperature_end",
+          "description": "Gas temperature in the void at the end.",
+          "unit": "degC",
+          "symbol": "θ_e",
+          "symbol_latex": "\\theta_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "θ_v: straight lines between the rows of the table",
+          "latex": "\\theta_v(t): \\text{ straight lines between the rows of the table}"
+        },
+        {
+          "text": "Δθ_al = k_sh·(A_m/V)·h_net·Δt/(c_al·ρ_al), A_m/V ≥ 10 per metre, Δt ≤ 5 s",
+          "latex": "\\Delta \\theta_{al} = \\frac{k_{sh}}{c_{al} \\rho_{al}} \\frac{A_m}{V} h_{net} \\Delta t, \\quad \\frac{A_m}{V} \\ge 10 \\text{ 1/m}, \\quad \\Delta t \\le 5 \\text{ s}"
+        },
+        {
+          "text": "h_net = α_c·(θ_v − θ_al) + ε_m·σ·((θ_v + 273)⁴ − (θ_al + 273)⁴)",
+          "latex": "h_{net} = \\alpha_c (\\theta_v - \\theta_{al}) + \\varepsilon_m \\sigma \\left[ (\\theta_v + 273)^4 - (\\theta_{al} + 273)^4 \\right]"
+        },
+        {
+          "text": "c_al = 0.41·θ_al + 903 J/(kg·K), ρ_al = 2700 kg/m³",
+          "latex": "c_{al} = 0.41 \\theta_{al} + 903, \\quad \\rho_{al} = 2700 \\text{ kg/m}^3"
+        }
+      ],
+      "assumptions": [
+        "The metal has the same temperature everywhere in the section.",
+        "The gas and the surfaces in the void have the same temperature."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-2:2007. A newer edition (EN 1999-1-2:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The screen must stay in place for the whole time. Its properties come from tests to EN 13381-1 or -2.",
+        "If the member is also insulated, use the void temperature with the method of mechanical/A-8102 instead."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2.3.3 and 4.2.3.1",
+          "note": "Members in a void behind heat screens. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-8101",
+        "mechanical/A-8102",
+        "mechanical/A-8103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-8104.yaml"
+      },
+      "name_zh": "隔热屏后空腔内铝合金构件升温（EN 1999-1-2）",
+      "keywords": [
+        "aluminium member above suspended ceiling fire",
+        "heat screen void temperature aluminum",
+        "EN 1999-1-2 4.2.3.3 protected by heat screens",
+        "铝合金 防火吊顶 空腔 升温",
+        "EN 1999-1-2 隔热屏 构件温度",
+        "aluminium temperature in void behind heat screen",
+        "隔热屏后铝合金构件升温"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8104-en-fire-void",
+      "guidance": "Use this for beams and hangers above a ceiling that was tested for fire. Enter the temperature measured in the void, not the fire curve below the ceiling.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-8104-V1"
+    },
+    {
+      "id": "mechanical/A-8201",
+      "name": "Cross-section class of aluminium parts in fire (EN 1999-1-2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Class of a plate part of an aluminium section in fire: as at room temperature, or with the real loss of strength and stiffness where the national annex allows it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "beam if the part is compressed by bending, strut by an axial force.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "beam",
+            "strut"
+          ]
+        },
+        {
+          "name": "part",
+          "description": "internal if held along both edges, outstand if one edge is free.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "internal",
+            "outstand"
+          ]
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "welds",
+          "description": "yes if the part has a weld at an edge or within its width.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Extruded parts have no welds."
+          }
+        },
+        {
+          "name": "slenderness_parameter",
+          "description": "Slenderness parameter of the part (A-1504).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "alloy",
+          "description": "Alloy and temper. 5005_H14 also covers H12, H24, H32 and H34; 5052_H34 also H12, H22 and H32; 5083_H12 also H22 and H32; 6063_T6 also 6060-T6 and T66; 3003 also 3103. Take other for the lower limit of all other alloys.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "3003_O",
+            "3003_H14",
+            "3004_H34",
+            "3004_H38",
+            "5005_O",
+            "5005_H14",
+            "5005_H18",
+            "5052_O",
+            "5052_H34",
+            "5052_H38",
+            "5083_O",
+            "5083_H12",
+            "5086_O",
+            "5086_H34",
+            "5154_O",
+            "5154_H34",
+            "5454_O",
+            "5454_H32",
+            "5454_H34",
+            "6005_T5",
+            "6061_T6",
+            "6063_T5",
+            "6063_T6",
+            "6082_T4",
+            "6082_T6",
+            "other"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Highest temperature of the metal in the section (A-8101, A-8102).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_al",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 550.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{al}"
+        },
+        {
+          "name": "use_real_stiffness",
+          "description": "yes to count the slower loss of stiffness, if the national annex allows it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Rule of the code without a national annex."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "section_class",
+          "description": "Class to use; 2 stands for 1 or 2 in struts.",
+          "unit": "1",
+          "symbol": "class",
+          "symbol_latex": "\\text{class}"
+        },
+        {
+          "name": "class_normal",
+          "description": "Class at room temperature.",
+          "unit": "1",
+          "symbol": "class_20",
+          "symbol_latex": "class_{20}"
+        },
+        {
+          "name": "class_hot",
+          "description": "Class with the real strength and stiffness.",
+          "unit": "1",
+          "symbol": "class_θ",
+          "symbol_latex": "class_{\\theta}"
+        },
+        {
+          "name": "limit_3",
+          "description": "Largest parameter of class 3.",
+          "unit": "1",
+          "symbol": "β_3",
+          "symbol_latex": "\\beta_3"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Proof strength over its value at 20 °C.",
+          "unit": "1",
+          "symbol": "k_o",
+          "symbol_latex": "k_{o}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Modulus over its value at 20 °C.",
+          "unit": "1",
+          "symbol": "k_E",
+          "symbol_latex": "k_E"
+        },
+        {
+          "name": "parameter_gain",
+          "description": "Gain of the limits by heat.",
+          "unit": "1",
+          "symbol": "g_θ",
+          "symbol_latex": "g_{\\theta}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε = √(250 MPa/f_o)",
+          "latex": "\\varepsilon = \\sqrt{\\frac{250}{f_o}}"
+        },
+        {
+          "text": "g_θ = √(k_E/k_o)",
+          "latex": "g_\\theta = \\sqrt{\\frac{k_E}{k_o}}"
+        },
+        {
+          "text": "class at room temperature: β against β_1, β_2, β_3 = (table 6.2)·ε",
+          "latex": "\\text{room temperature: } \\beta \\text{ against } \\beta_i = \\left( \\frac{\\beta_i}{\\varepsilon} \\right) \\varepsilon"
+        },
+        {
+          "text": "class with real values: the same limits times g_θ",
+          "latex": "\\text{real values: } \\beta \\text{ against } \\beta_i g_\\theta"
+        },
+        {
+          "text": "β_3 = (table 6.2)·ε, times g_θ if the real values are used",
+          "latex": "\\beta_3 = \\left( \\frac{\\beta_3}{\\varepsilon} \\right) \\varepsilon \\text{, times } g_\\theta \\text{ with real values}"
+        }
+      ],
+      "assumptions": [
+        "Critical stress falls with the modulus and yielding with the proof strength, so the limits of β change with the root of their ratio."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-2:2007. A newer edition (EN 1999-1-2:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The code gives this gain only as a note. A national annex must allow it.",
+        "TWO_HOURS"
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-2:2007, Eurocode 9: Design of aluminium structures, structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2.2.1, tables 1 and 2",
+          "note": "Classification in fire and the note on the real modulus. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        },
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.4.4 and table 6.2",
+          "note": "Limits of the section classes. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-1503",
+        "mechanical/A-8001",
+        "mechanical/A-8002",
+        "mechanical/A-8203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-8201.yaml"
+      },
+      "name_zh": "铝合金火灾下截面分类（EN 1999-1-2）",
+      "keywords": [
+        "cross-section class aluminium fire Eurocode 9",
+        "local buckling hot aluminum section fire",
+        "EN 1999-1-2 4.2.2.1 classification",
+        "铝合金 火灾 截面分类",
+        "EN 1999-1-2 高温 截面等级",
+        "aluminium fire cross-section classification real modulus",
+        "铝合金火灾下截面分类"
+      ],
+      "group": "aluminium-fire",
+      "slug": "a-8201-en-fire-class",
+      "guidance": "Use this before you check a beam or column in fire. The stiffness of hot aluminium falls more slowly than its strength, so plates buckle later than at room temperature.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-8201-V1"
+    },
+    {
       "id": "mechanical/A-8202",
       "name": "Aluminium tension members in fire (EN 1999-1-2)",
       "version": "1.0.0",
@@ -58753,6 +60050,380 @@
       "featured_case": "A-8204-V1"
     },
     {
+      "id": "mechanical/A-8301",
+      "name": "Corrosion protection where aluminium touches other metals (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Treatment of the contact faces and of the bolts or rivets where aluminium is joined to aluminium, zinc-coated, painted or stainless steel, by annex D of Eurocode 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joined_metal",
+          "description": "Metal that touches the aluminium. coated_steel is zinc-coated or painted steel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aluminium",
+            "coated_steel",
+            "stainless_steel"
+          ]
+        },
+        {
+          "name": "fastener",
+          "description": "Material of the bolts or rivets.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aluminium",
+            "stainless_steel",
+            "zinc_coated_steel"
+          ]
+        },
+        {
+          "name": "exposure",
+          "description": "Place of the structure: rural, industrial or urban, marine without industry, marine with industry, or under water.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rural_dry",
+            "rural_mild",
+            "industrial_moderate",
+            "industrial_severe",
+            "marine",
+            "marine_industrial_moderate",
+            "marine_industrial_severe",
+            "fresh_water",
+            "sea_water"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "contact_level",
+          "description": "Contact faces: 0 nothing, 1 by conditions, 2 clean, prime and join wet, 3 insulate.",
+          "unit": "1",
+          "symbol": "k_M",
+          "symbol_latex": "k_M"
+        },
+        {
+          "name": "seal_fasteners",
+          "description": "Washers or compound under heads and nuts: 0 no, 1 by conditions, 2 yes.",
+          "unit": "1",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "coat_fasteners",
+          "description": "Prime coat over heads and nuts: 0 no, 1 by conditions, 2 yes.",
+          "unit": "1",
+          "symbol": "k_2",
+          "symbol_latex": "k_{2}"
+        },
+        {
+          "name": "paint_adjacent",
+          "description": "1 if the metal next to the contact may need paint where dirt or water stays.",
+          "unit": "1",
+          "symbol": "k_a",
+          "symbol_latex": "k_{a}"
+        },
+        {
+          "name": "protect_zinc",
+          "description": "1 if zinc-coated parts may need more protection as a whole.",
+          "unit": "1",
+          "symbol": "k_z",
+          "symbol_latex": "k_z"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_M: treatment of the contact faces by table D.2 (0, 0/X, X, Y)",
+          "latex": "k_M = 0, 1, 2, 3 \\text{ for } 0, \\; 0/X, \\; X, \\; Y \\text{ of table D.2}"
+        },
+        {
+          "text": "k_1: treatment 1 of the bolts or rivets, 1 if it is in brackets",
+          "latex": "k_1 = 0, 1, 2 \\text{ (washers or compound; 1 in brackets)}"
+        },
+        {
+          "text": "k_2: treatment 2 of the bolts or rivets, 1 if it is in brackets",
+          "latex": "k_2 = 0, 1, 2 \\text{ (prime coat; 1 in brackets)}"
+        },
+        {
+          "text": "k_a, k_z: further treatments a and z",
+          "latex": "k_a, \\; k_z = 0 \\text{ or } 1 \\text{ (paint near the contact, more zinc protection)}"
+        }
+      ],
+      "assumptions": [
+        "The aluminium parts themselves are protected as a whole by table D.1 (A-8302)."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Contact with copper or water that runs off copper is not in the table and must be avoided.",
+        "For sheet in roofs and walls EN 508-2 applies.",
+        "The details of each treatment are in EN 1090-3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex D, D.3.3 and table D.2",
+          "note": "Protection at contacts of metals. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-8302",
+        "mechanical/A-8304",
+        "mechanical/A-6502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "published": 7,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-8301.yaml"
+      },
+      "name_zh": "铝合金与其他金属接触防护（EN 1999-1-1）",
+      "keywords": [
+        "galvanic corrosion aluminium stainless steel contact",
+        "aluminum steel joint corrosion protection table",
+        "EN 1999-1-1 table D.2 crevice galvanic",
+        "铝 不锈钢 接触 电偶腐蚀 防护",
+        "EN 1999 附录 D 异种金属 接触 防护",
+        "aluminium contact other metal galvanic corrosion table D.2",
+        "铝合金与其他金属接触防护"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-8301-en-contact-protection",
+      "guidance": "Use this when aluminium is bolted or riveted to steel or stainless steel. The place of the structure matters more than the alloy: near the sea the metals must be kept apart.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-8301-V1"
+    },
+    {
+      "id": "mechanical/A-8302",
+      "name": "Corrosion protection of aluminium by durability rating (EN 1999-1-1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Need for corrosion protection of an aluminium structure by its durability rating, thickness and exposure, and coats of bitumen paint against concrete and soil, by annex D of Eurocode 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "durability",
+          "description": "Durability rating of the alloy in tables 3.1a and 3.1b of the code: A best, C lowest.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "other_durability",
+          "description": "Rating of a second alloy or of the weld metal; the lower rating counts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Smallest thickness of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "exposure",
+          "description": "Place of the structure: rural, industrial or urban, marine without industry, marine with industry, or under water.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rural",
+            "industrial_moderate",
+            "industrial_severe",
+            "marine",
+            "marine_moderate",
+            "marine_severe",
+            "fresh_water",
+            "sea_water"
+          ]
+        },
+        {
+          "name": "contact",
+          "description": "Contact with concrete, masonry or soil.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "concrete_face",
+            "embedded_in_concrete",
+            "soil"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "No contact."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "protection_level",
+          "description": "0 none needed, 1 depends on the conditions, 2 needed, 3 alloy not recommended.",
+          "unit": "1",
+          "symbol": "k_P",
+          "symbol_latex": "k_{P}"
+        },
+        {
+          "name": "rating_used",
+          "description": "Rating that counts: 1 for A, 2 for B, 3 for C.",
+          "unit": "1",
+          "symbol": "k_D",
+          "symbol_latex": "k_{D}"
+        },
+        {
+          "name": "bitumen_coats",
+          "description": "Least number of coats of bitumen paint on the contact.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "coat_overlap",
+          "description": "Least height of the coats above the concrete.",
+          "unit": "mm",
+          "symbol": "h_c",
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "check_weld_zones",
+          "description": "1 if the heat-affected zones need a check.",
+          "unit": "1",
+          "symbol": "k_w",
+          "symbol_latex": "k_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_D: lowest rating of all alloys and weld metals",
+          "latex": "k_D = \\max(\\text{rating of all alloys}), \\; A = 1, \\; B = 2, \\; C = 3"
+        },
+        {
+          "text": "k_P: table D.1 for the rating, thickness and exposure; rating B has two rows, below and from 3 mm",
+          "latex": "k_P = 0, 1, 2, 3 \\text{ from table D.1; B has rows for } t < 3 \\text{ and } t \\ge 3 \\text{ mm}"
+        },
+        {
+          "text": "concrete face: n_c = 1 in rural air, 2 in industrial or marine air",
+          "latex": "\\text{concrete face: } n_c = 1 \\text{ (rural)}, \\; 2 \\text{ (industrial, marine)}"
+        },
+        {
+          "text": "in concrete: n_c = 2 up to h_c = 75 mm above it; in soil: n_c = 2",
+          "latex": "\\text{in concrete: } n_c = 2, \\; h_c = 75 \\text{ mm}; \\quad \\text{in soil: } n_c = 2"
+        }
+      ],
+      "assumptions": [
+        "The local climate at the structure is used, not that of the region: a site near a chimney or the surf can be more severe."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-1:2007 with amendment A1:2009. A newer edition (EN 1999-1-1:2023) exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Concrete with chlorides needs coal tar pitch and a seal over the finished joint.",
+        "Contact with other metals is covered by mechanical/A-8301.",
+        "Appearance is not covered. Anodizing and coatings also serve looks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-1:2007+A1:2009, Eurocode 9: Design of aluminium structures, general structural rules",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex D, D.2, D.3.2 and D.3.4, table D.1",
+          "note": "Need for protection by exposure. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-8301",
+        "mechanical/A-8303",
+        "mechanical/A-8304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/A-8302.yaml"
+      },
+      "name_zh": "铝合金耐久等级与防护要求（EN 1999-1-1）",
+      "keywords": [
+        "aluminium durability rating A B C protection",
+        "does aluminum need painting marine industrial exposure",
+        "EN 1999-1-1 table D.1 corrosion protection",
+        "铝合金 耐久等级 防腐 涂装",
+        "EN 1999 附录 D 海洋 工业 环境 防护",
+        "aluminium durability rating exposure protection table D.1",
+        "铝合金耐久等级防护要求"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-8302-en-durability-protection",
+      "guidance": "Use this to decide if an aluminium structure needs paint or another coat. Most common alloys need none in the country or in towns; the sea and heavy industry change that.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-8302-V1"
+    },
+    {
       "id": "mechanical/A-8303",
       "name": "Anodic coating thickness for aluminium structures (GB 50429)",
       "version": "1.0.0",
@@ -58930,6 +60601,194 @@
         }
       ],
       "featured_case": "A-8303-V1"
+    },
+    {
+      "id": "mechanical/A-8304",
+      "name": "Corrosion protection of aluminium structures and joints (IS 8147)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "General protection of an aluminium structure and the procedure for its joints with aluminium, steel, lead or copper, by the environment, to IS 8147.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "durability",
+          "description": "Durability rating of the alloy; with several alloys the lowest one.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "exposure",
+          "description": "Environment. marine is without industry, within about 0.5 km of the coast; industrial also covers industrial marine places.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "dry",
+            "mild",
+            "industrial_moderate",
+            "industrial_severe",
+            "marine",
+            "sea_water"
+          ]
+        },
+        {
+          "name": "joined_metal",
+          "description": "Metal that the aluminium is joined to.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aluminium",
+            "galvanized_steel",
+            "steel_iron_lead",
+            "corrosion_resisting_steel",
+            "copper"
+          ]
+        },
+        {
+          "name": "fastener",
+          "description": "Material of the bolts or rivets.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aluminium",
+            "steel",
+            "galvanized_steel",
+            "corrosion_resisting_steel",
+            "copper"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "protection_level",
+          "description": "Structure as a whole: 0 none, 1 protection, 2 not recommended.",
+          "unit": "1",
+          "symbol": "k_P",
+          "symbol_latex": "k_{P}"
+        },
+        {
+          "name": "joint_procedure",
+          "description": "Procedure 1 to 5 for the contact faces; 0 if not recommended.",
+          "unit": "1",
+          "symbol": "k_J",
+          "symbol_latex": "k_{J}"
+        },
+        {
+          "name": "insulate",
+          "description": "1 if the two metals must be insulated from each other.",
+          "unit": "1",
+          "symbol": "k_i",
+          "symbol_latex": "k_i"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "k_P: table 18; rating B above 3.15 mm needs no protection",
+          "latex": "k_P \\text{ from table 18; } k_P = 0 \\text{ for rating B with } t > 3.15 \\text{ mm}"
+        },
+        {
+          "text": "k_J: table 19 for aluminium, 20 for galvanized steel, 21 for steel, iron and lead, 22 for corrosion-resisting steel",
+          "latex": "k_J \\text{ from table 19 (aluminium), 20 (galvanized), 21 (steel), 22 (corrosion resisting)}"
+        },
+        {
+          "text": "aluminium with ferrous bolts: values in brackets of table 19; 3 in place of 4 for corrosion-resisting bolts",
+          "latex": "\\text{aluminium, corrosion-resisting bolts: } k_J = 3 \\text{ in place of } 4"
+        },
+        {
+          "text": "copper: k_J = 3 in mild places, otherwise 5",
+          "latex": "\\text{copper: } k_J = 3 \\text{ (mild)}, \\; 5 \\text{ (elsewhere)}"
+        },
+        {
+          "text": "k_i = 1 for k_J = 5",
+          "latex": "k_i = 1 \\text{ for } k_J = 5"
+        }
+      ],
+      "assumptions": [
+        "1: no treatment, paint only for looks. 2: clean, prime both faces and join wet, prime the heads of steel bolts. 3: as 2 with a jointing compound or gasket. 4: as 3 with metal spray on the edges and heads of steel. 5: as 4 with full insulation."
+      ],
+      "limitations": [
+        "Follows IS 8147:1976 (reaffirmed in 2021), a code with permissible stresses for working loads. Do not mix its values with the partial factors of limit state codes.",
+        "For copper in dry places the rule for all other environments is used as written, which is on the safe side.",
+        "For lead, bolts of corrosion-resisting steel are not allowed either; the calculation cannot tell lead from steel.",
+        "Welded joints of rating B outside dry places and of rating C everywhere are sealed against moisture before painting."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "IS 8147:1976, Code of practice for use of aluminium alloys in structures",
+          "license_status": "method_cited",
+          "publisher": "Bureau of Indian Standards",
+          "section": "18.2, 21.1 to 21.6, tables 18 to 22",
+          "note": "Protection of structures and joints. Method cited; text not reproduced. Read from the public copy at law.resource.org on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-8301",
+        "mechanical/A-8302",
+        "mechanical/A-6301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "published": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/A-8304.yaml"
+      },
+      "name_zh": "印标铝结构与接头防腐（IS 8147）",
+      "keywords": [
+        "IS 8147 protection aluminium durability rating",
+        "aluminium joint to steel protection procedure IS 8147",
+        "Indian standard aluminum corrosion protection table",
+        "印标 铝结构 防腐 耐久等级",
+        "IS 8147 铝 钢 接触面 防护",
+        "aluminium IS 8147 joint protection procedure",
+        "印标铝结构接头防腐"
+      ],
+      "group": "aluminium-basis",
+      "slug": "a-8304-is-corrosion-protection",
+      "guidance": "Use this for structures to the Indian standard. It gives the protection of the structure as a whole and one of five procedures for the contact faces of its joints.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-8304-P1"
     },
     {
       "id": "mechanical/A-9001",
@@ -60895,6 +62754,245 @@
         }
       ],
       "featured_case": "A-9008-V1"
+    },
+    {
+      "id": "mechanical/A-9009",
+      "name": "Standing seam roofing of aluminium sheet, thickness and cleats (US 1971)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least sheet thickness, pan width, number of cleats and the limits of slope and length for folded aluminium roofs, by the US specification for sheet metal work of 1971.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building",
+          "description": "residential for homes, other for all other buildings.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "residential",
+            "other"
+          ]
+        },
+        {
+          "name": "slope",
+          "description": "Slope of the roof as rise over run.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "s_r"
+        },
+        {
+          "name": "seam_spacing",
+          "description": "Distance of the standing seams, centre to centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "thickness",
+          "description": "Nominal thickness of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "run_length",
+          "description": "Straight length of roofing along the slope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "sheet_length",
+          "description": "Length of one sheet.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 3048.0,
+            "reason": "10 ft, the longest sheet the specification allows.",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "least_thickness",
+          "description": "Least nominal thickness.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "utilization",
+          "description": "Least thickness over chosen thickness; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "pan_width",
+          "description": "Width of the pan between the seams.",
+          "unit": "mm",
+          "symbol": "a_p",
+          "symbol_latex": "a_p"
+        },
+        {
+          "name": "cleats_per_seam",
+          "description": "Cleats along one seam.",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "sheets_per_run",
+          "description": "Sheets along the slope, without laps.",
+          "unit": "1",
+          "symbol": "n_s",
+          "symbol_latex": "n_s"
+        },
+        {
+          "name": "sliding_cleats",
+          "description": "1 if sliding cleats are needed.",
+          "unit": "1",
+          "symbol": "k_s",
+          "symbol_latex": "k_{s}"
+        },
+        {
+          "name": "sealed_cross_seams",
+          "description": "1 if the cross seams need a locking strip or sealant.",
+          "unit": "1",
+          "symbol": "k_d",
+          "symbol_latex": "k_{d}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "t_min = 0.024 in up to a = 20 in, 0.032 in up to 26 in; at least 0.032 in if not residential",
+          "latex": "t_{min} = 0.6096 \\text{ mm } (a \\le 508 \\text{ mm}), \\; 0.8128 \\text{ mm } (a \\le 660.4 \\text{ mm, or not residential})"
+        },
+        {
+          "text": "a_p = a − 1/8 in",
+          "latex": "a_p = a - 3.175 \\text{ mm}"
+        },
+        {
+          "text": "n_c = L/(12 in) rounded up, plus 1",
+          "latex": "n_c = \\left\\lceil \\frac{L}{304.8} \\right\\rceil + 1"
+        },
+        {
+          "text": "n_s = L/L_s rounded up, L_s ≤ 10 ft",
+          "latex": "n_s = \\left\\lceil \\frac{L}{L_s} \\right\\rceil, \\quad L_s \\le 3048 \\text{ mm}"
+        },
+        {
+          "text": "s_r ≥ 3/12; below 6/12 the cross seams get a locking strip or sealant",
+          "latex": "s_r \\ge \\frac{3}{12}, \\quad \\text{sealed cross seams for } s_r < \\frac{6}{12}"
+        },
+        {
+          "text": "L ≤ 30 ft with fixed cleats",
+          "latex": "L \\le 9144 \\text{ mm with fixed cleats}"
+        }
+      ],
+      "assumptions": [
+        "The sheet is alloy 3003-H14 or one of the listed alternatives, laid on a wood deck or nailers.",
+        "Cleats are at least 2 in wide and of the same sheet."
+      ],
+      "limitations": [
+        "This is an old edition from 1971, for reference only.",
+        "Wind uplift is not checked. In windy places the cleats need a calculation or tests.",
+        "For the movement by heat see mechanical/A-9010."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Specifications for Aluminum Sheet Metal Work in Building Construction (Aluminum Construction Manual, section 5), second edition, 1971",
+          "license_status": "method_cited",
+          "publisher": "The Aluminum Association",
+          "section": "2.1, 5.1 to 5.6 and table 1",
+          "note": "Rules for standing seam roofing. Method cited; text not reproduced. Read from the public copy at law.resource.org on 2026-12-24."
+        }
+      ],
+      "related": [
+        "mechanical/A-9010",
+        "mechanical/A-9008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-9009.yaml"
+      },
+      "name_zh": "美标铝板立边咬合屋面（1971 版）",
+      "keywords": [
+        "standing seam aluminium roof sheet thickness",
+        "aluminum roofing cleat spacing pan width",
+        "Aluminum Association sheet metal work in building construction 1971",
+        "铝板 立边咬合 屋面 板厚",
+        "美标 铝屋面 固定件间距 1971",
+        "aluminium standing seam roofing cleat pan",
+        "铝板立边咬合屋面"
+      ],
+      "group": "aluminium-panels",
+      "slug": "a-9009-aa-seam-roof",
+      "guidance": "Use this for folded aluminium roofs on a wood deck. Narrow pans allow thinner sheet, and long runs need cleats that let the roof slide when it gets warm.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9009-V1"
     },
     {
       "id": "mechanical/A-9010",
@@ -62958,6 +65056,402 @@
         }
       ],
       "featured_case": "A-9105-V1"
+    },
+    {
+      "id": "mechanical/A-9106",
+      "name": "Aluminium sheeting as a wind bracing diaphragm (EN 1999-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear flow, edge force and fastener check for aluminium roof or wall sheeting that braces a building, by the stressed skin rules of Eurocode 9 part 1-4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Length of the diaphragm between the frames or gables that hold it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the diaphragm in the direction of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "load",
+          "description": "Even design load in the plane of the sheeting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_Ed",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q_{Ed}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force at the gable, if no even load is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_in",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{in}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Design thickness of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "seam_resistance",
+          "description": "Design shear resistance of one seam fastener (A-9107).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "seam_spacing",
+          "description": "Distance of the seam fasteners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{s}"
+        },
+        {
+          "name": "edge_resistance",
+          "description": "Design shear resistance of one fastener between sheet and edge member, along the corrugations.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "edge_spacing",
+          "description": "Distance of these fasteners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_c"
+        },
+        {
+          "name": "purlin_flow",
+          "description": "Shear flow at which the fasteners on the purlins fail under shear and wind uplift together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_p",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{p}"
+        },
+        {
+          "name": "other_flow",
+          "description": "Shear flow at which any other part fails, such as sheet buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_o",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "v_{o}"
+        },
+        {
+          "name": "opening_share",
+          "description": "Area of small openings over the area of the diaphragm.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No openings.",
+            "unit": "1"
+          },
+          "symbol_latex": "r_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_flow",
+          "description": "Shear force per length of the gable.",
+          "unit": "kN/m",
+          "symbol": "v_Ed",
+          "symbol_latex": "v_{Ed}"
+        },
+        {
+          "name": "diaphragm_flow",
+          "description": "Resistance of the diaphragm by its fasteners.",
+          "unit": "kN/m",
+          "symbol": "v_Rd",
+          "symbol_latex": "v_{Rd}"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "shear_force",
+          "description": "Shear force at the gable.",
+          "unit": "kN",
+          "symbol": "V_Ed",
+          "symbol_latex": "V_{Ed}"
+        },
+        {
+          "name": "edge_force",
+          "description": "Force in the members along the edges.",
+          "unit": "kN",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress in the sheet.",
+          "unit": "MPa",
+          "symbol": "τ_Ed",
+          "symbol_latex": "\\tau_{Ed}"
+        },
+        {
+          "name": "stress_limit",
+          "description": "Limit of this stress.",
+          "unit": "MPa",
+          "symbol": "τ_lim",
+          "symbol_latex": "\\tau_{lim}"
+        },
+        {
+          "name": "seam_flow",
+          "description": "Resistance of the seams.",
+          "unit": "kN/m",
+          "symbol": "v_s",
+          "symbol_latex": "v_{s}"
+        },
+        {
+          "name": "edge_flow",
+          "description": "Resistance of the fasteners at the edge.",
+          "unit": "kN/m",
+          "symbol": "v_c",
+          "symbol_latex": "v_{c}"
+        },
+        {
+          "name": "purlin_margin",
+          "description": "Reserve of the purlin fasteners over the required reserve; at least 1.",
+          "unit": "1",
+          "symbol": "r_p",
+          "symbol_latex": "r_{p}"
+        },
+        {
+          "name": "other_margin",
+          "description": "Reserve of the other parts over the required reserve; at least 1.",
+          "unit": "1",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_Ed = q_Ed·L/2, v_Ed = V_Ed/b, F_e = q_Ed·L²/(8·b)",
+          "latex": "V_{Ed} = \\frac{q_{Ed} L}{2}, \\quad v_{Ed} = \\frac{V_{Ed}}{b}, \\quad F_e = \\frac{q_{Ed} L^2}{8 b}"
+        },
+        {
+          "text": "τ_Ed = v_Ed/t ≤ τ_lim = 0.25·f_o/γ_M1",
+          "latex": "\\tau_{Ed} = \\frac{v_{Ed}}{t} \\le \\tau_{lim} = \\frac{0.25 f_o}{\\gamma_{M1}}"
+        },
+        {
+          "text": "v_s = F_s/s_s with s_s ≤ 500 mm, v_c = F_c/s_c",
+          "latex": "v_s = \\frac{F_s}{s_s}, \\quad s_s \\le 500 \\text{ mm}, \\quad v_c = \\frac{F_c}{s_c}"
+        },
+        {
+          "text": "v_Rd = min(v_s, v_c)",
+          "latex": "v_{Rd} = \\min(v_s, v_c)"
+        },
+        {
+          "text": "r_p = v_p/(1.4·v_Rd) ≥ 1, r_m = v_o/(1.25·v_Rd) ≥ 1",
+          "latex": "r_p = \\frac{v_p}{1.4 v_{Rd}} \\ge 1, \\quad r_m = \\frac{v_o}{1.25 v_{Rd}} \\ge 1"
+        },
+        {
+          "text": "openings: up to 3 % free, up to 15 % with a detailed calculation",
+          "latex": "r_o \\le 0.03, \\; \\text{ or } 0.15 \\text{ with a detailed calculation}"
+        },
+        {
+          "text": "U = max(v_Ed/v_Rd, τ_Ed/τ_lim)",
+          "latex": "U = \\max \\left( \\frac{v_{Ed}}{v_{Rd}}, \\frac{\\tau_{Ed}}{\\tau_{lim}} \\right)"
+        }
+      ],
+      "assumptions": [
+        "The diaphragm acts as a deep beam between two stiff gables. Edge members take the bending and the sheet takes the shear.",
+        "Both ends of the sheets are fastened through the troughs with screws, welds, bolts or rivets that cannot work loose."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-4:2007 with amendment A1:2011. A second generation of the Eurocodes exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "Use the sheeting this way only for wind, snow and small short loads, in low buildings or in roofs and walls. It must not be removed later without a check.",
+        "The flexibility of the diaphragm is not calculated.",
+        "Bending of the sheeting under its normal load is checked first, for example with mechanical/A-9102."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-4:2007+A1:2011, Eurocode 9: Design of aluminium structures, cold-formed structural sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.1 to 6.3.4",
+          "note": "Conditions and limits of stressed skin design. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9102",
+        "mechanical/A-9107",
+        "mechanical/A-9105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/A-9106.yaml"
+      },
+      "name_zh": "铝合金压型板受力蒙皮（EN 1999-1-4）",
+      "keywords": [
+        "stressed skin diaphragm aluminium sheeting",
+        "aluminum roof sheeting shear diaphragm bracing",
+        "EN 1999-1-4 6.3 stressed skin design",
+        "铝压型板 蒙皮效应 抗剪",
+        "EN 1999-1-4 蒙皮作用 屋面板 支撑",
+        "aluminium stressed skin diaphragm trapezoidal sheeting",
+        "铝合金压型板受力蒙皮"
+      ],
+      "group": "aluminium-panels",
+      "slug": "a-9106-en-sheeting-diaphragm",
+      "guidance": "Use this when the roof sheeting holds the building against wind instead of bracing. The fasteners nearly always decide, so choose their spacing with care.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9106-V1"
     },
     {
       "id": "mechanical/A-9107",
@@ -65158,6 +67652,1138 @@
         }
       ],
       "featured_case": "A-9203-V4"
+    },
+    {
+      "id": "mechanical/A-9204",
+      "name": "External pressure on aluminium tank walls with steps in thickness (EN 1999-1-5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling of an aluminium cylinder whose wall gets thicker in steps from top to bottom, under even external pressure, by Eurocode 9 part 1-5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "courses",
+          "description": "Courses of the wall from the top down.",
+          "kind": "table",
+          "required": true,
+          "symbol": "j",
+          "row_fields": [
+            {
+              "name": "course_height",
+              "description": "Height of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "l_j",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "l_{j}"
+            },
+            {
+              "name": "course_thickness",
+              "description": "Thickness of the course.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "t_j",
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              },
+              "symbol_latex": "t_{j}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20,
+          "symbol_latex": "j"
+        },
+        {
+          "name": "radius",
+          "description": "Mean radius of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "length_factor",
+          "description": "Factor κ of figure A.6 for the ratios l_a/L, t_b/t_a and t_c/t_a. Run once without it to get these ratios.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "κ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "tolerance_class",
+          "description": "Tolerance class of the shell to EN 1090-3; 4 is the most exact.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "external_pressure",
+          "description": "Even design pressure from outside, or suction inside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_Ed",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Resistance only.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{Ed}"
+        },
+        {
+          "name": "lap_joints",
+          "description": "yes for a wall with lap joints.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Butt joints."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_resistance",
+          "description": "Even external pressure the wall can resist.",
+          "unit": "kPa",
+          "symbol": "q_Rd",
+          "symbol_latex": "q_{Rd}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over resistance; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "governing_course",
+          "description": "Course that governs, counted from the top.",
+          "unit": "1",
+          "symbol": "j_g",
+          "symbol_latex": "j_{g}"
+        },
+        {
+          "name": "length_share",
+          "description": "Length of the top part over the height, for figure A.6.",
+          "unit": "1",
+          "symbol": "r_a",
+          "symbol_latex": "r_a"
+        },
+        {
+          "name": "thickness_middle_ratio",
+          "description": "Mean thickness of the middle part over the top part.",
+          "unit": "1",
+          "symbol": "r_b",
+          "symbol_latex": "r_{b}"
+        },
+        {
+          "name": "thickness_bottom_ratio",
+          "description": "Mean thickness of the bottom part over the top part.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_c"
+        },
+        {
+          "name": "effective_length",
+          "description": "Length of the equivalent cylinder.",
+          "unit": "mm",
+          "symbol": "l_eff",
+          "symbol_latex": "l_{eff}"
+        },
+        {
+          "name": "resistance",
+          "description": "Design resistance stress of the governing course.",
+          "unit": "MPa",
+          "symbol": "σ_θ,Rd",
+          "symbol_latex": "\\sigma_{\\theta,Rd}"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Critical stress of the governing course.",
+          "unit": "MPa",
+          "symbol": "σ_θ,cr",
+          "symbol_latex": "\\sigma_{\\theta,cr}"
+        },
+        {
+          "name": "length_top",
+          "description": "Length of the top part.",
+          "unit": "mm",
+          "symbol": "l_a",
+          "symbol_latex": "l_a"
+        },
+        {
+          "name": "length_middle",
+          "description": "Length of the middle part.",
+          "unit": "mm",
+          "symbol": "l_b",
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "length_bottom",
+          "description": "Length of the bottom part.",
+          "unit": "mm",
+          "symbol": "l_c",
+          "symbol_latex": "l_{c}"
+        },
+        {
+          "name": "thickness_top",
+          "description": "Mean thickness of the top part.",
+          "unit": "mm",
+          "symbol": "t_a",
+          "symbol_latex": "t_a"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_factor_used",
+          "description": "Factor κ used.",
+          "unit": "1",
+          "symbol": "κ_u",
+          "symbol_latex": "\\kappa_u"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_a: from the top to the first course with t > 1.5·t_min, at most L/2",
+          "latex": "l_a: \\text{ courses with } t \\le 1.5 t_{min}, \\quad l_a \\le \\frac{L}{2}"
+        },
+        {
+          "text": "l_a ≤ L/3: l_b = l_a, l_c = L − 2·l_a; otherwise l_b = l_c = 0.5·(L − l_a)",
+          "latex": "l_a \\le \\frac{L}{3}: \\; l_b = l_a, \\; l_c = L - 2 l_a; \\quad \\text{else } l_b = l_c = \\frac{L - l_a}{2}"
+        },
+        {
+          "text": "t_a, t_b, t_c = Σ(l_j·t_j)/l over each part",
+          "latex": "t_a = \\frac{1}{l_a} \\sum l_j t_j, \\quad t_b, \\; t_c \\text{ likewise}"
+        },
+        {
+          "text": "l_eff = l_a/κ; without a value κ = l_a/L",
+          "latex": "l_{eff} = \\frac{l_a}{\\kappa}, \\quad \\kappa = \\frac{l_a}{L} \\text{ without a value}"
+        },
+        {
+          "text": "σ_θ,cr,eff = 0.92·E·t_a/(ω·r), ω = l_eff/√(r·t_a), or the formula for long shells",
+          "latex": "\\sigma_{\\theta,cr,eff} = 0.92 E \\frac{t_a}{\\omega r}, \\quad \\omega = \\frac{l_{eff}}{\\sqrt{r t_a}}"
+        },
+        {
+          "text": "σ_θ,cr,j = σ_θ,cr,eff·t_a/t_j; long courses also by their own length",
+          "latex": "\\sigma_{\\theta,cr,j} = \\sigma_{\\theta,cr,eff} \\frac{t_a}{t_j}"
+        },
+        {
+          "text": "q_Rd = min(α_θ·χ_θ·f_o/γ_M1·t_j/r), times 0.90 with lap joints",
+          "latex": "q_{Rd} = \\min_j \\left( \\alpha_\\theta \\chi_\\theta \\frac{f_o}{\\gamma_{M1}} \\frac{t_j}{r} \\right), \\; \\times 0.90 \\text{ with lap joints}"
+        }
+      ],
+      "assumptions": [
+        "Both ends stay round, and the pressure is even over the height.",
+        "Offsets between courses are at most 0.5·(t_max − t_min) and 0.5·t_min.",
+        "Without κ the whole wall is taken as thick as its top part, which is on the safe side."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-5:2007. A second generation of the Eurocodes exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The factor κ must be read from figure A.6 of the code; the figure is not reproduced here.",
+        "Uneven wind pressure can be entered as its largest value, on the safe side.",
+        "Welds that soften the wall are not covered. See mechanical/A-9202 for them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-5:2007, Eurocode 9: Design of aluminium structures, shell structures",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A.2, A.3.3, tables A.7 and A.8, (A.30) to (A.42)",
+          "note": "Cylinders with steps in wall thickness. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9202",
+        "mechanical/A-9201",
+        "mechanical/A-9206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-9204.yaml"
+      },
+      "name_zh": "变壁厚铝合金圆柱壳外压屈曲（EN 1999-1-5）",
+      "keywords": [
+        "stepped wall thickness aluminium cylinder buckling",
+        "aluminum tank shell courses external pressure",
+        "EN 1999-1-5 A.2 equivalent three section cylinder",
+        "铝罐壁 变壁厚 外压 稳定",
+        "EN 1999-1-5 阶梯壁厚 圆柱壳 等效长度",
+        "aluminium cylinder stepwise variable wall external pressure buckling",
+        "变壁厚铝合金圆柱壳外压屈曲"
+      ],
+      "group": "aluminium-shells",
+      "slug": "a-9204-en-stepped-shell",
+      "guidance": "Use this for silos and tanks whose wall gets thicker towards the bottom. Wind on an empty tank is the usual case, and the thin top courses decide.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9204-V1"
+    },
+    {
+      "id": "mechanical/A-9206",
+      "name": "Buckling of conical aluminium shells (EN 1999-1-5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Resistance of a truncated aluminium cone to axial force, external pressure and torsion by the equivalent cylinders of Eurocode 9 part 1-5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "small_radius",
+          "description": "Radius of the middle of the wall at the small end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_1"
+        },
+        {
+          "name": "large_radius",
+          "description": "Radius of the middle of the wall at the large end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_2"
+        },
+        {
+          "name": "half_angle",
+          "description": "Angle between the axis and the wall, up to 65°.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 65.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "ends",
+          "description": "Support of both ends, held round: bc1 also held along the wall, bc2 free to move along it.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "bc1_bc1",
+            "bc2_bc2"
+          ],
+          "default": {
+            "value": "bc2_bc2",
+            "reason": "The weaker of the two cases."
+          }
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "tolerance_class",
+          "description": "Tolerance class of the shell to EN 1090-3; 4 is the most exact.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression along the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ed}"
+        },
+        {
+          "name": "external_pressure",
+          "description": "Even design pressure from outside, or suction inside.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_Ed",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Resistance only.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "q_{Ed}"
+        },
+        {
+          "name": "torsion",
+          "description": "Design torque about the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "None.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_resistance",
+          "description": "Largest axial force on its own.",
+          "unit": "kN",
+          "symbol": "N_Rd",
+          "symbol_latex": "N_{Rd}"
+        },
+        {
+          "name": "pressure_resistance",
+          "description": "Largest even external pressure on its own.",
+          "unit": "kPa",
+          "symbol": "q_Rd",
+          "symbol_latex": "q_{Rd}"
+        },
+        {
+          "name": "torsion_resistance",
+          "description": "Largest torque on its own.",
+          "unit": "kN*m",
+          "symbol": "T_Rd",
+          "symbol_latex": "T_{Rd}"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest utilization; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "interaction",
+          "description": "Sum for the loads acting together.",
+          "unit": "1",
+          "symbol": "U_i",
+          "symbol_latex": "U_{i}"
+        },
+        {
+          "name": "axial_strength",
+          "description": "Design strength along the wall at the governing end.",
+          "unit": "MPa",
+          "symbol": "σ_x,Rd",
+          "symbol_latex": "\\sigma_{x,Rd}"
+        },
+        {
+          "name": "hoop_strength",
+          "description": "Design strength around the cone.",
+          "unit": "MPa",
+          "symbol": "σ_θ,Rd",
+          "symbol_latex": "\\sigma_{\\theta,Rd}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength.",
+          "unit": "MPa",
+          "symbol": "τ_Rd",
+          "symbol_latex": "\\tau_{Rd}"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Stress along the wall at the governing end.",
+          "unit": "MPa",
+          "symbol": "σ_x,Ed",
+          "symbol_latex": "\\sigma_{x,Ed}"
+        },
+        {
+          "name": "slant_length",
+          "description": "Length along the wall.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_length",
+          "description": "Length of the equivalent cylinder for pressure.",
+          "unit": "mm",
+          "symbol": "l_e",
+          "symbol_latex": "l_e"
+        },
+        {
+          "name": "equivalent_radius",
+          "description": "Radius of the equivalent cylinder for pressure.",
+          "unit": "mm",
+          "symbol": "r_e",
+          "symbol_latex": "r_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L = (r_2 − r_1)/sin β",
+          "latex": "L = \\frac{r_2 - r_1}{\\sin \\beta}"
+        },
+        {
+          "text": "axial force: l_e = L, r_e = r/cos β at both ends; N_Rd = min(2·π·r·t·cos β·σ_x,Rd)",
+          "latex": "N_{Rd} = \\min_{r = r_1, r_2} \\left( 2 \\pi r t \\cos \\beta \\, \\sigma_{x,Rd} \\right), \\quad l_e = L, \\; r_e = \\frac{r}{\\cos \\beta}"
+        },
+        {
+          "text": "pressure, short: l_e = L, r_e = (0.55·r_1 + 0.45·r_2)/cos β",
+          "latex": "\\text{pressure, short: } l_e = L, \\quad r_e = \\frac{0.55 r_1 + 0.45 r_2}{\\cos \\beta}"
+        },
+        {
+          "text": "pressure, long: l_e = r_2·(0.53 + 0.125·β)/sin β < L, r_e = 0.71·r_2·(1 − 0.1·β)/cos β",
+          "latex": "\\text{long: } l_e = r_2 \\frac{0.53 + 0.125 \\beta}{\\sin \\beta} < L, \\quad r_e = 0.71 r_2 \\frac{1 - 0.1 \\beta}{\\cos \\beta}"
+        },
+        {
+          "text": "q_Rd = σ_θ,Rd·t/r_e",
+          "latex": "q_{Rd} = \\sigma_{\\theta,Rd} \\frac{t}{r_e}"
+        },
+        {
+          "text": "torsion: l_e = L, r_e = r_1·cos β·(1 − ρ^2.5)^0.4, ρ = L·sin β/r_2",
+          "latex": "\\text{torsion: } r_e = r_1 \\cos \\beta (1 - \\rho^{2.5})^{0.4}, \\quad \\rho = \\frac{L \\sin \\beta}{r_2}"
+        },
+        {
+          "text": "T_Rd = τ_Rd·2·π·(r_e·cos β)²·t",
+          "latex": "T_{Rd} = 2 \\pi \\tau_{Rd} (r_e \\cos \\beta)^2 t"
+        },
+        {
+          "text": "U_i = Σ u^(1.25 + 0.75·χ) − (χ_x·χ_θ)²·u_x·u_θ; σ_Rd = α·χ·f_o/γ_M1 as for cylinders",
+          "latex": "U_i = \\sum u^{1.25 + 0.75 \\chi} - (\\chi_x \\chi_\\theta)^2 u_x u_\\theta, \\quad \\sigma_{Rd} = \\alpha \\chi \\frac{f_o}{\\gamma_{M1}}"
+        }
+      ],
+      "assumptions": [
+        "The cone has the same thickness everywhere and is cut off at both ends, which stay round.",
+        "The largest utilizations are combined even if they occur at different places, on the safe side."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-5:2007. A second generation of the Eurocodes exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "The force from the external pressure on an end cover is not added. Include it in the axial force.",
+        "Shear from a sideways load needs its own check.",
+        "A cone with a free edge is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-5:2007, Eurocode 9: Design of aluminium structures, shell structures",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A.4, table A.12, (A.43) and 6.2.3.3",
+          "note": "Equivalent cylinders for unstiffened cones. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9201",
+        "mechanical/A-9202",
+        "mechanical/A-9203",
+        "mechanical/A-9208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/A-9206.yaml"
+      },
+      "name_zh": "铝合金锥壳屈曲（EN 1999-1-5）",
+      "keywords": [
+        "conical shell buckling aluminium Eurocode 9",
+        "aluminum cone hopper roof external pressure buckling",
+        "equivalent cylinder truncated cone EN 1999-1-5 A.4",
+        "铝锥壳 屈曲 等效圆柱",
+        "EN 1999-1-5 圆锥壳 外压 轴压 扭转",
+        "aluminium cone hopper shell buckling",
+        "铝合金锥壳屈曲"
+      ],
+      "group": "aluminium-shells",
+      "slug": "a-9206-en-conical-shell",
+      "guidance": "Use this for hoppers, cone roofs and transition pieces. Each load is compared with a cylinder that buckles at the same stress, then the loads are combined.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9206-V1"
+    },
+    {
+      "id": "mechanical/A-9208",
+      "name": "Dished and conical ends of aluminium vessels, buckling (EN 1999-1-5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Pressure that a dished or conical aluminium vessel end can resist from outside or inside before it buckles or yields at the knuckle, by Eurocode 9 part 1-5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "dished: part of a sphere with a knuckle; conical: a cone with or without a knuckle.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "dished",
+            "conical"
+          ]
+        },
+        {
+          "name": "side",
+          "description": "Side on which the pressure acts.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "external",
+            "internal"
+          ]
+        },
+        {
+          "name": "radius",
+          "description": "Mean radius of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{T}"
+        },
+        {
+          "name": "cylinder_thickness",
+          "description": "Thickness of the cylinder next to the end.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_C",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{C}"
+        },
+        {
+          "name": "knuckle_radius",
+          "description": "Radius of the knuckle; 0 for a sharp corner.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{T}"
+        },
+        {
+          "name": "dish_radius",
+          "description": "Dished end: radius of the sphere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{S}"
+        },
+        {
+          "name": "half_angle",
+          "description": "Conical end: angle between the axis and the wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "knuckle_factor",
+          "description": "Conical end with a knuckle under internal pressure: parameter η of figure B.3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 6.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "proof_strength",
+          "description": "0.2 % proof strength, characteristic value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{o}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor for yielding and buckling.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "Recommended value; a national annex may set another.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "buckling_class",
+          "description": "Buckling class of the alloy and temper, table 3.2: A for most alloys in temper T6, B for most others.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "tolerance_class",
+          "description": "Tolerance class of the shell to EN 1090-3; 4 is the most exact.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ]
+        },
+        {
+          "name": "pressure",
+          "description": "Design pressure on that side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_Ed",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Resistance only.",
+            "unit": "kPa"
+          },
+          "symbol_latex": "p_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_resistance",
+          "description": "Largest design pressure.",
+          "unit": "kPa",
+          "symbol": "p_Rd",
+          "symbol_latex": "p_{Rd}"
+        },
+        {
+          "name": "utilization",
+          "description": "Pressure over resistance; at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "critical_pressure",
+          "description": "Elastic critical pressure.",
+          "unit": "kPa",
+          "symbol": "p_cr",
+          "symbol_latex": "p_{cr}"
+        },
+        {
+          "name": "squash_pressure",
+          "description": "Pressure at which the end yields without buckling.",
+          "unit": "kPa",
+          "symbol": "p_Rk",
+          "symbol_latex": "p_{Rk}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the end.",
+          "unit": "1",
+          "symbol": "λ_θ",
+          "symbol_latex": "\\lambda_{\\theta}"
+        },
+        {
+          "name": "imperfection_factor",
+          "description": "Factor for dents.",
+          "unit": "1",
+          "symbol": "α_θ",
+          "symbol_latex": "\\alpha_{\\theta}"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Buckling factor of the perfect shell.",
+          "unit": "1",
+          "symbol": "χ_θ",
+          "symbol_latex": "\\chi_{\\theta}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "edge_cosine",
+          "description": "Cosine of the wall angle at the knuckle.",
+          "unit": "1",
+          "symbol": "c_α",
+          "symbol_latex": "c_{\\alpha}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_Rd = α_θ·χ_θ·p_Rk/γ_M1, λ_θ = √(p_Rk/p_cr)",
+          "latex": "p_{Rd} = \\alpha_\\theta \\chi_\\theta \\frac{p_{Rk}}{\\gamma_{M1}}, \\quad \\lambda_\\theta = \\sqrt{\\frac{p_{Rk}}{p_{cr}}}"
+        },
+        {
+          "text": "outside, dished: p_cr = 1.21·(r_S/r)²·β^(0.7·√(r_S/r − 1))·E·(t_T/r_S)²",
+          "latex": "\\text{outside, dished: } p_{cr} = 1.21 \\left( \\frac{r_S}{r} \\right)^2 \\beta^{0.7 \\sqrt{r_S / r - 1}} E \\left( \\frac{t_T}{r_S} \\right)^2"
+        },
+        {
+          "text": "β = max(0.105·(t_C/r)^0.19, 0.088·(r_T/r)^0.23)",
+          "latex": "\\beta = \\max \\left[ 0.105 \\left( \\frac{t_C}{r} \\right)^{0.19}, 0.088 \\left( \\frac{r_T}{r} \\right)^{0.23} \\right]"
+        },
+        {
+          "text": "outside, conical: p_cr = 2.42/(1 − ν²)^0.75·E·sin α·cos^1.5 α·(t_T/r')^2.5",
+          "latex": "\\text{outside, conical: } p_{cr} = \\frac{2.42 E \\sin \\alpha \\cos^{1.5} \\alpha}{(1 - \\nu^2)^{0.75}} \\left( \\frac{t_T}{r'} \\right)^{2.5}"
+        },
+        {
+          "text": "r' = r − r_T·(1 − cos α) + √(r_T·t_T)·sin α ≤ r",
+          "latex": "r' = r - r_T (1 - \\cos \\alpha) + \\sqrt{r_T t_T} \\sin \\alpha \\le r"
+        },
+        {
+          "text": "outside: p_Rk = f_o·(14.5 − 450·f_o/E)·(1 + 2·r_T/r + 7.13·(r_T/r)²)·cos α/(2·r/t_T)^1.5",
+          "latex": "\\text{outside: } p_{Rk} = f_o \\left( 14.5 - \\frac{450 f_o}{E} \\right) \\left( 1 + \\frac{2 r_T}{r} + \\frac{7.13 r_T^2}{r^2} \\right) \\frac{\\cos \\alpha}{(2 r / t_T)^{1.5}}"
+        },
+        {
+          "text": "inside, dished: p_cr = 100·E·(1.85·r_T/r + 0.68)·(t_T/r_S)^2.45",
+          "latex": "\\text{inside, dished: } p_{cr} = 100 E \\left( \\frac{1.85 r_T}{r} + 0.68 \\right) \\left( \\frac{t_T}{r_S} \\right)^{2.45}"
+        },
+        {
+          "text": "inside, conical: p_cr = 1000·E·k·(t_T/(2·r))³, k = 56300/α^2.5 − 0.71 or η·r_T/(2·r)",
+          "latex": "\\text{inside, conical: } p_{cr} = 1000 E k \\left( \\frac{t_T}{2 r} \\right)^3, \\; k = \\frac{56300}{\\alpha^{2.5}} - 0.71 \\text{ or } \\frac{\\eta r_T}{2 r}"
+        },
+        {
+          "text": "inside: p_Rk = f_o·(1.2 − 120·f_o/E)·(1 + 3.9·r_T/r + 67·(r_T/r)²)·cos α/(2·r/t_T)^1.25",
+          "latex": "\\text{inside: } p_{Rk} = f_o \\left( 1.2 - \\frac{120 f_o}{E} \\right) \\left( 1 + \\frac{3.9 r_T}{r} + \\frac{67 r_T^2}{r^2} \\right) \\frac{\\cos \\alpha}{(2 r / t_T)^{1.25}}"
+        },
+        {
+          "text": "dished: cos α = (r − r_T)/(r_S − r_T)",
+          "latex": "\\text{dished: } \\cos \\alpha = \\frac{r - r_T}{r_S - r_T}"
+        }
+      ],
+      "assumptions": [
+        "The pressure is even and acts at right angles to the wall.",
+        "The cylinder next to the end is at least as thick as the end.",
+        "For a dished end the angle at the knuckle follows from the geometry; the range of 45° to 75° is applied to cones only."
+      ],
+      "limitations": [
+        "Based on EN 1999-1-5:2007. A second generation of the Eurocodes exists, and national annexes may change the partial factors. Check which edition applies to your project.",
+        "For internal pressure the printed formula of the code has a minus sign (1.2 − 120·f_o/E) where its own figure B.4 fits a plus sign. The printed formula is used, which gives the lower resistance.",
+        "Leaks, fatigue and the strength of the centre of the end are separate checks.",
+        "A code for pressure vessels may ask for more."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1999-1-5:2007, Eurocode 9: Design of aluminium structures, shell structures",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex B, (B.1) to (B.17), tables B.1 to B.4",
+          "note": "Toriconical and torispherical ends. Method cited; text not reproduced. Read from page images of a public online copy on 2026-12-23."
+        }
+      ],
+      "related": [
+        "mechanical/A-9202",
+        "mechanical/A-9206",
+        "mechanical/A-9201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 5,
+          "published": 1,
+          "reject": 6
+        },
+        "file": "validation/mechanical/A-9208.yaml"
+      },
+      "name_zh": "铝合金碟形与锥形封头屈曲（EN 1999-1-5）",
+      "keywords": [
+        "torispherical head buckling aluminium",
+        "toriconical end aluminum tank internal pressure knuckle buckling",
+        "EN 1999-1-5 annex B vessel ends",
+        "铝制 碟形封头 外压 内压 失稳",
+        "EN 1999-1-5 附录 B 锥形封头 折边",
+        "aluminium torispherical conical end buckling annex B",
+        "铝合金碟形锥形封头屈曲"
+      ],
+      "group": "aluminium-shells",
+      "slug": "a-9208-en-vessel-head",
+      "guidance": "Use this for thin ends of tanks and tank vehicles. Pressure from inside can also make an end buckle, because its knuckle is pressed around the circumference.",
+      "updated": "2026-12-24T00:57:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
+            }
+          ]
+        }
+      ],
+      "featured_case": "A-9208-V1"
     },
     {
       "id": "mechanical/A-9209",
@@ -70549,8 +74175,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -71016,8 +74642,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -71773,8 +75399,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -72122,8 +75748,8 @@
           "references": [
             {
               "type": "pull_request",
-              "number": 560,
-              "url": "https://github.com/CalcBasis/calcbasis/pull/560"
+              "number": 554,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/554"
             }
           ]
         }
@@ -428493,7 +432119,7 @@
           "description": "Brace force from the stability of the frame.",
           "unit": "kN",
           "symbol": "F_br",
-          "symbol_latex": "F_{\\mathrm{br}}"
+          "symbol_latex": "F_{br}"
         },
         {
           "name": "brace_force",
