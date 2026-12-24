@@ -89857,6 +89857,403 @@
       ]
     },
     {
+      "id": "mechanical/L-5211",
+      "name": "Ground snow load, wind pressure and temperature by Canadian place (NBC 2025)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Climatic design data of 680 places in Canada from Table C-2 of the National Building Code 2025: ground snow and rain load, hourly wind pressure, winter wind and temperature for drifts, design temperatures and rain.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "place",
+          "description": "Place and province as in Table C-2, without accents, for example Toronto (City Hall), ON or Montreal (City Hall), QC.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "100 Mile House, BC",
+            "Abbotsford, BC",
+            "Agassiz, BC",
+            "Alberni, BC",
+            "Ashcroft, BC",
+            "Bamfield, BC",
+            "Beatton River, BC",
+            "Bella Bella, BC",
+            "Bella Coola, BC",
+            "Burnaby (Simon Fraser Univ.), BC",
+            "Burns Lake, BC",
+            "Cache Creek, BC"
+          ],
+          "choices_total": 680,
+          "choices_note": "The first 12 of 680 choices. Pass the name you need: when it is not in the list, the error gives the closest names."
+        },
+        {
+          "name": "wind_return_period",
+          "description": "Return period in years for one more wind pressure, less than 50.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1",
+            "reason": "the formula of Appendix C is for return periods below 50 years"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "snow_load",
+          "description": "Ground snow load, 1 in 1000 years, for strength.",
+          "unit": "kPa",
+          "symbol": "S_s",
+          "symbol_latex": "S_s"
+        },
+        {
+          "name": "rain_load",
+          "description": "Rain load that goes with it.",
+          "unit": "kPa",
+          "symbol": "S_r",
+          "symbol_latex": "S_r"
+        },
+        {
+          "name": "wind_pressure",
+          "description": "Hourly wind velocity pressure, 1 in 500 years, for strength.",
+          "unit": "kPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "winter_temperature",
+          "description": "Average winter temperature, for snow drifts.",
+          "unit": "degC",
+          "symbol": "T_ws",
+          "symbol_latex": "T_{ws}"
+        },
+        {
+          "name": "winter_wind_speed",
+          "description": "Average winter wind speed, for snow drifts.",
+          "unit": "m/s",
+          "symbol": "V_ws",
+          "symbol_latex": "V_{ws}"
+        },
+        {
+          "name": "snow_load_50",
+          "description": "Ground snow load, 1 in 50 years.",
+          "unit": "kPa",
+          "symbol": "S_s50",
+          "symbol_latex": "S_{s,50}"
+        },
+        {
+          "name": "rain_load_50",
+          "description": "Rain load, 1 in 50 years.",
+          "unit": "kPa",
+          "symbol": "S_r50",
+          "symbol_latex": "S_{r,50}"
+        },
+        {
+          "name": "wind_pressure_10",
+          "description": "Wind pressure, 1 in 10 years.",
+          "unit": "kPa",
+          "symbol": "q_10",
+          "symbol_latex": "q_{10}"
+        },
+        {
+          "name": "wind_pressure_50",
+          "description": "Wind pressure, 1 in 50 years.",
+          "unit": "kPa",
+          "symbol": "q_50",
+          "symbol_latex": "q_{50}"
+        },
+        {
+          "name": "wind_pressure_period",
+          "description": "Wind pressure for the return period given.",
+          "unit": "kPa",
+          "symbol": "q_n",
+          "symbol_latex": "q_n"
+        },
+        {
+          "name": "january_temperature",
+          "description": "January design temperature, 2.5 %.",
+          "unit": "degC",
+          "symbol": "T_J2.5",
+          "symbol_latex": "T_{J,2.5}"
+        },
+        {
+          "name": "january_temperature_1",
+          "description": "January design temperature, 1 %.",
+          "unit": "degC",
+          "symbol": "T_J1",
+          "symbol_latex": "T_{J,1}"
+        },
+        {
+          "name": "july_dry_temperature",
+          "description": "July dry bulb, 2.5 %, future climate.",
+          "unit": "degC",
+          "symbol": "T_dry",
+          "symbol_latex": "T_{\\text{dry}}"
+        },
+        {
+          "name": "july_wet_temperature",
+          "description": "July wet bulb, 2.5 %, future climate.",
+          "unit": "degC",
+          "symbol": "T_wet",
+          "symbol_latex": "T_{\\text{wet}}"
+        },
+        {
+          "name": "rain_15min",
+          "description": "Rain in 15 minutes, 1 in 10 years.",
+          "unit": "mm",
+          "symbol": "R_15",
+          "symbol_latex": "R_{15}"
+        },
+        {
+          "name": "rain_day",
+          "description": "Rain in one day, 1 in 50 years.",
+          "unit": "mm",
+          "symbol": "R_24",
+          "symbol_latex": "R_{24}"
+        },
+        {
+          "name": "driving_rain_pressure",
+          "description": "Driving rain wind pressure, 1 in 5 years.",
+          "unit": "Pa",
+          "symbol": "p_DR",
+          "symbol_latex": "p_{\\text{DR}}"
+        },
+        {
+          "name": "elevation",
+          "description": "Elevation of the place.",
+          "unit": "m",
+          "symbol": "z",
+          "symbol_latex": "z"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "wind_speed_50",
+          "description": "Hourly wind speed, 1 in 50 years.",
+          "unit": "m/s",
+          "symbol": "V_50",
+          "symbol_latex": "V_{50}"
+        },
+        {
+          "name": "wind_speed_500",
+          "description": "Hourly wind speed, 1 in 500 years.",
+          "unit": "m/s",
+          "symbol": "V_500",
+          "symbol_latex": "V_{500}"
+        },
+        {
+          "name": "wind_speed_period",
+          "description": "Hourly wind speed for the return period given.",
+          "unit": "m/s",
+          "symbol": "V_n",
+          "symbol_latex": "V_n"
+        },
+        {
+          "name": "july_dry_observed",
+          "description": "July dry bulb, 2.5 %, observed.",
+          "unit": "degC",
+          "symbol": "T_dry,o",
+          "symbol_latex": "T_{\\text{dry},o}"
+        },
+        {
+          "name": "july_wet_observed",
+          "description": "July wet bulb, 2.5 %, observed.",
+          "unit": "degC",
+          "symbol": "T_wet,o",
+          "symbol_latex": "T_{\\text{wet},o}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "q = (1/2)·ρ·V², ρ = 1.2929 kg/m³",
+          "latex": "q = \\tfrac{1}{2} \\rho V^2, \\quad \\rho = 1.2929\\ \\text{kg/m}^3"
+        },
+        {
+          "text": "V_n = [V_50 + 0.4565·V_10 + (V_50 - V_10)/1.1339·ln(-0.0339 / ln(1 - 1/n))] / 1.4565",
+          "latex": "V_n = \\dfrac{1}{1.4565} \\left[ V_{50} + 0.4565 V_{10} + \\dfrac{V_{50} - V_{10}}{1.1339} \\ln \\dfrac{-0.0339}{\\ln(1 - 1/n)} \\right]"
+        }
+      ],
+      "assumptions": [
+        "The wind pressure is for a height of 10 m in flat open terrain, averaged over one hour.",
+        "The values hold for the 2025 edition, where loads for strength use 1 in 500 years for wind and 1 in 1000 for snow."
+      ],
+      "limitations": [
+        "Provinces and cities can have other values in their own codes. Ask the local authority.",
+        "In the mountains the values hold for the populated valleys only, not for slopes and passes.",
+        "A place that is not in the table needs values from Environment and Climate Change Canada."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Building Code of Canada 2025, Volume 1, Division B",
+          "license_status": "method_cited",
+          "publisher": "National Research Council of Canada",
+          "section": "Appendix C, Table C-2 and Wind Effects; 1.1.3.1",
+          "note": "Table values and the return period formula. Read from the full text on Government of Canada Publications (publications.gc.ca)."
+        }
+      ],
+      "related": [
+        "mechanical/L-8303",
+        "mechanical/L-5201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "NBC 2025 Table C-2",
+        "NBCC climatic data",
+        "ground snow load by city Canada",
+        "hourly wind pressure by city Canada",
+        "Ss Sr q50 Toronto Montreal Vancouver Calgary",
+        "1/500 wind pressure",
+        "1/1000 snow load",
+        "Canadian design temperature January July",
+        "加拿大城市雪压风压",
+        "加拿大气候设计数据",
+        "多伦多 温哥华 蒙特利尔 雪荷载 风压"
+      ],
+      "group": "load-india",
+      "slug": "l-5211-nbc-canada-climatic-data",
+      "guidance": "Use this for the ground snow load, the wind pressure and the design temperatures of a place in Canada. The values go into the snow load of mechanical/L-5207 and the wind load of mechanical/L-4301. Check with the local authority whether the province has other values. It is part of the hosted service.",
+      "updated": "2026-12-23T20:57:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "46957f129b8e011f",
+      "featured_case": "L-5211-H1",
+      "featured_cases": [
+        {
+          "id": "L-5211-H1",
+          "title": "Cranbrook, British Columbia",
+          "kind": "hand_calculation",
+          "source": "NBC 2025 Appendix C, Table C-2, row of the place, all 24 columns",
+          "inputs": {
+            "place": "Cranbrook, BC"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "elevation": {
+                "value": 910.0,
+                "unit": "m",
+                "rel_tol": 1e-06
+              },
+              "january_temperature": {
+                "value": -26.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "january_temperature_1": {
+                "value": -28.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_dry_observed": {
+                "value": 32.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_wet_observed": {
+                "value": 18.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_dry_temperature": {
+                "value": 37.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "july_wet_temperature": {
+                "value": 22.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "rain_15min": {
+                "value": 15.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "rain_day": {
+                "value": 75.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "driving_rain_pressure": {
+                "value": 120.0,
+                "unit": "Pa",
+                "rel_tol": 1e-06
+              },
+              "snow_load_50": {
+                "value": 3.0,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "rain_load_50": {
+                "value": 0.2,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "snow_load": {
+                "value": 4.4,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "rain_load": {
+                "value": 0.3,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "wind_pressure_10": {
+                "value": 0.26,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "wind_pressure_50": {
+                "value": 0.35,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "wind_pressure": {
+                "value": 0.53,
+                "unit": "kPa",
+                "rel_tol": 1e-06
+              },
+              "winter_temperature": {
+                "value": -7.0,
+                "unit": "degC",
+                "rel_tol": 1e-06
+              },
+              "winter_wind_speed": {
+                "value": 1.6,
+                "unit": "m/s",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/L-6003",
       "name": "Site coefficients F_a and F_v with S_DS and S_D1 (ASCE 7-02)",
       "version": "1.0.0",
@@ -98543,6 +98940,1265 @@
               "rounded_height": {
                 "value": 30.0,
                 "unit": "m",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/L-8303",
+      "name": "Equivalent static earthquake forces (NBC Canada 2025)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Base shear, floor forces and overturning moments of a building in Canada by the equivalent static force procedure of the National Building Code 2025, with the Seismic Category, R_d and R_o, higher mode factor and height limits taken from the tables.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "system",
+          "description": "Seismic force resisting system of Table 4.1.8.9.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_ductile_moment_frame",
+            "steel_moderately_ductile_moment_frame",
+            "steel_limited_ductility_moment_frame",
+            "steel_moderately_ductile_truss_moment_frame",
+            "steel_moderately_ductile_tension_compression_brace",
+            "steel_moderately_ductile_tension_only_brace",
+            "steel_limited_ductility_tension_compression_brace",
+            "steel_limited_ductility_tension_only_brace",
+            "steel_ductile_buckling_restrained_brace",
+            "steel_ductile_eccentric_brace",
+            "steel_ductile_plate_wall",
+            "steel_moderately_ductile_plate_wall",
+            "steel_limited_ductility_plate_wall",
+            "steel_conventional_assembly",
+            "steel_conventional_other_occupancy",
+            "steel_other",
+            "concrete_ductile_moment_frame",
+            "concrete_moderately_ductile_moment_frame",
+            "concrete_ductile_coupled_wall",
+            "concrete_moderately_ductile_coupled_wall",
+            "concrete_ductile_partially_coupled_wall",
+            "concrete_moderately_ductile_partially_coupled_wall",
+            "concrete_ductile_shear_wall",
+            "concrete_moderately_ductile_shear_wall",
+            "concrete_conventional_moment_frame",
+            "concrete_conventional_shear_wall",
+            "concrete_two_way_slab_without_beams",
+            "tilt_up_moderately_ductile",
+            "tilt_up_limited_ductility",
+            "tilt_up_conventional",
+            "concrete_other",
+            "timber_nailed_shear_wall",
+            "timber_wood_and_gypsum_shear_wall",
+            "timber_moderately_ductile_clt_wall",
+            "timber_limited_ductility_clt_wall",
+            "timber_moderately_ductile_frame",
+            "timber_limited_ductility_frame",
+            "timber_other",
+            "masonry_ductile_shear_wall",
+            "masonry_moderately_ductile_shear_wall",
+            "masonry_conventional_shear_wall",
+            "masonry_conventional_moment_frame",
+            "masonry_unreinforced",
+            "masonry_other",
+            "cold_formed_wood_panel_shear_wall",
+            "cold_formed_wood_and_gypsum_shear_wall",
+            "cold_formed_limited_ductility_strap",
+            "cold_formed_conventional_strap",
+            "cold_formed_other"
+          ]
+        },
+        {
+          "name": "sa_02",
+          "description": "Spectral acceleration S_a(0.2, X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a02",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a,0.2}"
+        },
+        {
+          "name": "sa_05",
+          "description": "Spectral acceleration S_a(0.5, X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a05",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a,0.5}"
+        },
+        {
+          "name": "sa_10",
+          "description": "Spectral acceleration S_a(1.0, X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a10",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a,1.0}"
+        },
+        {
+          "name": "sa_20",
+          "description": "Spectral acceleration S_a(2.0, X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a20",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a,2.0}"
+        },
+        {
+          "name": "sa_50",
+          "description": "Spectral acceleration S_a(5.0, X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a50",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a,5.0}"
+        },
+        {
+          "name": "sa_100",
+          "description": "Spectral acceleration S_a(10.0, X) for the site designation X as a multiple of g, 2 % in 50 years, from the 2025 NBC Seismic Hazard Tool. It already includes the ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_a100",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_{a,10.0}"
+        },
+        {
+          "name": "floors",
+          "description": "Floors from the bottom to the roof.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "weight",
+              "description": "Seismic weight of the floor.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "W_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "W_i"
+            },
+            {
+              "name": "height",
+              "description": "Height of the floor above the base.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 80
+        },
+        {
+          "name": "importance_category",
+          "description": "Importance category of the building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "low",
+            "normal",
+            "high",
+            "post_disaster"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Most buildings."
+          }
+        },
+        {
+          "name": "structure_type",
+          "description": "Type for the period and the higher modes. Only needed where the system leaves it open.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel_moment_frame",
+            "concrete_moment_frame",
+            "other_moment_frame",
+            "braced_frame",
+            "wall",
+            "coupled_wall",
+            "other"
+          ]
+        },
+        {
+          "name": "interpolation",
+          "description": "Interpolation of the spectrum between the six periods; the code allows both. Linear gives the higher values.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "linear",
+            "log_log"
+          ],
+          "default": {
+            "value": "linear",
+            "reason": "Safe side."
+          }
+        },
+        {
+          "name": "ground",
+          "description": "Site designation X_F (site-specific evaluation) or any other. The upper limit of V does not hold for X_F.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "not_f",
+            "class_f"
+          ],
+          "default": {
+            "value": "not_f",
+            "reason": "Usual ground."
+          }
+        },
+        {
+          "name": "period",
+          "description": "Period from an analysis of the structure. It is limited as the code asks. Left out, the empirical one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_calc",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20.0,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{\\text{calc}}"
+        },
+        {
+          "name": "diaphragm_length",
+          "description": "Shortest diaphragm length between vertical elements, across the direction considered, for single-storey buildings with a steel deck or wood roof.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "floor",
+          "description": "Floor, counted from 1 at the bottom, whose force, shear and moment are wanted. Left out, the top floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Minimum lateral earthquake force at the base.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "base_moment",
+          "description": "Overturning moment at the base, with J.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_0"
+        },
+        {
+          "name": "seismic_coefficient",
+          "description": "Base shear over the weight.",
+          "unit": "1",
+          "symbol": "V/W",
+          "symbol_latex": "V/W"
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period used.",
+          "unit": "s",
+          "symbol": "T_a",
+          "symbol_latex": "T_a"
+        },
+        {
+          "name": "design_spectral_acceleration",
+          "description": "Design spectral acceleration as a multiple of g.",
+          "unit": "1",
+          "symbol": "S_Ta",
+          "symbol_latex": "S(T_a)"
+        },
+        {
+          "name": "higher_mode_factor",
+          "description": "Higher mode factor, as S(T_a)·M_v over S(T_a).",
+          "unit": "1",
+          "symbol": "M_v",
+          "symbol_latex": "M_v"
+        },
+        {
+          "name": "moment_reduction_factor",
+          "description": "Reduction factor of the base overturning moment.",
+          "unit": "1",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "top_force",
+          "description": "Part of the base shear concentrated at the top.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "floor_force",
+          "description": "Force at the chosen floor, with F_t at the top.",
+          "unit": "kN",
+          "symbol": "F_x",
+          "symbol_latex": "F_x"
+        },
+        {
+          "name": "floor_shear",
+          "description": "Shear in the storey below the chosen floor.",
+          "unit": "kN",
+          "symbol": "V_x",
+          "symbol_latex": "V_x"
+        },
+        {
+          "name": "floor_moment",
+          "description": "Overturning moment at the level of the chosen floor.",
+          "unit": "kN*m",
+          "symbol": "M_x",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "ductility_factor",
+          "description": "Ductility-related force modification factor.",
+          "unit": "1",
+          "symbol": "R_d",
+          "symbol_latex": "R_d"
+        },
+        {
+          "name": "overstrength_factor",
+          "description": "Overstrength-related force modification factor.",
+          "unit": "1",
+          "symbol": "R_o",
+          "symbol_latex": "R_o"
+        },
+        {
+          "name": "importance_factor",
+          "description": "Earthquake importance factor.",
+          "unit": "1",
+          "symbol": "I_E",
+          "symbol_latex": "I_E"
+        },
+        {
+          "name": "seismic_category",
+          "description": "Seismic Category, 1 to 4 for SC1 to SC4.",
+          "unit": "1",
+          "symbol": "SC",
+          "symbol_latex": "\\text{SC}"
+        },
+        {
+          "name": "short_period_index",
+          "description": "I_E·S(0.2), which sets the category.",
+          "unit": "1",
+          "symbol": "I_S02",
+          "symbol_latex": "I_E S(0.2)"
+        },
+        {
+          "name": "one_second_index",
+          "description": "I_E·S(1.0), which sets the category.",
+          "unit": "1",
+          "symbol": "I_S10",
+          "symbol_latex": "I_E S(1.0)"
+        },
+        {
+          "name": "height_limit",
+          "description": "Height limit of the system, absent where there is none.",
+          "unit": "m",
+          "symbol": "h_max",
+          "symbol_latex": "h_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "minimum_shear",
+          "description": "Least base shear of (2)(a) or (2)(b).",
+          "unit": "kN",
+          "symbol": "V_min",
+          "symbol_latex": "V_{\\min}"
+        },
+        {
+          "name": "maximum_shear",
+          "description": "Upper limit of (2)(c), used where R_d is 1.5 or more.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{\\max}"
+        },
+        {
+          "name": "empirical_period",
+          "description": "Empirical period of (3) or (4).",
+          "unit": "s",
+          "symbol": "T_emp",
+          "symbol_latex": "T_{\\text{emp}}"
+        },
+        {
+          "name": "total_weight",
+          "description": "Total seismic weight.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S(T) = S_a(T, X), interpolated between 0.2, 0.5, 1, 2, 5 and 10 s; T ≤ 0.2 s: the larger of the first two",
+          "latex": "S(T) = S_a(T, X), \\quad S(T \\le 0.2) = \\max(S_a(0.2, X),\\ S_a(0.5, X))"
+        },
+        {
+          "text": "V = S(T_a)·M_v·I_E·W/(R_d·R_o)",
+          "latex": "V = \\dfrac{S(T_a) \\, M_v \\, I_E \\, W}{R_d R_o}"
+        },
+        {
+          "text": "V ≥ S(4.0)·M_v·I_E·W/(R_d·R_o) for walls, S(2.0) for frames and others",
+          "latex": "V \\ge \\dfrac{S(4.0) \\, M_v \\, I_E W}{R_d R_o} \\ \\text{(walls)}, \\quad S(2.0) \\ \\text{(others)}"
+        },
+        {
+          "text": "R_d ≥ 1.5: V ≤ max(2/3·S(0.2), S(0.5))·I_E·W/(R_d·R_o)",
+          "latex": "V \\le \\max\\left(\\tfrac{2}{3} S(0.2),\\ S(0.5)\\right) \\dfrac{I_E W}{R_d R_o} \\quad (R_d \\ge 1.5)"
+        },
+        {
+          "text": "F_x = (V − F_t)·W_x·h_x/Σ W_i·h_i, F_t = 0.07·T_a·V ≤ 0.25·V, 0 for T_a ≤ 0.7 s",
+          "latex": "F_x = (V - F_t) \\dfrac{W_x h_x}{\\sum W_i h_i}, \\quad F_t = 0.07 T_a V \\le 0.25 V"
+        },
+        {
+          "text": "M_x = J_x·Σ F_i·(h_i − h_x), J_x = J + (1 − J)·h_x/(0.6·h_n) ≤ 1",
+          "latex": "M_x = J_x \\sum F_i (h_i - h_x)"
+        }
+      ],
+      "assumptions": [
+        "The weight of each floor is the dead load, 25 % of the design snow load, 60 % of the storage load and the full contents of tanks, with a partition load of at most 0.5 kPa (4.1.8.2).",
+        "Between the periods of Table 4.1.8.11 the product S(T_a)·M_v is interpolated with the linear spectrum and M_v alone with the log–log one, as its note 2 says.",
+        "Partially coupled walls and steel plate walls count as walls."
+      ],
+      "limitations": [
+        "Irregularities, torsion, drift limits, P-delta effects and the special rules of 4.1.8.10 are not checked.",
+        "In category SC4 conventional concrete moment frames are also limited to 2 storeys and limited ductility tilt-up frames to 3 storeys.",
+        "The spectral values of the site are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "National Building Code of Canada 2025, Volume 1, Division B",
+          "license_status": "method_cited",
+          "publisher": "National Research Council of Canada",
+          "section": "4.1.8.4, 4.1.8.5, 4.1.8.7, 4.1.8.9 to 4.1.8.11, Tables 4.1.8.4.-C, 4.1.8.5.-A and -B, 4.1.8.9 and 4.1.8.11",
+          "note": "Design spectrum, Seismic Category, force modification factors, static procedure and higher mode factors. Read from the full text on Government of Canada Publications (publications.gc.ca)."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-7104",
+        "mechanical/L-8304",
+        "mechanical/L-8305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 7,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "NBCC 2025 seismic",
+        "National Building Code of Canada earthquake",
+        "equivalent static force procedure Canada",
+        "RdRo force modification factors",
+        "higher mode factor Mv",
+        "seismic category SC1 SC4 Canada",
+        "加拿大规范地震作用",
+        "加拿大等效静力法",
+        "延性系数 Rd 超强系数 Ro"
+      ],
+      "group": "load-india",
+      "slug": "l-8303-nbc-canada-static-forces",
+      "guidance": "Use this for the static earthquake forces of a building in Canada. The six spectral values come from the 2025 NBC Seismic Hazard Tool for the site designation of the ground. The result gives the Seismic Category and warns where the system is not permitted, too high or needs a dynamic analysis. It is part of the hosted service.",
+      "updated": "2026-12-23T20:02:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6f2119e6b5af5a9a",
+      "featured_case": "L-8303-H1",
+      "featured_cases": [
+        {
+          "id": "L-8303-H1",
+          "title": "Six storeys with walls",
+          "kind": "hand_calculation",
+          "source": "NBC 2025 4.1.8.11: Ta = 0.05·21^0.75 = 0.4905 s, S(Ta) = 0.406, limited to max(2/3·0.6, 0.4) = 0.4; V = 0.4·24000/(2.0·1.4) = 3428.6 kN; J = 0.95 between the ratios 20 and 40.",
+          "inputs": {
+            "system": "concrete_moderately_ductile_shear_wall",
+            "floors": [
+              {
+                "weight": "4000 kN",
+                "height": "3.5 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "7 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "10.5 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "14 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "17.5 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "21 m"
+              }
+            ],
+            "sa_02": 0.6,
+            "sa_05": 0.4,
+            "sa_10": 0.2,
+            "sa_20": 0.09,
+            "sa_50": 0.024,
+            "sa_100": 0.009
+          },
+          "expect": {
+            "warnings": [
+              "edition",
+              "floor_forces"
+            ],
+            "results": {
+              "base_shear": {
+                "value": 3428.57143,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "period": {
+                "value": 0.490494877,
+                "unit": "s",
+                "rel_tol": 1e-06
+              },
+              "design_spectral_acceleration": {
+                "value": 0.406336749,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "base_moment": {
+                "value": 49400.0,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "floor_force": {
+                "value": 979.591837,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "top_force": {
+                "value": 0.0,
+                "unit": "kN",
+                "abs_tol": 1e-09
+              },
+              "higher_mode_factor": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "moment_reduction_factor": {
+                "value": 0.95,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "ductility_factor": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "overstrength_factor": {
+                "value": 1.4,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "short_period_index": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "one_second_index": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "seismic_category": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/L-8304",
+      "name": "Equivalent static earthquake forces (AS 1170.4, Australia)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Base shear and floor forces of a building in Australia by the equivalent static analysis of AS 1170.4-2007, with the hazard factor of the town, probability factor, spectral shape and ductility taken from the tables.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "site_class",
+          "description": "Site sub-soil class: Ae strong rock, Be rock, Ce shallow soil, De deep or soft soil, Ee very soft soil.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Ae",
+            "Be",
+            "Ce",
+            "De",
+            "Ee"
+          ]
+        },
+        {
+          "name": "floors",
+          "description": "Floors from the bottom to the roof.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "weight",
+              "description": "Seismic weight of the floor.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "W_i",
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              },
+              "symbol_latex": "W_i"
+            },
+            {
+              "name": "height",
+              "description": "Height of the floor above the base.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "h_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              },
+              "symbol_latex": "h_i"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 80
+        },
+        {
+          "name": "location",
+          "description": "Town of Table 3.2 for the hazard factor. Give this or hazard_factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "adelaide",
+            "albany",
+            "albury_wodonga",
+            "alice_springs",
+            "ballarat",
+            "ballidu",
+            "bathurst",
+            "bendigo",
+            "brisbane",
+            "broome",
+            "bundaberg",
+            "burnie",
+            "cairns",
+            "camden",
+            "canberra",
+            "carnarvon",
+            "christmas_island",
+            "cocos_islands",
+            "coffs_harbour",
+            "cooma",
+            "corrigin",
+            "cunderdin",
+            "dampier",
+            "darwin",
+            "derby",
+            "dowerin",
+            "dubbo",
+            "esperance",
+            "geelong",
+            "geraldton",
+            "gippsland",
+            "gladstone",
+            "gold_coast",
+            "goomalling",
+            "gosford",
+            "goulburn",
+            "grafton",
+            "heard_island",
+            "hobart",
+            "karratha",
+            "katoomba",
+            "kellerberrin",
+            "latrobe_valley",
+            "launceston",
+            "lismore",
+            "lord_howe_island",
+            "lorne",
+            "mackay",
+            "macquarie_island",
+            "maitland",
+            "meckering",
+            "melbourne",
+            "mittagong",
+            "morisset",
+            "newcastle",
+            "noosa",
+            "norfolk_island",
+            "northam",
+            "orange",
+            "perth",
+            "port_augusta",
+            "port_hedland",
+            "port_lincoln",
+            "port_macquarie",
+            "port_pirie",
+            "robe",
+            "rockhampton",
+            "shepparton",
+            "sydney",
+            "tamworth",
+            "taree",
+            "tennant_creek",
+            "toowoomba",
+            "townsville",
+            "tweed_heads",
+            "uluru",
+            "wagga_wagga",
+            "wangaratta",
+            "whyalla",
+            "wickepin",
+            "wollongong",
+            "wongan_hills",
+            "woomera",
+            "wyndham",
+            "wyong",
+            "york"
+          ]
+        },
+        {
+          "name": "hazard_factor",
+          "description": "Hazard factor from the maps, for a place that is not in the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "annual_probability",
+          "description": "Annual probability of exceedance, from the National Construction Code or AS/NZS 1170.0. Give this or probability_factor.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1/2500",
+            "1/2000",
+            "1/1500",
+            "1/1000",
+            "1/800",
+            "1/500",
+            "1/250",
+            "1/200",
+            "1/100",
+            "1/50",
+            "1/25",
+            "1/20"
+          ]
+        },
+        {
+          "name": "probability_factor",
+          "description": "Probability factor, if known directly.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "system",
+          "description": "Structural system of Table 6.5(A). Give this or both factors.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel_intermediate_moment_frame",
+            "steel_ordinary_moment_frame",
+            "steel_moderately_ductile_concentric_brace",
+            "steel_limited_ductile_concentric_brace",
+            "steel_other",
+            "concrete_intermediate_moment_frame",
+            "concrete_ordinary_moment_frame",
+            "concrete_ductile_shear_wall",
+            "concrete_limited_ductile_shear_wall",
+            "concrete_ordinary_frame_with_limited_ductile_wall",
+            "concrete_other",
+            "timber_shear_wall",
+            "timber_braced_frame_ductile_connections",
+            "timber_moment_frame",
+            "timber_other",
+            "masonry_close_spaced_reinforced",
+            "masonry_wide_spaced_reinforced",
+            "masonry_unreinforced",
+            "masonry_not_to_as_3700"
+          ]
+        },
+        {
+          "name": "ductility_factor",
+          "description": "Structural ductility factor from the material standard. Above 3 the standard does not apply.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "performance_factor",
+          "description": "Structural performance factor from the material standard.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "S_p"
+        },
+        {
+          "name": "structure_type",
+          "description": "Kind of structure for the period of the code.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel_moment_frame",
+            "concrete_moment_frame",
+            "steel_eccentric_brace",
+            "other"
+          ],
+          "default": {
+            "value": "other",
+            "reason": "Walls, concentric braces and all others; gives the shortest period."
+          }
+        },
+        {
+          "name": "period",
+          "description": "First period from a rigorous analysis. Left out, the period of the code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_calc",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{\\text{calc}}"
+        },
+        {
+          "name": "floor",
+          "description": "Floor, counted from 1 at the bottom, whose force, shear and moment are wanted. Left out, the top floor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Horizontal equivalent static shear force at the base.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "base_moment",
+          "description": "Overturning moment of the forces at the base.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_0"
+        },
+        {
+          "name": "action_coefficient",
+          "description": "Horizontal design action coefficient, base shear over weight.",
+          "unit": "1",
+          "symbol": "C_d",
+          "symbol_latex": "C_d"
+        },
+        {
+          "name": "period",
+          "description": "First period used.",
+          "unit": "s",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "shape_factor",
+          "description": "Spectral shape factor at that period.",
+          "unit": "1",
+          "symbol": "C_h",
+          "symbol_latex": "C_h"
+        },
+        {
+          "name": "hazard_value",
+          "description": "Probability factor times hazard factor.",
+          "unit": "1",
+          "symbol": "k_p·Z",
+          "symbol_latex": "k_p Z"
+        },
+        {
+          "name": "floor_force",
+          "description": "Force at the chosen floor.",
+          "unit": "kN",
+          "symbol": "F_i",
+          "symbol_latex": "F_i"
+        },
+        {
+          "name": "floor_shear",
+          "description": "Shear in the storey below the chosen floor.",
+          "unit": "kN",
+          "symbol": "V_i",
+          "symbol_latex": "V_i"
+        },
+        {
+          "name": "floor_moment",
+          "description": "Overturning moment at the level of the chosen floor.",
+          "unit": "kN*m",
+          "symbol": "M_i",
+          "symbol_latex": "M_i"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent of the distribution over the height.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "ductility",
+          "description": "Structural ductility factor used.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "performance",
+          "description": "Structural performance factor used.",
+          "unit": "1",
+          "symbol": "S_p",
+          "symbol_latex": "S_p"
+        },
+        {
+          "name": "hazard",
+          "description": "Hazard factor used.",
+          "unit": "1",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "probability",
+          "description": "Probability factor used.",
+          "unit": "1",
+          "symbol": "k_p",
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "code_period",
+          "description": "Period by the formula of the code.",
+          "unit": "s",
+          "symbol": "T_code",
+          "symbol_latex": "T_{\\text{code}}"
+        },
+        {
+          "name": "total_weight",
+          "description": "Total seismic weight.",
+          "unit": "kN",
+          "symbol": "W_t",
+          "symbol_latex": "W_t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = k_p·Z·C_h(T_1)·S_p/μ·W_t",
+          "latex": "V = k_p Z \\, C_h(T_1) \\dfrac{S_p}{\\mu} W_t"
+        },
+        {
+          "text": "T_1 = 1.25·k_t·h_n^0.75, k_t = 0.11, 0.075, 0.06 or 0.05",
+          "latex": "T_1 = 1.25 \\, k_t \\, h_n^{0.75}"
+        },
+        {
+          "text": "V(T_calc) ≥ 0.8·V(T_code)",
+          "latex": "V(T_{\\text{calc}}) \\ge 0.8 \\, V(T_{\\text{code}})"
+        },
+        {
+          "text": "F_i = V·W_i·h_i^k/Σ W_j·h_j^k",
+          "latex": "F_i = V \\dfrac{W_i h_i^k}{\\sum W_j h_j^k}"
+        },
+        {
+          "text": "k = 1 for T_1 ≤ 0.5 s, 2 for T_1 ≥ 2.5 s, linear between",
+          "latex": "k = 1 + \\dfrac{T_1 - 0.5}{2}, \\quad 1 \\le k \\le 2"
+        }
+      ],
+      "assumptions": [
+        "The weight of each floor is G + ψ_c·Q, with ψ_c = 0.6 for storage and 0.3 for other uses.",
+        "S_p/μ is used unrounded; the table of the standard also prints it with two digits.",
+        "C_h follows the equations below Table 6.4, with the plateau down to T = 0 for static analysis."
+      ],
+      "limitations": [
+        "The earthquake design category, which may allow a simpler or ask for a dynamic analysis, is not checked.",
+        "Fully ductile systems with μ above 3 are outside the standard, which points to NZS 1170.5.",
+        "Torsion, P-delta effects, drift, and parts and components are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "AS 1170.4-2007, Structural design actions, Part 4: Earthquake actions in Australia",
+          "license_status": "method_cited",
+          "publisher": "Standards Australia",
+          "section": "3.1, 3.2, 6.2 to 6.5, Tables 3.1, 3.2, 6.4 and 6.5(A)",
+          "note": "Hazard, spectral shape, period, ductility and distribution. Read from the extract in the worldwide list of seismic codes of the Building Research Institute of Japan (iisee.kenken.go.jp)."
+        }
+      ],
+      "related": [
+        "mechanical/L-6104",
+        "mechanical/L-7104",
+        "mechanical/L-8303",
+        "mechanical/L-8305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "AS 1170.4",
+        "Australian earthquake code",
+        "equivalent static analysis Australia",
+        "hazard factor Z Sydney Melbourne Perth",
+        "spectral shape factor Ch(T)",
+        "structural ductility factor mu Sp",
+        "澳洲地震作用",
+        "澳大利亚规范 AS 1170.4",
+        "地震危险系数 Z"
+      ],
+      "group": "load-india",
+      "slug": "l-8304-as-1170-static-forces",
+      "guidance": "Use this for the static earthquake forces of a building in Australia. Give the town and the annual probability of exceedance, or your own hazard and probability factors. Check first that the earthquake design category allows static analysis. It is part of the hosted service.",
+      "updated": "2026-12-23T19:09:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-23",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1abf7e1cdec5cb30",
+      "featured_case": "L-8304-H1",
+      "featured_cases": [
+        {
+          "id": "L-8304-H1",
+          "title": "Six storeys with limited ductile walls in Newcastle",
+          "kind": "hand_calculation",
+          "source": "AS 1170.4-2007 6.2, 6.3: T1 = 1.25·0.05·21^0.75 = 0.613 s, C_h = 1.98/T1 = 3.229, V = 0.11·3.229·0.77/2·24000 kN.",
+          "inputs": {
+            "site_class": "De",
+            "location": "newcastle",
+            "annual_probability": "1/500",
+            "system": "concrete_limited_ductile_shear_wall",
+            "floors": [
+              {
+                "weight": "4000 kN",
+                "height": "3.5 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "7 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "10.5 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "14 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "17.5 m"
+              },
+              {
+                "weight": "4000 kN",
+                "height": "21 m"
+              }
+            ]
+          },
+          "expect": {
+            "warnings": [
+              "edition",
+              "floor_forces"
+            ],
+            "results": {
+              "base_shear": {
+                "value": 3282.35355,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "period": {
+                "value": 0.613118596,
+                "unit": "s",
+                "rel_tol": 1e-06
+              },
+              "shape_factor": {
+                "value": 3.22939153,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "exponent": {
+                "value": 1.0565593,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "floor_force": {
+                "value": 959.480586,
+                "unit": "kN",
+                "rel_tol": 1e-06
+              },
+              "base_moment": {
+                "value": 50203.3718,
+                "unit": "kN*m",
+                "rel_tol": 1e-06
+              },
+              "hazard_value": {
+                "value": 0.11,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "action_coefficient": {
+                "value": 0.136764731,
+                "unit": "1",
                 "rel_tol": 1e-06
               }
             }

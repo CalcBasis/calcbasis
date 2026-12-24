@@ -55,6 +55,14 @@ def _iso(checked: str, rows: dict[str, str | None]) -> tuple[Edition, ...]:
 
 
 EDITIONS: tuple[Edition, ...] = (
+    # Australia
+    Edition(
+        "AS 1170.4-2007",
+        r"AS 1170\.4-2007\b",
+        "AS 1170.4:2024",
+        "https://store.standards.org.au/product/as-1170-4-2024",
+        "2026-12-23",
+    ),
     # United States
     Edition(
         "ASCE 7-02",

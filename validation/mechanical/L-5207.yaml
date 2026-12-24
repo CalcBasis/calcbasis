@@ -1,0 +1,492 @@
+calculation: mechanical/L-5207
+cases:
+- id: L-5207-V1
+  title: Flat roof of 20 m by 40 m
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.2: l_c = 40 - 400/40 = 30 m, C_b = 0.8, C_w = 1.0 (sheltered); S = 2.5·0.8 + 0.5 = 2.5 kPa.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+  expect:
+    warnings:
+    - edition
+    results:
+      snow_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+      partial_load:
+        value: 1.25
+        unit: kPa
+        rel_tol: 2.0e-06
+      basic_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      characteristic_length:
+        value: 30.0
+        unit: m
+        rel_tol: 2.0e-06
+      thermal_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5207-V2
+  title: Large exposed roof of 35 degrees over a heated hall
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.2: l_c = 150 m, C_b = 1 - 0.2·e^-0.8 = 0.910; C_w = 1.25 - 0.00075·8^0.75·125 = 0.804; C_s = 35/40;
+    C_T = 1 - 0.01·20·0.5·√2.5 = 0.842.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 200 m
+    roof_length: 100 m
+    roof_angle: 35 deg
+    exposure: exposed
+    indoor_temperature: 20 degC
+    roof_transmittance: 0.5 W/(m^2*K)
+  expect:
+    warnings:
+    - edition
+    results:
+      basic_factor:
+        value: 0.910134207
+        unit: '1'
+        rel_tol: 2.0e-06
+      exposure_factor:
+        value: 0.804047332
+        unit: '1'
+        rel_tol: 2.0e-06
+      slope_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 2.0e-06
+      thermal_factor:
+        value: 0.841886117
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 1.84768521
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5207-V3
+  title: Roof 4 m below a higher roof of 30 m by 60 m
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.5: γ = 3.275, l_cs = 45 m, F_ws = 0.019·8^0.45·5^1.6 + 0.45 = 1.0861, F = 0.43·F_ws·√(3.275·45/2.5)
+    + 0.8 = 4.386, C_a0 = 5.482, x_d = 5·(2.0/3.275)·(C_a0 - 1) = 13.69 m.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 4 m
+    upper_width: 60 m
+    upper_length: 30 m
+    distance: 3 m
+  expect:
+    warnings:
+    - edition
+    results:
+      drift_factor:
+        value: 5.48201216
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 13.6855333
+        unit: m
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 11.4640243
+        unit: kPa
+        rel_tol: 2.0e-06
+      load_at_distance:
+        value: 9.49902433
+        unit: kPa
+        rel_tol: 2.0e-06
+      drift_line_load:
+        value: 61.3387268
+        unit: kN/m
+        rel_tol: 2.0e-06
+      governing_case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_density:
+        value: 3.275
+        unit: kN/m^3
+        rel_tol: 2.0e-06
+      sheltered_length:
+        value: 33.8931298
+        unit: m
+        rel_tol: 2.0e-06
+      drift_wind_factor:
+        value: 1.0860571
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5207-V4
+  title: Small higher roof with a parapet, long lower roof upwind
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.5.(3): case I with h_p'' = 1.5 - 2.0/3.275 = 0.889 m gives less than case II with l_cs = 96 m and
+    β = 0.67.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 4 m
+    upper_width: 5 m
+    upper_length: 10 m
+    upper_parapet: 1.5 m
+    lower_upwind_width: 80 m
+    lower_upwind_length: 100 m
+  expect:
+    warnings:
+    - edition
+    results:
+      governing_case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_factor:
+        value: 4.3885
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 10.3465649
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5207-V5
+  title: Low step across a gap of 1 m, mild climate, High category
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.2.(3): C_w = 1.25 - 0.00075·2^0.75·8 = 1.2399; 4.1.6.5, 4.1.6.6: C_a0 = γ·h/(C_b·C_w·S_s) = 1.825;
+    at the edge x = 1 m.'
+  inputs:
+    ground_snow_load: 1.2 kPa
+    rain_load: 0.3 kPa
+    winter_temperature: -2 degC
+    winter_wind_speed: 2 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 0.8 m
+    upper_width: 60 m
+    upper_length: 30 m
+    importance_category: high
+    gap: 1 m
+  expect:
+    warnings:
+    - edition
+    results:
+      exposure_factor:
+        value: 1.23990924
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_factor:
+        value: 1.82540242
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 1.80870237
+        unit: m
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 2.21904
+        unit: kPa
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 1.7138598
+        unit: kPa
+        rel_tol: 2.0e-06
+      drift_line_load:
+        value: 0.20427021
+        unit: kN/m
+        rel_tol: 2.0e-06
+- id: L-5207-V6
+  title: Gable roof of 18 degrees, exposed
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.9: C_a = F_ws·(0.25 + 18/20) on the downwind side with C_w = 1.0; the uniform load keeps C_w = 0.804.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    roof_shape: gable
+    roof_angle: 18 deg
+    exposure: exposed
+  expect:
+    warnings:
+    - edition
+    results:
+      unbalanced_factor:
+        value: 1.24896566
+        unit: '1'
+        rel_tol: 2.0e-06
+      unbalanced_load:
+        value: 2.99793132
+        unit: kPa
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 2.10809466
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5207-V7
+  title: Step of 15 m with the permitted reduction
+  kind: hand_calculation
+  source: 'NBC 2025 4.1.6.5.(4): C_a0 = (25 - 15)/20·(F/(C_b·C_w) - 1) + 1.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 15 m
+    upper_width: 60 m
+    upper_length: 30 m
+    high_step: reduced
+  expect:
+    warnings:
+    - edition
+    results:
+      drift_factor:
+        value: 3.24100608
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 6.84276666
+        unit: m
+        rel_tol: 2.0e-06
+- id: L-5207-B1
+  title: 'Steep slippery roof with little snow: rain limited'
+  kind: boundary
+  source: 'NBC 2025 4.1.6.2.(1) and (6): C_s = (60 - 55)/45 = 0.1111; snow 0.2222 kPa, S_r not above it; I_S = 0.6.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    surface: slippery
+    roof_angle: 55 deg
+    limit_state: serviceability
+  expect:
+    warnings:
+    - edition
+    results:
+      slope_factor:
+        value: 0.111111111
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 0.266666667
+        unit: kPa
+        rel_tol: 2.0e-06
+      importance_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5207-B2
+  title: Characteristic length of exactly 70 m
+  kind: boundary
+  source: 'NBC 2025 4.1.6.2.(2): C_b = 0.8, both branches agree.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 70 m
+    roof_length: 70 m
+  expect:
+    warnings:
+    - edition
+    results:
+      basic_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5207-B3
+  title: Gap above 5 m
+  kind: boundary
+  source: NBC 2025 4.1.6.6.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 4 m
+    upper_width: 60 m
+    upper_length: 30 m
+    gap: 5.1 m
+  expect:
+    warnings:
+    - edition
+    - no_drift
+    results:
+      snow_load:
+        value: 2.5
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5207-B4
+  title: 'Very long sheltered source roof: F limited to 5'
+  kind: boundary
+  source: 'NBC 2025 4.1.6.5.(3): C_a0 = 5/0.8 = 6.25; a parapet on the lower roof makes C_s = 1.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 9 m
+    upper_width: 150 m
+    upper_length: 150 m
+    roof_angle: 50 deg
+    lower_parapet: 0.5 m
+    source_exposure: sheltered
+  expect:
+    warnings:
+    - edition
+    results:
+      drift_factor:
+        value: 6.25
+        unit: '1'
+        rel_tol: 2.0e-06
+      drift_peak_load:
+        value: 13.0
+        unit: kPa
+        rel_tol: 2.0e-06
+      drift_length:
+        value: 16.0305344
+        unit: m
+        rel_tol: 2.0e-06
+      slope_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: L-5207-B5
+  title: 'Cold windy place, low roof and warm building: limits of C_w, C_b and C_T'
+  kind: boundary
+  source: 'NBC 2025 4.1.6.2.(2)(b), (3), (10): C_w = 0.5, C_b = 1.0 below 1 + S_s/γ = 1.763 m, C_T = 0.7.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -20 degC
+    winter_wind_speed: 8 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    exposure: exposed
+    mean_height: 1.5 m
+    indoor_temperature: 25 degC
+    roof_transmittance: 3 W/(m^2*K)
+  expect:
+    warnings:
+    - edition
+    results:
+      exposure_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 2.0e-06
+      basic_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      thermal_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 1.375
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5207-B6
+  title: Exposed roof in the Post-disaster category
+  kind: boundary
+  source: 'NBC 2025 4.1.6.2.(4)(c): C_w stays at 1.0; I_S = 1.25.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    exposure: exposed
+    importance_category: post_disaster
+  expect:
+    warnings:
+    - edition
+    results:
+      exposure_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 2.0e-06
+      snow_load:
+        value: 3.125
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5207-B7
+  title: Parapet that holds all the snow of a small higher roof
+  kind: boundary
+  source: 'NBC 2025 4.1.6.5.(3): h_p'' reaches l_cs/5, so F = C_b·C_w and C_a0 = 1.'
+  inputs:
+    ground_snow_load: 0.9 kPa
+    rain_load: 0.2 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 4 m
+    upper_width: 3.5 m
+    upper_length: 170 m
+    upper_parapet: 2.2 m
+  expect:
+    warnings:
+    - edition
+    - no_drift
+    results:
+      snow_load:
+        value: 0.92
+        unit: kPa
+        rel_tol: 2.0e-06
+- id: L-5207-R1
+  title: Winter average temperature above freezing
+  kind: reject
+  source: 'NBC 2025 Appendix C: T_ws is the average of the hours below 0 °C.'
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: 2 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+  expect_error: out_of_scope
+- id: L-5207-R2
+  title: Step without a source area
+  kind: reject
+  source: NBC 2025 4.1.6.5.
+  inputs:
+    ground_snow_load: 2.5 kPa
+    rain_load: 0.5 kPa
+    winter_temperature: -8 degC
+    winter_wind_speed: 5 m/s
+    roof_width: 20 m
+    roof_length: 40 m
+    step_height: 3 m
+  expect_error: missing_input
