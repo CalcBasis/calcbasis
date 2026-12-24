@@ -1,0 +1,225 @@
+calculation: mechanical/C-3303
+cases:
+- id: C-3303-V1
+  title: Span of 85 ft with 2.0 in
+  kind: published
+  source: 'FHWA NHI-06-089, 8.9: 2.0 in over 85 ft is 0.002.'
+  inputs:
+    bridge: continuous
+    horizontal_movement:
+      value: 25.0
+      unit: mm
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 0.0
+        unit: mm
+    - position:
+        value: 25.908
+        unit: m
+      settlement:
+        value: 50.8
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distortion:
+        value: 0.002
+        unit: '1'
+        rel_tol: 0.03
+      limit:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_utilization:
+        value: 0.657894737
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3303-V2
+  title: The same span with 7.5 in
+  kind: published
+  source: 'FHWA NHI-06-089, 8.9: 0.0073, above 0.004.'
+  inputs:
+    bridge: continuous
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 0.0
+        unit: mm
+    - position:
+        value: 25.908
+        unit: m
+      settlement:
+        value: 190.5
+        unit: mm
+  expect:
+    warnings:
+    - distortion_too_large
+    results:
+      distortion:
+        value: 0.0073
+        unit: '1'
+        rel_tol: 0.01
+- id: C-3303-V3
+  title: Span of 100 ft, allowed difference
+  kind: published
+  source: 'FHWA NHI-06-089, 8.9: 6 in for a single span of 100 ft.'
+  inputs:
+    bridge: single_span
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 0.0
+        unit: mm
+    - position:
+        value: 30.48
+        unit: m
+      settlement:
+        value: 76.2
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowed_difference_shortest_span:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3303-V4
+  title: Three spans, calculated differences
+  kind: hand_calculation
+  source: '15/20 000, 25/30 000 and 5/20 000 mm: the second is worst.'
+  inputs:
+    bridge: continuous
+    neighbour: calculated
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 10.0
+        unit: mm
+    - position:
+        value: 20.0
+        unit: m
+      settlement:
+        value: 25.0
+        unit: mm
+    - position:
+        value: 50.0
+        unit: m
+      settlement:
+        value: 50.0
+        unit: mm
+    - position:
+        value: 70.0
+        unit: m
+      settlement:
+        value: 45.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      distortion:
+        value: 0.000833333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      worst_span:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_difference_shortest_span:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3303-B1
+  title: On the limit
+  kind: boundary
+  source: 80 mm over 20 m is 0.004.
+  inputs:
+    bridge: continuous
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 0.0
+        unit: mm
+    - position:
+        value: 20.0
+        unit: m
+      settlement:
+        value: 80.0
+        unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3303-B2
+  title: Sideways movement too large
+  kind: boundary
+  source: 45 mm.
+  inputs:
+    bridge: continuous
+    horizontal_movement:
+      value: 45.0
+      unit: mm
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 0.0
+        unit: mm
+    - position:
+        value: 20.0
+        unit: m
+      settlement:
+        value: 10.0
+        unit: mm
+  expect:
+    warnings:
+    - horizontal_movement_too_large
+    results:
+      horizontal_utilization:
+        value: 1.18421053
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3303-R1
+  title: Positions out of order
+  kind: reject
+  source: They must grow.
+  inputs:
+    bridge: continuous
+    supports:
+    - position:
+        value: 0.0
+        unit: m
+      settlement:
+        value: 0.0
+        unit: mm
+    - position:
+        value: 20.0
+        unit: m
+      settlement:
+        value: 80.0
+        unit: mm
+    - position:
+        value: 15.0
+        unit: m
+      settlement:
+        value: 10.0
+        unit: mm
+  expect_error: invalid_value

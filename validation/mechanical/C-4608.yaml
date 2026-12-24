@@ -1,0 +1,201 @@
+calculation: mechanical/C-4608
+cases:
+- id: C-4608-V1
+  title: Column on even ground pressure
+  kind: cross_check
+  source: Two numerical integrations of the plate equation.
+  inputs:
+    radius:
+      value: 5.0
+      unit: m
+    support: ground
+    column_load:
+      value: 2000.0
+      unit: kN
+    column_radius:
+      value: 0.4
+      unit: m
+    place:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      centre_moment:
+        value: 514.005909
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      largest_moment:
+        value: 514.005909
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      radial_moment:
+        value: 69.1160386
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      hoop_moment:
+        value: 183.707598
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      edge_hoop_moment:
+        value: 63.2545406
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      ground_pressure:
+        value: 25.4647909
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-4608-V2
+  title: Even load on a slab held at its edge
+  kind: hand_calculation
+  source: (3 + ν)·q·a²/16 = 3.2·10·16/16 = 32; hoop moment at the edge (1 − ν)·q·a²/8 = 16.
+  inputs:
+    radius:
+      value: 4.0
+      unit: m
+    support: ring
+    even_load:
+      value: 10.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      centre_moment:
+        value: 32.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_hoop_moment:
+        value: 16.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      support_reaction:
+        value: 20.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-4608-V3
+  title: Round wall on even ground pressure
+  kind: cross_check
+  source: The same integration with a ring load at 4 m.
+  inputs:
+    radius:
+      value: 6.0
+      unit: m
+    support: ground
+    ring_load:
+      value: 3000.0
+      unit: kN
+    ring_radius:
+      value: 4.0
+      unit: m
+    place:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      radial_moment:
+        value: 63.1051848
+        unit: kN*m/m
+        rel_tol: 0.0001
+      hoop_moment:
+        value: 20.664344
+        unit: kN*m/m
+        rel_tol: 0.0001
+      centre_moment:
+        value: -21.7768547
+        unit: kN*m/m
+        rel_tol: 0.0001
+- id: C-4608-V4
+  title: Ring support inside the edge
+  kind: cross_check
+  source: Even load, a column in the middle and a ring support at 3 m.
+  inputs:
+    radius:
+      value: 5.0
+      unit: m
+    support: ring
+    support_radius:
+      value: 3.0
+      unit: m
+    even_load:
+      value: 12.0
+      unit: kPa
+    column_load:
+      value: 800.0
+      unit: kN
+    column_radius:
+      value: 0.5
+      unit: m
+    place:
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      radial_moment:
+        value: -42.8452707
+        unit: kN*m/m
+        rel_tol: 0.0001
+      centre_moment:
+        value: 178.942792
+        unit: kN*m/m
+        rel_tol: 0.0001
+      support_reaction:
+        value: 92.4413182
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: C-4608-B1
+  title: Column as large as the slab
+  kind: boundary
+  source: 'Load and ground pressure cancel each other: no moment.'
+  inputs:
+    radius:
+      value: 2.0
+      unit: m
+    support: ground
+    column_load:
+      value: 500.0
+      unit: kN
+    column_radius:
+      value: 2.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      centre_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+      largest_moment:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+- id: C-4608-R1
+  title: No bending load
+  kind: reject
+  source: Only an even load on the ground.
+  inputs:
+    radius:
+      value: 4.0
+      unit: m
+    support: ground
+    even_load:
+      value: 10.0
+      unit: kPa
+  expect_error: missing_input
+- id: C-4608-R2
+  title: Wall outside the slab
+  kind: reject
+  source: Radius 5 m on a slab of 4 m.
+  inputs:
+    radius:
+      value: 4.0
+      unit: m
+    support: ground
+    ring_load:
+      value: 100.0
+      unit: kN
+    ring_radius:
+      value: 5.0
+      unit: m
+  expect_error: invalid_value

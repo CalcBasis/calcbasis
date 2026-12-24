@@ -1,0 +1,285 @@
+calculation: mechanical/C-9305
+cases:
+- id: C-9305-V1
+  title: Raft of 600 m² on bored columns
+  kind: hand_calculation
+  source: R_a = 0.4π·475 + 40π = 230π kN; m = 0.16/1.808².
+  inputs:
+    pressure:
+      value: 320.0
+      unit: kPa
+    base_area:
+      value: 600.0
+      unit: m**2
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      shaft_resistance:
+        value: 35.0
+        unit: kPa
+    tip_resistance:
+      value: 1000.0
+      unit: kPa
+    soil_capacity:
+      value: 140.0
+      unit: kPa
+    depth:
+      value: 4.0
+      unit: m
+    soil_unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    cube_strength:
+      value: 25.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      column_capacity:
+        value: 722.56631
+        unit: kN
+        rel_tol: 1.0e-06
+      replacement_ratio:
+        value: 0.0489466677
+        unit: '1'
+        rel_tol: 1.0e-06
+      composite_capacity:
+        value: 344.987391
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 407.987391
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.4337964
+        unit: percent
+        rel_tol: 1.0e-06
+      column_count:
+        value: 234.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_strength:
+        value: 21.2412643
+        unit: MPa
+        rel_tol: 1.0e-06
+      strength_utilization:
+        value: 84.9650571
+        unit: percent
+        rel_tol: 1.0e-06
+      least_cushion:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      largest_cushion:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-06
+      column_length:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9305-V2
+  title: Driven columns, 5.5 diameters apart
+  kind: hand_calculation
+  source: Allowed for driven columns only; upper factors 0.9 and 1.0.
+  inputs:
+    pressure:
+      value: 200.0
+      unit: kPa
+    base_area:
+      value: 100.0
+      unit: m**2
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: rectangle
+    spacing:
+      value: 2.2
+      unit: m
+    spacing_2:
+      value: 2.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      shaft_resistance:
+        value: 35.0
+        unit: kPa
+    tip_resistance:
+      value: 1000.0
+      unit: kPa
+    soil_capacity:
+      value: 140.0
+      unit: kPa
+    installation: displacement
+    column_factor:
+      value: 0.9
+      unit: '1'
+    soil_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      composite_capacity:
+        value: 283.387038
+        unit: kPa
+        rel_tol: 1.0e-06
+      corrected_capacity:
+        value: 283.387038
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9305-B1
+  title: The same distance with bored columns
+  kind: boundary
+  source: 5 diameters is the upper value.
+  inputs:
+    pressure:
+      value: 200.0
+      unit: kPa
+    base_area:
+      value: 100.0
+      unit: m**2
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: rectangle
+    spacing:
+      value: 2.2
+      unit: m
+    spacing_2:
+      value: 2.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      shaft_resistance:
+        value: 35.0
+        unit: kPa
+    tip_resistance:
+      value: 1000.0
+      unit: kPa
+    soil_capacity:
+      value: 140.0
+      unit: kPa
+  expect:
+    warnings:
+    - spacing
+    results:
+      column_capacity:
+        value: 722.56631
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-9305-B2
+  title: Too much load and a weak mix
+  kind: boundary
+  source: Both checks fail.
+  inputs:
+    pressure:
+      value: 900.0
+      unit: kPa
+    base_area:
+      value: 100.0
+      unit: m**2
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.6
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 25.0
+        unit: kPa
+    - thickness:
+        value: 10.0
+        unit: m
+      shaft_resistance:
+        value: 35.0
+        unit: kPa
+    tip_resistance:
+      value: 1000.0
+      unit: kPa
+    soil_capacity:
+      value: 140.0
+      unit: kPa
+    cube_strength:
+      value: 10.0
+      unit: MPa
+  expect:
+    warnings:
+    - overloaded
+    - weak_column
+    results:
+      needed_strength:
+        value: 18.4
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-9305-R1
+  title: Second distance for a square
+  kind: reject
+  source: spacing_2 is for rectangles.
+  inputs:
+    pressure:
+      value: 200.0
+      unit: kPa
+    base_area:
+      value: 100.0
+      unit: m**2
+    diameter:
+      value: 0.4
+      unit: m
+    pattern: square
+    spacing:
+      value: 1.6
+      unit: m
+    spacing_2:
+      value: 2.0
+      unit: m
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      shaft_resistance:
+        value: 25.0
+        unit: kPa
+    tip_resistance:
+      value: 1000.0
+      unit: kPa
+    soil_capacity:
+      value: 140.0
+      unit: kPa
+  expect_error: invalid_value

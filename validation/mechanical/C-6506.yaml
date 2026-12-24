@@ -1,0 +1,222 @@
+calculation: mechanical/C-6506
+cases:
+- id: C-6506-V1
+  title: Bored pile 0.6 m, the summer layer pulls down
+  kind: hand_calculation
+  source: π·0.6·(4·60 + 4·90 − 2·10) + π·0.09·800.
+  inputs:
+    perimeter:
+      value: 1.88495559215
+      unit: m
+    tip_area:
+      value: 0.282743338823
+      unit: m**2
+    frozen_layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      adfreeze_strength:
+        value: 60.0
+        unit: kPa
+    - thickness:
+        value: 4.0
+        unit: m
+      adfreeze_strength:
+        value: 90.0
+        unit: kPa
+    thawed_layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      side_resistance:
+        value: -10.0
+        unit: kPa
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    load:
+      value: 1000.0
+      unit: kN
+  expect:
+    warnings:
+    - pulled_down
+    results:
+      frozen_part:
+        value: 1130.97336
+        unit: kN
+        rel_tol: 1.0e-06
+      thawed_part:
+        value: -37.6991118
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 226.194671
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1319.46891
+        unit: kN
+        rel_tol: 1.0e-06
+      frozen_length:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.7880681
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6506-V2
+  title: Square pile, summer layer holds
+  kind: hand_calculation
+  source: 1.6·(5·80 + 1.5·20) + 0.16·1000 = 688 + 160 kN.
+  inputs:
+    perimeter:
+      value: 1.6
+      unit: m
+    tip_area:
+      value: 0.16
+      unit: m**2
+    frozen_layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      adfreeze_strength:
+        value: 80.0
+        unit: kPa
+    thawed_layers:
+    - thickness:
+        value: 1.5
+        unit: m
+      side_resistance:
+        value: 20.0
+        unit: kPa
+    tip_resistance:
+      value: 1000.0
+      unit: kPa
+    load:
+      value: 900.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      capacity:
+        value: 848.0
+        unit: kN
+        rel_tol: 1.0e-06
+      thawed_part:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6506-V3
+  title: Three frozen layers of different temperature
+  kind: hand_calculation
+  source: 2·(2·40 + 3·70 + 5·110) = 1680 kN.
+  inputs:
+    perimeter:
+      value: 2.0
+      unit: m
+    tip_area:
+      value: 0.25
+      unit: m**2
+    frozen_layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      adfreeze_strength:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 3.0
+        unit: m
+      adfreeze_strength:
+        value: 70.0
+        unit: kPa
+    - thickness:
+        value: 5.0
+        unit: m
+      adfreeze_strength:
+        value: 110.0
+        unit: kPa
+    tip_resistance:
+      value: 600.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      frozen_part:
+        value: 1680.0
+        unit: kN
+        rel_tol: 1.0e-06
+      tip_part:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1830.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6506-B1
+  title: Load equal to the capacity
+  kind: boundary
+  source: 1·4·50 = 200 kN, no tip.
+  inputs:
+    perimeter:
+      value: 1.0
+      unit: m
+    tip_area:
+      value: 0.1
+      unit: m**2
+    frozen_layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      adfreeze_strength:
+        value: 50.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+    load:
+      value: 200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6506-R1
+  title: Short pile in deep thawing soil
+  kind: reject
+  source: 10 − 100 kN.
+  inputs:
+    perimeter:
+      value: 1.0
+      unit: m
+    tip_area:
+      value: 0.1
+      unit: m**2
+    frozen_layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      adfreeze_strength:
+        value: 10.0
+        unit: kPa
+    thawed_layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      side_resistance:
+        value: -20.0
+        unit: kPa
+    tip_resistance:
+      value: 0.0
+      unit: kPa
+  expect_error: out_of_scope

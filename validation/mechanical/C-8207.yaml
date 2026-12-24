@@ -1,0 +1,497 @@
+calculation: mechanical/C-8207
+cases:
+- id: C-8207-V1
+  title: Three equal frames, motor at 750 r/min
+  kind: hand_calculation
+  source: The sideways stiffness of each frame from a 3 by 3 stiffness matrix; both movements as masses on springs
+    with a damping of 1/16, as complex numbers.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 750.0
+      unit: rpm
+    frames:
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 3.0
+        unit: m
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 0.0
+        unit: m
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 3.0
+        unit: m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    sliding_stiffness:
+      value: 800000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 9000000.0
+      unit: kN*m
+    total_height:
+      value: 7.0
+      unit: m
+    machine_mass:
+      value: 20.0
+      unit: t
+    slab_mass:
+      value: 60.0
+      unit: t
+    column_mass:
+      value: 30.0
+      unit: t
+    slab_length:
+      value: 8.0
+      unit: m
+    control_distance:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 65.5354238
+        unit: um
+        rel_tol: 1.0e-06
+      slab_displacement:
+        value: 22.1149728
+        unit: um
+        rel_tol: 1.0e-06
+      twist:
+        value: 1.08551128e-05
+        unit: rad
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 97742.4707
+        unit: kN/m
+        rel_tol: 1.0e-06
+      frame_stiffness:
+        value: 282763.636
+        unit: kN/m
+        rel_tol: 1.0e-06
+      twisting_stiffness:
+        value: 1696581.82
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moving_mass:
+        value: 89.0
+        unit: t
+        rel_tol: 1.0e-06
+      sliding_frequency:
+        value: 5.27432376
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8207-V2
+  title: Two different frames on piles, with a limit
+  kind: hand_calculation
+  source: The same check with two different frames.
+  inputs:
+    force:
+      value: 25.0
+      unit: kN
+    speed:
+      value: 1000.0
+      unit: rpm
+    frames:
+    - beam_inertia:
+        value: 0.05
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 6.0
+        unit: m
+      column_spacing:
+        value: 5.0
+        unit: m
+      distance:
+        value: 4.0
+        unit: m
+    - beam_inertia:
+        value: 0.02
+        unit: m**4
+      column_inertia:
+        value: 0.03
+        unit: m**4
+      column_height:
+        value: 4.0
+        unit: m
+      column_spacing:
+        value: 3.5
+        unit: m
+      distance:
+        value: 1.5
+        unit: m
+    elastic_modulus:
+      value: 32500.0
+      unit: MPa
+    sliding_stiffness:
+      value: 2000000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 30000000.0
+      unit: kN*m
+    total_height:
+      value: 8.0
+      unit: m
+    machine_mass:
+      value: 40.0
+      unit: t
+    slab_mass:
+      value: 90.0
+      unit: t
+    column_mass:
+      value: 45.0
+      unit: t
+    slab_length:
+      value: 10.0
+      unit: m
+    control_distance:
+      value: 5.0
+      unit: m
+    allowed_displacement:
+      value: 100.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 39.8181097
+        unit: um
+        rel_tol: 1.0e-06
+      slab_displacement:
+        value: 17.7926579
+        unit: um
+        rel_tol: 1.0e-06
+      twist:
+        value: 4.40509037e-06
+        unit: rad
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 170068.506
+        unit: kN/m
+        rel_tol: 1.0e-06
+      frame_stiffness:
+        value: 308009.785
+        unit: kN/m
+        rel_tol: 1.0e-06
+      twisting_stiffness:
+        value: 1561945.63
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moving_mass:
+        value: 143.5
+        unit: t
+        rel_tol: 1.0e-06
+      sliding_frequency:
+        value: 5.47906093
+        unit: Hz
+        rel_tol: 1.0e-06
+      utilization:
+        value: 39.8181097
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8207-V3
+  title: Slow motor close to the natural frequency
+  kind: hand_calculation
+  source: The same check near resonance.
+  inputs:
+    force:
+      value: 4.0
+      unit: kN
+    speed:
+      value: 300.0
+      unit: rpm
+    frames:
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 3.0
+        unit: m
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 0.0
+        unit: m
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 3.0
+        unit: m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    sliding_stiffness:
+      value: 800000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 9000000.0
+      unit: kN*m
+    total_height:
+      value: 7.0
+      unit: m
+    machine_mass:
+      value: 20.0
+      unit: t
+    slab_mass:
+      value: 60.0
+      unit: t
+    column_mass:
+      value: 30.0
+      unit: t
+    slab_length:
+      value: 8.0
+      unit: m
+    control_distance:
+      value: 4.0
+      unit: m
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      displacement:
+        value: 290.535035
+        unit: um
+        rel_tol: 1.0e-06
+      slab_displacement:
+        value: 262.488447
+        unit: um
+        rel_tol: 1.0e-06
+      twist:
+        value: 7.01164716e-06
+        unit: rad
+        rel_tol: 1.0e-06
+      total_stiffness:
+        value: 97742.4707
+        unit: kN/m
+        rel_tol: 1.0e-06
+      frame_stiffness:
+        value: 282763.636
+        unit: kN/m
+        rel_tol: 1.0e-06
+      twisting_stiffness:
+        value: 1696581.82
+        unit: kN*m
+        rel_tol: 1.0e-06
+      moving_mass:
+        value: 89.0
+        unit: t
+        rel_tol: 1.0e-06
+      sliding_frequency:
+        value: 5.27432376
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8207-B1
+  title: One frame at the centre, point at the centre
+  kind: boundary
+  source: 'No twisting: u = u_x.'
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 750.0
+      unit: rpm
+    frames:
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 0.0
+        unit: m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    sliding_stiffness:
+      value: 800000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 9000000.0
+      unit: kN*m
+    total_height:
+      value: 7.0
+      unit: m
+    machine_mass:
+      value: 20.0
+      unit: t
+    slab_mass:
+      value: 60.0
+      unit: t
+    column_mass:
+      value: 30.0
+      unit: t
+    slab_length:
+      value: 8.0
+      unit: m
+    control_distance:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 20.3371483
+        unit: um
+        rel_tol: 1.0e-06
+      slab_displacement:
+        value: 20.3371483
+        unit: um
+        rel_tol: 1.0e-06
+      twist:
+        value: 0.0
+        unit: rad
+        abs_tol: 1.0e-09
+      total_stiffness:
+        value: 57790.0651
+        unit: kN/m
+        rel_tol: 1.0e-06
+      frame_stiffness:
+        value: 94254.5455
+        unit: kN/m
+        rel_tol: 1.0e-06
+      twisting_stiffness:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      moving_mass:
+        value: 89.0
+        unit: t
+        rel_tol: 1.0e-06
+      sliding_frequency:
+        value: 4.0555683
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8207-R1
+  title: Point at the edge, frame at the centre
+  kind: reject
+  source: Nothing holds the slab against twisting.
+  inputs:
+    force:
+      value: 10.0
+      unit: kN
+    speed:
+      value: 750.0
+      unit: rpm
+    frames:
+    - beam_inertia:
+        value: 0.03
+        unit: m**4
+      column_inertia:
+        value: 0.02
+        unit: m**4
+      column_height:
+        value: 5.0
+        unit: m
+      column_spacing:
+        value: 4.0
+        unit: m
+      distance:
+        value: 0.0
+        unit: m
+    elastic_modulus:
+      value: 30000.0
+      unit: MPa
+    sliding_stiffness:
+      value: 800000.0
+      unit: kN/m
+    rocking_stiffness:
+      value: 9000000.0
+      unit: kN*m
+    total_height:
+      value: 7.0
+      unit: m
+    machine_mass:
+      value: 20.0
+      unit: t
+    slab_mass:
+      value: 60.0
+      unit: t
+    column_mass:
+      value: 30.0
+      unit: t
+    slab_length:
+      value: 8.0
+      unit: m
+    control_distance:
+      value: 4.0
+      unit: m
+  expect_error: invalid_value

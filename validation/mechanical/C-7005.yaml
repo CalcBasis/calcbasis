@@ -1,0 +1,200 @@
+calculation: mechanical/C-7005
+cases:
+- id: C-7005-V1
+  title: Round piles below a slab of 1.2 m
+  kind: hand_calculation
+  source: b_p = 0.64 m; β_hp = 0.9667; λ = 0.5 and 0.8.
+  inputs:
+    pile_size:
+      value: 0.8
+      unit: m
+    cap_height:
+      value: 1.2
+      unit: m
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 4000.0
+      unit: kN
+    group_load:
+      value: 20000.0
+      unit: kN
+    group_x:
+      value: 7.0
+      unit: m
+    group_y:
+      value: 5.0
+      unit: m
+    gap_x:
+      value: 0.55
+      unit: m
+    gap_y:
+      value: 0.88
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      pile_side:
+        value: 0.64
+        unit: m
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 0.966666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      pile_capacity:
+        value: 7408.2008
+        unit: kN
+        rel_tol: 1.0e-06
+      factor_x:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_y:
+        value: 0.84
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_capacity:
+        value: 40745.1044
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 53.9942168
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-7005-V2
+  title: Square pile alone
+  kind: hand_calculation
+  source: 'h = 0.8 m: β_hp = 1.'
+  inputs:
+    shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    cap_height:
+      value: 0.8
+      unit: m
+    effective_depth:
+      value: 720.0
+      unit: mm
+    tensile_strength:
+      value: 1.57
+      unit: MPa
+    pile_load:
+      value: 4000.0
+      unit: kN
+  expect:
+    warnings:
+    - overloaded
+    results:
+      pile_capacity:
+        value: 3544.9344
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 112.837067
+        unit: percent
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-7005-B1
+  title: Wide and narrow gaps
+  kind: boundary
+  source: '2 m counts as h_0 = 0.9 m: λ = 1; 0.1 m gives λ = 0.25 and keeps 0.1 m in the length.'
+  inputs:
+    pile_size:
+      value: 0.6
+      unit: m
+    cap_height:
+      value: 1.0
+      unit: m
+    effective_depth:
+      value: 900.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 1000.0
+      unit: kN
+    group_load:
+      value: 5000.0
+      unit: kN
+    group_x:
+      value: 4.0
+      unit: m
+    group_y:
+      value: 4.0
+      unit: m
+    gap_x:
+      value: 2.0
+      unit: m
+    gap_y:
+      value: 0.1
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      factor_x:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      factor_y:
+        value: 1.86666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_capacity:
+        value: 30415.385
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-7005-R1
+  title: Half of the group
+  kind: reject
+  source: Only the load is given.
+  inputs:
+    pile_size:
+      value: 0.6
+      unit: m
+    cap_height:
+      value: 1.0
+      unit: m
+    effective_depth:
+      value: 900.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 1000.0
+      unit: kN
+    group_load:
+      value: 5000.0
+      unit: kN
+  expect_error: missing_input
+- id: C-7005-R2
+  title: Depth larger than the slab
+  kind: reject
+  source: 1100 mm in 1 m.
+  inputs:
+    pile_size:
+      value: 0.6
+      unit: m
+    cap_height:
+      value: 1.0
+      unit: m
+    effective_depth:
+      value: 1100.0
+      unit: mm
+    tensile_strength:
+      value: 1.43
+      unit: MPa
+    pile_load:
+      value: 1000.0
+      unit: kN
+  expect_error: invalid_value

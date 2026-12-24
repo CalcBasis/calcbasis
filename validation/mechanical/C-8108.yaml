@@ -1,0 +1,188 @@
+calculation: mechanical/C-8108
+cases:
+- id: C-8108-V1
+  title: Pump, mass decides
+  kind: hand_calculation
+  source: 2.2 by 1.2 m; 2.5·2.64/(2.5·2.64) = 1 m.
+  inputs:
+    machine_mass:
+      value: 2.64
+      unit: t
+    frame_x:
+      value: 2.0
+      unit: m
+    frame_y:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      size_x:
+        value: 2.2
+        unit: m
+        rel_tol: 1.0e-06
+      size_y:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      foundation_mass:
+        value: 6.6
+        unit: t
+        rel_tol: 1.0e-06
+      mass_ratio_reached:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8108-V2
+  title: Long bolts near the edge of the frame
+  kind: hand_calculation
+  source: 'M36: 25·36 + 50 = 950 mm; 5·36 = 180 mm; 1.95 + 0.36 m.'
+  inputs:
+    machine_mass:
+      value: 1.0
+      unit: t
+    frame_x:
+      value: 2.0
+      unit: m
+    frame_y:
+      value: 1.0
+      unit: m
+    bolt_diameter:
+      value: 36.0
+      unit: mm
+    bolt_spacing_x:
+      value: 1.95
+      unit: m
+    bolt_spacing_y:
+      value: 0.8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      bolt_length:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_edge_distance:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-06
+      size_x:
+        value: 2.31
+        unit: m
+        rel_tol: 1.0e-06
+      size_y:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 0.95
+        unit: m
+        rel_tol: 1.0e-06
+      foundation_mass:
+        value: 6.5835
+        unit: t
+        rel_tol: 1.0e-06
+- id: C-8108-V3
+  title: Vertical machine
+  kind: hand_calculation
+  source: The width is 1 + 0.8 m.
+  inputs:
+    machine_mass:
+      value: 2.64
+      unit: t
+    frame_x:
+      value: 2.0
+      unit: m
+    frame_y:
+      value: 1.0
+      unit: m
+    shaft_height:
+      value: 0.8
+      unit: m
+  expect:
+    warnings:
+    - wider_for_shaft
+    results:
+      size_y:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      mass_ratio_reached:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8108-B1
+  title: Thin bolts of type III in holes
+  kind: boundary
+  source: 'M20: 400 + 100 mm; 150 mm to the edge.'
+  inputs:
+    machine_mass:
+      value: 0.1
+      unit: t
+    frame_x:
+      value: 1.0
+      unit: m
+    frame_y:
+      value: 1.0
+      unit: m
+    bolt_diameter:
+      value: 20.0
+      unit: mm
+    bolt_type: III
+    bolt_setting: in_holes
+  expect:
+    no_warnings: true
+    results:
+      height:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      bolt_edge_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8108-R1
+  title: Margin too small
+  kind: reject
+  source: 100 mm is the least.
+  inputs:
+    machine_mass:
+      value: 1.0
+      unit: t
+    frame_x:
+      value: 1.0
+      unit: m
+    frame_y:
+      value: 1.0
+      unit: m
+    margin:
+      value: 50.0
+      unit: mm
+  expect_error: out_of_scope
+- id: C-8108-R2
+  title: Bolts without diameter
+  kind: reject
+  source: The edge distance needs it.
+  inputs:
+    machine_mass:
+      value: 1.0
+      unit: t
+    frame_x:
+      value: 1.0
+      unit: m
+    frame_y:
+      value: 1.0
+      unit: m
+    bolt_spacing_x:
+      value: 0.8
+      unit: m
+  expect_error: missing_input

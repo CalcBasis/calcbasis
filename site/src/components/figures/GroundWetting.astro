@@ -1,0 +1,14 @@
+---
+/** Footing on layers of soil that move when they get wet, section. Slots: d, hi, zs, ds. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 338" role="img" aria-label="A footing stands on layers of soil. Water seeps down beside it, and the ground moves.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="270" fill="#efe6d5" /><rect x="10" y="170" width="420" height="70" fill="#e6d3a8" stroke="none" /><rect x="10" y="240" width="420" height="60" fill="#d8c08a" stroke="none" /><rect x="10" y="300" width="420" height="30" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><path d="M10 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 170 H430 M10 240 H430 M10 300 H430" stroke="#a08a52" stroke-width="1.2" stroke-dasharray="8 5" fill="none" />
+  <rect x="196" y="24" width="48" height="82" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><rect x="150" y="106" width="140" height="34" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M330 80 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" /><path d="M352 100 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" /><path d="M324 122 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" /><path d="M346 150 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" /><path d="M326 182 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" /><path d="M350 206 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" /><path d="M330 252 q7 11 0 15 q-7 -4 0 -15 Z" fill="#2f6f8f" />{l.ds && <line x1="220" y1="146" x2="220" y2="190" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.d && <g><path d="M146 140 H92" /><line x1="104" y1="62" x2="104" y2="138" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hi && <g><line x1="132" y1="172" x2="132" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.zs && <g><path d="M146 140 H42" stroke-dasharray="5 4" /><line x1="54" y1="142" x2="54" y2="298" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.d} x={78} y={106} /><Sym s={l.hi} x={148} y={212} /><Sym s={l.zs} x={28} y={226} /></g><g class="sym load"><Sym s={l.ds} x={230} y={176} /></g>
+</svg>

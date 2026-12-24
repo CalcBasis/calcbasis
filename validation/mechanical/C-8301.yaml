@@ -1,0 +1,194 @@
+calculation: mechanical/C-8301
+cases:
+- id: C-8301-V1
+  title: Die hammer of 3 t on clay
+  kind: hand_calculation
+  source: v_0 = 0.65·√(2g·1.2·170/30); u_z = 0.6·0.5·v_0·30/√(1.2e6·4000); ω = 1.6·√(1.2e6·g/4000).
+  inputs:
+    drive: double_acting
+    falling_weight:
+      value: 30.0
+      unit: kN
+    stroke:
+      value: 1.2
+      unit: m
+    steam_pressure:
+      value: 700.0
+      unit: kPa
+    piston_area:
+      value: 0.2
+      unit: m**2
+    work: die_steel
+    total_weight:
+      value: 4000.0
+      unit: kN
+    stiffness:
+      value: 1200000.0
+      unit: kN/m
+    ground: natural
+    allowed_displacement:
+      value: 1.0
+      unit: mm
+    allowed_acceleration:
+      value: 10.0
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      impact_speed_used:
+        value: 7.50659782
+        unit: m/s
+        rel_tol: 1.0e-06
+      displacement:
+        value: 0.975135662
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 13.8121434
+        unit: Hz
+        rel_tol: 1.0e-06
+      acceleration:
+        value: 7.34424126
+        unit: m/s**2
+        rel_tol: 1.0e-06
+- id: C-8301-V2
+  title: Free forging hammer on piles
+  kind: cross_check
+  source: 'Impulse on a mass on a spring: speed of the block (1 + e)·v_0·m/M with 1 + e = ψ_e·√g, amplitude is speed
+    over ω.'
+  inputs:
+    drive: single_acting
+    falling_weight:
+      value: 20.0
+      unit: kN
+    stroke:
+      value: 1.0
+      unit: m
+    work: open
+    total_weight:
+      value: 2000.0
+      unit: kN
+    stiffness:
+      value: 1500000.0
+      unit: kN/m
+    ground: piles
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 0.582166492
+        unit: mm
+        rel_tol: 1.0e-06
+      natural_frequency:
+        value: 13.6493227
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: C-8301-V3
+  title: Speed from the blow energy, offset block
+  kind: hand_calculation
+  source: v_0 = √(2.2·g·75/30); edge factor 1 + 3·0.2/5.
+  inputs:
+    drive: energy
+    falling_weight:
+      value: 30.0
+      unit: kN
+    blow_energy:
+      value: 75.0
+      unit: kJ
+    work: die_nonferrous
+    total_weight:
+      value: 4000.0
+      unit: kN
+    stiffness:
+      value: 1200000.0
+      unit: kN/m
+    ground: natural
+    offset:
+      value: 0.2
+      unit: m
+    base_side:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      impact_speed_used:
+        value: 7.34415244
+        unit: m/s
+        rel_tol: 1.0e-06
+      edge_displacement:
+        value: 0.747962175
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8301-B1
+  title: Offset of exactly 5 %
+  kind: boundary
+  source: No warning; factor 1.15.
+  inputs:
+    drive: given
+    impact_speed:
+      value: 5.0
+      unit: m/s
+    falling_weight:
+      value: 30.0
+      unit: kN
+    work: die_steel
+    total_weight:
+      value: 4000.0
+      unit: kN
+    stiffness:
+      value: 1200000.0
+      unit: kN/m
+    ground: natural
+    offset:
+      value: 0.25
+      unit: m
+    base_side:
+      value: 5.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      edge_displacement:
+        value: 0.746946911
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8301-R1
+  title: Stroke missing
+  kind: reject
+  source: Single acting.
+  inputs:
+    drive: single_acting
+    falling_weight:
+      value: 30.0
+      unit: kN
+    work: open
+    total_weight:
+      value: 4000.0
+      unit: kN
+    stiffness:
+      value: 1200000.0
+      unit: kN/m
+    ground: natural
+  expect_error: missing_input
+- id: C-8301-R2
+  title: Hammer heavier than its foundation
+  kind: reject
+  source: Contradiction.
+  inputs:
+    drive: given
+    impact_speed:
+      value: 5.0
+      unit: m/s
+    falling_weight:
+      value: 30.0
+      unit: kN
+    work: open
+    total_weight:
+      value: 25.0
+      unit: kN
+    stiffness:
+      value: 1200000.0
+      unit: kN/m
+    ground: natural
+  expect_error: invalid_value

@@ -1,0 +1,227 @@
+calculation: mechanical/C-6401
+cases:
+- id: C-6401-V1
+  title: Straight pile in rock 1b, base and bond
+  kind: hand_calculation
+  source: 7500 kPa on 1.5 m; 2 m of the socket after 0.5 m, less than 3 m.
+  inputs:
+    pile_type: bored
+    rock: 1b
+    socket_diameter:
+      value: 1.5
+      unit: m
+    socket_length:
+      value: 2.5
+      unit: m
+    count: both
+    load:
+      value: 15000.0
+      unit: kN
+    uplift:
+      value: 2000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      base_load:
+        value: 13253.594
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_load:
+        value: 6597.34457
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 19850.9386
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_uplift:
+        value: 3298.67229
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.5631777
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6401-V2
+  title: Belled pile in rock 1c
+  kind: hand_calculation
+  source: Base of 3.3 m = 1.65·2 m; 1.25 m of bond above 0.75 m.
+  inputs:
+    pile_type: belled
+    rock: 1c
+    socket_diameter:
+      value: 2.0
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    base_diameter:
+      value: 3.3
+      unit: m
+    count: both
+  expect:
+    no_warnings: true
+    results:
+      base_load:
+        value: 42764.93
+        unit: kN
+        rel_tol: 1.0e-06
+      length_with_base:
+        value: 1.25
+        unit: m
+        rel_tol: 1.0e-06
+      bond_load:
+        value: 5497.78714
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6401-V3
+  title: Mini-pile with four bars
+  kind: hand_calculation
+  source: 0.475·500·7854 mm²; bond of 0.19 m in rock 1c over 4.7 m; grout with 0.8 MPa.
+  inputs:
+    pile_type: mini
+    rock: 1c
+    socket_diameter:
+      value: 0.19
+      unit: m
+    socket_length:
+      value: 5.0
+      unit: m
+    bar_count:
+      value: 4.0
+      unit: '1'
+    bar_diameter:
+      value: 50.0
+      unit: mm
+    bar_strength:
+      value: 500.0
+      unit: MPa
+    bar_perimeter:
+      value: 477.079632679
+      unit: mm
+    load:
+      value: 1500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      steel_load:
+        value: 1865.32064
+        unit: kN
+        rel_tol: 1.0e-06
+      bond_load:
+        value: 1963.80957
+        unit: kN
+        rel_tol: 1.0e-06
+      grout_load:
+        value: 1793.81942
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_load:
+        value: 1793.81942
+        unit: kN
+        rel_tol: 1.0e-06
+      allowable_uplift:
+        value: 981.904784
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6401-V4
+  title: Bond only in weak rock
+  kind: hand_calculation
+  source: 300 kPa over 5.7 m.
+  inputs:
+    pile_type: bored
+    rock: '2'
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 6.0
+      unit: m
+    count: bond
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 5372.12344
+        unit: kN
+        rel_tol: 1.0e-06
+      counted_length:
+        value: 5.7
+        unit: m
+        rel_tol: 1.0e-06
+      length_with_base:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6401-B1
+  title: Longest bond with the base
+  kind: boundary
+  source: '4 m wide: 6 m instead of 8 m.'
+  inputs:
+    pile_type: bored
+    rock: 1a
+    socket_diameter:
+      value: 4.0
+      unit: m
+    socket_length:
+      value: 9.0
+      unit: m
+    count: both
+  expect:
+    no_warnings: true
+    results:
+      length_with_base:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      base_load:
+        value: 125663.706
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6401-R1
+  title: Socket too short
+  kind: reject
+  source: 0.4 m in rock 1a.
+  inputs:
+    pile_type: bored
+    rock: 1a
+    socket_diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 0.4
+      unit: m
+  expect_error: out_of_scope
+- id: C-6401-R2
+  title: Bell-out too wide
+  kind: reject
+  source: 2 diameters.
+  inputs:
+    pile_type: belled
+    rock: 1c
+    socket_diameter:
+      value: 1.5
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    base_diameter:
+      value: 3.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-6401-R3
+  title: Mini-pile without bars
+  kind: reject
+  source: The bars are missing.
+  inputs:
+    pile_type: mini
+    rock: 1c
+    socket_diameter:
+      value: 0.19
+      unit: m
+    socket_length:
+      value: 5.0
+      unit: m
+  expect_error: missing_input

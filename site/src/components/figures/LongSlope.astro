@@ -1,0 +1,15 @@
+---
+/** Long slope with a slip plane parallel to its surface. Slots: be, z, hw, W, N, T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 334" role="img" aria-label="A long even slope. A layer of the same thickness could slide down along a plane below the surface.">
+  <Defs />
+  <path d="M20 250.0 L420 63.5 V330 H20 Z" fill="#efe6d5" /><path d="M20 250.0 L420 63.5" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M20 312.0 L420 125.5" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" />{l.hw && <path d="M20 280.0 L420 93.5" stroke="#2f6f8f" stroke-width="1.8" fill="none" />}
+  <path d="M190 170.7 L250 142.7 V204.7 L190 232.7 Z" fill="#e2d0a6" stroke="#14232b" stroke-width="1.5" />
+  {l.W && <line x1="220" y1="174.7" x2="220" y2="210.7" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.T && <line x1="196" y1="239.9" x2="246" y2="216.6" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.z && <g><line x1="330" y1="107.4" x2="330" y2="165.4" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hw && <g><line x1="296" y1="153.3" x2="296" y2="181.3" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.be && <g><path d="M60 231.3 H150 M130 231.3 A70 70 0 0 0 123.4 201.7" /></g>}</g>
+  <g class="sym"><Sym s={l.z} x={338} y={139.4} /><Sym s={l.hw} x={302} y={164.5} /><Sym s={l.be} x={140} y={221.3} /></g><g class="sym load"><Sym s={l.W} x={204} y={194.2} /><Sym s={l.T} x={250} y={232.7} /></g>
+</svg>

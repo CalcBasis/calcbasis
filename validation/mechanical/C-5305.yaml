@@ -1,0 +1,191 @@
+calculation: mechanical/C-5305
+cases:
+- id: C-5305-V1
+  title: 'Example of the guide: 24 ft between joints'
+  kind: published
+  source: 'DoD guide, 6-2.3: 1.5·100 psf·24 ft/(2·26 667 psi) = 0.0675 in²/ft by the formula with μ = 1.5.'
+  inputs:
+    thickness:
+      value: 0.2032
+      unit: m
+    unit_weight:
+      value: 23.5631195768
+      unit: kN/m**3
+    yield_strength:
+      value: 275.790291727
+      unit: MPa
+    panel_length:
+      value: 7.3152
+      unit: m
+  expect:
+    warnings:
+    - joints_too_far
+    results:
+      drag_steel:
+        value: 142.875
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-5305-V2
+  title: Slab of 200 mm with 565 mm²/m
+  kind: hand_calculation
+  source: ρ = 0.2825 %; ∛(0.0109·200·(420·0.2825)²) = 31.3, so 23 m counts.
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    steel_area:
+      value: 565.0
+      unit: mm**2/m
+    yield_strength:
+      value: 420.0
+      unit: MPa
+    panel_length:
+      value: 15.0
+      unit: m
+    panel_width:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      steel_percent:
+        value: 0.2825
+        unit: percent
+        rel_tol: 1.0e-06
+      reinforced_joint_spacing:
+        value: 23.0
+        unit: m
+        rel_tol: 1.0e-06
+      drag_steel:
+        value: 192.857143
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      spacing_utilization:
+        value: 65.2173913
+        unit: percent
+        rel_tol: 1.0e-06
+      steel_utilization:
+        value: 34.1340076
+        unit: percent
+        rel_tol: 1.0e-06
+      panel_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5305-V3
+  title: Thin slab with 0.1 % steel
+  kind: hand_calculation
+  source: ∛(0.0109·150·28²) = 10.9 m.
+  inputs:
+    thickness:
+      value: 0.15
+      unit: m
+    steel_area:
+      value: 150.0
+      unit: mm**2/m
+    panel_length:
+      value: 9.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      reinforced_joint_spacing:
+        value: 10.8628706
+        unit: m
+        rel_tol: 1.0e-06
+      drag_steel:
+        value: 130.178571
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-5305-V4
+  title: Fibre bars and a long panel
+  kind: hand_calculation
+  source: f = 0.0012·45 000 = 54 MPa; ratio 6/4 = 1.5.
+  inputs:
+    thickness:
+      value: 0.2032
+      unit: m
+    shrinkage: normal
+    panel_length:
+      value: 6.0
+      unit: m
+    panel_width:
+      value: 4.0
+      unit: m
+    bar_kind: frp
+    bar_modulus:
+      value: 45000.0
+      unit: MPa
+  expect:
+    warnings:
+    - joints_too_far
+    - panel_too_long
+    results:
+      plain_joint_spacing:
+        value: 5.27304
+        unit: m
+        rel_tol: 1.0e-06
+      drag_steel:
+        value: 406.4
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      panel_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-5305-B1
+  title: Thinnest slab, high shrinkage
+  kind: boundary
+  source: 24·0.1016 = 2.44 m.
+  inputs:
+    thickness:
+      value: 0.1016
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      plain_joint_spacing:
+        value: 2.4384
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-5305-B2
+  title: More than 0.5 % steel
+  kind: boundary
+  source: 0.6 % needs no contraction joints.
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    steel_area:
+      value: 1200.0
+      unit: mm**2/m
+  expect:
+    warnings:
+    - no_contraction_joints
+    results:
+      steel_percent:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-5305-R1
+  title: Slab of 80 mm
+  kind: reject
+  source: The guide starts at 100 mm.
+  inputs:
+    thickness:
+      value: 0.08
+      unit: m
+  expect_error: out_of_scope
+- id: C-5305-R2
+  title: Fibre bars without a modulus
+  kind: reject
+  source: The stress follows from it.
+  inputs:
+    thickness:
+      value: 0.2
+      unit: m
+    panel_length:
+      value: 5.0
+      unit: m
+    bar_kind: frp
+  expect_error: missing_input

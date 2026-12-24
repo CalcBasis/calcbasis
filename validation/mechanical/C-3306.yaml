@@ -1,0 +1,191 @@
+calculation: mechanical/C-3306
+cases:
+- id: C-3306-V1
+  title: Tower with 24 mm over 8 m
+  kind: hand_calculation
+  source: 'θ = 0.003: 120 mm at 40 m; 5000 kN·18 m·0.003 = 270 kN·m.'
+  inputs:
+    difference:
+      value: 24.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    weight:
+      value: 5000.0
+      unit: kN
+    gravity_height:
+      value: 18.0
+      unit: m
+    section_modulus:
+      value: 50.2654824574
+      unit: m**3
+    other_moment:
+      value: 5400.0
+      unit: kN*m
+  expect:
+    warnings:
+    - no_further_tilt
+    results:
+      tilt:
+        value: 0.003
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_moment:
+        value: 270.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      eccentricity:
+        value: 54.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_pressure:
+        value: 5.37147933
+        unit: kPa
+        rel_tol: 1.0e-06
+      moment_share:
+        value: 5.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-3306-V2
+  title: The tilt grows with the leaning weight
+  kind: cross_check
+  source: θ = 0.003 + G·h·θ/K repeated until it stays the same.
+  inputs:
+    difference:
+      value: 24.0
+      unit: mm
+    distance:
+      value: 8.0
+      unit: m
+    height:
+      value: 40.0
+      unit: m
+    weight:
+      value: 5000.0
+      unit: kN
+    gravity_height:
+      value: 18.0
+      unit: m
+    rotational_stiffness:
+      value: 1800000.0
+      unit: kN*m/rad
+  expect:
+    no_warnings: true
+    results:
+      tilt:
+        value: 0.00315789474
+        unit: '1'
+        rel_tol: 1.0e-06
+      stability_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      extra_moment:
+        value: 284.210526
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-3306-V3
+  title: Soft base
+  kind: hand_calculation
+  source: 'λ = 4: the tilt grows by 4/3.'
+  inputs:
+    difference:
+      value: 30.0
+      unit: mm
+    distance:
+      value: 10.0
+      unit: m
+    height:
+      value: 30.0
+      unit: m
+    weight:
+      value: 4000.0
+      unit: kN
+    gravity_height:
+      value: 10.0
+      unit: m
+    rotational_stiffness:
+      value: 160000.0
+      unit: kN*m/rad
+  expect:
+    warnings:
+    - soft_base
+    results:
+      tilt:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplification:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      top_movement:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-3306-B1
+  title: Even settlement
+  kind: boundary
+  source: No tilt.
+  inputs:
+    difference:
+      value: 0.0
+      unit: mm
+    distance:
+      value: 10.0
+      unit: m
+    height:
+      value: 30.0
+      unit: m
+    weight:
+      value: 4000.0
+      unit: kN
+    gravity_height:
+      value: 10.0
+      unit: m
+    rotational_stiffness:
+      value: 10000000.0
+      unit: kN*m/rad
+  expect:
+    no_warnings: true
+    results:
+      tilt:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      extra_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: C-3306-R1
+  title: Ground too soft to stand
+  kind: reject
+  source: The stiffness is below the weight moment.
+  inputs:
+    difference:
+      value: 30.0
+      unit: mm
+    distance:
+      value: 10.0
+      unit: m
+    height:
+      value: 30.0
+      unit: m
+    weight:
+      value: 4000.0
+      unit: kN
+    gravity_height:
+      value: 10.0
+      unit: m
+    rotational_stiffness:
+      value: 30000.0
+      unit: kN*m/rad
+  expect_error: out_of_scope

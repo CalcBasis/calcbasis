@@ -1,0 +1,202 @@
+calculation: mechanical/C-9506
+cases:
+- id: C-9506-V1
+  title: 2 m slab under foam between sheets
+  kind: hand_calculation
+  source: 0.5·2·0.04·20/(2·20)·1.5 = 0.03 m.
+  inputs:
+    thickness:
+      value: 2.0
+      unit: m
+    insulation_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    concrete_conductivity:
+      value: 2.0
+      unit: W/(m*K)
+    cover: open_between_two_sheets
+  expect:
+    no_warnings: true
+    results:
+      insulation_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      wind_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9506-V2
+  title: With the virtual thickness
+  kind: hand_calculation
+  source: δ = 0.0156 m; R_s = δ/0.04 + 1/76.6124; h_v = 2·R_s.
+  inputs:
+    thickness:
+      value: 2.0
+      unit: m
+    insulation_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    concrete_conductivity:
+      value: 2.0
+      unit: W/(m*K)
+    surface_to_air:
+      value: 15.0
+      unit: delta_degC
+    core_to_surface:
+      value: 25.0
+      unit: delta_degC
+    cover: windproof
+    wind: up_to_4
+    surface_coefficient:
+      value: 76.6124
+      unit: W/(m**2*K)
+  expect:
+    no_warnings: true
+    results:
+      insulation_thickness:
+        value: 15.6
+        unit: mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 0.403052717
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      virtual_thickness:
+        value: 0.806105435
+        unit: m
+        rel_tol: 1.0e-06
+      total_thickness:
+        value: 2.80610543
+        unit: m
+        rel_tol: 1.0e-06
+      transfer_coefficient:
+        value: 2.48106502
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-06
+- id: C-9506-V3
+  title: Layers as laid
+  kind: hand_calculation
+  source: 0.001/0.2 + 0.05/0.1 + 1/50.
+  inputs:
+    thickness:
+      value: 1.5
+      unit: m
+    insulation_conductivity:
+      value: 0.1
+      unit: W/(m*K)
+    concrete_conductivity:
+      value: 1.8
+      unit: W/(m*K)
+    cover: open_with_sheet_on_top
+    wind: up_to_4
+    surface_coefficient:
+      value: 50.0
+      unit: W/(m**2*K)
+    layers:
+    - layer_thickness:
+        value: 1.0
+        unit: mm
+      conductivity:
+        value: 0.2
+        unit: W/(m*K)
+    - layer_thickness:
+        value: 50.0
+        unit: mm
+      conductivity:
+        value: 0.1
+        unit: W/(m*K)
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 0.525
+        unit: m**2*K/W
+        rel_tol: 1.0e-06
+      virtual_thickness:
+        value: 0.945
+        unit: m
+        rel_tol: 1.0e-06
+      wind_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      insulation_thickness:
+        value: 66.6666667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9506-B1
+  title: Open material in the wind
+  kind: boundary
+  source: The largest factor of the table.
+  inputs:
+    thickness:
+      value: 2.0
+      unit: m
+    insulation_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    concrete_conductivity:
+      value: 2.0
+      unit: W/(m*K)
+    cover: open_with_sheet_on_concrete
+  expect:
+    no_warnings: true
+    results:
+      wind_factor:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      insulation_thickness:
+        value: 46.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9506-R1
+  title: Layers without the air
+  kind: reject
+  source: surface_coefficient is missing.
+  inputs:
+    thickness:
+      value: 2.0
+      unit: m
+    insulation_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    concrete_conductivity:
+      value: 2.0
+      unit: W/(m*K)
+    cover: windproof
+    layers:
+    - layer_thickness:
+        value: 50.0
+        unit: mm
+      conductivity:
+        value: 0.1
+        unit: W/(m*K)
+  expect_error: missing_input
+- id: C-9506-R2
+  title: Layer without conductivity
+  kind: reject
+  source: Zero is not possible.
+  inputs:
+    thickness:
+      value: 2.0
+      unit: m
+    insulation_conductivity:
+      value: 0.04
+      unit: W/(m*K)
+    concrete_conductivity:
+      value: 2.0
+      unit: W/(m*K)
+    cover: windproof
+    surface_coefficient:
+      value: 50.0
+      unit: W/(m**2*K)
+    layers:
+    - layer_thickness:
+        value: 50.0
+        unit: mm
+      conductivity:
+        value: 0.0
+        unit: W/(m*K)
+  expect_error: invalid_value

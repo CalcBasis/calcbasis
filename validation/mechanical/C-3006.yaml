@@ -1,0 +1,243 @@
+calculation: mechanical/C-3006
+cases:
+- id: C-3006-V1
+  title: Steep rock below a frame
+  kind: hand_calculation
+  source: 'h/b = 1.0: 1.17·30. 30 % is above the 25 % for 200 kPa.'
+  inputs:
+    soil_settlement:
+      value: 30.0
+      unit: mm
+    soil_thickness:
+      value: 2.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    rock_slope:
+      value: 30.0
+      unit: percent
+    bearing_capacity:
+      value: 220.0
+      unit: kPa
+    structure: light_masonry_or_frame
+  expect:
+    warnings:
+    - settlement_check_needed
+    - weak_seam
+    results:
+      settlement:
+        value: 35.1
+        unit: mm
+        rel_tol: 1.0e-06
+      used_factor:
+        value: 1.17
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 25.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_waived:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-3006-V2
+  title: Bent, middle column
+  kind: hand_calculation
+  source: 'h/b = 1.75: between 1.12 and 1.09. 60 % is below 70 % at 300 kPa.'
+  inputs:
+    soil_settlement:
+      value: 20.0
+      unit: mm
+    soil_thickness:
+      value: 3.5
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    rock_slope:
+      value: 60.0
+      unit: percent
+    bearing_capacity:
+      value: 300.0
+      unit: kPa
+    structure: bent_middle_columns
+  expect:
+    warnings:
+    - weak_seam
+    results:
+      settlement:
+        value: 22.1
+        unit: mm
+        rel_tol: 1.0e-06
+      used_factor:
+        value: 1.105
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+      check_waived:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3006-V3
+  title: Flat rock
+  kind: hand_calculation
+  source: 'h/b = 0.75: (1.26 + 1.17)/2.'
+  inputs:
+    soil_settlement:
+      value: 10.0
+      unit: mm
+    soil_thickness:
+      value: 3.0
+      unit: m
+    width:
+      value: 4.0
+      unit: m
+    rock_slope:
+      value: 0.0
+      unit: percent
+    bearing_capacity:
+      value: 180.0
+      unit: kPa
+    structure: other
+  expect:
+    no_warnings: true
+    results:
+      settlement:
+        value: 12.15
+        unit: mm
+        rel_tol: 1.0e-06
+      allowed_slope:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      check_waived:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-3006-B1
+  title: Slope on the limit
+  kind: boundary
+  source: 30 % is allowed at 200 kPa for an edge column with a wall.
+  inputs:
+    soil_settlement:
+      value: 10.0
+      unit: mm
+    soil_thickness:
+      value: 5.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    rock_slope:
+      value: 30.0
+      unit: percent
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    structure: bent_edge_columns_with_wall
+  expect:
+    warnings:
+    - weak_seam
+    results:
+      settlement:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+      check_waived:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3006-B2
+  title: Very thin soil
+  kind: boundary
+  source: 'Below the table: the first value.'
+  inputs:
+    soil_settlement:
+      value: 10.0
+      unit: mm
+    soil_thickness:
+      value: 0.5
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    rock_slope:
+      value: 5.0
+      unit: percent
+    bearing_capacity:
+      value: 200.0
+      unit: kPa
+    structure: other
+  expect:
+    warnings:
+    - thin_soil
+    results:
+      settlement:
+        value: 12.6
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-3006-B3
+  title: Soft soil is not in the table
+  kind: boundary
+  source: Below 150 kPa no slope is allowed without a check.
+  inputs:
+    soil_settlement:
+      value: 10.0
+      unit: mm
+    soil_thickness:
+      value: 5.0
+      unit: m
+    width:
+      value: 2.0
+      unit: m
+    rock_slope:
+      value: 12.0
+      unit: percent
+    bearing_capacity:
+      value: 140.0
+      unit: kPa
+    structure: light_masonry_or_frame
+  expect:
+    warnings:
+    - settlement_check_needed
+    - weak_seam
+    results:
+      allowed_slope:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      check_waived:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-3006-R1
+  title: No width
+  kind: reject
+  source: The width must be positive.
+  inputs:
+    soil_settlement:
+      value: 10.0
+      unit: mm
+    soil_thickness:
+      value: 5.0
+      unit: m
+    width:
+      value: 0.0
+      unit: m
+    rock_slope:
+      value: 12.0
+      unit: percent
+    bearing_capacity:
+      value: 140.0
+      unit: kPa
+    structure: other
+  expect_error: out_of_scope

@@ -1,0 +1,14 @@
+---
+/** Pile that is pulled up, with cracks, section. Slots: N, d, w, bars, c. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 350" role="img" aria-label="A pile is pulled up. Fine cracks run across it, and the bars hold them together.">
+  <Defs />
+  <rect x="10" y="90" width="420" height="250" fill="#efe6d5" /><path d="M10 90 H430" stroke="#7d6b45" stroke-width="2" />
+  <rect x="175.0" y="70" width="90" height="250" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M191 40 V312 M249 40 V312" fill="none" stroke="#b93a0a" stroke-width="2.5" /><path d="M175 130 l12 -3 l14 5 l18 -4 l16 4 l16 -3 l14 1" fill="none" stroke="#fff" stroke-width="3" /><path d="M175 180 l12 -3 l14 5 l18 -4 l16 4 l16 -3 l14 1" fill="none" stroke="#fff" stroke-width="3" /><path d="M175 230 l12 -3 l14 5 l18 -4 l16 4 l16 -3 l14 1" fill="none" stroke="#fff" stroke-width="3" /><path d="M175 280 l12 -3 l14 5 l18 -4 l16 4 l16 -3 l14 1" fill="none" stroke="#fff" stroke-width="3" /><line x1="220" y1="66" x2="220" y2="8" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="177" y1="304" x2="263" y2="304" marker-start="url(#ah)" marker-end="url(#ah)" />{l.w && <g><path d="M265 180 H330" /></g>}{l.bars && <g><path d="M191 206 H120" /></g>}{l.c && <g><line x1="177" y1="155" x2="189" y2="155" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M175 155 H120" /></g>}</g>
+  <g class="sym"><Sym s={l.d} x={216} y={298} /><Sym s={l.c} x={92} y={160} /></g><g class="sym load"><Sym s={l.N} x={230} y={28} /><Sym s={l.w} x={336} y={184} /><Sym s={l.bars} x={98} y={211} /></g>
+</svg>

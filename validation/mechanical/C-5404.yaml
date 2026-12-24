@@ -1,0 +1,296 @@
+calculation: mechanical/C-5404
+cases:
+- id: C-5404-V1
+  title: Slab of 400 mm below 4 m of water
+  kind: hand_calculation
+  source: q_n = 1.5·40 − 12 = 48 kPa; M_0 = 48·8·6²/8 = 1728 kN·m. Steel by bisection.
+  inputs:
+    water_head:
+      value: 4.0
+      unit: m
+    dead_load:
+      value: 12.0
+      unit: kPa
+    span:
+      value: 8.0
+      unit: m
+    cross_span:
+      value: 8.0
+      unit: m
+    support_size:
+      value: 2.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 340.0
+      unit: mm
+    edge: interior
+    concrete: C30
+    steel: HRB400
+  expect:
+    no_warnings: true
+    results:
+      net_uplift:
+        value: 48.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      water_pressure:
+        value: 40.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      weight_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_moment:
+        value: 1728.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      column_support_moment:
+        value: 210.6
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      column_support_steel:
+        value: 1846.86648
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      column_span_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      middle_support_steel:
+        value: 800.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      middle_span_moment:
+        value: 60.48
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-5404-V2
+  title: End span clamped into the basement wall
+  kind: hand_calculation
+  source: q_n = 1.3·50 − 0.9·15 = 51.5 kPa.
+  inputs:
+    water_head:
+      value: 5.0
+      unit: m
+    dead_load:
+      value: 15.0
+      unit: kPa
+    span:
+      value: 7.8
+      unit: m
+    cross_span:
+      value: 7.8
+      unit: m
+    support_size:
+      value: 2.2
+      unit: m
+    height:
+      value: 450.0
+      unit: mm
+    effective_depth:
+      value: 390.0
+      unit: mm
+    edge: clamped
+    concrete: C30
+    steel: HRB400
+    water_factor:
+      value: 1.3
+      unit: '1'
+    weight_factor:
+      value: 0.9
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      net_uplift:
+        value: 51.5
+        unit: kPa
+        rel_tol: 1.0e-06
+      edge_moment:
+        value: 262.444
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      edge_steel:
+        value: 1998.11808
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      column_span_moment:
+        value: 84.7896
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: C-5404-B1
+  title: Slab of exactly 350 mm with little uplift
+  kind: boundary
+  source: The smallest steel of 0.2 % decides everywhere.
+  inputs:
+    water_head:
+      value: 1.0
+      unit: m
+    dead_load:
+      value: 10.0
+      unit: kPa
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    support_size:
+      value: 2.0
+      unit: m
+    height:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 290.0
+      unit: mm
+    edge: interior
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - minimum_steel_governs
+    results:
+      net_uplift:
+        value: 5.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      minimum_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      column_support_steel:
+        value: 700.0
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-5404-B2
+  title: Slab below 350 mm
+  kind: boundary
+  source: JGJ 476 asks for 350 mm.
+  inputs:
+    water_head:
+      value: 2.0
+      unit: m
+    dead_load:
+      value: 8.0
+      unit: kPa
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    support_size:
+      value: 2.0
+      unit: m
+    height:
+      value: 300.0
+      unit: mm
+    effective_depth:
+      value: 250.0
+      unit: mm
+    edge: interior
+    concrete: C30
+    steel: HRB400
+  expect:
+    warnings:
+    - slab_too_thin
+    results:
+      net_uplift:
+        value: 22.0
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-5404-R1
+  title: Slab heavier than the water
+  kind: reject
+  source: 1.5·10 − 16 kPa is below zero.
+  inputs:
+    water_head:
+      value: 1.0
+      unit: m
+    dead_load:
+      value: 16.0
+      unit: kPa
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    support_size:
+      value: 2.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 340.0
+      unit: mm
+    edge: interior
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: C-5404-R2
+  title: Slab too thin for the moment
+  kind: reject
+  source: No steel on the pressed side is counted.
+  inputs:
+    water_head:
+      value: 12.0
+      unit: m
+    dead_load:
+      value: 10.0
+      unit: kPa
+    span:
+      value: 9.0
+      unit: m
+    cross_span:
+      value: 9.0
+      unit: m
+    support_size:
+      value: 2.0
+      unit: m
+    height:
+      value: 350.0
+      unit: mm
+    effective_depth:
+      value: 290.0
+      unit: mm
+    edge: interior
+    concrete: C30
+    steel: HRB400
+  expect_error: out_of_scope
+- id: C-5404-R3
+  title: Footings that touch
+  kind: reject
+  source: Nothing is left between them.
+  inputs:
+    water_head:
+      value: 4.0
+      unit: m
+    dead_load:
+      value: 12.0
+      unit: kPa
+    span:
+      value: 6.0
+      unit: m
+    cross_span:
+      value: 6.0
+      unit: m
+    support_size:
+      value: 6.0
+      unit: m
+    height:
+      value: 400.0
+      unit: mm
+    effective_depth:
+      value: 340.0
+      unit: mm
+    edge: interior
+    concrete: C30
+    steel: HRB400
+  expect_error: invalid_value

@@ -1,0 +1,287 @@
+calculation: mechanical/C-2505
+cases:
+- id: C-2505-V1
+  title: Blow count in silty sand
+  kind: hand_calculation
+  source: N60 = 10, 12 % fines, magnitude 7.
+  inputs:
+    method: spt
+    blow_count:
+      value: 10.0
+      unit: '1'
+    fines_content:
+      value: 12.0
+      unit: percent
+    magnitude:
+      value: 7.0
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    surface_acceleration:
+      value: 0.2
+      unit: '1'
+    total_stress:
+      value: 95.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+  expect:
+    warnings:
+    - liquefies
+    results:
+      cyclic_stress_ratio:
+        value: 0.197960208
+        unit: '1'
+        rel_tol: 1.0e-06
+      normalized_resistance:
+        value: 14.8710714
+        unit: '1'
+        rel_tol: 1.0e-06
+      magnitude_factor:
+        value: 1.19274888
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_ratio_7_5:
+        value: 0.16083205
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 0.96904448
+        unit: '1'
+        rel_tol: 1.0e-06
+      liquefies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2505-V2
+  title: Cone in sand
+  kind: hand_calculation
+  source: q_c = 6 MPa, f_s = 40 kPa; I_c with n = 0.5.
+  inputs:
+    method: cpt
+    cone_resistance:
+      value: 6000.0
+      unit: kPa
+    sleeve_friction:
+      value: 40.0
+      unit: kPa
+    magnitude:
+      value: 6.5
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    surface_acceleration:
+      value: 0.2
+      unit: '1'
+    total_stress:
+      value: 95.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+  expect:
+    warnings:
+    - soil_index
+    results:
+      normalized_resistance:
+        value: 92.387383
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_ratio_7_5:
+        value: 0.153336629
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 1.11688849
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2505-V3
+  title: Shear wave velocity
+  kind: hand_calculation
+  source: '150 m/s, 20 % fines: V_c = 210 m/s.'
+  inputs:
+    method: shear_wave
+    shear_wave_velocity:
+      value: 150.0
+      unit: m/s
+    fines_content:
+      value: 20.0
+      unit: percent
+    magnitude:
+      value: 7.5
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    surface_acceleration:
+      value: 0.2
+      unit: '1'
+    total_stress:
+      value: 95.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+  expect:
+    warnings:
+    - liquefies
+    results:
+      normalized_resistance:
+        value: 170.432905
+        unit: '1'
+        rel_tol: 1.0e-06
+      resistance_ratio_7_5:
+        value: 0.105602584
+        unit: '1'
+        rel_tol: 1.0e-06
+      cyclic_resistance_ratio:
+        value: 0.105564456
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 0.533260984
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2505-V4
+  title: Deeper clean sand
+  kind: hand_calculation
+  source: 13 m, second line of r_d; K_σ = 0.95.
+  inputs:
+    method: spt
+    blow_count:
+      value: 20.0
+      unit: '1'
+    fines_content:
+      value: 3.0
+      unit: percent
+    magnitude:
+      value: 7.5
+      unit: '1'
+    depth:
+      value: 13.0
+      unit: m
+    surface_acceleration:
+      value: 0.15
+      unit: '1'
+    total_stress:
+      value: 250.0
+      unit: kPa
+    effective_stress:
+      value: 140.0
+      unit: kPa
+    overburden_factor:
+      value: 0.95
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      cyclic_stress_ratio:
+        value: 0.143969196
+        unit: '1'
+        rel_tol: 1.0e-06
+      normalized_resistance:
+        value: 16.9030851
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 1.2034162
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2505-B1
+  title: Dense sand
+  kind: boundary
+  source: 'N above 30: no liquefaction.'
+  inputs:
+    method: spt
+    blow_count:
+      value: 30.0
+      unit: '1'
+    fines_content:
+      value: 3.0
+      unit: percent
+    magnitude:
+      value: 8.0
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    surface_acceleration:
+      value: 0.2
+      unit: '1'
+    total_stress:
+      value: 95.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+  expect:
+    warnings:
+    - too_dense
+    results:
+      liquefies:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      normalized_resistance:
+        value: 38.7298335
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-2505-R1
+  title: Clay by the cone
+  kind: reject
+  source: Low cone resistance and high friction.
+  inputs:
+    method: cpt
+    cone_resistance:
+      value: 600.0
+      unit: kPa
+    sleeve_friction:
+      value: 30.0
+      unit: kPa
+    magnitude:
+      value: 7.0
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    surface_acceleration:
+      value: 0.2
+      unit: '1'
+    total_stress:
+      value: 95.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-2505-R2
+  title: Effective above total stress
+  kind: reject
+  source: Not possible.
+  inputs:
+    method: spt
+    blow_count:
+      value: 10.0
+      unit: '1'
+    fines_content:
+      value: 3.0
+      unit: percent
+    magnitude:
+      value: 7.0
+      unit: '1'
+    depth:
+      value: 5.0
+      unit: m
+    surface_acceleration:
+      value: 0.2
+      unit: '1'
+    total_stress:
+      value: 50.0
+      unit: kPa
+    effective_stress:
+      value: 60.0
+      unit: kPa
+  expect_error: invalid_value

@@ -1,0 +1,402 @@
+calculation: mechanical/C-6901
+cases:
+- id: C-6901-V1
+  title: Example of the commentary to 4.4.3
+  kind: published
+  source: 'JGJ 106-2014, commentary: 800, 900, 1000, 1100 and 1200 kN differ by 40 %. Without the two highest values
+    the mean is 900 kN.'
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 600.0
+        unit: kN
+      settlement:
+        value: 6.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 10.0
+        unit: mm
+    - load:
+        value: 1000.0
+        unit: kN
+      settlement:
+        value: 65.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+    other_piles:
+    - ultimate:
+        value: 900.0
+        unit: kN
+    - ultimate:
+        value: 1000.0
+        unit: kN
+    - ultimate:
+        value: 1100.0
+        unit: kN
+    - ultimate:
+        value: 1200.0
+        unit: kN
+    piles_below_cap: more_than_three
+  expect:
+    warnings:
+    - wide_range
+    results:
+      standard_ultimate:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_value:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-06
+      value_range:
+        value: 40.0
+        unit: percent
+        rel_tol: 1.0e-06
+      values_used:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6901-V2
+  title: Slow curve read at 40 mm
+  kind: hand_calculation
+  source: 1600 + 400·12/18.
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 8.0
+        unit: mm
+    - load:
+        value: 1200.0
+        unit: kN
+      settlement:
+        value: 16.0
+        unit: mm
+    - load:
+        value: 1600.0
+        unit: kN
+      settlement:
+        value: 28.0
+        unit: mm
+    - load:
+        value: 2000.0
+        unit: kN
+      settlement:
+        value: 46.0
+        unit: mm
+    - load:
+        value: 2400.0
+        unit: kN
+      settlement:
+        value: 70.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+  expect:
+    warnings:
+    - few_tests
+    results:
+      ultimate_load:
+        value: 1866.66667
+        unit: kN
+        rel_tol: 1.0e-06
+      criterion:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6901-V3
+  title: Large pile read at 0.05·D
+  kind: hand_calculation
+  source: 'D = 1.2 m: 60 mm, 2000 + 400·14/24.'
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 8.0
+        unit: mm
+    - load:
+        value: 1200.0
+        unit: kN
+      settlement:
+        value: 16.0
+        unit: mm
+    - load:
+        value: 1600.0
+        unit: kN
+      settlement:
+        value: 28.0
+        unit: mm
+    - load:
+        value: 2000.0
+        unit: kN
+      settlement:
+        value: 46.0
+        unit: mm
+    - load:
+        value: 2400.0
+        unit: kN
+      settlement:
+        value: 70.0
+        unit: mm
+    pile_diameter:
+      value: 1.2
+      unit: m
+    other_piles:
+    - ultimate:
+        value: 2300.0
+        unit: kN
+    - ultimate:
+        value: 2200.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      settlement_limit:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 2233.33333
+        unit: kN
+        rel_tol: 1.0e-06
+      standard_ultimate:
+        value: 2200.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6901-V4
+  title: Step that does not come to rest
+  kind: hand_calculation
+  source: 'The step of 1600 kN sinks 12 mm after 5 mm and does not rest: 1200 kN.'
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 7.0
+        unit: mm
+    - load:
+        value: 1200.0
+        unit: kN
+      settlement:
+        value: 12.0
+        unit: mm
+    - load:
+        value: 1600.0
+        unit: kN
+      settlement:
+        value: 24.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+    unstable_load:
+      value: 1600.0
+      unit: kN
+    other_piles:
+    - ultimate:
+        value: 1300.0
+        unit: kN
+    - ultimate:
+        value: 1250.0
+        unit: kN
+    piles_below_cap: more_than_three
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      criterion:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_value:
+        value: 625.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6901-B1
+  title: The pile does not fail
+  kind: boundary
+  source: The largest load counts.
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 7.0
+        unit: mm
+    - load:
+        value: 1200.0
+        unit: kN
+      settlement:
+        value: 12.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+  expect:
+    warnings:
+    - not_failed
+    - few_tests
+    results:
+      ultimate_load:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-06
+      criterion:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-6901-B2
+  title: Range of exactly 30 %
+  kind: boundary
+  source: '850, 1000, 1150: the mean counts.'
+  inputs:
+    readings:
+    - load:
+        value: 425.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 850.0
+        unit: kN
+      settlement:
+        value: 8.0
+        unit: mm
+    - load:
+        value: 1000.0
+        unit: kN
+      settlement:
+        value: 60.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+    other_piles:
+    - ultimate:
+        value: 1000.0
+        unit: kN
+    - ultimate:
+        value: 1150.0
+        unit: kN
+    piles_below_cap: more_than_three
+  expect:
+    no_warnings: true
+    results:
+      value_range:
+        value: 30.0
+        unit: percent
+        rel_tol: 1.0e-06
+      standard_ultimate:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6901-R1
+  title: Loads that fall
+  kind: reject
+  source: Unloading is not part of the table.
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 7.0
+        unit: mm
+    - load:
+        value: 600.0
+        unit: kN
+      settlement:
+        value: 6.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+  expect_error: invalid_value
+- id: C-6901-R2
+  title: Unknown step
+  kind: reject
+  source: 1500 kN is not a step.
+  inputs:
+    readings:
+    - load:
+        value: 400.0
+        unit: kN
+      settlement:
+        value: 3.0
+        unit: mm
+    - load:
+        value: 800.0
+        unit: kN
+      settlement:
+        value: 7.0
+        unit: mm
+    - load:
+        value: 1200.0
+        unit: kN
+      settlement:
+        value: 12.0
+        unit: mm
+    pile_diameter:
+      value: 0.6
+      unit: m
+    unstable_load:
+      value: 1500.0
+      unit: kN
+  expect_error: invalid_value

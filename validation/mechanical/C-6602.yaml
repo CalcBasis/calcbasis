@@ -1,0 +1,242 @@
+calculation: mechanical/C-6602
+cases:
+- id: C-6602-V1
+  title: Two layers
+  kind: hand_calculation
+  source: Formula C.0.2-1 with h_1 = 2 m and h_2 = 1.6 m.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    rigidity:
+      value: 500000.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      soil_growth:
+        value: 5.0
+        unit: MN/m**4
+    - thickness:
+        value: 6.0
+        unit: m
+      soil_growth:
+        value: 15.0
+        unit: MN/m**4
+    pile_length:
+      value: 15.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_growth:
+        value: 11.9135802
+        unit: MN/m**4
+        rel_tol: 1.0e-06
+      main_depth:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+      deformation_factor:
+        value: 0.515647295
+        unit: 1/m
+        rel_tol: 1.0e-06
+      reduced_depth:
+        value: 7.73470943
+        unit: '1'
+        rel_tol: 1.0e-06
+      elastic_length:
+        value: 1.93931008
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6602-V2
+  title: Three layers, permanent load
+  kind: hand_calculation
+  source: 'Formula C.0.2-2: h = 1, 2 and 2 m; 0.4·m.'
+  inputs:
+    shape: round
+    pile_size:
+      value: 1.5
+      unit: m
+    rigidity:
+      value: 6000000.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 1.0
+        unit: m
+      soil_growth:
+        value: 3.0
+        unit: MN/m**4
+    - thickness:
+        value: 2.0
+        unit: m
+      soil_growth:
+        value: 10.0
+        unit: MN/m**4
+    - thickness:
+        value: 9.0
+        unit: m
+      soil_growth:
+        value: 40.0
+        unit: MN/m**4
+    load_duration: permanent
+  expect:
+    no_warnings: true
+    results:
+      mean_growth:
+        value: 28.92
+        unit: MN/m**4
+        rel_tol: 1.0e-06
+      used_growth:
+        value: 11.568
+        unit: MN/m**4
+        rel_tol: 1.0e-06
+      deformation_factor:
+        value: 0.336866566
+        unit: 1/m
+        rel_tol: 1.0e-06
+      working_width:
+        value: 2.25
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6602-V3
+  title: Square pile in one layer
+  kind: hand_calculation
+  source: b_0 = 1.5·0.4 + 0.5 = 1.1 m.
+  inputs:
+    shape: square
+    pile_size:
+      value: 0.4
+      unit: m
+    rigidity:
+      value: 60000.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      soil_growth:
+        value: 8.0
+        unit: MN/m**4
+  expect:
+    no_warnings: true
+    results:
+      mean_growth:
+        value: 8.0
+        unit: MN/m**4
+        rel_tol: 1.0e-06
+      working_width:
+        value: 1.1
+        unit: m
+        rel_tol: 1.0e-06
+      deformation_factor:
+        value: 0.681186895
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: C-6602-B1
+  title: Diameter of 1 m
+  kind: boundary
+  source: Both formulas of b_0 give 1.8 m.
+  inputs:
+    shape: round
+    pile_size:
+      value: 1.0
+      unit: m
+    rigidity:
+      value: 1500000.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      soil_growth:
+        value: 10.0
+        unit: MN/m**4
+  expect:
+    no_warnings: true
+    results:
+      working_width:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      main_depth:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      mean_growth:
+        value: 10.0
+        unit: MN/m**4
+        rel_tol: 1.0e-06
+- id: C-6602-B2
+  title: Short stiff pile
+  kind: boundary
+  source: α·h is below 2.4.
+  inputs:
+    shape: round
+    pile_size:
+      value: 1.0
+      unit: m
+    rigidity:
+      value: 1500000.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      soil_growth:
+        value: 10.0
+        unit: MN/m**4
+    pile_length:
+      value: 4.0
+      unit: m
+  expect:
+    warnings:
+    - stiff_pile
+    results:
+      reduced_depth:
+        value: 1.65156717
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6602-R1
+  title: Layers end too early
+  kind: reject
+  source: 3.6 m are needed.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    rigidity:
+      value: 500000.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 2.0
+        unit: m
+      soil_growth:
+        value: 5.0
+        unit: MN/m**4
+  expect_error: invalid_value
+- id: C-6602-R2
+  title: No stiffness
+  kind: reject
+  source: Zero is not possible.
+  inputs:
+    shape: round
+    pile_size:
+      value: 0.8
+      unit: m
+    rigidity:
+      value: 0.0
+      unit: kN*m**2
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      soil_growth:
+        value: 5.0
+        unit: MN/m**4
+  expect_error: out_of_scope

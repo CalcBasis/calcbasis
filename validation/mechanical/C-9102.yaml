@@ -1,0 +1,337 @@
+calculation: mechanical/C-9102
+cases:
+- id: C-9102-V1
+  title: Pier 500 by 500 mm with 8 bars of 20 mm, down and up
+  kind: cross_check
+  source: Moment strength from 4000 strips; uplift of 250 kN governs. Without shear of the concrete, τ = 35000/(500·440)
+    = 0.159 MPa.
+  inputs:
+    side_x:
+      value: 500.0
+      unit: mm
+    side_y:
+      value: 500.0
+      unit: mm
+    pier_height:
+      value: 1500.0
+      unit: mm
+    cases:
+    - load:
+        value: 600.0
+        unit: kN
+      horizontal_x:
+        value: 40.0
+        unit: kN
+      horizontal_y:
+        value: 25.0
+        unit: kN
+    - load:
+        value: -250.0
+        unit: kN
+      horizontal_x:
+        value: 35.0
+        unit: kN
+      horizontal_y:
+        value: 20.0
+        unit: kN
+    bar_count:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_edge:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 61.3206602
+        unit: percent
+        rel_tol: 0.001
+      governing_case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      moment_capacity_x:
+        value: 134.538669
+        unit: kN*m
+        rel_tol: 0.001
+      moment_capacity_y:
+        value: 134.538669
+        unit: kN*m
+        rel_tol: 0.001
+      exponent:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      stirrup_area:
+        value: 553.939898
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 2513.27412
+        unit: mm**2
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 3566.48224
+        unit: kN
+        rel_tol: 1.0e-06
+      pull_capacity:
+        value: 907.417622
+        unit: kN
+        rel_tol: 1.0e-06
+      anchorage_length:
+        value: 805.915179
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-9102-V2
+  title: Rectangular pier under a large load
+  kind: cross_check
+  source: 12 bars, α_n between 1 and 2; strength from 4000 strips.
+  inputs:
+    side_x:
+      value: 600.0
+      unit: mm
+    side_y:
+      value: 400.0
+      unit: mm
+    pier_height:
+      value: 1200.0
+      unit: mm
+    cases:
+    - load:
+        value: 2600.0
+        unit: kN
+      horizontal_x:
+        value: 80.0
+        unit: kN
+      horizontal_y:
+        value: 50.0
+        unit: kN
+    bar_count:
+      value: 12.0
+      unit: '1'
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_edge:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 30.0
+      unit: MPa
+    yield_strength:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity_x:
+        value: 404.641958
+        unit: kN*m
+        rel_tol: 0.001
+      moment_capacity_y:
+        value: 251.757337
+        unit: kN*m
+        rel_tol: 0.001
+      exponent:
+        value: 1.60811791
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.4870746
+        unit: percent
+        rel_tol: 0.001
+- id: C-9102-V3
+  title: Shear with mild steel, no axial load
+  kind: cross_check
+  source: 4 bars, strength from strips; shear stress 120000/(400·350) = 0.857 MPa, 0.399 MPa over τ_c, so the least
+    links of 0.4 MPa govern.
+  inputs:
+    side_x:
+      value: 400.0
+      unit: mm
+    side_y:
+      value: 400.0
+      unit: mm
+    pier_height:
+      value: 300.0
+      unit: mm
+    cases:
+    - load:
+        value: 0.0
+        unit: kN
+      horizontal_x:
+        value: 120.0
+        unit: kN
+      horizontal_y:
+        value: 0.0
+        unit: kN
+    bar_count:
+      value: 4.0
+      unit: '1'
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_edge:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 20.0
+      unit: MPa
+    yield_strength:
+      value: 250.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity_x:
+        value: 45.2043998
+        unit: kN*m
+        rel_tol: 0.001
+      shear_utilization:
+        value: 30.6122449
+        unit: percent
+        rel_tol: 1.0e-06
+      stirrup_area:
+        value: 735.632184
+        unit: mm**2/m
+        rel_tol: 1.0e-06
+- id: C-9102-B1
+  title: Pure compression gives the use of P_uz
+  kind: boundary
+  source: P = P_uz/2.
+  inputs:
+    side_x:
+      value: 500.0
+      unit: mm
+    side_y:
+      value: 500.0
+      unit: mm
+    pier_height:
+      value: 1000.0
+      unit: mm
+    cases:
+    - load:
+        value: 1783.24111843
+        unit: kN
+      horizontal_x:
+        value: 0.0
+        unit: kN
+      horizontal_y:
+        value: 0.0
+        unit: kN
+    bar_count:
+      value: 8.0
+      unit: '1'
+    bar_diameter:
+      value: 20.0
+      unit: mm
+    bar_edge:
+      value: 60.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 50.0
+        unit: percent
+        rel_tol: 1.0e-06
+      stirrup_area:
+        value: 0.0
+        unit: mm**2/m
+        abs_tol: 1.0e-09
+- id: C-9102-R1
+  title: Pull above the strength of the bars
+  kind: reject
+  source: 4 bars of 16 mm carry 290 kN.
+  inputs:
+    side_x:
+      value: 400.0
+      unit: mm
+    side_y:
+      value: 400.0
+      unit: mm
+    pier_height:
+      value: 1000.0
+      unit: mm
+    cases:
+    - load:
+        value: -400.0
+        unit: kN
+      horizontal_x:
+        value: 0.0
+        unit: kN
+      horizontal_y:
+        value: 0.0
+        unit: kN
+    bar_count:
+      value: 4.0
+      unit: '1'
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_edge:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-9102-R2
+  title: Six bars
+  kind: reject
+  source: The number must be a multiple of 4.
+  inputs:
+    side_x:
+      value: 400.0
+      unit: mm
+    side_y:
+      value: 400.0
+      unit: mm
+    pier_height:
+      value: 1000.0
+      unit: mm
+    cases:
+    - load:
+        value: 400.0
+        unit: kN
+      horizontal_x:
+        value: 0.0
+        unit: kN
+      horizontal_y:
+        value: 0.0
+        unit: kN
+    bar_count:
+      value: 6.0
+      unit: '1'
+    bar_diameter:
+      value: 16.0
+      unit: mm
+    bar_edge:
+      value: 50.0
+      unit: mm
+    concrete_strength:
+      value: 25.0
+      unit: MPa
+    yield_strength:
+      value: 415.0
+      unit: MPa
+  expect_error: invalid_value

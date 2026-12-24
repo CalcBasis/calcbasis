@@ -1,0 +1,256 @@
+calculation: mechanical/C-6812
+cases:
+- id: C-6812-V1
+  title: Friction pile of 800 mm
+  kind: hand_calculation
+  source: 0.65 − 0.45·500/1700 %; two thirds of 24 m; bars of 18 mm on a circle of 682 mm.
+  inputs:
+    diameter:
+      value: 800.0
+      unit: mm
+    pile_length:
+      value: 24.0
+      unit: m
+    bar_count:
+      value: 12.0
+      unit: '1'
+    bar_diameter:
+      value: 18.0
+      unit: mm
+  expect:
+    warnings:
+    - stiffening_rings
+    results:
+      least_ratio:
+        value: 0.517647059
+        unit: percent
+        rel_tol: 1.0e-06
+      least_area:
+        value: 2601.97792
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_length:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 3053.62806
+        unit: mm**2
+        rel_tol: 1.0e-06
+      clear_spacing:
+        value: 158.514589
+        unit: mm
+        rel_tol: 1.0e-06
+      dense_tie_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+      head_tie_spacing:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.2093924
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6812-V2
+  title: Pile with a lateral load
+  kind: hand_calculation
+  source: 4/0.25 = 16 m is more than two thirds of 20 m.
+  inputs:
+    diameter:
+      value: 1000.0
+      unit: mm
+    pile_length:
+      value: 20.0
+      unit: m
+    lateral_load: 'yes'
+    deformation_factor:
+      value: 0.25
+      unit: 1/m
+  expect:
+    warnings:
+    - stiffening_rings
+    results:
+      cage_length:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_bars:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      head_tie_spacing:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6812-V3
+  title: Uplift pile in aggressive ground
+  kind: hand_calculation
+  source: The cage runs to the toe.
+  inputs:
+    diameter:
+      value: 600.0
+      unit: mm
+    pile_length:
+      value: 15.0
+      unit: m
+    pile_role: uplift
+    aggressive: 'yes'
+    bar_count:
+      value: 20.0
+      unit: '1'
+    bar_diameter:
+      value: 14.0
+      unit: mm
+  expect:
+    warnings:
+    - stiffening_rings
+    - thin_bars
+    results:
+      cage_length:
+        value: 15.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_bar_diameter:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-06
+      clear_spacing:
+        value: 62.02715
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-6812-V4
+  title: Soil that liquefies, and a pit
+  kind: hand_calculation
+  source: 12 + 5·0.8 = 16 m; 1.5·9 = 13.5 m.
+  inputs:
+    diameter:
+      value: 800.0
+      unit: mm
+    pile_length:
+      value: 22.0
+      unit: m
+    soft_depth:
+      value: 12.0
+      unit: m
+    soft_layer: liquefiable_other
+    pit_depth:
+      value: 9.0
+      unit: m
+  expect:
+    warnings:
+    - stiffening_rings
+    results:
+      cage_length:
+        value: 16.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6812-V5
+  title: Too few thin bars
+  kind: hand_calculation
+  source: Five bars of 10 mm.
+  inputs:
+    diameter:
+      value: 500.0
+      unit: mm
+    pile_length:
+      value: 5.0
+      unit: m
+    bar_count:
+      value: 5.0
+      unit: '1'
+    bar_diameter:
+      value: 10.0
+      unit: mm
+  expect:
+    warnings:
+    - too_little_steel
+    - too_few_bars
+    - thin_bars
+    results:
+      cage_length:
+        value: 3.33333333
+        unit: m
+        rel_tol: 1.0e-06
+      bar_area:
+        value: 392.699082
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-6812-B1
+  title: Smallest pile
+  kind: boundary
+  source: 0.65 % would be 459 mm²; six bars of 12 mm are 679 mm².
+  inputs:
+    diameter:
+      value: 300.0
+      unit: mm
+    pile_length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.65
+        unit: percent
+        rel_tol: 1.0e-06
+      least_area:
+        value: 678.584013
+        unit: mm**2
+        rel_tol: 1.0e-06
+      cage_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6812-B2
+  title: Very large pile
+  kind: boundary
+  source: The ratio stays at 0.2 %.
+  inputs:
+    diameter:
+      value: 2500.0
+      unit: mm
+    pile_length:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      least_ratio:
+        value: 0.2
+        unit: percent
+        rel_tol: 1.0e-06
+      least_area:
+        value: 9817.47704
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: C-6812-R1
+  title: Micropile
+  kind: reject
+  source: The code starts at 300 mm.
+  inputs:
+    diameter:
+      value: 250.0
+      unit: mm
+    pile_length:
+      value: 6.0
+      unit: m
+  expect_error: out_of_scope
+- id: C-6812-R2
+  title: Lateral load without the deformation factor
+  kind: reject
+  source: deformation_factor is missing.
+  inputs:
+    diameter:
+      value: 800.0
+      unit: mm
+    pile_length:
+      value: 20.0
+      unit: m
+    lateral_load: 'yes'
+  expect_error: missing_input

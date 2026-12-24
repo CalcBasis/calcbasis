@@ -1,0 +1,16 @@
+---
+/** Foundation of a tower crane with the pressure on the soil, elevation. Slots: F, V, M, h, b, bm, G, pmax, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 344" role="img" aria-label="The mast of a tower crane stands on a thick slab. The soil presses more on one side.">
+  <Defs />
+  <rect x="10" y="190" width="420" height="150" fill="#efe6d5" /><path d="M10 190 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><rect x="80" y="160" width="280" height="60" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M190 160 V20 M250 160 V20 M190 160 L250 125 L190 90 L250 55 L190 20 M190 125 H250 M190 90 H250 M190 55 H250" fill="none" stroke="#3a4a52" stroke-width="2.5" />
+  {l.F && <line x1="220" y1="96" x2="220" y2="152" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.V && <line x1="256" y1="142" x2="312" y2="142" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M172 60 A48 48 0 0 1 263.2 38.9" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.G && <line x1="140" y1="172" x2="140" y2="212" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  {l.pmax && <g><path d="M80 222 V236 L360 296 V222 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.5" /><line x1="100" y1="240" x2="100" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="152" y1="251" x2="152" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="204" y1="263" x2="204" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="256" y1="274" x2="256" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="308" y1="285" x2="308" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="350" y1="294" x2="350" y2="224" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.b && <g><path d="M80 224 V334 M360 300 V334" /><line x1="82" y1="326" x2="358" y2="326" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M364 160 H404 M364 220 H404" /><line x1="396" y1="162" x2="396" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.bm && <g><path d="M190 164 V204 M250 164 V204" /><line x1="192" y1="196" x2="248" y2="196" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.b} x={214} y={320} /><Sym s={l.h} x={404} y={214} /><Sym s={l.bm} x={256} y={206} /></g><g class="sym load"><Sym s={l.F} x={152} y={118} /><Sym s={l.V} x={290} y={130} /><Sym s={l.M} x={278} y={46} /><Sym s={l.G} x={100} y={204} /><Sym s={l.pmax} x={368} y={290} /></g>
+</svg>

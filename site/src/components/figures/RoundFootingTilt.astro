@@ -1,0 +1,16 @@
+---
+/** Round or ring footing that settles and tilts. Slots: p, pM, d, di, s1, s2, s, rm. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 408" role="img" aria-label="Top: section through a round footing that has settled more at the right edge than at the left edge. Bottom: its plan, with a hole for a ring.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="130" fill="#efe6d5" /><path d="M10 60 H430" stroke="#7d6b45" stroke-width="2" /><path d="M110 60 H330 V80 H110 Z" fill="none" stroke="#8fa0a8" stroke-width="1.5" stroke-dasharray="5 4" /><path d="M110 82 L330 118 V138 L110 102 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <line x1="220" y1="10" x2="220" y2="54" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M250 14 A 34 34 0 0 1 256 56" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M106 80 H62 M106 102 H62" /><path d="M72 58 V78" marker-end="url(#ah)" /><path d="M72 124 V104" marker-end="url(#ah)" /><path d="M334 80 H384 M334 138 H384" /><line x1="374" y1="82" x2="374" y2="136" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <circle cx="220" cy="284" r="80" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><g>{l.di && <circle cx="220" cy="284" r="38" fill="#fff" stroke="#14232b" stroke-width="2" />}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M140 284 V400 M300 284 V400" /><line x1="142" y1="392" x2="298" y2="392" marker-start="url(#ah)" marker-end="url(#ah)" />{l.di && <g><line x1="184" y1="284" x2="256" y2="284" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.rm && <g><path d="M220 284 L261 243" /><circle cx="261" cy="243" r="4" fill="#b93a0a" stroke="none" /></g>}</g>
+  <g class="sym"><Sym s={l.s2} x={52} y={94} /><Sym s={l.s1} x={396} y={112} /><Sym s={l.d} x={220} y={385} /><Sym s={l.di} x={220} y={304} /><Sym s={l.s} x={292} y={222} /></g><g class="sym load"><Sym s={l.p} x={196} y={28} /><Sym s={l.M} x={282} y={34} /></g>
+</svg>

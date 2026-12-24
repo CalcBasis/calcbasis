@@ -1,0 +1,14 @@
+---
+/** Two strip footings that cross below a column, plan. Slots: N, bx, by, ax, ay, Nx, Ny. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="Plan of two strip footings that cross. The column at the crossing pushes both of them down by the same amount.">
+  <Defs />
+  <path d="M20 100 H420 V160 H20 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M190 14 H250 V256 H190 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" opacity="0.9" /><rect x="190" y="100" width="60" height="60" fill="#b93a0a" stroke="none" opacity="0.25" /><rect x="204" y="114" width="32" height="32" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  {l.Nx && <g><line x1="236" y1="130" x2="300" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="204" y1="130" x2="140" y2="130" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.Ny && <g><line x1="220" y1="146" x2="220" y2="206" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="114" x2="220" y2="56" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.bx && <g><path d="M60 96 V88 M60 164 V172" /><line x1="60" y1="102" x2="60" y2="158" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.by && <g><path d="M190 240 H180 M250 240 H260" /><line x1="192" y1="236" x2="248" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ax && <g><line x1="238" y1="80" x2="418" y2="80" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.ay && <g><line x1="272" y1="148" x2="272" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.bx} x={84} y={136} /><Sym s={l.by} x={220} y={228} /><Sym s={l.ax} x={340} y={72} /><Sym s={l.ay} x={296} y={214} /></g><g class="sym load"><Sym s={l.Nx} x={328} y={136} /><Sym s={l.Ny} x={270} y={52} /><Sym s={l.N} x={168} y={90} /></g>
+</svg>

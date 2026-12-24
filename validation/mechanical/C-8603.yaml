@@ -1,0 +1,186 @@
+calculation: mechanical/C-8603
+cases:
+- id: C-8603-V1
+  title: Bundle of 80 kN
+  kind: hand_calculation
+  source: ΔN = 80·1.2/4 = 24 kN; M = 80·2.5.
+  inputs:
+    bundle_weight:
+      value: 80.0
+      unit: kN
+    equipment_weight:
+      value: 200.0
+      unit: kN
+    saddle_distance:
+      value: 4.0
+      unit: m
+    centre_height:
+      value: 1.2
+      unit: m
+    pier_height:
+      value: 2.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      pulling_load:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+      couple:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-06
+      fixed_load_largest:
+        value: 124.0
+        unit: kN
+        rel_tol: 1.0e-06
+      fixed_load_smallest:
+        value: 76.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_load_largest:
+        value: 124.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_load_smallest:
+        value: 76.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      design_shear:
+        value: 104.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_moment:
+        value: 260.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: C-8603-V2
+  title: Clean service, uneven saddles
+  kind: hand_calculation
+  source: Half of the bundle weight; 60 % of the weight on the fixed saddle.
+  inputs:
+    bundle_weight:
+      value: 120.0
+      unit: kN
+    pull_factor:
+      value: 0.5
+      unit: '1'
+    equipment_weight:
+      value: 300.0
+      unit: kN
+    fixed_share:
+      value: 0.6
+      unit: '1'
+    saddle_distance:
+      value: 5.0
+      unit: m
+    centre_height:
+      value: 1.5
+      unit: m
+    pier_height:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      pulling_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      couple:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+      fixed_load_largest:
+        value: 198.0
+        unit: kN
+        rel_tol: 1.0e-06
+      sliding_load_smallest:
+        value: 102.0
+        unit: kN
+        rel_tol: 1.0e-06
+      base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: C-8603-B1
+  title: Saddle about to lift
+  kind: boundary
+  source: ΔN = 100 kN, just the load on each saddle.
+  inputs:
+    bundle_weight:
+      value: 200.0
+      unit: kN
+    equipment_weight:
+      value: 200.0
+      unit: kN
+    saddle_distance:
+      value: 4.0
+      unit: m
+    centre_height:
+      value: 2.0
+      unit: m
+    pier_height:
+      value: 1.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      fixed_load_smallest:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: C-8603-B2
+  title: Saddle lifts
+  kind: boundary
+  source: A high axis on short saddles.
+  inputs:
+    bundle_weight:
+      value: 200.0
+      unit: kN
+    equipment_weight:
+      value: 200.0
+      unit: kN
+    saddle_distance:
+      value: 3.0
+      unit: m
+    centre_height:
+      value: 2.0
+      unit: m
+    pier_height:
+      value: 1.0
+      unit: m
+  expect:
+    warnings:
+    - uplift
+    results:
+      sliding_load_smallest:
+        value: -33.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8603-R1
+  title: No bundle
+  kind: reject
+  source: The weight must be above zero.
+  inputs:
+    bundle_weight:
+      value: 0.0
+      unit: kN
+    equipment_weight:
+      value: 200.0
+      unit: kN
+    saddle_distance:
+      value: 3.0
+      unit: m
+    centre_height:
+      value: 2.0
+      unit: m
+    pier_height:
+      value: 1.0
+      unit: m
+  expect_error: out_of_scope

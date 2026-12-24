@@ -1,0 +1,15 @@
+---
+/** Anchors that push towards an edge of the concrete, plan. Slots: V, c1, s2, c2, cb, al, e. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="Plan of two anchors near an edge. The shear breaks off a wedge of concrete between dashed cracks.">
+  <Defs />
+  <path d="M40 40 H400 V250 H40 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M40 250 H400" fill="none" stroke="#14232b" stroke-width="3" />
+  <rect x="140" y="110" width="160" height="60" fill="#dfe4e7" stroke="#3a4a52" stroke-width="1.5" /><path d="M170 140 L52 250 M270 140 L388 250" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" /><circle cx="170" cy="140" r="9" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><circle cx="270" cy="140" r="9" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  {l.V && <line x1="220" y1="150" x2="220" y2="226" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.al && <line x1="220" y1="150" x2="262" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.s2 && <g><path d="M170 128 V64 M270 128 V64" stroke-dasharray="10 4 2 4" /><line x1="172" y1="72" x2="268" y2="72" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c1 && <g><path d="M284 140 H372" stroke-dasharray="10 4 2 4" /><line x1="364" y1="142" x2="364" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.c2 && <g><path d="M170 128 V64" stroke-dasharray="10 4 2 4" /><line x1="42" y1="72" x2="168" y2="72" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.cb && <g><line x1="272" y1="72" x2="398" y2="72" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.s2} x={212} y={64} /><Sym s={l.c1} x={370} y={206} /><Sym s={l.c2} x={94} y={64} /><Sym s={l.cb} x={324} y={64} /></g><g class="sym load"><Sym s={l.V} x={182} y={216} /><Sym s={l.al} x={270} y={206} /></g>
+</svg>

@@ -1,0 +1,15 @@
+---
+/** Hole for grouting with the treated soil around it, section. Slots: l, r, h, V. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 340" role="img" aria-label="Liquid flows into a hole and spreads in the soil around it.">
+  <Defs />
+  <rect x="10" y="60" width="420" height="270" fill="#efe6d5" /><path d="M10 60 H430" fill="none" stroke="#5c4a1e" stroke-width="2" />
+  <path d="M140 110 V230 A80 80 0 0 0 300 230 V110 Z" fill="#cfe0ea" stroke="#2f6f8f" stroke-width="2" stroke-dasharray="7 5" /><rect x="208" y="60" width="24" height="170" fill="#ffffff" stroke="#3a4a52" stroke-width="2" /><rect x="216" y="30" width="8" height="190" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" />
+  {l.V && <g><line x1="220" y1="2" x2="220" y2="26" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="236" y1="150" x2="280" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="204" y1="150" x2="160" y2="150" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="220" y1="238" x2="220" y2="280" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.l && <g><path d="M96 110 H136 M96 230 H204" /><line x1="106" y1="112" x2="106" y2="228" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M304 110 H360 M224 310 H360" /><line x1="348" y1="112" x2="348" y2="308" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.r && <g><path d="M220 232 V200" stroke="none" /><line x1="222" y1="200" x2="298" y2="200" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.l} x={90} y={176} /><Sym s={l.h} x={364} y={216} /><Sym s={l.r} x={262} y={194} /></g><g class="sym load"><Sym s={l.V} x={244} y={20} /></g>
+</svg>

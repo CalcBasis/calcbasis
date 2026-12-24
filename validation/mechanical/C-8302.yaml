@@ -1,0 +1,212 @@
+calculation: mechanical/C-8302
+cases:
+- id: C-8302-V1
+  title: Die hammer of 5 t on timber
+  kind: cross_check
+  source: The movement is found by time steps for the anvil on the spring E·A/d after the impulse ψ_e·√g·G_0·v_0/g;
+    the pad thickness is the root at which the stress is f_c.
+  inputs:
+    drive: given
+    impact_speed:
+      value: 6.5
+      unit: m/s
+    falling_weight:
+      value: 50.0
+      unit: kN
+    work: die_steel
+    nominal_mass:
+      value: 5.0
+      unit: t
+    anvil_weight:
+      value: 1100.0
+      unit: kN
+    anvil_area:
+      value: 5.0
+      unit: m**2
+    pad: timber
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_strength:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      strength_thickness:
+        value: 160.037878
+        unit: mm
+        rel_tol: 1.0e-05
+      least_thickness:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_displacement:
+        value: 3.34703622
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_below:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8302-V2
+  title: Strength decides
+  kind: hand_calculation
+  source: 'f_c = 1.2 MPa: d_0 = ψ²G_0²v_0²E/(f_c²·G_h·A_1); the stress is then f_c.'
+  inputs:
+    drive: given
+    impact_speed:
+      value: 6.5
+      unit: m/s
+    falling_weight:
+      value: 50.0
+      unit: kN
+    work: die_steel
+    nominal_mass:
+      value: 5.0
+      unit: t
+    anvil_weight:
+      value: 1100.0
+      unit: kN
+    anvil_area:
+      value: 5.0
+      unit: m**2
+    pad: timber
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_strength:
+      value: 1.2
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      least_thickness:
+        value: 1000.23674
+        unit: mm
+        rel_tol: 1.0e-06
+      stress_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      pad_stress:
+        value: 1.2
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: C-8302-V3
+  title: Rubber below a hammer of 0.6 t
+  kind: hand_calculation
+  source: 'The row of 0.75 t: 30 mm rubber, 800 mm concrete.'
+  inputs:
+    drive: single_acting
+    stroke:
+      value: 1.0
+      unit: m
+    falling_weight:
+      value: 6.0
+      unit: kN
+    work: open
+    nominal_mass:
+      value: 0.6
+      unit: t
+    anvil_weight:
+      value: 90.0
+      unit: kN
+    anvil_area:
+      value: 1.0
+      unit: m**2
+    pad: rubber
+    pad_modulus:
+      value: 40.0
+      unit: MPa
+    pad_strength:
+      value: 3.0
+      unit: MPa
+    pad_thickness:
+      value: 40.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      table_thickness:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_below:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      anvil_displacement:
+        value: 1.00834194
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8302-B1
+  title: Hammer of 25 t
+  kind: boundary
+  source: 'Last row: 1600 mm and 4500 mm.'
+  inputs:
+    drive: given
+    impact_speed:
+      value: 6.0
+      unit: m/s
+    falling_weight:
+      value: 250.0
+      unit: kN
+    work: open
+    nominal_mass:
+      value: 25.0
+      unit: t
+    anvil_weight:
+      value: 5000.0
+      unit: kN
+    anvil_area:
+      value: 20.0
+      unit: m**2
+    pad: timber
+    pad_modulus:
+      value: 300.0
+      unit: MPa
+    pad_strength:
+      value: 3.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      table_thickness:
+        value: 1600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      concrete_below:
+        value: 4500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-8302-R1
+  title: Rubber below 10 t
+  kind: reject
+  source: The table has no value.
+  inputs:
+    drive: given
+    impact_speed:
+      value: 6.0
+      unit: m/s
+    falling_weight:
+      value: 100.0
+      unit: kN
+    work: open
+    nominal_mass:
+      value: 10.0
+      unit: t
+    anvil_weight:
+      value: 2000.0
+      unit: kN
+    anvil_area:
+      value: 10.0
+      unit: m**2
+    pad: rubber
+    pad_modulus:
+      value: 40.0
+      unit: MPa
+    pad_strength:
+      value: 3.0
+      unit: MPa
+  expect_error: out_of_scope

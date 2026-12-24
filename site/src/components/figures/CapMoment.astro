@@ -1,0 +1,14 @@
+---
+/** Plan of a cap on four piles with the lines where it bends most. Slots: cx, cy, x, y, N, Mx, My. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 344" role="img" aria-label="Plan of a pile cap on four piles. Dashed lines at two faces of the column mark the sections with the largest moments.">
+  <Defs />
+  <rect x="90" y="40" width="240" height="240" fill="#f3f5f6" stroke="#14232b" stroke-width="2" /><rect x="180" y="132" width="60" height="56" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><circle cx="132" cy="82" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><circle cx="132" cy="238" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><circle cx="288" cy="82" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" /><circle cx="288" cy="238" r="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" stroke-dasharray="5 4" />
+  <path d="M240 40 V280" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" /><path d="M90 132 H330" fill="none" stroke="#b93a0a" stroke-width="2" stroke-dasharray="7 5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M210 160 V326 M288 262 V326" stroke-dasharray="10 4 2 4" /><line x1="212" y1="318" x2="286" y2="318" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M210 160 H392 M312 238 H392" stroke-dasharray="10 4 2 4" /><line x1="384" y1="162" x2="384" y2="236" marker-start="url(#ah)" marker-end="url(#ah)" />{l.cx && <g><line x1="182" y1="206" x2="238" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.cy && <g><line x1="160" y1="134" x2="160" y2="186" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.x} x={244} y={310} /><Sym s={l.y} x={392} y={204} /><Sym s={l.cx} x={182} y={226} /><Sym s={l.cy} x={128} y={166} /></g><g class="sym load"><Sym s={l.N} x={282} y={87} /><Sym s={l.My} x={236} y={28} /><Sym s={l.Mx} x={338} y={128} /></g>
+</svg>

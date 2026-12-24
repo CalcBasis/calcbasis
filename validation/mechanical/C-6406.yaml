@@ -1,0 +1,334 @@
+calculation: mechanical/C-6406
+cases:
+- id: C-6406-V1
+  title: Sound rock of 8.3 MPa
+  kind: hand_calculation
+  source: 'Joints 1 m apart, open 2 mm: N_j = 4/(10·√1.6); N_d = 0.8 + 0.2·2 = 1.2; α 0.107 and β 0.805 at read
+    points of Figures 1 and 2; the side with a factor of 3.'
+  inputs:
+    method: core_strength
+    diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 8.30846272088
+      unit: MPa
+    mass_factor:
+      value: 0.502
+      unit: '1'
+    joint_spacing:
+      value: 1.0
+      unit: m
+    joint_opening:
+      value: 2.0
+      unit: mm
+    rock_kind: sound
+    load:
+      value: 2500.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      joint_factor_used:
+        value: 0.316227766
+        unit: '1'
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      strength_factor:
+        value: 0.107
+        unit: '1'
+        rel_tol: 1.0e-06
+      mass_side_factor:
+        value: 0.805
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_load:
+        value: 2476.23469
+        unit: kN
+        rel_tol: 1.0e-06
+      side_load:
+        value: 1498.85267
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 62.8916995
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6406-V2
+  title: Rock as strong as concrete, formula as printed
+  kind: hand_calculation
+  source: 'Safe concrete stress 6 MPa: 0.3·6000·π·0.64/4 + 0.05·6000·π·0.8·1.6 kN with a side factor of 1.'
+  inputs:
+    method: strong_rock
+    diameter:
+      value: 0.8
+      unit: m
+    socket_length:
+      value: 1.6
+      unit: m
+    concrete_strength:
+      value: 6.0
+      unit: MPa
+    side_safety_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tip_load:
+        value: 904.778684
+        unit: kN
+        rel_tol: 1.0e-06
+      side_load:
+        value: 1206.37158
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 2111.15026
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6406-V3
+  title: Pressuremeter in moderately weathered rock
+  kind: hand_calculation
+  source: 'l_s/D = 2: K_b 3.6. The friction p_l/3 + 3 t/m² gives 363 kPa and is held to 0.05·6 MPa = 300 kPa, on
+    2 − 0.3 − 0.5 = 1.2 m.'
+  inputs:
+    method: pressuremeter
+    diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    limit_pressure:
+      value: 1000.0
+      unit: kPa
+    overburden:
+      value: 100.0
+      unit: kPa
+    concrete_strength:
+      value: 6.0
+      unit: MPa
+    weathering: moderately
+  expect:
+    no_warnings: true
+    results:
+      tip_factor:
+        value: 3.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_length:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-06
+      safe_side_stress:
+        value: 50.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 3754.20322
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 625.700537
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6406-V4
+  title: Pressuremeter in highly weathered rock
+  kind: hand_calculation
+  source: 'Limit pressure 54.8 t/m²: 9.15 t/m² of friction in Figure 3; l_s/D = 4: K_b halfway between 4.2 and 4.9.'
+  inputs:
+    method: pressuremeter
+    diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 4.0
+      unit: m
+    limit_pressure:
+      value: 537.40442
+      unit: kPa
+    overburden:
+      value: 80.0
+      unit: kPa
+    concrete_strength:
+      value: 6.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tip_factor:
+        value: 4.55
+        unit: '1'
+        rel_tol: 1.0e-06
+      ultimate_load:
+        value: 2599.46761
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6406-V5
+  title: Mudstone from its shear strength
+  kind: hand_calculation
+  source: '(9·500·D 1.2 m: 9·500·1.131 + 0.9·300·π·1.2·4)/6 kN.'
+  inputs:
+    method: shear_strength
+    diameter:
+      value: 1.2
+      unit: m
+    socket_length:
+      value: 4.0
+      unit: m
+    shear_tip:
+      value: 500.0
+      unit: kPa
+    shear_side:
+      value: 300.0
+      unit: kPa
+    rock_kind: soft
+  expect:
+    no_warnings: true
+    results:
+      ultimate_load:
+        value: 9160.88418
+        unit: kN
+        rel_tol: 1.0e-06
+      safe_load:
+        value: 1526.81403
+        unit: kN
+        rel_tol: 1.0e-06
+      least_socket:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6406-B1
+  title: 'Deep socket: depth factor of 2'
+  kind: boundary
+  source: l_s = 6·D gives 0.8 + 1.2 = 2, the largest value; the joint factor is given as 0.25.
+  inputs:
+    method: core_strength
+    diameter:
+      value: 0.6
+      unit: m
+    socket_length:
+      value: 3.6
+      unit: m
+    rock_strength:
+      value: 8.30846272088
+      unit: MPa
+    mass_factor:
+      value: 1.0
+      unit: '1'
+    joint_factor:
+      value: 0.25
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      depth_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_load:
+        value: 1174.58125
+        unit: kN
+        rel_tol: 1.0e-06
+      mass_side_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6406-W1
+  title: Short socket and too much load
+  kind: boundary
+  source: 1 m in soft rock for a pile of 1 m; 5000 kN.
+  inputs:
+    method: shear_strength
+    diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 1.0
+      unit: m
+    shear_tip:
+      value: 500.0
+      unit: kPa
+    shear_side:
+      value: 300.0
+      unit: kPa
+    rock_kind: soft
+    load:
+      value: 5000.0
+      unit: kN
+  expect:
+    warnings:
+    - short_socket
+    - overloaded
+    results:
+      least_socket:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6406-R1
+  title: Large shaft
+  kind: reject
+  source: 1.8 m is above 1.5 m.
+  inputs:
+    method: shear_strength
+    diameter:
+      value: 1.8
+      unit: m
+    socket_length:
+      value: 4.0
+      unit: m
+    shear_tip:
+      value: 500.0
+      unit: kPa
+    shear_side:
+      value: 300.0
+      unit: kPa
+  expect_error: out_of_scope
+- id: C-6406-R2
+  title: No joint data
+  kind: reject
+  source: The formula needs spacing and opening.
+  inputs:
+    method: core_strength
+    diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 10.0
+      unit: MPa
+    mass_factor:
+      value: 0.5
+      unit: '1'
+  expect_error: missing_input
+- id: C-6406-R3
+  title: Highly weathered rock with a high limit pressure
+  kind: reject
+  source: Figure 3 ends at 150 t/m².
+  inputs:
+    method: pressuremeter
+    diameter:
+      value: 1.0
+      unit: m
+    socket_length:
+      value: 4.0
+      unit: m
+    limit_pressure:
+      value: 2000.0
+      unit: kPa
+    overburden:
+      value: 80.0
+      unit: kPa
+    concrete_strength:
+      value: 6.0
+      unit: MPa
+  expect_error: out_of_scope

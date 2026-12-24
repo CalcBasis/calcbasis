@@ -1,0 +1,15 @@
+---
+/** Micropile with a steel tube above and grout in the ground below, with two cross sections. Slots: P, M, Do, tc, Db, Ab, Lb. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 346" role="img" aria-label="A thin pile. A steel tube filled with grout holds the upper part. Below it a steel bar stands in grout.">
+  <Defs />
+  <rect x="10" y="50" width="250" height="280" fill="#efe6d5" /><path d="M10 50 H260" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M106 178 H154 V318 H106 Z" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.2" /><rect x="112" y="42" width="36" height="140" fill="#e8c9bd" stroke="#14232b" stroke-width="4" /><rect x="126" y="34" width="8" height="278" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  {l.P && <line x1="130" y1="2" x2="130" y2="32" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.M && <path d="M164 34 A34 26 0 0 0 164 66" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <circle cx="346" cy="92" r="50" fill="#f4c9b8" stroke="#7c8a91" stroke-width="12" /><circle cx="346" cy="92" r="11" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><circle cx="346" cy="246" r="64" fill="#f4c9b8" stroke="#b93a0a" stroke-width="1.2" /><circle cx="346" cy="246" r="11" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.Do && <g><path d="M290 92 V28 M402 92 V28" /><line x1="292" y1="36" x2="400" y2="36" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.tc && <g><path d="M402 92 H424 M390 92 H372" stroke="none" /><line x1="420" y1="92" x2="403" y2="92" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="372" y1="92" x2="389" y2="92" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Db && <g><path d="M282 246 V326 M410 246 V326" /><line x1="284" y1="318" x2="408" y2="318" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Lb && <g><path d="M102 180 H54 M102 318 H54" /><line x1="66" y1="182" x2="66" y2="316" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.Do} x={338} y={26} /><Sym s={l.tc} x={404} y={80} /><Sym s={l.Db} x={338} y={338} /><Sym s={l.Ab} x={364} y={250} /><Sym s={l.Lb} x={36} y={254} /></g><g class="sym load"><Sym s={l.P} x={140} y={18} /><Sym s={l.M} x={186} y={58} /></g>
+</svg>

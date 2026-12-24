@@ -1,0 +1,299 @@
+calculation: mechanical/C-6205
+cases:
+- id: C-6205-V1
+  title: Round closed pile in clay and sand
+  kind: hand_calculation
+  source: f_s = 0.955 and 1.555 ksf; q_p = 106.5 ksf.
+  inputs:
+    pile_type: round
+    pile_size:
+      value: 0.4
+      unit: m
+    toe_blow_count:
+      value: 30.0
+      unit: '1'
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    load:
+      value: 500.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      blow_count:
+        value: 10.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 8.0
+        unit: m
+      blow_count:
+        value: 25.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      nominal_resistance:
+        value: 1734.04487
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_resistance:
+        value: 1093.25452
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 640.79035
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_toe:
+        value: 5099.24758
+        unit: kPa
+        rel_tol: 1.0e-06
+      usable_resistance:
+        value: 693.617948
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 72.0857932
+        unit: percent
+        rel_tol: 1.0e-06
+      length:
+        value: 14.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6205-V2
+  title: H-pile, box perimeter and plug of 0.67
+  kind: hand_calculation
+  source: Steel area 100 cm², box 310 × 310 mm.
+  inputs:
+    pile_type: h_pile
+    pile_size:
+      value: 0.31
+      unit: m
+    section_height:
+      value: 0.31
+      unit: m
+    steel_area:
+      value: 100.0
+      unit: cm**2
+    toe_blow_count:
+      value: 40.0
+      unit: '1'
+    resistance_factor:
+      value: 0.5
+      unit: '1'
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      blow_count:
+        value: 20.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 1206.72617
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 460.203695
+        unit: kN
+        rel_tol: 1.0e-06
+      plug_area:
+        value: 861.0
+        unit: cm**2
+        rel_tol: 1.0e-06
+      usable_resistance:
+        value: 833.464931
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6205-V3
+  title: Vibrated open pipe
+  kind: hand_calculation
+  source: Shaft times 0.68, toe times 0.56, plug times 0.42; gravel with 0.888 ksf.
+  inputs:
+    pile_type: open_pipe
+    pile_size:
+      value: 0.6
+      unit: m
+    wall_thickness:
+      value: 12.5
+      unit: mm
+    driving: vibratory
+    toe_blow_count:
+      value: 35.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      blow_count:
+        value: 15.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 4.0
+        unit: m
+      blow_count:
+        value: 45.0
+        unit: '1'
+      ground:
+        value: 2.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      shaft_resistance:
+        value: 926.831942
+        unit: kN
+        rel_tol: 1.0e-06
+      toe_resistance:
+        value: 440.203613
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_resistance:
+        value: 1367.03555
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6205-V4
+  title: Square pile in tension, end in rock
+  kind: hand_calculation
+  source: No toe resistance; rock 2.71 ksf.
+  inputs:
+    pile_type: square
+    pile_size:
+      value: 0.4
+      unit: m
+    loading: tension
+    layers:
+    - thickness:
+        value: 5.0
+        unit: m
+      blow_count:
+        value: 12.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 2.0
+        unit: m
+      blow_count:
+        value: 50.0
+        unit: '1'
+      ground:
+        value: 3.0
+        unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      nominal_resistance:
+        value: 787.99415
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_resistance:
+        value: 787.99415
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6205-B1
+  title: Blow counts outside 3 to 50
+  kind: boundary
+  source: 1 counts as 3, 80 as 50.
+  inputs:
+    pile_type: round
+    pile_size:
+      value: 0.4
+      unit: m
+    toe_blow_count:
+      value: 80.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      blow_count:
+        value: 1.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+    - thickness:
+        value: 3.0
+        unit: m
+      blow_count:
+        value: 80.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+  expect:
+    warnings:
+    - blow_count_limited
+    results:
+      shaft_resistance:
+        value: 623.642439
+        unit: kN
+        rel_tol: 1.0e-06
+      unit_toe:
+        value: 8498.74597
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6205-R1
+  title: H-pile without its height
+  kind: reject
+  source: section_height is missing.
+  inputs:
+    pile_type: h_pile
+    pile_size:
+      value: 0.3
+      unit: m
+    steel_area:
+      value: 100.0
+      unit: cm**2
+    toe_blow_count:
+      value: 30.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      blow_count:
+        value: 20.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+  expect_error: invalid_value
+- id: C-6205-R2
+  title: Compression without the toe
+  kind: reject
+  source: toe_blow_count is missing.
+  inputs:
+    pile_type: round
+    pile_size:
+      value: 0.3
+      unit: m
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      blow_count:
+        value: 20.0
+        unit: '1'
+      ground:
+        value: 1.0
+        unit: '1'
+  expect_error: missing_input

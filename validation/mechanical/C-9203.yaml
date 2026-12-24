@@ -1,0 +1,250 @@
+calculation: mechanical/C-9203
+cases:
+- id: C-9203-V1
+  title: Dry loess, wide footing
+  kind: hand_calculation
+  source: 150 + 0.2·16·(4 − 3) + 1.25·15.5·(2.5 − 1.5).
+  inputs:
+    soil: collapsible
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    unit_weight_below:
+      value: 16.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 15.5
+      unit: kN/m**3
+    water_content:
+      value: 18.0
+      unit: percent
+    pressure:
+      value: 160.0
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 172.575
+        unit: kPa
+        rel_tol: 1.0e-06
+      width_part:
+        value: 3.2
+        unit: kPa
+        rel_tol: 1.0e-06
+      depth_part:
+        value: 19.375
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 92.7133131
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-9203-V2
+  title: Wet loess
+  kind: hand_calculation
+  source: 'Above 24 %: no gain from the width, 1.10 for the depth.'
+  inputs:
+    soil: collapsible
+    soil_capacity:
+      value: 130.0
+      unit: kPa
+    width:
+      value: 5.0
+      unit: m
+    depth:
+      value: 3.0
+      unit: m
+    unit_weight_below:
+      value: 17.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 16.0
+      unit: kN/m**3
+    water_content:
+      value: 26.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 156.4
+        unit: kPa
+        rel_tol: 1.0e-06
+      width_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-9203-V3
+  title: Saturated loess, wider than 6 m
+  kind: hand_calculation
+  source: 'e = 0.80, I_L = 0.5: 0.20 and 1.25; the width counts up to 6 m.'
+  inputs:
+    soil: saturated
+    soil_capacity:
+      value: 120.0
+      unit: kPa
+    width:
+      value: 8.0
+      unit: m
+    depth:
+      value: 2.0
+      unit: m
+    unit_weight_below:
+      value: 9.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    void_ratio:
+      value: 0.8
+      unit: '1'
+    liquidity_index:
+      value: 0.5
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 136.65
+        unit: kPa
+        rel_tol: 1.0e-06
+      counted_width:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-9203-V4
+  title: Recent loess and saturated loess in the last row
+  kind: hand_calculation
+  source: 'Both limits of 1.00 reached: 0 and 1.00.'
+  inputs:
+    soil: saturated
+    soil_capacity:
+      value: 90.0
+      unit: kPa
+    width:
+      value: 2.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    unit_weight_below:
+      value: 9.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 17.0
+      unit: kN/m**3
+    void_ratio:
+      value: 1.05
+      unit: '1'
+    liquidity_index:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 107.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9203-B1
+  title: Water content of 24 % and depth of 1.5 m
+  kind: boundary
+  source: The upper row still counts; no gain from the depth.
+  inputs:
+    soil: collapsible
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 3.0
+      unit: m
+    depth:
+      value: 1.5
+      unit: m
+    unit_weight_below:
+      value: 16.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 16.0
+      unit: kN/m**3
+    water_content:
+      value: 24.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      depth_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-9203-B2
+  title: Void ratio of 0.85
+  kind: boundary
+  source: The middle row starts at 0.85.
+  inputs:
+    soil: saturated
+    soil_capacity:
+      value: 100.0
+      unit: kPa
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    unit_weight_below:
+      value: 9.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 18.0
+      unit: kN/m**3
+    void_ratio:
+      value: 0.85
+      unit: '1'
+    liquidity_index:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      corrected_capacity:
+        value: 119.8
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-9203-R1
+  title: Collapsible loess without water content
+  kind: reject
+  source: The factors depend on it.
+  inputs:
+    soil: collapsible
+    soil_capacity:
+      value: 150.0
+      unit: kPa
+    width:
+      value: 4.0
+      unit: m
+    depth:
+      value: 2.5
+      unit: m
+    unit_weight_below:
+      value: 16.0
+      unit: kN/m**3
+    unit_weight_above:
+      value: 15.5
+      unit: kN/m**3
+  expect_error: missing_input

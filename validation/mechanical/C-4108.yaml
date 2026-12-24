@@ -1,0 +1,152 @@
+calculation: mechanical/C-4108
+cases:
+- id: C-4108-V1
+  title: Bending, earthquake governs
+  kind: hand_calculation
+  source: 120/0.75 = 160; 140/160 = 87.5 %.
+  inputs:
+    check: bending
+    static_effect:
+      value: 100.0
+      unit: '1'
+    seismic_effect:
+      value: 140.0
+      unit: '1'
+    resistance:
+      value: 120.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 87.5
+        unit: percent
+        rel_tol: 1.0e-06
+      static_use:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_resistance:
+        value: 105.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      earthquake_governs:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4108-V2
+  title: Punching, static load governs
+  kind: hand_calculation
+  source: 500·0.85 = 425 < 450.
+  inputs:
+    check: punching
+    static_effect:
+      value: 450.0
+      unit: '1'
+    seismic_effect:
+      value: 500.0
+      unit: '1'
+    resistance:
+      value: 600.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_resistance:
+        value: 450.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      seismic_use:
+        value: 70.8333333
+        unit: percent
+        rel_tol: 1.0e-06
+      earthquake_governs:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: C-4108-V3
+  title: Vertical earthquake only
+  kind: hand_calculation
+  source: The factor is 1.
+  inputs:
+    check: bending
+    static_effect:
+      value: 80.0
+      unit: '1'
+    seismic_effect:
+      value: 130.0
+      unit: '1'
+    resistance:
+      value: 120.0
+      unit: '1'
+    vertical_only: 'yes'
+  expect:
+    warnings:
+    - overloaded
+    results:
+      factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 108.333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-4108-B1
+  title: No static load
+  kind: boundary
+  source: Shear, 100 %.
+  inputs:
+    check: shear
+    static_effect:
+      value: 0.0
+      unit: '1'
+    seismic_effect:
+      value: 200.0
+      unit: '1'
+    resistance:
+      value: 170.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      static_use:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+      earthquake_governs:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-4108-R1
+  title: No load at all
+  kind: reject
+  source: Both effects are zero.
+  inputs:
+    check: shear
+    static_effect:
+      value: 0.0
+      unit: '1'
+    seismic_effect:
+      value: 0.0
+      unit: '1'
+    resistance:
+      value: 170.0
+      unit: '1'
+  expect_error: invalid_value

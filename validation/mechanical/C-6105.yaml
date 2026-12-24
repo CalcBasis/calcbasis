@@ -1,0 +1,315 @@
+calculation: mechanical/C-6105
+cases:
+- id: C-6105-V1
+  title: Socket of 2 m in soft rock
+  kind: hand_calculation
+  source: 'ζ_r = 1.18: 1.18·10000·0.7854 kN and π·640 kN.'
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    socket_depth:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 10.0
+      unit: MPa
+    layers:
+    - thickness:
+        value: 8.0
+        unit: m
+      side_resistance:
+        value: 40.0
+        unit: kPa
+    - thickness:
+        value: 4.0
+        unit: m
+      side_resistance:
+        value: 80.0
+        unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 1.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      socket_factor:
+        value: 1.18
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_part:
+        value: 9267.69833
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 2010.6193
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 11278.3176
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 5639.15881
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6105-V2
+  title: Hard rock, drilled dry
+  kind: cross_check
+  source: Table 5.3.9 interpolated with numpy. h_r/d = 1.25.
+  inputs:
+    pile_diameter:
+      value: 1.2
+      unit: m
+    socket_depth:
+      value: 1.5
+      unit: m
+    rock_strength:
+      value: 45.0
+      unit: MPa
+    layers:
+    - thickness:
+        value: 10.0
+        unit: m
+      side_resistance:
+        value: 50.0
+        unit: kPa
+    process: dry_or_grouted
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 0.8325
+        unit: '1'
+        rel_tol: 1.0e-06
+      socket_factor:
+        value: 0.999
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_part:
+        value: 50842.9072
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 1884.95559
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 52727.8628
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 26363.9314
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6105-V3
+  title: Rock between soft and hard
+  kind: cross_check
+  source: Table 5.3.9 interpolated with numpy. Both between the depths and between 15 and 30 MPa.
+  inputs:
+    pile_diameter:
+      value: 0.8
+      unit: m
+    socket_depth:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 22.0
+      unit: MPa
+    load:
+      value: 3000.0
+      unit: kN
+    layers:
+    - thickness:
+        value: 6.0
+        unit: m
+      side_resistance:
+        value: 60.0
+        unit: kPa
+  expect:
+    results:
+      table_factor:
+        value: 1.118
+        unit: '1'
+        rel_tol: 1.0e-06
+      socket_factor:
+        value: 1.118
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_part:
+        value: 12363.2981
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 904.778684
+        unit: kN
+        rel_tol: 1.0e-06
+      ultimate_capacity:
+        value: 13268.0767
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 6634.03837
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6105-B1
+  title: Pile that stands on the rock
+  kind: boundary
+  source: ζ_r = 0.60 at zero depth; sloping rock asks for 0.5 m.
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    socket_depth:
+      value: 0.0
+      unit: m
+    rock_strength:
+      value: 12.0
+      unit: MPa
+    rock_surface: sloping
+  expect:
+    warnings:
+    - socket_too_short
+    results:
+      table_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      socket_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_part:
+        value: 5654.86678
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      ultimate_capacity:
+        value: 5654.86678
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 2827.43339
+        unit: kN
+        rel_tol: 1.0e-06
+      least_socket:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6105-B2
+  title: Hard rock deeper than the table
+  kind: boundary
+  source: 'The value at h_r/d = 4 is kept: 1.04.'
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    socket_depth:
+      value: 5.0
+      unit: m
+    rock_strength:
+      value: 40.0
+      unit: MPa
+  expect:
+    warnings:
+    - deeper_than_table
+    results:
+      table_factor:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      socket_factor:
+        value: 1.04
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_part:
+        value: 32672.5636
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      ultimate_capacity:
+        value: 32672.5636
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 16336.2818
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6105-B3
+  title: End of the table for soft rock
+  kind: boundary
+  source: ζ_r = 1.70 at h_r/d = 8.
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    socket_depth:
+      value: 8.0
+      unit: m
+    rock_strength:
+      value: 15.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      socket_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      rock_part:
+        value: 20027.6532
+        unit: kN
+        rel_tol: 1.0e-06
+      soil_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      ultimate_capacity:
+        value: 20027.6532
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 10013.8266
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6105-R1
+  title: No rock strength
+  kind: reject
+  source: Zero is not a strength.
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    socket_depth:
+      value: 2.0
+      unit: m
+    rock_strength:
+      value: 0.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: C-6105-R2
+  title: Negative depth
+  kind: reject
+  source: The depth cannot be negative.
+  inputs:
+    pile_diameter:
+      value: 1.0
+      unit: m
+    socket_depth:
+      value: -1.0
+      unit: m
+    rock_strength:
+      value: 10.0
+      unit: MPa
+  expect_error: out_of_scope

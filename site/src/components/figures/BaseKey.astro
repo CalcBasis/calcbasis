@@ -1,0 +1,15 @@
+---
+/** Retaining wall with a key below its base. Slots: V, H, B, a, h, Pp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 304" role="img" aria-label="A wall stands on a base with a concrete tooth below it. The soil in front of the tooth pushes back.">
+  <Defs />
+  <path d="M10 160 H430 V290 H10 Z" fill="#efe6d5" /><path d="M236 40 H430 V170 H236 Z" fill="#e2d0a6" stroke="none" /><path d="M10 160 H110" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M236 40 H430" fill="none" stroke="#5c4a1e" stroke-width="2" />
+  <path d="M110 170 H206 V34 H236 V170 H350 V202 H230 V250 H194 V202 H110 Z" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M112 202 L112 250 H192" fill="none" stroke="#b93a0a" stroke-width="2.5" stroke-dasharray="6 5" />
+  {l.V && <line x1="290" y1="60" x2="290" y2="164" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.H && <line x1="420" y1="120" x2="352" y2="120" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.Pp && <g><line x1="144" y1="214" x2="190" y2="214" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="132" y1="228" x2="190" y2="228" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="120" y1="242" x2="190" y2="242" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.B && <g><path d="M110 206 V286 M350 206 V286" /><line x1="112" y1="278" x2="348" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.a && <g><path d="M194 254 V268" /><line x1="112" y1="262" x2="192" y2="262" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.h && <g><path d="M234 250 H262" /><line x1="252" y1="204" x2="252" y2="248" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.B} x={276} y={296} /><Sym s={l.a} x={84} y={268} /><Sym s={l.h} x={260} y={232} /></g><g class="sym load"><Sym s={l.V} x={298} y={80} /><Sym s={l.H} x={384} y={108} /><Sym s={l.Pp} x={62} y={232} /></g>
+</svg>

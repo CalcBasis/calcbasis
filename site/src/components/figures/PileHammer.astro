@@ -1,0 +1,14 @@
+---
+/** Drop hammer above a pile. Slots: Wh, h, Wr, Wp, s, P, E, L. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 372" role="img" aria-label="A heavy hammer falls on the head of a pile. Each blow pushes the pile a little deeper.">
+  <Defs />
+  <rect x="10" y="200" width="420" height="168" fill="#efe6d5" /><path d="M10 200 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M176 20 V126 M264 20 V126" stroke="#7c8a91" stroke-width="5" fill="none" /><rect x="184" y="28" width="72" height="52" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><rect x="192" y="126" width="56" height="20" fill="#dfe4e7" stroke="#14232b" stroke-width="2" /><rect x="202" y="146" width="36" height="164" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />
+  <path d="M206 310 V322 M234 310 V322 M202 322 H238" stroke="#3a4a52" stroke-width="1.2" stroke-dasharray="4 3" fill="none" />{l.E && <line x1="220" y1="82" x2="220" y2="122" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.P && <line x1="220" y1="364" x2="220" y2="327" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.h && <g><path d="M260 80 H302 M252 126 H302" /><line x1="292" y1="82" x2="292" y2="124" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.s && <g><path d="M242 310 H296 M242 322 H296" /><line x1="286" y1="300" x2="286" y2="309" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="286" y1="333" x2="286" y2="323" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.L && <g><path d="M198 146 H140 M198 310 H140" /><line x1="152" y1="148" x2="152" y2="308" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.Wr && <g><path d="M190 136 H120" /></g>}{l.Wp && <g><path d="M202 236 H112" stroke="none" /></g>}</g>
+  <g class="sym"><Sym s={l.h} x={300} y={108} /><Sym s={l.s} x={302} y={320} /><Sym s={l.L} x={132} y={262} /><Sym s={l.Wr} x={84} y={140} /><Sym s={l.Wp} x={212} y={240} /></g><g class="sym load"><Sym s={l.Wh} x={205} y={60} /><Sym s={l.E} x={150} y={108} /><Sym s={l.P} x={230} y={358} /></g>
+</svg>

@@ -1,0 +1,15 @@
+---
+/** Tower on a round base that settles unevenly. Slots: H, hg, G, u, s, b, dM. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 316" role="img" aria-label="A tall tower leans because its base sank more on one side. Its weight acts beside the middle of the base.">
+  <Defs />
+  <rect x="10" y="250" width="420" height="60" fill="#efe6d5" /><path d="M10 250 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M220 262 V14" stroke="#3a4a52" stroke-width="1" stroke-dasharray="6 5" fill="none" />
+  <g transform="rotate(7 220 262)"><rect x="150" y="244" width="140" height="20" fill="#dfe5e7" stroke="#14232b" stroke-width="2" /><path d="M196 244 V40 A24 20 0 0 1 244 40 V244 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /></g>
+  {l.G && <g><circle cx="237" cy="126" r="5" fill="#14232b" /><line x1="237" y1="130" x2="237" y2="182" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.dM && <path d="M306 226 A44 44 0 0 1 322 262" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.H && <g><path d="M190 18 H64 M146 262 H64" /><line x1="74" y1="20" x2="74" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.hg && <g><path d="M232 126 H112" /><line x1="122" y1="128" x2="122" y2="260" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.u && <g><path d="M248 14 V4 M220 14 V4" /></g>}{l.b && <g><path d="M151 260 V298 M289 284 V298" /><line x1="153" y1="292" x2="287" y2="292" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.s && <g><path d="M152 246 H352 M292 280 H352" /><line x1="342" y1="248" x2="342" y2="278" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.H} x={46} y={146} /><Sym s={l.hg} x={130} y={200} /><Sym s={l.u} x={258} y={16} /><Sym s={l.s} x={350} y={270} /><Sym s={l.b} x={214} y={286} /></g><g class="sym load"><Sym s={l.G} x={262} y={176} /><Sym s={l.dM} x={344} y={226} /></g>
+</svg>

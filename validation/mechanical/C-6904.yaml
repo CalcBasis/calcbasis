@@ -1,0 +1,228 @@
+calculation: mechanical/C-6904
+cases:
+- id: C-6904-V1
+  title: Precast pile of 0.5 m
+  kind: hand_calculation
+  source: Z = ρ·c·A = 2450 kN·s/m; F_d = (4200 + 2450·1.7)/2, F_u = (1500 − 2450·0.2)/2; J_c = 0.4.
+  inputs:
+    force_1:
+      value: 4200.0
+      unit: kN
+    speed_1:
+      value: 1.7
+      unit: m/s
+    force_2:
+      value: 1500.0
+      unit: kN
+    speed_2:
+      value: 0.2
+      unit: m/s
+    area:
+      value: 0.25
+      unit: m**2
+    density:
+      value: 2.45
+      unit: t/m**3
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    length:
+      value: 30.0
+      unit: m
+    damping_factor:
+      value: 0.4
+      unit: '1'
+    load:
+      value: 1000.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      impedance:
+        value: 2450.0
+        unit: kN*s/m
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3216.5
+        unit: kN
+        rel_tol: 1.0e-06
+      total_resistance:
+        value: 4687.5
+        unit: kN
+        rel_tol: 1.0e-06
+      elastic_modulus:
+        value: 39200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      travel_time:
+        value: 15.0
+        unit: ms
+        rel_tol: 1.0e-06
+- id: C-6904-V2
+  title: 'Pile on springs without damping: known resistance'
+  kind: hand_calculation
+  source: 'A wave of 2000 kN runs down, a resistance of 1500 kN comes back: at the head F_1 = 2000, V_1 = 0.8; F_u
+    = −2000 + 1500 = −500 = (F_2 − Z·V_2)/2 with F_d2 = 0: F_2 = −500, V_2 = 0.2.'
+  inputs:
+    force_1:
+      value: 2000.0
+      unit: kN
+    speed_1:
+      value: 0.8
+      unit: m/s
+    force_2:
+      value: -500.0
+      unit: kN
+    speed_2:
+      value: 0.2
+      unit: m/s
+    area:
+      value: 0.25
+      unit: m**2
+    density:
+      value: 2.5
+      unit: t/m**3
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    length:
+      value: 20.0
+      unit: m
+    damping_factor:
+      value: 0.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      up_wave:
+        value: -500.0
+        unit: kN
+        rel_tol: 1.0e-06
+      down_wave:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      characteristic_capacity:
+        value: 750.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6904-V3
+  title: Force and speed do not fit
+  kind: hand_calculation
+  source: 'F_1 = 3000 against Z·V_1 = 2450 kN: 1.22.'
+  inputs:
+    force_1:
+      value: 3000.0
+      unit: kN
+    speed_1:
+      value: 1.0
+      unit: m/s
+    force_2:
+      value: 1500.0
+      unit: kN
+    speed_2:
+      value: 0.0
+      unit: m/s
+    area:
+      value: 0.25
+      unit: m**2
+    density:
+      value: 2.45
+      unit: t/m**3
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    length:
+      value: 20.0
+      unit: m
+    damping_factor:
+      value: 0.2
+      unit: '1'
+  expect:
+    warnings:
+    - peaks_differ
+    results:
+      first_peak_ratio:
+        value: 1.2244898
+        unit: '1'
+        rel_tol: 1.0e-06
+      capacity:
+        value: 3080.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6904-B1
+  title: Damping factor of one
+  kind: boundary
+  source: 'Only the wave that comes back counts: 2·F_u.'
+  inputs:
+    force_1:
+      value: 2450.0
+      unit: kN
+    speed_1:
+      value: 1.0
+      unit: m/s
+    force_2:
+      value: 1000.0
+      unit: kN
+    speed_2:
+      value: 0.1
+      unit: m/s
+    area:
+      value: 0.25
+      unit: m**2
+    density:
+      value: 2.45
+      unit: t/m**3
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    length:
+      value: 20.0
+      unit: m
+    damping_factor:
+      value: 1.0
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 755.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6904-R1
+  title: Speed of zero
+  kind: reject
+  source: The first peak needs a speed.
+  inputs:
+    force_1:
+      value: 2450.0
+      unit: kN
+    speed_1:
+      value: 0.0
+      unit: m/s
+    force_2:
+      value: 1000.0
+      unit: kN
+    speed_2:
+      value: 0.1
+      unit: m/s
+    area:
+      value: 0.25
+      unit: m**2
+    density:
+      value: 2.45
+      unit: t/m**3
+    wave_speed:
+      value: 4000.0
+      unit: m/s
+    length:
+      value: 20.0
+      unit: m
+    damping_factor:
+      value: 0.5
+      unit: '1'
+  expect_error: out_of_scope

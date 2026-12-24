@@ -1,0 +1,404 @@
+calculation: mechanical/C-6305
+cases:
+- id: C-6305-V1
+  title: CFA pile in clay, FHWA example 5.8.1
+  kind: published
+  source: 'FHWA GEC 8, 5.8.1: 18 in, 60 ft deep, 0.6 and 1.79 ksf: 173.5 + 32.6 = 206.1 kips; 103.1 kips with a
+    safety factor of 2.'
+  inputs:
+    pile_diameter:
+      value: 0.4572
+      unit: m
+    head_depth:
+      value: 1.2192
+      unit: m
+    toe_strength:
+      value: 101.506149038
+      unit: kPa
+    safety_factor:
+      value: 2.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 8.8392
+        unit: m
+      undrained_strength:
+        value: 28.728155388
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 7.4773632864
+        unit: kN/m**3
+    - thickness:
+        value: 9.4488
+        unit: m
+      undrained_strength:
+        value: 85.7056635742
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 9.0482379264
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 771.76645
+        unit: kN
+        rel_tol: 0.01
+      tip_resistance:
+        value: 145.012025
+        unit: kN
+        rel_tol: 0.005
+      nominal_resistance:
+        value: 916.778475
+        unit: kN
+        rel_tol: 0.01
+      usable_resistance:
+        value: 458.611649
+        unit: kN
+        rel_tol: 0.01
+      tip_factor:
+        value: 8.71
+        unit: '1'
+        rel_tol: 0.002
+      adhesion_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6305-V2
+  title: CFA pile in sand with scour, FHWA example 5.8.2
+  kind: published
+  source: 'FHWA GEC 8, 5.8.2: 18 in, 17 ft deep, 6 ft of scour, tip N = 24: 18.4 + 50.9 = 69.3 kips. The example
+    rounds the layer middles.'
+  inputs:
+    pile_diameter:
+      value: 0.4572
+      unit: m
+    head_depth:
+      value: 1.8288
+      unit: m
+    scour_depth:
+      value: 1.8288
+      unit: m
+    toe_blow_count:
+      value: 24.0
+      unit: '1'
+    safety_factor:
+      value: 2.5
+      unit: '1'
+    layers:
+    - thickness:
+        value: 2.5146
+        unit: m
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      blow_count:
+        value: 19.0
+        unit: '1'
+      unit_weight:
+        value: 9.0482379264
+        unit: kN/m**3
+    - thickness:
+        value: 0.762
+        unit: m
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      blow_count:
+        value: 24.0
+        unit: '1'
+      unit_weight:
+        value: 9.0482379264
+        unit: kN/m**3
+    - thickness:
+        value: 0.762
+        unit: m
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      blow_count:
+        value: 25.0
+        unit: '1'
+      unit_weight:
+        value: 9.0482379264
+        unit: kN/m**3
+    - thickness:
+        value: 1.143
+        unit: m
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      blow_count:
+        value: 22.0
+        unit: '1'
+      unit_weight:
+        value: 9.0482379264
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 81.8472777
+        unit: kN
+        rel_tol: 0.02
+      tip_resistance:
+        value: 226.41448
+        unit: kN
+        rel_tol: 0.002
+      nominal_resistance:
+        value: 308.261758
+        unit: kN
+        rel_tol: 0.01
+      highest_beta:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6305-V3
+  title: Clay, loose sand and hard clay
+  kind: hand_calculation
+  source: 'α = 0.522 from 180 kPa; sand with N = 10: β·10/15 at 7 m; the last 0.6 m of clay does not count.'
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    head_depth:
+      value: 1.0
+      unit: m
+    toe_strength:
+      value: 180.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 4.0
+        unit: m
+      undrained_strength:
+        value: 60.0
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+    - thickness:
+        value: 6.0
+        unit: m
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      blow_count:
+        value: 10.0
+        unit: '1'
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+    - thickness:
+        value: 5.0
+        unit: m
+      undrained_strength:
+        value: 180.0
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 10.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      adhesion_factor:
+        value: 0.522353812
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_resistance:
+        value: 1583.54912
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_beta:
+        value: 0.568695442
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_factor:
+        value: 8.86
+        unit: '1'
+        rel_tol: 1.0e-06
+      tip_resistance:
+        value: 450.919077
+        unit: kN
+        rel_tol: 1.0e-06
+      length:
+        value: 14.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: C-6305-V4
+  title: Short pile in hard clay
+  kind: hand_calculation
+  source: 'L = 3 diameters is the limit; here 1.8 m for 0.6·3 = 1.8 less a little: 1.75 m.'
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    head_depth:
+      value: 0.0
+      unit: m
+    toe_strength:
+      value: 220.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 1.75
+        unit: m
+      undrained_strength:
+        value: 220.0
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 19.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      side_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tip_factor:
+        value: 8.91666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      unit_tip:
+        value: 1961.66667
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: C-6305-B1
+  title: Limits in sand
+  kind: boundary
+  source: 'Deep dense sand: β = 0.25 at 40 m would give 200 kPa at most; N above 75 counts as 75.'
+  inputs:
+    pile_diameter:
+      value: 0.9
+      unit: m
+    head_depth:
+      value: 0.0
+      unit: m
+    toe_blow_count:
+      value: 90.0
+      unit: '1'
+    layers:
+    - thickness:
+        value: 30.0
+        unit: m
+      undrained_strength:
+        value: 0.0
+        unit: kPa
+      blow_count:
+        value: 40.0
+        unit: '1'
+      unit_weight:
+        value: 18.0
+        unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      unit_tip:
+        value: 4309.22331
+        unit: kPa
+        rel_tol: 1.0e-06
+      side_resistance:
+        value: 12663.8268
+        unit: kN
+        rel_tol: 1.0e-06
+      lowest_beta:
+        value: 0.552952163
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6305-R1
+  title: Clay above 250 kPa
+  kind: reject
+  source: Intermediate geomaterial.
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    head_depth:
+      value: 1.0
+      unit: m
+    toe_strength:
+      value: 200.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      undrained_strength:
+        value: 300.0
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 20.0
+        unit: kN/m**3
+  expect_error: out_of_scope
+- id: C-6305-R2
+  title: Layer with both strengths
+  kind: reject
+  source: Clay and sand at once.
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    head_depth:
+      value: 1.0
+      unit: m
+    toe_strength:
+      value: 200.0
+      unit: kPa
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      undrained_strength:
+        value: 100.0
+        unit: kPa
+      blow_count:
+        value: 20.0
+        unit: '1'
+      unit_weight:
+        value: 20.0
+        unit: kN/m**3
+  expect_error: invalid_value
+- id: C-6305-R3
+  title: Tip without data
+  kind: reject
+  source: Neither toe input.
+  inputs:
+    pile_diameter:
+      value: 0.6
+      unit: m
+    head_depth:
+      value: 1.0
+      unit: m
+    layers:
+    - thickness:
+        value: 15.0
+        unit: m
+      undrained_strength:
+        value: 100.0
+        unit: kPa
+      blow_count:
+        value: 0.0
+        unit: '1'
+      unit_weight:
+        value: 20.0
+        unit: kN/m**3
+  expect_error: missing_input

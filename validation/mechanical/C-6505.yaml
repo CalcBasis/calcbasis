@@ -1,0 +1,314 @@
+calculation: mechanical/C-6505
+cases:
+- id: C-6505-V1
+  title: Bored pile through 9 m of self-weight loess
+  kind: hand_calculation
+  source: 'Collapse of 250 mm: 15 kPa. 900·0.5027 + 2.513·40·16 − 2.513·15·9 kN. Group at 2.4 m: 5.76/(π·0.8·(30/18
+    + 0.2)) = 1.228, so 1; downdrag 2·Q_n.'
+  inputs:
+    site: self_weight
+    pile_kind: bored
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 25.0
+      unit: m
+    loess_depth:
+      value: 9.0
+      unit: m
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    self_weight_collapse:
+      value: 250.0
+      unit: mm
+    spacing_x:
+      value: 2.4
+      unit: m
+    spacing_y:
+      value: 2.4
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+    load:
+      value: 1200.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      used_negative_friction:
+        value: 15.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      downdrag:
+        value: 339.292007
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1721.59277
+        unit: kN
+        rel_tol: 1.0e-06
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_downdrag:
+        value: 678.584013
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 69.7028948
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-6505-V2
+  title: Close group with tested friction
+  kind: hand_calculation
+  source: '30 kPa from tests, piles 2 m apart: η_n = 4/(π·0.8·(60/18 + 0.2)); 4·18·z is the weight of the soil that
+    one pile can carry.'
+  inputs:
+    site: self_weight
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 25.0
+      unit: m
+    loess_depth:
+      value: 8.0
+      unit: m
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    negative_friction:
+      value: 30.0
+      unit: kPa
+    spacing_x:
+      value: 2.0
+      unit: m
+    spacing_y:
+      value: 2.0
+      unit: m
+    unit_weight:
+      value: 18.0
+      unit: kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      group_factor:
+        value: 0.450438518
+        unit: '1'
+        rel_tol: 1.0e-06
+      group_downdrag:
+        value: 543.396226
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1558.22996
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6505-V3
+  title: Site without collapse under own weight
+  kind: hand_calculation
+  source: The soaked loess carries 12 kPa over 8 m. I_L = (0.85·1.1/2.7 − 0.18)/(0.30 − 0.18).
+  inputs:
+    site: other
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    loess_depth:
+      value: 8.0
+      unit: m
+    tip_resistance:
+      value: 800.0
+      unit: kPa
+    side_resistance:
+      value: 35.0
+      unit: kPa
+    soaked_side_resistance:
+      value: 12.0
+      unit: kPa
+    void_ratio:
+      value: 1.1
+      unit: '1'
+    specific_gravity:
+      value: 2.7
+      unit: '1'
+    liquid_limit:
+      value: 30.0
+      unit: percent
+    plastic_limit:
+      value: 18.0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      loess_part:
+        value: 241.274316
+        unit: kN
+        rel_tol: 1.0e-06
+      capacity:
+        value: 1698.97331
+        unit: kN
+        rel_tol: 1.0e-06
+      soaked_index:
+        value: 1.38580247
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-6505-B1
+  title: Collapse of exactly 200 mm, driven pile
+  kind: boundary
+  source: 'From 200 mm on the larger value: 20 kPa.'
+  inputs:
+    site: self_weight
+    diameter:
+      value: 0.5
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    loess_depth:
+      value: 6.0
+      unit: m
+    tip_resistance:
+      value: 2000.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    self_weight_collapse:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      used_negative_friction:
+        value: 20.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      downdrag:
+        value: 188.495559
+        unit: kN
+        rel_tol: 1.0e-06
+      group_downdrag:
+        value: 376.991118
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6505-W1
+  title: Thick loess and too much load
+  kind: boundary
+  source: 12 m of loess; 3000 kN.
+  inputs:
+    site: self_weight
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 25.0
+      unit: m
+    loess_depth:
+      value: 12.0
+      unit: m
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    negative_friction:
+      value: 15.0
+      unit: kPa
+    load:
+      value: 3000.0
+      unit: kN
+  expect:
+    warnings:
+    - soaked_test
+    - overloaded
+    results:
+      downdrag:
+        value: 452.389342
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-6505-R1
+  title: Tip in the loess
+  kind: reject
+  source: The loess is deeper than the pile.
+  inputs:
+    site: self_weight
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 10.0
+      unit: m
+    loess_depth:
+      value: 12.0
+      unit: m
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    negative_friction:
+      value: 15.0
+      unit: kPa
+  expect_error: invalid_value
+- id: C-6505-R2
+  title: Small collapse
+  kind: reject
+  source: 50 mm is no self-weight site.
+  inputs:
+    site: self_weight
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    loess_depth:
+      value: 8.0
+      unit: m
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+    self_weight_collapse:
+      value: 50.0
+      unit: mm
+  expect_error: invalid_value
+- id: C-6505-R3
+  title: No friction of the soaked loess
+  kind: reject
+  source: The value is needed on such a site.
+  inputs:
+    site: other
+    diameter:
+      value: 0.8
+      unit: m
+    pile_length:
+      value: 20.0
+      unit: m
+    loess_depth:
+      value: 8.0
+      unit: m
+    tip_resistance:
+      value: 900.0
+      unit: kPa
+    side_resistance:
+      value: 40.0
+      unit: kPa
+  expect_error: missing_input

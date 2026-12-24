@@ -1,0 +1,16 @@
+---
+/** Screw tool that pushes the soil aside, and the finished pile. Slots: N, D, dL, fs, qp. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 336" role="img" aria-label="On the left a thick screw tool turns into the soil and pushes it aside. On the right the hole is full of concrete and carries a load.">
+  <Defs />
+  <rect x="10" y="50" width="420" height="80" fill="#efe6d5" /><rect x="10" y="130" width="420" height="90" fill="#e6d9bd" stroke="none" /><rect x="10" y="220" width="420" height="110" fill="#d9cba9" stroke="none" /><path d="M10 50 H430" fill="none" stroke="#5c4a1e" stroke-width="2" /><path d="M10 130 H430 M10 220 H430" stroke="#7d6b45" stroke-dasharray="6 4" />
+  <rect x="98" y="6" width="14" height="170" fill="#cfd6d9" stroke="#3a4a52" stroke-width="1.6" /><path d="M88 176 H122 L128 196 V226 L120 240 V282 L105 300 L90 282 V240 L82 226 V196 Z" fill="#dfe4e7" stroke="#3a4a52" stroke-width="2" /><path d="M84 204 L128 194 M84 218 L128 208 M80 254 L130 242 M80 272 L130 260 M84 288 L124 278" stroke="#14232b" stroke-width="2.6" />
+  <line x1="74" y1="210" x2="40" y2="210" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="136" y1="210" x2="170" y2="210" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><path d="M84 26 A24 9 0 0 0 128 26" stroke="#b93a0a" stroke-width="2.2" fill="none" marker-end="url(#af)" />
+  <rect x="276" y="50" width="44" height="246" fill="#dfe5e7" stroke="#14232b" stroke-width="2" />{l.N && <line x1="298" y1="4" x2="298" y2="44" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}{l.fs && <g><line x1="266" y1="172" x2="266" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="266" y1="212" x2="266" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="172" x2="330" y2="140" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="330" y1="212" x2="330" y2="180" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.qp && <g><line x1="286" y1="328" x2="286" y2="300" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="310" y1="328" x2="310" y2="300" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <g><line x1="278" y1="96" x2="318" y2="96" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}{l.dL && <g><path d="M334 130" stroke="none" /><line x1="392" y1="132" x2="392" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}</g>
+  <g class="sym"><Sym s={l.D} x={328} y={101} /><Sym s={l.dL} x={400} y={180} /></g><g class="sym load"><Sym s={l.N} x={308} y={20} /><Sym s={l.fs} x={342} y={184} /><Sym s={l.qp} x={328} y={322} /></g>
+</svg>

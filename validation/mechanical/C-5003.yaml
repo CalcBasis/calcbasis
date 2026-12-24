@@ -1,0 +1,123 @@
+calculation: mechanical/C-5003
+cases:
+- id: C-5003-V1
+  title: 'UFC 3-220-20, Appendix B-4.5: mat foundation'
+  kind: published
+  source: 2.05 ksf, 0.7 in at once and 2.4 in later. The manual prints 20.3 and 4.6 pci.
+  inputs:
+    pressure:
+      value: 98.1545309097
+      unit: kPa
+    settlement:
+      value: 17.78
+      unit: mm
+    later_settlement:
+      value: 60.96
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 5.51037689
+        unit: MPa/m
+        rel_tol: 0.003
+      lasting_modulus:
+        value: 1.24865683
+        unit: MPa/m
+        rel_tol: 0.003
+- id: C-5003-V2
+  title: Raft with springs of 4 m²
+  kind: hand_calculation
+  source: 18000/120 = 150 kPa; 150/30 = 5 MPa/m; 5·4 = 20 MN/m.
+  inputs:
+    load:
+      value: 18000.0
+      unit: kN
+    area:
+      value: 120.0
+      unit: m**2
+    settlement:
+      value: 30.0
+      unit: mm
+    later_settlement:
+      value: 20.0
+      unit: mm
+    spring_area:
+      value: 4.0
+      unit: m**2
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 150.0
+        unit: kPa
+        rel_tol: 1.0e-06
+      subgrade_modulus:
+        value: 5.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      lasting_modulus:
+        value: 3.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      spring:
+        value: 20000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      lasting_spring:
+        value: 12000.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      total_settlement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: C-5003-B1
+  title: No later settlement
+  kind: boundary
+  source: Both moduli are the same.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    settlement:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      subgrade_modulus:
+        value: 10.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+      lasting_modulus:
+        value: 10.0
+        unit: MPa/m
+        rel_tol: 1.0e-06
+- id: C-5003-R1
+  title: Load without area
+  kind: reject
+  source: No pressure follows from it.
+  inputs:
+    load:
+      value: 100.0
+      unit: kN
+    settlement:
+      value: 10.0
+      unit: mm
+  expect_error: missing_input
+- id: C-5003-R2
+  title: Pressure and load together
+  kind: reject
+  source: Only one of them.
+  inputs:
+    pressure:
+      value: 100.0
+      unit: kPa
+    load:
+      value: 100.0
+      unit: kN
+    settlement:
+      value: 10.0
+      unit: mm
+  expect_error: invalid_value

@@ -1,0 +1,264 @@
+calculation: mechanical/C-8201
+cases:
+- id: C-8201-V1
+  title: Turbine set of 50 MW
+  kind: hand_calculation
+  source: Middle 700/100 = 7, edge 900/80 = 11.25; 6/7 and 10/11.25.
+  inputs:
+    machine: turbine_generator
+    speed:
+      value: 3000.0
+      unit: rpm
+    power:
+      value: 50.0
+      unit: MW
+    middle_points:
+    - total_weight:
+        value: 700.0
+        unit: kN
+      rotor_weight:
+        value: 100.0
+        unit: kN
+    - total_weight:
+        value: 900.0
+        unit: kN
+      rotor_weight:
+        value: 110.0
+        unit: kN
+    edge_points:
+    - total_weight:
+        value: 900.0
+        unit: kN
+      rotor_weight:
+        value: 80.0
+        unit: kN
+    - total_weight:
+        value: 700.0
+        unit: kN
+      rotor_weight:
+        value: 60.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      analysis_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      middle_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_ratio:
+        value: 11.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_utilization:
+        value: 88.8888889
+        unit: percent
+        rel_tol: 1.0e-06
+      largest_vertical_load:
+        value: 660.0
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8201-V2
+  title: Small set of 25 MW, edge frame too light
+  kind: hand_calculation
+  source: Edge 540/60 = 9 < 10.
+  inputs:
+    machine: turbine_generator
+    speed:
+      value: 3000.0
+      unit: rpm
+    power:
+      value: 25.0
+      unit: MW
+    middle_points:
+    - total_weight:
+        value: 700.0
+        unit: kN
+      rotor_weight:
+        value: 100.0
+        unit: kN
+    edge_points:
+    - total_weight:
+        value: 540.0
+        unit: kN
+      rotor_weight:
+        value: 60.0
+        unit: kN
+  expect:
+    warnings:
+    - analysis_needed
+    results:
+      analysis_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      weight_utilization:
+        value: 111.111111
+        unit: percent
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_vertical_load:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-06
+      horizontal_load:
+        value: 320.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: C-8201-V3
+  title: Compressor of 15 kN
+  kind: hand_calculation
+  source: Slab 12/12 = 1 m, column 0.5 m, top slab 0.8 m.
+  inputs:
+    machine: compressor
+    total_force:
+      value: 15.0
+      unit: kN
+    special_limits: 'no'
+    slab_length:
+      value: 12.0
+      unit: m
+    slab_thickness:
+      value: 1.2
+      unit: m
+    column_width:
+      value: 0.6
+      unit: m
+    column_depth:
+      value: 0.7
+      unit: m
+    column_clear_height:
+      value: 5.0
+      unit: m
+    deck_thickness:
+      value: 1.0
+      unit: m
+    deck_clear_span:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      analysis_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      least_slab:
+        value: 1.0
+        unit: m
+        rel_tol: 1.0e-06
+      least_column:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+      least_deck:
+        value: 0.8
+        unit: m
+        rel_tol: 1.0e-06
+      force_utilization:
+        value: 75.0
+        unit: percent
+        rel_tol: 1.0e-06
+      slab_utilization:
+        value: 83.3333333
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8201-B1
+  title: Force of exactly 20 kN
+  kind: boundary
+  source: The force must be below 20 kN.
+  inputs:
+    machine: compressor
+    total_force:
+      value: 20.0
+      unit: kN
+    special_limits: 'no'
+    slab_length:
+      value: 12.0
+      unit: m
+    slab_thickness:
+      value: 1.2
+      unit: m
+    column_width:
+      value: 0.6
+      unit: m
+    column_depth:
+      value: 0.7
+      unit: m
+    column_clear_height:
+      value: 5.0
+      unit: m
+    deck_thickness:
+      value: 1.0
+      unit: m
+    deck_clear_span:
+      value: 4.0
+      unit: m
+  expect:
+    warnings:
+    - analysis_needed
+    results:
+      analysis_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: C-8201-B2
+  title: Ratios exactly at the limit
+  kind: boundary
+  source: 6 and 10.
+  inputs:
+    machine: turbine_generator
+    speed:
+      value: 3000.0
+      unit: rpm
+    power:
+      value: 125.0
+      unit: MW
+    middle_points:
+    - total_weight:
+        value: 600.0
+        unit: kN
+      rotor_weight:
+        value: 100.0
+        unit: kN
+    edge_points:
+    - total_weight:
+        value: 1000.0
+        unit: kN
+      rotor_weight:
+        value: 100.0
+        unit: kN
+  expect:
+    no_warnings: true
+    results:
+      analysis_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      weight_utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: C-8201-R1
+  title: Turbine without weights
+  kind: reject
+  source: No points.
+  inputs:
+    machine: turbine_generator
+    speed:
+      value: 3000.0
+      unit: rpm
+    power:
+      value: 50.0
+      unit: MW
+  expect_error: missing_input

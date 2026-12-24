@@ -1,0 +1,14 @@
+---
+/** Waves in a cracked rock mass and in one intact piece, and a core in a press. Slots: vm, vr, f, kv. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 264" role="img" aria-label="Left: a wave crosses rock with many cracks. Middle: a wave crosses one whole piece. Right: a core in a press.">
+  <Defs />
+  <rect x="20" y="60" width="170" height="140" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><path d="M20 104 L78 96 L128 110 L190 98 M20 156 L70 162 L140 150 L190 160 M62 60 L78 96 L70 162 L80 200 M140 60 L128 110 L140 150 L132 200" fill="none" stroke="#5c5548" stroke-width="1.8" /><rect x="220" y="90" width="100" height="80" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" />
+  <rect x="362" y="88" width="40" height="84" fill="#d9d4cb" stroke="#5c5548" stroke-width="2" /><rect x="354" y="78" width="56" height="10" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" /><rect x="354" y="172" width="56" height="10" fill="#7c8a91" stroke="#14232b" stroke-width="1.2" />{l.f && <g><line x1="382" y1="30" x2="382" y2="72" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /><line x1="382" y1="230" x2="382" y2="188" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.vm && <g><path d="M30 130 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}{l.vr && <g><path d="M228 130 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0 q5.5 -9 11.0 0 q5.5 9 11.0 0" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" /></g>}
+  <text x="105" y="222" text-anchor="middle" font-size="13" fill="#3a4a52">rock mass</text><text x="270" y="192" text-anchor="middle" font-size="13" fill="#3a4a52">whole piece</text><text x="382" y="252" text-anchor="middle" font-size="13" fill="#3a4a52">core</text>
+  <g class="sym load"><Sym s={l.vm} x={92} y={48} /><Sym s={l.vr} x={258} y={78} /><Sym s={l.f} x={392} y={48} /></g>
+</svg>
