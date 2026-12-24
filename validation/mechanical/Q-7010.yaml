@@ -1,0 +1,130 @@
+calculation: mechanical/Q-7010
+cases:
+- id: Q-7010-V1
+  title: Humid air after the first stage
+  kind: cross_check
+  source: Water content with the vapour pressure of the iapws package; heat from the enthalpies before and after.
+  inputs:
+    dry_flow: 1200 kg/hour
+    inlet_temperature: 30 degC
+    relative_humidity: 0.7
+    inlet_pressure: 100 kPa
+    cooler_inlet_temperature: 160 degC
+    cooler_outlet_temperature: 35 degC
+    cooler_pressure: 300 kPa
+    water_temperature_rise: 8 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      heat_load:
+        value: 49.170762
+        unit: kW
+        rel_tol: 1.0e-05
+      condensate:
+        value: 8.59574759
+        unit: kg/hour
+        rel_tol: 1.0e-05
+      water_drawn_in:
+        value: 22.8669178
+        unit: kg/hour
+        rel_tol: 1.0e-05
+      water_left:
+        value: 14.2711702
+        unit: kg/hour
+        rel_tol: 1.0e-05
+      dew_point_margin:
+        value: -8.58563703
+        unit: delta_degC
+        rel_tol: 0.0001
+      cooling_water:
+        value: 5285.91565
+        unit: kg/hour
+        rel_tol: 1.0e-05
+      sensible_heat:
+        value: 43.3934884
+        unit: kW
+        rel_tol: 1.0e-05
+- id: Q-7010-V2
+  title: 'Dry day: no condensate'
+  kind: cross_check
+  source: The gas stays above its dew point, so only sensible heat is removed.
+  inputs:
+    dry_flow: 1000 kg/hour
+    inlet_temperature: 20 degC
+    relative_humidity: 0.4
+    inlet_pressure: 100 kPa
+    cooler_inlet_temperature: 120 degC
+    cooler_outlet_temperature: 40 degC
+    cooler_pressure: 250 kPa
+  expect:
+    no_warnings: true
+    results:
+      heat_load:
+        value: 22.598376
+        unit: kW
+        rel_tol: 1.0e-05
+      sensible_heat:
+        value: 22.598376
+        unit: kW
+        rel_tol: 1.0e-05
+      condensate:
+        value: 0.0
+        unit: kg/hour
+        abs_tol: 1.0e-06
+      dew_point_margin:
+        value: 20.0
+        unit: delta_degC
+        rel_tol: 0.0001
+- id: Q-7010-B1
+  title: Gas without water
+  kind: boundary
+  source: 1006 J/(kg·K) over 100 K at 1 kg/s.
+  inputs:
+    dry_flow: 3600 kg/hour
+    inlet_temperature: 20 degC
+    relative_humidity: 0
+    inlet_pressure: 100 kPa
+    cooler_inlet_temperature: 130 degC
+    cooler_outlet_temperature: 30 degC
+    cooler_pressure: 300 kPa
+  expect:
+    no_warnings: true
+    results:
+      heat_load:
+        value: 100.6
+        unit: kW
+        rel_tol: 1.0e-06
+      condensate:
+        value: 0.0
+        unit: kg/hour
+        abs_tol: 1.0e-06
+      water_drawn_in:
+        value: 0.0
+        unit: kg/hour
+        abs_tol: 1.0e-06
+- id: Q-7010-R1
+  title: Cooler that heats
+  kind: reject
+  source: The outlet is hotter than the inlet.
+  inputs:
+    dry_flow: 1200 kg/hour
+    inlet_temperature: 30 degC
+    relative_humidity: 0.7
+    inlet_pressure: 100 kPa
+    cooler_inlet_temperature: 30 degC
+    cooler_outlet_temperature: 35 degC
+    cooler_pressure: 300 kPa
+  expect_error: invalid_value
+- id: Q-7010-R2
+  title: Water boils at the inlet
+  kind: reject
+  source: Saturated at 60 °C needs 19.9 kPa, but only 15 kPa are there.
+  inputs:
+    dry_flow: 1200 kg/hour
+    inlet_temperature: 60 degC
+    relative_humidity: 1
+    inlet_pressure: 15 kPa
+    cooler_inlet_temperature: 130 degC
+    cooler_outlet_temperature: 35 degC
+    cooler_pressure: 300 kPa
+  expect_error: out_of_scope

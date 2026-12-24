@@ -1,0 +1,16 @@
+---
+/** A pump between two tanks. Slots: A1, A2 (areas), Hs (level difference), V (volume), Q (flow). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 460 262" role="img" aria-label="A pump moves liquid from a tank whose level falls to a tank whose level rises.">
+  <Defs />
+  <path d="M51 150 H149 V216 H51 Z M311 90 H409 V176 H311 Z" fill="#cfe3ee" /><path d="M50 90 V217 H150 V90 M310 40 V177 H410 V40" fill="none" stroke="#14232b" stroke-width="2.5" /><path d="M51 150 H149 M311 90 H409" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M150 206 H206 M230 188 V30 H340 V52" fill="none" stroke="#14232b" stroke-width="2" /><circle cx="230" cy="206" r="22" fill="#eef4f7" stroke="#14232b" stroke-width="2" /><path d="M222 194 L246 206 L222 218 Z" fill="#14232b" />
+  <g stroke="#9aa7ac" stroke-width="1" stroke-dasharray="4 4" fill="none"><line x1="150" y1="150" x2="296" y2="150" /><line x1="262" y1="90" x2="310" y2="90" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="280" y1="92" x2="280" y2="148" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="52" y1="232" x2="148" y2="232" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="312" y1="192" x2="408" y2="192" marker-start="url(#ah)" marker-end="url(#ah)" /></g><g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="246" y1="18" x2="320" y2="18" marker-end="url(#ah)" /></g><g stroke="#b93a0a" stroke-width="1.5" fill="none"><line x1="100" y1="156" x2="100" y2="186" marker-end="url(#af)" /><line x1="360" y1="84" x2="360" y2="58" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.Hs} x={272} y={125} anchor="end" /><Sym s={l.A1} x={100} y={250} anchor="middle" /><Sym s={l.A2} x={360} y={210} anchor="middle" /><Sym s={l.Q} x={334} y={22} /><Sym s={l.V} x={360} y={138} anchor="middle" /></g>
+  <g class="note"></g>
+</svg>
