@@ -1,0 +1,292 @@
+calculation: mechanical/K-6010
+cases:
+- id: K-6010-V1
+  title: Level ground at even speed
+  kind: cross_check
+  source: Weight and braking as vectors in axes along the road, axle and wheel loads from matrices, in the script
+    of this page.
+  inputs:
+    crane_mass:
+      value: 30.0
+      unit: t
+    crane_center:
+      value: 1.3
+      unit: m
+    wheelbase:
+      value: 3.8
+      unit: m
+    load_mass:
+      value: 8.0
+      unit: t
+    load_reach:
+      value: 2.5
+      unit: m
+    track:
+      value: 2.2
+      unit: m
+    tires:
+      value: 2.0
+      unit: '1'
+    tire_rating:
+      value: 120.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      front_axle:
+        value: 230.714345
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_axle:
+        value: 141.938355
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_front:
+        value: 100.647197
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_rear:
+        value: 193.552303
+        unit: kN
+        rel_tol: 1.0e-06
+      large_wheel:
+        value: 115.357172
+        unit: kN
+        rel_tol: 1.0e-06
+      small_wheel:
+        value: 115.357172
+        unit: kN
+        rel_tol: 1.0e-06
+      tire_load:
+        value: 57.6785862
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      tire_use:
+        value: 48.0654885
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6010-V2
+  title: Downhill, braking, load to one side
+  kind: cross_check
+  source: Weight and braking as vectors in axes along the road, axle and wheel loads from matrices, in the script
+    of this page.
+  inputs:
+    crane_mass:
+      value: 30.0
+      unit: t
+    crane_center:
+      value: 1.3
+      unit: m
+    wheelbase:
+      value: 3.8
+      unit: m
+    load_mass:
+      value: 8.0
+      unit: t
+    load_reach:
+      value: 2.5
+      unit: m
+    track:
+      value: 2.2
+      unit: m
+    tires:
+      value: 2.0
+      unit: '1'
+    crane_height:
+      value: 1.5
+      unit: m
+    load_factor:
+      value: 1.15
+      unit: '1'
+    head_height:
+      value: 9.0
+      unit: m
+    load_side:
+      value: 0.3
+      unit: m
+    slope:
+      value: 3.0
+      unit: deg
+    braking:
+      value: 0.8
+      unit: m/s**2
+    tire_rating:
+      value: 75.0
+      unit: kN
+  expect:
+    warnings:
+    - tire_overloaded
+    results:
+      front_axle:
+        value: 294.047841
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_axle:
+        value: 89.8460035
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_front:
+        value: 100.647197
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_rear:
+        value: 193.552303
+        unit: kN
+        rel_tol: 1.0e-06
+      large_wheel:
+        value: 159.309948
+        unit: kN
+        rel_tol: 1.0e-06
+      small_wheel:
+        value: 134.737893
+        unit: kN
+        rel_tol: 1.0e-06
+      tire_load:
+        value: 79.6549741
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 1.8685721
+        unit: '1'
+        rel_tol: 1.0e-06
+      tire_use:
+        value: 106.206632
+        unit: percent
+        rel_tol: 1.0e-06
+- id: K-6010-V3
+  title: Load too far out and to the side
+  kind: cross_check
+  source: Weight and braking as vectors in axes along the road, axle and wheel loads from matrices, in the script
+    of this page.
+  inputs:
+    crane_mass:
+      value: 30.0
+      unit: t
+    crane_center:
+      value: 1.3
+      unit: m
+    wheelbase:
+      value: 3.8
+      unit: m
+    load_mass:
+      value: 14.0
+      unit: t
+    load_reach:
+      value: 6.0
+      unit: m
+    track:
+      value: 2.2
+      unit: m
+    tires:
+      value: 2.0
+      unit: '1'
+    load_side:
+      value: 3.0
+      unit: m
+  expect:
+    warnings:
+    - rear_lifts
+    results:
+      front_axle:
+        value: 454.718876
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_axle:
+        value: -23.2262763
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_front:
+        value: 100.647197
+        unit: kN
+        rel_tol: 1.0e-06
+      empty_rear:
+        value: 193.552303
+        unit: kN
+        rel_tol: 1.0e-06
+      large_wheel:
+        value: 414.577302
+        unit: kN
+        rel_tol: 1.0e-06
+      small_wheel:
+        value: 40.1415745
+        unit: kN
+        rel_tol: 1.0e-06
+      tire_load:
+        value: 207.288651
+        unit: kN
+        rel_tol: 1.0e-06
+      tipping_safety:
+        value: 0.892857143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6010-B1
+  title: Rear axle just without load
+  kind: boundary
+  source: 30·2.5 = 15·5, so the front axle carries all and the safety is 1.
+  inputs:
+    crane_mass:
+      value: 30.0
+      unit: t
+    crane_center:
+      value: 1.3
+      unit: m
+    wheelbase:
+      value: 3.8
+      unit: m
+    load_mass:
+      value: 15.0
+      unit: t
+    load_reach:
+      value: 5.0
+      unit: m
+    track:
+      value: 2.2
+      unit: m
+    tires:
+      value: 2.0
+      unit: '1'
+  expect:
+    results:
+      front_axle:
+        value: 441.29925
+        unit: kN
+        rel_tol: 1.0e-06
+      rear_axle:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tipping_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: K-6010-R1
+  title: No distance between the axles
+  kind: reject
+  source: It must be above zero.
+  inputs:
+    crane_mass:
+      value: 30.0
+      unit: t
+    crane_center:
+      value: 1.3
+      unit: m
+    wheelbase:
+      value: 0.0
+      unit: m
+    load_mass:
+      value: 8.0
+      unit: t
+    load_reach:
+      value: 2.5
+      unit: m
+    track:
+      value: 2.2
+      unit: m
+    tires:
+      value: 2.0
+      unit: '1'
+  expect_error: out_of_scope

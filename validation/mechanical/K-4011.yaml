@@ -1,0 +1,224 @@
+calculation: mechanical/K-4011
+cases:
+- id: K-4011-V1
+  title: Boom held near its head
+  kind: cross_check
+  source: Three equations of balance solved as a matrix, and the moment searched at 200 001 places along the boom,
+    in the script of this page.
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_mass:
+      value: 15.0
+      unit: t
+    head_mass:
+      value: 2.0
+      unit: t
+    rope_point:
+      value: 49.0
+      unit: m
+    mast_height:
+      value: 12.0
+      unit: m
+    mast_back:
+      value: 4.0
+      unit: m
+    section_modulus:
+      value: 6000.0
+      unit: cm**3
+    section_area:
+      value: 240.0
+      unit: cm**2
+  expect:
+    no_warnings: true
+    results:
+      rope_angle:
+        value: 12.7575322
+        unit: deg
+        rel_tol: 1.0e-06
+      rope_pull:
+        value: 430.495566
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 419.868051
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_force:
+        value: 71.6485857
+        unit: kN
+        rel_tol: 1.0e-06
+      field_moment:
+        value: 872.455568
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hold_moment:
+        value: 21.0842975
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 872.455568
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 162.903763
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: K-4011-V2
+  title: Ropes at two thirds of the length
+  kind: cross_check
+  source: Three equations of balance solved as a matrix, and the moment searched at 200 001 places along the boom,
+    in the script of this page.
+  inputs:
+    boom_length:
+      value: 60.0
+      unit: m
+    boom_mass:
+      value: 18.0
+      unit: t
+    head_mass:
+      value: 1.5
+      unit: t
+    rope_point:
+      value: 40.0
+      unit: m
+    mast_height:
+      value: 9.0
+      unit: m
+    mast_back:
+      value: 0.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      rope_pull:
+        value: 703.627138
+        unit: kN
+        rel_tol: 1.0e-06
+      axial_force:
+        value: 686.4655
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_force:
+        value: 36.7749375
+        unit: kN
+        rel_tol: 1.0e-06
+      field_moment:
+        value: 229.843359
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hold_moment:
+        value: 882.5985
+        unit: kN*m
+        rel_tol: 1.0e-06
+      largest_moment:
+        value: 882.5985
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-4011-V3
+  title: Foot pulls up
+  kind: cross_check
+  source: Three equations of balance solved as a matrix, and the moment searched at 200 001 places along the boom,
+    in the script of this page.
+  inputs:
+    boom_length:
+      value: 60.0
+      unit: m
+    boom_mass:
+      value: 18.0
+      unit: t
+    head_mass:
+      value: 6.0
+      unit: t
+    rope_point:
+      value: 30.0
+      unit: m
+    mast_height:
+      value: 9.0
+      unit: m
+    mast_back:
+      value: 0.0
+      unit: m
+  expect:
+    warnings:
+    - foot_lifts
+    results:
+      rope_pull:
+        value: 1023.84432
+        unit: kN
+        rel_tol: 1.0e-06
+      foot_force:
+        value: -58.8399
+        unit: kN
+        rel_tol: 1.0e-06
+      field_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      hold_moment:
+        value: 3089.09475
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: K-4011-B1
+  title: Ropes at the very end
+  kind: boundary
+  source: 'A beam on two supports: M = m·g·L/8, and half the weight in the ropes.'
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_mass:
+      value: 15.0
+      unit: t
+    head_mass:
+      value: 0.0
+      unit: t
+    rope_point:
+      value: 50.0
+      unit: m
+    mast_height:
+      value: 12.0
+      unit: m
+    mast_back:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      foot_force:
+        value: 73.549875
+        unit: kN
+        rel_tol: 1.0e-06
+      field_moment:
+        value: 919.373438
+        unit: kN*m
+        rel_tol: 1.0e-06
+      hold_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+- id: K-4011-R1
+  title: Ropes beyond the boom
+  kind: reject
+  source: The fixing point must lie on the boom.
+  inputs:
+    boom_length:
+      value: 50.0
+      unit: m
+    boom_mass:
+      value: 15.0
+      unit: t
+    head_mass:
+      value: 2.0
+      unit: t
+    rope_point:
+      value: 51.0
+      unit: m
+    mast_height:
+      value: 12.0
+      unit: m
+    mast_back:
+      value: 4.0
+      unit: m
+  expect_error: invalid_value
