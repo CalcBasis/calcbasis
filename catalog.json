@@ -650,12 +650,12 @@
     "crane-loads": {
       "name": "Crane duty and loads",
       "name_zh": "起重机工作级别与载荷",
-      "description": "Group of a crane from its lifts, forces from starting, braking and slewing, slewing inertia, starting a boom, driven wheels that slip, side forces from skewing, buffer forces at the end stops and between two cranes, the swing of the hook load, lifting off the ground, temperature forces in a frame, wind on the hook load, girders, frames, lattice towers and whole cranes, earthquake forces, and load cases with impact and duty factors."
+      "description": "Group of a crane from its lifts, forces from starting, braking and slewing, slewing inertia, starting a boom, driven wheels that slip, side forces from skewing, buffer forces at the end stops and between two cranes, the swing of the hook load, lifting off the ground, temperature forces in a frame, wind on the hook load, girders, frames, lattice towers and whole cranes, earthquake forces, load cases with impact and duty factors, wind and load combinations of the Japanese standard, and factors, heel and trim of ship cranes."
     },
     "crane-members": {
       "name": "Crane strength and buckling",
       "name_zh": "起重机强度与稳定",
-      "description": "Allowable stresses, combined stress, welds, friction grip bolts, web splices, leg flanges, fatigue, equivalent stress range from the load history, buckling of plate panels, and compression members: single, built-up and tapered, the mast of a stacker crane, the crosshead and side plates of a hook block, drum supports, container spreaders, beams with magnets, and stresses from strain gauges."
+      "description": "Allowable stresses, also by the Japanese standard, combined stress, welds, friction grip bolts, web splices, leg flanges, fatigue, equivalent stress range from the load history, buckling of plate panels, and compression members: single, built-up and tapered, the mast of a stacker crane, the crosshead and side plates of a hook block, drum supports, container spreaders, beams with magnets, pedestals of ship cranes, and stresses from strain gauges."
     },
     "crane-girders": {
       "name": "Crane girders and wheel loads",
@@ -675,7 +675,7 @@
     "crane-stability": {
       "name": "Crane stability and supports",
       "name_zh": "起重机稳定性与支承",
-      "description": "Safety against tipping for fixed and mobile cranes and about every edge, rated load from tipping load, test loads, used life of a hoist, ballast, loads on the slewing ring, roller turntables, corner loads of portal slewing cranes, leg loads of quay cranes, outrigger loads, beams and pads, driving with a load, the heel of floating cranes, ground pressure below crawler tracks and mats, support loads from a table of load cases, rails on the ground, wheel loads per metre of quay, lifts with two cranes, and brakes, rail clamps, anchor pins and storm ropes against the wind."
+      "description": "Safety against tipping for fixed and mobile cranes and about every edge, the Japanese stability rules, the tipping angle of mobile cranes, rated load from tipping load, test loads, used life of a hoist, ballast, loads on the slewing ring, roller turntables, corner loads of portal slewing cranes, leg loads of quay cranes, outrigger loads, beams and pads, driving with a load, the heel of floating cranes, ground pressure below crawler tracks and mats, support loads from a table of load cases, rails on the ground, wheel loads per metre of quay, lifts with two cranes, and brakes, rail clamps, anchor pins and storm ropes against the wind."
     },
     "steel-sections": {
       "name": "Steel materials and section properties",
@@ -869,7 +869,7 @@
     }
   },
   "counts": {
-    "available": 3392,
+    "available": 3400,
     "hosted": 552,
     "planned": 0
   },
@@ -552599,7 +552599,7 @@
             "hard_min_exclusive": false,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{4}"
+          "symbol_latex": "\\sigma_4"
         },
         {
           "name": "mean_5",
@@ -552632,7 +552632,7 @@
             "reason": "No scatter.",
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{5}"
+          "symbol_latex": "\\sigma_5"
         },
         {
           "name": "wire_diameter",
@@ -618451,6 +618451,400 @@
       "featured_case": "K-1001-V1"
     },
     {
+      "id": "mechanical/K-1108",
+      "name": "Crane load combinations (Japan)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Impact factor from the hoisting speed, duty factor from load ratio and cycles, and the stress in the five load combinations of the Japanese structural standard for cranes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "crane_type",
+          "description": "jib: cranes with a jib. other: bridge cranes, gantry cranes and others.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "type",
+          "choices": [
+            "jib",
+            "other"
+          ],
+          "symbol_latex": "\\text{type}"
+        },
+        {
+          "name": "hoist_speed",
+          "description": "Rated hoisting speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Usual load over the rated load, as defined in the standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "cycles",
+          "description": "Number of times the crane is loaded in its life.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "load_stress",
+          "description": "Stress from the hoisted load and the lifting device, at rest.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_Q",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_Q"
+        },
+        {
+          "name": "dead_stress",
+          "description": "Stress from the self weight of the crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_G"
+        },
+        {
+          "name": "side_stress",
+          "description": "Stress from horizontal inertia and side forces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_H",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_H"
+        },
+        {
+          "name": "heat_stress",
+          "description": "Stress from temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_T"
+        },
+        {
+          "name": "wind_stress",
+          "description": "Stress from wind at work.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_W",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_W"
+        },
+        {
+          "name": "earthquake_stress",
+          "description": "Stress from the earthquake force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_E"
+        },
+        {
+          "name": "collision_stress",
+          "description": "Stress from hitting a buffer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_C",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_C"
+        },
+        {
+          "name": "storm_stress",
+          "description": "Stress from storm wind on the parked crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_S",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_S"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Permissible stress without any increase.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "impact_factor",
+          "description": "Impact factor for the hoisted load.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "duty_factor",
+          "description": "Duty factor.",
+          "unit": "1",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "combination_1",
+          "description": "Work without wind.",
+          "unit": "MPa",
+          "symbol": "σ_1",
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "combination_2",
+          "description": "Work with wind.",
+          "unit": "MPa",
+          "symbol": "σ_2",
+          "symbol_latex": "\\sigma_2"
+        },
+        {
+          "name": "combination_3",
+          "description": "Earthquake.",
+          "unit": "MPa",
+          "symbol": "σ_3",
+          "symbol_latex": "\\sigma_3"
+        },
+        {
+          "name": "combination_4",
+          "description": "Collision.",
+          "unit": "MPa",
+          "symbol": "σ_4",
+          "symbol_latex": "\\sigma_4"
+        },
+        {
+          "name": "combination_5",
+          "description": "Storm on the parked crane.",
+          "unit": "MPa",
+          "symbol": "σ_5",
+          "symbol_latex": "\\sigma_5"
+        },
+        {
+          "name": "governing_stress",
+          "description": "Largest stress after division by the increase of the permissible stress.",
+          "unit": "MPa",
+          "symbol": "σ_v",
+          "symbol_latex": "\\sigma_v"
+        },
+        {
+          "name": "utilization",
+          "description": "This stress in percent of the permissible stress.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ψ = 1 + 0.3·V with 1.10 ≤ ψ ≤ 1.30 (jib); ψ = 1 + 0.6·V with 1.10 ≤ ψ ≤ 1.60 (other)",
+          "latex": "\\begin{aligned} \\psi &= 1 + 0.3 V, \\quad 1.10 \\le \\psi \\le 1.30 \\ \\text{(jib)} \\\\ \\psi &= 1 + 0.6 V, \\quad 1.10 \\le \\psi \\le 1.60 \\ \\text{(other)} \\end{aligned}"
+        },
+        {
+          "text": "M = 1.00 to 1.20 from load ratio and number of cycles",
+          "latex": "1.00 \\le M \\le 1.20"
+        },
+        {
+          "text": "σ_1 = M·(ψ·σ_Q + σ_G + σ_H) + σ_T, σ_2 = σ_1 + σ_W",
+          "latex": "\\sigma_1 = M (\\psi \\sigma_Q + \\sigma_G + \\sigma_H) + \\sigma_T, \\quad \\sigma_2 = \\sigma_1 + \\sigma_W"
+        },
+        {
+          "text": "σ_3 = σ_Q + σ_G + σ_T + σ_E, σ_4 = σ_Q + σ_G + σ_T + σ_C, σ_5 = σ_G + σ_T + σ_S",
+          "latex": "\\begin{aligned} \\sigma_3 &= \\sigma_Q + \\sigma_G + \\sigma_T + \\sigma_E \\\\ \\sigma_4 &= \\sigma_Q + \\sigma_G + \\sigma_T + \\sigma_C \\\\ \\sigma_5 &= \\sigma_G + \\sigma_T + \\sigma_S \\end{aligned}"
+        },
+        {
+          "text": "σ_v = max(σ_1, σ_2/1.15, σ_3/1.3, σ_4/1.3, σ_5/1.3), η = σ_v/σ_a",
+          "latex": "\\sigma_v = \\max \\left( \\sigma_1, \\frac{\\sigma_2}{1.15}, \\frac{\\sigma_3}{1.3}, \\frac{\\sigma_4}{1.3}, \\frac{\\sigma_5}{1.3} \\right), \\quad \\eta = \\frac{\\sigma_v}{\\sigma_a}"
+        }
+      ],
+      "assumptions": [
+        "All stresses act at the same point and in the same direction, so they add up.",
+        "V is in m/s in the formula for the impact factor.",
+        "The duty factor goes up by one step for each class of load ratio or cycles, up to 1.20."
+      ],
+      "limitations": [
+        "Follows the Japanese structural standard for cranes, read on the website of the ministry in December 2026. Its latest change applies from 1 April 2027. Compare with the text that applies to your crane.",
+        "The second limit of the cycle classes was read as 120 000. Near this number check the class in the original.",
+        "The earthquake force is 20 percent of the static vertical loads, as a horizontal force. Work out its stress first.",
+        "Stresses with opposite signs relieve each other. Enter 0 for a load that helps."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Structural standard for cranes (クレーン構造規格)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Health, Labour and Welfare, Japan",
+          "year": 2026,
+          "section": "articles 7, 10 and 11, and annexed table 2",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74022010",
+          "note": "Impact factor, duty factor, five combinations, and the increase of 15 and 30 percent."
+        }
+      ],
+      "related": [
+        "mechanical/K-1504",
+        "mechanical/K-1201",
+        "mechanical/K-2003",
+        "mechanical/K-1409"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-1108.yaml"
+      },
+      "name_zh": "日本规范载荷组合与冲击系数",
+      "keywords": [
+        "Japanese crane standard load combinations",
+        "crane impact factor hoisting speed Japan",
+        "crane duty factor load cycles",
+        "日本 起重机 冲击系数 作业系数",
+        "クレーン構造規格 衝撃係数 作業係数",
+        "日本规范 起重机 载荷组合",
+        "crane loads by the Japanese standard",
+        "日本标准的起重机载荷组合"
+      ],
+      "group": "crane-loads",
+      "slug": "k-1108-japan-crane-load-combinations",
+      "guidance": "Use this for cranes that must meet the Japanese structural standard. First work out the stress at one point from each load on its own, without any factor. The page then adds the factors and compares the five combinations on the same scale. The duty factor rises when a crane lifts near its rated load most of the time or lifts very often. Repeat this for each point that could govern.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-1108-V1"
+    },
+    {
       "id": "mechanical/K-1110",
       "name": "Hoisting a load off the ground: dynamic factor",
       "version": "1.0.0",
@@ -622432,6 +622826,312 @@
       "featured_case": "K-1406-V2"
     },
     {
+      "id": "mechanical/K-1409",
+      "name": "Crane wind load (Japan)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind force on a crane part at work, in a storm and for the rail anchor, with velocity pressure and force coefficient of the Japanese structural standard for cranes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height",
+          "description": "Height of the wind face above ground. Below 16 m the value at 16 m counts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 300.0,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "shape",
+          "description": "lattice: truss. flat: plate, box or beam with a flat face. cylinder: tube or drum.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "shape",
+          "choices": [
+            "lattice",
+            "flat",
+            "cylinder"
+          ],
+          "symbol_latex": "\\mathrm{shape}"
+        },
+        {
+          "name": "area",
+          "description": "Face area that the wind hits. For a truss only the steel, without gaps.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "solidity",
+          "description": "Truss: steel area over the area within its outline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "slenderness",
+          "description": "Flat face: length over width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "diameter",
+          "description": "Cylinder: outer diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Your own force coefficient, such as from a wind tunnel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_f"
+        },
+        {
+          "name": "rear_area",
+          "description": "Area of the same shape behind the first one, within its outline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_2",
+          "unit": "m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no part behind",
+            "unit": "m**2"
+          },
+          "symbol_latex": "A_2"
+        },
+        {
+          "name": "shielding",
+          "description": "Factor for the area behind, from the chart of the standard. 1 is on the safe side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no shelter",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "work_pressure",
+          "description": "Velocity pressure at work.",
+          "unit": "Pa",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "storm_pressure",
+          "description": "Velocity pressure for the parked crane.",
+          "unit": "Pa",
+          "symbol": "q_s",
+          "symbol_latex": "q_s"
+        },
+        {
+          "name": "anchor_pressure",
+          "description": "Velocity pressure for the rail anchor.",
+          "unit": "Pa",
+          "symbol": "q_a",
+          "symbol_latex": "q_a"
+        },
+        {
+          "name": "cylinder_number",
+          "description": "D·√q_s with D in m and q_s in Pa.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "used_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "effective_area",
+          "description": "Area with the part behind.",
+          "unit": "m**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "work_force",
+          "description": "Wind force at work.",
+          "unit": "kN",
+          "symbol": "W_w",
+          "symbol_latex": "W_{w}"
+        },
+        {
+          "name": "storm_force",
+          "description": "Wind force on the parked crane.",
+          "unit": "kN",
+          "symbol": "W_s",
+          "symbol_latex": "W_{s}"
+        },
+        {
+          "name": "anchor_force",
+          "description": "Wind force for the rail anchor.",
+          "unit": "kN",
+          "symbol": "W_a",
+          "symbol_latex": "W_a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "q_w = 83·h^(1/4), q_s = 980·h^(1/4), q_a = 1180·h^(1/4), with h ≥ 16 m",
+          "latex": "q_w = 83 \\sqrt[4]{h}, \\quad q_s = 980 \\sqrt[4]{h}, \\quad q_a = 1180 \\sqrt[4]{h}, \\quad h \\ge 16"
+        },
+        {
+          "text": "C from φ (truss), λ (flat face) or k = D·√q_s (cylinder)",
+          "latex": "C = C(\\varphi), \\ C(\\lambda) \\ \\text{or} \\ C(k), \\quad k = D \\sqrt{q_s}"
+        },
+        {
+          "text": "A_e = A + η·A_2",
+          "latex": "A_e = A + \\eta A_2"
+        },
+        {
+          "text": "W_w = q_w·C·A_e, W_s = q_s·C·A_e, W_a = q_a·C·A_e",
+          "latex": "W_w = q_w C A_e, \\quad W_s = q_s C A_e, \\quad W_a = q_a C A_e"
+        }
+      ],
+      "assumptions": [
+        "h is in m and the pressure comes out in Pa.",
+        "The lower limit of 16 m for the height is used for the rail anchor too, which is on the safe side.",
+        "The storm pressure decides which class a cylinder belongs to."
+      ],
+      "limitations": [
+        "Follows the Japanese structural standard for cranes, read on the website of the ministry in December 2026. Its latest change applies from 1 April 2027. Compare with the text that applies to your crane.",
+        "The chart for shielding was not read as numbers, so you enter its factor.",
+        "Force coefficients go in steps. A value close to a limit can be up to 40 percent off for a cylinder, so round to the safe side.",
+        "Sum up all parts for a whole crane. This page gives one part."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Structural standard for cranes (クレーン構造規格)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Health, Labour and Welfare, Japan",
+          "year": 2026,
+          "section": "articles 9 and 41",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74022010",
+          "note": "Velocity pressures, force coefficients and the wind force for the rail anchor."
+        }
+      ],
+      "related": [
+        "mechanical/K-1406",
+        "mechanical/K-1402",
+        "mechanical/K-1108",
+        "mechanical/K-7101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-1409.yaml"
+      },
+      "name_zh": "日本规范起重机风荷载",
+      "keywords": [
+        "Japanese crane standard wind load",
+        "crane wind velocity pressure Japan",
+        "rail anchor wind force crane",
+        "日本 起重机 风荷载 速度压",
+        "クレーン構造規格 風荷重",
+        "日本规范 起重机 防风 逸走",
+        "wind on a crane in Japan",
+        "日本起重机的风压"
+      ],
+      "group": "crane-loads",
+      "slug": "k-1409-japan-crane-wind",
+      "guidance": "Use this for one part of a crane at a time: a girder, a leg, a jib or a cab. The storm pressure is almost twelve times the pressure at work, so the parked crane often decides anchors and ballast. Enter only the steel area of a truss, not the area of its outline. If a second girder stands behind the first one, a shielding factor of 1 is safe but heavy.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-1409-V1"
+    },
+    {
       "id": "mechanical/K-1413",
       "name": "Gantry frame: forces from a change of temperature",
       "version": "1.0.0",
@@ -623340,6 +624040,279 @@
         }
       ],
       "featured_case": "K-2002-V1"
+    },
+    {
+      "id": "mechanical/K-2003",
+      "name": "Permissible stresses of crane steel (Japan)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Permissible tension, compression, shear, bearing and buckling stress of crane steel and its welds for the load combinations of the Japanese structural standard for cranes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Tensile strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_u"
+        },
+        {
+          "name": "combination",
+          "description": "work: combination 1. wind: combination 2. rare: combinations 3 to 5.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "case",
+          "choices": [
+            "work",
+            "wind",
+            "rare"
+          ],
+          "default": {
+            "value": "work",
+            "reason": "no increase"
+          },
+          "symbol_latex": "\\text{case}"
+        },
+        {
+          "name": "steel_class",
+          "description": "Class for welds. A: weldable grades listed in the standard, such as SN400B and SN490B. B: others.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "class",
+          "choices": [
+            "A",
+            "B"
+          ],
+          "default": {
+            "value": "B",
+            "reason": "lower factors"
+          },
+          "symbol_latex": "\\text{class}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Buckling length over radius of gyration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Buckling factor from annexed table 1 of the standard.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\omega"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "basic_stress",
+          "description": "Basic stress without increase.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "tension",
+          "description": "Permissible tension and bending tension.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_t"
+        },
+        {
+          "name": "compression",
+          "description": "Permissible compression and bending compression.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "shear",
+          "description": "Permissible shear stress.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "bearing",
+          "description": "Permissible bearing pressure.",
+          "unit": "MPa",
+          "symbol": "σ_d",
+          "symbol_latex": "\\sigma_d"
+        },
+        {
+          "name": "buckling",
+          "description": "Permissible compression of the slender member.",
+          "unit": "MPa",
+          "symbol": "σ_k",
+          "symbol_latex": "\\sigma_k"
+        },
+        {
+          "name": "butt_tension",
+          "description": "Butt weld in tension.",
+          "unit": "MPa",
+          "symbol": "σ_wt",
+          "symbol_latex": "\\sigma_{wt}"
+        },
+        {
+          "name": "butt_compression",
+          "description": "Butt weld in compression.",
+          "unit": "MPa",
+          "symbol": "σ_wc",
+          "symbol_latex": "\\sigma_{wc}"
+        },
+        {
+          "name": "butt_shear",
+          "description": "Butt weld in shear.",
+          "unit": "MPa",
+          "symbol": "τ_w",
+          "symbol_latex": "\\tau_w"
+        },
+        {
+          "name": "fillet_shear",
+          "description": "Fillet weld in shear.",
+          "unit": "MPa",
+          "symbol": "τ_f",
+          "symbol_latex": "\\tau_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_a = min(f_y/1.5, f_u/1.8)",
+          "latex": "\\sigma_a = \\min \\left( \\frac{f_y}{1.5}, \\frac{f_u}{1.8} \\right)"
+        },
+        {
+          "text": "σ_t = k·σ_a, k = 1 (work), 1.15 (wind), 1.3 (rare)",
+          "latex": "\\sigma_t = k \\sigma_a, \\quad k = 1, \\ 1.15, \\ 1.3"
+        },
+        {
+          "text": "σ_c = σ_t/1.15, τ = σ_t/√3, σ_d = 1.42·σ_t",
+          "latex": "\\sigma_c = \\frac{\\sigma_t}{1.15}, \\quad \\tau = \\frac{\\sigma_t}{\\sqrt{3}}, \\quad \\sigma_d = 1.42 \\sigma_t"
+        },
+        {
+          "text": "σ_k = σ_c (λ < 20), σ_k = σ_c/ω (20 ≤ λ ≤ 200)",
+          "latex": "\\sigma_k = \\sigma_c \\ (\\lambda < 20), \\quad \\sigma_k = \\frac{\\sigma_c}{\\omega} \\ (20 \\le \\lambda \\le 200)"
+        },
+        {
+          "text": "σ_wt = 0.84·σ_t, σ_wc = 0.945·σ_c, τ_w = 0.84·τ, τ_f = 0.84·τ (class A)",
+          "latex": "\\begin{aligned} \\sigma_{wt} &= 0.84 \\sigma_t, \\quad \\sigma_{wc} = 0.945 \\sigma_c \\\\ \\tau_w &= \\tau_f = 0.84 \\tau \\ \\text{(class A)} \\end{aligned}"
+        },
+        {
+          "text": "σ_wt = 0.80·σ_t, σ_wc = 0.90·σ_c, τ_w = 0.80·τ, τ_f = 0.80·τ (class B)",
+          "latex": "\\begin{aligned} \\sigma_{wt} &= 0.80 \\sigma_t, \\quad \\sigma_{wc} = 0.90 \\sigma_c \\\\ \\tau_w &= \\tau_f = 0.80 \\tau \\ \\text{(class B)} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The increase for wind and rare loads counts for steel, welds and buckling alike.",
+        "Yield and tensile strength are the guaranteed values for the plate thickness."
+      ],
+      "limitations": [
+        "Follows the Japanese structural standard for cranes, read on the website of the ministry in December 2026. Its latest change applies from 1 April 2027. Compare with the text that applies to your crane.",
+        "The buckling factor comes from a table of the standard for each steel. You enter it here.",
+        "Better weld factors after a full radiographic test are not included.",
+        "Fatigue has its own check. This page is for static strength."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Structural standard for cranes (クレーン構造規格)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Health, Labour and Welfare, Japan",
+          "year": 2026,
+          "section": "articles 3, 4 and 7",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74022010",
+          "note": "Basic stress, factors for welds, and the increase of 15 and 30 percent."
+        }
+      ],
+      "related": [
+        "mechanical/K-1108",
+        "mechanical/K-2101",
+        "mechanical/K-2002",
+        "mechanical/K-7009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-2003.yaml"
+      },
+      "name_zh": "日本规范起重机许用应力",
+      "keywords": [
+        "Japanese crane standard allowable stress",
+        "crane steel permissible stress Japan",
+        "weld allowable stress crane Japan",
+        "日本 起重机 许用应力",
+        "クレーン構造規格 許容応力",
+        "日本规范 起重机 焊缝 许用应力",
+        "allowed stress of crane steel in Japan",
+        "日本起重机钢材能承受的应力"
+      ],
+      "group": "crane-members",
+      "slug": "k-2003-japan-crane-stress",
+      "guidance": "Use this to get all the permissible stresses for one steel at once, and compare them with the stresses from the load combinations. High yield steels are often limited by their tensile strength, so a higher yield strength brings less than you expect. Choose class A for welds only if the standard lists your steel grade. Take the buckling factor for the same steel, because it differs between grades.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-2003-V1"
     },
     {
       "id": "mechanical/K-2010",
@@ -654984,6 +655957,1039 @@
       "featured_case": "K-6109-V2"
     },
     {
+      "id": "mechanical/K-6201",
+      "name": "Hoisting factors of a ship crane",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Duty coefficient and dynamic hoisting coefficient of a crane on a ship or offshore unit from its duty group, hoisting speed and safe working load, by Bureau Veritas rules NR526.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "safe_load",
+          "description": "Safe working load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SWL",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000.0,
+            "unit": "t"
+          },
+          "symbol_latex": "\\mathrm{SWL}"
+        },
+        {
+          "name": "service",
+          "description": "harbour: lifts in port or in calm water. offshore: lifts at sea.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "service",
+          "choices": [
+            "harbour",
+            "offshore"
+          ],
+          "symbol_latex": "\\mathrm{service}"
+        },
+        {
+          "name": "duty_group",
+          "description": "Duty group of the crane in the rules, from I for rare use to IV for the hardest use.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "group",
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "symbol_latex": "\\mathrm{group}"
+        },
+        {
+          "name": "support",
+          "description": "rope: jib held by ropes or hydraulic cylinders. rigid: gantry or overhead crane.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "support",
+          "choices": [
+            "rope",
+            "rigid"
+          ],
+          "symbol_latex": "\\mathrm{support}"
+        },
+        {
+          "name": "hoist_speed",
+          "description": "Largest hoisting speed with the load. Empty: smallest speed of the rules.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_h",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10.0,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V_{h}"
+        },
+        {
+          "name": "vertical_factor",
+          "description": "Factor for vertical ship motion on the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_CZ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "harbour conditions",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{CZ}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "duty_factor",
+          "description": "Duty coefficient.",
+          "unit": "1",
+          "symbol": "ψ_0",
+          "symbol_latex": "\\psi_0"
+        },
+        {
+          "name": "least_speed",
+          "description": "Smallest speed that counts.",
+          "unit": "m/s",
+          "symbol": "V_min",
+          "symbol_latex": "V_{min}"
+        },
+        {
+          "name": "used_speed",
+          "description": "Speed used in the formula.",
+          "unit": "m/s",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "hoist_factor",
+          "description": "Dynamic hoisting coefficient.",
+          "unit": "1",
+          "symbol": "ψ_CZ",
+          "symbol_latex": "\\psi_{CZ}"
+        },
+        {
+          "name": "total_factor",
+          "description": "All factors for the vertical load together.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "design_load",
+          "description": "Vertical design force of the safe working load.",
+          "unit": "kN",
+          "symbol": "S_Z",
+          "symbol_latex": "S_{Z}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ψ_0 = 1.00, 1.03, 1.06, 1.20 (harbour, group I to IV); 1.00, 1.06, 1.12, 1.20 (offshore)",
+          "latex": "\\begin{aligned} \\psi_0 &= 1.00, \\ 1.03, \\ 1.06, \\ 1.20 \\ \\text{(harbour, I to IV)} \\\\ \\psi_0 &= 1.00, \\ 1.06, \\ 1.12, \\ 1.20 \\ \\text{(offshore, I to IV)} \\end{aligned}"
+        },
+        {
+          "text": "V_min = 0.50 (SWL ≤ 50 t), (SWL + 100)/(6·SWL), 0.333 (SWL ≥ 100 t); rigid: 0.25 m/s",
+          "latex": "\\begin{aligned} V_{min} &= 0.50 \\ (SWL \\le 50) \\\\ V_{min} &= \\frac{SWL + 100}{6 \\, SWL} \\ (50 < SWL < 100) \\\\ V_{min} &= 0.333 \\ (SWL \\ge 100), \\quad V_{min} = 0.25 \\ \\text{(rigid)} \\end{aligned}"
+        },
+        {
+          "text": "V = min[max(V_h, V_min), 1.0]",
+          "latex": "V = \\min [\\max(V_h, V_{min}), 1.0]"
+        },
+        {
+          "text": "ψ_CZ = 1 + 0.3·s·V, s = 1 (rope), s = 2 (rigid)",
+          "latex": "\\psi_{CZ} = 1 + 0.3 s V, \\quad s = 1 \\ \\text{(rope)}, \\quad s = 2 \\ \\text{(rigid)}"
+        },
+        {
+          "text": "k = ψ_0·α_CZ·ψ_CZ, S_Z = k·SWL·g",
+          "latex": "k = \\psi_0 \\alpha_{CZ} \\psi_{CZ}, \\quad S_Z = k \\, SWL \\, g"
+        }
+      ],
+      "assumptions": [
+        "V is in m/s and SWL in t in the formulas.",
+        "Hook block and slings are part of the load, or their weight is added to it."
+      ],
+      "limitations": [
+        "Follows Bureau Veritas rules NR526, consolidated edition of July 2026. Other class societies use other factors.",
+        "Lifts from another vessel at sea need the relative speed of the two vessels, which this page does not work out.",
+        "The factor for ship motion comes from a motion study or the class society.",
+        "Crane makers choose the duty group together with the class society."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NR526, Rules for the certification of lifting appliances onboard ships and offshore units",
+          "license_status": "method_cited",
+          "publisher": "Bureau Veritas",
+          "year": 2026,
+          "section": "chapter 2, section 2, [1.2] and [2.1]",
+          "url": "https://rulesexplorer-docs.bureauveritas.com/documents/nr526/jul2026/526-NR_Consolidated_2026-07.pdf",
+          "note": "Duty coefficients, hoisting coefficient, and the limits of the hoisting speed."
+        }
+      ],
+      "related": [
+        "mechanical/K-6202",
+        "mechanical/K-6205",
+        "mechanical/K-1201",
+        "mechanical/K-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-6201.yaml"
+      },
+      "name_zh": "船用起重机起升动载系数",
+      "keywords": [
+        "ship crane dynamic factor hoisting speed",
+        "offshore crane duty coefficient",
+        "Bureau Veritas NR526 crane coefficients",
+        "船用起重机 起升动载系数",
+        "海上起重机 作业系数",
+        "船级社 起重机 动载系数",
+        "hoisting factor of a deck crane",
+        "船上吊机的动载系数"
+      ],
+      "group": "crane-loads",
+      "slug": "k-6201-ship-crane-factors",
+      "guidance": "Use this as the first step for a deck crane, a stores crane or a gantry on a ship. The two coefficients go into the page for loads from heel and trim. A slow crane still has to count with the smallest speed of the rules, so its factor never drops to 1. For work at sea, get the factor for ship motion from a motion study, because it can be larger than all the others.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-6201-V1"
+    },
+    {
+      "id": "mechanical/K-6202",
+      "name": "Loads on a ship crane from heel and trim",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical, radial and sideways forces of a crane on a ship that heels and trims, with ship motion, hoisting and slewing, and the moments at its foot, by Bureau Veritas rules NR526.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_mass",
+          "description": "Safe working load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SWL",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "\\mathrm{SWL}"
+        },
+        {
+          "name": "block_mass",
+          "description": "Hook block and other fixed parts at the hook.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_0",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "t"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "part of the load",
+            "unit": "t"
+          },
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "load_radius",
+          "description": "Radius of the load from the slewing axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x_0"
+        },
+        {
+          "name": "head_height",
+          "description": "Height of the jib head above the section you check.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_0",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z_0"
+        },
+        {
+          "name": "parts",
+          "description": "Parts of the crane: jib, tower, machinery, counterweight.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "mass",
+              "description": "Mass of the part.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "m_i",
+              "unit": "t",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "t"
+              },
+              "symbol_latex": "m_i"
+            },
+            {
+              "name": "radius",
+              "description": "Its centre from the slewing axis. Negative behind it.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "x_i",
+              "unit": "m",
+              "symbol_latex": "x_{i}"
+            },
+            {
+              "name": "height",
+              "description": "Its centre above the section you check.",
+              "kind": "quantity",
+              "required": true,
+              "symbol": "z_i",
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "m"
+              },
+              "symbol_latex": "z_{i}"
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "heel",
+          "description": "Heel angle of the ship.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "harbour value of NR526",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "trim",
+          "description": "Trim angle of the ship.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 30.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "harbour value of NR526",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "vertical_factor",
+          "description": "Factor for vertical ship motion on the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_CZ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "harbour conditions",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_{CZ}"
+        },
+        {
+          "name": "hoist_factor",
+          "description": "Dynamic hoisting coefficient.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ_CZ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_{CZ}"
+        },
+        {
+          "name": "duty_factor",
+          "description": "Duty coefficient.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_0"
+        },
+        {
+          "name": "slewing_speed",
+          "description": "Slewing speed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "rpm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no slewing",
+            "unit": "rpm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "slewing_acceleration",
+          "description": "Sideways acceleration of the jib head at start or stop.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_0",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no slewing",
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "\\gamma_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lean_angle",
+          "description": "Heel and trim together.",
+          "unit": "deg",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "load_side_factor",
+          "description": "Side force of the load over its weight, from the ship.",
+          "unit": "1",
+          "symbol": "α_CX",
+          "symbol_latex": "\\alpha_{CX}"
+        },
+        {
+          "name": "own_vertical_factor",
+          "description": "Vertical factor for the parts of the crane.",
+          "unit": "1",
+          "symbol": "α_GZ",
+          "symbol_latex": "\\alpha_{GZ}"
+        },
+        {
+          "name": "own_side_factor",
+          "description": "Side factor for the parts of the crane.",
+          "unit": "1",
+          "symbol": "α_GX",
+          "symbol_latex": "\\alpha_{GX}"
+        },
+        {
+          "name": "load_vertical",
+          "description": "Vertical force of the load.",
+          "unit": "kN",
+          "symbol": "S_Z0",
+          "symbol_latex": "S_{Z0}"
+        },
+        {
+          "name": "load_radial",
+          "description": "Force of the load along the jib.",
+          "unit": "kN",
+          "symbol": "S_X0",
+          "symbol_latex": "S_{X0}"
+        },
+        {
+          "name": "load_tangential",
+          "description": "Force of the load across the jib.",
+          "unit": "kN",
+          "symbol": "S_Y0",
+          "symbol_latex": "S_{Y0}"
+        },
+        {
+          "name": "vertical_force",
+          "description": "Vertical force of all, with the duty coefficient.",
+          "unit": "kN",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "radial_force",
+          "description": "Force along the jib of all, with the duty coefficient.",
+          "unit": "kN",
+          "symbol": "H_X",
+          "symbol_latex": "H_{X}"
+        },
+        {
+          "name": "tangential_force",
+          "description": "Force across the jib of all, with the duty coefficient.",
+          "unit": "kN",
+          "symbol": "H_Y",
+          "symbol_latex": "H_{Y}"
+        },
+        {
+          "name": "moment_out",
+          "description": "Case Ia: moment when the ship leans toward the load.",
+          "unit": "kN*m",
+          "symbol": "M_Ia",
+          "symbol_latex": "M_{Ia}"
+        },
+        {
+          "name": "moment_in",
+          "description": "Case Ib: moment when the ship leans away from the load.",
+          "unit": "kN*m",
+          "symbol": "M_Ib",
+          "symbol_latex": "M_{Ib}"
+        },
+        {
+          "name": "moment_plane",
+          "description": "Case II: moment in the plane of the jib.",
+          "unit": "kN*m",
+          "symbol": "M_II",
+          "symbol_latex": "M_{II}"
+        },
+        {
+          "name": "moment_side",
+          "description": "Case II: moment across the jib.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "moment_resultant",
+          "description": "Case II: both together.",
+          "unit": "kN*m",
+          "symbol": "M_R",
+          "symbol_latex": "M_R"
+        },
+        {
+          "name": "slewing_moment",
+          "description": "Case II: moment about the slewing axis.",
+          "unit": "kN*m",
+          "symbol": "M_t",
+          "symbol_latex": "M_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "λ = √(φ² + θ²), α_GZ = 0.55 + 0.45·α_CZ",
+          "latex": "\\lambda = \\sqrt{\\varphi^2 + \\theta^2}, \\quad \\alpha_{GZ} = 0.55 + 0.45 \\alpha_{CZ}"
+        },
+        {
+          "text": "α_CX = max[sin λ·(0.75 + 0.25·α_CZ), sin λ + 0.30·(α_CZ − 1)], α_GX = sin λ + 0.15·(α_CZ − 1)",
+          "latex": "\\begin{aligned} \\alpha_{CX} &= \\max [\\sin \\lambda (0.75 + 0.25 \\alpha_{CZ}), \\\\ & \\qquad \\sin \\lambda + 0.30 (\\alpha_{CZ} - 1)] \\\\ \\alpha_{GX} &= \\sin \\lambda + 0.15 (\\alpha_{CZ} - 1) \\end{aligned}"
+        },
+        {
+          "text": "ψ_X(x) = (π·N/30)²·x/g, ψ_Y(x) = γ_0·x/(x_0·g)",
+          "latex": "\\psi_X(x) = \\left( \\frac{\\pi N}{30} \\right)^2 \\frac{x}{g}, \\quad \\psi_Y(x) = \\frac{\\gamma_0 x}{x_0 g}"
+        },
+        {
+          "text": "F = (SWL + m_0)·g, S_Z0 = α_CZ·ψ_CZ·F, S_X0 = [α_CX + ψ_X(x_0) + (ψ_CZ − 1)·sin λ]·F, S_Y0 with ψ_Y(x_0)",
+          "latex": "\\begin{aligned} F &= (SWL + m_0) g, \\quad S_{Z0} = \\alpha_{CZ} \\psi_{CZ} F \\\\ S_{X0} &= [\\alpha_{CX} + \\psi_X(x_0) + (\\psi_{CZ} - 1) \\sin \\lambda] F \\end{aligned}"
+        },
+        {
+          "text": "S_Zi = α_GZ·m_i·g, S_Xi = [α_GX + ψ_X(x_i)]·m_i·g, S_Yi = [α_GX + ψ_Y(x_i)]·m_i·g",
+          "latex": "\\begin{aligned} S_{Zi} &= \\alpha_{GZ} m_i g, \\quad S_{Xi} = [\\alpha_{GX} + \\psi_X(x_i)] m_i g \\\\ S_{Yi} &= [\\alpha_{GX} + \\psi_Y(x_i)] m_i g \\end{aligned}"
+        },
+        {
+          "text": "Q = ψ_0·Σ S_Z, H_X = ψ_0·Σ S_X, H_Y = ψ_0·Σ S_Y",
+          "latex": "Q = \\psi_0 \\sum S_Z, \\quad H_X = \\psi_0 \\sum S_X, \\quad H_Y = \\psi_0 \\sum S_Y"
+        },
+        {
+          "text": "M_Ia = ψ_0·Σ (S_Z·x + S_X·z), M_Ib = ψ_0·Σ (S_Z·x − S_X·z)",
+          "latex": "\\begin{aligned} M_{Ia} &= \\psi_0 \\sum (S_Z x + S_X z) \\\\ M_{Ib} &= \\psi_0 \\sum (S_Z x - S_X z) \\end{aligned}"
+        },
+        {
+          "text": "M_II = ψ_0·Σ S_Z·x, M_s = ψ_0·Σ S_Y·z, M_R = √(M_II² + M_s²), M_t = ψ_0·Σ S_Y·|x|",
+          "latex": "\\begin{aligned} M_{II} &= \\psi_0 \\sum S_Z x, \\quad M_s = \\psi_0 \\sum S_Y z \\\\ M_R &= \\sqrt{M_{II}^2 + M_s^2}, \\quad M_t = \\psi_0 \\sum S_Y |x| \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The side force of the load acts at the jib head, because the rope pulls there.",
+        "The side force of every part acts in the same direction, also behind the slewing axis. This is on the safe side.",
+        "The formula for the side factor of the parts is the one for early design."
+      ],
+      "limitations": [
+        "Follows Bureau Veritas rules NR526, consolidated edition of July 2026. Other class societies use other factors.",
+        "At sea enter heel, trim and the vertical factor from a motion study. The defaults are for harbour work.",
+        "Wind is not included. The rules add it without the duty coefficient.",
+        "The rules also ask for checks of the stowed crane at sea."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NR526, Rules for the certification of lifting appliances onboard ships and offshore units",
+          "license_status": "method_cited",
+          "publisher": "Bureau Veritas",
+          "year": 2026,
+          "section": "chapter 2, section 2, [2.2], [3] and [4]",
+          "url": "https://rulesexplorer-docs.bureauveritas.com/documents/nr526/jul2026/526-NR_Consolidated_2026-07.pdf",
+          "note": "Angles for harbour work, factors for ship motion, forces, and load cases Ia, Ib and II."
+        },
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-6201",
+        "mechanical/K-6205",
+        "mechanical/K-6001",
+        "mechanical/K-7003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-6202.yaml"
+      },
+      "name_zh": "船舶倾斜时起重机载荷",
+      "keywords": [
+        "ship crane heel and trim loads",
+        "deck crane moment at pedestal",
+        "ship motion crane acceleration factors",
+        "船用起重机 横倾 纵倾 载荷",
+        "甲板起重机 底座 弯矩",
+        "船舶横摇纵摇 起重机 载荷系数",
+        "crane on a ship that leans",
+        "船歪了吊机受多大力"
+      ],
+      "group": "crane-loads",
+      "slug": "k-6202-ship-crane-heel",
+      "guidance": "Use this for the pedestal, the slewing ring and the jib of a deck crane. Heel moves the load outward, so a small angle already adds a large moment when the jib head is high. Case Ia governs the pedestal in most cases, and case II governs the slewing drive and the sideways bending of the jib. Run it again for the shortest radius, where the jib head is highest, and for the crane without load.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-6202-V1"
+    },
+    {
+      "id": "mechanical/K-6205",
+      "name": "Round pedestal of a ship crane",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress in the round pedestal of a deck crane from moment and vertical force, with the permissible stress, smallest wall thickness and largest ratio of diameter to thickness of Bureau Veritas rules NR526.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "safe_load",
+          "description": "Safe working load of the crane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "SWL",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "\\mathrm{SWL}"
+        },
+        {
+          "name": "diameter",
+          "description": "Outer diameter of the pedestal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "thickness",
+          "description": "Wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Smallest yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_eH",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eH}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Smallest tensile strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "moment",
+          "description": "Largest moment in the section, with the duty coefficient.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "force",
+          "description": "Vertical force in the section for the same case.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "bending only",
+            "unit": "kN"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "loads",
+          "description": "no_wind: load cases Ia, Ib and II. with_wind: the same with the wind allowed at work.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "loads",
+          "choices": [
+            "no_wind",
+            "with_wind"
+          ],
+          "default": {
+            "value": "no_wind",
+            "reason": "lower permissible stress"
+          },
+          "symbol_latex": "\\mathrm{loads}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stress",
+          "description": "Largest compression in the wall.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Part from the moment.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Part from the vertical force.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Permissible stress.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_a"
+        },
+        {
+          "name": "utilization",
+          "description": "Stress in percent of the permissible stress.",
+          "unit": "percent",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "simple_utilization",
+          "description": "Stress in percent of 0.60·R_e, the limit of the short check.",
+          "unit": "percent",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design yield stress.",
+          "unit": "MPa",
+          "symbol": "R_e",
+          "symbol_latex": "R_{e}"
+        },
+        {
+          "name": "least_thickness",
+          "description": "Smallest wall thickness of the rules.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "ratio",
+          "description": "Diameter over thickness.",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "largest_ratio",
+          "description": "Largest ratio without a buckling check.",
+          "unit": "1",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "area",
+          "description": "Steel area of the section.",
+          "unit": "cm**2",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "modulus",
+          "description": "Section modulus.",
+          "unit": "cm**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "d = D − 2·t, S = π·(D² − d²)/4, W = π·(D⁴ − d⁴)/(32·D)",
+          "latex": "d = D - 2 t, \\quad S = \\frac{\\pi (D^2 - d^2)}{4}, \\quad W = \\frac{\\pi (D^4 - d^4)}{32 D}"
+        },
+        {
+          "text": "R_e = min(R_eH, R_m/1.2)",
+          "latex": "R_e = \\min \\left( R_{eH}, \\frac{R_m}{1.2} \\right)"
+        },
+        {
+          "text": "σ_b = M/W, σ_c = Q/S, σ = σ_b + σ_c",
+          "latex": "\\sigma_b = \\frac{M}{W}, \\quad \\sigma_c = \\frac{Q}{S}, \\quad \\sigma = \\sigma_b + \\sigma_c"
+        },
+        {
+          "text": "σ_a = 0.63·R_e (no wind), 0.71·R_e (with wind), η = σ/σ_a, η_s = σ/(0.60·R_e)",
+          "latex": "\\begin{aligned} \\sigma_a &= 0.63 R_e \\ \\text{(no wind)}, \\quad \\sigma_a = 0.71 R_e \\ \\text{(with wind)} \\\\ \\eta &= \\frac{\\sigma}{\\sigma_a}, \\quad \\eta_s = \\frac{\\sigma}{0.60 R_e} \\end{aligned}"
+        },
+        {
+          "text": "t_min = 6.0 mm (SWL ≤ 1 t), 0.375·(SWL + 15), 7.5 mm (SWL ≥ 5 t)",
+          "latex": "\\begin{aligned} t_{min} &= 6.0 \\ (SWL \\le 1), \\quad t_{min} = 7.5 \\ (SWL \\ge 5) \\\\ t_{min} &= 0.375 (SWL + 15) \\ \\text{(between)} \\end{aligned}"
+        },
+        {
+          "text": "r = D/t, r_max = min(150, k_D/R_e), k_D = 23500 (SWL ≤ 5 t), 47000·SWL/(SWL + 5), 45600 (SWL ≥ 160 t)",
+          "latex": "\\begin{aligned} r &= \\frac{D}{t}, \\quad r_{max} = \\min \\left( 150, \\frac{k_D}{R_e} \\right) \\\\ k_D &= 23500 \\ (SWL \\le 5), \\quad k_D = 45600 \\ (SWL \\ge 160) \\\\ k_D &= \\frac{47000 \\, SWL}{SWL + 5} \\ \\text{(between)} \\end{aligned}"
+        }
+      ],
+      "assumptions": [
+        "The pedestal is a plain round tube at the section, without doors or cut-outs.",
+        "SWL is in t, stresses in MPa and thickness in mm in the formulas for the limits."
+      ],
+      "limitations": [
+        "Follows Bureau Veritas rules NR526, consolidated edition of July 2026. Other class societies use other factors.",
+        "Shear, torsion and overall buckling of a tall pedestal are not included. The rules have more criteria for them.",
+        "The rules allow the short check with 0.60·R_e only for certain proportions. Ask the class society about yours.",
+        "Take off the corrosion allowance from the thickness before you enter it.",
+        "The deck and the hull below the pedestal need their own check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NR526, Rules for the certification of lifting appliances onboard ships and offshore units",
+          "license_status": "method_cited",
+          "publisher": "Bureau Veritas",
+          "year": 2026,
+          "section": "chapter 2, section 1, [3.3] and [3.4], and section 3, [2.3] and [3.1]",
+          "url": "https://rulesexplorer-docs.bureauveritas.com/documents/nr526/jul2026/526-NR_Consolidated_2026-07.pdf",
+          "note": "Smallest thickness, ratio of diameter to thickness, safety factors, and the stress in the pedestal."
+        },
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-6202",
+        "mechanical/K-6201",
+        "mechanical/K-6012",
+        "mechanical/K-5108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-6205.yaml"
+      },
+      "name_zh": "船用起重机圆筒底座",
+      "keywords": [
+        "crane pedestal strength",
+        "deck crane pedestal diameter to thickness ratio",
+        "ship crane pedestal minimum thickness",
+        "起重机底座圆筒 强度",
+        "船用起重机 基座 筒体 径厚比",
+        "甲板吊 底座 最小厚度",
+        "round base of a deck crane",
+        "船吊的圆筒底座"
+      ],
+      "group": "crane-members",
+      "slug": "k-6205-ship-crane-pedestal",
+      "guidance": "Use this for the round tube between a deck crane and the hull. Take the moment and the vertical force from the page for heel and trim, at the section you check. The section at deck level gets the largest moment, but look at the top flange and at doors too. If the ratio of diameter to thickness is too large, a thicker wall is usually cheaper than stiffeners inside the tube.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-6205-V1"
+    },
+    {
       "id": "mechanical/K-6207",
       "name": "Two boom heads and one hook: rope forces",
       "version": "1.0.0",
@@ -659621,6 +661627,619 @@
         }
       ],
       "featured_case": "K-7008-V1"
+    },
+    {
+      "id": "mechanical/K-7009",
+      "name": "Crane stability (Japan)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stability of a crane in the four cases of the Japanese structural standard for cranes: load that springs back, overload, load with motion and wind, and storm wind without load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "crane_use",
+          "description": "general: factors 1.6 and 1.35. construction: cranes for construction work, 1.4 and 1.1.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "use",
+          "choices": [
+            "general",
+            "construction"
+          ],
+          "symbol_latex": "\\mathrm{use}"
+        },
+        {
+          "name": "crane_mass",
+          "description": "Mass of the crane with ballast, without load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_G",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{G}"
+        },
+        {
+          "name": "front_lever",
+          "description": "Centre of this mass to the tipping line on the load side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rear_lever",
+          "description": "Centre of this mass to the tipping line on the other side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "load_mass",
+          "description": "Rated load with the lifting device.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_Q",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{Q}"
+        },
+        {
+          "name": "load_lever",
+          "description": "Load beyond the tipping line on the load side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "motion_moment",
+          "description": "Tipping moment of the horizontal inertia forces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_H",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "none",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{H}"
+        },
+        {
+          "name": "work_wind_moment",
+          "description": "Tipping moment of the wind at work.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_W",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "indoors",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{W}"
+        },
+        {
+          "name": "storm_moment",
+          "description": "Tipping moment of storm wind on the crane without load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_S",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "indoors",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{S}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "front_hold",
+          "description": "Moment of the crane weight about the front tipping line.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "rear_hold",
+          "description": "Moment of the crane weight about the rear tipping line.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "recoil_moment",
+          "description": "Case 1: tipping moment to the rear when the load springs back.",
+          "unit": "kN*m",
+          "symbol": "M_1",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "static_moment",
+          "description": "Case 2: tipping moment with overload.",
+          "unit": "kN*m",
+          "symbol": "M_2",
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "dynamic_moment",
+          "description": "Case 3: tipping moment with motion and wind.",
+          "unit": "kN*m",
+          "symbol": "M_3",
+          "symbol_latex": "M_{3}"
+        },
+        {
+          "name": "recoil_ratio",
+          "description": "Holding moment over tipping moment in case 1.",
+          "unit": "1",
+          "symbol": "ν_1",
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "static_ratio",
+          "description": "Holding moment over tipping moment in case 2.",
+          "unit": "1",
+          "symbol": "ν_2",
+          "symbol_latex": "\\nu_2"
+        },
+        {
+          "name": "dynamic_ratio",
+          "description": "Holding moment over tipping moment in case 3.",
+          "unit": "1",
+          "symbol": "ν_3",
+          "symbol_latex": "\\nu_3"
+        },
+        {
+          "name": "storm_ratio",
+          "description": "Holding moment over tipping moment in a storm.",
+          "unit": "1",
+          "symbol": "ν_4",
+          "symbol_latex": "\\nu_4"
+        },
+        {
+          "name": "smallest_ratio",
+          "description": "Smallest of these. It must be 1 or more.",
+          "unit": "1",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "largest_load",
+          "description": "Largest load with lifting device for cases 1 to 3.",
+          "unit": "t",
+          "symbol": "m_max",
+          "symbol_latex": "m_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_f = m_G·g·a, M_r = m_G·g·b",
+          "latex": "M_f = m_G g a, \\quad M_r = m_G g b"
+        },
+        {
+          "text": "M_1 = 0.3·m_Q·g·(R + a + b)",
+          "latex": "M_1 = 0.3 m_Q g (R + a + b)"
+        },
+        {
+          "text": "M_2 = 1.6·m_Q·g·R; construction cranes 1.4",
+          "latex": "M_2 = 1.6 m_Q g R \\quad (1.4 \\ \\text{for construction cranes})"
+        },
+        {
+          "text": "M_3 = 1.35·m_Q·g·R + M_H + M_W; construction cranes 1.1",
+          "latex": "M_3 = 1.35 m_Q g R + M_H + M_W \\quad (1.1 \\ \\text{for construction cranes})"
+        },
+        {
+          "text": "ν_1 = M_r/M_1, ν_2 = M_f/M_2, ν_3 = M_f/M_3, ν_4 = min(M_f, M_r)/M_S, ν = min(ν_i)",
+          "latex": "\\begin{aligned} \\nu_1 &= \\frac{M_r}{M_1}, \\quad \\nu_2 = \\frac{M_f}{M_2}, \\quad \\nu_3 = \\frac{M_f}{M_3} \\\\ \\nu_4 &= \\frac{\\min(M_f, M_r)}{M_S}, \\quad \\nu = \\min \\nu_i \\end{aligned}"
+        },
+        {
+          "text": "g·m_max = min{M_r/[0.3·(R + a + b)], M_f/(1.6·R), (M_f − M_H − M_W)/(1.35·R)}; construction 1.4 and 1.1",
+          "latex": "g m_{max} = \\min \\left[ \\frac{M_r}{0.3 (R + a + b)}, \\frac{M_f}{1.6 R}, \\frac{M_f - M_H - M_W}{1.35 R} \\right]"
+        }
+      ],
+      "assumptions": [
+        "The load hangs outside the front tipping line, and the ground does not give way.",
+        "In case 1 the load pulls up with 30 percent of its weight, and the crane tips to the rear.",
+        "In a storm the wind comes from the worse side."
+      ],
+      "limitations": [
+        "Follows the Japanese structural standard for cranes, read on the website of the ministry in December 2026. Its latest change applies from 1 April 2027. Compare with the text that applies to your crane.",
+        "Place movable parts and ballast for the worst case. That can be another position for each case.",
+        "Mobile cranes and cable cranes have their own rules.",
+        "Outdoor cranes need the storm check. Without a storm moment this page leaves it out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Structural standard for cranes (クレーン構造規格)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Health, Labour and Welfare, Japan",
+          "year": 2026,
+          "section": "article 15",
+          "url": "https://www.mhlw.go.jp/web/t_doc?dataId=74022010",
+          "note": "Cases and load factors for stability."
+        },
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-7001",
+        "mechanical/K-7003",
+        "mechanical/K-1409",
+        "mechanical/K-7011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-7009.yaml"
+      },
+      "name_zh": "日本规范起重机稳定度",
+      "keywords": [
+        "Japanese crane standard stability",
+        "crane tipping 1.6 times load",
+        "crane stability construction crane 1.4",
+        "日本 起重机 稳定度 倾翻",
+        "クレーン構造規格 安定度",
+        "日本规范 起重机 抗倾覆",
+        "crane tipping check for Japan",
+        "日本起重机抗倾覆"
+      ],
+      "group": "crane-stability",
+      "slug": "k-7009-japan-crane-stability",
+      "guidance": "Use this for fixed and travelling cranes with a jib under Japanese rules. The first case covers a load that breaks loose or is set down fast, when the jib springs back and the crane can tip to the rear. Too much ballast makes this case worse, so check it when you add weight. If the storm case governs, turn the jib with the wind or tie the crane down.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-7009-V1"
+    },
+    {
+      "id": "mechanical/K-7011",
+      "name": "Tipping angle of a mobile crane",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tipping angle of a mobile crane with load to the front and without load to the rear, compared with the smallest angles of EN 13000:2004 annex F, and the energy it takes to tip the crane.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "condition",
+          "description": "outriggers: on outriggers, or crawlers at a stand. tyres: on tyres at a stand. slow_travel: drives with load up to 0.4 m/s. fast_travel: faster.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "state",
+          "choices": [
+            "outriggers",
+            "tyres",
+            "slow_travel",
+            "fast_travel"
+          ],
+          "symbol_latex": "\\mathrm{state}"
+        },
+        {
+          "name": "crane_mass",
+          "description": "Mass of the crane with counterweight and jib, without load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_G",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{G}"
+        },
+        {
+          "name": "front_lever",
+          "description": "Centre of this mass to the tipping line on the load side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "rear_lever",
+          "description": "Centre of this mass to the tipping line on the other side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "crane_height",
+          "description": "Height of this centre above the tipping line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_G",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{G}"
+        },
+        {
+          "name": "load_mass",
+          "description": "Load with hook block and slings.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_Q",
+          "unit": "t",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "t"
+          },
+          "symbol_latex": "m_{Q}"
+        },
+        {
+          "name": "load_lever",
+          "description": "Load beyond the tipping line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "head_height",
+          "description": "Height of the top sheaves of the jib above the tipping line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "front_angle",
+          "description": "Tipping angle to the front with load.",
+          "unit": "deg",
+          "symbol": "θ_A",
+          "symbol_latex": "\\theta_A"
+        },
+        {
+          "name": "rear_angle",
+          "description": "Tipping angle to the rear without load.",
+          "unit": "deg",
+          "symbol": "θ_B",
+          "symbol_latex": "\\theta_B"
+        },
+        {
+          "name": "least_angle",
+          "description": "Smallest angle allowed.",
+          "unit": "deg",
+          "symbol": "θ_min",
+          "symbol_latex": "\\theta_{min}"
+        },
+        {
+          "name": "largest_load",
+          "description": "Load at which the front angle just reaches this limit.",
+          "unit": "t",
+          "symbol": "m_max",
+          "symbol_latex": "m_{max}"
+        },
+        {
+          "name": "centre_lever",
+          "description": "Common centre of crane and load to the front tipping line.",
+          "unit": "m",
+          "symbol": "x_S",
+          "symbol_latex": "x_{S}"
+        },
+        {
+          "name": "centre_height",
+          "description": "Height of the common centre.",
+          "unit": "m",
+          "symbol": "h_S",
+          "symbol_latex": "h_{S}"
+        },
+        {
+          "name": "centre_rise",
+          "description": "Rise of the common centre until the crane tips.",
+          "unit": "mm",
+          "symbol": "Δh",
+          "symbol_latex": "\\Delta h"
+        },
+        {
+          "name": "tipping_energy",
+          "description": "Energy that tips the loaded crane.",
+          "unit": "kJ",
+          "symbol": "E",
+          "symbol_latex": "E"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x_S = (m_G·a − m_Q·R)/(m_G + m_Q), h_S = (m_G·h_G + m_Q·H)/(m_G + m_Q)",
+          "latex": "x_S = \\frac{m_G a - m_Q R}{m_G + m_Q}, \\quad h_S = \\frac{m_G h_G + m_Q H}{m_G + m_Q}"
+        },
+        {
+          "text": "tan θ_A = x_S/h_S, tan θ_B = b/h_G",
+          "latex": "\\tan \\theta_A = \\frac{x_S}{h_S}, \\quad \\tan \\theta_B = \\frac{b}{h_G}"
+        },
+        {
+          "text": "θ_A ≥ θ_min, θ_B ≥ θ_min, θ_min = 4.0° (outriggers), 4.5° (tyres, slow travel), 5.0° (fast travel)",
+          "latex": "\\theta_A \\ge \\theta_{min}, \\quad \\theta_B \\ge \\theta_{min}, \\quad \\theta_{min} = 4.0^\\circ, \\ 4.5^\\circ, \\ 5.0^\\circ"
+        },
+        {
+          "text": "m_max = m_G·(a − h_G·tan θ_min)/(R + H·tan θ_min)",
+          "latex": "m_{max} = m_G \\frac{a - h_G \\tan \\theta_{min}}{R + H \\tan \\theta_{min}}"
+        },
+        {
+          "text": "Δh = √(x_S² + h_S²) − h_S, E = (m_G + m_Q)·g·Δh",
+          "latex": "\\Delta h = \\sqrt{x_S^2 + h_S^2} - h_S, \\quad E = (m_G + m_Q) g \\Delta h"
+        }
+      ],
+      "assumptions": [
+        "The load counts as a mass at the top sheaves of the jib, as annex F asks.",
+        "The crane stands level and is stiff. The tipping line stays where it is."
+      ],
+      "limitations": [
+        "Follows EN 13000:2004, which has been replaced. The newer edition was not read, so compare with it before use.",
+        "This check comes on top of the static stability check with load factors. It does not replace it.",
+        "The rear angle uses the crane without load in the same jib position. The steepest jib is often worse.",
+        "Soft ground, bending of the jib and wind lower the real angle."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 13000:2004, Cranes: Mobile cranes",
+          "license_status": "method_cited",
+          "publisher": "European Committee for Standardization",
+          "year": 2004,
+          "section": "annex F, table F.1",
+          "url": "https://law.resource.org/pub/us/cfr/ibr/003/bs.en-13000.2004.pdf",
+          "note": "Smallest tipping angles, and the load placed at the top sheaves. Read in the British adoption."
+        },
+        {
+          "title": "Statics of rigid bodies",
+          "license_status": "own_derivation",
+          "note": "Balance of forces and moments, derived for this page."
+        }
+      ],
+      "related": [
+        "mechanical/K-7003",
+        "mechanical/K-7001",
+        "mechanical/K-7009",
+        "mechanical/K-6001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/K-7011.yaml"
+      },
+      "name_zh": "流动式起重机倾翻角",
+      "keywords": [
+        "tipping angle mobile crane",
+        "dynamic stability mobile crane EN 13000 annex F",
+        "energy to tip a crane",
+        "流动式起重机 倾翻角",
+        "汽车吊 动态稳定 能量法",
+        "EN 13000 附录 F 倾翻角",
+        "mobile crane that tips when it stops suddenly",
+        "汽车吊急停会不会翻"
+      ],
+      "group": "crane-stability",
+      "slug": "k-7011-mobile-crane-tipping-angle",
+      "guidance": "Use this to see how much reserve a mobile crane has against jerks, such as a sudden stop or a load that swings. A long jib raises the common centre of mass and makes the angle small, even if the static check still passes. The energy shows how hard a jerk must be to tip the crane. Check the rear angle with the steepest jib and full counterweight, because then the crane stands closest to tipping backward.",
+      "updated": "2026-12-24T19:34:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-24",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 583,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/583"
+            }
+          ]
+        }
+      ],
+      "featured_case": "K-7011-V1"
     },
     {
       "id": "mechanical/K-7013",
