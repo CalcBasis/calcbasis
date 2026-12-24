@@ -70,7 +70,7 @@ EDITIONS: tuple[Edition, ...] = (
         "ANSI/AGMA 6014-B15",
         "https://webstore.ansi.org/preview-pages/AGMA/preview_ANSI+AGMA+6014-B15.pdf",
         "2026-12-24",
-        "The 2015 edition was reaffirmed in 2025.",
+        note="The 2015 edition was reaffirmed in 2025.",
     ),
     Edition(
         "ASCE 7-02",
@@ -233,7 +233,7 @@ EDITIONS: tuple[Edition, ...] = (
         "IS 3665:2024",
         "https://egazette.gov.in/WriteReadData/2024/258313.pdf",
         "2026-12-24",
-        "Replaced on 19 October 2024 and withdrawn on 19 April 2025. The draft of the new edition of February 2024 has the same "
+        note="Replaced on 19 October 2024 and withdrawn on 19 April 2025. The draft of the new edition of February 2024 has the same "
         "formulas for the diameters; the published text was not read.",
     ),
     Edition(
